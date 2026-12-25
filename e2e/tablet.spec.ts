@@ -129,7 +129,7 @@ for (const theme of THEMES) {
       expect(await shown(page, '.console__top h1')).toBe(true);
       expect(await shown(page, '.console__top .top__where')).toBe(true);
       expect(await shown(page, '.console__top .top__lessons')).toBe(true);
-      expect(await shown(page, '.site-head .brand b')).toBe(true);
+      expect(await shown(page, '.site-head .brand span')).toBe(true);
       expect(await shown(page, '.console__top .tl')).toBe(false);
       expect(await shown(page, '.timeline--row .tl')).toBe(true);
       expect(await page.locator('.stamp').count()).toBe(0);
@@ -240,7 +240,7 @@ for (const theme of THEMES) {
           expect(h1.scroll, path).toBeLessThanOrEqual(h1.client);
         }
         await openAt(page, `${DHCP}?step=2`, [width, 768], theme);
-        expect(await shown(page, '.site-head .brand b')).toBe(true);
+        expect(await shown(page, '.site-head .brand span')).toBe(true);
         expect(await shown(page, '.console__top a[href="/tracks"]')).toBe(false);
         expect(await shown(page, '.console__top .top__of')).toBe(false);
         expect(await page.locator('.stamp').count()).toBe(0);
@@ -388,7 +388,7 @@ for (const theme of THEMES) {
       expect(await shown(page, '.console__tabs')).toBe(false);
       expect(await shown(page, '.console__track')).toBe(true);
       expect(await shown(page, '.console__log')).toBe(true);
-      expect(await shown(page, '.site-head .brand b')).toBe(true);
+      expect(await shown(page, '.site-head .brand span')).toBe(true);
     });
 
     for (const size of [
