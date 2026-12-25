@@ -64,6 +64,12 @@ const FAST = { ms: 320, perUnit: 2.2, rest: 300 };
 /** A lost message's tag fades, then its drop mark stays a while. */
 const LOST_FADE_MS = 380;
 const LOST_REST_MS = 650;
+/**
+ * A message's beats at 1×, where the unit plays one beat at a time (`SceneView.beats`): it stands at the sender to be
+ * read, rides as it always has, stands at the receiver, fades as it is taken in, and what it changed is left to be seen
+ * (`see`). One that changes nothing the browser has is followed by a short pause (`pause`).
+ */
+const BEAT = { read: 1000, take: 650, fade: 250, see: 1100, pause: 400 };
 /** How far along its ride a message is when the sender's light goes off. */
 const LET_GO_AT = 0.25;
 /** A broadcast's ring: its size as it sets off, how much it grows, and where it rests, still, under reduced motion. */
@@ -162,13 +168,18 @@ function lengthOf(points: Point[]): number {
 
 const paceOf = (e: MessageEvent) => (e.fast === true ? FAST : SLOW);
 const travelOf = (e: MessageEvent, length: number): number => paceOf(e).ms + paceOf(e).perUnit * length;
+/** A message that goes from one place to another and gets there: the only kind the beats play. Any other plays as it always has. */
+const inBeats = (e: MessageEvent): boolean => e.outcome !== 'dropped' && e.kind !== 'broadcast' && !e.cues?.some((c) => c.cue === 'park');
 
 function dropAtOf(e: MessageEvent): number {
   if (e.dropAt === undefined) throw new Error(`The dropped message "${e.id}" needs "dropAt".`);
   return e.dropAt;
 }
 
-function duration(event: SceneEvent, data: unknown): number {
+/** How long the map rests once a message is taken in: longer when the laptop has something new to look at. */
+const restOf = (e: MessageEvent): number => (e.to === 'laptop' || e.cues?.some((c) => c.cue === 'conn' || c.cue === 'page') === true ? BEAT.see : BEAT.pause);
+
+function duration(event: SceneEvent, data: unknown, beats = false): number {
   // A table event takes the time to be seen (an add, an update or a clear lands at once), and
   // so does a note that drops a packet; every other note lands at once.
   if (event.type === 'table') return event.op === 'replace' || event.op === 'match' || event.op === 'remove' ? TABLE_MS[event.op] : 0;
@@ -178,6 +189,7 @@ function duration(event: SceneEvent, data: unknown): number {
   }
   const travel = travelOf(event, lengthOf(routeOf(data as NetMapData, event)));
   if (event.outcome === 'dropped') return travel * dropAtOf(event) + LOST_FADE_MS + LOST_REST_MS;
+  if (beats && inBeats(event)) return BEAT.read + travel + BEAT.take + BEAT.fade + restOf(event);
   return travel + paceOf(event).rest;
 }
 
@@ -666,6 +678,38 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
       trail.setAttribute('points', trailOf(r, 0, f));
       if (k > LET_GO_AT && event.from !== 'laptop') light(busies.get(event.from), false);
     };
+
+    if (view.beats === true && inBeats(event)) {
+      const ms = (at1x: number): number => at1x / o.speed;
+      const seat = (f: number, k: number): void => {
+        ride(f, k);
+        const [x, y] = onScreen(pointAt(r, f));
+        o.onSeat?.(map.O[0] + x, map.O[1] + y);
+        // One end is lit at a time: the sender until its message has left, the laptop too, then the receiver.
+        if (k > LET_GO_AT) light(busies.get(event.from), false);
+      };
+      // The words beside the message name its carrier's place in the log, so the tiny one under the tag stays off.
+      fade(over, 0);
+      seat(0, 0);
+      await wait(ms(BEAT.read), o.signal);
+      if (o.signal.aborted) return;
+      // Under reduced motion it is seen at one end and then at the other, for as long as the ride would take.
+      if (o.reducedMotion) await wait(travel, o.signal);
+      else await animate(travel, (k) => seat(easeInOut(k), k), o);
+      if (o.signal.aborted) return;
+      seat(1, 1);
+      light(busies.get(event.to), true);
+      await wait(ms(BEAT.take), o.signal);
+      if (o.signal.aborted) return;
+      paint(landed);
+      o.onLand?.();
+      await animate(ms(BEAT.fade), (k) => [tag, trail].forEach((el) => fade(el, TRAIL_OPACITY * (1 - k))), o);
+      if (o.signal.aborted) return;
+      clear();
+      if (o.reducedMotion) await wait(ms(BEAT.fade), o.signal);
+      await wait(ms(restOf(event)), o.signal);
+      return;
+    }
 
     if (event.outcome === 'dropped') {
       const stop = dropAtOf(event);

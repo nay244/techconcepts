@@ -1,13 +1,15 @@
-import { useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import type { FigureId } from '../art/scenes/types';
 import type { SceneEvent, Unit } from '../content/schema';
 import type { PlaybackState } from '../engine/playback';
 import type { DerivedState } from '../engine/timeline';
+import { playsInBeats } from '../scenes/beats';
 import { sceneViewOf, type PanelMark, type PlayOptions, type SceneDriver, type SceneView } from '../scenes/driver';
 import { DRIVERS } from '../scenes/drivers';
 import { SequenceView } from '../scenes/SequenceView';
 import { UnitPanel } from './panels/UnitPanel';
+import { backOf, SceneBeats, useFit } from './SceneBeats';
 
 export interface ScenePanelProps {
   unit: Unit;
@@ -148,6 +150,29 @@ export function ScenePanel({ unit, figure, figureData, derived, playback, reduce
   // `pendingEvent(lesson, playback)`, from what is already derived: `derived.events` is the step's events.
   const pending = playback.mode === 'step' || playback.mode === 'run' ? (derived.events[playback.eventIndex] ?? null) : null;
 
+  // One beat at a time (src/scenes/beats.ts, SceneBeats): where the map and the band under it stand, the play that is on, and
+  // whether its message has been taken in. Learn and Practice keep the plain map.
+  const step = derived.slot.kind === 'step' ? unit.steps[derived.slot.step - 1]! : null;
+  const fit = useFit(figureBox, playsInBeats(unit) && (step !== null || derived.slot.kind === 'overview'));
+  const [flight, setFlight] = useState<{ for: PlaybackState; taken: boolean } | null>(null);
+  const tag = useRef<HTMLDivElement>(null);
+  const seat = useRef<[number, number] | null>(null);
+  /** Puts the message's words just under it, inside the pane and above the names under the map (`fit.under`). */
+  const placeTag = () => {
+    const el = tag.current;
+    if (el === null || fit === null || seat.current === null) return;
+    const [x, y] = [fit.x + seat.current[0] * fit.scale, fit.y + seat.current[1] * fit.scale];
+    const [half, room] = [el.offsetWidth / 2, figureBox.current!.clientWidth];
+    const top = Math.min(y + 9 * fit.scale + 4, fit.under - el.offsetHeight);
+    el.style.transform = `translate(${Math.min(Math.max(x - half, 6), room - 2 * half - 6).toFixed(1)}px, ${top.toFixed(1)}px)`;
+    el.style.visibility = 'visible';
+  };
+  const putTag = useRef(placeTag);
+  useLayoutEffect(() => {
+    putTag.current = placeTag;
+    placeTag();
+  });
+
   // The playback state the latest play was started for. A play starts once per state, so a return to Network does not replay.
   // `figureData` is here because new data remakes the driver (the effect above), and the new driver must show the scene too.
   const playedFor = useRef<PlaybackState | null>(null);
@@ -175,11 +200,25 @@ export function ScenePanel({ unit, figure, figureData, derived, playback, reduce
         if (signal.aborted) return;
         setMarks((m) => ({ for: playback, list: m.for === playback ? [...m.list, mark] : [mark] }));
       },
+      ...(scene.beats === true
+        ? {
+            onSeat: (x: number, y: number) => {
+              seat.current = [x, y];
+              putTag.current();
+            },
+            onLand: () => {
+              if (!signal.aborted) setFlight({ for: playback, taken: true });
+            },
+          }
+        : {}),
     });
+    if (scene.beats === true) setFlight({ for: playback, taken: false });
     return () => {
       controller.abort();
       if (running.current === controller) running.current = null;
       setMarks(NO_MARKS);
+      seat.current = null;
+      setFlight(null);
     };
   }, [view, scene, playback, pending, reducedMotion, figureData]);
 
@@ -245,8 +284,34 @@ export function ScenePanel({ unit, figure, figureData, derived, playback, reduce
         </h2>
       </div>
       <div className="console__scene">
-        <div ref={figureBox} className="stage__figure" hidden={view !== 'network'}>
+        <div
+          ref={figureBox}
+          className="stage__figure"
+          hidden={view !== 'network'}
+          {...(fit === null
+            ? {}
+            : {
+                'data-beats': fit.names ? 'names' : 'full',
+                'data-low': fit.scale < 0.48 ? '' : undefined,
+                'data-room': fit.room,
+                'data-close': fit.close ? '' : undefined,
+                'data-back': backOf(unit, derived),
+                style: { '--fig-top': `${fit.top}px`, '--fig-height': `${fit.height}px`, '--per-px': 1 / fit.scale } as CSSProperties,
+              })}
+        >
           {figure}
+          {fit === null || step === null ? null : (
+            <SceneBeats
+              unit={unit}
+              step={step}
+              derived={derived}
+              flight={flight?.for === playback ? pending : null}
+              taken={flight?.for === playback && flight.taken}
+              speed={playback.speed}
+              fit={fit}
+              tag={tag}
+            />
+          )}
         </div>
         {view === 'sequence' ? <SequenceView parties={unit.scene.parties} rows={derived.log} current={current} /> : null}
       </div>

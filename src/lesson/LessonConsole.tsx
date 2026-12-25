@@ -9,6 +9,7 @@ import { STATUS_WORDS } from '../lib/hub';
 import type { LessonDefinition } from '../lib/glossary';
 import { recordVisit, resumePosition } from '../progress/store';
 import { useProgress } from '../progress/useProgress';
+import { playsInBeats } from '../scenes/beats';
 import { DRIVERS } from '../scenes/drivers';
 import { Explanation } from './Explanation';
 import { LogPanel } from './LogPanel';
@@ -119,7 +120,11 @@ export function LessonConsole({ trackId, trackTitle, lesson, entry, total, next,
   const [shownLesson, setShownLesson] = useState(lesson);
   const changed = shownLesson !== lesson;
   // Each event waits as long as the figure's driver takes to play it.
-  const [playing, dispatch] = usePlayback(lesson, (e) => DRIVERS[lesson.figure].duration(e, figureData));
+  const [playing, dispatch] = usePlayback(lesson, (e) => {
+    const { duration } = DRIVERS[lesson.figure];
+    const beats = lesson.units.some((u) => playsInBeats(u) && u.steps.some((s) => s.events.includes(e)));
+    return beats ? duration(e, figureData, true) : duration(e, figureData);
+  });
   const state = changed ? { ...initialPlayback(), speed: playing.speed } : playing;
   const { position, eventIndex } = state;
   const derived = useMemo(() => deriveState(lesson, position, eventIndex), [lesson, position, eventIndex]);

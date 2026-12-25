@@ -1,6 +1,7 @@
 import type { Board, Cue, MessageEvent, NoteEvent, SceneEvent, Unit } from '../content/schema';
 import type { TableState } from '../engine/tables';
 import { type AppliedCue, appliedEvents, type DerivedState } from '../engine/timeline';
+import { playsInBeats } from './beats';
 
 /**
  * What a figure shows at a moment of the lesson, settled: the unit's layers and
@@ -41,6 +42,8 @@ export interface SceneView {
    * `landed` is still the message.
    */
   landed: MessageEvent | NoteEvent | null;
+  /** The unit plays one beat at a time (src/scenes/beats.ts). Left out where it does not. */
+  beats?: true;
 }
 
 /** The latest message or note of the current step that has been applied, or null (`SceneView.landed`). */
@@ -65,6 +68,7 @@ export function sceneViewOf(unit: Unit, derived: DerivedState): SceneView {
     board: derived.board,
     active: derived.active,
     landed: landedEvent(derived),
+    ...(playsInBeats(unit) ? { beats: true as const } : {}),
   };
 }
 
@@ -117,6 +121,10 @@ export interface PlayOptions {
   signal: AbortSignal;
   /** Called as the play reads each row of the panel, in reading order. */
   onMark?: (m: PanelMark) => void;
+  /** Called with the moving message's place, in the figure's own units, each time it moves (`SceneView.beats`). */
+  onSeat?: (x: number, y: number) => void;
+  /** Called as the message is taken in: what it brings shows from here on (`SceneView.beats`). */
+  onLand?: () => void;
 }
 
 /** One figure's driver: how to make it, and how long each event plays. */
@@ -125,7 +133,7 @@ export interface DriverModule {
   /**
    * How long `event` plays, in ms at 1×: the sum of the mockup's waits and
    * tweens for that event, including the gap after it. Playback waits this long
-   * (divided by the speed) before it applies the event.
+   * (divided by the speed) before it applies the event. `beats` says its unit plays one beat at a time.
    */
-  duration(event: SceneEvent, data: unknown): number;
+  duration(event: SceneEvent, data: unknown, beats?: boolean): number;
 }
