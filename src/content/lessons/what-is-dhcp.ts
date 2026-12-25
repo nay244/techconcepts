@@ -9,12 +9,11 @@ import { cite } from '../sources';
  * Networking Concepts' DHCP lesson teaches DHCP in full. This tour lesson overlaps it on purpose (direction doc §4.5):
  * it says what DHCP is for, and the Networking lesson how it works.
  *
- * The words are the approved mockup's (internet-v2.html, from FIGS/protocols-core.mjs), changed only where a source
- * does not state them. The addresses (RFC 1918 and RFC 5737), the laptop's MAC address 00:00:5E:00:53:10 (the
- * documentation range every lesson uses), the 24-hour lease and its 12 hours, and the times in the log are example
+ * The words follow docs/voice.md. The addresses (RFC 1918 and RFC 5737), the laptop's MAC address 00:00:5E:00:53:10
+ * (the documentation range every lesson uses), the 24-hour lease and its 12 hours, and the times in the log are example
  * data, and the scene's events carry them beside the claims they trace to. No message size is shown: no source states
- * one. With no IP address until the end, the laptop goes by its MAC address in the Sequence view. The analogy (the
- * hotel desk) cites nothing. No source places DHCP at an OSI layer, so the badge spans.
+ * one. With no IP address until the end, the laptop goes by its MAC address in the Sequence view. No source places DHCP
+ * at an OSI layer, so the badge spans.
  */
 
 // ---------------------------------------------------------------- citations
@@ -25,10 +24,10 @@ const rfc = (source: string, section: string, defining = false) => cite(source, 
 const dhcp = (section: string) => rfc('rfc-2131', section, true);
 const opt = (section: string) => rfc('rfc-2132', section, true);
 
-/** RFC 1122 has no ids below its top-level sections, so its section 3.2.1.3 is cited by the page it starts on (30). */
-const RFC1122_ADDRESSES = cite('rfc-1122', '3.2.1.3', { url: 'https://www.rfc-editor.org/rfc/rfc1122.html#page-30' });
-
-/** The same section, marked as the defining standard for the term Broadcast: RFC 1122 defines the IP broadcast addresses. */
+/**
+ * RFC 1122 has no ids below its top-level sections, so its section 3.2.1.3 is cited by the page it starts on (30). It is
+ * marked as the defining standard: it defines the IP broadcast addresses.
+ */
 const RFC1122_BROADCAST = cite('rfc-1122', '3.2.1.3', { url: 'https://www.rfc-editor.org/rfc/rfc1122.html#page-30', defining: true });
 
 const IANA_PORTS = cite('iana-ports', 'Registry', {
@@ -181,10 +180,22 @@ export default defineLesson({
   level: 'beginner',
   certTags: [],
   summary:
-    'A device that joins a network has no address yet. DHCP is how it gets one: it calls out, the router offers an address, and the device takes it for a while. Networking Concepts has a DHCP lesson that goes further.',
+    'DHCP gives a device its IP address when it joins a network, so nobody has to set one by hand. The device broadcasts a request, a message to every device on the network at once. A DHCP server, which in a home is the router, offers an address and lends it for a set time. Networking Concepts has a DHCP lesson that goes further.',
   figure: 'net-map',
   backing: {
-    traces: ['term-client', 'fact-first', 'term-discover', 'term-offer', 'term-lease', 'fact-home', 'fact-settings'],
+    traces: [
+      'term-client',
+      'term-server',
+      'term-broadcast',
+      'fact-first',
+      'term-discover',
+      'term-offer',
+      'term-lease',
+      'fact-home',
+      'fact-settings',
+      'why-1',
+      'why-2',
+    ],
   },
   units: [
     {
@@ -221,13 +232,25 @@ export default defineLesson({
         },
       },
       overview: {
-        hook: 'A device that joins a network has no address yet. DHCP is how it gets one: it calls out, the router offers an address, and the device takes it for a while. Networking Concepts has a DHCP lesson that goes further.',
+        hook: 'DHCP gives a device its IP address when it joins a network, so nobody has to set one by hand. The device broadcasts a request, a message to every device on the network at once. A DHCP server, which in a home is the router, offers an address and lends it for a set time. Networking Concepts has a DHCP lesson that goes further.',
         hookBacking: {
-          traces: ['fact-first', 'term-client', 'term-discover', 'term-offer', 'term-lease', 'fact-home'],
+          traces: [
+            'fact-first',
+            'term-client',
+            'term-server',
+            'term-broadcast',
+            'term-discover',
+            'term-offer',
+            'term-lease',
+            'fact-home',
+            'fact-settings',
+            'why-1',
+            'why-2',
+          ],
         },
         description:
-          'It’s like arriving at a hotel. You don’t pick your own room: you ask at the desk, they offer one, you say yes, and they give you the key for a set number of nights. Here your laptop joins your home Wi-Fi, and your router is the desk.',
-        backing: { analogy: true },
+          'The address comes with other settings the device needs: the subnet mask, the router’s address and the DNS server’s. The time it can keep the address is called the lease, and it asks to renew the lease before it ends. Here your laptop joins your home Wi-Fi and gets its address from the router.',
+        backing: { traces: ['fact-settings', 'term-lease', 'term-renewal', 'fact-home'] },
         facts: [
           {
             label: 'Used for',
@@ -246,7 +269,7 @@ export default defineLesson({
           },
           {
             label: 'Also hands out',
-            value: 'the router’s and resolver’s addresses',
+            value: 'the router’s and DNS server’s addresses',
             backing: { traces: ['fact-settings'] },
           },
           {
@@ -260,13 +283,13 @@ export default defineLesson({
         {
           id: 'client-initialization',
           title: 'Client Initialization',
-          sub: 'No address yet',
+          sub: 'The laptop has no IP address yet',
           narrative:
-            'You open your laptop and it joins the Wi-Fi. It’s connected, but it can’t talk to anyone yet: it has no **IP address**, and it doesn’t know where the router or the DNS resolver are. The laptop is the **client** here, and it needs a **DHCP server** to give it all of that. In a home, the server is the router.',
+            'You open your laptop and it joins the Wi-Fi. It’s connected, but it has no **IP address** yet, the address that messages to it are sent to. It doesn’t know the router’s address or the DNS server’s either. The laptop is the **client** here, the device asking for an address. What it needs is a **DHCP server**, which hands out addresses and those settings. In a home, the server is the router.',
           deep: [
             {
               text: 'With no address, the client uses 0.0.0.0 as its source and sends to 255.255.255.255, the broadcast address.',
-              cite: [dhcp('4.1'), dhcp('4.4.1'), RFC1122_ADDRESSES],
+              cite: [dhcp('4.1'), dhcp('4.4.1'), RFC1122_BROADCAST],
             },
             {
               text: 'It may remember its last address on this network and ask for that one again.',
@@ -299,7 +322,7 @@ export default defineLesson({
               backing: { traces: ['fact-home'] },
             },
           ],
-          status: 'On the Wi-Fi, can’t talk yet',
+          status: 'On the Wi-Fi, no address yet',
           idle: 'Nothing on the network yet. The laptop has no address to send from.',
           events: [],
           backing: {
@@ -309,9 +332,9 @@ export default defineLesson({
         {
           id: 'dhcp-discover',
           title: 'DHCP Discover',
-          sub: 'Shout for one',
+          sub: 'Broadcast a request for an address',
           narrative:
-            'The laptop doesn’t know who hands out addresses, so it calls out to the whole network at once: “I’m new here. Can anyone give me an address?” A message to everyone is a **broadcast**, and this one is a **DHCP Discover**. Every device on the network hears it, but only a DHCP server will answer.',
+            'The laptop doesn’t know the DHCP server’s address, so it can’t send its request to the server alone. Instead it sends a **broadcast**, a message to every device on the network at once. This one is a **DHCP Discover**, and it asks for an IP address. Every device on the network receives it, but only a DHCP server will answer.',
           deep: [
             {
               text: 'Discover goes from 0.0.0.0:68 to 255.255.255.255:67 over UDP, and carries the laptop’s MAC address so the server can tell clients apart.',
@@ -319,7 +342,7 @@ export default defineLesson({
             },
             {
               text: 'Broadcasts don’t cross routers, so a network whose server is elsewhere needs a DHCP relay (on Cisco, ip helper-address).',
-              cite: [RFC1122_ADDRESSES, dhcp('1'), dhcp('1.5'), MS_TRAINING_RELAY, MS_RELAY, PALO_RELAY, CISCO_HELPER, CISCO_HELPER_2],
+              cite: [RFC1122_BROADCAST, dhcp('1'), dhcp('1.5'), MS_TRAINING_RELAY, MS_RELAY, PALO_RELAY, CISCO_HELPER, CISCO_HELPER_2],
             },
           ],
           facts: [
@@ -330,7 +353,7 @@ export default defineLesson({
             },
             {
               label: 'To',
-              value: 'everyone: 255.255.255.255, port 67',
+              value: 'every device: 255.255.255.255, port 67',
               backing: { traces: ['fact-first', 'fact-ports', 'term-broadcast'] },
             },
             {
@@ -364,7 +387,7 @@ export default defineLesson({
               src: NO_ADDRESS,
               dst: EVERYONE,
               size: '—',
-              sum: 'Everyone: I’m new here. Can anyone give me an address?',
+              sum: 'Broadcasts a request for an IP address.',
               info: 'DHCP Discover, from 00:00:5E:00:53:10',
               st: 'Asking for an address',
             }),
@@ -376,9 +399,9 @@ export default defineLesson({
         {
           id: 'dhcp-offer',
           title: 'DHCP Offer',
-          sub: 'The router offers',
+          sub: 'The router offers an address',
           narrative:
-            'The router hears it and picks a free address from its pool: 192.168.1.100. It answers with a **DHCP Offer**: “You can have 192.168.1.100. I’m your router, at 192.168.1.1, and for names, ask 192.0.2.53.” Nothing is final yet. It’s an offer, and the router holds the address for a moment while the laptop decides.',
+            'The router is the DHCP server here. It picks a free address, 192.168.1.100, from its **pool**, the set of addresses it lends from. It answers with a **DHCP Offer** for that address, which also gives the router’s address, 192.168.1.1, and the DNS server’s, 192.0.2.53. Nothing is final yet: the router holds the address while the laptop decides.',
           deep: [
             {
               text: 'The Offer carries the address (yiaddr), the subnet mask, the default gateway, the DNS servers and the lease time, here 24 hours.',
@@ -436,7 +459,7 @@ export default defineLesson({
               src: ROUTER,
               dst: LAPTOP,
               size: '—',
-              sum: 'You can have 192.168.1.100. I’m your router, and ask 192.0.2.53 for names.',
+              sum: 'Offers 192.168.1.100 and the network’s settings.',
               info: 'DHCP Offer: 192.168.1.100, lease 24 h',
               st: 'Offered 192.168.1.100',
               rows: [
@@ -455,9 +478,9 @@ export default defineLesson({
         {
           id: 'dhcp-request',
           title: 'DHCP Request',
-          sub: 'Say yes, out loud',
+          sub: 'Accept the offer, by broadcast',
           narrative:
-            'The laptop answers: “Yes please, I’ll take 192.168.1.100 from 192.168.1.1.” It says it to everyone, as a broadcast again. That way, if any other server made an offer, it hears that its offer wasn’t taken and can give that address to someone else. This is the **DHCP Request**.',
+            'The laptop accepts the offer with a **DHCP Request**, which names the address it wants, 192.168.1.100, and the server it chose, 192.168.1.1. The Request is a broadcast too. That way, any other server that made an offer learns that it wasn’t taken, and can give that address to someone else.',
           deep: [
             {
               text: 'The Request still comes from 0.0.0.0, because the laptop can’t use the address until the server confirms it.',
@@ -476,7 +499,7 @@ export default defineLesson({
             },
             {
               label: 'To',
-              value: 'everyone, port 67',
+              value: 'every device, port 67',
               backing: { traces: ['fact-first', 'fact-ports', 'term-broadcast'] },
             },
             {
@@ -510,22 +533,22 @@ export default defineLesson({
               src: NO_ADDRESS,
               dst: EVERYONE,
               size: '—',
-              sum: 'Everyone: I’ll take 192.168.1.100, from 192.168.1.1.',
+              sum: 'Broadcasts that it takes this router’s offer.',
               info: 'DHCP Request: 192.168.1.100, server 192.168.1.1',
               st: 'Accepting 192.168.1.100',
               rows: [{ key: 'ip', cells: ['Address', '192.168.1.100', 'Requested'] }],
             }),
           ],
           backing: {
-            traces: ['term-request', 'term-broadcast', 'fact-request', 'fact-first', 'fact-ports'],
+            traces: ['term-request', 'term-offer', 'term-broadcast', 'fact-request', 'fact-first', 'fact-ports'],
           },
         },
         {
           id: 'dhcp-acknowledge',
           title: 'DHCP Acknowledge',
-          sub: 'It’s yours',
+          sub: 'The router confirms the address',
           narrative:
-            'The router confirms with a **DHCP Acknowledge**: “It’s yours for 24 hours.” The laptop sets itself up with the address, the mask, the router and the DNS resolver, and it’s on the network. The 24 hours is the **lease**: the address is lent, not given.',
+            'The router confirms with a **DHCP Acknowledge**, and only now does the laptop use the address. It sets itself up with the address, the mask, the router and the DNS server, and it’s on the network. The address is lent for 24 hours, a time called the **lease**. Because it’s lent and not given, the addresses of devices that leave can be used again.',
           deep: [
             {
               text: 'After the ACK, many clients send an ARP probe for their new address, to make sure nobody else is using it.',
@@ -583,7 +606,7 @@ export default defineLesson({
               src: ROUTER,
               dst: LAPTOP,
               size: '—',
-              sum: 'It’s yours for 24 hours.',
+              sum: 'Confirms the address for 24 hours.',
               info: 'DHCP ACK: 192.168.1.100, lease 24 h',
               st: 'On the network',
               done: true,
@@ -599,15 +622,15 @@ export default defineLesson({
             }),
           ],
           backing: {
-            traces: ['term-ack', 'term-lease', 'fact-ack', 'fact-settings', 'pattern'],
+            traces: ['term-ack', 'term-lease', 'fact-ack', 'fact-settings', 'pattern', 'why-2'],
           },
         },
         {
           id: 'lease-renewal',
           title: 'Lease Renewal',
-          sub: 'Ask to keep it',
+          sub: 'Ask to keep the address',
           narrative:
-            'Halfway through the lease, after 12 hours, the laptop asks to keep its address. This time it knows exactly who to ask, so it doesn’t shout: it asks the router directly. The router says yes, and the 24 hours start again. As long as the laptop stays on the network, its address doesn’t change. That’s **lease renewal**.',
+            'Halfway through the lease, after 12 hours, the laptop asks to keep its address. This time it knows the server’s address, so it doesn’t broadcast: it asks the router directly. The router confirms, and the 24 hours start again. As long as the laptop stays on the network, its address doesn’t change. That’s **lease renewal**.',
           deep: [
             {
               text: 'Renewal starts at T1, half the lease, with a Request sent straight to the server.',
@@ -622,7 +645,7 @@ export default defineLesson({
               cite: [dhcp('4.4.5'), dhcp('4.4.1')],
             },
             {
-              text: 'A device leaving politely sends a DHCPRELEASE.',
+              text: 'A device that no longer needs its address can send a DHCPRELEASE to give it up.',
               cite: [dhcp('4.4.6'), dhcp('3.1')],
             },
           ],
@@ -639,7 +662,7 @@ export default defineLesson({
             },
             {
               label: 'If no answer',
-              value: 'ask anyone, at 7/8 of the lease',
+              value: 'ask any server, at 7/8 of the lease',
               backing: { traces: ['fact-renewal'] },
             },
             {
@@ -667,7 +690,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: ROUTER,
               size: '—',
-              sum: 'Can I keep 192.168.1.100?',
+              sum: 'Asks to keep 192.168.1.100.',
               info: 'DHCP Request (renewal): 192.168.1.100',
               st: 'Renewing the lease',
               known: true,
@@ -691,7 +714,7 @@ export default defineLesson({
               src: ROUTER,
               dst: LAPTOP,
               size: '—',
-              sum: 'Yes. Another 24 hours.',
+              sum: 'Renews the lease for another 24 hours.',
               info: 'DHCP ACK: lease renewed, 24 h',
               st: 'Lease renewed',
               done: true,
@@ -707,7 +730,7 @@ export default defineLesson({
         lead: [
           {
             id: 'lead-1',
-            text: 'Four messages took the laptop from a stranger to a member of the network, and two more keep it there.',
+            text: 'Four messages gave the laptop its address and settings, and two more renew the lease.',
             cite: [dhcp('3.1'), dhcp('4.4.5')],
           },
         ],
@@ -726,33 +749,33 @@ export default defineLesson({
           },
           {
             id: 'term-broadcast',
-            idea: 'A message to everyone on the network',
+            idea: 'A message to every device on the network at once',
             name: 'Broadcast',
             cite: [RFC1122_BROADCAST, rfc('rfc-2131', '3.1')],
           },
           {
             id: 'term-discover',
-            idea: '“Can anyone give me an address?”',
+            idea: 'The client’s broadcast asking for an address',
             name: 'Discover',
             cite: [dhcp('3.1')],
           },
           {
             id: 'term-offer',
-            idea: '“You can have this one”',
+            idea: 'The server’s answer, with an address the client can take',
             name: 'Offer',
             cite: [dhcp('3.1')],
           },
           {
             id: 'term-request',
-            idea: '“Yes please, I’ll take it”',
+            idea: 'The client’s message accepting an offer, or asking to keep its address',
             name: 'Request',
-            cite: [dhcp('3.1')],
+            cite: [dhcp('3.1'), dhcp('4.4.5')],
           },
           {
             id: 'term-ack',
-            idea: '“It’s yours”',
+            idea: 'The server’s confirmation that the client can use the address',
             name: 'Acknowledge',
-            cite: [dhcp('3.1')],
+            cite: [dhcp('3.1'), dhcp('4.4.1')],
           },
           {
             id: 'term-lease',
@@ -762,7 +785,7 @@ export default defineLesson({
           },
           {
             id: 'term-ip',
-            idea: 'The laptop’s own number on the network, so messages can find it',
+            idea: 'The laptop’s own address on the network, where messages to it are sent',
             name: 'IP address',
             cite: [rfc('rfc-791', '2.3', true), rfc('rfc-2131', '1.5')],
           },
@@ -782,7 +805,7 @@ export default defineLesson({
         why: [
           {
             id: 'why-1',
-            text: 'Without DHCP, someone would have to type an address, mask, router and resolver into every phone, laptop and TV, and make sure no two clashed.',
+            text: 'Without DHCP, someone would have to type an address, mask, router and DNS server into every phone, laptop and TV, and make sure no two clashed.',
             cite: [dhcp('1'), dhcp('1.6'), MS_MANUAL],
           },
           {
@@ -849,13 +872,13 @@ export default defineLesson({
             id: 'fact-home',
             label: 'In a home',
             value: 'the Wi-Fi router is the DHCP server, with a pool of addresses to lend',
-            cite: [MS_NETSET, GOOGLE_LAN],
+            cite: [dhcp('4.3.1'), MS_NETSET, GOOGLE_LAN, MS_POOL],
           },
           {
             id: 'fact-first',
             label: 'Before it has an address',
-            value: 'a client has no address to talk from and doesn’t know the server, so it calls out from 0.0.0.0 to 255.255.255.255, everyone on its network',
-            cite: [dhcp('4.1'), dhcp('4.4.1'), dhcp('4.4.4'), RFC1122_ADDRESSES],
+            value: 'a client has no address to send from and doesn’t know the server, so it broadcasts from 0.0.0.0 to 255.255.255.255, every device on its network',
+            cite: [dhcp('4.1'), dhcp('4.4.1'), dhcp('4.4.4'), RFC1122_BROADCAST],
           },
           {
             id: 'fact-settings',
@@ -909,16 +932,16 @@ export default defineLesson({
           options: [
             {
               text: 'It doesn’t know who the DHCP server is yet.',
-              feedback: 'Right. With no address and no server to ask, it calls out to everyone.',
-              cite: [dhcp('4.4.4'), dhcp('4.1'), RFC1122_ADDRESSES],
+              feedback: 'Right. With no address and no server to ask, it broadcasts to every device.',
+              cite: [dhcp('4.4.4'), dhcp('4.1'), RFC1122_BROADCAST],
             },
             {
               text: 'Broadcasts are faster.',
-              feedback: 'Not quite. It broadcasts because it has nobody to address yet.',
+              feedback: 'Not quite. It broadcasts because it doesn’t know the server’s address yet.',
               cite: [dhcp('4.4.4'), dhcp('3.1')],
             },
             {
-              text: 'To tell everyone its new address.',
+              text: 'To tell every device its new address.',
               feedback: 'Not quite. It has no address yet. That’s what it’s asking for.',
               cite: [dhcp('4.1'), dhcp('3.1')],
             },
