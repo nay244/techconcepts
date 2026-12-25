@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
-import { render } from '@testing-library/react';
+import { act, render, renderHook } from '@testing-library/react';
 import { createRef } from 'react';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import http from '../content/lessons/what-is-http';
 import type { SceneEvent } from '../content/schema';
 import { deriveState } from '../engine/timeline';
-import { backOf, fitOf, SceneBeats } from './SceneBeats';
+import { backOf, fitOf, hasHeight, htmlFor, LANE, SceneBeats, useFit } from './SceneBeats';
 
 /** D31 (prototypes/d31-network-pane.md): the Network pane one beat at a time. */
 const unit = http.units[0]!;
@@ -48,17 +48,84 @@ test('the places a step does not touch step back', () => {
   expect([0, 1, 2, 3, 4, 5, 6].map((p) => backOf(unit, deriveState(http, p, 0)))).toEqual(['', 'resolver site', 'site', 'resolver', 'resolver', 'resolver', '']);
 });
 
-test('the map stands as it did at 1440×900 and keeps to a low pane', () => {
+test('the map stands as it did at 1440×900, with the additions under it', () => {
   // console.css: a box at most 940 by 440 in the pane's middle, the drawing in the middle of it.
   const wide = fitOf(769, 498);
+  expect(wide).toMatchObject({ side: false, names: false, shift: 0 });
   expect(wide.scale).toBeCloseTo(769 / 685);
   expect(wide.top + wide.height / 2).toBeCloseTo(498 / 2);
-  expect(wide.names).toBe(false);
-  // The pane at 1366×768 loses height as the table grows (300, 309, 249): the callouts stay the same kind throughout.
-  expect([300, 309, 249].map((h) => fitOf(715, h).names)).toEqual([true, true, true]);
-  for (const [w, h] of [[769, 498], [715, 300], [715, 249], [768, 369], [470, 333], [375, 235], [375, 186], [320, 152]] as const) {
-    const { band } = fitOf(w, h);
-    expect(band.top + band.height, `${w}×${h}`).toBeLessThanOrEqual(h - 7.9);
-    expect(band.height, `${w}×${h}`).toBeGreaterThan(50);
+});
+
+test('in a short, wide pane the additions stand beside the map, and the map is larger than it was before them', () => {
+  // The pane in step 5 and the width the map had there: 1280×720, 1280×800, 1366×768, 1173×719, and the owner's own window.
+  for (const [w, h, was] of [[650, 201, 365], [650, 273, 495], [715, 249, 452], [543, 200, 363], [602, 156, 283]] as const) {
+    const fit = fitOf(w, h);
+    expect(fit.side, `${w}×${h}`).toBe(true);
+    expect(fit.scale * 685, `${w}×${h}`).toBeGreaterThan(was);
+    // The home plate starts clear of the column, and the server's plate ends in the pane.
+    expect(fit.x - 75 * fit.scale).toBeGreaterThanOrEqual(fit.band.left + fit.band.width + 11.9);
+    expect(fit.x + 523 * fit.scale).toBeLessThanOrEqual(w - 9.9);
   }
+  // The lowest pane of the lesson picks, so a step with a higher one is not set the other way.
+  expect(fitOf(650, 324, 273).side).toBe(true);
+  expect(fitOf(650, 324, 273, true)).toMatchObject({ side: true, band: { width: 0 } });
+});
+
+const SIZES = [[769, 498], [715, 300], [715, 249], [650, 324], [650, 201], [602, 156], [543, 200], [768, 369], [470, 273], [375, 235], [375, 186], [320, 152]] as const;
+
+test('the additions stay in the pane, and the moving words have room under everything they pass', () => {
+  for (const [w, h] of SIZES) {
+    const fit = fitOf(w, h);
+    expect(fit.band.top + fit.band.height, `${w}×${h}`).toBeLessThanOrEqual(h - 5.9);
+    if (w < 375) continue;
+    // Words 27px high, or 21px on a small map; over the internet's name, or over the band where the map is too small for one.
+    const words = fit.y + LANE * fit.scale + (fit.scale < 0.64 ? 21 : 27);
+    const under = fit.low ? fit.band.top : fit.y + 232 * fit.scale - 9;
+    expect(words, `${w}×${h}`).toBeLessThanOrEqual(under);
+  }
+});
+
+test('the HTML fits the window whole, and always names both files', () => {
+  for (const [w, h] of SIZES) {
+    const fit = fitOf(w, h);
+    const lines = htmlFor(fit);
+    expect(lines.join('')).toMatch(/^<link rel=stylesheet href=\/style\.css><img src=\/logo\.png>/);
+    // 12px type is 7.21px a character, set 0.4px closer in the narrowest phones.
+    const widest = Math.max(...lines.map((l) => l.length)) * (fit.room === 'narrow' ? 6.81 : 7.21);
+    expect(widest, `${w}×${h}`).toBeLessThanOrEqual(fit.has - 14);
+    expect(lines.length * (fit.close ? 14 : 17) + 19, `${w}×${h}`).toBeLessThanOrEqual(fit.side ? hasHeight(fit) : fit.band.height);
+  }
+});
+
+test('the map is set for the lowest the pane gets in the step, so the table’s first row does not move it', () => {
+  // 1280×720: a pane of 252px over a table of 100px that has no row yet; the page adds one, which takes 30px and not 39px.
+  let rows = 0;
+  const box = document.createElement('div');
+  const section = document.createElement('section');
+  section.innerHTML = '<div class="tpanel"><table><tbody></tbody></table></div>';
+  section.prepend(box);
+  const pane = () => 352 - 61 - (rows === 0 ? 39 : 30 * rows);
+  Object.defineProperties(box, { clientWidth: { get: () => 650 }, clientHeight: { get: pane } });
+  box.getBoundingClientRect = () => ({ bottom: pane() }) as DOMRect;
+  section.getBoundingClientRect = () => ({ bottom: 352 }) as DOMRect;
+  let resized = () => {};
+  vi.stubGlobal('ResizeObserver', class { constructor(f: () => void) { resized = f; } observe() {} disconnect() {} });
+  const { result, rerender } = renderHook(({ step }) => useFit({ current: box }, true, unit, step), { initialProps: { step: 4 } });
+  const grow = (n: number) => act(() => {
+    rows = n;
+    section.querySelector('tbody')!.innerHTML = '<tr><td></td></tr>'.repeat(n);
+    resized();
+  });
+  const start = result.current;
+  expect(start).toEqual(fitOf(650, 252, 201));
+  grow(1);
+  expect(result.current).toEqual(start);
+  rerender({ step: 5 });
+  const last = result.current;
+  expect(last).toEqual(fitOf(650, 201));
+  for (const n of [2, 3]) {
+    grow(n);
+    expect(result.current).toEqual(last);
+  }
+  vi.unstubAllGlobals();
 });

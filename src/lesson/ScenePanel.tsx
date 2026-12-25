@@ -9,7 +9,7 @@ import { sceneViewOf, type PanelMark, type PlayOptions, type SceneDriver, type S
 import { DRIVERS } from '../scenes/drivers';
 import { SequenceView } from '../scenes/SequenceView';
 import { UnitPanel } from './panels/UnitPanel';
-import { backOf, SceneBeats, useFit } from './SceneBeats';
+import { backOf, LANE, SceneBeats, useFit } from './SceneBeats';
 
 export interface ScenePanelProps {
   unit: Unit;
@@ -28,6 +28,10 @@ export interface ScenePanelProps {
 }
 
 type View = 'network' | 'sequence';
+
+/** Where the laptop ends on the network map, and how far under a message's own place its words clear it and the resolver, in the figure's units. */
+const LAPTOP_END = 27;
+const UNDER = 17;
 
 /** The marks a play has reported, with the playback state that play was started for. */
 interface Marks {
@@ -153,18 +157,24 @@ export function ScenePanel({ unit, figure, figureData, derived, playback, reduce
   // One beat at a time (src/scenes/beats.ts, SceneBeats): where the map and the band under it stand, the play that is on, and
   // whether its message has been taken in. Learn and Practice keep the plain map.
   const step = derived.slot.kind === 'step' ? unit.steps[derived.slot.step - 1]! : null;
-  const fit = useFit(figureBox, playsInBeats(unit) && (step !== null || derived.slot.kind === 'overview'));
+  const fit = useFit(figureBox, playsInBeats(unit) && (step !== null || derived.slot.kind === 'overview'), unit, step === null ? null : derived.slot.step);
   const [flight, setFlight] = useState<{ for: PlaybackState; taken: boolean } | null>(null);
   const tag = useRef<HTMLDivElement>(null);
   const seat = useRef<[number, number] | null>(null);
-  /** Puts the message's words just under it, inside the pane and above the names under the map (`fit.under`). */
+  /**
+   * Puts the message's words under it, inside the pane and clear of the column beside the map. To and from the web server they keep to one level (`LANE`), under all
+   * there is on the way. To and from the resolver, which stands higher, they follow the message up, once clear of the laptop.
+   */
   const placeTag = () => {
     const el = tag.current;
-    if (el === null || fit === null || seat.current === null) return;
-    const [x, y] = [fit.x + seat.current[0] * fit.scale, fit.y + seat.current[1] * fit.scale];
+    if (el === null || fit === null || seat.current === null || pending?.type !== 'message') return;
+    const [x, y] = seat.current;
     const [half, room] = [el.offsetWidth / 2, figureBox.current!.clientWidth];
-    const top = Math.min(y + 9 * fit.scale + 4, fit.under - el.offsetHeight);
-    el.style.transform = `translate(${Math.min(Math.max(x - half, 6), room - 2 * half - 6).toFixed(1)}px, ${top.toFixed(1)}px)`;
+    const from = fit.side ? fit.band.left + fit.band.width + 6 : 6;
+    const left = Math.min(Math.max(fit.x + x * fit.scale - half, from), room - 2 * half - 6);
+    const past = Math.max(0, (left - fit.x) / fit.scale - LAPTOP_END);
+    const top = [pending.from, pending.to].includes('resolver') ? Math.min(LANE, Math.max(y + UNDER, LANE - past)) : LANE;
+    el.style.transform = `translate(${left.toFixed(1)}px, ${(fit.y + top * fit.scale).toFixed(1)}px)`;
     el.style.visibility = 'visible';
   };
   const putTag = useRef(placeTag);
@@ -292,11 +302,13 @@ export function ScenePanel({ unit, figure, figureData, derived, playback, reduce
             ? {}
             : {
                 'data-beats': fit.names ? 'names' : 'full',
-                'data-low': fit.scale < 0.48 ? '' : undefined,
+                'data-side': fit.side ? '' : undefined,
+                'data-low': fit.low ? '' : undefined,
+                'data-small': fit.scale < 0.64 ? '' : undefined,
                 'data-room': fit.room,
                 'data-close': fit.close ? '' : undefined,
                 'data-back': backOf(unit, derived),
-                style: { '--fig-top': `${fit.top}px`, '--fig-height': `${fit.height}px`, '--per-px': 1 / fit.scale } as CSSProperties,
+                style: { '--fig-top': `${fit.top}px`, '--fig-shift': `${fit.shift}px`, '--fig-height': `${fit.height}px`, '--per-px': 1 / fit.scale } as CSSProperties,
               })}
         >
           {figure}
