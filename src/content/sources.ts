@@ -3500,6 +3500,15 @@ export const SOURCES: SourceRegistry = defineSources([
     publisher: 'Red Hat',
     url: 'https://www.redhat.com/en/blog/osi-model-bean-dip',
   },
+  {
+    id: 'rfc-5465',
+    kind: 'rfc',
+    short: 'RFC 5465',
+    title: 'The IMAP NOTIFY Extension',
+    publisher: 'IETF',
+    url: 'https://www.rfc-editor.org/rfc/rfc5465.html',
+    anchor: 'https://www.rfc-editor.org/rfc/rfc5465.html#section-{n}',
+  },
   // The offline, online and disconnected mail models: what POP3 and IMAP each do with your mail.
   {
     id: 'rfc-1733',
