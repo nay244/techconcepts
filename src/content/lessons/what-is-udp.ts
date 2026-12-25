@@ -9,8 +9,7 @@ import { cite } from '../sources';
  * the same way, and the call app, not UDP, copes with the gap. Both ways count their packets from 1, so the table
  * hides its key: it tells its rows apart by the mockup’s own names for them, in a field no column shows.
  *
- * The words are the approved mockup's (internet-v2.html, from FIGS/protocols-core.mjs), changed only where a source
- * does not state them. RFC 768 defines UDP, so its citations are marked as the defining standard.
+ * The words follow docs/voice.md; the figure and its events are the approved mockup's (internet-v2.html). RFC 768 defines UDP, so its citations are marked as the defining standard.
  */
 
 // ---------------------------------------------------------------- citations
@@ -98,9 +97,9 @@ export default defineLesson({
   level: 'beginner',
   certTags: [],
   summary:
-    'UDP sends a message and forgets it: no hello, no numbering, no resending. That sounds careless, but in a live call, late is as bad as lost, so speed wins. Even a quick lookup gains, with no setup to wait for.',
+    'UDP sends a message without setting up a connection first. It doesn’t check that the message arrives, put messages in order or send a lost one again. That suits live calls, where a late packet is as useless as a lost one. It also suits quick lookups, such as DNS, because there is no setup to wait for.',
   figure: 'net-map',
-  backing: { traces: ['lead-1', 'lead-2', 'why-1', 'why-2', 'deep-1'] },
+  backing: { traces: ['lead-1', 'lead-2', 'why-1', 'why-2'] },
   units: [
     {
       id: 'udp',
@@ -120,7 +119,7 @@ export default defineLesson({
       },
       backing: { traces: ['fact-5', 'why-1', 'lead-1'] },
       scene: {
-        title: 'Your voice goes out in small packets, no promises',
+        title: 'Your voice travels in small, separate packets',
         views: ['network', 'sequence'],
         layers: ['udp:call'],
         labels: { laptop: 'In a call with Sam', url: 'Call' },
@@ -131,18 +130,18 @@ export default defineLesson({
           { place: 'laptop', label: 'Laptop', addr: '192.168.1.100' },
           { place: 'call', label: 'Voice server', addr: '203.0.113.90' },
         ],
-        backing: { traces: ['lead-1', 'lead-3'] },
+        backing: { traces: ['lead-1', 'lead-3', 'term-datagram'] },
       },
       overview: {
-        hook: 'UDP sends a message and forgets it: no hello, no numbering, no resending. That sounds careless, but in a live call, late is as bad as lost, so speed wins. Even a quick lookup gains, with no setup to wait for.',
-        hookBacking: { traces: ['lead-1', 'lead-2', 'why-1', 'why-2', 'deep-1'] },
+        hook: 'UDP sends a message without setting up a connection first. It doesn’t check that the message arrives, put messages in order or send a lost one again. That suits live calls, where a late packet is as useless as a lost one. It also suits quick lookups, such as DNS, because there is no setup to wait for.',
+        hookBacking: { traces: ['lead-1', 'lead-2', 'why-1', 'why-2'] },
         description:
-          'UDP is like a walkie-talkie. You just speak, and if a word crackles you carry on rather than go back. TCP is more like a phone call where you ask “got that?” and repeat anything the other side missed.',
-        backing: { analogy: true },
+          'TCP opens a connection, keeps the data in order and sends lost data again. UDP leaves all of that to the app, so nothing has to wait. Here you’re in a voice call with Sam. Your laptop sends your voice to a voice server in small packets, one of them is lost on the way, and the call carries on.',
+        backing: { traces: ['why-4', 'lead-1', 'lead-2', 'lead-3'] },
         facts: [
           { label: 'Used for', value: 'calls, online games, DNS, DHCP', backing: { traces: ['why-1', 'why-2', 'deep-2', 'fact-3', 'fact-8'] } },
           { label: 'Starts with', value: 'nothing: no handshake', backing: { traces: ['lead-1', 'term-connectionless'] } },
-          { label: 'Promises', value: 'none: no order, no resending', backing: { traces: ['lead-1', 'lead-2', 'deep-1'] } },
+          { label: 'Guarantees', value: 'none: no order, no resending', backing: { traces: ['lead-1', 'lead-2', 'deep-1'] } },
           { label: 'Header', value: '8 bytes: ports, length, checksum', backing: { traces: ['fact-1', 'deep-1'] } },
           { label: 'OSI layer', value: '4, transport', backing: { traces: ['fact-7'] } },
           { label: 'This example', value: 'a voice call through 203.0.113.90', backing: { example: true } },
@@ -152,9 +151,9 @@ export default defineLesson({
         {
           id: 'connectionless-send',
           title: 'Connectionless Send',
-          sub: 'Just send it',
+          sub: 'Send with no connection first',
           narrative:
-            'You start talking, and the call app sends the first slice of your voice straight away. There’s no hello and no waiting for “I hear you”: the very first packet already carries sound. That’s **connectionless**: UDP never sets up a line. Each packet is a **datagram**, a message that travels on its own, like a postcard.',
+            'Speech in a call is no use if it arrives late, so the call app sends the first 20 milliseconds of your voice as soon as you start talking. UDP is **connectionless**: it sends without setting up a connection, so the very first packet already carries sound. Each packet is a **datagram**, a message that travels on its own.',
           deep: [
             {
               text: 'The UDP header is four fields of 2 bytes each: source port, destination port, length and checksum. There’s no sequence number, no ACK and no window. The call app can add a small header of its own inside, such as RTP, with a sequence number and a timestamp, so the receiver can put packets in order and play them on time.',
@@ -182,20 +181,20 @@ export default defineLesson({
               src: LAPTOP,
               dst: CALL,
               size: '172 B',
-              sum: '20 milliseconds of your voice. No hello first.',
+              sum: 'Sends 20 milliseconds of your voice, with no setup.',
               info: 'RTP over UDP, seq 1, 20 ms of audio',
               st: 'Talking',
               rows: [{ key: 'y1', cells: ['1', 'You → server', 'Arrived'] }],
             }),
           ],
-          backing: { traces: ['lead-1', 'lead-3', 'term-connectionless', 'term-datagram'] },
+          backing: { traces: ['lead-1', 'lead-3', 'why-1', 'term-connectionless', 'term-datagram'] },
         },
         {
           id: 'datagram-stream',
           title: 'Datagram Stream',
-          sub: 'A steady stream, like a voice call',
+          sub: 'One packet every 20 milliseconds',
           narrative:
-            'While you talk, a new packet leaves every 20 milliseconds, fifty a second. Each one travels on its own. UDP sends no “got it” for any of them, and the laptop never waits to hear. A steady flow of datagrams like this is just what a call sends, and because nothing waits, the packets keep coming.',
+            'While you talk, the app keeps sending: a new packet leaves every 20 milliseconds, fifty a second, and each one travels on its own. UDP sends no acknowledgment for them, so the laptop never stops to wait for one. That matters in a call, where sound that arrives too late can’t be played.',
           deep: [
             {
               text: 'Fifty packets a second is what a packet every 20 ms comes to. Real-time apps care about latency, and about jitter, how much the delay varies. The receiver keeps a jitter buffer for uneven arrivals, and discards a packet that arrives too late for it.',
@@ -204,7 +203,7 @@ export default defineLesson({
           ],
           facts: [
             { label: 'Rate', value: 'one packet every 20 ms', backing: { traces: ['lead-3'] } },
-            { label: 'Replies', value: 'no “got it” for each packet', backing: { traces: ['deep-1', 'lead-2'] } },
+            { label: 'Replies', value: 'no acknowledgment for each packet', backing: { traces: ['deep-1', 'lead-2'] } },
             { label: 'Matters', value: 'low delay, steady timing', backing: { traces: ['why-1', 'term-jitter'] } },
             { label: 'Smoothing', value: 'a jitter buffer at the receiver', backing: { traces: ['why-3', 'term-jitter'] } },
           ],
@@ -224,7 +223,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: CALL,
               size: '172 B',
-              sum: '20 milliseconds of your voice.',
+              sum: 'Sends the next 20 milliseconds of your voice.',
               info: 'RTP over UDP, seq 2, 20 ms of audio',
               rows: [{ key: 'y2', cells: ['2', 'You → server', 'Arrived'] }],
             }),
@@ -243,7 +242,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: CALL,
               size: '172 B',
-              sum: '20 milliseconds of your voice.',
+              sum: 'Sends the next 20 milliseconds of your voice.',
               info: 'RTP over UDP, seq 3, 20 ms of audio',
               rows: [{ key: 'y3', cells: ['3', 'You → server', 'Arrived'] }],
             }),
@@ -262,19 +261,19 @@ export default defineLesson({
               src: LAPTOP,
               dst: CALL,
               size: '172 B',
-              sum: '20 milliseconds of your voice.',
+              sum: 'Sends the next 20 milliseconds of your voice.',
               info: 'RTP over UDP, seq 4, 20 ms of audio',
               rows: [{ key: 'y4', cells: ['4', 'You → server', 'Arrived'] }],
             }),
           ],
-          backing: { traces: ['lead-3', 'term-datagram', 'term-jitter', 'why-3', 'deep-1', 'lead-2'] },
+          backing: { traces: ['lead-3', 'term-datagram', 'term-jitter', 'why-1', 'why-3', 'deep-1', 'lead-2'] },
         },
         {
           id: 'packet-loss-no-retransmission',
           title: 'Packet Loss, No Retransmission',
-          sub: 'One gets lost, nobody resends',
+          sub: 'A lost packet is not sent again',
           narrative:
-            'Packet 5 is dropped on the way, perhaps by a busy router. With TCP, the data behind it would wait until it was sent again. With UDP, nobody resends it: there’s no ACK to miss, and resending is left to the app. Packet 6 follows 20 milliseconds later as if nothing had happened. A resend would only help if it arrived in time.',
+            'Packet 5 is lost on the way, perhaps dropped by a busy router. With TCP, the data behind it would wait until it had been sent again. UDP doesn’t resend it: there’s no acknowledgment that could go missing, and resending is left to the app. Packet 6 follows 20 milliseconds later as usual. A resend would only help if it arrived in time.',
           deep: [
             {
               text: 'UDP has no retransmission at all. A call app can see a loss as a gap in its sequence numbers, and in RTCP reports. UDP also has no congestion control, so an app that doesn’t use a congestion-controlled transport has to control its own sending rate.',
@@ -284,7 +283,7 @@ export default defineLesson({
           facts: [
             { label: 'Packet 5', value: 'lost, never resent', backing: { traces: ['lead-2', 'term-no-resend'] } },
             { label: 'Packet 6', value: 'sent next, 20 ms later', backing: { traces: ['lead-3'] } },
-            { label: 'Who notices', value: 'only the app, from its own numbers', backing: { traces: ['lead-2', 'lead-3'] } },
+            { label: 'Who notices', value: 'only the app, from its sequence numbers', backing: { traces: ['lead-2', 'lead-3'] } },
           ],
           events: [
             ...msgOf(
@@ -304,7 +303,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: CALL,
               size: '172 B',
-              sum: '20 milliseconds of your voice. This one is lost on the way.',
+              sum: 'Sends the next 20 milliseconds. This one is lost.',
               info: 'RTP over UDP, seq 5 (lost)',
               rows: [{ key: 'y5', cells: ['5', 'You → server', 'Lost'], miss: true }],
             }),
@@ -324,7 +323,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: CALL,
               size: '172 B',
-              sum: 'The next 20 milliseconds, sent as usual. Nobody resends packet 5.',
+              sum: 'Sends packet 6 as usual. Packet 5 is not resent.',
               info: 'RTP over UDP, seq 6, 20 ms of audio',
               st: 'Talking, one packet lost',
               rows: [{ key: 'y6', cells: ['6', 'You → server', 'Arrived'] }],
@@ -335,13 +334,13 @@ export default defineLesson({
         {
           id: 'two-way-datagrams',
           title: 'Two-Way Datagrams',
-          sub: 'The other side talks back',
+          sub: 'Sam’s voice comes back the same way',
           narrative:
-            'Sam answers, and Sam’s voice comes back the same way: packets from the voice server to your laptop, every 20 milliseconds, with no handshake and no guarantee. Each side simply sends to the other’s address and port, and listens on its own.',
+            'A call carries sound both ways. When Sam answers, Sam’s voice comes back the same way: packets from the voice server to your laptop, every 20 milliseconds, with no handshake and no guarantee. Each side sends to the other’s address and **port**, the number that says which app on a computer a message is for, and listens on its own.',
           deep: [
             {
               text: 'A call app’s server can send from the port you sent to (16384) back to the port you sent from (50900), as symmetric RTP recommends; UDP itself doesn’t require it. Your home router remembers that pair for a while, which is how replies get back in through NAT. The standard says at least two minutes, except for some well-known destination ports. During silences, a call app may send small keep-alive packets to keep that way open.',
-              cite: [RFC768_FIELDS, cite('rfc-4961', '3', { defining: true }), cite('rfc-4961', '1'), cite('rfc-4961', '4'), rfc8085('3.5'), cite('rfc-4787', '4.3'), cite('rfc-8445', '11')],
+              cite: [RFC768_FIELDS, cite('rfc-4961', '3', { defining: true }), cite('rfc-4961', '1'), cite('rfc-4961', '4'), rfc8085('3.5'), cite('rfc-4787', '4.3', { defining: true }), cite('rfc-8445', '11')],
             },
           ],
           facts: [
@@ -365,7 +364,7 @@ export default defineLesson({
               src: CALL,
               dst: LAPTOP,
               size: '172 B',
-              sum: '20 milliseconds of Sam’s voice.',
+              sum: 'Sends 20 milliseconds of Sam’s voice.',
               info: 'RTP over UDP, seq 1, 20 ms of audio',
               st: 'Sam is talking',
               known: true,
@@ -386,7 +385,7 @@ export default defineLesson({
               src: CALL,
               dst: LAPTOP,
               size: '172 B',
-              sum: '20 milliseconds of Sam’s voice.',
+              sum: 'Sends the next 20 milliseconds of Sam’s voice.',
               info: 'RTP over UDP, seq 2, 20 ms of audio',
               rows: [{ key: 's2', cells: ['2', 'Server → you', 'Arrived'] }],
             }),
@@ -405,7 +404,7 @@ export default defineLesson({
               src: CALL,
               dst: LAPTOP,
               size: '172 B',
-              sum: '20 milliseconds of Sam’s voice.',
+              sum: 'Sends the next 20 milliseconds of Sam’s voice.',
               info: 'RTP over UDP, seq 3, 20 ms of audio',
               rows: [{ key: 's3', cells: ['3', 'Server → you', 'Arrived'] }],
             }),
@@ -415,9 +414,9 @@ export default defineLesson({
         {
           id: 'application-level-recovery',
           title: 'Application-Level Recovery',
-          sub: 'The app decides what to do',
+          sub: 'The app deals with the lost packet',
           narrative:
-            'UDP never fixes anything, so the call app does. On Sam’s side, the app filled the 20-millisecond gap left by packet 5 with sound made from what it had just heard, blended into the next packet. Then the server sends your app a short **report**: “1 of your last 6 packets was lost.” Your app decides what to do about it, here adapting its encoding. Choosing how to cope is the app’s job.',
+            'UDP does nothing about the lost packet, so the call app has to. On Sam’s side, the app filled the 20-millisecond gap left by packet 5 with sound made from what it had just heard, blended into the next packet. Then the server sends your app a short **report** saying that 1 of your last 6 packets was lost. Your app decides what to do about it, and here it adapts its encoding.',
           deep: [
             {
               text: 'Filling a gap is packet loss concealment. RTCP receiver reports carry the fraction of packets lost and the jitter, and the sender can work out the round-trip time from them. The sender may change its transmissions based on them, for example its encoding. Some apps want full reliability over UDP and build it themselves: QUIC has its own acknowledgments and resending.',
@@ -446,7 +445,7 @@ export default defineLesson({
               src: CALL,
               dst: LAPTOP,
               size: '—',
-              sum: 'Report: 1 of your last 6 packets was lost.',
+              sum: 'Reports that 1 of your last 6 packets was lost.',
               info: 'RTCP report: 1 of 6 lost',
               rows: [{ key: 'y5', cells: ['5', 'You → server', 'Lost, gap filled by Sam’s app'], miss: true }],
             }),
@@ -464,7 +463,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: CALL,
               size: '—',
-              sum: 'Your voice with an adapted encoding.',
+              sum: 'Sends your voice with an adapted encoding.',
               info: 'RTP over UDP, seq 7, adapted encoding',
               st: 'Call adjusted',
               done: true,
@@ -478,8 +477,8 @@ export default defineLesson({
         lead: [
           {
             id: 'lead-1',
-            text: 'UDP sent your voice with no setup first, no guarantee that it arrived, and no promise to keep the packets in order.',
-            cite: [RFC768_INTRO, rfc8085('1'), rfc8085('3.3')],
+            text: 'UDP sent your voice without setting up a connection first. It doesn’t guarantee or check that a message arrives, and it doesn’t put messages in order.',
+            cite: [RFC768_INTRO, rfc8085('1'), rfc8085('3.3'), NIST_2_1],
           },
           {
             id: 'lead-2',
@@ -507,13 +506,13 @@ export default defineLesson({
           },
           {
             id: 'term-port',
-            idea: 'Which app on the computer it’s for',
+            idea: 'The number that says which app on a computer a message is for',
             name: 'Port',
             cite: [RFC768_FIELDS, RFC1122_UDP],
           },
           {
             id: 'term-no-resend',
-            idea: 'Lost, and not sent again',
+            idea: 'A lost packet is not sent again',
             name: 'No retransmission',
             cite: [rfc8085('3.3'), RFC1122_UDP],
           },
@@ -525,13 +524,13 @@ export default defineLesson({
           },
           {
             id: 'term-plc',
-            idea: 'Covering a gap with sound made from what came before, blended into the next packet',
+            idea: 'Filling the gap a lost packet leaves with sound made from what came before, blended into the next packet',
             name: 'Loss concealment',
             cite: [G711I_1, G711I_2_7, cite('rfc-6716', '4.4')],
           },
           {
             id: 'term-report',
-            idea: 'The app’s own note about how it went, which the sender can use to adapt its encoding',
+            idea: 'A message that tells the sender how well its packets arrived, which it can use to adapt its encoding',
             name: 'Report (RTCP)',
             cite: [rfc3550('6', true), rfc3550('6.4.1', true)],
           },
@@ -545,13 +544,13 @@ export default defineLesson({
         why: [
           {
             id: 'why-1',
-            text: 'In a call, each bit of sound has its moment to be played. A packet that arrives after its moment is thrown away, just as if it had been lost, so a resend only helps if it arrives in time. Late is as bad as lost.',
-            cite: LATE,
+            text: 'In a live call, each piece of sound has a set time to be played. A packet that arrives too late for it is thrown away, so a late packet is as useless as a lost one, and a resend only helps if it arrives in time.',
+            cite: [...LATE, cite('rfc-3611', '4.7')],
           },
           {
             id: 'why-2',
-            text: 'A quick lookup gains in another way: UDP has no setup to wait for. It adds almost nothing on top of IP, and each app decides how much checking it needs.',
-            cite: [RFC1122_UDP, rfc8085('1'), cite('rfc-1035', '4.2.1')],
+            text: 'UDP also suits quick lookups, such as DNS, because there is no setup to wait for. It adds very little on top of IP, and each app decides how much checking it needs.',
+            cite: [RFC1122_UDP, rfc8085('1'), rfc8085('3.3'), cite('rfc-1035', '4.2.1', { defining: true }), NIST_2_1],
           },
           {
             id: 'why-3',
@@ -560,8 +559,8 @@ export default defineLesson({
           },
           {
             id: 'why-4',
-            text: 'TCP delivers bytes in order, so when one packet is lost, the data behind it waits until it is sent again. UDP holds nothing back: packet 6 reaches the app as it arrives.',
-            cite: [rfc9293('2.2'), cite('rfc-9114', '1.1'), rfc8085('3.3'), RFC768_INTRO],
+            text: 'TCP opens a connection, delivers bytes in order and sends lost data again, so when one packet is lost, the data behind it waits. UDP leaves all of that to the app and holds nothing back: packet 6 reaches the app as it arrives.',
+            cite: [cite('rfc-9293', '2.2', { defining: true }), cite('rfc-9114', '1.1'), rfc8085('3.3'), RFC1122_UDP, RFC768_INTRO],
           },
         ],
         deep: [
@@ -600,7 +599,7 @@ export default defineLesson({
             value: '53 DNS, 67/68 DHCP, 123 NTP, 161 SNMP, 443 HTTP/3 (over QUIC)',
             cite: [IANA_PORTS, cite('rfc-1035', '4.2.1'), cite('rfc-2131', '4.1'), cite('rfc-3417', '3.2'), cite('rfc-9308', '8'), cite('rfc-9312', '3.1')],
           },
-          { id: 'fact-4', label: 'Versus TCP', value: 'no setup, but no guarantee', cite: [rfc8085('1'), RFC768_INTRO, RFC1122_UDP] },
+          { id: 'fact-4', label: 'Versus TCP', value: 'no setup, but no guarantee', cite: [rfc8085('1'), RFC768_INTRO, RFC1122_UDP, NIST_2_1] },
           { id: 'fact-5', label: 'Defined in', value: 'RFC 768, User Datagram Protocol', cite: [RFC768_DEFINED] },
           { id: 'fact-6', label: 'Layer', value: 'transport, in the internet model', cite: [NIST_2_1, RFC1122_UDP] },
           {
@@ -628,7 +627,7 @@ export default defineLesson({
             id: 'fact-9',
             label: 'A router’s memory',
             value: 'a UDP port pair, at least two minutes by the standard, except for some well-known ports',
-            cite: [cite('rfc-4787', '4.3'), rfc8085('3.5')],
+            cite: [cite('rfc-4787', '4.3', { defining: true }), rfc8085('3.5')],
           },
         ],
       },
@@ -644,13 +643,13 @@ export default defineLesson({
             },
             {
               text: 'Pauses the call until it arrives.',
-              feedback: 'Not quite. Nothing waits in UDP. Packet 6 carries straight on.',
+              feedback: 'Not quite. UDP doesn’t hold later packets back. Packet 6 reaches the app as it arrives.',
               cite: [rfc8085('3.3'), RFC768_INTRO],
             },
             {
               text: 'Nothing. The app copes with the gap.',
               feedback: 'Right. UDP doesn’t resend; the call app deals with the gap or adjusts.',
-              cite: [rfc8085('3.3'), RFC1122_UDP, rfc3550('6')],
+              cite: [rfc8085('3.3'), RFC1122_UDP, rfc3550('6', true)],
             },
           ],
           answer: 2,
@@ -666,8 +665,8 @@ export default defineLesson({
             },
             {
               text: 'UDP is encrypted.',
-              feedback: 'Not quite. UDP does not provide communications security. Apps that need it use other protocols.',
-              cite: [rfc8085('6'), RFC1122_UDP],
+              feedback: 'Not quite. UDP doesn’t encrypt anything itself.',
+              cite: [RFC768_FIELDS, rfc8085('6')],
             },
             {
               text: 'UDP never loses packets.',
