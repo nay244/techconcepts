@@ -561,7 +561,7 @@ test('each table takes the mockup’s words: its title, who keeps it, its column
       'the same from every device',
       'number',
       [['#', false], ['From', true], ['Subject', true], ['Flags', true]],
-      'Not opened yet. The app hasn’t looked in the inbox.',
+      'Not opened yet. The app hasn’t asked for the inbox.',
     ],
     [
       'readable',
