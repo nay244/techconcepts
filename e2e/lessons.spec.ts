@@ -52,7 +52,7 @@ const allRows = (tracks: StateTrack[], mark: 'done' | number): Saved => Object.f
 const slugsOf = async (page: Page): Promise<string[]> => [...new Set((await tracksOf(page)).flatMap((t) => t.lessons.map((l) => l.slug)))];
 
 /** The lesson the side drawing shows: its last drawing's. */
-const drawn = (page: Page): Promise<string> => page.locator('.pane__fig').evaluate((el) => [...el.querySelectorAll('use')].map((u) => u.getAttribute('href')!.slice(3)).filter((s) => !s.startsWith('s')).at(-1)!);
+const drawn = (page: Page): Promise<string> => page.locator('.pane__fig').evaluate((el) => [...el.querySelectorAll('use')].map((u) => u.getAttribute('href')!).filter((h) => h.startsWith('#f-')).at(-1)!.slice(3));
 const rowBoxes = (page: Page): Promise<number[][]> =>
   page.locator('a.les').evaluateAll((rows) => rows.map((r) => { const b = r.getBoundingClientRect(); return [b.x, b.y + window.scrollY, b.width, b.height].map((v) => Math.round(v * 2) / 2); }));
 const current = (page: Page): Promise<string[]> => page.locator('.jump[aria-current]').evaluateAll((a) => a.map((l) => l.getAttribute('data-track')!));
@@ -362,7 +362,9 @@ test('41: from the served page to the settled one, the list does not move, in ev
   const states: Saved[] = [{}, { 'load-balancers': 2 }, { 'what-is-http': 'done' }, Object.fromEntries(slugs.map((s) => [s, 'done' as const]))];
   const top = (p: Page) => p.locator('.walk').evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
   const widths = [375, 700, 768, 1440];
-  await visit(served);
+  // Not visit(): it waits for animation frames, and with scripts off none comes.
+  await served.goto('/tracks');
+  await served.evaluate(() => document.fonts.ready);
   const before: number[] = [];
   for (const width of widths) {
     await served.setViewportSize({ width, height: 812 });
@@ -457,8 +459,9 @@ test('47: at the end of a short and a tall window the drawing is a Networking le
     await visit(page, { width: 1440, height });
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await scrollSettled(page);
-    const networking = (await tracksOf(page))[1]!.lessons.map((l) => l.slug);
-    await expect.poll(async () => networking.includes(await drawn(page))).toBe(true);
+    const [tour, networking] = (await tracksOf(page)).map((t) => t.lessons.map((l) => l.slug));
+    const only = networking!.filter((slug) => !tour!.includes(slug));
+    await expect.poll(async () => only.includes(await drawn(page))).toBe(true);
     await lessonRow(page, 'vpn').hover();
     await expect.poll(() => drawn(page)).toBe('vpn');
   }
@@ -514,7 +517,7 @@ test('49 and 50: the focused row holds the drawing against the pointer, until it
 test('51: Shift+Tab from the footer lands the end link clear of the bar in a short window', async ({ page }) => {
   await visit(page, { width: 1440, height: 400 });
   const link = page.getByRole('link', { name: 'How a lesson is made and checked' });
-  await link.evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 10));
+  await link.evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 30));
   await page.locator('.site-foot a').first().evaluate((el) => (el as HTMLElement).focus({ preventScroll: true }));
   await page.keyboard.press('Shift+Tab');
   await expect(link).toBeFocused();
