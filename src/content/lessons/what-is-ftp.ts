@@ -732,7 +732,7 @@ export default defineLesson({
         pattern: {
           id: 'pattern',
           names: ['Control Connection', 'Login', 'PASV', 'Data Connection', 'Transfer', 'QUIT'],
-          note: 'Every FTP transfer goes this way: commands on one connection, the file on a second.',
+          note: 'The order in passive mode. Every FTP transfer uses two connections: one for commands, a second for the file.',
           cite: [d959('2.2', 4), d959('4.1.1', 25), d959('4.1.2', 28), d959('4.1.3', 29), d959('4.1.3', 30), d959('4.1.1', 27)],
         },
         why: [
