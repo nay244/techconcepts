@@ -109,8 +109,8 @@ Tokens, measured from the agents' transcripts with `scripts/team/tokens.py` (gro
 | What is HTTP | 124,125 | 181,639 (95 of 102) and 178,098 (all pass) | 483,862 |
 | What is TCP | 116,001 | 190,877 (121 of 123) and 51,454 (re-check, all pass) | 358,332 |
 | Glossary: transport, web, packets, pilot | none | 128,836, then 100,651 and 51,338, then 59,871, then 45,830 | 386,526 |
-| The orchestrator, rules and pilot | | | about 210,000 |
-| **All of batches 0 and 1** | | | **about 1.44 million** |
+| The orchestrator, rules and pilot | | | about 280,000 |
+| **All of batches 0 and 1** | | | **about 1.51 million** |
 
 The estimate the owner saw was 1.1 to 1.7 million. The lessons cost less than the audit expected. The glossary was a cost the audit missed: a glossary group takes in the wording of the lesson terms it is tied to, so a reworded term makes the whole group due for a new check.
 
