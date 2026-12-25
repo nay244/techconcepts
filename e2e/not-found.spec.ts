@@ -754,7 +754,7 @@ test.describe('keyboard walks', () => {
     test(`52: the skip link is the first stop and "Go to Home" the next, its ring below the header, at ${size.width}`, async ({ page }) => {
       await visit(page, MISSING, size.width, size.height);
       await page.keyboard.press('Tab');
-      expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe('Skip to content');
+      expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe('Skip to the page');
       await page.keyboard.press('Enter');
       await transitionsDone(page);
       await page.keyboard.press('Tab');
