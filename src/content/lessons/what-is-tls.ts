@@ -461,6 +461,8 @@ export default defineLesson({
                 F2_9846,
                 rfc('rfc-9846', '4.7.3', true),
                 F3_9846,
+                rfc('rfc-9846', '9.1', true),
+                rfc('rfc-5116', '5.1', true),
               ],
             },
           ],
@@ -654,6 +656,8 @@ export default defineLesson({
               rfc('rfc-9846', '2.3', true),
               rfc('rfc-9112', '9.7', true),
               rfc('rfc-9001', '1'),
+              NIST_52_INTRO,
+              MS_TLS_TCP,
             ],
           },
           {
@@ -681,7 +685,7 @@ export default defineLesson({
             id: 'fact-used',
             label: 'Used by',
             value: 'HTTPS, secure email, VPNs and many other apps',
-            cite: [rfc('rfc-9325', '1'), rfc('rfc-9112', '9.7', true), rfc('rfc-8314', '1', true), NIST_77_SSLVPN, MS_SSTP],
+            cite: [rfc('rfc-9325', '1'), NIST_52_INTRO, rfc('rfc-9112', '9.7', true), rfc('rfc-8314', '1', true), NIST_77_SSLVPN, MS_SSTP],
           },
           {
             id: 'fact-sni',
