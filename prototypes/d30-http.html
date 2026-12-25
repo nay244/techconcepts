@@ -652,7 +652,9 @@ class Stage {
       (parent ? this.nodes[parent] : this.cv).append(d);
     }
     this.fit();
-    new ResizeObserver(() => { if (this.fit()) this.settle(this.shown); }).observe(el);
+    this.settle(0);   // something stands from the first paint, before the fonts are ready
+    // the parent is watched, not the picture: a phone picture has a greatest width, so it would not feel the page grow
+    new ResizeObserver(() => { if (this.fit()) this.refit(); }).observe(el.parentElement);
   }
   fit() {
     const tall = this.el.parentElement.clientWidth <= 640; if (this.lay && this.lay.tall === tall) return false;
@@ -717,7 +719,8 @@ function still(host) {
 
 // ---------------------------------------------------------------- the page
 if (onlyStill) { still($('still')); return; }
-const stage = new Stage($('stage')); let step = 1, all = false, paused = false, wait = 0;
+let step = 1, all = false, paused = false, wait = 0;
+const stage = new Stage($('stage')); stage.refit = () => { paused = false; if (all) $('play').textContent = 'Pause'; reach(step, true); };
 const steps = $('steps');
 STEPS.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.title = s.title; b.setAttribute('aria-label', `Step ${i + 1}: ${s.title}`); b.onclick = () => { halt(); reach(i + 1); }; steps.append(b); });
 function words(k) {
@@ -746,7 +749,8 @@ const asked = +q.get('step');
 window.d30 = { stage, seek: (k, t) => { stage.play(k); step = k; words(k); for (const a of stage.anims) { a.pause(); a.currentTime = Math.min(t, stage.total - 1); } return stage.total; } };
 words(1);
 document.fonts.ready.then(() => {
-  if (asked >= 1 && asked <= 5) q.has('t') ? d30.seek(asked, +q.get('t')) : reach(asked, true);   // &t=1200 stops step n at 1.2 s, for looking else { all = bare; reach(1); }
+  if (asked >= 1 && asked <= 5) q.has('t') ? d30.seek(asked, +q.get('t')) : reach(asked, true);   // &t=1200 stops step n at 1.2 s, for looking
+  else { all = bare; reach(1); }
 });
 })();
 </script>
