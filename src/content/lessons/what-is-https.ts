@@ -390,7 +390,7 @@ export default defineLesson({
                 ABSTRACT_10024,
                 rfc('rfc-10024', '2', true),
                 CF_PQC,
-                rfc('rfc-9849', '1'),
+                rfc('rfc-9849', '1', true),
                 rfc('rfc-6066', '3', true),
               ],
             },
@@ -758,7 +758,7 @@ export default defineLesson({
           {
             id: 'deep-3',
             text: 'A wrong name, an expired certificate or an unknown signer gives a warning.',
-            cite: [rfc('rfc-9110', '4.3.4', true), CHROME_RESOLVE],
+            cite: [rfc('rfc-9110', '4.3.4', true), rfc('rfc-5280', '6.1', true), EDGE_ICON, CHROME_RESOLVE],
           },
           {
             id: 'deep-4',
@@ -834,7 +834,7 @@ export default defineLesson({
             id: 'fact-rides',
             label: 'Rides on',
             value: 'TCP, which rides on IP (HTTP/3: QUIC, on UDP)',
-            cite: [rfc('rfc-9112', '9', true), rfc('rfc-9293', '2.2'), rfc('rfc-9114', '1', true), rfc('rfc-9000', '1')],
+            cite: [rfc('rfc-9112', '9', true), rfc('rfc-9293', '2.2'), rfc('rfc-9114', '1', true), rfc('rfc-9000', '1', true)],
           },
           {
             id: 'fact-tls',

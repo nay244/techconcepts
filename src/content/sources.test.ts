@@ -325,6 +325,8 @@ describe('the OSI Model lesson’s sources', () => {
       'rfc-4301', 'rfc-4303', 'rfc-7296', 'rfc-3948', 'cisco-what-is-vpn', 'cisco-wifi-security', 'paloalto-what-is-vpn', 'paloalto-vpn-tunnel', 'paloalto-ipsec', 'microsoft-windows-vpn', 'microsoft-azure-vpn-p2s', 'google-cloud-vpn',
       // The voice rewrite of What is HTTP.
       'rfc-9205',
+      // The voice rewrite of What is TLS/SSL.
+      'cloudflare-tls',
     ]);
     expect(SOURCES['microsoft-osi']!.publisher).not.toBe(SOURCES['cisco-ipip-decap']!.publisher);
   });

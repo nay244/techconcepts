@@ -76,6 +76,7 @@ const MS_APP_SERVICE_KX = vendor('microsoft-app-service-certificates', MS_APP_SE
 const PA_RTT = vendor('paloalto-tls-handshake', 'https://www.paloaltonetworks.com/cyberpedia/what-is-a-tls-handshake', 'TLS Handshake FAQs', 'A%20standard%20TLS%201.2%20handshake');
 const PA_MTLS = vendor('paloalto-tls-handshake', 'https://www.paloaltonetworks.com/cyberpedia/what-is-a-tls-handshake', 'TLS Handshake FAQs', 'also%20known%20as%20Mutual%20TLS');
 const PA_SSL_CERT = vendor('paloalto-tls-certificate', 'https://www.paloaltonetworks.com/cyberpedia/what-is-tls-certificate', 'TLS vs SSL Certificates', 'While%20the%20term');
+const CF_TLS_CERT = vendor('cloudflare-tls', 'https://www.cloudflare.com/learning/ssl/transport-layer-security-tls/', 'What is a TLS certificate?', 'the%20certificate%20is%20also%20known%20as');
 const CF_MTLS = vendor('cloudflare-client-certificates', 'https://developers.cloudflare.com/ssl/client-certificates/', 'Client certificates (mTLS)', 'Mutual%20TLS%20%28mTLS%29%20adds');
 
 const EDGE_SECURE = 'https://support.microsoft.com/en-us/edge/securely-browse-the-web-in-microsoft-edge';
@@ -576,7 +577,7 @@ export default defineLesson({
         terms: [
           { id: 'term-clienthello', idea: 'The browser’s opening message: what it supports', name: 'ClientHello', cite: [rfc('rfc-9846', '4.2.2', true), rfc('rfc-9846', '2', true)] },
           { id: 'term-serverhello', idea: 'The server’s choice, with its key share', name: 'ServerHello', cite: [rfc('rfc-9846', '2', true), rfc('rfc-9846', '4.2.3', true)] },
-          { id: 'term-suite', idea: 'A set of encryption methods', name: 'Cipher suite', cite: [B4_9846] },
+          { id: 'term-suite', idea: 'A set of encryption methods, such as TLS_AES_128_GCM_SHA256', name: 'Cipher suite', cite: [B4_9846] },
           { id: 'term-keyshare', idea: 'The public half of a key, sent across', name: 'Key share', cite: [rfc('rfc-9846', '4.3.8', true), rfc('rfc-9846', '7.4.2', true)] },
           { id: 'term-shared', idea: 'The same secret, made on both sides', name: 'Shared secret', cite: [rfc('rfc-7748', '6.1'), rfc('rfc-9846', '7.4.2', true), F1_9846] },
           { id: 'term-cert', idea: 'What proves a server’s identity: a name tied to a public key, signed by someone trusted', name: 'Certificate', cite: [rfc('rfc-5280', '3.1', true)] },
@@ -612,7 +613,7 @@ export default defineLesson({
             id: 'deep-2',
             text: 'TLS 1.0 followed in 1999, 1.2 in 2008, and 1.3 in 2018, which cut the handshake to one round trip and removed old, weak options such as RSA key exchange, CBC ciphers, RC4 and SHA-1.',
             cite: [
-              RFC8996_ABSTRACT,
+              rfcAt('rfc-8996', 'Abstract', 8996, 'abstract'),
               rfc('rfc-9325', '3.1.1'),
               rfc('rfc-9846', '12.2'),
               rfc('rfc-9325', '8.1'),
@@ -625,8 +626,8 @@ export default defineLesson({
           },
           {
             id: 'deep-3',
-            text: '“SSL certificate” is still the everyday name for a TLS certificate.',
-            cite: [PA_SSL_CERT, MS_APP_SERVICE_NAME],
+            text: '“SSL certificate” is still a common name for a TLS certificate.',
+            cite: [PA_SSL_CERT, CF_TLS_CERT, MS_APP_SERVICE_NAME],
           },
           {
             id: 'deep-4',

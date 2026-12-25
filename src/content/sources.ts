@@ -3460,6 +3460,14 @@ export const SOURCES: SourceRegistry = defineSources([
     url: 'https://www.rfc-editor.org/rfc/rfc9205.html',
     anchor: 'https://www.rfc-editor.org/rfc/rfc9205.html#section-{n}',
   },
+  {
+    id: 'cloudflare-tls',
+    kind: 'vendor',
+    short: 'Cloudflare TLS',
+    title: 'What is Transport Layer Security (TLS)?',
+    publisher: 'Cloudflare',
+    url: 'https://www.cloudflare.com/learning/ssl/transport-layer-security-tls/',
+  },
 ]);
 
 /**
