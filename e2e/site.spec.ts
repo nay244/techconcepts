@@ -312,7 +312,7 @@ test.describe('desktop', () => {
       }
       await expect(page.locator('main .cs-tab').first()).toHaveText('Start here');
       await expect(internet.locator('.upnext__t')).toHaveText('HTTP');
-      await expect(internet.locator('.upnext__s')).toHaveText('Asking for web pages');
+      await expect(internet.locator('.upnext__s')).toHaveText('Requesting web pages');
       // Nothing on the page offers to go on from somewhere.
       await expect(page.getByRole('link', { name: /continue|resume/i })).toHaveCount(0);
       await expect(page.locator('main')).not.toContainText(/Last opened|Up next|%/);

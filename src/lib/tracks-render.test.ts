@@ -166,7 +166,7 @@ describe('the words: every text in main is the list written from §9', () => {
       'Lesson',
       '01',
       'HTTP',
-      'Asking for web pages',
+      'Requesting web pages',
       'Start',
       'See the whole track',
       'Then go deeper',

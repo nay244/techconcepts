@@ -245,8 +245,8 @@ export default defineGlossaryGroup({
         },
         {
           id: 'padlock-2',
-          text: 'It means the connection uses HTTPS and the site’s certificate is valid, so what is sent can’t be intercepted.',
-          cite: [EDGE_ICON, CF_MIXED, EDGE_HTTP],
+          text: 'It means the connection uses HTTPS and the site’s certificate is valid, so others can’t read what is sent.',
+          cite: [EDGE_ICON, CF_MIXED, EDGE_HTTP, CHROME_SYMBOLS],
         },
         {
           id: 'padlock-3',

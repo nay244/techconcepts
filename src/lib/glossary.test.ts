@@ -2,11 +2,11 @@ import { describe, expect, test } from 'vitest';
 import { GLOSSARY, GLOSSARY_GROUPS } from '../content/glossary';
 import { makeGroup, statement } from '../content/glossary-fixtures';
 import { partsOf, type GlossaryGroupInput } from '../content/glossary-group';
-import { parseReport } from '../content/factcheck/report';
+import { parseRecheck } from '../content/factcheck/report';
 import { glossaryCheckedOn } from '../content/registry';
 import { cite } from '../content/sources';
 import { tracks } from '../content/tracks';
-import pilotReport from '../../docs/fact-checks/glossary/pilot.md?raw';
+import pilotRecheck from '../../docs/fact-checks/glossary/pilot.recheck.md?raw';
 import { FIXTURE_SOURCES, liftedFixture, makeLesson } from '../content/test-fixtures';
 import { definitionsFor, glossaryData, stampLine, type Definition, type GlossaryInput, type GlossaryLesson } from './glossary';
 import { siteGlossary } from './glossary-site';
@@ -355,8 +355,8 @@ describe('the real glossary', () => {
     const ties = GLOSSARY.flatMap((e) => partsOf(e).flatMap((p) => p.lessons.map((t) => `${t.lesson}/${t.term}`)));
     expect(Object.keys(d.lessonMap).sort()).toEqual([...new Set(ties)].sort());
   });
-  test('the pilot’s check date is its report’s own; the stamp’s date is the latest of the groups’; an unknown group has none', () => {
-    expect(glossaryCheckedOn('pilot')).toBe(parseReport(pilotReport).header!.checked);
+  test('the pilot’s check date is its re-check’s own; the stamp’s date is the latest of the groups’; an unknown group has none', () => {
+    expect(glossaryCheckedOn('pilot')).toBe(parseRecheck(pilotRecheck).header!.checked);
     expect(d.stamp!.date).toBe(GLOSSARY_GROUPS.map((g) => glossaryCheckedOn(g.id)!).sort().at(-1));
     expect(glossaryCheckedOn('no-such-group')).toBeNull();
   });
