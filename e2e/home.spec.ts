@@ -98,6 +98,9 @@ test.describe('1. no sideways scroll', () => {
         return [...document.querySelectorAll('.rows .name, .flow .name')].map((n) => n.getClientRects().length);
       });
       expect(names).toEqual(names.map(() => 1));
+      // The ways clip what sticks out of them, so the page's own width cannot say: each row is measured.
+      const out = await page.evaluate(() => [...document.querySelectorAll('.rows a, .flow a')].map((a) => a.getBoundingClientRect()).filter((r) => r.left < -1 || r.right > innerWidth + 1).length);
+      expect(out, 'rows outside the window').toBe(0);
       expect((await pageOverflow(page)).sideways).toBe(0);
     });
   }
@@ -429,8 +432,8 @@ test.describe('6. the live region and what a screen reader gets', () => {
     expect(first[0]).toContain(headings[0]);
     expect(first[1]).toContain(headings[1]);
     expect(new Set(first).size).toBe(first.length);
-    await playLabel(page).click();
     const quiet = (await said()).length;
+    await playLabel(page).click();
     await size(page, 1100, 900);
     await run(page, 1000);
     await page.locator('#theme-toggle').click();
