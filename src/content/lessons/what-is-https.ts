@@ -5,14 +5,12 @@ import { cite } from '../sources';
 
 /**
  * HTTPS, lesson 2 of How the Internet Works’ 14. The browser opens https://techconcepts.app as HTTP opens a page, with
- * one more job before it asks: after the lookup and the TCP handshake, a TLS handshake seals the line and checks the
- * site’s certificate. The page comes back sealed, the padlock comes on, and the server hands over a session ticket.
+ * one more job before it asks: after the lookup and the TCP handshake, a TLS handshake sets up encryption and checks
+ * the site’s certificate. The page comes back encrypted, the padlock comes on, and the server sends a session ticket.
  *
- * The words are the approved mockup's (internet-v2.html, from FIGS/protocols-core.mjs), changed only where a source
- * does not state them. techconcepts.app, the addresses, the ports 50812 and 51210, the timings and the request and
+ * The words follow docs/voice.md. techconcepts.app, the addresses, the ports 50812 and 51210, the timings and the request and
  * file sizes are example data (RFC 5737 and RFC 1918 addresses, ephemeral ports, made-up numbers): no source states
- * them. The postcard and the locked box, and the three greetings of the TCP handshake, are analogies and cite nothing.
- */
+ * them. */
 
 // ---------------------------------------------------------------- citations
 
@@ -128,24 +126,24 @@ const msgOf =
 export default defineLesson({
   slug: 'what-is-https',
   title: 'HTTPS',
-  subtitle: 'Web pages, sealed',
+  subtitle: 'Encrypted web pages',
   level: 'beginner',
   certTags: [],
   summary:
-    'HTTPS is HTTP inside a sealed envelope. The asking and answering are the same, but nobody between you and the site can read or change them, and you can check that the site is really the one you meant.',
+    'HTTPS is HTTP over an encrypted connection. The requests and responses are the same, but nobody between you and the site can read them or change them unnoticed, and your browser checks that the site really is the one you asked for.',
   figure: 'net-map',
-  backing: { traces: ['term-https', 'lead-1', 'lead-2', 'why-1', 'why-2', 'term-encrypted', 'term-cert', 'fact-used'] },
+  backing: { traces: ['term-https', 'lead-1', 'lead-2', 'why-1', 'why-2', 'term-encrypted', 'term-cert', 'term-handshake', 'fact-used'] },
   units: [
     {
       id: 'https',
       name: 'HTTPS',
       fullName: 'HTTP Secure',
-      purpose: 'Web pages, sealed',
+      purpose: 'Encrypted web pages',
       group: 'security',
       osi: { layers: [7], cite: [MS_L7, CF_L7] },
       backing: { traces: ['term-https', 'lead-1', 'lead-2', 'fact-used'] },
       scene: {
-        title: 'The same asking and answering, sealed on the way',
+        title: 'Your browser requests a page over HTTPS',
         views: ['network', 'sequence'],
         layers: ['https:web'],
         labels: { laptop: 'Wants techconcepts.app', url: 'techconcepts.app' },
@@ -160,11 +158,11 @@ export default defineLesson({
         backing: { traces: ['lead-2', 'term-https', 'term-encrypted', 'fact-watch', 'fact-dns', 'fact-inside'] },
       },
       overview: {
-        hook: 'HTTPS is HTTP inside a sealed envelope. The asking and answering are the same, but nobody between you and the site can read or change them, and you can check that the site is really the one you meant.',
-        hookBacking: { traces: ['term-https', 'lead-1', 'lead-2', 'why-1', 'why-2', 'term-encrypted', 'term-cert'] },
+        hook: 'HTTPS is HTTP over an encrypted connection. The requests and responses are the same, but nobody between you and the site can read them or change them unnoticed, and your browser checks that the site really is the one you asked for.',
+        hookBacking: { traces: ['term-https', 'lead-1', 'lead-2', 'why-1', 'why-2', 'term-encrypted', 'term-cert', 'term-handshake'] },
         description:
-          'Think of a postcard and a locked box. With plain HTTP, every router on the way could read your postcard, and even rewrite it. With HTTPS, your browser and the site first agree on a lock only the two of them can open, then everything goes in the box. Here your browser opens techconcepts.app.',
-        backing: { analogy: true },
+          'With plain HTTP, anyone on the path, such as someone on the same café Wi-Fi, your provider or a router on the way, could read your passwords or change the page. HTTPS prevents both. Before the browser requests a page, it sets up encryption with the site, and the site proves its name with a certificate. Someone watching can still see which site you visit, but not what you read or type. Here your browser opens techconcepts.app.',
+        backing: { traces: ['why-1', 'why-2', 'lead-1', 'lead-2', 'term-cert', 'term-handshake', 'term-encrypted', 'fact-watch'] },
         facts: [
           { label: 'Used for', value: 'web pages, and apps that talk to servers', backing: { traces: ['fact-used', 'lead-1'] } },
           { label: 'Port', value: 'TCP 443', backing: { traces: ['fact-port', 'fact-rides'] } },
@@ -178,9 +176,9 @@ export default defineLesson({
         {
           id: 'client-request',
           title: 'Client Request',
-          sub: 'Ask for https://',
+          sub: 'Type an https address',
           narrative:
-            'You type **https://techconcepts.app** and press Enter. The s means secure: the browser will only talk to this site through a sealed line. Before it asks for any page it has three jobs: find the server’s number, open a line to it, and seal that line. Nothing has been sent yet.',
+            'You type **https://techconcepts.app** and press Enter. The s means secure: the browser will only talk to this site over an encrypted connection. Before it requests a page, the browser has to find the server’s IP address, open a connection and encrypt it. Nothing has been sent yet.',
           deep: [
             {
               text: 'Some browsers upgrade http:// to https:// when they can, by default or as a setting. Many sites also send an HSTS header, which tells the browser to always use HTTPS for them, so a link to http:// is upgraded before anything is sent. The scheme https means port 443 unless the URL names another. Sites on the browser’s HSTS preload list are never contacted over plain HTTP at all.',
@@ -201,7 +199,7 @@ export default defineLesson({
             { label: 'URL', value: 'https://techconcepts.app/', backing: { example: true } },
             { label: 'Scheme', value: 'https, so TCP port 443', backing: { traces: ['term-https', 'fact-port', 'fact-rides'] } },
             { label: 'Before the page', value: 'DNS, then TCP, then TLS', backing: { traces: ['pattern', 'fact-dns', 'fact-tcp', 'fact-tls'] } },
-            { label: 'HSTS', value: '“always use HTTPS for me”', backing: { traces: ['deep-4'] } },
+            { label: 'HSTS', value: 'never use plain HTTP for this site', backing: { traces: ['deep-4'] } },
           ],
           status: 'Preparing a secure request',
           idle: 'Nothing on the network yet. The browser is still getting ready.',
@@ -211,9 +209,9 @@ export default defineLesson({
         {
           id: 'dns-resolution',
           title: 'DNS Resolution',
-          sub: 'The lookup isn’t secret',
+          sub: 'This lookup is not encrypted',
           narrative:
-            'First the number, the same way as for any site: the laptop asks the **DNS resolver** where techconcepts.app is. Notice that this question isn’t sealed. Anyone watching the network can see which name you looked up, though not what you do there. HTTPS protects your conversation with the site, not the lookup before it.',
+            'First the browser needs the server’s **IP address**, the address a message is sent to. The laptop asks the **DNS resolver** for it, the same way as for any site. This question isn’t encrypted, so anyone watching the network can see which name you looked up, though not what you do on the site. HTTPS protects your connection with the site, not the lookup before it.',
           deep: [
             {
               text: 'Normal DNS travels as plain UDP on port 53. Encrypted DNS hides the lookup too: DNS over HTTPS (DoH, port 443) or DNS over TLS (DoT, port 853), which many browsers and phones can switch on. The DNS lesson shows how the resolver finds the answer.',
@@ -231,7 +229,7 @@ export default defineLesson({
           facts: [
             { label: 'Asks', value: 'the DNS resolver, 192.0.2.53', backing: { example: true } },
             { label: 'Answer', value: '198.51.100.7', backing: { example: true } },
-            { label: 'Sealed?', value: 'no: plain DNS on UDP 53', backing: { traces: ['fact-dns', 'fact-dns-plain'] } },
+            { label: 'Encrypted?', value: 'no: plain DNS on UDP 53', backing: { traces: ['fact-dns', 'fact-dns-plain'] } },
             { label: 'To hide it', value: 'DoH or DoT', backing: { traces: ['fact-dns-plain'] } },
           ],
           events: [
@@ -249,7 +247,7 @@ export default defineLesson({
               src: LAPTOP_DNS,
               dst: '192.0.2.53:53',
               size: '—',
-              sum: 'What’s the number for techconcepts.app?',
+              sum: 'Asks for the IP address of techconcepts.app.',
               info: 'DNS query: A record for techconcepts.app',
               st: 'Looking up the name',
             }),
@@ -267,21 +265,21 @@ export default defineLesson({
               src: '192.0.2.53:53',
               dst: LAPTOP_DNS,
               size: '—',
-              sum: 'techconcepts.app is 198.51.100.7.',
+              sum: 'Answers that techconcepts.app is at 198.51.100.7.',
               info: 'DNS response: techconcepts.app is 198.51.100.7',
               st: 'Found 198.51.100.7',
               known: true,
-              rows: [{ key: 'dns', cells: ['DNS lookup', 'the name techconcepts.app, and its number'] }],
+              rows: [{ key: 'dns', cells: ['DNS lookup', 'the name techconcepts.app and its IP address'] }],
             }),
           ],
-          backing: { traces: ['fact-dns', 'fact-dns-plain', 'term-encrypted', 'lead-1', 'pattern'] },
+          backing: { traces: ['fact-dns', 'fact-dns-plain', 'term-encrypted', 'lead-1', 'lead-2', 'pattern'] },
         },
         {
           id: 'tcp-connection',
           title: 'TCP Connection',
-          sub: 'Connect on port 443',
+          sub: 'Open a connection on port 443',
           narrative:
-            'Next comes the TCP handshake, exactly as for plain HTTP: hello, hello back, OK. The only difference is the door it knocks on. HTTPS uses **port 443** instead of 80, so the server knows to expect a sealed conversation. The line is open now, but it isn’t sealed yet.',
+            'HTTP travels over **TCP**, so the browser first opens a **connection**, an agreed two-way path for data between two computers. As with plain HTTP, three short messages, SYN, SYN-ACK and ACK, known as the **TCP handshake**, set it up. The difference is the port, the number that says which program a message is for. HTTPS uses **port 443** instead of 80, so the server knows to expect encryption. The connection is open now, but it isn’t encrypted yet.',
           deep: [
             {
               text: 'A watcher sees the handshake and both addresses and ports, 192.168.1.100:50812 to 198.51.100.7:443, and port 443 is the port reserved for HTTPS. HTTP/3 skips TCP and runs over QUIC on UDP port 443, with the TLS handshake built into QUIC’s own.',
@@ -305,7 +303,7 @@ export default defineLesson({
             { label: 'From', value: '192.168.1.100, port 50812', backing: { example: true } },
             { label: 'To', value: '198.51.100.7, port 443', backing: { traces: ['fact-port'] } },
             { label: 'Messages', value: 'SYN, SYN-ACK, ACK', backing: { traces: ['fact-tcp'] } },
-            { label: 'Sealed?', value: 'not yet', backing: { traces: ['fact-tls', 'fact-is'] } },
+            { label: 'Encrypted?', value: 'not yet', backing: { traces: ['fact-tls', 'fact-is'] } },
           ],
           events: [
             ...msgOf(
@@ -324,7 +322,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: WEB,
               size: '—',
-              sum: 'Hello, can we talk?',
+              sum: 'Asks to open a connection.',
               info: 'SYN',
             }),
             ...msgOf(
@@ -343,7 +341,7 @@ export default defineLesson({
               src: WEB,
               dst: LAPTOP,
               size: '—',
-              sum: 'Yes, I hear you.',
+              sum: 'Accepts the connection.',
               info: 'SYN-ACK',
             }),
             ...msgOf(
@@ -365,9 +363,9 @@ export default defineLesson({
               src: LAPTOP,
               dst: WEB,
               size: '—',
-              sum: 'Connected.',
+              sum: 'Confirms. The connection is open.',
               info: 'ACK',
-              st: 'Connected, not sealed',
+              st: 'Connected, not encrypted',
               known: true,
               conn: ['open', 'laptop>web'],
               rows: [{ key: 'tcp', cells: ['TCP connection', 'both addresses, and port 443'] }],
@@ -378,12 +376,12 @@ export default defineLesson({
         {
           id: 'tls-handshake',
           title: 'TLS Handshake',
-          sub: 'Agree on keys, check the ID',
+          sub: 'Set up encryption and check the certificate',
           narrative:
-            'Now the two sides seal the line, in a quick exchange called the **TLS handshake**. The browser says hello and offers the kinds of lock it can use. The server picks one and sends its **certificate**, an ID card signed by an organisation browsers trust, and the browser checks that it really says techconcepts.app. Meanwhile both sides do some clever maths that gives each of them the same secret key, without the key ever crossing the network. From here on, everything is **encrypted**.',
+            'So that only they can read what follows, the two sides set up encryption with the **TLS handshake**: the first messages, which agree on the keys and check the certificate. The browser offers the encryption methods it can use. The server picks one and sends its **certificate**, which proves who it is and is signed by an organisation browsers trust. The browser checks that it names techconcepts.app. Each side also sends the public half of a new key and keeps the other half. Both work out the same **shared secret**, which never crosses the network. From here on, everything is **encrypted**.',
           deep: [
             {
-              text: 'This is TLS 1.3. The ClientHello carries a key share; the ServerHello, certificate, CertificateVerify and Finished come back in one flight; the client’s Finished completes it. Sealing costs one round trip. The key exchange is usually X25519, which browsers now pair with ML-KEM, a post-quantum method. The ClientHello names the site in plain text (SNI), so a watcher sees the name; Encrypted Client Hello (ECH) can hide it. The TLS/SSL lesson takes the handshake one message at a time.',
+              text: 'This is TLS 1.3. The ClientHello carries a key share; the ServerHello, certificate, CertificateVerify and Finished come back in one flight; the client’s Finished completes it. The handshake costs one round trip. The key exchange is usually X25519, which browsers now pair with ML-KEM, a post-quantum method. The ClientHello names the site in plain text (SNI), so a watcher sees the name; Encrypted Client Hello (ECH) can hide it. The TLS/SSL lesson takes the handshake one message at a time.',
               cite: [
                 ABSTRACT_9846,
                 rfc('rfc-9846', '2', true),
@@ -419,10 +417,10 @@ export default defineLesson({
               src: LAPTOP,
               dst: WEB,
               size: '—',
-              sum: 'Hello. I’d like a sealed line to techconcepts.app. Here are the locks I can use.',
+              sum: 'Asks for an encrypted connection to techconcepts.app and offers its encryption methods.',
               info: 'TLS ClientHello, TLS 1.3, SNI techconcepts.app',
-              st: 'Sealing the line',
-              rows: [{ key: 'hello', cells: ['TLS hello', 'the name techconcepts.app'] }],
+              st: 'Setting up encryption',
+              rows: [{ key: 'hello', cells: ['ClientHello', 'the name techconcepts.app'] }],
             }),
             ...msgOf(
               'fact-tls',
@@ -440,7 +438,7 @@ export default defineLesson({
               src: WEB,
               dst: LAPTOP,
               size: '—',
-              sum: 'Let’s use this lock. Here’s my ID, a certificate signed by an authority you trust.',
+              sum: 'Picks an encryption method and sends a certificate signed by a trusted certificate authority.',
               info: 'TLS ServerHello, Certificate, CertificateVerify, Finished',
             }),
             ...msgOf(
@@ -461,25 +459,25 @@ export default defineLesson({
               src: LAPTOP,
               dst: WEB,
               size: '—',
-              sum: 'Your ID checks out. Done: we’re sealed.',
+              sum: 'Checks the certificate and ends the handshake.',
               info: 'TLS Finished (encrypted)',
-              st: 'Sealed',
+              st: 'Encrypted',
               known: true,
               conn: ['seal', 'laptop>web'],
-              rows: [{ key: 'keys', cells: ['The keys', 'nothing: they never crossed'] }],
+              rows: [{ key: 'keys', cells: ['The keys', 'nothing: the shared secret never crossed'] }],
             }),
           ],
-          backing: { traces: ['term-handshake', 'fact-tls', 'term-cert', 'term-ca', 'why-2', 'term-key', 'term-encrypted', 'pattern'] },
+          backing: { traces: ['term-handshake', 'fact-tls', 'fact-kx', 'term-cert', 'term-ca', 'why-2', 'term-key', 'term-encrypted', 'pattern'] },
         },
         {
           id: 'encrypted-http-exchange',
           title: 'Encrypted HTTP Exchange',
-          sub: 'HTTP inside the seal',
+          sub: 'Request the page over the encrypted connection',
           narrative:
-            'Now the browser asks for the page in the same plain-text HTTP/1.1 as before: **GET /**, and back comes **200 OK** with the HTML. But each message is locked before it leaves and unlocked when it arrives. Look at the tags on the map. To anyone in between, both are just **encrypted** data, a jumble of bytes of about the right size. They can’t read the page, and if they changed it, the change would be caught.',
+            'Now the browser requests the page. The request and response are the same plain-text HTTP/1.1 as before, **GET /** and then **200 OK** with the HTML, but each is encrypted before it leaves and decrypted when it arrives. Look at the tags on the map. To anyone in between, both are just **encrypted** data of about the right size. They can’t read the page, and if they changed it, the change would be caught.',
           deep: [
             {
-              text: 'Each TLS record carries the encrypted HTTP, sealed with a check that catches any change (AES-GCM or ChaCha20-Poly1305). A record altered on the way fails the check, and the connection is dropped. A watcher still sees the sizes and timing of records, and the addresses. The path (such as /account), cookies and passwords are all inside the seal.',
+              text: 'Each TLS record carries the encrypted HTTP, with a check that catches any change (AES-GCM or ChaCha20-Poly1305). A record altered on the way fails the check, and the connection is dropped. A watcher still sees the sizes and timing of records, and the addresses. The path (such as /account), cookies and passwords are all encrypted.',
               cite: [
                 rfc('rfc-9846', '5.2', true),
                 rfc('rfc-9846', '9.1', true),
@@ -515,7 +513,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: WEB,
               size: '437 B',
-              sum: 'Inside the seal: GET /, please send the front page.',
+              sum: 'Requests the page at /, encrypted.',
               info: 'TLS application data (GET / inside)',
               st: 'Waiting for the page',
               known: true,
@@ -542,7 +540,7 @@ export default defineLesson({
               src: WEB,
               dst: LAPTOP,
               size: '18 KB',
-              sum: 'Inside the seal: 200 OK, and the page.',
+              sum: 'Answers 200 OK and sends the page, encrypted.',
               info: 'TLS application data (200 OK, text/html inside)',
               st: 'Reading the page',
               known: true,
@@ -554,9 +552,9 @@ export default defineLesson({
         {
           id: 'secure-session',
           title: 'Secure Session',
-          sub: 'The padlock',
+          sub: 'What the padlock tells you',
           narrative:
-            'The rest of the page comes in over the same sealed line, and many browsers show a small **padlock** by the address. It means two things: the line is encrypted, and the site proved it is techconcepts.app. It doesn’t mean the site is honest, only that you’re really talking to it, and privately. Last, the server hands over a **session ticket**, so a later visit can skip the certificate part of the handshake.',
+            'The rest of the page comes in over the same encrypted connection, and many browsers show a small **padlock** by the address. It means two things: the connection is encrypted, and the site proved it is techconcepts.app. It doesn’t mean the site is honest, only that you’re really talking to it, and privately. Last, the server sends a **session ticket**, so a later visit can skip the certificate part of the handshake.',
           deep: [
             {
               text: 'The padlock appears only when the certificate is valid, in date and issued for this name, and the whole page came over TLS. Scam sites can have valid certificates too: the padlock proves who you’re talking to, not that they’re trustworthy. Resuming with a ticket (a pre-shared key) skips the certificate, and can even send the first request in the first flight (0-RTT).',
@@ -596,7 +594,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: WEB,
               size: '420 B',
-              sum: 'Inside the seal: GET /style.css.',
+              sum: 'Requests the stylesheet, /style.css, encrypted.',
               info: 'TLS application data (GET /style.css inside)',
             }),
             ...msgOf(
@@ -619,13 +617,13 @@ export default defineLesson({
               src: WEB,
               dst: LAPTOP,
               size: '6 KB',
-              sum: 'Inside the seal: 200 OK, and the stylesheet.',
+              sum: 'Answers 200 OK and sends the stylesheet, encrypted.',
               info: 'TLS application data (200 OK, text/css inside)',
               st: 'Secure. Page loaded',
               done: true,
               page: 'text',
               hold: { lock: true },
-              rows: [{ key: 'page', cells: ['The page itself', 'nothing: it’s sealed'] }],
+              rows: [{ key: 'page', cells: ['The page itself', 'nothing: it’s encrypted'] }],
             }),
             ...msgOf(
               'fact-ticket',
@@ -645,7 +643,7 @@ export default defineLesson({
               src: WEB,
               dst: LAPTOP,
               size: '—',
-              sum: 'Here’s a ticket. Show it next time and we can skip the certificate.',
+              sum: 'Sends a ticket. With it, a later visit can skip the certificate.',
               info: 'TLS NewSessionTicket (encrypted)',
             }),
           ],
@@ -658,55 +656,55 @@ export default defineLesson({
         lead: [
           {
             id: 'lead-1',
-            text: 'HTTPS is HTTP with one extra job before the asking: seal the line.',
+            text: 'HTTPS is HTTP with one step added before the browser requests a page: it sets up encryption with the site.',
             cite: [rfc('rfc-9112', '9.7', true), rfc('rfc-9110', '4.2.2', true)],
           },
           {
             id: 'lead-2',
-            text: 'After that the conversation is the same, but only the two ends can read it.',
+            text: 'After that the requests and responses are the same, but only the two ends can read them, and nobody in between can change them unnoticed.',
             cite: [rfc('rfc-9846', '1', true), rfc('rfc-9112', '9.7', true)],
           },
         ],
         terms: [
           {
             id: 'term-https',
-            idea: 'HTTP inside a sealed line',
+            idea: 'HTTP over an encrypted connection',
             name: 'HTTPS (HTTP Secure)',
             cite: [rfc('rfc-9112', '9.7', true), rfc('rfc-9110', '4.2.2', true), rfc('rfc-9110', '4.2', true), EDGE_HTTP],
           },
           {
             id: 'term-port',
-            idea: 'The door for sealed web traffic',
+            idea: 'The port for encrypted web traffic; a port is the number that says which program a message is for',
             name: 'Port 443',
-            cite: [rfc('rfc-9110', '4.2.2', true), IANA_PORTS],
+            cite: [rfc('rfc-9110', '4.2.2', true), IANA_PORTS, rfc('rfc-9293', '2.2', true)],
           },
           {
             id: 'term-handshake',
-            idea: 'Agreeing on the lock and checking the ID',
+            idea: 'The first messages, which agree on the keys and check the certificate',
             name: 'TLS handshake',
             cite: [rfc('rfc-9846', '1', true)],
           },
           {
             id: 'term-cert',
-            idea: 'The site’s ID card, signed by someone trusted',
+            idea: 'What a site uses to prove who it is, signed by an organisation browsers trust',
             name: 'Certificate',
             cite: [rfc('rfc-5280', '3.1', true)],
           },
           {
             id: 'term-ca',
-            idea: 'Who signs the ID cards',
+            idea: 'The organisation that signs certificates',
             name: 'Certificate authority (CA)',
-            cite: [rfc('rfc-5280', '3'), C2_9846],
+            cite: [rfc('rfc-5280', '3'), rfc('rfc-5280', '3.1', true), C2_9846],
           },
           {
             id: 'term-key',
-            idea: 'The same secret, made on both sides',
+            idea: 'The same secret, worked out on both sides and never sent',
             name: 'Shared key',
-            cite: [rfc('rfc-7748', '6.1'), F1_9846],
+            cite: [rfc('rfc-7748', '6.1', true), F1_9846],
           },
           {
             id: 'term-encrypted',
-            idea: 'Scrambled so only the two ends can read it',
+            idea: 'Readable only by the two ends',
             name: 'Encrypted',
             cite: [rfc('rfc-9846', '1', true)],
           },
@@ -718,7 +716,7 @@ export default defineLesson({
           },
           {
             id: 'term-padlock',
-            idea: 'The sign that the line is sealed and the name checked out',
+            idea: 'The sign that the connection is encrypted and the name checked out',
             name: 'Padlock',
             cite: [EDGE_ICON, CF_MIXED, EDGE_HTTP],
           },
@@ -726,18 +724,18 @@ export default defineLesson({
         pattern: {
           id: 'pattern',
           names: ['DNS Resolution', 'TCP Connection', 'TLS Handshake', 'Encrypted HTTP'],
-          note: 'Plain HTTP plus the TLS handshake. Everything after the handshake is sealed.',
+          note: 'Plain HTTP plus the TLS handshake. Everything after the handshake is encrypted.',
           cite: [rfc('rfc-9110', '4.3.3', true), rfc('rfc-9112', '9.7', true), rfc('rfc-9846', '2', true)],
         },
         why: [
           {
             id: 'why-1',
-            text: 'Without HTTPS, anyone on the path, café Wi-Fi, a provider, a router on the way, could read your passwords or quietly change the page.',
+            text: 'Without HTTPS, anyone on the path, such as someone on the same café Wi-Fi, your provider or a router on the way, could read your passwords or change the page.',
             cite: [CHROME_SYMBOLS, EDGE_HTTP, rfc('rfc-9110', '4.3.2')],
           },
           {
             id: 'why-2',
-            text: 'HTTPS stops both, and the certificate stops someone pretending to be the site.',
+            text: 'HTTPS prevents both, and your browser checks the site’s certificate, which stops someone pretending to be the site.',
             cite: [rfc('rfc-9846', '1', true), rfc('rfc-9110', '4.3.4', true)],
           },
           {
@@ -750,7 +748,7 @@ export default defineLesson({
           {
             id: 'deep-1',
             text: 'Certificates are checked along a chain: the site’s certificate is signed by an intermediate, which is signed by a root certificate the browser or system already trusts.',
-            cite: [rfc('rfc-5280', '3.2'), rfc('rfc-5280', '6.1'), CHROME_RESOLVE],
+            cite: [rfc('rfc-5280', '3.2', true), rfc('rfc-5280', '6.1'), CHROME_RESOLVE],
           },
           {
             id: 'deep-2',
@@ -759,7 +757,7 @@ export default defineLesson({
           },
           {
             id: 'deep-3',
-            text: 'A wrong name, an expired certificate or an unknown signer gives a full-page warning.',
+            text: 'A wrong name, an expired certificate or an unknown signer gives a warning.',
             cite: [rfc('rfc-9110', '4.3.4', true), CHROME_RESOLVE],
           },
           {
@@ -809,7 +807,7 @@ export default defineLesson({
           {
             id: 'fact-dns',
             label: 'DNS resolution',
-            value: 'a resolver turns a name into an IP address, which can take from milliseconds to seconds; UDP to port 53 is the recommended way to send a query, such as one for an A record',
+            value: 'a resolver turns a name into an IP address (the address a message is sent to), which can take from milliseconds to seconds; UDP to port 53 is the recommended way to send a query, such as one for an A record',
             cite: [
               rfc('rfc-1034', '5.2.1', true),
               rfc('rfc-1035', '3.2.2', true),
@@ -817,6 +815,7 @@ export default defineLesson({
               rfc('rfc-9499', '6'),
               rfc('rfc-9110', '4.3.2'),
               rfc('rfc-1034', '5.1', true),
+              rfc('rfc-791', '2.3', true),
             ],
           },
           {
@@ -828,8 +827,8 @@ export default defineLesson({
           {
             id: 'fact-tcp',
             label: 'TCP connection',
-            value: 'opened by a handshake of three messages (SYN, SYN-ACK, ACK); HTTP/1.1 keeps it open for more requests by default',
-            cite: [rfc('rfc-9293', '3.5', true), rfc('rfc-9112', '9.3', true)],
+            value: 'an agreed two-way path for data between two computers, opened by three short messages, SYN, SYN-ACK and ACK, known as the TCP handshake; HTTP/1.1 keeps it open for more requests by default',
+            cite: [rfc('rfc-9293', '2.2', true), rfc('rfc-9293', '3.5', true), rfc('rfc-9293', '4', true), rfc('rfc-9112', '9.3', true)],
           },
           {
             id: 'fact-rides',
@@ -841,11 +840,12 @@ export default defineLesson({
             id: 'fact-tls',
             label: 'TLS 1.3 handshake',
             value:
-              'runs on the TCP connection: the ClientHello offers locks (cipher suites) and a key share; the server answers with ServerHello, its certificate, CertificateVerify and Finished; the client’s Finished ends it; it costs one round trip, and everything after the key exchange is encrypted',
+              'runs on the TCP connection: the ClientHello offers cipher suites (sets of encryption methods) and a key share; the server picks a suite and answers with ServerHello, its certificate, CertificateVerify and Finished; the client’s Finished ends it; it costs one round trip, and everything after the key exchange is encrypted',
             cite: [
               ABSTRACT_9846,
               rfc('rfc-9846', '2', true),
               rfc('rfc-9846', '4.2.1', true),
+              rfc('rfc-9846', '4.2.3', true),
               rfc('rfc-9846', '2.3', true),
               rfc('rfc-9112', '9.7', true),
               rfc('rfc-9001', '1'),
@@ -854,12 +854,12 @@ export default defineLesson({
           {
             id: 'fact-kx',
             label: 'Key exchange',
-            value: 'usually X25519, which browsers now pair with ML-KEM, a post-quantum method',
-            cite: [ABSTRACT_10024, rfc('rfc-10024', '2', true), CF_PQC],
+            value: 'each side sends the public half of a new key and keeps the other half, and both work out the same shared secret, which never crosses the network; usually X25519, which browsers now pair with ML-KEM, a post-quantum method',
+            cite: [ABSTRACT_10024, rfc('rfc-10024', '2', true), CF_PQC, rfc('rfc-7748', '6.1', true)],
           },
           {
             id: 'fact-inside',
-            label: 'Inside the seal',
+            label: 'What is encrypted',
             value: 'the same HTTP as before (in HTTP/1.1, plain text), such as GET / HTTP/1.1 and a 200 OK reply',
             cite: [rfc('rfc-9112', '9.7', true), rfc('rfc-9112', '3', true), rfc('rfc-9110', '15.3.1', true), ...PLAIN_TEXT],
           },
@@ -922,18 +922,18 @@ export default defineLesson({
           options: [
             {
               text: 'Everything, including your password.',
-              feedback: 'Not quite. That would be true of plain HTTP. With HTTPS, the page and your password are sealed.',
+              feedback: 'Not quite. That would be true of plain HTTP. With HTTPS, the page and your password are encrypted.',
               cite: [rfc('rfc-9112', '9.7', true), rfc('rfc-9110', '4.2.2', true), CHROME_SYMBOLS, EDGE_HTTP],
             },
             {
               text: 'Which site you went to, but not what you read or typed.',
-              feedback: 'Right. The addresses and the name show; what’s inside the seal doesn’t.',
+              feedback: 'Right. The addresses and the name show; what you read and type is encrypted.',
               cite: [rfc('rfc-9849', '1'), rfc('rfc-9846', '1', true), F3_9846, rfc('rfc-8404', '3.1.1'), rfc('rfc-9065', '2.3.2'), rfc('rfc-6066', '3', true), rfc('rfc-9076', '5.1')],
             },
             {
               text: 'Nothing at all, not even the site.',
-              feedback: 'Not quite. The DNS lookup and the name in the TLS hello can show which site it was. The contents stay sealed.',
-              cite: [rfc('rfc-9076', '5.1'), rfc('rfc-9849', '1'), rfc('rfc-6066', '3', true)],
+              feedback: 'Not quite. The DNS lookup and the name in the ClientHello can show which site it was. The contents stay encrypted.',
+              cite: [rfc('rfc-9076', '5.1'), rfc('rfc-9849', '1'), rfc('rfc-6066', '3', true), rfc('rfc-9846', '1', true)],
             },
           ],
           answer: 1,
@@ -943,13 +943,13 @@ export default defineLesson({
           prompt: 'What does the padlock by the address tell you?',
           options: [
             {
-              text: 'The line is encrypted and the site proved its name.',
+              text: 'The connection is encrypted and the site proved its name.',
               feedback: 'Yes. It tells you who you’re talking to, and that nobody else can listen in.',
               cite: [EDGE_ICON, CF_MIXED],
             },
             {
               text: 'The site is safe and honest.',
-              feedback: 'Not quite. A scam site can have a padlock too. It only proves the name and the seal.',
+              feedback: 'Not quite. A scam site can have a padlock too. It only shows that the name checked out and the connection is encrypted.',
               cite: [EDGE_ICON, rfc('rfc-8555', '1')],
             },
             {
