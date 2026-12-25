@@ -32,6 +32,12 @@ The same thing is said the same way in every lesson. A definition here is wordin
 | Encryption | *encrypted*, introduced as "readable only by the two ends" | sealed, the seal, locked |
 | Certificate | *certificate*, introduced as what a server uses to prove who it is | ID card |
 | Encryption method | *cipher*, or *encryption method* | lock |
+| Status while and after TLS or SSH sets up | "Setting up encryption", then "Encrypted"; before it, "Connected, not encrypted" | Sealing the line, Sealed |
+| TLS handshake | *TLS handshake*, introduced as the first messages, which agree on the keys and check the certificate | sealing the line, saying hello |
+| Certificate authority | *certificate authority (CA)*, introduced as "the organisation that signs certificates" | who signs the ID cards |
+| Key exchange | each side sends the public half of a new key and keeps the other half; both work out the same *shared secret*, which never crosses the network | half a key, clever maths |
+| A log line for encrypted HTTP | "Requests the page at /, encrypted." "Answers 200 OK and sends the page, encrypted." | Inside the seal: GET / |
+| Host key (SSH) | *host key*, introduced as the key a server proves its identity with | the server's ID |
 | IP address | *IP address*, introduced as the address a message is sent to | number |
 | Port | *port*, introduced as the number that says which program a message is for | door |
 | Broadcast | *broadcast*, introduced as "a message to every device on the network at once" | shout, call out |
