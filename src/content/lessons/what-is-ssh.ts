@@ -793,7 +793,7 @@ export default defineLesson({
           title: 'Interactive Session',
           sub: 'Each keystroke is sent encrypted',
           narrative:
-            'You type ls and press Enter. Each key goes to the server as you type it, in its own small encrypted packet, and the server sends the letter back so it appears on your screen. That’s the **echo**. When you press Enter, the server runs the command and sends back what it printed. All of these packets are encrypted, so a watcher can see only their size and timing.',
+            'You type ls and press Enter. Each key goes to the server as you type it, in its own small encrypted packet, and the server sends the letter back so it appears on your screen. That’s the **echo**. When you press Enter, the server runs the command and sends back what it printed. All of these packets are encrypted. A watcher can’t read what’s in them, but can still see their size and timing.',
           deep: [
             {
               text: 'Most of a keystroke packet isn’t the keystroke: the smallest SSH packet is about 28 bytes.',
@@ -812,7 +812,7 @@ export default defineLesson({
             { label: 'You type', value: 'l, s, Enter', backing: { example: true } },
             { label: 'Each key', value: 'one encrypted packet, echoed back', backing: { traces: ['fact-typing'] } },
             { label: 'Output', value: 'the list of files', backing: { example: true } },
-            { label: 'A watcher sees', value: 'only packet sizes and timing', backing: { traces: ['fact-typing', 'fact-newkeys'] } },
+            { label: 'A watcher sees', value: 'packet sizes and timing, not what you type', backing: { traces: ['fact-typing', 'fact-newkeys'] } },
           ],
           events: [
             ...msgOf(
@@ -1115,14 +1115,14 @@ export default defineLesson({
             id: 'fact-session',
             label: 'Session',
             value:
-              'opened as a channel, which each side knows by a number, here 0 (one connection carries many channels at once); pty-req asks for a terminal (such as 80 by 24), then shell starts one; output comes back as CHANNEL_DATA',
+              'opened as a channel, which each side knows by a number, here 0 (one connection carries many channels at once); pty-req asks for a terminal (such as 80 by 24), then the shell request starts the shell; output comes back as CHANNEL_DATA',
             cite: [d('rfc-4254', '5'), d('rfc-4254', '6.1'), d('rfc-4254', '6.2'), d('rfc-4254', '6.5'), d('rfc-4254', '6.6')],
           },
           {
             id: 'fact-typing',
             label: 'Typing',
             value:
-              'each key goes as you type, as one byte in its own small encrypted packet, and the server’s terminal echoes it back; a watcher can see only the size and timing of the packets',
+              'each key goes as you type, as one byte in its own small encrypted packet, and the server’s terminal echoes it back; a watcher can’t read what is typed, but can still see the size and timing of the packets',
             cite: [d('rfc-4253', '5.3'), d('rfc-4254', '8'), d('rfc-4254', '6.2'), r('rfc-4251', '9.3.9'), OPENBSD_OBSCURE, d('rfc-4253', '6.3')],
           },
           {
