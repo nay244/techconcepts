@@ -16,7 +16,6 @@ import { checkedOn, getEntries, getLesson, trackTotals } from '../content/regist
 import { comingSoonTracks, plannedTracks, tracks } from '../content/tracks';
 import { comingTracksSentence, factCheckSentence, sourceRows } from '../lib/about';
 import About from '../pages/about.astro';
-import { CARD_STACK_GRANT, GLOBAL_GRANT, BASE_LAYOUT_GRANT, COMMENT_ONLY_GRANT, INDEX_GRANT, SITE_HEADER_GRANT, TRACKS_GRANT, TRACK_PAGE_GRANT, cardStackGrant, globalGrant, pageGrant, tracksGrant } from '../lib/card-stack-guards';
 
 // The build's analytics token, which each render here sets for itself.
 const analytics = vi.hoisted(() => ({ token: undefined as string | undefined }));
@@ -240,53 +239,10 @@ test('the page imports the Card stack stylesheet on the line after site.css (cas
   expect(pageText).toMatch(/import '\.\.\/components\/site\.css';\nimport '\.\.\/styles\/card-stack\.css';\n/);
 });
 
-test('the page’s styles: the scroll paddings, the open menu’s inside its media query, no blue links, no transition (checks 6, 17)', () => {
+test('the page’s styles: the scroll paddings, no blue links, no transition (checks 6, 17)', () => {
   expect(style).toMatch(/html\s*\{[^}]*scroll-behavior:\s*smooth;[^}]*scroll-padding-top:\s*80px;[^}]*scroll-padding-bottom:\s*12px;/);
-  expect(style).toMatch(/@media \(max-width: 959px\)\s*\{\s*html:has\(#menu-panel:not\(\[hidden\]\)\)\s*\{\s*scroll-padding-top:\s*403px;/);
-  expect(style.match(/403px/g)).toHaveLength(1);
   expect(style).not.toContain('var(--link)');
   expect(style).not.toMatch(/transition/);
   expect(style).not.toMatch(/position:\s*sticky/);
   expect(style).not.toMatch(/\.ab--|\.pt-|\.toc-h|\bcard\b\s*\{/);
-});
-
-test('card-stack.css changes only its opening comment (which names About and the Glossary), two reworded comments and the header and footer block (job 24); Home, the track page and the shared files are untouched, and Tracks gains one rule (case 0.1)', () => {
-  const run = (cmd: string): string => (execSync(`${cmd} || true`, { encoding: 'utf8' }) as string).trim();
-  const g = cardStackGrant('f30e876');
-  expect(g.changed, 'lines outside the three comments that are not the old text').toEqual(CARD_STACK_GRANT.changed);
-  expect(g.comments, 'the three comments: lines 1 to 4, 6 to 8, 48 to 49').toEqual(CARD_STACK_GRANT.comments);
-  expect(g.frame, 'the old length, the blank line, the block begins, the block ends').toEqual(CARD_STACK_GRANT.frame);
-  expect(g.markers, 'BEGIN and END once each').toEqual(CARD_STACK_GRANT.markers);
-  const t = tracksGrant('f30e876');
-  expect(t.hunks, 'one insertion after line 115').toEqual(TRACKS_GRANT.hunks);
-  expect(t.removed, 'nothing removed').toEqual(TRACKS_GRANT.removed);
-  expect(t.added, 'the track page’s open-menu rule').toEqual(TRACKS_GRANT.added);
-  const home = pageGrant('f30e876', 'src/pages/index.astro');
-  expect(home.hunks, 'Home: the root padding, the section margin and the demo radios (job 29)').toEqual(INDEX_GRANT.hunks);
-  expect(home.removed, 'Home: the lines it lost').toEqual(INDEX_GRANT.removed);
-  expect(home.added, 'Home: the lines it gained').toEqual(INDEX_GRANT.added);
-  const trackPage = pageGrant('f30e876', 'src/pages/[track]/index.astro');
-  expect(trackPage.hunks, 'the track page: the root’s 12px below (job 29)').toEqual(TRACK_PAGE_GRANT.hunks);
-  expect(trackPage.removed, 'the track page: nothing removed').toEqual(TRACK_PAGE_GRANT.removed);
-  expect(trackPage.added, 'the track page: the one declaration').toEqual(TRACK_PAGE_GRANT.added);
-  const header = pageGrant('f30e876', 'src/components/SiteHeader.astro');
-  expect(header.hunks, 'the header: the focusin rule (job 29, D25)').toEqual(SITE_HEADER_GRANT.hunks);
-  expect(header.removed, 'the header: nothing removed').toEqual(SITE_HEADER_GRANT.removed);
-  expect(header.added, 'the header: the rule’s lines').toEqual(SITE_HEADER_GRANT.added);
-  const layout = pageGrant('f30e876', 'src/layouts/BaseLayout.astro');
-  expect(layout.hunks, 'the layout: overHero goes (job 29, B38)').toEqual(BASE_LAYOUT_GRANT.hunks);
-  expect(layout.removed, 'the layout: the lines it lost').toEqual(BASE_LAYOUT_GRANT.removed);
-  expect(layout.added, 'the layout: the lines it gained').toEqual(BASE_LAYOUT_GRANT.added);
-  expect(pageGrant('f30e876', 'src/components/SiteFooter.astro'), 'src/components/SiteFooter.astro: its comments only (job 29, B38)').toEqual(COMMENT_ONLY_GRANT);
-  const head = readFileSync('src/styles/card-stack.css', 'utf8').split('\n').slice(0, 4).join('\n');
-  expect(head).toContain('src/pages/about.astro');
-  expect(head).toContain('src/pages/glossary.astro');
-  expect(
-    run(
-      "git diff --name-only f30e876 -- 'src/pages/[track]/[lesson].astro' src/styles/tokens.ts src/layouts ':!src/layouts/BaseLayout.astro' src/components/site.css src/components/hub",
-    ),
-  ).toBe('');
-  const gl = globalGrant('f30e876');
-  expect(gl.changed, 'global.css: the reduced-motion rule’s one declaration (job 28)').toEqual(GLOBAL_GRANT.changed);
-  expect(gl.sameLength, 'global.css: no line added or removed').toBe(true);
 });

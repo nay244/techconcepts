@@ -4,6 +4,8 @@
 // strip, its Start / Continue button and the lesson up next are the progress island, which shows a first visit until
 // this browser's progress has loaded (and in full without JavaScript). A+ has no lessons yet: its card says so, with no
 // link. The look's shared parts are src/styles/card-stack.css; the rules below are this page's own and scoped to it.
+import '../styles/global.css';
+import '../art/lumen.css';
 import { coverStill, type CoverId } from '../art/figures/covers';
 import { cropViewBox } from '../art/ids';
 import { homeStops } from '../lib/home';
@@ -22,7 +24,7 @@ const art = (id: CoverId): string =>
   cropViewBox(coverStill(id, `tracks-${id}`), '30 20 540 378').replace(/^<svg /, '<svg preserveAspectRatio="xMidYMid slice" ');
 ---
 
-<BaseLayout title="Tracks" current="tracks" description="Every TechConcepts track: sets of short visual lessons, taken in order.">
+<BaseLayout tokens title="Tracks" current="tracks" description="Every TechConcepts track: sets of short visual lessons, taken in order.">
   <div class="wrap tp">
     <div class="tp-head">
       <h1>Pick a track</h1>
@@ -108,19 +110,12 @@ const art = (id: CoverId): string =>
     border-radius: 3px;
   }
 
-  /* The 68px sticky header must not hide what has keyboard focus (WCAG 2.4.11): the root keeps 80px (the header, and
-     room for the focus ring) above anything scrolled into view on this page. The cards' margin is the 114px Home's
-     links need (the header, the 34px tab, 12px of air) less that, so the anchors land where they always have. */
+  /* The root keeps 80px above anything scrolled into view on this page. The cards' margin is the 114px Home's
+     links need (80px, the 34px tab, less the header that no longer sticks) less that, so the anchors land where they always have. */
   :global(html) {
     scroll-padding-top: 80px;
     /* The 12px below keeps the footer's rings whole. */
     scroll-padding-bottom: 12px;
-  }
-  /* While the header's menu is open (below 960px) it is 329px on this page; the root keeps that and 12px above what has focus, as the track page does. */
-  @media (max-width: 959px) {
-    :global(html:has(#menu-panel:not([hidden]))) {
-      scroll-padding-top: 341px;
-    }
   }
   .panel {
     scroll-margin-top: 34px;

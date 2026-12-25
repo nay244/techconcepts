@@ -29,12 +29,12 @@ test('the faces have one name each: data is set in --mono, and the old --font-mo
   expect(globalCss).toMatch(/table\.data \{\s*font-family: var\(--mono\);/);
 });
 
-test('the Lesson page’s skip link is lifted over its header by console.css alone (B30), and global.css keeps its own layer', () => {
+test('the skip link is the header’s to style: neither global.css nor console.css has a rule for it, and the lesson’s header is 69px', () => {
+  expect(globalCss).not.toContain('.skip-link');
   const bare = consoleCss.replace(/\/\*[\s\S]*?\*\//g, '');
-  const rule = /body:has\(\.console\) \.skip-link \{\s*z-index: 21;\s*\}/g;
-  expect(bare.match(rule)?.length).toBe(1);
-  expect(bare).not.toMatch(/\.skip-link[^{}]*\{[^}]*!important/);
-  expect(globalCss.match(/\.skip-link \{[^}]*\}/)![0]).toMatch(/z-index: 10;/);
+  expect(bare).not.toContain('.skip-link');
+  expect(bare).not.toContain('menu-panel');
+  expect(bare.match(/body:has\(\.console\) \.site-head \{\s*--head-h: 69px;\s*\}/g)).toHaveLength(1);
 });
 
 test('under reduced motion every transition has a duration of exactly 0s, so none runs and none paints a frame at its old value (job 28, B34)', () => {

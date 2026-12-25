@@ -1,6 +1,8 @@
 ---
 // The Glossary page (prototypes/d9-glossary.md): every entry A to Z under the letter keys, each with its written definition,
 // the sources it was checked against and the tracks whose lessons describe it. Built from `siteGlossary()`; no island, no script.
+import '../styles/global.css';
+import '../art/lumen.css';
 import GlossaryEntry from '../components/GlossaryEntry.astro';
 import GlossaryKeys from '../components/GlossaryKeys.astro';
 import GlossaryStamp from '../components/GlossaryStamp.astro';
@@ -15,7 +17,7 @@ const NOTE =
   'Under each definition are the sources it was checked against and the tracks whose lessons describe the term. A term with two meanings has a definition for each. New definitions are added once they pass the same check.';
 ---
 
-<BaseLayout title="Glossary" current="glossary" description={LEAD}>
+<BaseLayout tokens title="Glossary" current="glossary" description={LEAD}>
   <div class="wrap gl">
     <div class="gl-head">
       <h1 class="disp">Glossary</h1>
@@ -45,13 +47,9 @@ const NOTE =
 <style is:global>
 /* The Glossary in the Card stack look (prototypes/d21-glossary.md, layout 1, Ledger). */
 
-/* Keyboard focus and anchors stay clear of the sticky header (as /tracks and the track pages, E11), and of this
-   page's own sticky bar: the page's scroll padding is the header's, each thing that can be scrolled to adds the bar's. */
-html { scroll-padding-top: 80px; scroll-padding-bottom: 12px; }
-/* The open menu is 391px tall below 960px only: above it the header is 69px again, so the 403px goes with the media query. */
-@media (max-width: 959px) {
-  html:has(#menu-panel:not([hidden])) { scroll-padding-top: 403px; }
-}
+/* Keyboard focus and anchors stay clear of this page's own sticky bar: each thing that can be scrolled to adds the
+   bar's height to the page's 12px. */
+html { scroll-padding-top: 12px; scroll-padding-bottom: 12px; }
 
 .gl { padding-top: 40px; padding-bottom: 80px; }
 .gl-head h1 { font-size: 64px; letter-spacing: -0.012em; }
@@ -68,10 +66,10 @@ a.gl-key:hover { background: var(--cs-quiet); }
 a.gl-key:active { transform: translate(1px, 1px); }
 .gl-key--none { border-style: dashed; background: none; color: var(--muted); font-weight: 600; }
 
-/* ---- a letter: an index tab on a rule, its card of terms beneath. The tab and "All letters" stay under the header
+/* ---- a letter: an index tab on a rule, its card of terms beneath. The tab and "All letters" stay at the top
    while the letter's terms pass, and leave with the card's last row. ---- */
 .gl-letter { margin-top: 28px; scroll-margin-top: 0; }
-.gl-bar { position: sticky; top: 68px; z-index: 5; display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; height: 48px; margin-inline: -32px; padding-inline: 32px; background: var(--ground); }
+.gl-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; height: 48px; margin-inline: -32px; padding-inline: 32px; background: var(--ground); }
 .gl-bar::after { content: ''; position: absolute; inset-inline: 32px; bottom: 0; height: 2px; background: var(--cs-edge); }
 .gl-bar h2 { position: relative; z-index: 1; display: grid; place-items: center; min-width: 48px; height: 38px; margin: 0; padding: 0 12px; border: 2px solid var(--cs-edge); border-bottom: 0; border-radius: var(--cs-r-in) var(--cs-r-in) 0 0; background: var(--cs-card); font-size: 24px; line-height: 1; }
 .gl-up { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 2px; color: var(--ink-strong); font: 600 15px/1 var(--display); letter-spacing: 0.02em; white-space: nowrap; text-decoration-color: var(--cs-hair); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
@@ -133,9 +131,9 @@ a.gl-src:hover, .gl-see a:hover, .gl-up:hover { text-decoration-color: currentCo
   .gl-row + .gl-row { margin-top: 4px; }
   .gl-entry--see .gl-row a { padding-block: 7px; }
 }
-/* ---- from 1280px the 26 keys fit one row and stay under the header; a letter's tab then scrolls with its card ---- */
+/* ---- from 1280px the 26 keys fit one row and stay at the top; a letter's tab then scrolls with its card ---- */
 @media (min-width: 1280px) {
-  .gl-az { position: sticky; top: 68px; z-index: 6; margin-inline: -32px; padding: 10px 32px; border-bottom: 1px solid var(--cs-hair); background: var(--ground); }
+  .gl-az { position: sticky; top: 0; z-index: 6; margin-inline: -32px; padding: 10px 32px; border-bottom: 1px solid var(--cs-hair); background: var(--ground); }
   .gl-az ul { grid-template-columns: repeat(26, minmax(0, 1fr)); gap: 2px; }
   .gl-bar { position: relative; top: auto; }
   .gl-up { display: none; }
