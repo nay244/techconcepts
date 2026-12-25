@@ -465,14 +465,14 @@ export default defineLesson({
           title: 'Message Retrieval',
           sub: 'Download each message',
           narrative:
-            'Your app downloads each message with **RETR**, short for retrieve: RETR 1, then RETR 2. Each comes back whole, headers and text, and your app saves it on the laptop. From now on you can read them with no internet connection, because they are stored on your laptop.',
+            'Your app retrieves (downloads) each message with **RETR**: RETR 1, then RETR 2. Each comes back whole, headers and text, and your app saves it on the laptop. From now on you can read them with no internet connection, because they are stored on your laptop.',
           deep: [
             {
               text: 'RETR returns the whole message, ending with a line holding a single dot, like SMTP’s DATA.',
               cite: [pop('3'), pop('5'), rfc('rfc-5321', '4.1.1.4', true)],
             },
             {
-              text: 'Apps set to “leave a copy on the server” stop here and never delete, using UIDL to remember what they already have.',
+              text: 'Apps set to “leave a copy on the server” stop here and leave the messages where they are, using UIDL to remember what they already have.',
               cite: [pop('8'), pop('7'), GMAIL_LEAVE],
             },
           ],
