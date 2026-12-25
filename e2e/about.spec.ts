@@ -46,10 +46,20 @@ const kept = (page: Page) => page.locator('#privacy');
 const resetButton = (page: Page) => page.getByRole('button', { name: 'Reset progress' });
 const question = (page: Page) => page.getByRole('group', { name: 'Reset all progress on this device?' });
 const status = (page: Page) => page.locator('#privacy [role="status"]');
-/** How much of the laptop's light shows: the pool under it and the drawn page on its screen. */
-const light = async (page: Page): Promise<number[]> => {
+/** The opacity of everything that draws the laptop's light: the pool under it and every part of the page on its screen. */
+const opacities = (page: Page) =>
+  page.evaluate(() =>
+    ['.kept .fig .pool', '.kept .nm-px', '.kept .nm-page-bg', '.kept .nm-glow'].flatMap((s) => {
+      const parts = [...document.querySelectorAll(s)];
+      if (parts.length === 0) throw new Error(`The laptop has no ${s}.`);
+      return parts.map((part) => Number(getComputedStyle(part).opacity));
+    }),
+  );
+/** Whether the light is wholly out (`dark`), wholly on (`lit`), or neither, once any fade is over. */
+const light = async (page: Page): Promise<string> => {
   await transitionsDone(page);
-  return page.evaluate(() => ['.kept .fig .pool', '.kept .nm-px', '.kept .nm-page-bg', '.kept .nm-glow'].map((s) => Number(getComputedStyle(document.querySelector(s)!).opacity)));
+  const all = await opacities(page);
+  return all.every((o) => o === 0) ? 'dark' : all.every((o) => o > 0.5) ? 'lit' : `part lit: ${all.join(' ')}`;
 };
 const overflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 const shown = (page: Page, selector: string) => page.locator(selector).evaluateAll((els) => els.filter((e) => e.checkVisibility()).length);
@@ -94,11 +104,11 @@ test.describe('Reset progress', () => {
     await page.getByRole('button', { name: 'Reset', exact: true }).click();
     await expect(status(page)).toHaveText('Progress cleared');
     await expect(resetButton(page)).toBeFocused();
-    expect(await light(page)).toEqual([0, 0, 0, 0]);
+    expect(await light(page)).toBe('dark');
     expect(await stored(page)).toEqual({ [THEME]: 'dark', 'someone-else': 'x' });
     await visit(page);
     expect(await stored(page)).toEqual({ [THEME]: 'dark', 'someone-else': 'x' });
-    expect(await light(page)).toEqual([0, 0, 0, 0]);
+    expect(await light(page)).toBe('dark');
     // Asked again, the message goes and the question comes.
     await resetButton(page).click();
     await page.getByRole('button', { name: 'Reset', exact: true }).click();
@@ -116,14 +126,14 @@ test.describe('Reset progress', () => {
     test(`the laptop is dark with ${name} (A3)`, async ({ page }) => {
       await visitWith(page, keys);
       await expect(resetButton(page)).toBeVisible();
-      expect(await light(page)).toEqual([0, 0, 0, 0]);
+      expect(await light(page)).toBe('dark');
     });
   }
 
   test('the laptop is lit with a lesson started, by the new record or the old one (A3)', async ({ page }) => {
     for (const keys of [{ [V2]: WITH_LESSON }, { [V1]: OLD_WITH_LESSON }] as Record<string, string>[]) {
       await visitWith(page, keys);
-      await expect.poll(async () => (await light(page)).every((o) => o > 0.5), { message: Object.keys(keys)[0] }).toBe(true);
+      await expect.poll(() => light(page), { message: Object.keys(keys)[0] }).toBe('lit');
     }
   });
 
@@ -138,7 +148,7 @@ test.describe('Reset progress', () => {
     });
     await visit(page);
     expect(await page.evaluate(() => (window as unknown as { lit: boolean[] }).lit.includes(true))).toBe(false);
-    expect(await light(page)).toEqual([0, 0, 0, 0]);
+    expect(await light(page)).toBe('dark');
   });
 
   test('a reset in another tab turns this tab’s laptop off (A4)', async ({ page, context }) => {
@@ -149,7 +159,7 @@ test.describe('Reset progress', () => {
     await resetButton(other).click();
     await other.getByRole('button', { name: 'Reset', exact: true }).click();
     await expect(kept(page)).not.toHaveClass(/\bis-lit\b/);
-    await expect.poll(async () => light(page)).toEqual([0, 0, 0, 0]);
+    await expect.poll(() => light(page)).toBe('dark');
   });
 
   for (const [w, h] of SIZES) {
@@ -167,7 +177,7 @@ test.describe('Reset progress', () => {
       await visit(page);
       await expect(kept(page)).toHaveClass(/\bno-store\b/);
       await expect(page.locator('main button')).toHaveCount(0);
-      expect(await light(page)).toEqual([0, 0, 0, 0]);
+      expect(await light(page)).toBe('dark');
       expect(await innerWords(page, '#reset-why')).toBe('To start fresh, clear your browser data.');
       expect(errors).toEqual([]);
     });
@@ -237,6 +247,7 @@ test('with no script: no Reset, no theme switch, the one sentence, both arrows, 
       expect(await shown(page, '.reset__do')).toBe(0);
       expect(await shown(page, '.run .way')).toBe(w === 1440 ? 2 : 1);
       expect(await page.locator('.claim').evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity))).toEqual(['0', '0']);
+      expect((await opacities(page)).filter((o) => o !== 0), `${w} ${scheme}: the laptop is dark`).toEqual([]);
       expect(await overflow(page)).toBe(0);
       await ctx.close();
     }
@@ -440,6 +451,9 @@ for (const scheme of ['light', 'dark'] as const) {
       await expect(kept(page)).toHaveClass(/\bis-lit\b/);
       expect(await faint(page)).toEqual([]);
       await resetButton(page).click();
+      expect(await faint(page)).toEqual([]);
+      await page.getByRole('button', { name: 'Reset', exact: true }).click();
+      await expect(status(page)).toHaveText('Progress cleared');
       expect(await faint(page)).toEqual([]);
     });
   }
