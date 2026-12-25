@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary | TechConcepts</title>
+<meta name="description" content="Definitions written for this site, each one checked against its sources.">
+{{boot}}
+{{system}}
+<style>{{css}}</style>
+</head>
+<body>
+{{head:glossary}}
+<main id="main" class="gl" data-light="teal" tabindex="-1">
+<div class="gl__left">
+  <h1 class="t-huge">Glossary</h1>
+  <p class="gl__lead">Definitions written for this site, each one checked against its sources. <a href="d29-about.html#facts">{{stamp}}</a>.</p>
+  <form class="find" id="find" role="search">
+    <div class="find__bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <label class="sr" for="q">Find a word</label>
+      <input id="q" type="text" placeholder="Find a word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      <button type="button" id="clear" aria-label="Clear" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="sr" role="status" id="say"></p>
+  </form>
+  <nav class="az" aria-label="Letters">{{letters}}</nav>
+  <div class="hits" id="hits" hidden></div>
+  <div class="idx" id="idx">
+{{index}}
+  <p class="gl__key">Words in grey are other names for a term.</p>
+  </div>
+</div>
+<div class="pane" id="pane"><div class="pool"></div></div>
+<svg class="wire" id="wire" aria-hidden="true"><path/><circle r="5"/></svg>
+</main>
+{{foot}}
+<script>{{js}}</script>
+</body>
+</html>

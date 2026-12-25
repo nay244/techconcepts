@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechConcepts: you press Enter, then what?</title>
+<meta name="description" content="Short lessons you watch: how a web page, an email or a message really gets where it is going, one step at a time.">
+{{boot}}
+{{system}}
+<style>{{netcss}}
+{{css}}</style>
+</head>
+<body>
+{{defs}}
+{{head:home}}
+<main id="main">
+
+<div class="room">
+<section class="stage" id="stage" data-light="orange" aria-label="What happens when you press Enter">
+  <div class="open">
+    <h1 class="t-giant">You press Enter. Then what?</h1>
+    <div class="open__under">
+      <p class="t-lead">TechConcepts slows it down, so you can watch each step and then learn its name.</p>
+      <p class="t-lead quiet">Free. No account.</p>
+    </div>
+  </div>
+  <a class="enter" id="enter" href="#steps" aria-label="Press Enter and watch example.net load">
+    <span class="enter__bar"><span><em>http://</em>example.net<i class="caret"></i></span><span class="enter__load"></span></span>
+    <span class="enter__key"><span class="enter__top">Enter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v6a4 4 0 0 1-4 4H5M9.5 10.2 4.6 15l4.9 4.8"/></svg></span></span>
+  </a>
+  <div class="map" id="map">{{scene}}</div>
+  <div class="over" id="over" aria-hidden="true"><svg></svg>
+    <p class="place" data-at="laptop">Your laptop</p>
+    <p class="place" data-at="resolver">DNS resolver<span>turns names into numbers</span></p>
+    <p class="place" data-at="internet">The internet<span>routers pass messages along</span></p>
+    <p class="place" data-at="web">Web server<span class="name">203.0.113.80</span></p>
+    <p class="talk"></p>
+  </div>
+  <ol class="steps" id="steps">
+{{steps}}
+<li class="step end" data-step="6"><h2 class="t-big">That was lesson 1.</h2><p class="name step__name">HTTP</p><p class="step__words">The whole lesson keeps a log of every message, goes deeper where you want it to, and ends with {{questions}}.</p><div class="end__do"><a class="key" href="#" data-href="/how-the-internet-works/what-is-http"><span>Open lesson 1</span></a><button class="key key--cap" id="again" type="button"><span>Play it again</span></button></div></li>
+  </ol>
+  <div class="ctl" role="group" aria-label="Playback">
+    <button class="key key--cap" id="back" type="button" aria-label="Back"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span></button>
+    <button class="key key--cap" id="play" type="button"><span>Pause</span></button>
+    <button class="key key--cap" id="next" type="button" aria-label="Next"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button>
+    <div class="picks"><svg class="picks__wire" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16Q50 38 100 16Q150 38 200 16Q250 38 300 16Q350 38 400 16"/></svg><ol>{{picks}}</ol></div>
+  </div>
+  <p class="sr" id="live" aria-live="polite"></p>
+</section>
+
+<section class="lesson" aria-labelledby="lesson-h" data-light="orange">
+  <div class="lesson__board"><i class="pool"></i>
+    <h2 class="t-huge" id="lesson-h">A lesson looks like this.</h2>
+    <div class="cut desk" style="--x:-150;--y:300;--w:1260">
+      <img class="shot night" alt="A lesson page, part way through. A message crosses a map of a network, with the words for this step beside it and a log of every message below." src="{{img:shots/lesson-dark.avif}}"><img class="shot day" alt="A lesson page, part way through. A message crosses a map of a network, with the words for this step beside it and a log of every message below." src="{{img:shots/lesson-light.avif}}">
+    </div>
+    <div class="cut desk" style="--x:770;--y:1000;--w:420">
+      <img class="shot night" alt="The end of a lesson: two questions, each with three answers." src="{{img:shots/ask-dark.avif}}"><img class="shot day" alt="The end of a lesson: two questions, each with three answers." src="{{img:shots/ask-light.avif}}">
+    </div>
+    <div class="cut phone a"><img class="shot night" alt="A lesson’s scene: a message crosses a map of a network." src="{{img:shots/m-scene-dark.avif}}"><img class="shot day" alt="A lesson’s scene: a message crosses a map of a network." src="{{img:shots/m-scene-light.avif}}"></div>
+    <div class="cut phone b"><img class="shot night" alt="The words for one step of a lesson." src="{{img:shots/m-words-dark.avif}}"><img class="shot day" alt="The words for one step of a lesson." src="{{img:shots/m-words-light.avif}}"></div>
+    <div class="cut phone c"><img class="shot night" alt="The log: each message with its time and addresses." src="{{img:shots/m-log-dark.avif}}"><img class="shot day" alt="The log: each message with its time and addresses." src="{{img:shots/m-log-light.avif}}"></div>
+    <div class="cut phone d"><img class="shot night" alt="The end of a lesson: two questions." src="{{img:shots/ask-dark.avif}}"><img class="shot day" alt="The end of a lesson: two questions." src="{{img:shots/ask-light.avif}}"></div>
+    <div class="note a" style="--x:700;--y:118;--w:330"><h3>Watch it happen</h3><p>One step at a time. Pause it, slow it down, or go back whenever you like.</p></div>
+    <div class="note b" style="--x:1160;--y:520;--w:226"><h3>Read what it was</h3><p>Plain words for each step. The technical details wait under Go deeper until you want them.</p></div>
+    <div class="note c" style="--x:250;--y:1092;--w:360"><h3>Check the log</h3><p>Every message is listed, with where it came from and where it went.</p></div>
+    <div class="note d" style="--x:1226;--y:1090;--w:176"><h3>Test yourself</h3><p>Each answer says why it’s right or not. Nothing is scored or saved.</p></div>
+    <svg class="leads" viewBox="0 0 1440 1290" aria-hidden="true"><path d="M684 146H560Q520 146 517 190L484 628"/><circle cx="484" cy="630" r="5"/><path d="M1146 536H1092"/><circle cx="1088" cy="536" r="5"/><path d="M234 1108H190Q160 1108 160 1078V1000"/><circle cx="160" cy="996" r="5"/><path d="M1212 1106H1172"/><circle cx="1168" cy="1106" r="5"/></svg>
+  </div>
+</section>
+</div>
+
+<section aria-labelledby="way1-h" data-light="blue">
+  <svg class="edge cable" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path class="ground" d="M0 20C360 190 980 210 1440 60V171H0Z"/><path class="c1" d="M0 20C360 190 980 210 1440 60"/><path class="c2" d="M0 20C360 190 980 210 1440 60"/><path class="c3" d="M0 20C360 190 980 210 1440 60"/></svg>
+  <div class="way way1">
+    <div class="fig"><div class="pool"></div>{{art:cover:web::96 62 410 290}}</div>
+    <div class="way1__say">
+      <h2 class="t-huge" id="way1-h">New to IT? <br>Start here.</h2>
+      <p class="t-lead"><b>How the Internet Works</b> is {{count1}} short lessons, from opening a web page to sending email, written for people starting out.</p>
+      <ul class="rows">
+{{rows}}
+      </ul>
+      <a class="key" href="d28-lessons.html#how-the-internet-works"><span>See all {{count1}} lessons</span></a>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="way2-h" data-light="green" class="second">
+  <svg class="edge cable" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path class="ground" d="M0 120C420 200 900 150 1440 10V171H0Z"/><path class="c1" d="M0 120C420 200 900 150 1440 10"/><path class="c2" d="M0 120C420 200 900 150 1440 10"/><path class="c3" d="M0 120C420 200 900 150 1440 10"/></svg>
+  <div class="way way2">
+    <div class="fig"><div class="pool"></div>{{art:cover:networking::96 62 410 290}}</div>
+    <div>
+      <h2 class="t-huge way2__h" id="way2-h">Know the basics? <span>Go inside the network.</span></h2>
+      <p class="t-lead"><b>Networking Concepts</b> is {{count2}} lessons on how devices find each other and talk. Some of what they show:</p>
+      <ul class="flow">
+{{flow}}
+      </ul>
+      <a class="key key--cap" href="d28-lessons.html#networking"><span>See all {{count2}} lessons</span></a>
+    </div>
+  </div>
+  <svg class="edge edge--out cable" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path class="ground" d="M0 20C420 210 960 190 1440 40V171H0Z"/><path class="c1" d="M0 20C420 210 960 190 1440 40"/><path class="c2" d="M0 20C420 210 960 190 1440 40"/><path class="c3" d="M0 20C420 210 960 190 1440 40"/></svg>
+</section>
+
+<section class="trace" aria-labelledby="trace-h">
+  <h2 class="sr" id="trace-h">Where the facts come from</h2>
+  <blockquote>{{fact}}</blockquote>
+  <div class="trace__doc">
+    <svg class="trace__wire cable" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="c1" d="M0 0C0 85 34 100 100 100"/><path class="c2" d="M0 0C0 85 34 100 100 100"/><path class="c3" d="M0 0C0 85 34 100 100 100"/></svg><i class="plug"></i>
+    <div class="doc"><b>{{fact-doc}}</b><span>{{fact-title}}</span><span>{{fact-links}}</span></div>
+  </div>
+  <div class="trace__how">
+    <p>That sentence is from lesson 1, and that is the document it rests on. Every lesson has been through an independent check of every claim against its sources, and lists them at the end.</p>
+    <p><a class="link link--tap" href="d29-about.html#facts">How a lesson is made and checked</a></p>
+  </div>
+</section>
+
+<section aria-labelledby="last-h" data-light="orange">
+  <svg class="edge cable" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path class="ground" d="M0 50C500 220 1000 170 1440 90V171H0Z"/><path class="c1" d="M0 50C500 220 1000 170 1440 90"/><path class="c2" d="M0 50C500 220 1000 170 1440 90"/><path class="c3" d="M0 50C500 220 1000 170 1440 90"/></svg>
+  <div class="last">
+    <div class="last__say">
+      <p class="t-lead">Web pages arrive the same basic way: your browser asks for one, and a web server sends it back.</p>
+      <h2 id="last-h">This one did too.</h2>
+      <div class="last__do"><a class="key" href="#" data-href="/how-the-internet-works/what-is-http"><span>Open lesson 1</span></a><a class="link link--tap" href="d28-lessons.html">Or pick another lesson</a></div>
+    </div>
+    <div class="fig"><div class="pool"></div>{{laptop}}</div>
+  </div>
+</section>
+</main>
+<div class="foot-room" data-light="orange">{{foot}}</div>
+<script type="application/json" id="engine">{{engine}}</script>
+<script>{{js}}</script>
+</body>
+</html>

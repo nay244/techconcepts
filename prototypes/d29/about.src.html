@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | TechConcepts</title>
+<meta name="description" content="What TechConcepts is, how its lessons are made and checked, and what it saves in your browser.">
+{{boot}}
+{{system}}
+<style>{{netcss}}
+{{css}}</style>
+</head>
+<body>
+{{defs}}
+{{head:about}}
+<main id="main" tabindex="-1">
+
+<section class="what" id="what" aria-labelledby="what-h">
+  <h1 class="t-huge" id="what-h">TechConcepts is a free site of short, visual lessons on how technology works.</h1>
+  <div class="what__more">
+    <p class="t-lead">You watch a real process play out one step at a time, then read what it was, in plain words. You don’t need an account, and you can open any lesson in any order.</p>
+    <p>{{lessons}} lessons are ready. The first track, <a class="link" href="d28-lessons.html#how-the-internet-works">{{track}}</a>, is written for anyone starting out, including people studying for entry-level IT certifications. {{coming}}</p>
+  </div>
+</section>
+
+<section class="made" id="facts" aria-labelledby="facts-h" data-light="orange">
+  <i class="at" id="how"></i><i class="at" id="lessons"></i>
+  <div class="board">
+    <h2 class="t-huge" id="facts-h">Every claim is checked before a lesson is published.</h2>
+    <div class="art">
+      <svg class="cable run run--wide" viewBox="0 0 1440 930" aria-hidden="true">
+        <path class="c1" d="M1120 525C1300 525 1310 890 1010 890H400C180 890 -20 691 184 555"/><path class="c2" d="M1120 525C1300 525 1310 890 1010 890H400C180 890 -20 691 184 555"/><path class="c3" d="M1120 525C1300 525 1310 890 1010 890H400C180 890 -20 691 184 555"/>
+        <path class="c1" d="M-20 640C150 640 200 470 440 470H800C960 470 1000 525 1120 525C1260 525 1360 440 1460 340"/><path class="c2" d="M-20 640C150 640 200 470 440 470H800C960 470 1000 525 1120 525C1260 525 1360 440 1460 340"/><path class="c3" d="M-20 640C150 640 200 470 440 470H800C960 470 1000 525 1120 525C1260 525 1360 440 1460 340"/>
+        <path class="way" d="M-10-11 4 0-10 11" transform="translate(720 890) rotate(180)"/><path class="way" d="M-10-11 4 0-10 11" transform="translate(1384 411) rotate(-41)"/>
+        <g class="claim"><rect x="-19" y="-11" width="38" height="22" rx="5"/><path d="M-10-3H10M-10 3H4"/><animateMotion dur="4.9s" begin="indefinite" fill="freeze" rotate="auto" path="M-20 640C150 640 200 470 440 470H800C960 470 1000 525 1120 525C1300 525 1310 890 1010 890H400C180 890 -20 691 184 555C262 503 330 470 440 470H800C960 470 1000 525 1120 525C1260 525 1360 440 1460 340"/></g>
+      </svg>
+      <svg class="cable run run--phone" viewBox="0 0 375 360" aria-hidden="true">
+        <path class="c1" d="M345 200C385 200 380 344 290 344H104C30 344 -16 285 39 195"/><path class="c2" d="M345 200C385 200 380 344 290 344H104C30 344 -16 285 39 195"/><path class="c3" d="M345 200C385 200 380 344 290 344H104C30 344 -16 285 39 195"/>
+        <path class="c1" d="M-600 240H-10C40 240 30 150 110 150H280C320 150 310 200 345 200H1000"/><path class="c2" d="M-600 240H-10C40 240 30 150 110 150H280C320 150 310 200 345 200H1000"/><path class="c3" d="M-600 240H-10C40 240 30 150 110 150H280C320 150 310 200 345 200H1000"/>
+        <path class="way" d="M-6-7 3 0-6 7" transform="translate(196 344) rotate(180)"/>
+        <g class="claim"><rect x="-14" y="-8" width="28" height="16" rx="4"/><path d="M-7-2H7M-7 2.500H3"/><animateMotion dur="4.9s" begin="indefinite" fill="freeze" rotate="auto" path="M-10 240C40 240 30 150 110 150H280C320 150 310 200 345 200C385 200 380 344 290 344H104C30 344 -16 285 39 195C58 164 75 150 110 150H280C320 150 310 200 345 200H1000"/></g>
+      </svg>
+      <div class="fig"><div class="pool"></div>{{art:page:sources}}</div>
+    </div>
+    <svg class="leads" viewBox="0 0 1440 930" aria-hidden="true"><path d="M898 26H870C828 26 818 48 818 88V452"/><circle cx="818" cy="456" r="5"/></svg>
+    <div class="note n1"><h3>It starts with the sources</h3><p>Every claim rests on two independent sources, or on the one standard that defines it. Each lesson lists them under Sources, at the end of Learn.</p></div>
+    <div class="note n2"><h3>A separate checker reads them</h3><p>The checker is an AI agent that had no part in the writing and is given only the lesson’s name. It opens each cited section on the publisher’s own site and copies out the passage behind the claim. A script then confirms that the passage is really there.</p></div>
+    <div class="note n3"><h3>What fails goes back</h3><p>A claim that is imprecise, out of date, unconfirmed or wrong is reworded, given another source or cut. Then a new checker looks. The report that failed is kept as it was written.</p></div>
+    <div class="note n4"><h3>What passes is published</h3><p>All {{lessons}} lessons have been through this. If one is changed later, its check no longer counts, and the site can’t be built until it passes again.</p></div>
+  </div>
+</section>
+
+<section class="kept" id="privacy" aria-labelledby="privacy-h" data-light="blue">
+  <i class="at" id="progress"></i>
+  <svg class="edge cable" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path class="ground" d="M0 30C360 190 960 210 1440 60V171H0Z"/><path class="c1" d="M0 30C360 190 960 210 1440 60"/><path class="c2" d="M0 30C360 190 960 210 1440 60"/><path class="c3" d="M0 30C360 190 960 210 1440 60"/></svg>
+  <div class="kept__in">
+    <div class="kept__say">
+      <h2 class="t-huge" id="privacy-h">What the site remembers stays in this browser.</h2>
+      <p class="t-lead">It is saved so you can pick up where you left off, on this device only, and never sent to a server. There are no accounts.</p>
+      <dl class="saved">
+        <div class="here"><dt>Which lessons you started and finished</dt><dd>This browser only</dd></div>
+        <div class="here"><dt>Light or dark theme</dt><dd>This browser only</dd></div>
+        <div class="not"><dt>Your Practice answers</dt><dd>Not saved at all</dd></div>
+      </dl>
+    </div>
+    <svg class="into" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/><path/><path/></svg>
+    <div class="fig" id="mine" data-light="orange"><div class="pool"></div>{{laptop}}</div>
+    <div class="reset">
+      <p id="reset-why">To start fresh, <span class="js-only">reset it here. Clearing</span><span class="no-js">clear</span> your browser data<span class="js-only"> does the same</span>.</p>
+      <div class="reset__do">
+        <button class="key key--cap" type="button" id="reset"><span>Reset progress</span></button>
+        <div id="ask" role="group" aria-label="Reset all progress on this device?" tabindex="-1" hidden>
+          <p aria-hidden="true">Reset all progress on this device?</p>
+          <button class="key" type="button" id="yes"><span>Reset</span></button>
+          <button class="key key--cap" type="button" id="no"><span>Cancel</span></button>
+        </div>
+        <p role="status" id="did"></p>
+      </div>
+    </div>
+  </div>
+  <svg class="edge edge--out cable" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path class="ground" d="M0 110C460 230 1060 130 1440 20V171H0Z"/><path class="c1" d="M0 110C460 230 1060 130 1440 20"/><path class="c2" d="M0 110C460 230 1060 130 1440 20"/><path class="c3" d="M0 110C460 230 1060 130 1440 20"/></svg>
+</section>
+
+<section class="thanks" id="credits" aria-labelledby="credits-h">
+  <h2 class="t-big" id="credits-h">Credits</h2>
+  <div class="thanks__in">
+    <p>Protocol Explorer and TryHackMe inspired TechConcepts: the first for the idea of watching a protocol work, the second for its friendly, guided way of teaching. They are inspiration only. TechConcepts is not affiliated with, endorsed by, or built from either of them.</p>
+    <p>The figures are drawn for TechConcepts with Anatomy, an open-source isometric kit by wheresryan22, used under the MIT licence.</p>
+    <p>The type is Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono, from the Braille Institute, made to be easy to read. Headings in a lesson are set in Barlow Semi Condensed, by the Barlow Project Authors.</p>
+  </div>
+</section>
+</main>
+{{foot}}
+<script>{{js}}</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lessons | TechConcepts</title>
+{{boot}}
+{{system}}
+<style>{{figcss}}</style>
+<style>{{css}}</style>
+</head>
+<body data-progress="none">
+{{defs}}
+{{store}}
+{{head:lessons}}
+<main id="main">
+<div class="top">
+  <div>
+    <h1 class="t-huge" id="say">Start at lesson&nbsp;1, or anywhere.</h1>
+    <p class="t-lead" id="more">{{total}} lessons in two tracks. If IT is new to you, take the first track from the top.</p>
+  </div>
+  <a class="key" id="go" href="#" data-href="{{start}}"><span>Start lesson 1</span></a>
+</div>
+
+<nav class="jumps" aria-label="Tracks">{{jumps}}</nav>
+
+<div class="walk">
+  <div class="pane" aria-hidden="true">
+    <svg class="pane__ground cable" data-light="blue" viewBox="0 0 1000 900" preserveAspectRatio="none"><path class="ground" d="M0 0H940C1000 190 1000 330 962 470C930 600 930 740 968 900H0Z"/><path class="c1" d="M940 0C1000 190 1000 330 962 470C930 600 930 740 968 900"/><path class="c2" d="M940 0C1000 190 1000 330 962 470C930 600 930 740 968 900"/><path class="c3" d="M940 0C1000 190 1000 330 962 470C930 600 930 740 968 900"/></svg>
+    <div class="pane__in">
+      <p class="pane__name"><span class="name">{{first-name}}</span><span class="pane__full">{{first-full}}</span></p>
+      <div class="pane__fig"><i class="pool" data-light="blue"></i>{{first-fig}}</div>
+    </div>
+  </div>
+  <div class="list">
+{{tracks}}
+  </div>
+</div>
+
+<svg class="walk__end cable" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path class="ground" d="M0 30C420 190 960 170 1440 50V171H0Z"/><path class="c1" d="M0 30C420 190 960 170 1440 50"/><path class="c2" d="M0 30C420 190 960 170 1440 50"/><path class="c3" d="M0 30C420 190 960 170 1440 50"/></svg>
+<div class="end">
+  <p class="t-lead end__check"><b>Every lesson here has been checked, claim by claim, against its sources.</b> Each one lists them at the end. <a class="link" href="d29-about.html#facts">How a lesson is made and checked</a></p>
+  <div class="end__soon">
+    <h2>Not ready yet</h2>
+    <p><b>{{planned}}</b> is next, and its first lesson is being written. {{planned-blurb}}</p>
+    <p>Planned after that: {{later}}.</p>
+  </div>
+</div>
+</main>
+{{foot}}
+<script type="application/json" id="know">{{know}}</script>
+<script>{{js}}</script>
+</body>
+</html>

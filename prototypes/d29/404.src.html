@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | TechConcepts</title>
+<meta name="robots" content="noindex">
+{{boot}}
+{{system}}
+<style>{{css}}</style>
+</head>
+<body>
+{{defs}}
+{{head:none}}
+<main id="main" class="lost" data-light="orange" tabindex="-1">
+  <form class="enter" id="enter" aria-label="Fix the address">
+    <label class="enter__bar"><span class="sr">Address on this site</span><em>techconcepts.app</em><input id="path" type="text" value="/" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></label>
+    <button class="enter__key"><span class="enter__top">Enter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v6a4 4 0 0 1-4 4H5M9.500 10.200 4.600 15l4.900 4.800"/></svg></span></button>
+  </form>
+  <p class="again" role="status" id="again"></p>
+  <div class="lost__say">
+    <h1 class="t-giant">Nothing is at this address.</h1>
+    <p class="t-lead">The link may be old, or the address may have a typo.<span class="js-only"> Fix it above and press Enter.</span></p>
+    <p class="lost__do"><a class="key key--cap" href="d27-home.html"><span>Go to Home</span></a><a class="key key--cap" href="d28-lessons.html"><span>See the lessons</span></a></p>
+    <p class="lost__why">The server is working, but it has nothing at this address. That is what the number 404 means. {{lesson}} shows where it comes from.</p>
+  </div>
+  <div class="fig"><div class="pool"></div>{{art:page:notFound}}</div>
+</main>
+{{foot}}
+<script>{{js}}</script>
+</body>
+</html>

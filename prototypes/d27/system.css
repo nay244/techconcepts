@@ -1,0 +1,206 @@
+/* TechConcepts, job 31: "Press Enter". Shared by every page (prototypes/d27/build.mjs inlines it).
+
+   The idea: light, not boxes. A page is a dark (or bright) room; what matters is lit from below in its chapter's colour.
+   1. Tokens   2. Chapter lights   3. Base and type   4. Header and footer   5. Keys, links, marks   6. Fields and pools   7. Figures
+
+   House rules for whoever builds on this:
+   - Nothing is outlined to group it. Use space, a .field (a ground of colour) or a .pool (light under a thing).
+   - Plain words are large and in --sans. The technical name follows in --mono (.name).
+   - Orange is "do this" and "you are here", and nothing else. A chapter's light is never the only signal.
+   - Sizes come from the type scale below. Headings are never condensed, never all capitals. */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  --sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+
+  /* Type scale. Each step is a clear jump; use the big ones once a page. */
+  --t-giant: clamp(2.9rem, 7.85vw, 8.6rem);  /* the page's one line: 46px to 113px at 1440 */
+  --t-huge: clamp(2.5rem, 5vw, 5.4rem);       /* a section that opens a place: 40 to 72 */
+  --t-big: clamp(1.9rem, 3.3vw, 3.3rem);      /* a step, a pulled sentence: 30 to 48 */
+  --t-lead: clamp(1.19rem, 1.55vw, 1.5rem);   /* the sentence under a heading: 19 to 22 */
+  --t-row: clamp(1.19rem, 1.6vw, 1.5rem);     /* a lesson's plain words in a list */
+  --t-body: 1.0625rem;                        /* 17 */
+  --t-small: .9375rem;                        /* 15, the smallest text on a page */
+
+  --edge: clamp(20px, 4.45vw, 104px);         /* the page's side margin: 20 at 375, 64 at 1440 */
+  --head-h: 76px;
+  --ease: cubic-bezier(.22, 1, .3, 1);        /* arrives and settles */
+  --ease-move: cubic-bezier(.6, 0, .2, 1);    /* leaves and arrives: a thing changing place */
+}
+@media (max-width: 720px) { :root { --head-h: 60px; } }
+
+/* Day: cool white, porcelain figures, colour that is really there. */
+:root, [data-theme='light'] {
+  color-scheme: light;
+  --ground: #f6f9fb;          /* the page */
+  --sky: #d5e5f0;             /* the room a scene stands in */
+  --raise: #ffffff;           /* a thing lying on the page: the address bar, a capture */
+  --ink: #10171d;             /* headings and strong words */
+  --text: #2d3942;            /* running text */
+  --quiet: #4a5862;           /* second-place text; AA on ground, sky and every field */
+  --hair: rgb(16 23 29 / .16);/* a hairline between rows of a real list */
+  --wire: #5f6d78;            /* leaders and cables: 3:1 on ground, sky and fields */
+  --act: #a93f0c;             /* orange as words, on --ground, --sky and --raise only: on a field use --ink */
+  --link: #154fa8;
+  --focus: #10171d;
+  --request: #1f63c0; --request-ink: #ffffff;
+  --reply: #7a4a2b;   --reply-ink: #ffffff;
+  --key-hi: #ffc593; --key-top: #ff9245; --key-lo: #f2752a; --key-side: #b8480f; --key-foot: #8c3307; --key-ink: #2b0f00;
+  --cap-hi: #ffffff; --cap-top: #f7fafb; --cap-lo: #e6edf1; --cap-side: #b9c6cf; --cap-foot: #93a3ae; --cap-ink: #10171d;
+  --cast: rgb(38 66 88 / .28);/* the shadow under a thing lying on the page */
+}
+/* Night: the Lesson page's own charcoal. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #101315;
+  --sky: #0c0f11;
+  --raise: #20262a;
+  --ink: #f5f7f8;
+  --text: #cdd4d8;
+  --quiet: #a0abb2;
+  --hair: rgb(243 245 246 / .16);
+  --wire: #7f8b93;
+  --act: #ff8a4a;
+  --link: #93bcff;
+  --focus: #ffffff;
+  --request: #6cb2ff; --request-ink: #04182e;
+  --reply: #dcb18a;   --reply-ink: #241206;
+  --key-hi: #ffd3a8; --key-top: #fd9150; --key-lo: #f0702e; --key-side: #9c3c0c; --key-foot: #6b2504; --key-ink: #240c00;
+  --cap-hi: #434c53; --cap-top: #333b41; --cap-lo: #2a3136; --cap-side: #171b1e; --cap-foot: #07090a; --cap-ink: #f5f7f8;
+  --cast: rgb(0 0 0 / .6);
+}
+
+/* ---------- 2. Chapter lights ----------
+   data-light on any element gives its subtree a colour: --light (the glow), --field (a ground of it), --glow-op.
+   The first four are the pairs in a network cable; the rest carry the longer track. */
+[data-light] { --glow-op: .85; }
+[data-light='orange'] { --light: #ff9a55; --field: #ffcfa9; }
+[data-light='blue']   { --light: #5ea5ff; --field: #b3d4fb; }
+[data-light='green']  { --light: #3fc27a; --field: #ade0c0; }
+[data-light='brown']  { --light: #d39a6b; --field: #ebd1b8; }
+[data-light='violet'] { --light: #a184f5; --field: #d8ccfa; }
+[data-light='teal']   { --light: #2fbccb; --field: #a6dfe4; }
+[data-light='rose']   { --light: #f078b4; --field: #f7c6dd; }
+[data-light='gold']   { --light: #dcc02e; --field: #ecdf97; }
+[data-theme='dark'] [data-light] { --glow-op: .68; }
+[data-theme='dark'] [data-light='orange'] { --light: #f0702e; --field: #3a1b0a; }
+[data-theme='dark'] [data-light='blue']   { --light: #3d8cf5; --field: #0e294b; }
+[data-theme='dark'] [data-light='green']  { --light: #2cb468; --field: #0c3422; }
+[data-theme='dark'] [data-light='brown']  { --light: #c58148; --field: #33210f; }
+[data-theme='dark'] [data-light='violet'] { --light: #8566ee; --field: #251a4a; }
+[data-theme='dark'] [data-light='teal']   { --light: #1aa6b6; --field: #07333a; }
+[data-theme='dark'] [data-light='rose']   { --light: #db5597; --field: #3b142b; }
+[data-theme='dark'] [data-light='gold']   { --light: #bfa522; --field: #312a08; }
+
+/* ---------- 3. Base and type ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 24px; }
+body { margin: 0; background: var(--ground); color: var(--text); font: 400 var(--t-body)/1.6 var(--sans); overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { color: var(--ink); font-weight: 500; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
+.t-giant { font-size: var(--t-giant); letter-spacing: -.045em; line-height: .98; }
+.t-huge { font-size: var(--t-huge); letter-spacing: -.042em; line-height: 1; }
+.t-big { font-size: var(--t-big); line-height: 1.06; }
+.t-lead { font-size: var(--t-lead); line-height: 1.45; text-wrap: pretty; }
+.t-small { font-size: var(--t-small); line-height: 1.5; }
+.quiet { color: var(--quiet); }
+.name { font-family: var(--mono); letter-spacing: 0; } /* a technical name, after its plain words */
+b, strong { color: var(--ink); font-weight: 600; }
+.page { padding-inline: var(--edge); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 6px; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: var(--edge); top: -80px; z-index: 50; padding: 12px 18px; border-radius: 10px; background: var(--ink); color: var(--ground); }
+.skip:focus { top: 12px; }
+
+/* ---------- 4. Header and footer ----------
+   No strip and no frame: the mark, three places and the light switch, straight on the page's ground. */
+.head { position: relative; z-index: 20; display: flex; align-items: center; height: var(--head-h); padding-inline: var(--edge); }
+.mark { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; color: var(--ink); font-size: 1.25rem; font-weight: 600; letter-spacing: -.025em; text-decoration: none; }
+.mark .logo { width: 32px; height: 32px; --logo-accent: var(--key-lo); }
+.head nav { display: flex; gap: clamp(2px, 1.4vw, 22px); margin-left: auto; }
+.head nav a { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding-inline: 10px; color: var(--text); font-size: 1.0625rem; text-decoration: none; }
+.head nav a::after { content: ''; position: absolute; inset: auto 10px 7px; height: 2px; border-radius: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 240ms var(--ease); }
+.head nav a:hover { color: var(--ink); }
+.head nav a:hover::after { transform: none; }
+.head nav a[aria-current] { color: var(--ink); font-weight: 600; }
+.head nav a[aria-current]::after { background: var(--key-lo); transform: none; }
+.lamp { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 -10px 0 clamp(2px, 1.4vw, 20px); padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; }
+.lamp svg { width: 22px; height: 22px; }
+.lamp .sun, [data-theme='dark'] .lamp .moon { display: none; }
+[data-theme='dark'] .lamp .sun { display: block; }
+@media (max-width: 520px) {
+  .mark span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mark { min-width: 44px; }
+  .head nav a { padding-inline: 8px; font-size: 1rem; }
+}
+@media (max-width: 350px) { .head { padding-inline: 14px; } .head nav a { padding-inline: 4px; } }
+
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding: 26px var(--edge) 34px; color: var(--quiet); font-size: var(--t-small); }
+.foot p { margin-right: auto; }
+.foot a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: var(--text); text-decoration: none; }
+.foot a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 720px) { .foot p { flex-basis: 100%; } }
+
+/* ---------- 5. Keys, links, marks ----------
+   A button is a key: a dished top on a taller body, and it goes down when you press it.
+   .key is the lit one (one a view); .key--cap is an unlit cap for controls. --lip is how far it stands up. */
+.key {
+  --lip: 7px; --side: 5px; --r: 13px;
+  position: relative; display: inline-flex; padding: 2px var(--side) var(--lip); border: 0; border-radius: calc(var(--r) + 3px);
+  background: linear-gradient(var(--key-side), var(--key-foot)); color: var(--key-ink);
+  font: 600 1.0625rem/1.15 var(--sans); letter-spacing: -.01em; text-decoration: none; cursor: pointer;
+  box-shadow: 0 12px 22px -12px var(--cast); -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.key > span { display: inline-flex; align-items: center; justify-content: center; gap: .55em; min-height: 47px; padding: 8px 20px; border-radius: var(--r); background: radial-gradient(120% 150% at 50% -30%, var(--key-hi), var(--key-top) 52%, var(--key-lo)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), inset 0 -1px 0 rgb(0 0 0 / .08); transition: transform 130ms var(--ease); }
+.key:hover > span { filter: brightness(1.05); }
+.key:active > span, .key.is-down > span { transform: translateY(calc(var(--lip) - 2px)); }
+.key--cap { background: linear-gradient(var(--cap-side), var(--cap-foot)); color: var(--cap-ink); }
+.key--cap > span { background: radial-gradient(120% 150% at 50% -30%, var(--cap-hi), var(--cap-top) 55%, var(--cap-lo)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25); }
+.key svg { width: 1.15em; height: 1.15em; flex: none; }
+.key:focus-visible { border-radius: calc(var(--r) + 3px); }
+.key[disabled] { opacity: .45; cursor: default; }
+
+.link { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--key-lo); text-underline-offset: .28em; }
+.link:hover { text-decoration-thickness: 4px; }
+.link--tap { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* A request is a hollow square, a reply an arrow back: the Lesson page's own marks. */
+.is-request { --msg: var(--request); --msg-ink: var(--request-ink); }
+.is-reply { --msg: var(--reply); --msg-ink: var(--reply-ink); }
+.sign { display: inline-block; flex: none; width: .72em; height: .72em; }
+.is-request .sign { border: .15em solid currentColor; border-radius: .12em; }
+.is-reply .sign { width: .95em; background: currentColor; clip-path: polygon(0 50%, 45% 4%, 45% 38%, 100% 38%, 100% 62%, 45% 62%, 45% 96%); }
+
+/* A lesson in a list: plain words, a wire, its name. The wire is the leader from the idea to its name. */
+.row { display: flex; align-items: center; gap: 14px; min-height: 48px; color: var(--ink); font-size: var(--t-row); letter-spacing: -.015em; line-height: 1.2; text-decoration: none; }
+.row::before { content: ''; order: 1; flex: 1 1 24px; min-width: 18px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--wire)); opacity: .7; transition: opacity 160ms; }
+.row .name { order: 2; color: var(--text); font-size: .82em; }
+.row:hover::before { background: var(--key-lo); opacity: 1; }
+
+/* ---------- 6. Fields and pools ---------- */
+/* .field: a ground of the chapter's colour, edge to edge. Its top edge is a cable (.field__cable), never a ruled line. */
+.field { position: relative; background: var(--field); }
+/* .pool: light under a thing. Put it behind the figure, in the figure's box. Words over a pool are --ink, never --text. */
+.pool { position: absolute; inset: auto; border-radius: 50%; background: radial-gradient(closest-side, var(--light), color-mix(in srgb, var(--light) 42%, transparent) 48%, transparent); opacity: var(--glow-op); pointer-events: none; }
+
+/* A cable: three strokes on one path make a round, lit wire in both themes. */
+.cable path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.cable .c1 { stroke: #5b6872; stroke-width: 9px; }
+.cable .c2 { stroke: #fbfdfe; stroke-width: 6.5px; }
+.cable .c3 { stroke: #c9d4db; stroke-width: 2.5px; transform: translateY(1.6px); }
+[data-theme='dark'] .cable .c1 { stroke: #8b969d; }
+[data-theme='dark'] .cable .c2 { stroke: #20262a; }
+[data-theme='dark'] .cable .c3 { stroke: #3b444a; transform: translateY(-1.4px); }
+
+/* ---------- 7. Figures ----------
+   src/art/lumen.css draws them. These rules only recolour: a brighter orange by day, and the figure's own pool off
+   (a page lights its figures with .pool, in the chapter's colour). */
+:root, [data-theme='light'] { --lit-a: #ffc07f; --lit-b: #f2701f; --halo: #45617a; --halo-op: .3; }
+.fig { position: relative; }
+.fig > svg { position: relative; display: block; width: 100%; height: auto; overflow: visible; animation: none; }
+.fig .lm-pool, .fig .lm-orbit { display: none; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; } }

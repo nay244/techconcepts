@@ -1,0 +1,98 @@
+/* About: what this is, how a lesson is made and checked, what stays in your browser, who to thank. */
+html { scroll-padding-top: 12px; }
+main { outline: 0; }
+html:not(.js) .lamp, html:not(.js) .js-only, html:not(.js) .reset__do, .js .no-js { display: none; }
+.at { position: absolute; top: 0; }
+
+.what { padding: clamp(20px, 3vw, 56px) var(--edge) clamp(44px, 5vw, 84px); }
+.what h1 { max-width: 15.5em; font-size: clamp(2.3rem, 5.3vw, 6rem); }
+.what__more { display: grid; gap: 18px; margin-top: clamp(22px, 2.8vw, 44px); }
+.what__more .t-lead { color: var(--ink); }
+
+/* ---------- The check: one cable through the desk, and a loop back for what fails ---------- */
+.made { --u: calc(min(100vw, 1800px) / 1440); position: relative; overflow-x: clip; }
+.run { position: absolute; overflow: visible; }
+.run path { vector-effect: none; }
+.way { stroke: var(--ink); stroke-width: 3.5px; }
+.claim { opacity: 0; } .claim.go { opacity: 1; }
+.claim rect { fill: var(--key-top); stroke: var(--key-side); stroke-width: 2; }
+.cable .claim path { stroke: var(--key-ink); stroke-width: 2px; }
+.note h3 { font-size: clamp(1.4rem, 1.75vw, 1.7rem); letter-spacing: -.03em; line-height: 1.1; }
+.note p { margin-top: 8px; text-wrap: pretty; }
+.leads path { fill: none; stroke: var(--key-lo); stroke-width: 2; vector-effect: non-scaling-stroke; } .leads circle { fill: var(--key-lo); }
+
+/* ---------- What is kept ---------- */
+.kept { position: relative; overflow-x: clip; }
+.kept .t-lead, .kept dd, .kept p { color: var(--ink); }
+.edge { display: block; position: relative; margin-block: -1px; width: 100%; height: clamp(60px, 9.5vw, 160px); overflow: visible; }
+.edge .ground { fill: var(--field); }
+.edge--out { background: var(--field); } .edge--out .ground { fill: var(--ground); }
+.kept__in { position: relative; background: var(--field); padding: clamp(6px, 1vw, 20px) var(--edge) 0; }
+.kept__say { position: relative; z-index: 1; }
+.kept .t-lead { max-width: 27em; margin-top: 18px; }
+#reset-why { text-wrap: balance; }
+.saved { margin-top: 26px; }
+.saved > div { position: relative; padding: 11px 0; }
+.saved dt { color: var(--ink); font-size: var(--t-row); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.saved dd { margin-top: 3px; }
+[data-theme='light'] .kept .fig { --light: var(--field); }
+.kept .fig .pool { inset: 10% -16% -8% -16%; transition: opacity 700ms; }
+.nm .nm-px { fill: #ee6a1c; opacity: 1; transition: opacity 500ms; } .nm .nm-px.soft { fill: #e9a878; } .nm .nm-page-bg { fill: #fff4e9; } .nm .nm-url { fill: #c4ccd1; } .nm .nm-glow { fill: url(#lm-top); transition: opacity 500ms; } .nm .nm-glow.on { opacity: .92; }
+/* Reset: the light goes out, because nothing is kept any more. */
+.into { position: absolute; z-index: 0; pointer-events: none; overflow: visible; }
+.into path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.is-clear .fig .pool { opacity: 0; } .is-clear .nm .nm-px, .is-clear .nm .nm-page-bg, .is-clear .nm .nm-glow.on { opacity: 0; }
+.reset { position: relative; z-index: 1; max-width: 30em; }
+.reset__do { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; min-height: 62px; margin-top: 14px; }
+#ask { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; outline-offset: 8px; }
+#ask p { flex-basis: 100%; font-weight: 600; }
+#did { font-weight: 600; }
+
+/* ---------- Credits ---------- */
+.thanks { padding: clamp(10px, 1.6vw, 26px) var(--edge) clamp(50px, 5vw, 80px); }
+.thanks__in { display: grid; gap: 16px; margin-top: 18px; }
+
+@media (min-width: 1000px) {
+  .what__more { grid-template-columns: 5fr 4fr; gap: 6vw; }
+  .kept__in { display: grid; grid-template-columns: 1fr min(39vw, 700px); column-gap: 3vw; }
+  .kept__say h2 { max-width: 11.5em; font-size: clamp(2.5rem, 4.6vw, 5rem); }
+  .kept .fig { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin-right: -2vw; }
+  .saved { width: 100%; }
+  .saved > div { width: fit-content; }
+  .reset { margin-top: 22px; }
+  .thanks { display: grid; grid-template-columns: 1fr 3fr; }
+  .thanks__in { grid-template-columns: 5fr 4fr; gap: 20px 4vw; margin-top: 6px; }
+  .thanks__in p:first-child { grid-row: 1 / span 2; font-size: var(--t-lead); line-height: 1.45; }
+}
+/* The board needs room for its words round the desk. Below 1160 the picture stands alone and the words follow it. */
+@media (min-width: 1160px) {
+  .board { position: relative; left: 50%; width: calc(1440 * var(--u)); height: calc(930 * var(--u)); margin-left: calc(-720 * var(--u)); }
+  .board h2 { position: absolute; left: var(--edge); top: 0; width: 11.2em; font-size: calc(70 * var(--u)); }
+  .run--phone { display: none; }
+  .run--wide { inset: 0; width: 100%; height: 100%; }
+  .art .fig { position: absolute; left: calc(380 * var(--u)); top: calc(202 * var(--u)); width: calc(640 * var(--u)); }
+  .art .pool { inset: 4% -10% -10% -14%; }
+  .leads { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; }
+  .note { position: absolute; z-index: 2; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); }
+  .n1 { --x: 64; --y: 262; --w: 290; } .n2 { --x: 912; --y: 10; --w: 464; } .n3 { --x: 420; --y: 716; --w: 600; } .n4 { --x: 1100; --y: 232; --w: 276; }
+  .note { font-size: clamp(.95rem, calc(17 * var(--u)), 1.1rem); line-height: 1.55; }
+}
+@media (max-width: 1159px) {
+  .run--wide, .leads { display: none; }
+  .board h2 { padding-inline: var(--edge); }
+  .art { position: relative; aspect-ratio: 375 / 360; margin-top: 8px; }
+  .run--phone { inset: 0; width: 100%; height: 100%; }
+  .run--phone .c1 { stroke-width: 7px; } .run--phone .c2 { stroke-width: 5px; } .run--phone .c3 { stroke-width: 2px; } .run--phone .way { stroke-width: 2.5px; }
+  .art .fig { position: absolute; left: 6%; top: 3%; width: 90%; }
+  .art .pool { inset: 0 -14% -10%; }
+  .note { margin: 24px var(--edge) 0; max-width: 36em; }
+}
+@media (min-width: 700px) and (max-width: 1159px) {
+  .board { display: grid; grid-template-columns: 1fr 1fr; } .board h2, .art { grid-column: 1 / -1; } .art { justify-self: center; width: min(100%, 640px); }
+}
+@media (max-width: 999px) {
+  .saved { margin-right: 0; }
+  .saved dt { max-width: 80%; }
+  .kept .fig { width: min(94%, 520px); margin: 14px auto 0; }
+  .reset { margin-top: 18px; }
+}
