@@ -447,7 +447,7 @@ test.describe('6. the live region and what a screen reader gets', () => {
     const tree = await page.locator('#steps').ariaSnapshot();
     expect(tree).toContain('Request from Your laptop:');
     expect(tree).toContain('Reply from The DNS resolver:');
-    expect(tree).toContain('example.net is 203.0.113.80.');
+    expect(tree).toContain('Answers that example.net is at 203.0.113.80.');
     expect(tree).not.toContain('SYN-ACK');
     expect(tree).not.toContain('Connection open');
     // Heard, not seen: the list takes no room in the caption.
@@ -641,7 +641,7 @@ test.describe('10. contrast', () => {
           await settledFrame(page);
           const all = await worst(page);
           // The message's slip has an arrow's shape, cut out of its own box; its words are read by their own pair.
-          expect(all.filter((t) => t.ratio < t.need && !/^(GET|HTTP|Host|Content-Type|LOOKUP|ANSWER|What|example\.net is)/.test(t.text)), `step ${step}`).toEqual([]);
+          expect(all.filter((t) => t.ratio < t.need && !/^(GET|HTTP|Host|Content-Type|LOOKUP|ANSWER|Asks|Answers)/.test(t.text)), `step ${step}`).toEqual([]);
           const slip = await page.locator('.talk').evaluate((el) => [getComputedStyle(el).color, getComputedStyle(el).backgroundColor]);
           expect(slip[0]).not.toBe(slip[1]);
         }

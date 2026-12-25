@@ -65,10 +65,10 @@ describe('12. the scene’s words are the lesson’s', () => {
     swapIn((unit) => (unit.purpose = 'A purpose line made for this test'));
     expect(homePage().steps.map((s) => plain(s.heading))).toEqual([
       'You type http://example.net and press Enter',
-      'Where is example.net?',
-      'Check the line works both ways',
+      'Find the IP address of example.net',
+      'Open a connection to the server',
       'A purpose line made for this test',
-      'Fetch the rest, and draw it',
+      'Get the other files and draw the page',
     ]);
   });
 
@@ -84,7 +84,7 @@ describe('12. the scene’s words are the lesson’s', () => {
     ['client-request', 'Your browser is the', 'narrative'],
     ['dns-resolution', 'So the laptop asks', 'narrative'],
     ['tcp-connection', 'The three messages', 'deep'],
-    ['http-exchange', 'The server answers with', 'narrative'],
+    ['http-exchange', 'The first line of the server’s', 'narrative'],
     ['render-page', 'On the way it finds', 'narrative'],
   ] as const)('29: at %s, a reworded pick and a second sentence with the same opening each fail by name', (id, start, from) => {
     const rewrite = (unit: Unit, change: (text: string) => string): void => {
@@ -124,8 +124,8 @@ describe('12. the scene’s words are the lesson’s', () => {
     expect(messages.map((list) => list.map((m) => [m.kind, m.words ?? '', m.lines.join(' / ')]))).toEqual([
       [],
       [
-        ['request', 'What’s the number for example.net?', 'LOOKUP'],
-        ['reply', 'example.net is 203.0.113.80.', 'ANSWER'],
+        ['request', 'Asks for the IP address of example.net.', 'LOOKUP'],
+        ['reply', 'Answers that example.net is at 203.0.113.80.', 'ANSWER'],
       ],
       [
         ['request', 'Open a connection', 'SYN'],
@@ -227,7 +227,7 @@ describe('32. counts, names and links change when the content does', () => {
   });
 
   test('the last words are the lesson’s first sentence', () => {
-    expect(homePage().last).toBe('Web pages arrive the same basic way: your browser asks for one, and a web server sends it back.');
+    expect(homePage().last).toBe('When you open a web page, your browser requests it from a web server and the server sends it back.');
   });
 
   test('31: a second document under the sentence fails the build, and so does a lesson not yet checked', () => {

@@ -50,7 +50,7 @@ describe('the page', () => {
       'How the Internet Works is 14 short lessons, from opening a web page to sending email, written for people starting out.',
       'Networking Concepts is 20 lessons on how devices find each other and talk. Some of what they show:',
       'That sentence is from lesson 1, and that is the document it rests on. Every lesson has been through an independent check of every claim against its sources, and lists them at the end.',
-      'Web pages arrive the same basic way: your browser asks for one, and a web server sends it back.',
+      'When you open a web page, your browser requests it from a web server and the server sends it back.',
     ]) {
       expect(all, words).toContain(words);
     }

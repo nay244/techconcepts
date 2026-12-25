@@ -22,9 +22,9 @@ export const HOME_LESSON = 'what-is-http';
  */
 export const PICKS: Record<string, { from: 'narrative' | 'deep'; starts: string[] }> = {
   'client-request': { from: 'narrative', starts: ['Your browser is the', 'It has nothing saved'] },
-  'dns-resolution': { from: 'narrative', starts: ['To send anything', 'So the laptop asks', 'Turning a name'] },
+  'dns-resolution': { from: 'narrative', starts: ['To send anything', 'So the laptop asks', 'This lookup is called'] },
   'tcp-connection': { from: 'deep', starts: ['The laptop uses', 'The three messages', 'Once it’s open'] },
-  'http-exchange': { from: 'narrative', starts: ['Now the browser asks', 'The first line starts with', 'The server answers with'] },
+  'http-exchange': { from: 'narrative', starts: ['Now the browser requests', 'The first line starts with', 'GET, the', 'The first line of the server’s', 'The page itself follows'] },
   'render-page': { from: 'narrative', starts: ['The browser reads', 'On the way it finds', 'The page is drawn'] },
 };
 
