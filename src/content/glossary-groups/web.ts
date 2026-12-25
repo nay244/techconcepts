@@ -250,7 +250,7 @@ export default defineGlossaryGroup({
         },
         {
           id: 'padlock-3',
-          text: 'It does not prove a site is trustworthy, so take care with what you share even on a site that has it.',
+          text: 'It does not prove a site is trustworthy, so take care with what you share.',
           cite: [EDGE_ICON, CHROME_SYMBOLS, rfc('rfc-8555', '1')],
         },
       ],
