@@ -164,6 +164,8 @@ test('10 to 12: the bar marks the track you are reading, one at a time, and neve
   expect(await current(page)).toEqual(['how-the-internet-works']);
   for (const size of [PHONE, DESKTOP]) {
     await visit(page, size);
+    await scrollToRow(page, 'arp');
+    await expect.poll(() => current(page), { message: `${size.width} in Networking` }).toEqual(['networking']);
     for (const y of [0, 0.3, 0.6, 1]) {
       await page.evaluate((f) => window.scrollTo(0, f * document.documentElement.scrollHeight), y);
       await scrollSettled(page);
@@ -474,9 +476,10 @@ test('48: Tab reaches the key, both track links, then the 34 rows in order, each
       page.evaluate(() => {
         const el = document.activeElement as HTMLElement;
         const box = el.getBoundingClientRect();
+        const bar = document.querySelector('.jumps')!.getBoundingClientRect();
         return {
           href: el.getAttribute('href'),
-          whole: box.top >= document.querySelector('.jumps')!.getBoundingClientRect().bottom - 0.5 && box.bottom <= window.innerHeight + 0.5,
+          whole: bar.top >= -0.5 && box.top >= bar.bottom - 0.5 && box.bottom <= window.innerHeight + 0.5,
           ring: getComputedStyle(el).outlineStyle !== 'none',
         };
       });
@@ -510,9 +513,10 @@ test('49 and 50: the focused row holds the drawing against the pointer, until it
 
 test('51: Shift+Tab from the footer lands the end link clear of the bar in a short window', async ({ page }) => {
   await visit(page, { width: 1440, height: 400 });
-  await page.locator('.site-foot a').first().focus();
-  await page.keyboard.press('Shift+Tab');
   const link = page.getByRole('link', { name: 'How a lesson is made and checked' });
+  await link.evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 10));
+  await page.locator('.site-foot a').first().evaluate((el) => (el as HTMLElement).focus({ preventScroll: true }));
+  await page.keyboard.press('Shift+Tab');
   await expect(link).toBeFocused();
   await scrollSettled(page);
   const { top, bar } = await link.evaluate((el) => ({ top: el.getBoundingClientRect().top, bar: document.querySelector('.jumps')!.getBoundingClientRect().bottom }));
@@ -644,7 +648,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
 test('56: every link and the key are at least 44px tall', async ({ page }) => {
   for (const size of [PHONE, DESKTOP]) {
     await visit(page, size);
-    const short = await page.locator('main a').evaluateAll((links) => links.filter((a) => a.getBoundingClientRect().height < 43.5).map((a) => `${a.textContent} ${a.getBoundingClientRect().height}`));
+    const short = await page.locator('main a').evaluateAll((links) => links.flatMap((a) => [...a.getClientRects()].filter((r) => r.height < 43.5).map((r) => `${a.textContent} ${r.height}`)));
     expect(short, `at ${size.width}`).toEqual([]);
   }
 });
