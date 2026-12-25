@@ -287,6 +287,8 @@ figcaption { min-height: 2.9em; margin-top: 12px; color: var(--ink); font-size: 
    Everything stands at 0 0 and is put in place by a transform, in --u: a 900th (phone: a 360th) of the picture's width. */
 .stage { position: relative; overflow: hidden; width: 100%; aspect-ratio: 900 / 600; background: var(--space); container-type: inline-size; contain: strict; --u: calc(100cqw / 900); }
 .stage.tall { max-width: 460px; margin-inline: auto; aspect-ratio: 360 / 530; }
+/* a narrow window that is not a phone, such as a side pane: the whole picture fits above the controls */
+@media (min-width: 480px) { .stage.tall { max-width: clamp(320px, calc((100svh - 260px) * 360 / 530), 460px); } }
 .stage .cv { position: absolute; inset: 0; --u: calc(100cqw / 900); }
 .stage.tall .cv { --u: calc(100cqw / 360); }
 .b, .t, .g { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
