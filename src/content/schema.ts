@@ -342,7 +342,7 @@ export const stepSchema = z.strictObject({
   backing: backingSchema.optional(),
 });
 
-/** Everyday idea first, then its name. */
+/** What the thing is, and its name (docs/voice.md). */
 export const termSchema = z.strictObject({
   id: slugSchema,
   idea: text,
