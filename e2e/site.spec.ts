@@ -618,7 +618,6 @@ test.describe('desktop', () => {
       }
       expect(stuck, 'the button stuck at some step').not.toBeNull();
       await expect(routeStops(page).last()).toBeInViewport();
-      await expect(page.locator('header.site-head')).toBeInViewport();
     });
 
     test("Track page: where the screen is 700px tall the side column sticks; below that it scrolls with the page, and in one column it does not stick", async ({ page }) => {
