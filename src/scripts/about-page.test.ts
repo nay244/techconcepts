@@ -1,248 +1,152 @@
-// About's words that are worked out from the content, and its analytics sentence, checked in the page's own markup.
-// The page is rendered with Astro's container (which needs this file's default node environment, and the React
-// renderer for the page's ResetProgress island) and parsed with jsdom. Each expected value is worked out from the same
-// sources the page uses, so a value written into the page by hand fails here once the content moves on.
+// About's words and markup (prototypes/d29-pages.md §About; d29-cases.md R1, H13, H16 and A9 to A13, A18). The page is
+// rendered with Astro's container (which needs this file's default node environment, and the React renderer for its
+// ResetProgress island) and parsed with jsdom. Counts and track names are changed under it, so a value written into the
+// page by hand fails here.
 // @ts-expect-error - no @types/node; vitest runs under node
-import { existsSync, readFileSync } from 'node:fs';
-// @ts-expect-error - no @types/node; vitest runs under node
-import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { getContainerRenderer } from '@astrojs/react/container-renderer';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { loadRenderers } from 'astro:container';
 // @ts-expect-error - no @types/jsdom in this project; jsdom is already here for the component tests
 import { JSDOM } from 'jsdom';
-import { expect, test, vi } from 'vitest';
-import { checkedOn, getEntries, getLesson, trackTotals } from '../content/registry';
+import { beforeEach, expect, test, vi } from 'vitest';
 import { comingSoonTracks, plannedTracks, tracks } from '../content/tracks';
-import { comingTracksSentence, factCheckSentence, sourceRows } from '../lib/about';
+import { comingTracksSentence, factCheckSentence } from '../lib/about';
+import { lessonCheckCounts } from '../lib/checked';
 import About from '../pages/about.astro';
 
-// The build's analytics token, which each render here sets for itself.
-const analytics = vi.hoisted(() => ({ token: undefined as string | undefined }));
-vi.mock('../lib/analytics', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../lib/analytics')>()),
+const set = vi.hoisted(() => ({ token: undefined as string | undefined, counts: null as { checked: number; total: number } | null, coming: null as string[] | null }));
+vi.mock('../lib/analytics', async (original) => ({
+  ...(await original<typeof import('../lib/analytics')>()),
   get analyticsToken() {
-    return analytics.token;
+    return set.token;
   },
 }));
-
-// The number of source rows the page is given in place of the DHCP lesson's, when a test sets one.
-const rows = vi.hoisted(() => ({ count: null as number | null }));
-vi.mock('../lib/about', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../lib/about')>();
+vi.mock('../lib/checked', async (original) => {
+  const actual = await original<typeof import('../lib/checked')>();
+  return { ...actual, lessonCheckCounts: () => set.counts ?? actual.lessonCheckCounts() };
+});
+vi.mock('../content/tracks', async (original) => {
+  const actual = await original<typeof import('../content/tracks')>();
   return {
     ...actual,
-    sourceRows: (sources: Parameters<typeof actual.sourceRows>[0]) =>
-      rows.count === null
-        ? actual.sourceRows(sources)
-        : Array.from({ length: rows.count }, (_, i) => ({ standard: `Standard ${i + 1}`, title: `Title ${i + 1}`, url: `https://example.com/${i + 1}` })),
+    get plannedTracks() {
+      return set.coming === null ? actual.plannedTracks : [];
+    },
+    get comingSoonTracks() {
+      return set.coming === null ? actual.comingSoonTracks : set.coming.map((title) => ({ ...actual.comingSoonTracks[0]!, title }));
+    },
   };
 });
 
-async function about(token?: string): Promise<Document> {
-  analytics.token = token;
-  rows.count = null;
+// The first render in a worker compiles the page; on a busy machine that takes longer than Vitest's 5 s.
+vi.setConfig({ testTimeout: 60_000 });
+
+beforeEach(() => Object.assign(set, { token: undefined, counts: null, coming: null }));
+
+async function about(): Promise<Document> {
   const container = await AstroContainer.create({ renderers: await loadRenderers([getContainerRenderer()]) });
-  return new JSDOM(await container.renderToString(About)).window.document;
+  return new JSDOM(await container.renderToString(About, { request: new Request('https://techconcepts.app/about') })).window.document;
 }
 
-const words = (el: Element | null | undefined): string => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
+/** An element's words as they are read: no drawing, and a space between one block and the next. */
+function words(el: Element | null): string {
+  const copy = el!.cloneNode(true) as Element;
+  for (const gone of copy.querySelectorAll('svg, script, style')) gone.remove();
+  for (const block of copy.querySelectorAll('h1, h2, h3, p, dt, dd')) block.after(' ');
+  return (copy.textContent ?? '').replace(/\s+/g, ' ').trim();
+}
 
-test('the stats count the tracks planned and the lessons ready from the content', async () => {
+const SECTIONS = ['what', 'facts', 'privacy', 'credits'] as const;
+
+test('the four parts hold the approved words, in order, with the two sentences of R1', async () => {
   const doc = await about();
-  const stat = (label: string): string =>
-    words([...doc.querySelectorAll('.stats > div')].find((d) => words(d.querySelector('dt')) === label)?.querySelector('dd'));
-
-  expect(stat('tracks planned')).toBe(String(tracks.length + plannedTracks.length + comingSoonTracks.length));
-  // A lesson two tracks list counts once: 20 ready in Networking, 14 in the tour, 4 shared.
-  const distinct = new Set(tracks.flatMap((t) => getEntries(t.id)).flatMap((e) => (e.available ? [e.slug] : [])));
-  expect(stat('lessons ready')).toBe(String(distinct.size));
-  expect(stat('lessons ready')).toBe('30');
-  expect(stat('lessons ready')).not.toBe(String(trackTotals(tracks.flatMap((t) => getEntries(t.id))).available));
-  expect(stat('accounts needed')).toBe('0');
+  const fixture = JSON.parse(readFileSync('src/scripts/about-words.fixture.json', 'utf8') as string) as Record<string, string>;
+  const { total } = lessonCheckCounts();
+  const fill = (s: string) =>
+    s
+      .replaceAll('{lessons}', String(total))
+      .replace('{track}', tracks[0]!.title)
+      .replace('{coming}', comingTracksSentence([...plannedTracks, ...comingSoonTracks].map((t) => t.title)));
+  expect([...doc.querySelectorAll('main > section')].map((s) => s.id)).toEqual(SECTIONS);
+  for (const id of SECTIONS) expect(words(doc.getElementById(id)), id).toBe(fill(fixture[id]!));
 });
 
-test('the tracks still to come start with CompTIA A+, the one being written', async () => {
+test('the lesson count and the tracks to come follow the content (A9)', async () => {
+  set.counts = { checked: 41, total: 41 };
+  set.coming = ['Threat & Vulnerability Management'];
   const doc = await about();
-  const sentence = comingTracksSentence([...plannedTracks, ...comingSoonTracks].map((t) => t.title));
-  expect(sentence).toContain('CompTIA A+');
-  expect(words(doc.querySelector('#what'))).toContain(sentence);
+  expect(words(doc.getElementById('what'))).toContain('41 lessons are ready.');
+  expect(words(doc.getElementById('what'))).toContain('One more track is on the way: Threat & Vulnerability Management.');
+  expect(words(doc.getElementById('what'))).not.toContain('&amp;');
+  expect(words(doc.getElementById('facts'))).toContain('All 41 lessons have been through this.');
 });
 
-test('the facts section says how many lessons have passed the fact-check, and makes no claim about exam tags', async () => {
-  const doc = await about();
-  const slugs = [...new Set(tracks.flatMap((t) => getEntries(t.id)).flatMap((e) => (e.available ? [e.slug] : [])))];
-  const checked = slugs.filter((slug) => checkedOn(slug) !== null).length;
-  const facts = words(doc.querySelector('#facts'));
-  expect(facts).toContain('Each lesson lists the standards it draws on under Sources at the end of Learn.');
-  expect(facts).toContain(factCheckSentence(checked, slugs.length));
-  expect(facts).not.toContain('exams and jobs');
-  expect(facts).not.toContain('is checked against the standards');
+test('with a lesson unchecked the page does not say all have been through the check (A10, H13)', async () => {
+  set.counts = { checked: 29, total: 30 };
+  const facts = words((await about()).getElementById('facts'));
+  expect(facts).not.toContain('lessons have been through this');
+  expect(facts).toContain(`What passes is published ${factCheckSentence(29, 30)} If one is changed later`);
 });
 
-test('the pace note says lessons are self-paced and gives no figure', async () => {
-  const doc = await about();
-  expect(words(doc.querySelector('.a-note p'))).toBe(
-    'Lessons are self-paced. Take as long as you need. This browser remembers where you stopped, so you can pick up where you left off.',
-  );
-});
-
-test('the analytics sentence is there only when the build was given a token', async () => {
+test('the analytics sentence is under the saved list with a token, and absent with none or with spaces (A11)', async () => {
   const sentence = 'The site counts page views with privacy-friendly analytics that use no cookies and know nothing about your progress.';
-  const says = (doc: Document): boolean => [...doc.querySelectorAll('#privacy p')].some((p) => words(p) === sentence);
-
-  expect(says(await about())).toBe(false);
-  expect(says(await about('   '))).toBe(false);
-  expect(says(await about('a-test-token'))).toBe(true);
+  const says = async (token?: string) => {
+    set.token = token;
+    const doc = await about();
+    const at = [...doc.querySelectorAll('p')].find((p) => words(p) === sentence);
+    if (at === undefined) return false;
+    expect(at.previousElementSibling?.tagName).toBe('DL');
+    return true;
+  };
+  expect(await says()).toBe(false);
+  expect(await says('   ')).toBe(false);
+  expect(await says('a-test-token')).toBe(true);
 });
 
-// ---------------------------------------------------------------- Folders (D21b, B27)
-
-const pageText = readFileSync('src/pages/about.astro', 'utf8');
-const style = pageText.slice(pageText.indexOf('<style is:global>'));
-
-/** The words of an element with the fold's two summary spans taken out, which are the only new words on the page. */
-function wordsWithoutFold(el: Element, also: string[] = []): string {
-  const copy = el.cloneNode(true) as Element;
-  for (const gone of copy.querySelectorAll(['.a-src__closed', '.a-src__open', ...also].join(','))) gone.remove();
-  return words(copy);
-}
-
-test('every sentence of today’s page is on the page, in today’s order within its section (check 1)', async () => {
-  const today = JSON.parse(readFileSync('src/scripts/about-words.fixture.json', 'utf8')) as Record<string, string>;
+test('every address the page publishes is there once, and the old sub-addresses too', async () => {
   const doc = await about();
-  // The list of sections moved into the opening; its words are the only addition there.
-  expect(wordsWithoutFold(doc.querySelector('section.a-open')!, ['nav.a-toc'])).toBe(today.opening);
-  const ids = [...doc.querySelectorAll('section.a-sec')].map((s) => s.id);
-  expect(ids).toEqual(['what', 'lessons', 'facts', 'credits', 'privacy']);
-  for (const id of ids) expect(wordsWithoutFold(doc.getElementById(id)!), id).toBe(today[id]);
+  for (const id of ['what', 'facts', 'how', 'lessons', 'privacy', 'progress', 'credits']) expect(doc.querySelectorAll(`[id="${id}"]`), id).toHaveLength(1);
+  expect(doc.querySelector('#how')!.closest('section')!.id).toBe('facts');
+  expect(doc.querySelector('#lessons')!.closest('section')!.id).toBe('facts');
+  expect(doc.querySelector('#progress')!.closest('section')!.id).toBe('privacy');
+  const ids = [...doc.querySelectorAll('[id]')].map((e) => e.id);
+  expect(ids.length).toBe(new Set(ids).size);
 });
 
-test('the fold’s summary holds exactly its two sets of words, and its list is named for the rows it holds', async () => {
+test('the track link goes to the track’s part of Lessons (A12)', async () => {
   const doc = await about();
-  const summary = doc.querySelector('details.a-src__more > summary')!;
-  expect([...summary.children].map((c) => [c.className, words(c)])).toEqual([
-    ['a-src__closed', 'Show the other 13'],
-    ['a-src__open', 'Hide the other 13'],
-  ]);
-  expect(doc.querySelector('details.a-src__more > ul')?.getAttribute('aria-label')).toBe('Sources 4 to 16');
+  expect([...doc.querySelectorAll('main a')].map((a) => [a.getAttribute('href'), words(a)])).toEqual([['/tracks#how-the-internet-works', tracks[0]!.title]]);
 });
 
-test('one h1, five h2 that are their sections’ tabs, three h3 in the parts, and the sources’ h3 (check 2)', async () => {
+test('one main, one h1; the drawings are silent and the saved list is pairs (A18, H16)', async () => {
   const doc = await about();
+  expect(doc.querySelectorAll('main')).toHaveLength(1);
+  expect(doc.querySelector('main')!.id).toBe('main');
   expect(doc.querySelectorAll('h1')).toHaveLength(1);
-  expect(words(doc.querySelector('h1'))).toBe('Watch it happen, then learn its name.');
-  const h2s = [...doc.querySelectorAll('main h2')];
-  expect(h2s.map(words)).toEqual(['What TechConcepts is', 'How a lesson works', 'Where the facts come from', 'Credits', 'Your progress stays with you']);
-  for (const h2 of h2s) {
-    expect(h2.classList.contains('cs-tab')).toBe(true);
-    const section = h2.parentElement!;
-    expect(section.firstElementChild).toBe(h2);
-    expect(section.getAttribute('aria-labelledby')).toBe(h2.id);
-  }
-  expect([...doc.querySelectorAll('ol.a-steps h3')].map(words)).toEqual(['See it happen', 'Get the idea, then the name', 'Check yourself']);
-  expect([...doc.querySelectorAll('ol.a-steps .n')].map((n) => [n.innerHTML, words(n)])).toEqual([
-    ['<b>1</b> Watch', '1 Watch'],
-    ['<b>2</b> Learn', '2 Learn'],
-    ['<b>3</b> Practice', '3 Practice'],
-  ]);
-  expect(words(doc.querySelector('div.a-src h3'))).toBe('Sources in the DHCP lesson');
+  const svgs = [...doc.querySelectorAll('main svg')];
+  expect(svgs.length).toBeGreaterThanOrEqual(8);
+  for (const svg of svgs) expect(svg.closest('[aria-hidden="true"]'), svg.getAttribute('class') ?? '').not.toBeNull();
+  const pairs = [...doc.querySelectorAll('#privacy dl > div')];
+  expect(pairs).toHaveLength(3);
+  for (const pair of pairs) expect([...pair.children].map((c) => c.tagName)).toEqual(['DT', 'DD']);
 });
 
-test('the counts are one card of three cells, each its figure after its words in the markup (check 3)', async () => {
+test('the title, the description and the current link in the header (H16)', async () => {
   const doc = await about();
-  const dl = doc.querySelector('dl.stats')!;
-  expect(dl.classList.contains('cs-card')).toBe(true);
-  for (const cell of dl.children) expect([...cell.children].map((c) => c.tagName)).toEqual(['DT', 'DD']);
+  expect(doc.title).toBe('About · TechConcepts');
+  expect(doc.querySelector('meta[name="description"]')!.getAttribute('content')).toBe('What TechConcepts is, how its lessons are made and checked, and what it saves in your browser.');
+  expect(doc.querySelector('.site-nav a[href="/about"]')!.getAttribute('aria-current')).toBe('page');
 });
 
-test('the list of sections is a card in the opening, after the counts, with five links and no lit one (checks 4, 27)', async () => {
-  const doc = await about();
-  const side = doc.querySelector('.a-open__side')!;
-  expect([...side.children].map((c) => c.tagName + '.' + [...c.classList].join('.'))).toEqual(['DL.stats.cs-card', 'NAV.a-toc.cs-card']);
-  const nav = side.querySelector('nav')!;
-  expect(nav.getAttribute('aria-label')).toBe('On this page');
-  expect(words(nav.querySelector('p.a-toc__h.cs-tab'))).toBe('On this page');
-  expect([...nav.querySelectorAll('a')].map((a) => [a.getAttribute('href'), words(a)])).toEqual([
-    ['#what', 'What it is'],
-    ['#lessons', 'How a lesson works'],
-    ['#facts', 'Where the facts come from'],
-    ['#credits', 'Credits'],
-    ['#privacy', 'Your progress'],
-  ]);
-  expect(doc.querySelectorAll('[aria-current="location"]')).toHaveLength(0);
+test('the laptop is served dark: nothing marks its section before the script has read storage (H11)', async () => {
+  const kept = (await about()).getElementById('privacy')!;
+  expect(kept.className).toBe('kept');
+  expect(kept.querySelector('svg.nm #nm-url-mine')!.textContent).toBe('techconcepts.app');
 });
 
-test('the sources show three rows and fold the rest, the same sources in the same order (check 5)', async () => {
-  const doc = await about();
-  const facts = doc.querySelector('.a-src')!;
-  const shown = [...facts.querySelectorAll(':scope > ul > li')];
-  const folded = [...facts.querySelectorAll('details.a-src__more > ul > li')];
-  expect(shown).toHaveLength(3);
-  expect(folded).toHaveLength(13);
-  expect(doc.querySelector('details.a-src__more')?.hasAttribute('open')).toBe(false);
-  const today = [...facts.querySelectorAll('a')].map((a) => [a.getAttribute('href'), words(a)]);
-  const dhcp = getLesson('dhcp')!;
-  const expected = sourceRows(dhcp.units.flatMap((u) => u.references)).map((r) => [r.url, r.title]);
-  expect(today).toEqual(expected);
-});
-
-test.each([
-  [6, 6, 0, null],
-  [4, 4, 0, null],
-  [7, 3, 4, 'Sources 4 to 7'],
-])('with %i sources the page shows %i and folds %i (the number is the list’s length less three, not a figure written in)', async (count, shown, folded, label) => {
-  analytics.token = undefined;
-  rows.count = count;
-  const container = await AstroContainer.create({ renderers: await loadRenderers([getContainerRenderer()]) });
-  const doc = new JSDOM(await container.renderToString(About)).window.document;
-  rows.count = null;
-  expect(doc.querySelectorAll('.a-src > ul > li')).toHaveLength(shown);
-  expect(doc.querySelectorAll('details.a-src__more > ul > li')).toHaveLength(folded);
-  if (folded === 0) expect(doc.querySelector('details')).toBeNull();
-  else {
-    expect(words(doc.querySelector('.a-src__closed'))).toBe(`Show the other ${folded}`);
-    expect(doc.querySelector('details.a-src__more > ul')?.getAttribute('aria-label')).toBe(label);
-  }
-});
-
-test('#privacy keeps its order: the words, the table, the analytics sentence, “To start fresh”, the island (check 28)', async () => {
-  const doc = await about('a-test-token');
-  const keep = doc.querySelector('#privacy .a-keep')!;
-  expect([...keep.children].filter((c) => !['SCRIPT', 'STYLE'].includes(c.tagName)).map((c) => (c.tagName === 'ASTRO-ISLAND' ? 'island' : c.tagName === 'P' ? words(c).slice(0, 14) : c.className))).toEqual([
-    'TechConcepts r',
-    'a-savedbox',
-    'The site count',
-    'To start fresh',
-    'island',
-  ]);
-  const table = keep.querySelector('.a-savedbox > table.a-saved')!;
-  expect(words(table.querySelector('caption'))).toBe('What the site remembers');
-  expect([...table.querySelectorAll('tbody tr')].map(words)).toEqual([
-    'Which lessons you started and finishedThis browser only',
-    'Light or dark themeThis browser only',
-    'Your Practice answersNot saved at all',
-  ]);
-});
-
-test('no script runs on the page but the header’s and the Reset island: the list-lighting script is gone, and so is every mention of it (check 27)', () => {
-  const toc = 'src/scripts/about-' + 'toc';
-  expect(existsSync(`${toc}.ts`)).toBe(false);
-  expect(existsSync(`${toc}.test.ts`)).toBe(false);
-  expect(pageText).not.toContain('<script');
-  // The two names are split here so this file does not find itself.
-  const gone = ['about-' + 'toc', 'follow' + 'Sections'].join('\\|');
-  expect((execSync(`git grep -n "${gone}" -- src e2e README.md || true`, { encoding: 'utf8' }) as string).trim()).toBe('');
-});
-
-test('the page imports the Card stack stylesheet on the line after site.css (case 0.4)', () => {
-  expect(pageText).toMatch(/import '\.\.\/components\/site\.css';\nimport '\.\.\/styles\/card-stack\.css';\n/);
-});
-
-test('the page’s styles: the scroll paddings, no blue links, no transition (checks 6, 17)', () => {
-  expect(style).toMatch(/html\s*\{[^}]*scroll-behavior:\s*smooth;[^}]*scroll-padding-top:\s*80px;[^}]*scroll-padding-bottom:\s*12px;/);
-  expect(style).not.toContain('var(--link)');
-  expect(style).not.toMatch(/transition/);
-  expect(style).not.toMatch(/position:\s*sticky/);
-  expect(style).not.toMatch(/\.ab--|\.pt-|\.toc-h|\bcard\b\s*\{/);
+test('About stands on the new stylesheet alone', () => {
+  const page = readFileSync('src/pages/about.astro', 'utf8') as string;
+  expect(page).toContain("import '../styles/system.css';");
+  expect(page).not.toMatch(/import [^\n]*(global\.css|card-stack|site\.css|tokens)/);
 });

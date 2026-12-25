@@ -171,7 +171,7 @@ test.describe('desktop', () => {
       // The same exchange with the line sealed is the next lesson.
       const sealed = d.locator('.demo__sealed');
       await expect(sealed).toContainText('And HTTPS?');
-      await expect(sealed).toContainText('HTTPS is HTTP with one extra job before the asking: seal the line.');
+      await expect(sealed).toContainText('HTTPS is HTTP with one step added before the browser requests a page: it sets up encryption with the site.');
       await expect(sealed.getByRole('link')).toHaveText('Lesson 2: HTTPS');
       await expect(sealed.getByRole('link')).toHaveAttribute('href', '/how-the-internet-works/what-is-https');
       // The sources are the block D5 designed (the cases below, in "H1"); here, that the first is the lesson's first.
@@ -673,7 +673,7 @@ test.describe('desktop', () => {
 
   test('About counts a lesson two tracks list once: 30 lessons ready', async ({ page }) => {
     await open(page, '/about');
-    await expect(page.locator('.stats > div', { has: page.locator('dt', { hasText: 'lessons ready' }) }).locator('dd')).toHaveText('30');
+    await expect(page.locator('#what')).toContainText('30 lessons are ready.');
   });
 
   test.describe('lessons Networking shares with the tour', () => {
@@ -773,7 +773,7 @@ test.describe('desktop', () => {
     await open(page, '/about');
     await page.getByRole('button', { name: 'Reset progress' }).click();
     await page.getByRole('button', { name: 'Reset', exact: true }).click();
-    await expect(page.locator('.a-reset [role="status"]')).toHaveText('Progress cleared');
+    await expect(page.locator('#privacy [role="status"]')).toHaveText('Progress cleared');
     await open(page, '/networking');
     await expect(stateOf(card)).toHaveText('Not started');
     await expect(stripWords(page)).toHaveText('0 of 20 lessons done');
@@ -863,11 +863,12 @@ test.describe('desktop', () => {
     await expect(page).toHaveTitle('About · TechConcepts');
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     const privacy = page.locator('#privacy');
-    await expect(privacy).toContainText('saved only in this browser, on this device, and never sent to a server');
-    const saved = privacy.getByRole('table', { name: 'What the site remembers' });
-    await expect(saved.getByRole('row', { name: /Which lessons you started and finished/ })).toContainText('This browser only');
-    await expect(saved.getByRole('row', { name: /Light or dark theme/ })).toContainText('This browser only');
-    await expect(saved.getByRole('row', { name: /Your Practice answers/ })).toContainText('Not saved at all');
+    await expect(privacy).toContainText('on this device only, and never sent to a server. There are no accounts.');
+    await expect(privacy.locator('dl > div')).toHaveText([
+      /Which lessons you started and finished\s*This browser only/,
+      /Light or dark theme\s*This browser only/,
+      /Your Practice answers\s*Not saved at all/,
+    ]);
     // The e2e build has no analytics token, so there is no sentence about analytics.
     await expect(page.locator('main')).not.toContainText('page views');
 
@@ -880,7 +881,7 @@ test.describe('desktop', () => {
     await page.getByRole('button', { name: 'Reset progress' }).click();
     await expect(page.getByRole('group', { name: 'Reset all progress on this device?' })).toBeFocused();
     await page.getByRole('button', { name: 'Reset', exact: true }).click();
-    await expect(page.locator('.a-reset [role="status"]')).toHaveText('Progress cleared');
+    await expect(page.locator('#privacy [role="status"]')).toHaveText('Progress cleared');
     await expect(page.getByRole('button', { name: 'Reset progress' })).toBeFocused();
 
     await open(page, '/');

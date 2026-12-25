@@ -52,6 +52,7 @@ const LE_ACME = vendor('letsencrypt-how', 'How It Works', 'the ACME client prove
 const MS_KEYPAIRS = vendor('microsoft-openssh-keys', 'Key pairs', 'Key pairs refer to the public and private key files');
 const MS_PUBLIC_SHARED = vendor('microsoft-azure-ssh-detailed', 'Overview of SSH and keys', 'Your public key can be shared with anyone');
 const MS_PRIVATE_HOME = vendor('microsoft-azure-ssh-detailed', 'Overview of SSH and keys', 'The private key remains on your local');
+const OPENBSD_KEYS = vendor('openbsd-man-ssh', 'AUTHENTICATION', 'The user should then copy the public key to');
 const MS_FTP = vendor('microsoft-app-service-ftp', 'Enforce FTPS', 'To disable unencrypted FTP');
 
 export default defineGlossaryGroup({
@@ -170,7 +171,7 @@ export default defineGlossaryGroup({
         {
           id: 'cipher-suite-3',
           text: 'In TLS 1.3 a suite names an encryption method and a hash, as in TLS_AES_128_GCM_SHA256; older versions’ suites also named the key exchange.',
-          cite: [B4_9846, nist52('3.3', 23), nist52('3.3.1', 23)],
+          cite: [B4_9846, d('rfc-9846', '1.3'), nist52('3.3', 23), nist52('3.3.1', 23)],
         },
       ],
       lessons: [{ lesson: 'what-is-tls', term: 'term-suite' }],
@@ -235,7 +236,7 @@ export default defineGlossaryGroup({
         {
           id: 'key-pair-3',
           text: 'In SSH the server keeps a user’s public key, and the user signs in by proving they hold the private key.',
-          cite: [d('rfc-4252', '7'), MS_PRIVATE_HOME],
+          cite: [d('rfc-4252', '7'), MS_PRIVATE_HOME, OPENBSD_KEYS],
         },
       ],
       lessons: [{ lesson: 'what-is-ssh', term: 'term-keypair' }],

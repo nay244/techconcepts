@@ -43,7 +43,8 @@ export const SOURCE_HOSTS: Record<SourceKind, readonly string[]> = {
   // WHATWG's three joined with What is HTTP: the HTML, URL and Fetch standards.
   'standards-body': ['html.spec.whatwg.org', 'url.spec.whatwg.org', 'fetch.spec.whatwg.org'],
   // CISA, the UK's NCSC, ENISA. NIST keeps its own kind.
-  government: [],
+  // CISA's joined with What is TLS: its DDoS guide, a table by OSI layer, handles SSL at layer 6.
+  government: ['www.cisa.gov'],
   // MITRE's CVE, CWE and ATT&CK; FIRST's CVSS.
   'security-reference': [],
   // ICANN and the five regional internet registries: ARIN, RIPE NCC, APNIC, LACNIC, AFRINIC. IANA keeps its own kind.
@@ -54,7 +55,9 @@ export const SOURCE_HOSTS: Record<SourceKind, readonly string[]> = {
   // Canonical's blog joined with What is DHCP: with Microsoft's page it is the second publisher that calls the four
   // messages DORA.
   // Baeldung's computer-science tutorials joined with What is SSH: with Cloudflare's page, its "Introduction to SSH" is the second publisher that places SSH at an OSI layer.
-  community: ['canonical.com', 'www.baeldung.com'],
+  // Red Hat's blog joined with What is TLS: it puts SSL encryption at layer 6.
+  // freeCodeCamp's article on the OSI model joined with IMAP's badge.
+  community: ['canonical.com', 'www.baeldung.com', 'www.redhat.com', 'www.freecodecamp.org'],
   // Three joined with What is HTTPS: what a browser shows and tries first is in its maker's own help pages
   // (Microsoft's and Google's), and what Let's Encrypt issues is in its own documentation.
   vendor: [
@@ -72,6 +75,11 @@ export const SOURCE_HOSTS: Record<SourceKind, readonly string[]> = {
     // Google Cloud's own documentation joined with Networking's Firewalls: with Palo Alto's, its Firewall Insights page is the
     // second publisher that names a shadowed rule (Cisco's pages say "rule preemption").
     'docs.cloud.google.com',
+    // IBM's own explainer pages joined with What is TLS: its OSI page is the first that puts SSL/TLS at a layer by name.
+    'www.ibm.com',
+    // AWS's and JumpCloud's explainer pages joined with POP3's and IMAP's badges: each puts the protocol at OSI layer 7.
+    'aws.amazon.com',
+    'jumpcloud.com',
   ],
   'cert-objectives': ['www.comptia.org', 'partners.comptia.org', 'learningnetwork.cisco.com'],
 };
@@ -3459,6 +3467,81 @@ export const SOURCES: SourceRegistry = defineSources([
     publisher: 'IETF',
     url: 'https://www.rfc-editor.org/rfc/rfc9205.html',
     anchor: 'https://www.rfc-editor.org/rfc/rfc9205.html#section-{n}',
+  },
+  {
+    id: 'cloudflare-tls',
+    kind: 'vendor',
+    short: 'Cloudflare TLS',
+    title: 'What is Transport Layer Security (TLS)?',
+    publisher: 'Cloudflare',
+    url: 'https://www.cloudflare.com/learning/ssl/transport-layer-security-tls/',
+  },
+  {
+    id: 'ibm-osi-model',
+    kind: 'vendor',
+    short: 'IBM OSI model',
+    title: 'What is the OSI model?',
+    publisher: 'IBM',
+    url: 'https://www.ibm.com/think/topics/osi-model',
+  },
+  {
+    id: 'cisa-ddos-guide',
+    kind: 'government',
+    short: 'CISA DDoS guide',
+    title: 'DDoS Quick Guide',
+    publisher: 'CISA',
+    url: 'https://www.cisa.gov/sites/default/files/publications/DDoS%20Quick%20Guide.pdf',
+  },
+  {
+    id: 'redhat-osi-model',
+    kind: 'community',
+    short: 'Red Hat blog',
+    title: 'Decyphering the OSI model of networking: 7 layers of bean dip',
+    publisher: 'Red Hat',
+    url: 'https://www.redhat.com/en/blog/osi-model-bean-dip',
+  },
+  {
+    id: 'rfc-5465',
+    kind: 'rfc',
+    short: 'RFC 5465',
+    title: 'The IMAP NOTIFY Extension',
+    publisher: 'IETF',
+    url: 'https://www.rfc-editor.org/rfc/rfc5465.html',
+    anchor: 'https://www.rfc-editor.org/rfc/rfc5465.html#section-{n}',
+  },
+  // The offline, online and disconnected mail models: what POP3 and IMAP each do with your mail.
+  {
+    id: 'rfc-1733',
+    kind: 'rfc',
+    short: 'RFC 1733',
+    title: 'Distributed Electronic Mail Models in IMAP4',
+    publisher: 'IETF',
+    url: 'https://www.rfc-editor.org/rfc/rfc1733.html',
+    anchor: 'https://www.rfc-editor.org/rfc/rfc1733.html#section-{n}',
+  },
+  {
+    id: 'aws-osi-model',
+    kind: 'vendor',
+    short: 'AWS OSI model',
+    title: 'What is the OSI model?',
+    publisher: 'Amazon Web Services',
+    url: 'https://aws.amazon.com/what-is/osi-model/',
+  },
+  {
+    id: 'jumpcloud-layer-7',
+    kind: 'vendor',
+    short: 'JumpCloud layer 7',
+    title: 'Understanding Layer 7: The Application Layer of the OSI Model',
+    publisher: 'JumpCloud',
+    url: 'https://jumpcloud.com/it-index/understanding-layer-7-the-application-layer-of-the-osi-model',
+  },
+  {
+    id: 'freecodecamp-osi-model',
+    kind: 'community',
+    short: 'freeCodeCamp',
+    title: 'The OSI Model – The 7 Layers of Networking Explained in Plain English',
+    publisher: 'freeCodeCamp',
+    url: 'https://www.freecodecamp.org/news/osi-model-networking-layers-explained-in-plain-english/',
   },
 ]);
 

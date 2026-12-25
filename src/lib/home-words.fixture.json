@@ -109,7 +109,7 @@
   "Which page or file on the site",
   "Path",
   "And HTTPS?",
-  "HTTPS is HTTP with one extra job before the asking: seal the line. After that the conversation is the same, but only the two ends can read it.",
+  "HTTPS is HTTP with one step added before the browser requests a page: it sets up encryption with the site. After that the requests and responses are the same, but only the two ends can read them, and nobody in between can change them unnoticed.",
   "Lesson 2: HTTPS",
   "Checked 25 Dec 2026, 21 sources",
   "1",
