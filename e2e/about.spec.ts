@@ -121,7 +121,7 @@ test.describe('Reset progress', () => {
   }
 
   test('the laptop is lit with a lesson started, by the new record or the old one (A3)', async ({ page }) => {
-    for (const keys of [{ [V2]: WITH_LESSON }, { [V1]: OLD_WITH_LESSON }]) {
+    for (const keys of [{ [V2]: WITH_LESSON }, { [V1]: OLD_WITH_LESSON }] as Record<string, string>[]) {
       await visitWith(page, keys);
       await expect.poll(async () => (await light(page)).every((o) => o > 0.5), { message: Object.keys(keys)[0] }).toBe(true);
     }
