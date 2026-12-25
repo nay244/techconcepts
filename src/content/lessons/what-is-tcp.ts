@@ -584,7 +584,7 @@ export default defineLesson({
           title: 'Retransmission',
           sub: 'The lost piece is sent again',
           narrative:
-            'The server sends piece 2 again. This time it arrives, the gap is filled, and the laptop passes all 4380 bytes to the browser, in order. Then it acknowledges everything up to byte 4380. Sending a lost piece again is a **retransmission**. The browser still gets the whole page, in order, but later.',
+            'The server sends piece 2 again. This time it arrives and fills the gap, so the laptop can pass pieces 2 and 3 to the browser, in order. Then it acknowledges everything up to byte 4380. Sending a lost piece again is a **retransmission**. The browser still gets the whole page, in order, but later.',
           deep: [
             {
               text: 'Only the missing segment was resent, not the whole page.',
@@ -833,7 +833,7 @@ export default defineLesson({
           },
           {
             id: 'term-sack',
-            idea: 'A list of the later data that did arrive',
+            idea: 'Selective acknowledgement: a list of the later data that did arrive',
             name: 'SACK',
             cite: [rfc('rfc-2018', '1', true), rfc('rfc-2018', '3', true)],
           },
