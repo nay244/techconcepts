@@ -76,6 +76,10 @@ const MS_APP_SERVICE_KX = vendor('microsoft-app-service-certificates', MS_APP_SE
 const PA_RTT = vendor('paloalto-tls-handshake', 'https://www.paloaltonetworks.com/cyberpedia/what-is-a-tls-handshake', 'TLS Handshake FAQs', 'A%20standard%20TLS%201.2%20handshake');
 const PA_MTLS = vendor('paloalto-tls-handshake', 'https://www.paloaltonetworks.com/cyberpedia/what-is-a-tls-handshake', 'TLS Handshake FAQs', 'also%20known%20as%20Mutual%20TLS');
 const PA_SSL_CERT = vendor('paloalto-tls-certificate', 'https://www.paloaltonetworks.com/cyberpedia/what-is-tls-certificate', 'TLS vs SSL Certificates', 'While%20the%20term');
+const IBM_OSI = vendor('ibm-osi-model', 'https://www.ibm.com/think/topics/osi-model', 'Layer 6: The presentation layer', 'It%20supports%20secure%20sockets%20layer');
+/** One table by OSI layer; its row for layer 6 is on the PDF's first page. */
+const CISA_OSI = cite('cisa-ddos-guide', 'Attack Possibilities by OSI Layer', { url: 'https://www.cisa.gov/sites/default/files/publications/DDoS%20Quick%20Guide.pdf#page=1' });
+const REDHAT_OSI = cite('redhat-osi-model', 'Layer 6: Presentation', { url: 'https://www.redhat.com/en/blog/osi-model-bean-dip#layer-6-presentation' });
 const CF_TLS_CERT = vendor('cloudflare-tls', 'https://www.cloudflare.com/learning/ssl/transport-layer-security-tls/', 'What is a TLS certificate?', 'the%20certificate%20is%20also%20known%20as');
 const CF_MTLS = vendor('cloudflare-client-certificates', 'https://developers.cloudflare.com/ssl/client-certificates/', 'Client certificates (mTLS)', 'Mutual%20TLS%20%28mTLS%29%20adds');
 
@@ -137,7 +141,7 @@ export default defineLesson({
       fullName: 'Transport Layer Security (SSL is its old name)',
       purpose: 'Encryption and proof of identity',
       group: 'security',
-      osi: 'spans',
+      osi: { layers: [6], cite: [IBM_OSI, CISA_OSI, REDHAT_OSI] },
       backing: { traces: ['fact-stands', 'fact-purpose', 'fact-gives', 'fact-retired'] },
       scene: {
         title: 'The TLS handshake, step by step',
