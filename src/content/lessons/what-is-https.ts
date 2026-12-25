@@ -381,7 +381,7 @@ export default defineLesson({
             'So that only they can read what follows, the two sides set up encryption with the **TLS handshake**: the first messages, which agree on the keys and check the certificate. The browser offers the encryption methods it can use. The server picks one and sends its **certificate**, which proves who it is and is signed by an organisation browsers trust. The browser checks that it names techconcepts.app. Each side also sends the public half of a new key and keeps the other half. Both work out the same **shared secret**, which never crosses the network. From here on, everything is **encrypted**.',
           deep: [
             {
-              text: 'This is TLS 1.3. The ClientHello carries a key share; the ServerHello, certificate, CertificateVerify and Finished come back in one flight; the client’s Finished completes it. The handshake costs one round trip. The key exchange is usually X25519, which browsers now pair with ML-KEM, a post-quantum method. The ClientHello names the site in plain text (SNI), so a watcher sees the name; Encrypted Client Hello (ECH) can hide it. The TLS/SSL lesson takes the handshake one message at a time.',
+              text: 'This is TLS 1.3. The ClientHello carries a key share; the ServerHello, certificate, CertificateVerify and Finished come back in one flight; the client’s Finished completes it. The handshake costs one round trip. The key exchange is usually X25519, now widely paired with ML-KEM, a post-quantum method. The ClientHello names the site in plain text (SNI), so a watcher sees the name; Encrypted Client Hello (ECH) can hide it. The TLS/SSL lesson takes the handshake one message at a time.',
               cite: [
                 ABSTRACT_9846,
                 rfc('rfc-9846', '2', true),
@@ -854,7 +854,7 @@ export default defineLesson({
           {
             id: 'fact-kx',
             label: 'Key exchange',
-            value: 'each side sends the public half of a new key and keeps the other half, and both work out the same shared secret, which never crosses the network; usually X25519, which browsers now pair with ML-KEM, a post-quantum method',
+            value: 'each side sends the public half of a new key and keeps the other half, and both work out the same shared secret, which never crosses the network; usually X25519, now widely paired with ML-KEM, a post-quantum method',
             cite: [ABSTRACT_10024, rfc('rfc-10024', '2', true), CF_PQC, rfc('rfc-7748', '6.1', true)],
           },
           {
