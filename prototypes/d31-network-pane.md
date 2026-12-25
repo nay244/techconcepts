@@ -75,6 +75,7 @@ The switch is one line, the unit's id in `src/scenes/beats.ts`. It is not a less
 
 - **1173×719 and 1280×800, steps 1 to 4:** the map is smaller than before D31 (384px from 455, 506 from 587), because the column takes width there. Step 5 is larger than it was at both.
 - **`e2e/figure-floor.spec.ts` fails for HTTP at 1280×800, and passed before D31.** It asks for 603px and reads the map as step 5 opens. The map was 604px then, and shrank to 495 as the table got its rows; now it is 506px from the step's start to its end. A map that holds still cannot meet that floor in this pane. The floor for HTTP needs a decision: 506, or the size at the step's end for every lesson.
+- **`e2e/controls.spec.ts`, "12 and 13", runs out of time**, and passed before D31: it plays step 3 twice, which now takes 26 s, inside the default 30 s. It needs a longer limit; what it checks still holds.
 - **320×568:** the map is 177px wide. Everything on it can be read, but it is small.
 - **In the column** the window has no room for the words "Your browser": its address, and the line to the laptop, say whose it is.
 
