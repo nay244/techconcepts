@@ -703,7 +703,7 @@ test.describe('the Glossary in the Card stack look', () => {
           window.scrollTo(0, s.getBoundingClientRect().top + scrollY + s.getBoundingClientRect().height / 2);
         }, tallest);
         await settle(page);
-        expect(Math.abs((await top(page, `#${tallest} .gl-bar`))).toBeLessThanOrEqual(1);
+        expect(Math.abs((await top(page, `#${tallest} .gl-bar`)))).toBeLessThanOrEqual(1);
       });
 
       test('the last letter’s bar is reachable and works: its key puts it below the header, and its "All letters" brings the keys back', async ({ page }) => {
