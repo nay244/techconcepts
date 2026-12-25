@@ -181,23 +181,17 @@ test.describe('Reset progress', () => {
 
 // ---------------------------------------------------------------- addresses (check 7, A7, A8)
 
-const ADDRESSES = [
-  ['what', '#what-h'],
-  ['facts', '#facts-h'],
-  ['how', '#facts-h'],
-  ['lessons', '#facts-h'],
-  ['privacy', '#privacy-h'],
-  ['progress', '#privacy-h'],
-  ['credits', '#credits-h'],
-] as const;
+const ADDRESSES = ['what', 'facts', 'how', 'lessons', 'privacy', 'progress', 'credits'] as const;
 
-/** The part's heading is in the window, or the page is at its foot. */
-const landed = (page: Page, heading: string) =>
-  page.evaluate((sel) => {
-    const top = document.querySelector(sel)!.getBoundingClientRect().top;
+/** The address's own element is at the top of the window, under the root's 12px, or the page is at its foot. */
+const landed = (page: Page, id: string) =>
+  page.evaluate((i) => {
+    const target = document.getElementById(i);
+    if (target === null) return 'no such address';
+    const top = target.getBoundingClientRect().top;
     const atFoot = scrollY + innerHeight >= document.documentElement.scrollHeight - 1.5;
-    return atFoot || (top >= 0 && top < innerHeight * 0.8) ? 'landed' : `heading at ${Math.round(top)}`;
-  }, heading);
+    return Math.abs(top - 12) <= 2 || (atFoot && top >= 0 && top < innerHeight) ? 'landed' : `top at ${Math.round(top)}`;
+  }, id);
 
 test.describe('addresses', () => {
   for (const scripts of [true, false]) {
@@ -205,11 +199,10 @@ test.describe('addresses', () => {
       for (const [w, h] of SIZES) {
         const ctx = await browser.newContext({ javaScriptEnabled: scripts, viewport: { width: w, height: h } });
         const page = await ctx.newPage();
-        for (const [id, heading] of ADDRESSES) {
+        for (const id of ADDRESSES) {
           await page.goto('about:blank');
           await page.goto(`${baseURL}/about#${id}`);
-          await expect.poll(() => landed(page, heading), { message: `${w} #${id}` }).toBe('landed');
-          if (id !== 'what') expect(await page.evaluate(() => scrollY), `${w} #${id} moved`).toBeGreaterThan(0);
+          await expect.poll(() => landed(page, id), { message: `${w} #${id}` }).toBe('landed');
         }
         await ctx.close();
       }
@@ -220,7 +213,7 @@ test.describe('addresses', () => {
     await visit(page, '/glossary');
     await page.locator('a[href="/about#facts"]').first().click();
     await page.waitForURL(/\/about#facts$/);
-    await expect.poll(() => landed(page, '#facts-h')).toBe('landed');
+    await expect.poll(() => landed(page, 'facts')).toBe('landed');
     await expect(page.locator('#facts-h')).toHaveText('Every claim is checked before a lesson is published.');
   });
 
