@@ -71,6 +71,14 @@ const said = (page: Page) => page.locator('#say');
 /** The text of each underlined range. */
 const underlined = (page: Page) => page.evaluate(() => [...(CSS.highlights.get('found') ?? [])].map((r) => (r as Range).toString()));
 const sideways = async (page: Page): Promise<number> => (await pageOverflow(page)).sideways;
+/** The words that reach past either side of the window. `main` clips, so a sideways scroll alone would not show them. */
+const outside = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll('main *')]
+      .filter((e) => e.childElementCount === 0 && e.textContent!.trim() && e.checkVisibility() && !e.closest('svg, .sr, .see'))
+      .filter((e) => [...e.getClientRects()].some((r) => r.width > 1 && (r.right > innerWidth + 1 || r.left < -1)) || (e.clientWidth > 0 && e.scrollWidth > e.clientWidth + 1))
+      .map((e) => e.textContent!.trim().slice(0, 30)),
+  );
 
 test.describe('the Glossary page', () => {
   test.beforeEach(async ({}, testInfo) => {
@@ -201,6 +209,7 @@ test.describe('the Glossary page', () => {
     await type(page, 'a'.repeat(400));
     await expect(page.locator('.none')).toBeVisible();
     expect(await sideways(page)).toBe(0);
+    expect(await outside(page)).toEqual([]);
   });
 
   test('G17: one definition open at each keystroke, and every definition back under its own word at the end', async ({ page }) => {
@@ -248,7 +257,7 @@ test.describe('the Glossary page', () => {
           return { top: r.top, field: scrollY > 0 ? document.querySelector('.find__bar')!.getBoundingClientRect().bottom : 0, height: innerHeight };
         }, hash);
         // The last letters cannot scroll to the top: in view is enough.
-        expect(at.top, hash).toBeGreaterThanOrEqual(at.field - 1);
+        expect(at.top, hash).toBeGreaterThanOrEqual(Math.max(0, at.field - 1));
         expect(at.top, hash).toBeLessThan(at.height);
       }
     }
@@ -262,7 +271,7 @@ test.describe('the Glossary page', () => {
         expect(s.name, `${size.width} ${hash}`).toBe(name);
         expect(s.top!, hash).toBeGreaterThanOrEqual(0);
         expect(s.top!, hash).toBeLessThan(size.height - 20);
-        if (size.width < 1000) expect(s.top!, hash).toBeGreaterThanOrEqual(s.field - 1);
+        if (size.width < 1000) expect(s.top!, hash).toBeGreaterThanOrEqual(Math.max(0, s.field - 1));
       }
     }
   });
@@ -486,11 +495,12 @@ test.describe('the Glossary page', () => {
         let stops = 0;
         for (let i = 0; i < 200; i++) {
           await page.keyboard.press(key);
+          // Hidden is under the sticky field, or above the window.
           const at = await page.evaluate(() => {
             const e = document.activeElement!;
             const field = document.querySelector('.find__bar')!.getBoundingClientRect();
             const r = e.getBoundingClientRect();
-            return { word: e.matches('#idx .w a'), id: e.textContent, hidden: r.top < field.bottom - 0.5 && r.bottom > field.top, find: e.id === 'q' || e.closest('nav.az') !== null || e.closest('.site-foot') !== null };
+            return { word: e.matches('#idx .w a'), id: e.textContent, hidden: r.top < Math.max(0, field.bottom) - 0.5, find: e.id === 'q' || e.closest('nav.az') !== null || e.closest('.site-foot') !== null };
           });
           if (at.word) {
             stops++;
@@ -565,10 +575,19 @@ test.describe('the Glossary page', () => {
   });
 
   test('G37: the dictionary is hidden from the first paint, before the page’s script runs', async ({ page }) => {
-    await page.route('**/*.js', (route) => route.abort());
+    // The page's own script left out, whether it is inlined or a file; the head's one line that sets `js` stays.
+    await page.route('**/glossary', async (route) => {
+      const response = await route.fetch();
+      const body = (await response.text()).replace(/<script type="module"[^>]*>[\s\S]*?<\/script>/g, '');
+      await route.fulfill({ response, body });
+    });
     await page.setViewportSize(DESKTOP);
     await page.goto('/glossary');
-    await expect(page.locator('.def:visible')).toHaveCount(0);
+    await expect(page.locator('html')).toHaveClass(/\bjs\b/);
+    await expect(page.locator('.def')).not.toHaveCount(0);
+    // Nothing of the script's has run.
+    await expect(page.locator('.def[hidden]')).toHaveCount(0);
+    expect(await page.locator('.def').evaluateAll((defs) => defs.filter((d) => getComputedStyle(d).display !== 'none').length)).toBe(0);
   });
 
   test('G38: every term open with its sources open makes no sideways scroll', async ({ page }) => {
@@ -581,7 +600,8 @@ test.describe('the Glossary page', () => {
           a.click();
           const def = document.querySelector('.def:not([hidden])')!;
           for (const d of def.querySelectorAll('details')) d.open = true;
-          const over = [...def.querySelectorAll('*')].some((e) => e.getBoundingClientRect().right > innerWidth + 1);
+          // A line that cannot wrap leaves its box's edge where it was, so each box's own overflow is read too.
+          const over = [def, ...def.querySelectorAll('*:not(.sr)')].some((e) => e.getBoundingClientRect().right > innerWidth + 1 || (e.clientWidth > 1 && e.scrollWidth > e.clientWidth + 1));
           if (over || document.documentElement.scrollWidth > innerWidth) out.push(a.textContent!);
           for (const d of def.querySelectorAll('details')) d.open = false;
         }
@@ -597,6 +617,7 @@ test.describe('the Glossary page', () => {
       await page.setViewportSize({ width, height: 800 });
       await settledFrame(page);
       expect(await sideways(page), `${width}`).toBe(0);
+      expect(await outside(page), `${width}`).toEqual([]);
     }
   });
 
@@ -604,7 +625,7 @@ test.describe('the Glossary page', () => {
     await visit(page, { width: 1000, height: 700 });
     await page.locator('#ack a').click();
     const def = page.locator('.pane .def');
-    for (const d of await def.locator('summary').all()) await d.click();
+    await def.evaluate((e) => e.querySelectorAll('details').forEach((d) => (d.open = true)));
     expect(await def.evaluate((e) => e.scrollHeight > e.clientHeight)).toBe(true);
     const last = def.locator('.src p a').last();
     await last.focus();
