@@ -1,5 +1,3 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { afterEach, expect, test, vi } from 'vitest';
 import { drawNetMap, type NetMapData } from '../art/scenes/net-map';
 import { getLesson } from '../content/registry';
@@ -123,7 +121,8 @@ test('a lesson with no chosen drawing, or a route its map lacks, fails by name',
 });
 
 test('only pages rendered at build time import the module, so jsdom stays out of the browser', () => {
-  const files = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((f) => /\.(tsx?|astro|mjs|js)$/.test(f) && !/\.test\./.test(f));
-  const importers = files.filter((f) => /['"][./]*(lib\/)?lesson-drawings(\.ts)?['"]/.test(readFileSync(join('src', f), 'utf8')));
-  expect(importers.filter((f) => !f.endsWith('.astro'))).toStrictEqual([]);
+  const sources = import.meta.glob<string>(['../**/*.{ts,tsx,astro,mjs,js}', '!../**/*.test.*'], { query: '?raw', import: 'default', eager: true });
+  expect(Object.keys(sources).length).toBeGreaterThan(100);
+  const importers = Object.keys(sources).filter((path) => /['"][./]*(lib\/)?lesson-drawings(\.ts)?['"]/.test(sources[path]!));
+  expect(importers.filter((path) => !path.endsWith('.astro'))).toStrictEqual([]);
 });
