@@ -515,10 +515,12 @@ test('49 and 50: the focused row holds the drawing against the pointer, until it
 });
 
 test('51: Shift+Tab from the footer lands the end link clear of the bar in a short window', async ({ page }) => {
-  await visit(page, { width: 1440, height: 400 });
+  // A phone's width, where the end stacks and the page scrolls far enough to put the link behind the bar.
+  await visit(page, { width: 375, height: 400 });
   const link = page.getByRole('link', { name: 'How a lesson is made and checked' });
   await link.evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 30));
   await page.locator('.site-foot a').first().evaluate((el) => (el as HTMLElement).focus({ preventScroll: true }));
+  expect(await link.evaluate((el) => el.getBoundingClientRect().top), 'the link starts behind the bar').toBeLessThan(40);
   await page.keyboard.press('Shift+Tab');
   await expect(link).toBeFocused();
   await scrollSettled(page);
