@@ -23,7 +23,7 @@ import {
   type ReadyLesson,
 } from './support';
 
-/** The ready lessons, as the built track page links to them. Every check below runs for each of them. */
+/** The ready lessons, as the built Lessons page links to them. Every check below runs for each of them. */
 const LESSONS = readyLessons();
 requireLessons(LESSONS);
 
@@ -299,7 +299,7 @@ test.describe('lesson specifics', () => {
   /** A lesson the brief names, found among the ready ones. */
   function lessonNamed(slug: string): ReadyLesson {
     const lesson = LESSONS.find((l) => l.slug === slug);
-    if (lesson === undefined) throw new Error(`${slug} is not among the ready lessons the track page links to.`);
+    if (lesson === undefined) throw new Error(`${slug} is not among the ready lessons the Lessons page links to.`);
     return lesson;
   }
 

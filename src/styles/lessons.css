@@ -102,5 +102,14 @@ g.lm-svg { --anatomy-paper: inherit; --anatomy-face: inherit; --anatomy-top: inh
 .end { position: relative; z-index: 2; display: grid; background: var(--ground); gap: 44px clamp(40px, 8vw, 130px); padding: clamp(44px, 4vw, 64px) var(--edge) clamp(40px, 5vw, 80px); }
 .end .link { scroll-margin-top: calc(var(--bar) + 14px); } /* Shift+Tab from the footer does not put it under the bar */
 .end h2 { margin-bottom: 14px; font-size: 1.5rem; } .end__soon p + p { margin-top: 10px; } .end p { max-width: 34em; text-wrap: pretty; }
+/* The words change with progress and the list may not move (H3): under two columns the opening is always as tall as its
+   tallest state at that width, measured over every lesson's words. lessons.spec.ts sweeps the widths. */
+@media (max-width: 999px) { .top { min-height: 120px; align-content: flex-start; } }
+@media (max-width: 969px) { .top { min-height: 200px; } }
+@media (max-width: 884px) { .top { min-height: 194px; } }
+@media (max-width: 742px) { .top { min-height: 218px; } }
+@media (max-width: 536px) { .top { min-height: 258px; } }
+@media (max-width: 365px) { .top { min-height: 285px; } }
+
 @media (max-width: 350px) { :root { --bar: 86px; } }
 @media (min-width: 1000px) { .end { grid-template-columns: 1fr 1fr; } }

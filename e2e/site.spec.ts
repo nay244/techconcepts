@@ -20,7 +20,7 @@ import {
   viewSwitch,
 } from './support';
 
-/** The ready lessons, as the built track pages link to them. */
+/** The ready lessons, as the built Lessons page links to them. */
 const LESSONS = readyLessons();
 /** The ready lessons of Networking Concepts, the track with exam tags to filter by. */
 const NETWORKING_LESSONS = LESSONS.filter((lesson) => lesson.path.startsWith('/networking/'));

@@ -31,7 +31,7 @@ export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
   reporter: 'list',
-  // Finds the ready lessons on the built track page, for the specs to loop over.
+  // Finds the ready lessons on the built Lessons page, for the specs to loop over.
   globalSetup: './e2e/global-setup.ts',
   use: {
     baseURL: `http://localhost:${PORT}`,
