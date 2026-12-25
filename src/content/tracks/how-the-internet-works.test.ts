@@ -111,7 +111,7 @@ test('each protocol keeps its name, full name, purpose and group, and a badge wi
     ['TCP', 'Transmission Control Protocol', 'Reliable, in-order delivery', 'core'],
     ['UDP', 'User Datagram Protocol', 'Quick, no guarantees', 'core'],
     ['IP', 'Internet Protocol', 'Addresses and routes', 'core'],
-    ['DNS', 'Domain Name System', 'Names into numbers', 'app'],
+    ['DNS', 'Domain Name System', 'Names into IP addresses', 'app'],
     ['DHCP', 'Dynamic Host Configuration Protocol', 'Getting an address', 'app'],
     ['ICMP', 'Internet Control Message Protocol', 'Network check-ups', 'core'],
     ['SMTP', 'Simple Mail Transfer Protocol', 'Sending email', 'app'],
@@ -508,7 +508,7 @@ test('each table takes the mockup’s words: its title, who keeps it, its column
     ],
     [
       'written',
-      'What’s written on the packet',
+      'What the packet’s header says',
       'as it travels',
       'where',
       [['Where', false], ['From', false], ['To', false], ['TTL', false]],
@@ -638,12 +638,12 @@ test('the log is the packet log of internet-v2.html, with its widths, and the pa
     ['Your browser asks a web server for a page', { laptop: 'Wants example.net', url: 'example.net' }],
     ['Your browser requests a page over HTTPS', { laptop: 'Wants techconcepts.app', url: 'techconcepts.app' }],
     ['A page arrives whole, though a piece got lost', { laptop: 'Wants a page', url: 'example.net' }],
-    ['Your voice goes out in small packets, no promises', { laptop: 'In a call with Sam', url: 'Call' }],
+    ['Your voice travels in small, separate packets', { laptop: 'In a call with Sam', url: 'Call' }],
     [
       'One packet, passed from router to router',
       { laptop: 'Sending a packet', url: 'example.net', router: '192.168.1.1 inside\n198.51.100.23 outside' },
     ],
-    ['The resolver asks its way down the name', { laptop: 'Wants techconcepts.app', url: 'techconcepts.app' }],
+    ['The resolver asks one server after another', { laptop: 'Looking up techconcepts.app', url: 'techconcepts.app' }],
     [
       'Your laptop joins the network and gets an address',
       { laptop: 'Joining the Wi-Fi', laptopAddr: 'no address yet', url: 'No network', router: '192.168.1.1\nhands out addresses' },
