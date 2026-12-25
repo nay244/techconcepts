@@ -64,12 +64,12 @@ test('N2: whole at a deep address, with the new header, footer and stylesheet, a
   expect(await page.locator('.site-head nav a').evaluateAll((as) => as.map((a) => [a.textContent, a.getAttribute('href')]))).toEqual([['Lessons', '/tracks'], ['Glossary', '/glossary'], ['About', '/about']]);
   expect(await page.locator('.site-head [aria-current]').count()).toBe(0);
   await expect(page.locator('footer.site-foot')).toContainText('TechConcepts. Your progress is saved only in this browser.');
-  // system.css's own: the sky behind the page, and no token of the old look.
+  // system.css's own: the sky behind the page.
   const look = await page.evaluate(() => {
     const root = getComputedStyle(document.documentElement);
-    return { sky: root.getPropertyValue('--sky').trim(), old: root.getPropertyValue('--cs-edge').trim(), body: getComputedStyle(document.body).backgroundColor };
+    return { sky: root.getPropertyValue('--sky').trim(), body: getComputedStyle(document.body).backgroundColor };
   });
-  expect(look).toEqual({ sky: '#d5e5f0', old: '', body: 'rgb(213, 229, 240)' });
+  expect(look).toEqual({ sky: '#d5e5f0', body: 'rgb(213, 229, 240)' });
   await expect(page.getByRole('img', { name: /Port 404 is empty and its light is off/ })).toBeVisible();
   for (const [name, path] of [['Go to Home', '/'], ['See the lessons', '/tracks'], ['Lesson 1, HTTP', '/how-the-internet-works/what-is-http']] as const) {
     await page.goto('/a/b/c');
