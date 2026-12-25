@@ -4,16 +4,14 @@ import type { Backing, SceneEvent, TableDef } from '../schema';
 import { cite } from '../sources';
 
 /**
- * SMTP, lesson 9 of How the Internet Works’ 14. Alex’s mail app hands a letter to Alex’s own mail server over a
- * sealed line, logging in first. That server looks up who takes mail for example.org, then hands the letter to
+ * SMTP, lesson 9 of How the Internet Works’ 14. Alex’s mail app sends a message to Alex’s own mail server over an
+ * encrypted connection, logging in first. That server looks up who takes mail for example.org, then sends the message to
  * Sam’s mail server, where it waits in Sam’s mailbox.
  *
- * The words are the approved mockup's (internet-v2.html, from FIGS/protocols.mjs), changed only where a source does
- * not state them. RFC 5321 defines SMTP, and the other RFCs its extensions, so their citations are marked as the
+ * The words follow docs/voice.md. RFC 5321 defines SMTP, and the other RFCs its extensions, so their citations are marked as the
  * defining standard where the claim is about the thing each defines; no vendor page is. The addresses (RFC 1918 and
- * RFC 5737), the example names, the clock times, the clients’ own ports and the letter’s size are example data. No
- * protocol message size is shown: no source states one. The post-office comparison (Overview description) is an
- * analogy and cites nothing.
+ * RFC 5737), the example names, the clock times, the clients’ own ports and the message’s size are example data. No
+ * protocol message size is shown: no source states one.
  */
 
 // ---------------------------------------------------------------- citations
@@ -72,8 +70,8 @@ const IN = '198.51.100.88:25';
 
 const trip: TableDef = {
   id: 'trip',
-  title: 'The letter’s trip',
-  by: 'one handover at a time',
+  title: 'The message’s route',
+  by: 'one server at a time',
   columns: [
     { key: 'leg', label: 'Leg' },
     { key: 'from', label: 'From', prose: true },
@@ -82,7 +80,7 @@ const trip: TableDef = {
   ],
   keyColumn: 'leg',
   initialRows: [],
-  empty: 'Not sent yet. The letter is still on the laptop.',
+  empty: 'Not sent yet. The message is still on the laptop.',
 };
 
 const mockup = messagesFor(trip);
@@ -104,7 +102,7 @@ export default defineLesson({
   level: 'beginner',
   certTags: [],
   summary:
-    'When you press Send, your email doesn’t go straight to your friend. It goes to your mail server, which finds your friend’s mail server and hands it over. SMTP is the language of both handovers, and you can read most of it: short commands and numbered replies.',
+    'When you press Send, your email goes to your own mail server first. That server finds your friend’s mail server and passes the message on. SMTP is the protocol used for both steps: the rules for sending email from an app to a server, and from one server to the next. Most of it is readable text: short commands and numbered replies.',
   figure: 'net-map',
   backing: { traces: ['lead-1', 'term-outgoing', 'term-mx', 'term-reply', 'fact-commands'] },
   units: [
@@ -119,7 +117,7 @@ export default defineLesson({
       osi: { layers: [7], cite: [PALO_L7_SMTP, PALO_L7_DEF, CF_L7_SMTP] },
       backing: { traces: ['fact-defined', 'lead-1', 'fact-commands', 'fact-name'] },
       scene: {
-        title: 'Your letter goes to your mail server, then to Sam’s',
+        title: 'Your message goes to your mail server, then Sam’s',
         views: ['network', 'sequence'],
         layers: ['smtp:out', 'smtp:in'],
         labels: { laptop: 'Sending to sam@example.org', url: 'Mail' },
@@ -135,11 +133,11 @@ export default defineLesson({
         backing: { traces: ['lead-1', 'term-outgoing', 'term-mx', 'fact-relay', 'fact-mx'] },
       },
       overview: {
-        hook: 'When you press Send, your email doesn’t go straight to your friend. It goes to your mail server, which finds your friend’s mail server and hands it over. SMTP is the language of both handovers, and you can read most of it: short commands and numbered replies.',
+        hook: 'When you press Send, your email goes to your own mail server first. That server finds your friend’s mail server and passes the message on. SMTP is the protocol used for both steps: the rules for sending email from an app to a server, and from one server to the next. Most of it is readable text: short commands and numbered replies.',
         hookBacking: { traces: ['lead-1', 'term-outgoing', 'term-mx', 'term-reply', 'fact-commands'] },
         description:
-          'It works like the post. You drop the letter at your local post office, which looks up where the address is and passes it to the post office there. Here, alex@example.net writes to sam@example.org: two servers, two handovers.',
-        backing: { analogy: true },
+          'Every mail server speaks SMTP, so anyone can email anyone, whatever app or provider each person uses. Here alex@example.net writes to sam@example.org. The app hands the message to Alex’s mail server, smtp.example.net. That server asks DNS which server takes mail for example.org, and delivers the message there. If it can’t deliver it, it tells Alex.',
+        backing: { traces: ['why-1', 'term-outgoing', 'lead-1', 'term-mx', 'fact-mx', 'fact-250'] },
         facts: [
           { label: 'Used for', value: 'sending email, and passing it between servers', backing: { traces: ['lead-1', 'why-2'] } },
           { label: 'Ports', value: '465 or 587 from your app; 25 between servers', backing: { traces: ['fact-ports'] } },
@@ -153,9 +151,9 @@ export default defineLesson({
         {
           id: 'tcp-and-tls-handshake',
           title: 'TCP and TLS Handshake',
-          sub: 'A sealed line to your mail server',
+          sub: 'An encrypted connection to your mail server',
           narrative:
-            'Your mail app opens a line to your own mail server, smtp.example.net. First the usual TCP hello. Then the two set up encryption, so your password and your letter can’t be read on the way. That seal is **TLS**, and the port they meet on, 465, is one of the ports for **sending mail from an app**.',
+            'Your mail app opens a connection to your own mail server, smtp.example.net: an agreed two-way path for data between the two computers. TCP sets it up with three short messages, SYN, SYN-ACK and ACK. Then comes a **TLS** handshake, which agrees on keys and checks the server’s certificate (its proof of who it is), so your password and message are encrypted: readable only by the two ends. The app connects to port 465, one of the ports for **sending mail from an app**. A port number says which program the data is for.',
           deep: [
             {
               text: 'Port 465 starts TLS straight away (implicit TLS).',
@@ -177,8 +175,8 @@ export default defineLesson({
           facts: [
             { label: 'To', value: 'smtp.example.net, 203.0.113.60', backing: { example: true } },
             { label: 'Port', value: '465: TLS from the start', backing: { traces: ['fact-ports', 'fact-implicit'] } },
-            { label: 'Messages', value: 'SYN, SYN-ACK, ACK, then TLS hellos', backing: { traces: ['fact-tcp', 'fact-tls'] } },
-            { label: 'Why sealed', value: 'your password crosses next', backing: { traces: ['fact-plain'] } },
+            { label: 'Messages', value: 'SYN, SYN-ACK, ACK, then ClientHello and ServerHello', backing: { traces: ['fact-tcp', 'fact-tls'] } },
+            { label: 'Why encrypted', value: 'your password crosses next', backing: { traces: ['fact-plain'] } },
           ],
           events: [
             ...msgOf(
@@ -197,7 +195,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: OUT,
               size: '—',
-              sum: 'Hello, can we talk?',
+              sum: 'Asks to open a connection.',
               info: 'SYN',
               st: 'Connecting',
             }),
@@ -217,7 +215,7 @@ export default defineLesson({
               src: OUT,
               dst: LAPTOP,
               size: '—',
-              sum: 'Yes, I hear you.',
+              sum: 'Accepts the connection.',
               info: 'SYN-ACK',
             }),
             ...msgOf(
@@ -236,7 +234,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: OUT,
               size: '—',
-              sum: 'Connected.',
+              sum: 'Confirms. The connection is open.',
               info: 'ACK',
               conn: ['open', 'laptop>out'],
             }),
@@ -256,7 +254,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: OUT,
               size: '—',
-              sum: 'Let’s seal this line. Here’s what I can do.',
+              sum: 'Asks for an encrypted connection and offers its encryption methods.',
               info: 'TLS ClientHello',
             }),
             ...msgOf(
@@ -275,9 +273,9 @@ export default defineLesson({
               src: OUT,
               dst: LAPTOP,
               size: '—',
-              sum: 'Agreed. Here’s my ID card, my certificate, to prove I’m smtp.example.net.',
+              sum: 'Picks an encryption method and sends its certificate.',
               info: 'TLS ServerHello, certificate, finished',
-              st: 'Connected, sealed',
+              st: 'Encrypted',
               known: true,
               conn: ['seal', 'laptop>out'],
             }),
@@ -287,16 +285,16 @@ export default defineLesson({
         {
           id: 'ehlo-and-authentication',
           title: 'EHLO and Authentication',
-          sub: 'Say hello, then log in',
+          sub: 'The server lists what it supports, and you log in',
           narrative:
-            'The server speaks first: “220, ready.” Every reply starts with a three-digit **reply code**, and a 2 in front means good. Your app says hello with **EHLO**, and the server lists what it can do. Then your app logs in with **AUTH**, so the server knows you may send as alex@example.net. “235, you’re in.”',
+            'The server sends the first message, a 220 reply that says it is ready. Every reply starts with a three-digit **reply code**, and a 2 in front means success. Your app sends **EHLO**, and the server lists what it supports. Then your app logs in with **AUTH**, which shows the server that you may send as alex@example.net. The 235 reply means the login worked.',
           deep: [
             {
               text: 'EHLO (extended hello) replaced the older HELO; the 250 reply lists extensions such as SIZE, PIPELINING and AUTH PLAIN.',
               cite: [d('rfc-5321', '2.2.1'), d('rfc-5321', '2.2.2'), d('rfc-2920', '2'), d('rfc-4954', '3'), d('rfc-1870', '3')],
             },
             {
-              text: 'AUTH PLAIN sends the username and password, which is why the line was sealed first.',
+              text: 'AUTH PLAIN sends the username and password as they are, which is why the connection was encrypted first.',
               cite: [d('rfc-4616', '2'), d('rfc-4616', '1'), d('rfc-4954', '4')],
             },
             {
@@ -306,7 +304,7 @@ export default defineLesson({
           ],
           facts: [
             { label: 'Greeting', value: '220 smtp.example.net ready', backing: { traces: ['deep-codes', 'term-reply', 'fact-greeting'] } },
-            { label: 'Hello', value: 'EHLO [192.168.1.100]', backing: { traces: ['term-ehlo', 'fact-ehlo-name'] } },
+            { label: 'Extended hello', value: 'EHLO [192.168.1.100]', backing: { traces: ['term-ehlo', 'fact-ehlo-name'] } },
             { label: 'Log in', value: 'AUTH PLAIN, then 235', backing: { traces: ['term-auth', 'fact-plain', 'deep-codes'] } },
             { label: 'Codes', value: '220 ready, 250 OK, 235 logged in', backing: { traces: ['deep-codes'] } },
           ],
@@ -327,7 +325,7 @@ export default defineLesson({
               src: OUT,
               dst: LAPTOP,
               size: '—',
-              sum: '220: smtp.example.net, ready when you are.',
+              sum: 'Replies 220: smtp.example.net is ready.',
               info: '220 smtp.example.net ready',
             }),
             ...msgOf(
@@ -346,7 +344,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: OUT,
               size: '—',
-              sum: 'Hello, I’m Alex’s laptop.',
+              sum: 'Sends EHLO and gives its address.',
               info: 'EHLO [192.168.1.100]',
             }),
             ...msgOf(
@@ -369,7 +367,7 @@ export default defineLesson({
               src: OUT,
               dst: LAPTOP,
               size: '—',
-              sum: '250: hello. I can do AUTH and PIPELINING.',
+              sum: 'Replies 250: it supports AUTH and PIPELINING.',
               info: '250-smtp.example.net, AUTH PLAIN, PIPELINING',
             }),
             ...msgOf(
@@ -388,7 +386,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: OUT,
               size: '—',
-              sum: 'Logging in as alex@example.net, with my password.',
+              sum: 'Logs in as alex@example.net with the password.',
               info: 'AUTH PLAIN (credentials, inside TLS)',
             }),
             ...msgOf(
@@ -407,7 +405,7 @@ export default defineLesson({
               src: OUT,
               dst: LAPTOP,
               size: '—',
-              sum: '235: you’re logged in.',
+              sum: 'Replies 235: login accepted.',
               info: '235 Authentication successful',
               st: 'Logged in',
               known: true,
@@ -418,26 +416,26 @@ export default defineLesson({
         {
           id: 'message-submission',
           title: 'Message Submission',
-          sub: 'The envelope first, then the letter',
+          sub: 'Send the addresses, then the message',
           narrative:
-            'Like a paper letter, an email has an envelope and a letter inside. The app gives the envelope first: **MAIL FROM** alex@example.net, then **RCPT TO** sam@example.org. Then **DATA**, the server says “go ahead”, and the app sends the letter: subject, other headers and text. “250, queued.” Your mail server has it now, and your app’s part is done.',
+            'The app first sends the **envelope**, the addresses the servers deliver by: **MAIL FROM** alex@example.net, then **RCPT TO** sam@example.org. They are separate from the From and To you see. Then the app sends **DATA**, the server replies 354 to say go ahead, and the app sends the message: subject, other headers and text. The reply “250, queued” means your mail server now has it, and your app’s part is done.',
           deep: [
             {
               text: 'The envelope (MAIL FROM, RCPT TO) is what servers deliver by.',
-              cite: [r('rfc-5598', '4.1.1'), d('rfc-5321', '2.3.1')],
+              cite: [d('rfc-5321', '2.3.1'), d('rfc-5321', '3.3'), d('rfc-5321', '7.2')],
             },
             {
-              text: 'The From: and To: you see are headers inside the letter and can be different, which is how forged senders work; SPF, DKIM and DMARC check for that.',
+              text: 'The From: and To: you see are headers inside the message, and they can differ from the envelope. That is how a sender can be forged. SPF, DKIM and DMARC check for that.',
               cite: [d('rfc-5321', '7.2'), d('rfc-5321', '7.1'), d('rfc-9989', '1'), abstractOf('rfc-7208', 7208, true), abstractOf('rfc-6376', 6376, true)],
             },
             {
-              text: 'The letter ends with a line holding a single dot, and 354 means “start sending, end with a dot”.',
+              text: 'The message ends with a line holding a single dot. The 354 reply means “start sending, end with a dot”.',
               cite: [d('rfc-5321', '4.1.1.4'), d('rfc-5321', '4.2.3')],
             },
           ],
           facts: [
             { label: 'Envelope', value: 'MAIL FROM, RCPT TO', backing: { traces: ['term-envelope'] } },
-            { label: 'Letter', value: 'DATA, 354, then the text', backing: { traces: ['term-data', 'deep-codes'] } },
+            { label: 'Message', value: 'DATA, 354, then the text', backing: { traces: ['term-data', 'deep-codes'] } },
             { label: 'Ends with', value: 'a line with just a dot', backing: { traces: ['fact-end'] } },
             { label: 'Result', value: '250 queued', backing: { traces: ['fact-250', 'deep-codes'] } },
           ],
@@ -457,9 +455,9 @@ export default defineLesson({
               src: LAPTOP,
               dst: OUT,
               size: '—',
-              sum: 'This is from alex@example.net.',
+              sum: 'Gives the sender’s address, alex@example.net.',
               info: 'MAIL FROM:<alex@example.net>',
-              st: 'Sending the letter',
+              st: 'Sending the message',
             }),
             ...msgOf(
               'deep-codes',
@@ -477,7 +475,7 @@ export default defineLesson({
               src: OUT,
               dst: LAPTOP,
               size: '—',
-              sum: '250: OK.',
+              sum: 'Replies 250: OK.',
               info: '250 OK',
             }),
             ...msgOf(
@@ -495,7 +493,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: OUT,
               size: '—',
-              sum: 'It’s for sam@example.org.',
+              sum: 'Gives the recipient’s address, sam@example.org.',
               info: 'RCPT TO:<sam@example.org>',
             }),
             ...msgOf(
@@ -514,7 +512,7 @@ export default defineLesson({
               src: OUT,
               dst: LAPTOP,
               size: '—',
-              sum: '250: OK.',
+              sum: 'Replies 250: OK.',
               info: '250 OK',
             }),
             ...msgOf(
@@ -532,7 +530,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: OUT,
               size: '—',
-              sum: 'Here comes the letter.',
+              sum: 'Asks to send the message.',
               info: 'DATA',
             }),
             ...msgOf(
@@ -553,7 +551,7 @@ export default defineLesson({
               src: OUT,
               dst: LAPTOP,
               size: '—',
-              sum: '354: go ahead. End with a line holding just a dot.',
+              sum: 'Replies 354: send it, and end with a line holding just a dot.',
               info: '354 Start mail input',
             }),
             ...msgOf(
@@ -563,7 +561,7 @@ export default defineLesson({
               'fact-rides',
               'fact-ports',
             )({
-              tag: 'LETTER',
+              tag: 'MESSAGE',
               from: 'laptop',
               to: 'out',
               proto: 'SMTP',
@@ -573,7 +571,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: OUT,
               size: '3.2 KB',
-              sum: 'Subject: Saturday? Hi Sam, are we still on for Saturday? …',
+              sum: 'Sends the message: “Subject: Saturday? Hi Sam, are we still on for Saturday? …”',
               info: 'Headers and body, ending with “.”',
             }),
             ...msgOf(
@@ -592,7 +590,7 @@ export default defineLesson({
               src: OUT,
               dst: LAPTOP,
               size: '—',
-              sum: '250: got it. It’s queued for delivery.',
+              sum: 'Replies 250: message queued for delivery.',
               info: '250 OK: queued as 4F2A91',
               st: 'Sent. Your server has it',
               done: true,
@@ -607,7 +605,7 @@ export default defineLesson({
           title: 'MX Lookup',
           sub: 'Ask DNS for example.org’s mail server',
           narrative:
-            'Your mail server looks at the address: sam@**example.org**. To find who takes mail for example.org, it asks DNS for a special record, the **MX record**, short for mail exchanger. The answer: “Mail for example.org goes to mx.example.org, at 198.51.100.88.”',
+            'Your mail server looks at the address, sam@**example.org**. It needs to know which server takes mail for example.org, so it asks DNS for the domain’s **MX record** (MX stands for mail exchanger). The answer names mx.example.org, at 198.51.100.88.',
           deep: [
             {
               text: 'A domain can list several MX records with priorities: senders try the lowest number first and fall back to the others.',
@@ -639,7 +637,7 @@ export default defineLesson({
               src: '203.0.113.60:39014',
               dst: '192.0.2.53:53',
               size: '—',
-              sum: 'Which server takes mail for example.org?',
+              sum: 'Asks which server takes mail for example.org.',
               info: 'Query: MX example.org',
             }),
             ...msgOf(
@@ -656,7 +654,7 @@ export default defineLesson({
               src: '192.0.2.53:53',
               dst: '203.0.113.60:39014',
               size: '—',
-              sum: 'mx.example.org, at 198.51.100.88.',
+              sum: 'Answers: mx.example.org, at 198.51.100.88.',
               info: 'Response: MX 10 mx.example.org, A 198.51.100.88',
               rows: [{ key: 'mx', cells: ['Lookup', 'smtp.example.net', 'DNS resolver', 'MX: mx.example.org'] }],
             }),
@@ -666,9 +664,9 @@ export default defineLesson({
         {
           id: 'server-relay-and-starttls',
           title: 'Server Relay and STARTTLS',
-          sub: 'Post office to post office',
+          sub: 'Your server connects to Sam’s and turns on encryption',
           narrative:
-            'Now your mail server connects to Sam’s, on port 25, the port servers use between themselves. The same TCP hello, the same 220 greeting, the same EHLO. Port 25 starts unsealed, so your server asks to switch encryption on with **STARTTLS**, and the two do a TLS handshake before the letter crosses.',
+            'Your mail server now connects to Sam’s on port 25, the port servers use to pass mail to each other. As before, TCP opens the connection, Sam’s server sends its 220 greeting and your server sends EHLO. Port 25 starts unencrypted, so your server sends **STARTTLS** to ask for encryption. The two then do a TLS handshake before the message is sent.',
           deep: [
             {
               text: 'STARTTLS upgrades a plain connection to TLS.',
@@ -683,14 +681,14 @@ export default defineLesson({
               cite: [abstractOf('rfc-8461', 8461, true), d('rfc-7672', '1')],
             },
             {
-              text: 'There’s no AUTH here: Sam’s server accepts mail for its own users from anyone, then filters it.',
-              cite: [d('rfc-6409', '1'), d('rfc-6409', '3.2'), d('rfc-9989', '1'), r('rfc-5598', '2.2.4')],
+              text: 'There’s no AUTH here: Sam’s server takes mail for its own users without a login, though it can still refuse a message under its own rules.',
+              cite: [d('rfc-6409', '1'), d('rfc-6409', '3.2'), d('rfc-5321', '7.9')],
             },
           ],
           facts: [
             { label: 'To', value: 'mx.example.org, 198.51.100.88', backing: { example: true } },
             { label: 'Port', value: '25, server to server', backing: { traces: ['fact-ports'] } },
-            { label: 'Seal', value: 'STARTTLS, then TLS', backing: { traces: ['term-starttls', 'fact-tls'] } },
+            { label: 'Encryption', value: 'STARTTLS, then TLS', backing: { traces: ['term-starttls', 'fact-tls'] } },
             { label: 'No login', value: 'it accepts mail for its own users', backing: { traces: ['fact-relay'] } },
           ],
           events: [
@@ -710,7 +708,7 @@ export default defineLesson({
               src: OUT_RELAY,
               dst: IN,
               size: '—',
-              sum: 'Hello, can we talk?',
+              sum: 'Asks to open a connection.',
               info: 'SYN',
             }),
             ...msgOf(
@@ -729,7 +727,7 @@ export default defineLesson({
               src: IN,
               dst: OUT_RELAY,
               size: '—',
-              sum: 'Yes, I hear you.',
+              sum: 'Accepts the connection.',
               info: 'SYN-ACK',
             }),
             ...msgOf(
@@ -748,7 +746,7 @@ export default defineLesson({
               src: OUT_RELAY,
               dst: IN,
               size: '—',
-              sum: 'Connected.',
+              sum: 'Confirms. The connection is open.',
               info: 'ACK',
               conn: ['open', 'out>in'],
             }),
@@ -767,7 +765,7 @@ export default defineLesson({
               src: IN,
               dst: OUT_RELAY,
               size: '—',
-              sum: '220: mx.example.org, ready.',
+              sum: 'Replies 220: mx.example.org is ready.',
               info: '220 mx.example.org ready',
             }),
             ...msgOf(
@@ -786,7 +784,7 @@ export default defineLesson({
               src: OUT_RELAY,
               dst: IN,
               size: '—',
-              sum: 'Hello, I’m smtp.example.net.',
+              sum: 'Sends EHLO and gives its name.',
               info: 'EHLO smtp.example.net',
             }),
             ...msgOf(
@@ -808,7 +806,7 @@ export default defineLesson({
               src: IN,
               dst: OUT_RELAY,
               size: '—',
-              sum: '250: hello. I can do STARTTLS and PIPELINING.',
+              sum: 'Replies 250: it supports STARTTLS and PIPELINING.',
               info: '250-mx.example.org, STARTTLS, PIPELINING',
             }),
             ...msgOf(
@@ -826,7 +824,7 @@ export default defineLesson({
               src: OUT_RELAY,
               dst: IN,
               size: '—',
-              sum: 'Let’s seal this line before I go on.',
+              sum: 'Asks to turn on TLS encryption.',
               info: 'STARTTLS',
             }),
             ...msgOf(
@@ -846,7 +844,7 @@ export default defineLesson({
               src: IN,
               dst: OUT_RELAY,
               size: '—',
-              sum: '220: go ahead.',
+              sum: 'Replies 220: ready to start TLS.',
               info: '220 Ready to start TLS',
             }),
             ...msgOf(
@@ -865,7 +863,7 @@ export default defineLesson({
               src: OUT_RELAY,
               dst: IN,
               size: '—',
-              sum: 'Here’s what I can do.',
+              sum: 'Asks for an encrypted connection and offers its encryption methods.',
               info: 'TLS ClientHello',
             }),
             ...msgOf(
@@ -884,7 +882,7 @@ export default defineLesson({
               src: IN,
               dst: OUT_RELAY,
               size: '—',
-              sum: 'Agreed. Here’s my certificate for mx.example.org.',
+              sum: 'Picks an encryption method and sends its certificate.',
               info: 'TLS ServerHello, certificate, finished',
               conn: ['seal', 'out>in'],
             }),
@@ -896,20 +894,20 @@ export default defineLesson({
         {
           id: 'message-delivery',
           title: 'Message Delivery',
-          sub: 'Envelope, letter, 250',
+          sub: 'Sam’s server accepts the message',
           narrative:
-            'Your server hands the letter over the same way your app did: envelope, then letter. After the seal it says EHLO again, as the rules ask. Then it sends MAIL FROM, RCPT TO and DATA together to save time, and gets three replies back at once. “250, delivered.” The letter now waits in Sam’s mailbox until Sam’s app collects it, which is the job of POP3 and IMAP.',
+            'Your server sends the message the same way your app did: envelope first, then the message. It first sends EHLO again, because the session starts over once encryption is on. Then it sends MAIL FROM, RCPT TO and DATA together to save time, and gets three replies back together. The final 250 means Sam’s server has accepted the message. It waits in Sam’s mailbox until Sam’s app collects it with POP3 or IMAP.',
           deep: [
             {
               text: 'Sending several commands without waiting for each reply is PIPELINING, offered in the EHLO reply.',
               cite: [d('rfc-2920', '3'), d('rfc-2920', '3.1')],
             },
             {
-              text: 'Every server adds a Received: line to the letter’s headers, so you can trace its path.',
+              text: 'Every server adds a Received: line to the message’s headers, so you can trace its path.',
               cite: [d('rfc-5321', '4.4'), d('rfc-5321', '3.7.2')],
             },
             {
-              text: 'If delivery fails for good (5xx), your server sends you a bounce; if it’s temporary (4xx), it keeps trying for a few days.',
+              text: 'If delivery fails for good (5xx), your server sends you a bounce, a message saying it couldn’t be delivered. If the failure is temporary (4xx), it keeps trying for a few days.',
               cite: [d('rfc-5321', '3.6.3'), d('rfc-5321', '4.2.5'), d('rfc-5321', '4.5.4.1')],
             },
           ],
@@ -937,7 +935,7 @@ export default defineLesson({
               src: OUT_RELAY,
               dst: IN,
               size: '—',
-              sum: 'From alex@example.net, for sam@example.org, and here comes the letter.',
+              sum: 'Sends MAIL FROM, RCPT TO and DATA together.',
               info: 'MAIL FROM, RCPT TO, DATA (pipelined)',
             }),
             ...msgOf(
@@ -957,7 +955,7 @@ export default defineLesson({
               src: IN,
               dst: OUT_RELAY,
               size: '—',
-              sum: '250 OK, 250 OK, 354 go ahead.',
+              sum: 'Replies 250, 250 and 354: go ahead.',
               info: '250 OK, 250 OK, 354 Start mail input',
             }),
             ...msgOf(
@@ -968,7 +966,7 @@ export default defineLesson({
               'fact-rides',
               'fact-ports',
             )({
-              tag: 'LETTER',
+              tag: 'MESSAGE',
               from: 'out',
               to: 'in',
               proto: 'SMTP',
@@ -978,7 +976,7 @@ export default defineLesson({
               src: OUT_RELAY,
               dst: IN,
               size: '3.4 KB',
-              sum: 'The letter, with one more Received: line on top.',
+              sum: 'Sends the message, with one more Received: line at the top.',
               info: 'Headers and body, ending with “.”',
               hold: { out: false },
             }),
@@ -999,7 +997,7 @@ export default defineLesson({
               src: IN,
               dst: OUT_RELAY,
               size: '—',
-              sum: '250: delivered to Sam’s mailbox.',
+              sum: 'Replies 250: delivered to Sam’s mailbox.',
               info: '250 OK: delivered',
               hold: { in: true },
               rows: [{ key: 'leg2', cells: ['2', 'smtp.example.net', 'mx.example.org', '250 delivered'] }],
@@ -1014,26 +1012,26 @@ export default defineLesson({
         lead: [
           {
             id: 'lead-1',
-            text: 'Two handovers in the same short language: your app to your server, then your server to Sam’s.',
-            cite: [d('rfc-6409', '1'), d('rfc-5321', '2.1')],
+            text: 'SMTP is the protocol used for both steps, the rules for sending email from your app to your server, and from your server to Sam’s. Most of it is readable text: short commands and numbered replies.',
+            cite: [d('rfc-6409', '1'), d('rfc-5321', '2.1'), d('rfc-5321', '1.1'), d('rfc-5321', '2.4')],
           },
         ],
         terms: [
           {
             id: 'term-outgoing',
-            idea: 'Your post office for sending',
+            idea: 'The server your mail app sends your messages to',
             name: 'Outgoing mail server',
             cite: [d('rfc-8314', '2'), d('rfc-6409', '2.1'), MS_OUTLOOK_OUT],
           },
-          { id: 'term-ehlo', idea: 'The hello that starts the talk', name: 'EHLO', cite: [d('rfc-5321', '3.2')] },
-          { id: 'term-auth', idea: 'Proving you may send', name: 'AUTH', cite: [d('rfc-4954', '1'), d('rfc-6409', '3.3')] },
+          { id: 'term-ehlo', idea: 'The command a sender starts with, asking what the server supports', name: 'EHLO', cite: [d('rfc-5321', '3.2')] },
+          { id: 'term-auth', idea: 'How your app logs in, so the server knows you may send', name: 'AUTH', cite: [d('rfc-4954', '1'), d('rfc-6409', '3.3')] },
           {
             id: 'term-envelope',
-            idea: 'The envelope: who from, who to',
+            idea: 'The envelope: the addresses servers deliver by, separate from the From and To you see',
             name: 'MAIL FROM, RCPT TO',
-            cite: [d('rfc-5321', '3.3'), d('rfc-5321', '2.3.1')],
+            cite: [d('rfc-5321', '3.3'), d('rfc-5321', '2.3.1'), d('rfc-5321', '7.2')],
           },
-          { id: 'term-data', idea: 'The letter itself', name: 'DATA', cite: [d('rfc-5321', '3.3')] },
+          { id: 'term-data', idea: 'The command that sends the message itself', name: 'DATA', cite: [d('rfc-5321', '3.3')] },
           {
             id: 'term-reply',
             idea: 'The three-digit answer to each command',
@@ -1042,13 +1040,13 @@ export default defineLesson({
           },
           {
             id: 'term-mx',
-            idea: '“Which server takes their mail?”',
+            idea: 'The DNS record naming the server that takes a domain’s mail',
             name: 'MX record',
             cite: [d('rfc-5321', '5.1'), d('rfc-1035', '3.3.9'), d('rfc-5321', '1.1')],
           },
           {
             id: 'term-starttls',
-            idea: 'Switching a plain line to a sealed one',
+            idea: 'The command that turns on TLS encryption for a plain connection',
             name: 'STARTTLS',
             cite: [d('rfc-8314', '3'), d('rfc-3207', '4')],
           },
@@ -1056,40 +1054,40 @@ export default defineLesson({
         pattern: {
           id: 'pattern',
           names: ['EHLO', 'MAIL FROM', 'RCPT TO', 'DATA', '250'],
-          note: 'Every handover goes this way, app to server or server to server.',
+          note: 'Both steps follow this order, app to server and server to server.',
           cite: [d('rfc-5321', '4.1.4'), d('rfc-5321', '3.3'), d('rfc-6409', '3.1')],
         },
         why: [
           {
             id: 'why-1',
-            text: 'Because every mail server speaks SMTP, anyone can email anyone, whatever app or provider each of you uses.',
-            cite: [r('rfc-5598', '1.1'), d('rfc-8314', '7.3')],
+            text: 'Every mail server speaks SMTP, so anyone can email anyone, whatever app or provider each person uses.',
+            cite: [r('rfc-5598', '1.1'), d('rfc-8314', '7.3'), d('rfc-5321', '1.1'), d('rfc-5321', '4.5.1'), d('rfc-5321', '7.9')],
           },
           {
             id: 'why-2',
             text: 'SMTP only sends, though.',
-            cite: [r('rfc-6409', '2.1'), d('rfc-5321', '1.1')],
+            cite: [d('rfc-5321', '1.1'), d('rfc-5321', '2.3.10')],
           },
           {
             id: 'why-3',
             text: 'Collecting mail from your mailbox is a different job, done by POP3 or IMAP.',
-            cite: [r('rfc-6409', '2.1'), d('rfc-5321', '2.3.10'), d('rfc-1939', '1'), abstractOf('rfc-9051', 9051, true)],
+            cite: [d('rfc-5321', '2.3.10'), d('rfc-1939', '1'), abstractOf('rfc-9051', 9051, true)],
           },
         ],
         deep: [
           {
             id: 'deep-1',
-            text: 'On its own, SMTP doesn’t check who a letter is really from.',
-            cite: [d('rfc-5321', '7.1'), r('rfc-7208', '1')],
+            text: 'On its own, SMTP doesn’t check who a message is really from.',
+            cite: [d('rfc-5321', '7.1')],
           },
           {
             id: 'deep-2',
-            text: 'SPF lists the servers allowed to send for a domain, DKIM signs each letter, and DMARC says what to do when those checks fail.',
+            text: 'SPF lists the servers allowed to send for a domain, DKIM signs each message, and DMARC says what to do when those checks fail.',
             cite: [d('rfc-7208', '1'), abstractOf('rfc-6376', 6376, true), abstractOf('rfc-9989', 9989, true)],
           },
           {
             id: 'deep-codes',
-            text: 'Codes worth knowing: 220 ready, 221 bye, 235 logged in, 250 OK, 354 send the letter, 421 try later, 550 no such mailbox.',
+            text: 'Codes worth knowing: 220 ready, 221 bye, 235 logged in, 250 OK, 354 send the message, 421 try later, 550 no such mailbox.',
             cite: [d('rfc-5321', '4.2.3'), d('rfc-4954', '6'), d('rfc-5321', '4.2.1')],
           },
         ],
@@ -1126,7 +1124,7 @@ export default defineLesson({
           },
           {
             id: 'fact-content',
-            label: 'The letter',
+            label: 'The message',
             value: 'headers such as Subject, From and To, then the body',
             cite: [d('rfc-5321', '2.3.1'), d('rfc-5321', '3.3')],
           },
@@ -1134,8 +1132,9 @@ export default defineLesson({
           {
             id: 'fact-tcp',
             label: 'TCP connection',
-            value: 'opened by a handshake of three messages (SYN, SYN-ACK, ACK)',
-            cite: [d('rfc-9293', '3.5')],
+            value:
+              'an agreed two-way path for data between two computers, opened by a handshake of three messages (SYN, SYN-ACK, ACK); port numbers say which program the data is for',
+            cite: [d('rfc-9293', '3.5'), d('rfc-9293', '2.2')],
           },
           {
             id: 'fact-rides',
@@ -1151,9 +1150,9 @@ export default defineLesson({
           },
           {
             id: 'fact-tls',
-            label: 'TLS seal',
+            label: 'TLS encryption',
             value:
-              'a handshake: the ClientHello says what the app can do; the server answers with ServerHello, its certificate and Finished, and the app checks the certificate’s name; after it, everything is encrypted',
+              'a handshake that agrees on keys: the ClientHello asks for an encrypted connection and offers encryption methods; the server picks one and answers with ServerHello, its certificate (which proves who it is) and Finished, and the app checks the certificate’s name; after it, everything is encrypted, readable only by the two ends',
             cite: [d('rfc-9846', '2'), d('rfc-9846', '1'), d('rfc-8314', '3.3'), d('rfc-3207', '4.1'), d('rfc-7817', '3')],
           },
           {
@@ -1170,14 +1169,14 @@ export default defineLesson({
           },
           {
             id: 'fact-end',
-            label: 'Letter ends with',
+            label: 'Message ends with',
             value: 'a line holding a single dot (354 asks for it)',
             cite: [d('rfc-5321', '4.1.1.4'), d('rfc-5321', '4.2.3')],
           },
           {
             id: 'fact-250',
-            label: '250 after the letter',
-            value: 'the server has taken the letter: it delivers it, or tells you if it can’t',
+            label: '250 after the message',
+            value: 'the server has taken the message: it delivers it, or tells you if it can’t',
             cite: [d('rfc-5321', '4.1.1.4'), d('rfc-5321', '4.2.5')],
           },
           {
@@ -1196,24 +1195,24 @@ export default defineLesson({
           {
             id: 'fact-ehlo-again',
             label: 'After STARTTLS',
-            value: 'the talk starts over, so the sender says EHLO again',
+            value: 'the session starts over, so the sender sends EHLO again',
             cite: [d('rfc-3207', '4.2')],
           },
           {
             id: 'fact-received',
             label: 'Received:',
-            value: 'each server that takes the letter adds a line at the top of its headers',
+            value: 'each server that takes the message adds a line at the top of its headers',
             cite: [d('rfc-5321', '4.4')],
           },
           {
             id: 'fact-relay',
             label: 'Between servers',
-            value: 'no login: a server takes mail for its own users, then filters it',
-            cite: [d('rfc-6409', '1'), d('rfc-6409', '3.2'), d('rfc-9989', '1'), r('rfc-5598', '2.2.4')],
+            value: 'no login: a server takes mail for its own users, and can still refuse it under its own rules',
+            cite: [d('rfc-6409', '1'), d('rfc-6409', '3.2'), d('rfc-5321', '7.9')],
           },
           { id: 'fact-osi', label: 'OSI layer', value: '7, application', cite: [PALO_L7_SMTP, PALO_L7_DEF, CF_L7_SMTP] },
           { id: 'fact-name', label: 'Stands for', value: 'Simple Mail Transfer Protocol', cite: [d('rfc-5321', '1.1')] },
-          { id: 'fact-ehlo-reply', label: 'Reply to EHLO', value: 'the server lists what it can do', cite: [d('rfc-5321', '3.2')] },
+          { id: 'fact-ehlo-reply', label: 'Reply to EHLO', value: 'the server lists what it supports', cite: [d('rfc-5321', '3.2')] },
         ],
       },
       practice: [
@@ -1234,7 +1233,7 @@ export default defineLesson({
             {
               text: 'Sam’s app tells it.',
               feedback: 'Not quite. Sam’s app isn’t involved yet. Your server finds Sam’s server through DNS, with the MX record.',
-              cite: [d('rfc-5321', '5.1'), d('rfc-5321', '2.3.10'), r('rfc-6409', '2.1')],
+              cite: [d('rfc-5321', '5.1'), d('rfc-5321', '2.3.10')],
             },
           ],
           answer: 0,
@@ -1244,12 +1243,12 @@ export default defineLesson({
           prompt: 'Your server replied “250 queued”. What does that mean?',
           options: [
             {
-              text: 'Sam has read the letter.',
-              feedback: 'Not quite. SMTP never knows whether anyone has read a letter. 250 queued only means your server took it.',
-              cite: [r('rfc-5598', '4.1'), d('rfc-5321', '4.1.1.4')],
+              text: 'Sam has read the message.',
+              feedback: 'Not quite. 250 queued only means your server has taken the message. It says nothing about whether Sam has read it.',
+              cite: [d('rfc-5321', '4.1.1.4'), d('rfc-5321', '4.2.5')],
             },
             {
-              text: 'Your mail server has the letter and will deliver it.',
+              text: 'Your mail server has the message and will deliver it.',
               feedback: 'Yes. Your app’s part is done; your server takes it from there.',
               cite: [d('rfc-5321', '4.1.1.4'), d('rfc-6409', '2.1')],
             },

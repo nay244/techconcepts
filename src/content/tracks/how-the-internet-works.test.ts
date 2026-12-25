@@ -649,7 +649,7 @@ test('the log is the packet log of internet-v2.html, with its widths, and the pa
       { laptop: 'Joining the Wi-Fi', laptopAddr: 'no address yet', url: 'No network', router: '192.168.1.1\nhands out addresses' },
     ],
     ['Ping and traceroute check the way to example.net', { laptop: 'Running ping', url: 'Terminal' }],
-    ['Your message goes to your mail server, then to Sam’s', { laptop: 'Sending to sam@example.org', url: 'Mail' }],
+    ['Your message goes to your mail server, then Sam’s', { laptop: 'Sending to sam@example.org', url: 'Mail' }],
     ['Your mail app downloads the mailbox to your laptop', { laptop: 'Checking mail', url: 'Mail' }],
     ['Your mail stays on the server, in sync', { laptop: 'Checking mail', url: 'Mail' }],
     ['One line for commands, another for the file', { laptop: 'Uploading report.pdf', url: 'Files' }],
