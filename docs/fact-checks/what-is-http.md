@@ -1,17 +1,17 @@
 ```json fact-check
 {
   "slug": "what-is-http",
-  "hash": "8d0913e8221a3df8e9085aec0ab9512968e1b81bcc5e6e6893c45f643f8f65c4",
+  "hash": "f09abd63d1dc3ea35a6022975461795af315bf8282b58842004c60a6712febf0",
   "checked": "2026-12-25",
   "checker": "claude-opus-5-6",
   "verdicts": {
     "title": "✅",
     "units[0].name": "✅",
     "units[0].osi": "✅",
-    "backing (the lesson's subtitle and summary)": "⚠️",
+    "backing (the lesson's subtitle and summary)": "✅",
     "units[0].backing (the unit's full name and purpose)": "✅",
     "units[0].scene.backing (the scene)": "✅",
-    "units[0].overview.hookBacking (the Overview hook)": "⚠️",
+    "units[0].overview.hookBacking (the Overview hook)": "✅",
     "units[0].overview.backing (the Overview description)": "✅",
     "units[0].overview.facts[0] (Overview fact \"Used for\")": "✅",
     "units[0].overview.facts[1] (Overview fact \"Port\")": "✅",
@@ -61,8 +61,8 @@
     "units[0].steps[0].deep[0] (step \"client-request\", Go deeper)": "✅",
     "units[0].steps[1].deep[0] (step \"dns-resolution\", Go deeper)": "✅",
     "units[0].steps[2].deep[0] (step \"tcp-connection\", Go deeper)": "✅",
-    "units[0].steps[3].deep[0] (step \"http-exchange\", Go deeper)": "⚠️",
-    "units[0].steps[4].deep[0] (step \"render-page\", Go deeper)": "⚠️",
+    "units[0].steps[3].deep[0] (step \"http-exchange\", Go deeper)": "✅",
+    "units[0].steps[4].deep[0] (step \"render-page\", Go deeper)": "✅",
     "units[0].learn.lead[0] (\"lead-2\")": "✅",
     "units[0].learn.lead[1] (\"lead-1\")": "✅",
     "units[0].learn.terms[0] (\"term-client\")": "✅",
@@ -85,8 +85,8 @@
     "units[0].learn.deep[2] (\"deep-3\", Learn's Go deeper)": "✅",
     "units[0].learn.deep[3] (\"deep-4\", Learn's Go deeper)": "✅",
     "units[0].learn.facts[0] (\"fact-port\")": "✅",
-    "units[0].learn.facts[1] (\"fact-rides\")": "⚠️",
-    "units[0].learn.facts[2] (\"fact-used\")": "⚠️",
+    "units[0].learn.facts[1] (\"fact-rides\")": "✅",
+    "units[0].learn.facts[2] (\"fact-used\")": "✅",
     "units[0].learn.facts[3] (\"fact-url\")": "✅",
     "units[0].learn.facts[4] (\"fact-request\")": "✅",
     "units[0].learn.facts[5] (\"fact-response\")": "✅",
@@ -104,7 +104,7 @@
     "units[0].practice[0].options[2] (question \"status-404\")": "✅",
     "units[0].practice[1].options[0] (question \"more-files\")": "✅",
     "units[0].practice[1].options[1] (question \"more-files\")": "✅",
-    "units[0].practice[1].options[2] (question \"more-files\")": "⚠️",
+    "units[0].practice[1].options[2] (question \"more-files\")": "✅",
     "units[0].practice[0].prompt (question \"status-404\")": "✅",
     "units[0].practice[1].prompt (question \"more-files\")": "✅"
   },
@@ -185,6 +185,11 @@
       "checked": "2026-12-25"
     },
     {
+      "id": "rfc-9205",
+      "current": true,
+      "checked": "2026-12-25"
+    },
+    {
       "id": "rfc-9293",
       "current": true,
       "checked": "2026-12-25"
@@ -213,8 +218,8 @@
   "overrides": [],
   "quotes": {
     "checked": "2026-12-25",
-    "count": 155,
-    "digest": "d8e4055b72297ec22eba36d8f58b2541abac8f630a0e866fb859fe7e409e4541",
+    "count": 156,
+    "digest": "bb85178f074a4c6b7b7f0671b5ed431402a8fa683150370707ecb6ece058fd04",
     "files": {
       "cloudflare-network-layers": "048e93c675a2e21e33c7a1f514a1a4f53ad46c4f794873f523afac3f9bb123ee",
       "microsoft-app-gateway": "4530c1b3270e7ccc7e10085f63be23791ee71d428cc3decac1a513c2c9bf4e6f",
@@ -234,6 +239,7 @@
       "rfc-9499": "270b62df854911dddd246f6c081952106897983a5e02dfe8b3819d72843d9ab1",
       "rfc-6265": "dc4177094813e85a44a7897b892b76bc09160b3a03aea44f0f511f3a98f91933",
       "rfc-9000": "f88aae47f8b18e102024916e975e919201d8dde689cba79b01079eaedd402e22",
+      "rfc-9205": "43f73e1abf672f4183892a022efe9e71fd40d2def597e546cfb3c035990e2675",
       "iana-media-types": "ee8859a90d9154dfd3bd5eadfa7db8980fe594afaa393db9fc1933fc02d5ba79",
       "whatwg-fetch": "42df5bfd09d7878cd3e1f14201aebb0c7e0648f9ff537d57abca449a19fcc8da"
     }
@@ -242,10 +248,10 @@
     "title": "67499fe6da59d1f10d5a1d86aae49e4dc8c4c1c02977449d86718f2ae77cd565",
     "units[0].name": "95303fe9cdbcafdfdacc2cac5c7ad942d0fb6fe3405ec785b1db48777c4293c2",
     "units[0].osi": "392d58dee0db6171e5f5d839d99c37d69da9c53b5782c8b4a4d4d583f3c8ead3",
-    "backing (the lesson's subtitle and summary)": "93d6ee2514794a3654fc41d3121ae3ecef93b9999c26b77867deae711917949d",
+    "backing (the lesson's subtitle and summary)": "eb08f130c132b41fc5f519ec9dcb03b3d184a8a1de8f600ebc676c0569aeb89c",
     "units[0].backing (the unit's full name and purpose)": "aef5cff9405e70942f26e558febd6924a79e4ff941d14af96ac3e1d50497b5dc",
     "units[0].scene.backing (the scene)": "618c36a67a6106fcddaf44f0ab8373b959d74370c6faaa36439b19591afe302e",
-    "units[0].overview.hookBacking (the Overview hook)": "b85b53e8d48d9d4844b2678ec06481bbb9395c66dac0617ab078c97f41be713c",
+    "units[0].overview.hookBacking (the Overview hook)": "3b177af7977bcd9366d503fbbd0511e6a1b14b0867f29e3618d74371bdea224d",
     "units[0].overview.backing (the Overview description)": "8f2afbc3d3065523c977deba9916cbae4ee7f14cac1237acb49c368d79f07525",
     "units[0].overview.facts[0] (Overview fact \"Used for\")": "4d33cafd39095c98a41a758e89833a67815f4e1e432bf7e754d872bed26585f8",
     "units[0].overview.facts[1] (Overview fact \"Port\")": "1571a8b21b714f492b556113b30ba742cdc79e2ef5d5d3a147d17088dd4bb116",
@@ -295,8 +301,8 @@
     "units[0].steps[0].deep[0] (step \"client-request\", Go deeper)": "85180c36be3c5f579a615c7637cda036756ea59b99f25f9255ca381730b5a307",
     "units[0].steps[1].deep[0] (step \"dns-resolution\", Go deeper)": "8853f0b353495144c0a91a932520c6232e8bd62cd490ae91ed64c9a219447bb4",
     "units[0].steps[2].deep[0] (step \"tcp-connection\", Go deeper)": "f92aed280d785e25d4e539725a94ffca1c765fad0927300548f0c0d4bef4b4a7",
-    "units[0].steps[3].deep[0] (step \"http-exchange\", Go deeper)": "e5c4d726fca0b26e32251b970d27b10fe26da1973449e0b2429f9d893a0a91fe",
-    "units[0].steps[4].deep[0] (step \"render-page\", Go deeper)": "1cdf2d80cf9649b07ff999d4bb37e2dd2a890fb831497086e196b0aa38d00017",
+    "units[0].steps[3].deep[0] (step \"http-exchange\", Go deeper)": "7794919c8da45b017666d3936e69781c2034a13ce8a0dd598e999e897f79b3d4",
+    "units[0].steps[4].deep[0] (step \"render-page\", Go deeper)": "5e224c239877690577cd195ef0e3ad692a04f285a594bb4773c0b41eaba02f41",
     "units[0].learn.lead[0] (\"lead-2\")": "6c4db94379b41d371483451b5a54ca388a71617f882f88e462c62d84a6ed7f60",
     "units[0].learn.lead[1] (\"lead-1\")": "1b62afd2d5f157d8bd4502a2c58b58d5bcc72ea5f8badc1054fc4dc54f172218",
     "units[0].learn.terms[0] (\"term-client\")": "8f20b3d76b5cbdd8246dfb7901cd705759fc542268dc0c3a6539cb767906bbfb",
@@ -319,8 +325,8 @@
     "units[0].learn.deep[2] (\"deep-3\", Learn's Go deeper)": "48a189422554da79d9ca111dc44c675f55da9e014cc7e2969de8e841591066c7",
     "units[0].learn.deep[3] (\"deep-4\", Learn's Go deeper)": "16905d71639fd76ce67677c80d39a9eba03242b778debded1593be6c8e8d760c",
     "units[0].learn.facts[0] (\"fact-port\")": "ab93e388c8c0939ad80a1e7c2c8f49565ee03307202f7631fc08a3fdce8631e8",
-    "units[0].learn.facts[1] (\"fact-rides\")": "243d1b7c92645fbdd0d800655820a7996eb45ab9d0fb5188c6e635259bb338da",
-    "units[0].learn.facts[2] (\"fact-used\")": "5888f5113bd6344f5536576e3bd375593e9a6a70a6fedba75b983fdda7255896",
+    "units[0].learn.facts[1] (\"fact-rides\")": "b8e61de4ca821f45cddb88258179a8b3140f41e4192f8951c3d27edab066d171",
+    "units[0].learn.facts[2] (\"fact-used\")": "7aea9ea2edfd9e3c2e3f78943b3fb2b4e0590058cd6635e0a89f70581a753998",
     "units[0].learn.facts[3] (\"fact-url\")": "7e2ca255e13b454b1f9a3df8b83e1e51b1a0e0723681859cf96c4481d4489ca4",
     "units[0].learn.facts[4] (\"fact-request\")": "5ba4553208b5472cd8a49ec88b47e94c23496e5592096beb0532ef9879b4737e",
     "units[0].learn.facts[5] (\"fact-response\")": "9b30e1207a21c16d1c5830af460d9b102086a5b4369202f0b86fc682eb9b0458",
@@ -338,7 +344,7 @@
     "units[0].practice[0].options[2] (question \"status-404\")": "cf8a62a5dae178ecd44acba1f5bad449a172afdad514fe5f053390d088496fc3",
     "units[0].practice[1].options[0] (question \"more-files\")": "b49a3c3b124349f6128b8eecf6e77df3b0bfa5b5c944ded201477077e9113651",
     "units[0].practice[1].options[1] (question \"more-files\")": "c84ea29079021021cd1f3129df9a8bd0eb05fc8ea89c1ee88aa429df80c19c27",
-    "units[0].practice[1].options[2] (question \"more-files\")": "f079cc9284b3fcfb82f908452bf55d68849c0701f1a54da0ed874bd9d586fb45",
+    "units[0].practice[1].options[2] (question \"more-files\")": "ca95c771a8746df2c75557b3fd4e775ceaf49da4c599dab7fe5bddf233103ccd",
     "units[0].practice[0].prompt (question \"status-404\")": "b48563dd49fe8aa9dfca3c52e5c272341a982f39919f2083fb697f58796204b5",
     "units[0].practice[1].prompt (question \"more-files\")": "6abe17955c1b37d34324b2f192b467757a1cae3d1f08f31ef0848614467587d9"
   },
@@ -348,942 +354,942 @@
 
 # Fact-check: what-is-http
 
-95 ✅, 7 ⚠️, 0 ❌. No statement was found false. Each ⚠️ is a gap in confirmation or tracing, not an error a reader would see.
-
 ## Claims
 
 ### units[0].osi — ✅
 
-Text: layers: [7]
+Text: OSI layer 7.
 
 - `cloudflare-network-layers` §Network Layers
-  > 7 Application layer HTTP, DNS
+  > 7 Application layer … HTTP, DNS
 - `microsoft-app-gateway` §What is Azure Application Gateway?
-  > Application Gateway makes intelligent routing decisions based on HTTP request attributes
-  > like URL paths and host headers. … Application Gateway operates at the application layer
-  > (OSI layer 7)
-- Note: Both vendors' pages are live and describe current products. Cloudflare lists HTTP in the layer 7 row; Microsoft's gateway works on HTTP attributes and is placed at layer 7. No source read in this run puts HTTP at another layer.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > Application Gateway makes intelligent routing decisions based on HTTP request attributes like
+  > URL paths and host headers. … Application Gateway operates at the application layer (OSI layer
+  > 7)
+- Note: Two publishers place HTTP at layer 7. Neither page is a standard, but both are the vendors' own current documentation, and no source read in this run places HTTP at another layer.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].steps[0].deep[0] (step "client-request", Go deeper) — ✅
 
-Text: text: A URL has parts: the scheme (http), the host (example.net), an optional port (80 is assumed for http, 443 for https), the path (/), and sometimes a query (?q=…) and a fragment (#top). Before going to the network, the browser can look in its cache first; a fresh saved copy can mean no request at all.
+Text: A URL has parts: the scheme (http), the host (example.net), an optional port (80 is assumed for http, 443 for https), the path (/), and sometimes a query (?q=…) and a fragment (#top). Before going to the network, the browser can look in its cache first; a fresh saved copy can mean no request at all.
 
 - `rfc-3986` §3
-  > The generic URI syntax consists of a hierarchical sequence of components referred to as
-  > the scheme, authority, path, query, and fragment.
+  > The generic URI syntax consists of a hierarchical sequence of components referred to as the
+  > scheme, authority, path, query, and fragment. … hier-part = "//" authority path-abempty
 - `whatwg-url` §4.1
-  > A URL’s scheme is an ASCII string that identifies the type of URL … A URL’s port is
-  > either null or a 16-bit unsigned integer that identifies a networking port. … A URL’s
-  > query is either null or an ASCII string. … A URL’s fragment is either null or an ASCII
-  > string
+  > The following table lists how valid URL strings, when parsed, map to a URL’s components. …
+  > Scheme Host Port Path Query Fragment
 - `rfc-9110` §4.2.1
-  > If the port subcomponent is empty or not given, TCP port 80 (the reserved port for WWW
-  > services) is the default.
+  > If the port subcomponent is empty or not given, TCP port 80 (the reserved port for WWW services)
+  > is the default.
 - `rfc-9110` §4.2.2
-  > If the port subcomponent is empty or not given, TCP port 443 (the reserved port for HTTP
-  > over TLS) is the default.
+  > If the port subcomponent is empty or not given, TCP port 443 (the reserved port for HTTP over
+  > TLS) is the default.
 - `whatwg-url` §4.2
-  > The default port for a special scheme is listed in the second column on the same row.
+  > The default port for a special scheme is listed in the second column on the same row. … "http"
+  > 80 "https" 443
 - `rfc-9110` §7.3.1
-  > If the client has a cache [CACHING] and the request can be satisfied by it, then the
-  > request is usually directed there first.
+  > If the client has a cache [CACHING] and the request can be satisfied by it, then the request is
+  > usually directed there first.
 - `rfc-9111` §4.2
-  > When a response is fresh, it can be used to satisfy subsequent requests without
-  > contacting the origin server, thereby improving efficiency.
-- Note: RFC 3986 defines the parts of a URI, RFC 9110 the http and https default ports, and RFC 9111 when a stored response may be reused.
-- Note: The claim leaves out user information in a URL, and that a cache follows further rules before it reuses a copy.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > When a response is fresh, it can be used to satisfy subsequent requests without contacting the
+  > origin server, thereby improving efficiency.
+- Note: Defining: RFC 3986 (STD 66) defines the URI and URL syntax and its components; RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes; RFC 9111 (STD 98) defines HTTP caching, freshness and validation.
+- Note: The port sits inside the authority part, and userinfo is left out. Whether a saved copy exists, and whether it is still fresh, is left to the wording.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].steps[1].deep[0] (step "dns-resolution", Go deeper) — ✅
 
-Text: text: This is a DNS query for the A record of example.net, sent over UDP to port 53. If the laptop looked the name up recently, its own cache can answer, with no message sent.
+Text: This is a DNS query for the A record of example.net, sent over UDP to port 53. If the laptop looked the name up recently, its own cache can answer, with no message sent.
 
 - `rfc-1034` §5.2.1
-  > Host name to host address translation. … Given a character string, the caller wants one
-  > or more 32 bit IP addresses. Under the DNS, it translates into a request for type A RRs.
+  > Host name to host address translation. … Given a character string, the caller wants one or more
+  > 32 bit IP addresses.  Under the DNS, it translates into a request for type A RRs.
 - `rfc-1035` §3.2.2
-  > 1 a host address
+  > A 1 a host address
 - `rfc-1035` §4.2.1
-  > Messages sent using UDP user server port 53 (decimal). … is the recommended method for
-  > standard queries in the Internet.
+  > Messages sent using UDP user server port 53 (decimal). … is the recommended method for standard
+  > queries in the Internet.
 - `rfc-1034` §5.1
-  > may have the requested information in a local cache, the amount of time that a resolver
-  > will take to complete can vary quite a bit, from milliseconds to several seconds. … A
-  > very important goal of the resolver is to eliminate network delay and name server load
-  > from most requests by answering them from its cache of prior results.
-- Note: RFC 1034 and RFC 1035 define DNS resolvers, the A record type and the use of UDP port 53. RFC 7766 (an update to RFC 1035, read in this run) lets a resolver start with TCP, and encrypted DNS exists; the claim describes the ordinary lookup shown here.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > The resolver is located on the same machine as the program that requests the resolver's services
+  > … A very important goal of the resolver is to eliminate network delay and name server load from
+  > most requests by answering them from its cache of prior results.
+- Note: Defining: RFC 1034 (STD 13) defines the DNS resolver, its functions and its cache; RFC 1035 (STD 13) defines the A record type and DNS transport on port 53.
+- Note: Simplified: DNS may also run over TCP or an encrypted transport, and a browser usually asks for an IPv6 address too. RFC 7766, which updates RFC 1035, lets a resolver start with TCP but still describes most DNS traffic as UDP.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].steps[2].deep[0] (step "tcp-connection", Go deeper) — ✅
 
-Text: text: The laptop uses a temporary port of its own (here 50310) and connects to port 80, the standard port for plain HTTP. The three messages are SYN, SYN-ACK and ACK. Once it’s open, many requests can share the connection; HTTP/1.1 keeps it open by default.
+Text: The laptop uses a temporary port of its own (here 50310) and connects to port 80, the standard port for plain HTTP. The three messages are SYN, SYN-ACK and ACK. Once it’s open, many requests can share the connection; HTTP/1.1 keeps it open by default.
 
 - `rfc-6335` §6
   > the Dynamic Ports, also known as the Private or Ephemeral Ports, from 49152-65535 (never
   > assigned)
 - `rfc-6335` §8.1.2
-  > Application software may simply use any dynamic port that is available on the local
-  > host, without any sort of assignment.
+  > Application software may simply use any dynamic port that is available on the local host,
+  > without any sort of assignment.
 - `rfc-9110` §4.2.1
-  > If the port subcomponent is empty or not given, TCP port 80 (the reserved port for WWW
-  > services) is the default.
+  > If the port subcomponent is empty or not given, TCP port 80 (the reserved port for WWW services)
+  > is the default.
 - `rfc-9293` §3.5
-  > The "three-way handshake" is the procedure used to establish a connection. … TCP Peer A
-  > begins by sending a SYN segment … TCP Peer B sends a SYN and acknowledges the SYN it
-  > received from TCP Peer A. … TCP Peer A responds with an empty segment containing an ACK
-  > for TCP Peer B's SYN
+  > The "three-way handshake" is the procedure used to establish a connection. … TCP Peer A begins
+  > by sending a SYN segment … TCP Peer B sends a SYN and acknowledges the SYN it received from TCP
+  > Peer A. … TCP Peer A responds with an empty segment containing an ACK for TCP Peer B's SYN
 - `rfc-9293` §3.5.1
   > A SYN-ACK is returned (line 3)
 - `rfc-9112` §9.3
   > HTTP/1.1 defaults to the use of "persistent connections", allowing multiple requests and
   > responses to be carried over a single connection.
-- Note: RFC 6335 defines the dynamic port range, and 50310 is inside it. RFC 9110 defines the http default port, RFC 9293 the handshake and RFC 9112 persistent connections.
-- Note: RFC 9931, which updates RFC 9112, concerns protocol switching and changes none of this.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+- Note: Defining: RFC 6335 (BCP 165) defines the port number ranges and their use; RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes; RFC 9293 (STD 7) defines TCP, its connection and its handshake; RFC 9112 (STD 99) defines the HTTP/1.1 message format, request target and connection handling.
+- Note: 50310 is inside the dynamic range. The other updates to connection handling (RFC 9931 on protocol switching) do not touch this claim.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
-### units[0].steps[3].deep[0] (step "http-exchange", Go deeper) — ⚠️
+### units[0].steps[3].deep[0] (step "http-exchange", Go deeper) — ✅
 
-Text: text: The request line is GET / HTTP/1.1, and in HTTP/1.1 the Host header (Host: example.net) is required, because one server can hold many sites. Other methods: POST sends data for the server to process, PUT and DELETE change things on the server, HEAD asks for headers only. Status codes come in five families: 1xx received, still going, 2xx success, 3xx more to do (301 look elsewhere, 304 use your saved copy), 4xx a problem with the request (403, 404), 5xx a problem on the server (500, 503).
+Text: The request line is GET / HTTP/1.1, and in HTTP/1.1 the Host header (Host: example.net) is required, because one server can hold many sites. Other methods: POST sends data for the server to process, PUT and DELETE change things on the server, HEAD asks for headers only. Status codes come in five families: 1xx received, still going, 2xx success, 3xx more to do (301 look elsewhere, 304 use your saved copy), 4xx a problem with the request (403, 404), 5xx a problem on the server (500, 503).
 
 - `rfc-9112` §3
-  > A request-line begins with a method token, followed by a single space (SP), the
-  > request-target, and another single space (SP), and ends with the protocol version.
+  > A request-line begins with a method token, followed by a single space (SP), the request-target,
+  > and another single space (SP), and ends with the protocol version.
 - `rfc-9112` §3.2
-  > A client MUST send a Host header field (Section 7.2 of [HTTP]) in all HTTP/1.1 request
-  > messages.
+  > A client MUST send a Host header field (Section 7.2 of [HTTP]) in all HTTP/1.1 request messages.
 - `rfc-9110` §7.2
-  > The "Host" header field in a request provides the host and port information from the
-  > target URI, enabling the origin server to distinguish among resources while servicing
-  > requests for multiple host names.
+  > The "Host" header field in a request provides the host and port information from the target URI,
+  > enabling the origin server to distinguish among resources while servicing requests for multiple
+  > host names.
 - `rfc-9110` §9.3.2
   > The HEAD method is identical to GET except that the server MUST NOT send content in the
   > response.
 - `rfc-9110` §9.3.3
-  > The POST method requests that the target resource process the representation enclosed in
-  > the request according to the resource's own specific semantics.
+  > The POST method requests that the target resource process the representation enclosed in the
+  > request according to the resource's own specific semantics.
 - `rfc-9110` §9.3.4
-  > The PUT method requests that the state of the target resource be created or replaced
-  > with the state defined by the representation enclosed in the request message content.
+  > The PUT method requests that the state of the target resource be created or replaced with the
+  > state defined by the representation enclosed in the request message content.
 - `rfc-9110` §9.3.5
-  > The DELETE method requests that the origin server remove the association between the
-  > target resource and its current functionality.
+  > The DELETE method requests that the origin server remove the association between the target
+  > resource and its current functionality.
 - `rfc-9110` §15
-  > 1xx (Informational): The request was received, continuing process … 2xx (Successful):
-  > The request was successfully received, understood, and accepted … 3xx (Redirection):
-  > Further action needs to be taken in order to complete the request … 4xx (Client Error):
-  > The request contains bad syntax or cannot be fulfilled … 5xx (Server Error): The server
-  > failed to fulfill an apparently valid request
+  > 1xx (Informational): The request was received, continuing process … 2xx (Successful): The
+  > request was successfully received, understood, and accepted … 3xx (Redirection): Further action
+  > needs to be taken in order to complete the request … 4xx (Client Error): The request contains
+  > bad syntax or cannot be fulfilled … 5xx (Server Error): The server failed to fulfill an
+  > apparently valid request
 - `rfc-9110` §15.4.2
-  > The 301 (Moved Permanently) status code indicates that the target resource has been
-  > assigned a new permanent URI
+  > The 301 (Moved Permanently) status code indicates that the target resource has been assigned a
+  > new permanent URI and any future references to this resource ought to use one of the enclosed
+  > URIs.
 - `rfc-9110` §15.4.5
-  > the server is therefore redirecting the client to make use of that stored representation
-  > as if it were the content of a 200 (OK) response. … A 304 response is terminated by the
-  > end of the header section; it cannot contain content or trailers.
+  > the server is therefore redirecting the client to make use of that stored representation as if
+  > it were the content of a 200 (OK) response.
 - `rfc-9110` §15.5.4
-  > The 403 (Forbidden) status code indicates that the server understood the request but
-  > refuses to fulfill it.
+  > The 403 (Forbidden) status code indicates that the server understood the request but refuses to
+  > fulfill it.
 - `rfc-9110` §15.5.5
   > The 404 (Not Found) status code indicates that the origin server did not find a current
   > representation for the target resource or is not willing to disclose that one exists.
 - `rfc-9110` §15.6.1
-  > The 500 (Internal Server Error) status code indicates that the server encountered an
-  > unexpected condition that prevented it from fulfilling the request.
+  > The 500 (Internal Server Error) status code indicates that the server encountered an unexpected
+  > condition that prevented it from fulfilling the request.
 - `rfc-9110` §15.6.4
-  > The 503 (Service Unavailable) status code indicates that the server is currently unable
-  > to handle the request due to a temporary overload or scheduled maintenance
-- Note: RFC 9112 defines the request line and the Host requirement; RFC 9110 defines the methods and the status codes.
-- Note: The one-line glosses of PUT, DELETE and the five families are looser than the standard, and true in the ordinary case.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > The 503 (Service Unavailable) status code indicates that the server is currently unable to
+  > handle the request due to a temporary overload or scheduled maintenance, which will likely be
+  > alleviated after some delay.
+- Note: Defining: RFC 9112 (STD 99) defines the HTTP/1.1 message format, request target and connection handling; RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes.
+- Note: Each status code's meaning is shortened. PUT creates or replaces and DELETE removes, which the text covers as changing things on the server.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
-What is wrong: The claim is true, but its reason clause (Host is required because one server can hold many sites) is stated by RFC 9110 §7.2 alone, and that citation carries no defining-standard marker here, so nothing confirms it by the two-source rule. RFC 9112 §3.2 requires the header without giving a reason. Marking RFC 9110 §7.2 as defining in this part, as the "fact-request" part already does, closes it. Every other claim in the part holds.
+### units[0].steps[4].deep[0] (step "render-page", Go deeper) — ✅
 
-### units[0].steps[4].deep[0] (step "render-page", Go deeper) — ⚠️
-
-Text: text: Browsers often fetch several files at once, over more than one connection. HTTP/2 and HTTP/3 let many requests share one connection at the same time. A file the browser already has can be checked instead of fetched: if it hasn’t changed, the server answers 304 Not Modified with no body.
+Text: Browsers often fetch several files at once, over more than one connection. HTTP/2 and HTTP/3 let many requests share one connection at the same time. A file the browser already has can be checked instead of fetched: if it hasn’t changed, the server answers 304 Not Modified with no body.
 
 - `rfc-9112` §9
-  > Most clients maintain multiple connections in parallel, including more than one
-  > connection per server endpoint.
+  > Most clients maintain multiple connections in parallel, including more than one connection per
+  > server endpoint.
 - `rfc-9114` §1.1
-  > multiple TCP connections are often used to service requests in parallel. … HTTP/2
-  > ([HTTP/2]) introduced a binary framing and multiplexing layer
+  > Because HTTP/1.1 does not include a multiplexing layer, multiple TCP connections are often used
+  > to service requests in parallel.
 - `rfc-9114` §6.1
-  > All client-initiated bidirectional streams are used for HTTP requests and responses. …
-  > So as to not unnecessarily limit parallelism, at least 100 request streams SHOULD be
-  > permitted at a time.
+  > All client-initiated bidirectional streams are used for HTTP requests and responses. … at least
+  > 100 request streams SHOULD be permitted at a time.
 - `rfc-9113` §1
-  > it allows interleaving of messages on the same connection
+  > HTTP/2 addresses these issues by defining an optimized mapping of HTTP's semantics to an
+  > underlying connection.  Specifically, it allows interleaving of messages on the same connection
 - `rfc-9111` §4.3
-  > it can use the conditional request mechanism (Section 13 of [HTTP]) in the forwarded
-  > request to give the next inbound server an opportunity to choose a valid stored response
-  > to use
+  > it can use the conditional request mechanism (Section 13 of [HTTP]) in the forwarded request to
+  > give the next inbound server an opportunity to choose a valid stored response to use, updating
+  > the stored metadata in the process, or to replace the stored response(s) with a new response.
 - `rfc-9110` §13.1.3
   > Transfer of the selected representation's data is avoided if that data has not changed.
 - `rfc-9110` §15.4.5
-  > the server is therefore redirecting the client to make use of that stored representation
-  > as if it were the content of a 200 (OK) response. … A 304 response is terminated by the
-  > end of the header section; it cannot contain content or trailers.
-- Note: RFC 9112 defines HTTP/1.1 connection management, RFC 9113 defines HTTP/2, and RFC 9110 and RFC 9111 define the 304 code and validation.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
-
-What is wrong: The claim is true, but its HTTP/3 half (many requests share one HTTP/3 connection at the same time) is stated by RFC 9114 §6.1 alone, and neither RFC 9114 citation carries a defining-standard marker here. RFC 9113 covers only HTTP/2. Marking RFC 9114 §6.1 as defining closes it, since that document defines HTTP/3 and its request streams. Every other claim in the part holds.
+  > the client, which made the request conditional, already has a valid representation … A 304
+  > response is terminated by the end of the header section; it cannot contain content or trailers.
+- Note: Defining: RFC 9112 (STD 99) defines the HTTP/1.1 message format, request target and connection handling; RFC 9114 defines HTTP/3; RFC 9113 defines HTTP/2 and its framing; RFC 9111 (STD 98) defines HTTP caching, freshness and validation; RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes.
+- Note: The number of connections depends on the browser and the HTTP version.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.lead[0] ("lead-2") — ✅
 
-Text: text: The browser requests a page or file from a web server, and the server sends back a response: a status code and, if that is 200 OK, the file.
+Text: The browser requests a page or file from a web server, and the server sends back a response: a status code and, if that is 200 OK, the file.
 
 - `rfc-9110` §3.4
-  > A client sends requests to a server in the form of a "request" message with a method
-  > (Section 9) and request target (Section 7.1). … A server responds to a client's request
-  > by sending one or more "response" messages, each including a status code (Section 15).
+  > A client sends requests to a server in the form of a "request" message with a method (Section 9)
+  > and request target (Section 7.1). … A server responds to a client's request by sending one or
+  > more "response" messages, each including a status code (Section 15).
 - `rfc-9110` §15.3.1
-  > The 200 (OK) status code indicates that the request has succeeded.
-- Note: RFC 9110 defines HTTP requests, responses and status codes. The claim leaves out other success codes and empty files.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > The 200 (OK) status code indicates that the request has succeeded. … GET | the target resource
+- Note: Defining: RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes.
+- Note: Leaves out other successful codes and the bodies that error responses usually carry.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.lead[1] ("lead-1") — ✅
 
-Text: text: In HTTP/1.1, both are plain text.
+Text: In HTTP/1.1, both are plain text.
 
 - `rfc-9114` §1.1
-  > HTTP/1.1 ([HTTP/1.1]) uses whitespace-delimited text fields to convey HTTP messages.
-  > While these exchanges are human readable
+  > HTTP/1.1 ([HTTP/1.1]) uses whitespace-delimited text fields to convey HTTP messages.  While
+  > these exchanges are human readable, using whitespace for message formatting leads to parsing
+  > complexity
 - `rfc-9110` §1.2
-  > HTTP/1.1 was designed to refine the protocol's features while retaining compatibility
-  > with the existing text-based messaging syntax
-- Note: Two separate RFCs state it. The claim leaves out that the content of a message can be an image or compressed data; the message format itself is text.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > HTTP/1.1 was designed to refine the protocol's features while retaining compatibility with the
+  > existing text-based messaging syntax
+- Note: This is about the message format. The body of a response can be an image or compressed data, which the text leaves out; RFC 9114 describes the exchanges just as loosely. Two separate RFCs state it.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.terms[0] ("term-client") — ✅
 
-Text: idea: The program that sends requests, such as your browser; name: Client
+Text: The program that sends requests, such as your browser / Client
 
 - `rfc-9110` §3.3
-  > An HTTP "client" is a program that establishes a connection to a server for the purpose
-  > of sending one or more HTTP requests.
+  > An HTTP "client" is a program that establishes a connection to a server for the purpose of
+  > sending one or more HTTP requests.
 - `rfc-9110` §3.5
+  > The term "user agent" refers to any of the various client programs that initiate a request. …
   > The most familiar form of user agent is the general-purpose Web browser
-- Note: RFC 9110 defines the client and user agent roles.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+- Note: Defining: RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.terms[1] ("term-url") — ✅
 
-Text: idea: The web address of a page or file; name: URL
+Text: The web address of a page or file / URL
 
 - `rfc-3986` §1.1.3
-  > The term "Uniform Resource Locator" (URL) refers to the subset of URIs that, in addition
-  > to identifying a resource, provide a means of locating the resource by describing its
-  > primary access mechanism (e.g., its network "location").
-- Note: RFC 3986 defines what a URL is. The claim keeps to web addresses and leaves out other kinds of URL.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > The term "Uniform Resource Locator" (URL) refers to the subset of URIs that, in addition to
+  > identifying a resource, provide a means of locating the resource by describing its primary
+  > access mechanism (e.g., its network "location").
+- Note: Defining: RFC 3986 (STD 66) defines the URI and URL syntax and its components.
+- Note: The registered definition covers any resource, not only pages and files.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.terms[2] ("term-ip") — ✅
 
-Text: idea: The address a message is sent to; name: IP address
+Text: The address a message is sent to / IP address
 
 - `rfc-791` §2.3
-  > The datagrams are routed from one internet module to another through individual networks
-  > based on the interpretation of an internet address. … An address indicates where it is.
+  > The datagrams are routed from one internet module to another through individual networks based
+  > on the interpretation of an internet address. … An address indicates where it is.
 - `rfc-9110` §4.3.2
-  > resolving the host identifier to an IP address, establishing a TCP connection to that
-  > address on the indicated port
-- Note: RFC 791 defines the Internet address and its use in delivering datagrams. Its updates (RFC 1349, RFC 2474, RFC 6864) concern other header fields.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > a client MAY attempt access by resolving the host identifier to an IP address, establishing a
+  > TCP connection to that address on the indicated port, and sending over that connection an HTTP
+  > request message containing a request target that matches the client's target URI (Section 7.1).
+- Note: Defining: RFC 791 (STD 5) defines IPv4 and its addresses.
+- Note: RFC 791 covers IPv4; the idea is the same for IPv6.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.terms[3] ("term-tcp") — ✅
 
-Text: idea: An agreed two-way path for data between two computers; name: TCP connection
+Text: An agreed two-way path for data between two computers / TCP connection
 
 - `rfc-9293` §2.2
-  > Data flow is supported bidirectionally over TCP connections
+  > Data flow is supported bidirectionally over TCP connections, though applications are free to
+  > send data only unidirectionally, if they so choose.
 - `rfc-9293` §3.5
-  > The "three-way handshake" is the procedure used to establish a connection. … TCP Peer A
-  > begins by sending a SYN segment … TCP Peer B sends a SYN and acknowledges the SYN it
-  > received from TCP Peer A. … TCP Peer A responds with an empty segment containing an ACK
-  > for TCP Peer B's SYN
+  > The "three-way handshake" is the procedure used to establish a connection.  This procedure
+  > normally is initiated by one TCP peer and responded to by another TCP peer.
 - `rfc-9293` §4
-  > A logical communication path identified by a pair of sockets.
-- Note: RFC 9293 defines a TCP connection and how it is set up.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > connection A logical communication path identified by a pair of sockets.
+- Note: Defining: RFC 9293 (STD 7) defines TCP, its connection and its handshake.
+- Note: RFC 9293's own word for the path is logical; two-way comes from §2.2 and agreed from the handshake in §3.5.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.terms[4] ("term-method") — ✅
 
-Text: idea: What the request asks for: GET asks the server to send something; name: Method (GET)
+Text: What the request asks for: GET asks the server to send something / Method (GET)
 
 - `rfc-9110` §9.1
-  > it indicates the purpose for which the client has made this request and what is expected
-  > by the client as a successful result.
+  > it indicates the purpose for which the client has made this request and what is expected by the
+  > client as a successful result.
 - `rfc-9110` §9.3.1
-  > The GET method requests transfer of a current selected representation for the target
-  > resource.
-- Note: RFC 9110 defines methods and GET.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > The GET method requests transfer of a current selected representation for the target resource.
+- Note: Defining: RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.terms[5] ("term-path") — ✅
 
-Text: idea: Which page or file on the site; name: Path
+Text: Which page or file on the site / Path
 
 - `rfc-3986` §3.3
-  > The path component contains data, usually organized in hierarchical form, that, along
-  > with data in the non-hierarchical query component (Section 3.4), serves to identify a
-  > resource within the scope of the URI's scheme and naming authority (if any).
+  > The path component contains data, usually organized in hierarchical form, that, along with data
+  > in the non-hierarchical query component (Section 3.4), serves to identify a resource within the
+  > scope of the URI's scheme and naming authority (if any).
 - `rfc-9110` §4.2.1
-  > The hierarchical path component and optional query component identify the target
-  > resource within that origin server's namespace.
-- Note: RFC 3986 defines the path component. The claim leaves out the query, which also helps identify the resource.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > The hierarchical path component and optional query component identify the target resource within
+  > that origin server's namespace.
+- Note: Defining: RFC 3986 (STD 66) defines the URI and URL syntax and its components.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.terms[6] ("term-headers") — ✅
 
-Text: idea: Extra information sent with a request or a response; name: Headers
+Text: Extra information sent with a request or a response / Headers
 
 - `rfc-9110` §6.3
-  > Fields (Section 5) that are sent or received before the content are referred to as
-  > "header fields" (or just "headers", colloquially). … Each header field might modify or
-  > extend message semantics, describe the sender, define the content, or provide additional
-  > context.
-- Note: RFC 9110 defines header fields.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > Fields (Section 5) that are sent or received before the content are referred to as "header
+  > fields" (or just "headers", colloquially). … Each header field might modify or extend message
+  > semantics, describe the sender, define the content, or provide additional context.
+- Note: Defining: RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.terms[7] ("term-status") — ✅
 
-Text: idea: A three-digit number in a response that says how the request went; name: Status code
+Text: A three-digit number in a response that says how the request went / Status code
 
 - `rfc-9110` §15
-  > The status code of a response is a three-digit integer code that describes the result of
-  > the request and the semantics of the response
-- Note: RFC 9110 defines status codes.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > The status code of a response is a three-digit integer code that describes the result of the
+  > request and the semantics of the response, including whether the request was successful and what
+  > content is enclosed (if any).
+- Note: Defining: RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.terms[8] ("term-html") — ✅
 
-Text: idea: The text that describes the page; name: HTML
+Text: The text that describes the page / HTML
 
 - `whatwg-html` §1.3
-  > HTML is the World Wide Web's core markup language. Originally, HTML was primarily
-  > designed as a language for semantically describing scientific documents.
+  > HTML is the World Wide Web's core markup language.
 - `whatwg-html` §1.10
   > HTML documents consist of a tree of elements and text.
-- Note: The HTML Standard defines HTML; it is a Living Standard and current. The claim is a plain-word gloss.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+- Note: Defining: the HTML Standard defines HTML, its rendering and render blocking.
+- Note: Describes markup in a beginner's words.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.terms[9] ("term-rendering") — ✅
 
-Text: idea: Drawing the page from its HTML and styles; name: Rendering
+Text: Drawing the page from its HTML and styles / Rendering
 
 - `whatwg-html` §15.1
-  > In the absence of style-layer rules to the contrary (e.g. author style sheets), user
-  > agents are expected to render an element so that it conveys to the user the meaning that
-  > the element represents, as described by this specification.
+  > In the absence of style-layer rules to the contrary (e.g. author style sheets), user agents are
+  > expected to render an element so that it conveys to the user the meaning that the element
+  > represents, as described by this specification.
 - `whatwg-html` §4.6.8.23
   > The specified resource is a CSS style sheet that describes how to present the document.
-- Note: The HTML Standard sets out how browsers are expected to render elements. The claim leaves out scripts.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+- Note: Defining: the HTML Standard defines HTML, its rendering and render blocking.
+- Note: The HTML Standard's rendering section says how elements and styles are presented; painting itself is spread over CSS specifications.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.pattern ("pattern") — ✅
 
-Text: names: ["Client Request", "DNS Resolution", "TCP Connection", "HTTP Exchange", "Render"]; note: Opening a page over plain HTTP goes through these five, though a saved copy, a remembered name or an open connection can skip a step. The HTTP exchange repeats for every file the page needs from the server.
+Text: Client Request, DNS Resolution, TCP Connection, HTTP Exchange, Render. Opening a page over plain HTTP goes through these five, though a saved copy, a remembered name or an open connection can skip a step. The HTTP exchange repeats for every file the page needs from the server.
 
 - `rfc-9110` §4.3.2
-  > a client MAY attempt access by resolving the host identifier to an IP address,
-  > establishing a TCP connection to that address on the indicated port, and sending over
-  > that connection an HTTP request message containing a request target that matches the
-  > client's target URI (Section 7.1).
+  > a client MAY attempt access by resolving the host identifier to an IP address, establishing a
+  > TCP connection to that address on the indicated port, and sending over that connection an HTTP
+  > request message containing a request target that matches the client's target URI (Section 7.1).
 - `rfc-9110` §7.3.1
-  > If the client has a cache [CACHING] and the request can be satisfied by it, then the
-  > request is usually directed there first.
+  > If the client has a cache [CACHING] and the request can be satisfied by it, then the request is
+  > usually directed there first.
 - `rfc-9111` §4.2
-  > When a response is fresh, it can be used to satisfy subsequent requests without
-  > contacting the origin server, thereby improving efficiency.
+  > When a response is fresh, it can be used to satisfy subsequent requests without contacting the
+  > origin server, thereby improving efficiency.
 - `rfc-1034` §5.1
-  > may have the requested information in a local cache, the amount of time that a resolver
-  > will take to complete can vary quite a bit, from milliseconds to several seconds. … A
-  > very important goal of the resolver is to eliminate network delay and name server load
-  > from most requests by answering them from its cache of prior results.
+  > The resolver is located on the same machine as the program that requests the resolver's services
+  > … A very important goal of the resolver is to eliminate network delay and name server load from
+  > most requests by answering them from its cache of prior results.
 - `rfc-9112` §9.3
   > HTTP/1.1 defaults to the use of "persistent connections", allowing multiple requests and
   > responses to be carried over a single connection.
 - `whatwg-html` §15.1
-  > In the absence of style-layer rules to the contrary (e.g. author style sheets), user
-  > agents are expected to render an element so that it conveys to the user the meaning that
-  > the element represents, as described by this specification.
+  > In the absence of style-layer rules to the contrary (e.g. author style sheets), user agents are
+  > expected to render an element so that it conveys to the user the meaning that the element
+  > represents, as described by this specification.
 - `whatwg-html` §4.2.4
-  > The link element allows authors to link their document to other resources. The address
-  > of the link(s) is given by the href attribute.
+  > The link element allows authors to link their document to other resources. … Each link created
+  > for a link element is handled separately.
 - `whatwg-html` §4.8.3
-  > If the src attribute is present, it must contain a valid non-empty URL potentially
-  > surrounded by spaces referencing a non-interactive, optionally animated, image resource
+  > If the src attribute is present, it must contain a valid non-empty URL potentially surrounded by
+  > spaces referencing a non-interactive, optionally animated, image resource
 - `rfc-9499` §6
-  > A resolver performs queries for a name, type, and class, and receives responses. The
-  > logical function is called "resolution".
+  > A resolver performs queries for a name, type, and class, and receives responses.  The logical
+  > function is called "resolution".
 - `rfc-9110` §3.9
-  > The following example illustrates a typical HTTP/1.1 message exchange for a GET request
-  > (Section 9.3.1)
-- Note: RFC 9110 defines the http access steps, RFC 9111 reuse of a saved copy, RFC 1034 the resolver's cache, RFC 9112 reuse of a connection, and the HTML Standard rendering.
-- Note: The claim leaves out files the browser already holds from the repeated exchange, which its own first sentence covers.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > The following example illustrates a typical HTTP/1.1 message exchange for a GET request (Section
+  > 9.3.1)
+- Note: Defining: RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes; RFC 9111 (STD 98) defines HTTP caching, freshness and validation; RFC 1034 (STD 13) defines the DNS resolver, its functions and its cache; RFC 9112 (STD 99) defines the HTTP/1.1 message format, request target and connection handling; the HTML Standard defines HTML, its rendering and render blocking.
+- Note: Browser details such as preconnecting, proxies and HTTPS upgrades are left out. The names are plain labels for the stages in RFC 9110 §4.3.2 plus drawing.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.why[0] ("why-1") — ✅
 
-Text: text: Every web server follows the same HTTP rules, so a browser can open a site it has never seen.
+Text: Every web server follows the same HTTP rules, so a browser can open a site it has never seen.
 
 - `rfc-9110` §1.1
-  > HTTP hides the details of how a service is implemented by presenting a uniform interface
-  > to clients that is independent of the types of resources provided. Likewise, servers do
-  > not need to be aware of each client's purpose
-- Note: RFC 9110 defines the interface that HTTP servers share. The claim leaves out versions and options that a server may lack.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > HTTP hides the details of how a service is implemented by presenting a uniform interface to
+  > clients that is independent of the types of resources provided.
+- Note: Defining: RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes.
+- Note: Leaves out that a server and a browser must also share a version.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.why[1] ("why-2") — ✅
 
-Text: text: Because HTTP/1.1 is plain text, you can read its messages yourself.
+Text: Because HTTP/1.1 is plain text, you can read its messages yourself.
 
 - `rfc-9114` §1.1
-  > HTTP/1.1 ([HTTP/1.1]) uses whitespace-delimited text fields to convey HTTP messages.
-  > While these exchanges are human readable
+  > HTTP/1.1 ([HTTP/1.1]) uses whitespace-delimited text fields to convey HTTP messages.  While
+  > these exchanges are human readable, using whitespace for message formatting leads to parsing
+  > complexity
 - `rfc-9110` §1.2
-  > HTTP/1.1 was designed to refine the protocol's features while retaining compatibility
-  > with the existing text-based messaging syntax
-- Note: Two separate RFCs state it. The claim leaves out images and compressed content, which are not readable text.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > HTTP/1.1 was designed to refine the protocol's features while retaining compatibility with the
+  > existing text-based messaging syntax
+- Note: As with lead-1, it speaks of the message format, not of a binary or compressed body.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.why[2] ("why-3") — ✅
 
-Text: text: Plain HTTP isn’t encrypted, so anyone on the way can read it.
+Text: Plain HTTP isn’t encrypted, so anyone on the way can read it.
 
 - `rfc-9110` §4.3.2
   > This is a very weak sense of authority because it depends on both client-specific name
-  > resolution mechanisms and communication that might not be secured from an on-path
-  > attacker.
+  > resolution mechanisms and communication that might not be secured from an on-path attacker.
 - `rfc-9112` §11.4
-  > HTTP relies on underlying transport protocols to provide message confidentiality when
-  > that is desired. … The "https" scheme can be used to identify resources that require a
-  > confidential connection
+  > HTTP relies on underlying transport protocols to provide message confidentiality when that is
+  > desired. … The "https" scheme can be used to identify resources that require a confidential
+  > connection
 - `rfc-9110` §4.2.2
-  > all HTTP communication with that server has confidentiality and integrity protection
-  > that is acceptable to both client and server.
-- Note: RFC 9110 and RFC 9112 are separate documents: one says http traffic may be open to an attacker on the path, the other that HTTP has no confidentiality of its own.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > In this context, "secured" specifically means that the server has been authenticated as acting
+  > on behalf of the identified authority and all HTTP communication with that server has
+  > confidentiality and integrity protection that is acceptable to both client and server.
+- Note: The sources put it as an absence of confidentiality and exposure to someone on the path; the text says the same in plain words.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.why[3] ("why-4") — ✅
 
-Text: text: HTTPS fixes that.
+Text: HTTPS fixes that.
 
 - `rfc-9110` §4.2.2
-  > all HTTP communication with that server has confidentiality and integrity protection
-  > that is acceptable to both client and server.
-- Note: RFC 9110 defines the https scheme and the protection it requires.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > In this context, "secured" specifically means that the server has been authenticated as acting
+  > on behalf of the identified authority and all HTTP communication with that server has
+  > confidentiality and integrity protection that is acceptable to both client and server.
+- Note: Defining: RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes.
+- Note: HTTPS protects the exchange itself, not every trace of it, such as the server's address.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.deep[0] ("deep-1", Learn's Go deeper) — ✅
 
-Text: text: HTTP doesn’t remember anything between requests; each one stands alone.
+Text: HTTP doesn’t remember anything between requests; each one stands alone.
 
 - `rfc-9110` §3.3
-  > HTTP is defined as a stateless protocol, meaning that each request message's semantics
-  > can be understood in isolation, and that the relationship between connections and
-  > messages on them has no impact on the interpretation of those messages.
-- Note: RFC 9110 defines HTTP as stateless.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > HTTP is defined as a stateless protocol, meaning that each request message's semantics can be
+  > understood in isolation
+- Note: Defining: RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes.
+- Note: Statelessness is a property of the protocol; the next statement says how sites get round it.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.deep[1] ("deep-2", Learn's Go deeper) — ✅
 
-Text: text: Sites remember you with cookies: names and values the server asks the browser to send back with later requests.
+Text: Sites remember you with cookies: names and values the server asks the browser to send back with later requests.
 
 - `rfc-6265` §1
-  > Using the Set-Cookie header field, an HTTP server can pass name/value pairs and
-  > associated metadata (called cookies) to a user agent.
+  > Using the Set-Cookie header field, an HTTP server can pass name/value pairs and associated
+  > metadata (called cookies) to a user agent.
 - `rfc-6265` §3
-  > To store state, the origin server includes a Set-Cookie header in an HTTP response. In
-  > subsequent requests, the user agent returns a Cookie request header to the origin
-  > server.
-- Note: RFC 6265 defines cookies and is not obsoleted. The claim leaves out other ways a site can remember a visitor.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > In subsequent requests, the user agent returns a Cookie request header to the origin server.
+  > The Cookie header contains cookies the user agent received in previous Set-Cookie headers.
+- Note: Defining: RFC 6265 defines cookies.
+- Note: Leaves out each cookie's scope and expiry.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.deep[2] ("deep-3", Learn's Go deeper) — ✅
 
-Text: text: HTTP/1.1 is plain text, HTTP/2 sends the same meaning as binary frames, and HTTP/3 runs over QUIC, on UDP.
+Text: HTTP/1.1 is plain text, HTTP/2 sends the same meaning as binary frames, and HTTP/3 runs over QUIC, on UDP.
 
 - `rfc-9114` §1.1
-  > HTTP/1.1 ([HTTP/1.1]) uses whitespace-delimited text fields to convey HTTP messages.
-  > While these exchanges are human readable
+  > HTTP/1.1 ([HTTP/1.1]) uses whitespace-delimited text fields to convey HTTP messages.  While
+  > these exchanges are human readable, using whitespace for message formatting leads to parsing
+  > complexity
 - `rfc-9110` §1.2
-  > retaining compatibility with the existing text-based messaging syntax … by using QUIC as
-  > a secure multiplexed transport over UDP instead of TCP.
+  > HTTP/1.1 was designed to refine the protocol's features while retaining compatibility with the
+  > existing text-based messaging syntax
 - `rfc-9113` §1
   > HTTP/2 addresses these issues by defining an optimized mapping of HTTP's semantics to an
-  > underlying connection. … Finally, HTTP/2 also enables more efficient processing of
-  > messages through use of binary message framing.
+  > underlying connection. … HTTP/2 also enables more efficient processing of messages through use
+  > of binary message framing.
 - `rfc-9114` §1
   > HTTP/3 supports the same semantics over a new transport protocol: QUIC.
 - `rfc-9000` §1
-  > QUIC packets are carried in UDP datagrams [UDP] to better facilitate deployment in
-  > existing systems and networks.
-- Note: RFC 9113 defines HTTP/2 and RFC 9114 defines HTTP/3. The text form of HTTP/1.1 and the use of UDP are each stated by two separate RFCs.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > QUIC packets are carried in UDP datagrams [UDP] to better facilitate deployment in existing
+  > systems and networks.
+- Note: Defining: RFC 9113 defines HTTP/2 and its framing; RFC 9114 defines HTTP/3.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.deep[3] ("deep-4", Learn's Go deeper) — ✅
 
-Text: text: Drawing waits for a stylesheet the page links to before its body begins, if it applies to this screen, until it has loaded or failed, or a timeout passes.
+Text: Drawing waits for a stylesheet the page links to before its body begins, if it applies to this screen, until it has loaded or failed, or a timeout passes.
 
 - `whatwg-html` §4.6.8.23
-  > A link element of this type is implicitly potentially render-blocking if the element was
-  > created by its node document's parser. … If element's media attribute's value matches
-  > the environment and element is potentially render-blocking, then block rendering on
-  > element. … Otherwise, fire an event named error at element. … Unblock rendering on
+  > A link element of this type is implicitly potentially render-blocking if the element was created
+  > by its node document's parser. … If element's media attribute's value matches the environment
+  > and element is potentially render-blocking, then block rendering on element. … Fire an event
+  > named load at element. … Otherwise, fire an event named error at element. … Unblock rendering on
   > element.
 - `whatwg-html` §3.1.6
   > A Document document allows adding render-blocking elements if document's content type is
-  > "text/html" and the body element of document is null. … The current high resolution time
-  > given document's relevant global object has not exceeded an implementation-defined
-  > timeout value.
+  > "text/html" and the body element of document is null. … The current high resolution time given
+  > document's relevant global object has not exceeded an implementation-defined timeout value.
 - `whatwg-html` §8.1.7.3
-  > Remove from docs any Document object doc for which any of the following are true: … doc
-  > is render-blocked;
-- Note: The HTML Standard defines render blocking: the link must come from the parser while the body does not exist yet, its media must match, and it is released after success or failure.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > Filter non-renderable documents: Remove from docs any Document object doc for which any of the
+  > following are true: … doc is render-blocked;
+- Note: Defining: the HTML Standard defines HTML, its rendering and render blocking.
+- Note: Checked against each condition: media match, body not yet started, load or error, timeout.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.facts[0] ("fact-port") — ✅
 
-Text: label: Port; value: 80 (HTTPS: 443)
+Text: Port / 80 (HTTPS: 443)
 
 - `rfc-9110` §4.2.1
-  > If the port subcomponent is empty or not given, TCP port 80 (the reserved port for WWW
-  > services) is the default.
+  > If the port subcomponent is empty or not given, TCP port 80 (the reserved port for WWW services)
+  > is the default.
 - `rfc-9110` §4.2.2
-  > If the port subcomponent is empty or not given, TCP port 443 (the reserved port for HTTP
-  > over TLS) is the default.
-- Note: RFC 9110 defines both default ports.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > If the port subcomponent is empty or not given, TCP port 443 (the reserved port for HTTP over
+  > TLS) is the default.
+- Note: Defining: RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes.
+- Note: Default ports; another can be given in the URL.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
-### units[0].learn.facts[1] ("fact-rides") — ⚠️
+### units[0].learn.facts[1] ("fact-rides") — ✅
 
-Text: label: Rides on; value: TCP, which rides on IP (HTTP/3: QUIC, on UDP)
+Text: Rides on / TCP, which rides on IP (HTTP/3: QUIC, on UDP)
 
 - `rfc-9112` §9
-  > the "http" URI scheme (Section 4.2.1 of [HTTP]) indicates a default connection of TCP
-  > over IP, with a default TCP port of 80
+  > For example, the "http" URI scheme (Section 4.2.1 of [HTTP]) indicates a default connection of
+  > TCP over IP, with a default TCP port of 80
 - `rfc-9293` §2.2
-  > The application byte-stream is conveyed over the network via TCP segments, with each TCP
-  > segment sent as an Internet Protocol (IP) datagram.
+  > The application byte-stream is conveyed over the network via TCP segments, with each TCP segment
+  > sent as an Internet Protocol (IP) datagram.
 - `rfc-9114` §1
   > HTTP/3 supports the same semantics over a new transport protocol: QUIC.
 - `rfc-9000` §1
-  > QUIC packets are carried in UDP datagrams [UDP] to better facilitate deployment in
-  > existing systems and networks.
-- Note: RFC 9112 defines HTTP/1.1 over TCP and RFC 9114 defines HTTP/3 over QUIC.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > QUIC packets are carried in UDP datagrams [UDP] to better facilitate deployment in existing
+  > systems and networks.
+- `rfc-9110` §1.2
+  > by using QUIC as a secure multiplexed transport over UDP instead of TCP.
+- Note: Defining: RFC 9112 (STD 99) defines the HTTP/1.1 message format, request target and connection handling; RFC 9114 defines HTTP/3; RFC 9000 defines QUIC and its carriage in UDP.
+- Note: TLS, which sits between HTTP and TCP for HTTPS, is left out.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
-What is wrong: The claim is true, but "on UDP" is stated by RFC 9000 §1 alone, and that citation carries no defining-standard marker here. RFC 9114 §1 names QUIC but not UDP. Marking RFC 9000 §1 as defining, or adding RFC 9110 §1.2 (which the "deep-3" part cites for the same fact), closes it. The TCP, IP and QUIC claims hold.
+### units[0].learn.facts[2] ("fact-used") — ✅
 
-### units[0].learn.facts[2] ("fact-used") — ⚠️
-
-Text: label: Used for; value: web pages, and apps that talk to servers
+Text: Used for / web pages, and apps that talk to servers
 
 - `rfc-9110` §1.2
   > HTTP has been the primary information transfer protocol for the World Wide Web since its
   > introduction in 1990.
 - `rfc-9110` §3.5
-  > The most familiar form of user agent is the general-purpose Web browser, but that's only
-  > a small percentage of implementations. Other common user agents include … mobile apps
-- `rfc-9114` §1
-  > HTTP semantics ([HTTP]) are used for a broad range of services on the Internet.
-- Note: All the cited documents are current.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
-
-What is wrong: The claim is true, and RFC 9110 §1.2 and §3.5 state both uses, but no citation here is marked defining and the only second document, RFC 9114 §1, speaks of a wide range of Internet services without naming web pages or apps, so it does not itself state the claim. A second source that names the Web and one that names apps, or a citation that merits a marker, closes it.
+  > The most familiar form of user agent is the general-purpose Web browser … Other common user
+  > agents include … mobile apps
+- `rfc-9205` §1
+  > Applications other than Web browsing often use HTTP [HTTP] as a substrate, a practice sometimes
+  > referred to as creating "HTTP-based APIs", "REST APIs", or just "HTTP APIs". … How does it
+  > coexist with other uses of HTTP -- especially Web browsing?
+- Note: RFC 9110 and RFC 9205 are different documents and each names both uses.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.facts[3] ("fact-url") — ✅
 
-Text: label: URL parts; value: scheme, host, port, path, query, fragment
+Text: URL parts / scheme, host, port, path, query, fragment
 
 - `rfc-3986` §3
-  > The generic URI syntax consists of a hierarchical sequence of components referred to as
-  > the scheme, authority, path, query, and fragment.
+  > The generic URI syntax consists of a hierarchical sequence of components referred to as the
+  > scheme, authority, path, query, and fragment.
 - `rfc-3986` §3.2
-  > authority   = [ userinfo "@" ] host [ ":" port ]
+  > authority = [ userinfo "@" ] host [ ":" port ]
 - `whatwg-url` §4.1
-  > A URL’s scheme is an ASCII string that identifies the type of URL … A URL’s port is
-  > either null or a 16-bit unsigned integer that identifies a networking port. … A URL’s
-  > query is either null or an ASCII string. … A URL’s fragment is either null or an ASCII
-  > string
-- Note: RFC 3986 and the URL Standard define the parts of a URL.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > The following table lists how valid URL strings, when parsed, map to a URL’s components. …
+  > Scheme Host Port Path Query Fragment
+- Note: Defining: RFC 3986 (STD 66) defines the URI and URL syntax and its components; the URL Standard defines the URL record and its parts.
+- Note: Userinfo is left out.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.facts[4] ("fact-request") — ✅
 
-Text: label: A request; value: a request line (method, target, version), then headers; for a GET sent straight to the server, the target is the path and any query, and / when the URL has no path; HTTP/1.1 requires a Host header, which names the site
+Text: A request / a request line (method, target, version), then headers; for a GET sent straight to the server, the target is the path and any query, and / when the URL has no path; HTTP/1.1 requires a Host header, which names the site
 
 - `rfc-9112` §3
-  > A request-line begins with a method token, followed by a single space (SP), the
-  > request-target, and another single space (SP), and ends with the protocol version.
+  > A request-line begins with a method token, followed by a single space (SP), the request-target,
+  > and another single space (SP), and ends with the protocol version.
 - `rfc-9112` §3.2.1
-  > a client MUST send only the absolute path and query components of the target URI as the
-  > request-target. If the target URI's path component is empty, the client MUST send "/" as
-  > the path within the origin-form of request-target.
+  > When making a request directly to an origin server, other than a CONNECT or server-wide OPTIONS
+  > request (as detailed below), a client MUST send only the absolute path and query components of
+  > the target URI as the request-target.  If the target URI's path component is empty, the client
+  > MUST send "/" as the path within the origin-form of request-target.
 - `rfc-9112` §3.2
-  > A client MUST send a Host header field (Section 7.2 of [HTTP]) in all HTTP/1.1 request
-  > messages.
+  > A client MUST send a Host header field (Section 7.2 of [HTTP]) in all HTTP/1.1 request messages.
 - `rfc-9112` §2.1
-  > zero or more header field lines (collectively referred to as the "headers" or the
-  > "header section"), an empty line indicating the end of the header section, and an
-  > optional message body.
+  > An HTTP/1.1 message consists of a start-line followed by a CRLF and a sequence of octets in a
+  > format similar to the Internet Message Format [RFC5322]: zero or more header field lines
+  > (collectively referred to as the "headers" or the "header section"), an empty line indicating
+  > the end of the header section, and an optional message body.
 - `rfc-9110` §7.2
-  > The "Host" header field in a request provides the host and port information from the
-  > target URI, enabling the origin server to distinguish among resources while servicing
-  > requests for multiple host names.
-- Note: RFC 9112 defines the request line, its target and the message format; RFC 9110 defines the Host field. The claim leaves out request content, such as a POST's.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > The "Host" header field in a request provides the host and port information from the target URI,
+  > enabling the origin server to distinguish among resources while servicing requests for multiple
+  > host names.
+- Note: Defining: RFC 9112 (STD 99) defines the HTTP/1.1 message format, request target and connection handling; RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.facts[5] ("fact-response") — ✅
 
-Text: label: A response; value: a status line (version, status code and, optionally, a reason such as OK), then headers, then any content
+Text: A response / a status line (version, status code and, optionally, a reason such as OK), then headers, then any content
 
 - `rfc-9112` §4
-  > The first line of a response message is the status-line, consisting of the protocol
-  > version, a space (SP), the status code, and another space and ending with an OPTIONAL
-  > textual phrase describing the status code.
+  > The first line of a response message is the status-line, consisting of the protocol version, a
+  > space (SP), the status code, and another space and ending with an OPTIONAL textual phrase
+  > describing the status code.
 - `rfc-9112` §2.1
-  > zero or more header field lines (collectively referred to as the "headers" or the
-  > "header section"), an empty line indicating the end of the header section, and an
-  > optional message body.
+  > An HTTP/1.1 message consists of a start-line followed by a CRLF and a sequence of octets in a
+  > format similar to the Internet Message Format [RFC5322]: zero or more header field lines
+  > (collectively referred to as the "headers" or the "header section"), an empty line indicating
+  > the end of the header section, and an optional message body.
 - `rfc-9110` §6.4
-  > HTTP messages often transfer a complete or partial representation as the message
-  > "content": a stream of octets sent after the header section, as delineated by the
-  > message framing.
-- Note: RFC 9112 defines the status line and the message format; RFC 9110 defines content.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > HTTP messages often transfer a complete or partial representation as the message "content": a
+  > stream of octets sent after the header section
+- Note: Defining: RFC 9112 (STD 99) defines the HTTP/1.1 message format, request target and connection handling; RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.facts[6] ("fact-type") — ✅
 
-Text: label: Content-Type; value: names a file’s media type, such as text/html, text/css or image/png
+Text: Content-Type / names a file’s media type, such as text/html, text/css or image/png
 
 - `rfc-9110` §8.3
-  > The "Content-Type" header field indicates the media type of the associated
-  > representation … Content-Type: text/html; charset=ISO-8859-4
+  > The "Content-Type" header field indicates the media type of the associated representation
 - `iana-media-types` §Media Types, text
-  > css text/css
+  > css text/css … html text/html
 - `iana-media-types` §Media Types, image
-  > PNG image/png
-- Note: RFC 9110 defines the Content-Type field, and the live IANA registry (updated 2026-12-23) records the three types.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > png PNG image/png
+- Note: Defining: RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes; the IANA registry is where media types are registered.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.facts[7] ("fact-methods") — ✅
 
-Text: label: Some methods; value: GET, POST, PUT, DELETE, HEAD
+Text: Some methods / GET, POST, PUT, DELETE, HEAD
 
 - `rfc-9110` §9.1
-  > This specification defines a number of standardized methods that are commonly used in
-  > HTTP, as outlined by the following table. … Transfer a current representation … Same as
-  > GET, but do not transfer … Perform resource-specific processing … Replace all current
-  > representations … Remove all current representations
-- Note: RFC 9110 defines these methods. Its table names all five; the passages quoted are their rows' descriptions.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > This specification defines a number of standardized methods that are commonly used in HTTP, as
+  > outlined by the following table. … | GET | Transfer a current representation of the … | HEAD |
+  > Same as GET, but do not transfer the … | POST | Perform resource-specific processing on … | PUT
+  > | Replace all current representations of the … | DELETE | Remove all current representations of
+  > the
+- Note: Defining: RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.facts[8] ("fact-status") — ✅
 
-Text: label: Status families; value: 1xx received, still going; 2xx success (200 OK); 3xx more to do (304 Not Modified: use your saved copy); 4xx request problem; 5xx server problem
+Text: Status families / 1xx received, still going; 2xx success (200 OK); 3xx more to do (304 Not Modified: use your saved copy); 4xx request problem; 5xx server problem
 
 - `rfc-9110` §15
-  > 1xx (Informational): The request was received, continuing process … 2xx (Successful):
-  > The request was successfully received, understood, and accepted … 3xx (Redirection):
-  > Further action needs to be taken in order to complete the request … 4xx (Client Error):
-  > The request contains bad syntax or cannot be fulfilled … 5xx (Server Error): The server
-  > failed to fulfill an apparently valid request
+  > 1xx (Informational): The request was received, continuing process … 2xx (Successful): The
+  > request was successfully received, understood, and accepted … 3xx (Redirection): Further action
+  > needs to be taken in order to complete the request … 4xx (Client Error): The request contains
+  > bad syntax or cannot be fulfilled … 5xx (Server Error): The server failed to fulfill an
+  > apparently valid request
 - `rfc-9110` §15.3.1
   > The 200 (OK) status code indicates that the request has succeeded.
 - `rfc-9110` §15.4.5
-  > the server is therefore redirecting the client to make use of that stored representation
-  > as if it were the content of a 200 (OK) response. … A 304 response is terminated by the
-  > end of the header section; it cannot contain content or trailers.
-- Note: RFC 9110 defines the five classes and both codes.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > the server is therefore redirecting the client to make use of that stored representation as if
+  > it were the content of a 200 (OK) response.
+- Note: Defining: RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.facts[9] ("fact-versions") — ✅
 
-Text: label: Major versions; value: HTTP/1.1, HTTP/2, HTTP/3
+Text: Major versions / HTTP/1.1, HTTP/2, HTTP/3
 
 - `rfc-9110` §1.2
-  > HTTP/2 ([HTTP/2]) introduced a multiplexed session layer … HTTP/3 ([HTTP/3]) provides
-  > greater independence for concurrent messages by using QUIC as a secure multiplexed
-  > transport over UDP instead of TCP. … All three major versions of HTTP rely on the
-  > semantics defined by this document.
-- Note: RFC 9110 names the three major versions.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > HTTP/1.1 was designed … HTTP/2 ([HTTP/2]) introduced … HTTP/3 ([HTTP/3]) provides … All three
+  > major versions of HTTP rely on the semantics defined by this document.
+- Note: Defining: RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.facts[10] ("fact-defined") — ✅
 
-Text: label: Defined in; value: RFC 9110 (the Hypertext Transfer Protocol’s shared meaning); RFC 9112, RFC 9113 and RFC 9114 (the versions)
+Text: Defined in / RFC 9110 (the Hypertext Transfer Protocol’s shared meaning); RFC 9112, RFC 9113 and RFC 9114 (the versions)
 
 - `rfc-9110` §Abstract
-  > This document describes the overall architecture of HTTP, establishes common
-  > terminology, and defines aspects of the protocol that are shared by all versions.
+  > This document describes the overall architecture of HTTP, establishes common terminology, and
+  > defines aspects of the protocol that are shared by all versions.
 - `rfc-9110` §1.2
-  > All three major versions of HTTP rely on the semantics defined by this document.
+  > This revision of HTTP separates the definition of semantics (this document) and caching
+  > ([CACHING]) from the current HTTP/1.1 messaging syntax ([HTTP/1.1]) to allow each major protocol
+  > version to progress independently while referring to the same core semantics.
 - `rfc-9112` §1
-  > This document specifies how HTTP semantics are conveyed using the HTTP/1.1 message
-  > syntax, framing, and connection management mechanisms.
+  > This document specifies how HTTP semantics are conveyed using the HTTP/1.1 message syntax,
+  > framing, and connection management mechanisms.
 - `rfc-9113` §Abstract
-  > This specification describes an optimized expression of the semantics of the Hypertext
-  > Transfer Protocol (HTTP), referred to as HTTP version 2 (HTTP/2).
+  > This specification describes an optimized expression of the semantics of the Hypertext Transfer
+  > Protocol (HTTP), referred to as HTTP version 2 (HTTP/2).
 - `rfc-9114` §1.2
-  > This document defines HTTP/3: a mapping of HTTP semantics over the QUIC transport
-  > protocol
-- Note: Each document says what it defines. None is obsoleted.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > This document defines HTTP/3: a mapping of HTTP semantics over the QUIC transport protocol
+- Note: Defining: RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes; RFC 9112 (STD 99) defines the HTTP/1.1 message format, request target and connection handling; RFC 9113 defines HTTP/2 and its framing; RFC 9114 defines HTTP/3.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.facts[11] ("fact-dns") — ✅
 
-Text: label: DNS resolution; value: a resolver turns a name into an IP address, which can take from milliseconds to seconds; UDP to port 53 is the recommended way to send a query, such as one for an A record
+Text: DNS resolution / a resolver turns a name into an IP address, which can take from milliseconds to seconds; UDP to port 53 is the recommended way to send a query, such as one for an A record
 
 - `rfc-1034` §5.2.1
-  > Host name to host address translation. … Given a character string, the caller wants one
-  > or more 32 bit IP addresses. Under the DNS, it translates into a request for type A RRs.
+  > Host name to host address translation. … Given a character string, the caller wants one or more
+  > 32 bit IP addresses.  Under the DNS, it translates into a request for type A RRs.
 - `rfc-1035` §3.2.2
-  > 1 a host address
+  > A 1 a host address
 - `rfc-1035` §4.2.1
-  > Messages sent using UDP user server port 53 (decimal). … is the recommended method for
-  > standard queries in the Internet.
+  > Messages sent using UDP user server port 53 (decimal). … is the recommended method for standard
+  > queries in the Internet.
 - `rfc-9499` §6
-  > A resolver performs queries for a name, type, and class, and receives responses. The
-  > logical function is called "resolution".
+  > A resolver performs queries for a name, type, and class, and receives responses.  The logical
+  > function is called "resolution".
 - `rfc-9110` §4.3.2
-  > the registered name is an indirect identifier for use with a name resolution service,
-  > such as DNS, to find an address for an appropriate origin server.
+  > the registered name is an indirect identifier for use with a name resolution service, such as
+  > DNS, to find an address for an appropriate origin server.
 - `rfc-1034` §5.1
-  > may have the requested information in a local cache, the amount of time that a resolver
-  > will take to complete can vary quite a bit, from milliseconds to several seconds. … A
-  > very important goal of the resolver is to eliminate network delay and name server load
-  > from most requests by answering them from its cache of prior results.
-- Note: RFC 1034 and RFC 1035 define the resolver, the A record and the transport. RFC 7766, an update read in this run, relaxes the rule to try UDP first but does not withdraw the recommendation.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > the amount of time that a resolver will take to complete can vary quite a bit, from milliseconds
+  > to several seconds.
+- Note: Defining: RFC 1034 (STD 13) defines the DNS resolver, its functions and its cache; RFC 1035 (STD 13) defines the A record type and DNS transport on port 53.
+- Note: RFC 7766 relaxes the rule to try UDP first and calls TCP a valid alternative, but does not withdraw RFC 1035's recommendation. An A record holds an IPv4 address.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.facts[12] ("fact-tcp") — ✅
 
-Text: label: TCP connection; value: HTTP/1.1 sends its messages over TCP, which needs a connection first; a handshake of three messages (SYN, SYN-ACK, ACK) opens it, and HTTP/1.1 keeps it open for more requests by default
+Text: TCP connection / HTTP/1.1 sends its messages over TCP, which needs a connection first; a handshake of three messages (SYN, SYN-ACK, ACK) opens it, and HTTP/1.1 keeps it open for more requests by default
 
 - `rfc-9112` §9
-  > the "http" URI scheme (Section 4.2.1 of [HTTP]) indicates a default connection of TCP
-  > over IP, with a default TCP port of 80
+  > For example, the "http" URI scheme (Section 4.2.1 of [HTTP]) indicates a default connection of
+  > TCP over IP, with a default TCP port of 80
 - `rfc-9293` §2.2
-  > TCP is connection oriented, though it does not inherently include a liveness detection
-  > capability.
+  > TCP is connection oriented
 - `rfc-9293` §3.5
-  > The "three-way handshake" is the procedure used to establish a connection. … TCP Peer A
-  > begins by sending a SYN segment … TCP Peer B sends a SYN and acknowledges the SYN it
-  > received from TCP Peer A. … TCP Peer A responds with an empty segment containing an ACK
-  > for TCP Peer B's SYN
+  > The "three-way handshake" is the procedure used to establish a connection. … TCP Peer A begins
+  > by sending a SYN segment … TCP Peer B sends a SYN and acknowledges the SYN it received from TCP
+  > Peer A. … TCP Peer A responds with an empty segment containing an ACK for TCP Peer B's SYN
 - `rfc-9293` §3.5.1
   > A SYN-ACK is returned (line 3)
 - `rfc-9112` §9.3
   > HTTP/1.1 defaults to the use of "persistent connections", allowing multiple requests and
   > responses to be carried over a single connection.
-- Note: RFC 9293 defines the connection and its handshake; RFC 9112 defines persistence. RFC 9931 changes neither.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+- Note: Defining: RFC 9112 (STD 99) defines the HTTP/1.1 message format, request target and connection handling; RFC 9293 (STD 7) defines TCP, its connection and its handshake.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.facts[13] ("fact-files") — ✅
 
-Text: label: Other files; value: a page names more files, such as a stylesheet (how it looks) and images; each one the browser hasn’t saved is fetched with its own GET
+Text: Other files / a page names more files, such as a stylesheet (how it looks) and images; each one the browser hasn’t saved is fetched with its own GET
 
 - `whatwg-html` §4.6.8.23
   > The specified resource is a CSS style sheet that describes how to present the document.
 - `whatwg-html` §4.8.3
-  > If the src attribute is present, it must contain a valid non-empty URL potentially
-  > surrounded by spaces referencing a non-interactive, optionally animated, image resource
+  > If the src attribute is present, it must contain a valid non-empty URL potentially surrounded by
+  > spaces referencing a non-interactive, optionally animated, image resource
 - `whatwg-fetch` §2.2.5
-  > A request has an associated method (a method). Unless stated otherwise it is `GET`. …
-  > HTML’s <img src> … HTML’s <link rel=stylesheet>
+  > A request has an associated method (a method). Unless stated otherwise it is `GET`. … A request
+  > has an associated URL (a URL). … HTML’s <img src> … HTML’s <link rel=stylesheet>
 - `rfc-9110` §9.3.1
-  > The GET method requests transfer of a current selected representation for the target
-  > resource.
+  > The GET method requests transfer of a current selected representation for the target resource.
 - `rfc-9111` §4.2
-  > When a response is fresh, it can be used to satisfy subsequent requests without
-  > contacting the origin server, thereby improving efficiency.
-- Note: The Fetch Standard defines a request and its default method, RFC 9110 defines GET and RFC 9111 defines reuse of a stored response. HTML and Fetch are separate standards, and both name stylesheet links and images.
-- Note: The words on how the page looks are a plain gloss of the word stylesheet, taken from the HTML Standard.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > When a response is fresh, it can be used to satisfy subsequent requests without contacting the
+  > origin server, thereby improving efficiency.
+- Note: Defining: the Fetch Standard defines the request a browser makes, with its method and URL; RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes; RFC 9111 (STD 98) defines HTTP caching, freshness and validation.
+- Note: A saved copy that has gone stale is checked with the server; files embedded in the HTML need no request.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].learn.facts[14] ("fact-osi") — ✅
 
-Text: label: OSI layer; value: 7, application
+Text: OSI layer / 7, application
 
 - `cloudflare-network-layers` §Network Layers
-  > 7 Application layer HTTP, DNS
+  > 7 Application layer … HTTP, DNS
 - `microsoft-app-gateway` §What is Azure Application Gateway?
-  > Application Gateway makes intelligent routing decisions based on HTTP request attributes
-  > like URL paths and host headers. … Application Gateway operates at the application layer
-  > (OSI layer 7)
-- Note: Both pages are live and current, from two different vendors.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > Application Gateway makes intelligent routing decisions based on HTTP request attributes like
+  > URL paths and host headers. … Application Gateway operates at the application layer (OSI layer
+  > 7)
+- Note: Two publishers, each its own current documentation; no source read in this run disagrees.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].practice[0].options[0] (question "status-404") — ✅
 
-Text: text: The server found nothing at that path.; feedback: Right. 404 means the server answered, but found nothing at that path, or won’t say whether anything is there.; right: true
+Text: The server found nothing at that path. Feedback: Right. 404 means the server answered, but found nothing at that path, or won’t say whether anything is there. (right: true)
 
 - `rfc-9110` §15.5.5
   > The 404 (Not Found) status code indicates that the origin server did not find a current
   > representation for the target resource or is not willing to disclose that one exists.
-- Note: RFC 9110 defines 404.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+- Note: Defining: RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes.
+- Note: Correct as the answer.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].practice[0].options[1] (question "status-404") — ✅
 
-Text: text: The server is too busy to answer.; feedback: Not quite. A busy server may answer 503, a 5xx code. 404 means nothing was found at that path.; right: false
+Text: The server is too busy to answer. Feedback: Not quite. A busy server may answer 503, a 5xx code. 404 means nothing was found at that path. (right: false)
 
 - `rfc-9110` §15.6.4
-  > The 503 (Service Unavailable) status code indicates that the server is currently unable
-  > to handle the request due to a temporary overload or scheduled maintenance
+  > The 503 (Service Unavailable) status code indicates that the server is currently unable to
+  > handle the request due to a temporary overload or scheduled maintenance, which will likely be
+  > alleviated after some delay.
 - `rfc-9110` §15.5.5
   > The 404 (Not Found) status code indicates that the origin server did not find a current
   > representation for the target resource or is not willing to disclose that one exists.
-- Note: RFC 9110 defines both codes. It says a server need not use 503 when overloaded, and the feedback says only that it may.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+- Note: Defining: RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes.
+- Note: Correctly marked as not the answer. A busy server is not obliged to send 503, which the word may allows for.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].practice[0].options[2] (question "status-404") — ✅
 
-Text: text: The page came back fine.; feedback: Not quite. That’s 200 OK. 404 means nothing was found at that path.; right: false
+Text: The page came back fine. Feedback: Not quite. That’s 200 OK. 404 means nothing was found at that path. (right: false)
 
 - `rfc-9110` §15.3.1
   > The 200 (OK) status code indicates that the request has succeeded.
 - `rfc-9110` §15.5.5
   > The 404 (Not Found) status code indicates that the origin server did not find a current
   > representation for the target resource or is not willing to disclose that one exists.
-- Note: RFC 9110 defines both codes.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+- Note: Defining: RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes.
+- Note: Correctly marked as not the answer.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].practice[1].options[0] (question "more-files") — ✅
 
-Text: text: They arrive inside the HTML.; feedback: Not quite. Here the HTML only names them, so the browser asks for each one.; right: false
+Text: They arrive inside the HTML. Feedback: Not quite. Here the HTML only names them, so the browser asks for each one. (right: false)
 
 - `whatwg-html` §4.2.4
-  > The link element allows authors to link their document to other resources. The address
-  > of the link(s) is given by the href attribute.
+  > The link element allows authors to link their document to other resources. … The address of the
+  > link(s) is given by the href attribute. … Each link created for a link element is handled
+  > separately. … Fetch request with
 - `whatwg-html` §4.8.3
-  > If the src attribute is present, it must contain a valid non-empty URL potentially
-  > surrounded by spaces referencing a non-interactive, optionally animated, image resource
+  > If the src attribute is present, it must contain a valid non-empty URL potentially surrounded by
+  > spaces referencing a non-interactive, optionally animated, image resource
 - `whatwg-fetch` §2.2.5
-  > A request has an associated method (a method). Unless stated otherwise it is `GET`. …
-  > HTML’s <img src> … HTML’s <link rel=stylesheet>
-- Note: HTML and Fetch are separate WHATWG standards, and both show that these files are named by the page and requested on their own. The claim keeps to this page, so files embedded in the HTML are left out.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > The input to fetch is a request. … A request has an associated URL (a URL). … HTML’s <img src> …
+  > HTML’s <link rel=stylesheet>
+- Note: Correctly marked as not the answer. The HTML Standard and the Fetch Standard are two separate standards, and each ties the image and stylesheet elements to a request. Inline styles and data URLs are possible; the word Here limits the statement to this page.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
 ### units[0].practice[1].options[1] (question "more-files") — ✅
 
-Text: text: It sends a separate request for each file.; feedback: Yes. One GET per file; here they share the open connection.; right: true
+Text: It sends a separate request for each file. Feedback: Yes. One GET per file; here they share the open connection. (right: true)
 
 - `whatwg-fetch` §2.2.5
-  > A request has an associated method (a method). Unless stated otherwise it is `GET`. …
-  > HTML’s <img src> … HTML’s <link rel=stylesheet>
+  > A request has an associated method (a method). Unless stated otherwise it is `GET`. … A request
+  > has an associated URL (a URL). … HTML’s <img src> … HTML’s <link rel=stylesheet>
 - `whatwg-html` §4.6.8.23
-  > This keyword creates an external resource link that contributes to the styling
-  > processing model.
+  > The specified resource is a CSS style sheet that describes how to present the document. … The
+  > appropriate times to fetch and process this type of link are:
 - `rfc-9110` §9.3.1
-  > The GET method requests transfer of a current selected representation for the target
-  > resource.
+  > The GET method requests transfer of a current selected representation for the target resource.
 - `rfc-9112` §9.3
   > HTTP/1.1 defaults to the use of "persistent connections", allowing multiple requests and
   > responses to be carried over a single connection.
-- Note: RFC 9110 defines GET and RFC 9112 defines the shared connection.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+- Note: Defining: RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes; RFC 9112 (STD 99) defines the HTTP/1.1 message format, request target and connection handling.
+- Note: Correct as the answer. Fetch's table of initiators ties each element to a request.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
-### units[0].practice[1].options[2] (question "more-files") — ⚠️
+### units[0].practice[1].options[2] (question "more-files") — ✅
 
-Text: text: It asks the DNS resolver for them.; feedback: Not quite. DNS turns the name into an address; it doesn’t hold the files. They come from the web server, one request each.; right: false
+Text: It asks the DNS resolver for them. Feedback: Not quite. DNS turns the name into an address; it doesn’t hold the files. They come from the web server, one request each. (right: false)
 
 - `rfc-1034` §5.2.1
-  > Host name to host address translation. … Given a character string, the caller wants one
-  > or more 32 bit IP addresses. Under the DNS, it translates into a request for type A RRs.
+  > Host name to host address translation. … Given a character string, the caller wants one or more
+  > 32 bit IP addresses.  Under the DNS, it translates into a request for type A RRs.
 - `rfc-9110` §4.3.2
-  > a client MAY attempt access by resolving the host identifier to an IP address,
-  > establishing a TCP connection to that address on the indicated port, and sending over
-  > that connection an HTTP request message containing a request target that matches the
-  > client's target URI (Section 7.1).
-- Note: RFC 1034 defines the resolver's name-to-address function.
-- Note: Currency: every source cited here was checked on 2026-12-25 and is current.
+  > a client MAY attempt access by resolving the host identifier to an IP address, establishing a
+  > TCP connection to that address on the indicated port, and sending over that connection an HTTP
+  > request message containing a request target that matches the client's target URI (Section 7.1).
+- Note: Defining: RFC 1034 (STD 13) defines the DNS resolver, its functions and its cache; RFC 9110 (STD 97) defines HTTP semantics: clients, methods, header fields, status codes and the http and https schemes.
+- Note: Correctly marked as not the answer. RFC 1034 lists what a resolver returns; the page's files are requested from the origin server.
+- Note: Currency: every source cited here is current as of 2026-12-25; see Sources.
 
-What is wrong: The answer is right, but "They come from the web server, one request each" is stated by RFC 9110 §4.3.2 alone, and that citation carries no defining-standard marker here. RFC 1034 §5.2.1 covers only the DNS half. Marking RFC 9110 §4.3.2 as defining, as the "pattern" part already does, closes it.
+## Traced, example and unbacked parts
 
-## Traced, example, analogy and unbacked items
-
-- `title` (unbacked): ✅
-- `units[0].name` (unbacked): ✅
-- `backing (the lesson's subtitle and summary)` (traced): ⚠️ What is wrong: its second sentence defines HTTP as the set of rules for the requests and responses. None of the parts on its Traces line (lead-1, lead-2, why-2, fact-used) says that. The sentence is true, and the Learn part "why-1" does speak of HTTP's rules, but it is not on the Traces line. Adding why-1 closes it.
-- `units[0].backing (the unit's full name and purpose)` (traced): ✅
-- `units[0].scene.backing (the scene)` (traced): ✅
-- `units[0].overview.hookBacking (the Overview hook)` (traced): ⚠️ What is wrong: its second sentence defines HTTP as the set of rules for the requests and responses. None of the parts on its Traces line (lead-1, lead-2, why-2, fact-used) says that. The sentence is true, and the Learn part "why-1" does speak of HTTP's rules, but it is not on the Traces line. Adding why-1 closes it.
-- `units[0].overview.backing (the Overview description)` (traced): ✅
-- `units[0].overview.facts[0] (Overview fact "Used for")` (traced): ✅
-- `units[0].overview.facts[1] (Overview fact "Port")` (traced): ✅
-- `units[0].overview.facts[2] (Overview fact "Rides on")` (traced): ✅
-- `units[0].overview.facts[3] (Overview fact "Shape")` (traced): ✅
-- `units[0].overview.facts[4] (Overview fact "OSI layer")` (traced): ✅
-- `units[0].overview.facts[5] (Overview fact "This example")` (example): ✅
-- `units[0].steps[0] (step "client-request")` (traced): ✅
-- `units[0].steps[0].facts[0] (step "client-request", fact "URL")` (example): ✅
-- `units[0].steps[0].facts[1] (step "client-request", fact "Scheme")` (traced): ✅
-- `units[0].steps[0].facts[2] (step "client-request", fact "Host")` (example): ✅
-- `units[0].steps[0].facts[3] (step "client-request", fact "Path")` (traced): ✅
-- `units[0].steps[1] (step "dns-resolution")` (traced): ✅
-- `units[0].steps[1].facts[0] (step "dns-resolution", fact "Asks")` (example): ✅
-- `units[0].steps[1].facts[1] (step "dns-resolution", fact "Question")` (traced): ✅
-- `units[0].steps[1].facts[2] (step "dns-resolution", fact "Answer")` (example): ✅
-- `units[0].steps[1].facts[3] (step "dns-resolution", fact "Takes")` (traced): ✅
-- `units[0].steps[1].events[0] (event "m1")` (traced): ✅
-- `units[0].steps[1].events[1] (event "m2")` (traced): ✅
-- `units[0].steps[2] (step "tcp-connection")` (traced): ✅
-- `units[0].steps[2].facts[0] (step "tcp-connection", fact "From")` (example): ✅
-- `units[0].steps[2].facts[1] (step "tcp-connection", fact "To")` (traced): ✅
-- `units[0].steps[2].facts[2] (step "tcp-connection", fact "Messages")` (traced): ✅
-- `units[0].steps[2].facts[3] (step "tcp-connection", fact "Then")` (traced): ✅
-- `units[0].steps[2].events[0] (event "m3")` (traced): ✅
-- `units[0].steps[2].events[1] (event "m4")` (traced): ✅
-- `units[0].steps[2].events[2] (event "m5")` (traced): ✅
-- `units[0].steps[3] (step "http-exchange")` (traced): ✅
-- `units[0].steps[3].facts[0] (step "http-exchange", fact "Request line")` (traced): ✅
-- `units[0].steps[3].facts[1] (step "http-exchange", fact "Host")` (traced): ✅
-- `units[0].steps[3].facts[2] (step "http-exchange", fact "Status")` (traced): ✅
-- `units[0].steps[3].facts[3] (step "http-exchange", fact "Content-Type")` (traced): ✅
-- `units[0].steps[3].events[0] (event "m6")` (traced): ✅
-- `units[0].steps[3].events[1] (event "m7")` (traced): ✅
-- `units[0].steps[3].events[2] (event "files-1")` (traced): ✅
-- `units[0].steps[4] (step "render-page")` (traced): ✅
-- `units[0].steps[4].facts[0] (step "render-page", fact "Requests")` (traced): ✅
-- `units[0].steps[4].facts[1] (step "render-page", fact "Types")` (traced): ✅
-- `units[0].steps[4].facts[2] (step "render-page", fact "Same connection")` (traced): ✅
-- `units[0].steps[4].facts[3] (step "render-page", fact "Unchanged files")` (traced): ✅
-- `units[0].steps[4].events[0] (event "m8")` (traced): ✅
-- `units[0].steps[4].events[1] (event "m9")` (traced): ✅
-- `units[0].steps[4].events[2] (event "files-2")` (traced): ✅
-- `units[0].steps[4].events[3] (event "m10")` (traced): ✅
-- `units[0].steps[4].events[4] (event "m11")` (traced): ✅
-- `units[0].steps[4].events[5] (event "files-3")` (traced): ✅
-- `units[0].practice[0].prompt (question "status-404")` (unbacked): ✅
-- `units[0].practice[1].prompt (question "more-files")` (unbacked): ✅
+- title — ✅: No claim beyond the cited parts, and no false premise.
+- units[0].name — ✅: No claim beyond the cited parts, and no false premise.
+- backing (the lesson's subtitle and summary) — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].backing (the unit's full name and purpose) — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].scene.backing (the scene) — ✅: The table and log columns are labels; the addresses are RFC 1918 and RFC 5737 examples.
+- units[0].overview.hookBacking (the Overview hook) — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].overview.backing (the Overview description) — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].overview.facts[0] (Overview fact "Used for") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].overview.facts[1] (Overview fact "Port") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].overview.facts[2] (Overview fact "Rides on") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].overview.facts[3] (Overview fact "Shape") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].overview.facts[4] (Overview fact "OSI layer") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].overview.facts[5] (Overview fact "This example") — ✅: Example data only.
+- units[0].steps[0] (step "client-request") — ✅: The URL as the thing that says which protocol to use is a plain reading of its scheme part (fact-url) beside the HTTP and HTTPS ports (fact-port).
+- units[0].steps[0].facts[0] (step "client-request", fact "URL") — ✅: Example data only.
+- units[0].steps[0].facts[1] (step "client-request", fact "Scheme") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[0].facts[2] (step "client-request", fact "Host") — ✅: Example data only.
+- units[0].steps[0].facts[3] (step "client-request", fact "Path") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[1] (step "dns-resolution") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[1].facts[0] (step "dns-resolution", fact "Asks") — ✅: Example data only.
+- units[0].steps[1].facts[1] (step "dns-resolution", fact "Question") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[1].facts[2] (step "dns-resolution", fact "Answer") — ✅: Example data only.
+- units[0].steps[1].facts[3] (step "dns-resolution", fact "Takes") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[1].events[0] (event "m1") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[1].events[1] (event "m2") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[2] (step "tcp-connection") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[2].facts[0] (step "tcp-connection", fact "From") — ✅: Example data only.
+- units[0].steps[2].facts[1] (step "tcp-connection", fact "To") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[2].facts[2] (step "tcp-connection", fact "Messages") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[2].facts[3] (step "tcp-connection", fact "Then") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[2].events[0] (event "m3") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[2].events[1] (event "m4") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[2].events[2] (event "m5") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[3] (step "http-exchange") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[3].facts[0] (step "http-exchange", fact "Request line") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[3].facts[1] (step "http-exchange", fact "Host") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[3].facts[2] (step "http-exchange", fact "Status") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[3].facts[3] (step "http-exchange", fact "Content-Type") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[3].events[0] (event "m6") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[3].events[1] (event "m7") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[3].events[2] (event "files-1") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[4] (step "render-page") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[4].facts[0] (step "render-page", fact "Requests") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[4].facts[1] (step "render-page", fact "Types") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[4].facts[2] (step "render-page", fact "Same connection") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[4].facts[3] (step "render-page", fact "Unchanged files") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[4].events[0] (event "m8") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[4].events[1] (event "m9") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[4].events[2] (event "files-2") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[4].events[3] (event "m10") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[4].events[4] (event "m11") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].steps[4].events[5] (event "files-3") — ✅: Says nothing beyond the Learn parts it names; sizes, times, addresses and file names are example values.
+- units[0].practice[0].prompt (question "status-404") — ✅: No claim beyond the cited parts, and no false premise.
+- units[0].practice[1].prompt (question "more-files") — ✅: No claim beyond the cited parts, and no false premise.
 
 ## Sources
 
-- `cloudflare-network-layers`: current. Page live, last updated October 2026. Checked 2026-12-25.
-- `iana-media-types`: current. Live registry, updated 2026-12-23. Checked 2026-12-25.
-- `microsoft-app-gateway`: current. Page live, dated September 2026, describes the current v2 product. Checked 2026-12-25.
-- `rfc-1034`: current. Internet Standard, not obsoleted; its updates change none of the resolver facts used. Checked 2026-12-25.
-- `rfc-1035`: current. Internet Standard, not obsoleted; updates RFC 7766 and RFC 9619 read, and the claims still hold. Checked 2026-12-25.
-- `rfc-3986`: current. Internet Standard, not obsoleted; updated by RFC 7320 and RFC 8820, on how specifications may constrain URIs. Checked 2026-12-25.
-- `rfc-6265`: current. The RFC Editor index lists it as not obsoleted and not updated. Checked 2026-12-25.
-- `rfc-6335`: current. The RFC Editor index lists it as not obsoleted and not updated. Checked 2026-12-25.
-- `rfc-791`: current. Internet Standard, not obsoleted; updated by RFC 1349, RFC 2474 and RFC 6864, on other header fields. Checked 2026-12-25.
-- `rfc-9000`: current. The RFC Editor index lists it as not obsoleted and not updated. Checked 2026-12-25.
-- `rfc-9110`: current. The RFC Editor index lists it as not obsoleted and not updated. Checked 2026-12-25.
-- `rfc-9111`: current. The RFC Editor index lists it as not obsoleted and not updated. Checked 2026-12-25.
-- `rfc-9112`: current. Internet Standard, not obsoleted; updated by RFC 9931 (March 2026), read, which concerns switching protocols. Checked 2026-12-25.
-- `rfc-9113`: current. The RFC Editor index lists it as not obsoleted and not updated. Checked 2026-12-25.
-- `rfc-9114`: current. The RFC Editor index lists it as not obsoleted and not updated. Checked 2026-12-25.
-- `rfc-9293`: current. The RFC Editor index lists it as not obsoleted and not updated. Checked 2026-12-25.
-- `rfc-9499`: current. The RFC Editor index lists it as not obsoleted and not updated. Checked 2026-12-25.
-- `whatwg-fetch`: current. Living Standard, live. Checked 2026-12-25.
-- `whatwg-html`: current. Living Standard, live, section numbers match. Checked 2026-12-25.
-- `whatwg-url`: current. Living Standard, live. Checked 2026-12-25.
+- `cloudflare-network-layers`: current. Live page, modified 2026-10-12. Checked 2026-12-25.
+- `iana-media-types`: current. The live registry in its XML form, updated 2026-12-23. Checked 2026-12-25.
+- `microsoft-app-gateway`: current. Live page, dated 2026-09-10, describing the current v2 product; only the older v1 is retired. Checked 2026-12-25.
+- `rfc-1034`: current. RFC Editor index and info page: internet standard, not obsoleted, updated by RFC1101, RFC1183, RFC1348, RFC1876, RFC1982, RFC2065, RFC2181, RFC2308, RFC2535, RFC4033, RFC4034, RFC4035, RFC4343, RFC4592, RFC5936, RFC8020, RFC8482, RFC8767, RFC9471. The updates that could bear on the claims (RFC 7766 for transport, RFC 8767, RFC 9471, RFC 8482) were looked at; the claims hold. Checked 2026-12-25.
+- `rfc-1035`: current. RFC Editor index and info page: internet standard, not obsoleted, updated by RFC1101, RFC1183, RFC1348, RFC1876, RFC1982, RFC1995, RFC1996, RFC2065, RFC2136, RFC2137, RFC2181, RFC2308, RFC2535, RFC2673, RFC2845, RFC3425, RFC3658, RFC4033, RFC4034, RFC4035, RFC4343, RFC5936, RFC5966, RFC6604, RFC7766, RFC8482, RFC8490, RFC8767, RFC9619. RFC 7766 (transport), RFC 8767, RFC 9619 and RFC 8482 were looked at; the claims hold. Checked 2026-12-25.
+- `rfc-3986`: current. RFC Editor index and info page: internet standard, not obsoleted, updated by RFC7320, RFC8820. RFC 8820 (which replaced RFC 7320) is guidance on URI ownership; the components are unchanged. Checked 2026-12-25.
+- `rfc-6265`: current. RFC Editor index and info page: proposed standard, not obsoleted, no updates. Checked 2026-12-25.
+- `rfc-6335`: current. RFC Editor index and info page: best current practice, not obsoleted, no updates. Checked 2026-12-25.
+- `rfc-791`: current. RFC Editor index and info page: internet standard, not obsoleted, updated by RFC1349, RFC2474, RFC6864. The updates concern the identification and type-of-service fields, not addressing. Checked 2026-12-25.
+- `rfc-9000`: current. RFC Editor index and info page: proposed standard, not obsoleted, no updates. Checked 2026-12-25.
+- `rfc-9110`: current. RFC Editor index and info page: internet standard, not obsoleted, no updates. Checked 2026-12-25.
+- `rfc-9111`: current. RFC Editor index and info page: internet standard, not obsoleted, no updates. Checked 2026-12-25.
+- `rfc-9112`: current. RFC Editor index and info page: internet standard, not obsoleted, updated by RFC9931. RFC 9931 covers switching protocols and CONNECT, and changes nothing the lesson says. Checked 2026-12-25.
+- `rfc-9113`: current. RFC Editor index and info page: proposed standard, not obsoleted, no updates. Checked 2026-12-25.
+- `rfc-9114`: current. RFC Editor index and info page: proposed standard, not obsoleted, no updates. Checked 2026-12-25.
+- `rfc-9205`: current. RFC Editor index and info page: best current practice, not obsoleted, no updates. Checked 2026-12-25.
+- `rfc-9293`: current. RFC Editor index and info page: internet standard, not obsoleted, no updates. Checked 2026-12-25.
+- `rfc-9499`: current. RFC Editor index and info page: best current practice, not obsoleted, no updates. Checked 2026-12-25.
+- `whatwg-fetch`: current. Living Standard, last updated 21 December 2026. Checked 2026-12-25.
+- `whatwg-html`: current. Living Standard, last updated 21 December 2026. Checked 2026-12-25.
+- `whatwg-url`: current. Living Standard, last updated 8 December 2026. Checked 2026-12-25.
 
 ## Limit overrides
 
