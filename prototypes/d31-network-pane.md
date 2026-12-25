@@ -29,7 +29,7 @@ The speed control divides every part. A settled step is drawn from the same stat
 
 ## Sizes
 
-- **1440×900 and 768×1024:** the map and its callouts stand exactly as before. The band is under them, up to 720px wide: the window 296px, the line in the rest.
+- **1440×900 and 768×1024:** the map and its callouts stand where they did, to within 0.2px. The band is under them, up to 720px wide: the window 296px, the line in the rest.
 - **Panes under 360px tall (1366×768, 1280×720, phones):** the map moves up over its empty edge and shrinks only if it must. The places keep their names, at 12px. The callouts' second lines, which were 5 to 10px tall there, go. At 1366×768 the map's scale is 0.78 to 0.82, from 0.79 to 0.82; in step 5 it ends at 0.59, from 0.66, as the files table takes height from the pane.
 - **375 wide:** the window is 177px. **320 wide:** 142px; "IP address" reads "IP", the mark stands without its word, and the count follows the sentence.
 - Type is 12px or more: the message 14px (12 on a phone), the sentence 16px (13, or 12 at 320). Lowest contrast measured, 5.1:1.
@@ -53,8 +53,9 @@ The switch is one line, the unit's id in `src/scenes/beats.ts`. It is not a less
 
 - **320×568:** the pane is 152px tall, so the moving words cover the block and part of the laptop, and the HTML is cut at the right edge.
 - The laptop's callout still says "Found 203.0.113.80" while the window says the same. It was there before, so it stays.
+- **A smaller map in step 5 on small laptops.** Its width goes from 495 to 467px at 1280×800, and from 452 to 405px at 1366×768. `e2e/figure-floor.spec.ts` asks for 603.7px at 1280×800, which the build before this one already missed. That floor needs a decision; the end-to-end specs have not been run on this branch.
 - The window is under the map, a glance away from the laptop; the line between them and the lit edge carry the link.
 
 ## Checks a build must pass
 
-`src/scenes/drivers/net-map.beats.test.ts` and `src/lesson/SceneBeats.test.tsx`: only HTTP is on; the beats' times; sender, then receiver, then the change; the play ends on what `show` draws; reduced motion; an abort; each settled step's words; the pane's fit at eight sizes. The recorded timings and drawings of every net-map lesson (`net-map.durations`, `net-map.snapshot`) pass unedited.
+`src/scenes/drivers/net-map.beats.test.ts` and `src/lesson/SceneBeats.test.tsx`: only HTTP is on; the beats' times; sender, then receiver, then the change; the play ends on what `show` draws; reduced motion; an abort; each settled step's words; the pane's fit at eight sizes. The recorded timings and drawings of every net-map lesson (`net-map.durations`, `net-map.snapshot`) pass unedited. `net-map.snapshot` needed about 150 s on a busy machine, over its own 120 s limit, so it was run with a longer one.
