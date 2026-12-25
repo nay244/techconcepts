@@ -12,8 +12,7 @@ import { cite } from '../sources';
  * The words follow docs/voice.md. The addresses (RFC 1918 and RFC 5737), the laptop's MAC address 00:00:5E:00:53:10
  * (the documentation range every lesson uses), the 24-hour lease and its 12 hours, and the times in the log are example
  * data, and the scene's events carry them beside the claims they trace to. No message size is shown: no source states
- * one. With no IP address until the end, the laptop goes by its MAC address in the Sequence view. No source places DHCP
- * at an OSI layer, so the badge spans.
+ * one. With no IP address until the end, the laptop goes by its MAC address in the Sequence view.
  */
 
 // ---------------------------------------------------------------- citations
@@ -133,6 +132,9 @@ const CISCO_HELPER_2 = vendor(
 );
 const CISCO_SCOPE = vendor('cisco-dhcp-troubleshoot', CISCO_TROUBLE_URL, 'Appendix A: Cisco IOS DHCP Sample Configuration', 'DHCP%20pool%20(scope)%20name');
 
+const SPLUNK_OSI = vendor('splunk-osi-model', 'https://www.splunk.com/en_us/blog/learn/osi-model.html', 'Layer 7: Application Layer', 'This%20layer%20provides%20the%20protocols');
+const PROSEC_OSI = vendor('prosec-dhcp', 'https://www.prosec-networks.com/en/blog/dhcp/', 'This is DHCP - introduction', 'This%20protocol%20works%20at%20Layer%207');
+
 const CANONICAL_DORA = vendor(
   'canonical-dhcp-concepts',
   'https://canonical.com/blog/basic-dhcp-concepts',
@@ -204,7 +206,8 @@ export default defineLesson({
       fullName: 'Dynamic Host Configuration Protocol',
       purpose: 'Getting an address',
       group: 'app',
-      osi: 'spans',
+      // No standard puts DHCP at an OSI layer (RFC 2131 uses the internet's own layers), so the badge rests on two blogs.
+      osi: { layers: [7], cite: [SPLUNK_OSI, PROSEC_OSI] },
       backing: { traces: ['fact-defined', 'term-client', 'fact-settings'] },
       scene: {
         title: 'Your laptop joins the network and gets an address',
