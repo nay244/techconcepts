@@ -26,8 +26,8 @@ On GitHub, every pull request and every push to `main` or `revamp` runs `npm tes
 
 ## Layout
 
-- `src/pages/` the pages: Home, Tracks (`tracks.astro`), the track page (`[track]/index.astro`), the lesson page (`[track]/[lesson].astro`), About and 404
-- `src/layouts/`, `src/components/` the site shell (header, footer, theme button) and About's reset button; `src/components/hub/` the React islands Tracks and the track page share: the track strip, the up-next card, the side card and the route
+- `src/pages/` the pages: Home, Lessons (`tracks.astro`, served at `/tracks`: every lesson of every track on one page), the lesson page (`[track]/[lesson].astro`), About and 404. The two tracks' old pages, `/how-the-internet-works` and `/networking`, redirect to their parts of `/tracks` (`astro.config.mjs`)
+- `src/layouts/`, `src/components/` the site shell (header, footer, theme button) and About's reset button
 - `src/content/` lessons and tracks:
   - `schema.ts` the shape of a lesson and of a track
   - `sources.ts` the primary-source registry and `cite()`; `cited.ts` and `define.ts` `defineLesson` and `defineTrack`, which check every rule and fail the build on a breach
@@ -47,8 +47,8 @@ On GitHub, every pull request and every push to `main` or `revamp` runs `npm tes
 - `src/scenes/` what moves a figure in the browser: `driver.ts` (the driver contract), `drivers/` (one driver per figure), `motion.ts` (tweens and waits) and the Sequence view
 - `src/lesson/` the lesson console: the top bar, the outline, the explanation (Overview, each Watch step, Learn, Go deeper), Practice, the playback controls, the scene and its log, `panels/` (a table, a firewall's rules, the bits board, the headers a message carries) and the keyboard shortcuts
 - `src/progress/` saved progress (`techconcepts:v2`, keyed by lesson slug), the hook that reads it, and `internet-split.ts`, which turns progress saved in the old one-lesson How the Internet Works into its 14 lessons
-- `src/lib/` small helpers, mostly plain TypeScript: safe storage, the theme, contrast maths (for the colour tests), analytics, formatting, page addresses, the data Home, Tracks, the track page and About show, `hub.ts` (each lesson's status and the lesson to take next), `figures.ts` (the figure on each lesson's card), and `wrapAtDots.tsx`, a React helper that lets an address wrap only at its dots
-- `src/scripts/` small page scripts that run without React: the header that turns solid on scroll (`site-head.ts`) and the header's theme button (`theme-toggle.ts`)
+- `src/lib/` small helpers, mostly plain TypeScript: safe storage, the theme, contrast maths (for the colour tests), analytics, formatting, page addresses, the data Home, Lessons and About show, `hub.ts` (each lesson's status and the lesson to take next), `figures.ts` (the figure on each lesson's card), and `wrapAtDots.tsx`, a React helper that lets an address wrap only at its dots
+- `src/scripts/` small page scripts that run without React: the header's theme button (`theme-toggle.ts`) and the Lessons page's progress and drawing (`lessons-page.ts`)
 - `src/styles/` colour tokens (`tokens.ts`) and base CSS (`global.css`)
 - `src/test/` helpers the tests share
 - `e2e/` Playwright tests; `scripts/` tools (the budgets check and the social image); `docs/deploy.md` deploying to Cloudflare; `docs/content-model.md` the authoring reference for sources, citations, lessons, limits and tracks
@@ -76,11 +76,11 @@ A lesson counts as finished once the learner reaches its last position, the last
 
 1. **Plan it in the track**, `src/content/tracks/networking.ts`. Until its file exists it shows as "Not ready yet". A lesson must be listed by at least one track.
 2. **Create `src/content/lessons/<slug>.ts`.** The file name must be the lesson's `slug`, its `title` must be the one the track lists, and the default export is `defineLesson({ ... })`. The build rejects a lesson made any other way. Every fact cites a source from the registry, `SOURCES` in `src/content/sources.ts`, with `cite()`, and every Watch part traces to a cited Learn statement. `defineLesson` always checks against `SOURCES`, so add the lesson's sources there. `makeCitedLesson` in `src/content/test-fixtures.ts` is a full example of the shape only: its sources are invented, and the build rejects a lesson checked against them. Every lesson file uses `defineLesson`; `osi-model.ts` is a real example. Only files directly in `src/content/lessons/` are lessons. A folder there may hold only the parts of the lesson it is named after.
-3. **Give it a card figure** on the track page: add its slug to `FIGURES` in `src/lib/figures.ts`, usually with a small figure from `src/art/figures/spots.ts`. (A How the Internet Works lesson needs no entry: its card shows a name tile made from the lesson's unit.) The build stops when a ready lesson has none.
+3. **Give it a card figure**: add its slug to `FIGURES` in `src/lib/figures.ts`, usually with a small figure from `src/art/figures/spots.ts`. (A How the Internet Works lesson needs no entry: its card shows a name tile made from the lesson's unit.) The build stops when a ready lesson has none.
 4. **Write its test** beside it, `<slug>.test.ts`: see "The lesson's test" below.
-5. **Check it end to end**: `npm run build`, which also checks the page-weight budgets, then `npm run e2e`. There is no list of lessons to edit: the tests find the ready lessons from the built Tracks page and each track page's route (`e2e/global-setup.ts`) and walk, play and fit-check each one at every size. A lesson whose Watch has no Network / Sequence switch, like Subnetting, goes in `NO_SEQUENCE` in `e2e/lesson.spec.ts`; checks that only one lesson needs (DHCP's lease table, Firewalls' rule list) sit under "lesson specifics" there, by slug. `npm run e2e:visual` takes its screenshots too.
+5. **Check it end to end**: `npm run build`, which also checks the page-weight budgets, then `npm run e2e`. There is no list of lessons to edit: the tests find the ready lessons from the built Lessons page (`e2e/global-setup.ts`) and walk, play and fit-check each one at every size. A lesson whose Watch has no Network / Sequence switch, like Subnetting, goes in `NO_SEQUENCE` in `e2e/lesson.spec.ts`; checks that only one lesson needs (DHCP's lease table, Firewalls' rule list) sit under "lesson specifics" there, by slug. `npm run e2e:visual` takes its screenshots too.
 
-Everything else comes from the lesson file: its page, its place and number in each track that lists it, and the totals on Home and the track page. Lessons are untimed. A lesson shared by two tracks has a page in each, with a canonical link to the first; its progress is saved once, by slug.
+Everything else comes from the lesson file: its page, its place and number in each track that lists it, and the totals on Home and Lessons. Lessons are untimed. A lesson shared by two tracks has a page in each, with a canonical link to the first; its progress is saved once, by slug.
 
 ### The lesson and its units
 

@@ -1,0 +1,106 @@
+/* The Lessons page (prototypes/d28-lessons.md, the prototype's d27/lessons.css). Shared tokens and pieces are in
+   system.css; nothing here is used by another page. */
+@property --light { syntax: '<color>'; inherits: true; initial-value: #5ea5ff; }
+:root { --bar: 68px; }
+body { --ink-strong: var(--ink); --muted: var(--quiet); --line-strong: var(--wire); }
+.store { position: absolute; }
+
+/* ---------- Opening ---------- */
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px 40px; padding: clamp(14px, 1.6vw, 28px) var(--edge) clamp(20px, 2vw, 34px); }
+.top .t-lead { margin-top: 12px; }
+.top .key { margin-bottom: 4px; }
+
+/* ---------- The way between the two tracks. Always in reach. Orange says where you are; the solid bar says what you have done. ---------- */
+.jumps { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(18px, 4vw, 64px); height: var(--bar); padding: 10px var(--edge) 0; background: var(--ground); }
+.jump { display: grid; grid-template-columns: auto 1fr; align-content: start; align-items: baseline; gap: 0 14px; color: var(--text); text-decoration: none; }
+.jump__name { padding-bottom: 3px; border-bottom: 3px solid transparent; font-size: 1.25rem; letter-spacing: -.02em; line-height: 1.3; }
+.jump__sum { color: var(--quiet); font-size: var(--t-small); text-align: right; }
+@media (hover: hover) { .jump:hover .jump__name { color: var(--ink); border-color: var(--wire); } }
+.jump[aria-current] .jump__name { color: var(--ink); border-color: var(--key-lo); font-weight: 600; }
+.jump__bar { grid-column: 1 / -1; height: 4px; margin-top: 10px; border-radius: 2px; background: color-mix(in srgb, var(--wire) 32%, var(--ground)); overflow: hidden; }
+.jump__bar::before { content: ''; display: block; width: var(--done); height: 100%; background: var(--ink); }
+
+/* ---------- The walk: a lit scene that stays, and the list that moves past it ---------- */
+.walk { position: relative; }
+.pane { display: none; }
+.track { scroll-margin-top: calc(var(--bar) + 6px); }
+.track__head { max-width: 35rem; }
+.track__head p { margin-top: 12px; text-wrap: pretty; }
+.part h3 { font-size: 1.5rem; letter-spacing: -.028em; line-height: 1.12; }
+.les { position: relative; scroll-margin: calc(var(--bar) + 14px) 0 24px; display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 0 14px; min-height: 58px; padding-block: 7px; color: var(--ink); text-decoration: none; }
+.les__say { font-size: clamp(1.19rem, 1.68vw, 1.56rem); letter-spacing: -.02em; line-height: 1.18; text-wrap: pretty; }
+.les:hover .les__say { text-decoration: underline; text-decoration-color: var(--key-lo); text-decoration-thickness: 3px; text-underline-offset: .18em; }
+.les__name { display: grid; justify-items: end; color: var(--text); font-size: 1.0625rem; line-height: 1.25; text-align: right; }
+.les__at { color: var(--ink); font-size: var(--t-small); font-weight: 600; }
+.les:focus-visible { outline-offset: 0; }
+.lamp-n { position: relative; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--quiet); font-style: normal; font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+.lamp-n b { color: inherit; font-weight: 500; } .lamp-n svg { display: none; width: 20px; height: 20px; }
+.is-done .lamp-n { background: var(--ink); color: var(--ground); } .is-done .lamp-n b { display: none; } .is-done .lamp-n svg { display: block; }
+.is-started .lamp-n { color: var(--ink); box-shadow: inset 0 0 0 2.5px var(--ink); }
+.is-started .lamp-n::after { content: ''; position: absolute; inset: auto 0 0; height: 0; }
+
+/* ---------- Figures ---------- */
+/* A shared part matches CSS away from its page, so it takes the theme's colours from the figure that uses it. */
+g.lm-svg { --anatomy-paper: inherit; --anatomy-face: inherit; --anatomy-top: inherit; --anatomy-shade-0: inherit; --anatomy-shade-1: inherit; --anatomy-shade-2: inherit; --anatomy-shade-3: inherit; --anatomy-hi: inherit; --anatomy-mid: inherit; --anatomy-lo: inherit; --anatomy-faint: inherit; --anatomy-lit: inherit; --anatomy-halo: inherit; --anatomy-halo-opacity: inherit; --anatomy-dot: inherit; --anatomy-weight: inherit; --anatomy-mono: inherit; }
+/* Names only, in the page's own type. */
+[class*="-call"] [class$="-name"], [class*="-call"] .nm-name, [class*="-call"] .sn-name, [class*="-call"] .fw-name { font: 600 16px / 1 var(--sans) !important; letter-spacing: -.01em !important; text-transform: none !important; fill: var(--ink) !important; }
+[class$="-lead"] { stroke: var(--ink) !important; } [class$="-lead-dot"] { fill: var(--ink) !important; }
+.lm-svg.show, .lm-svg.face { animation: none; overflow: visible; }
+[class*="-call"], .nm-strip { display: var(--calls, inline); } .face { --calls: none; } /* a small figure has no names on it */
+.trail { fill: none; stroke: var(--msg); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.pkt { --anatomy-top-a: var(--msg); }
+.pkt .iso-fill, .pkt .iso-top { fill: var(--msg); } .pkt .iso-shade { fill: color-mix(in srgb, var(--msg) 62%, #000); } .pkt .iso-line { stroke: color-mix(in srgb, var(--msg) 45%, #000); }
+
+@media (min-width: 1000px) {
+  .walk { display: grid; grid-template-columns: 52% 1fr; }
+  .pane { position: sticky; top: var(--bar); z-index: 1; display: block; height: calc(100vh - var(--bar)); pointer-events: none; }
+  .pane__ground { position: absolute; inset: 0 -52px 0 0; width: calc(100% + 52px); height: 100%; overflow: visible; }
+  .pane__ground .ground { fill: var(--field); transition: fill 500ms; }
+  .pane__in { position: absolute; inset: 0; display: flex; flex-direction: column; padding-top: clamp(20px, 4.2vh, 70px); }
+  .pane__fig { position: relative; width: 98%; margin: clamp(6px, 2.6vh, 60px) 0 0 2%; aspect-ratio: 660 / 366; max-height: 66vh; }
+  .pane__fig .pool { inset: 14% 2% -6% 2%; transition: --light 500ms; }
+  .pane__fig svg { position: absolute; inset: 0; width: 100%; height: 100%; will-change: opacity; }
+  .pane__fig svg.is-new { opacity: 0; } .pane__fig svg { transition: opacity 320ms; }
+  .pane__name { height: calc(var(--t-big) * 1.1 + var(--t-lead) * 1.3 + 4px); margin: 0 60px 0 var(--edge); color: var(--ink); }
+  .pane__fig { transition: transform 600ms var(--ease-move); }
+  .pane.is-held .pane__fig { transform: translateY(clamp(0px, (100vh - var(--bar) - 30vw - 190px) / 2, 150px)); }
+  .pane__name .name { display: block; font-size: var(--t-big); letter-spacing: -.045em; line-height: 1.1; }
+  .pane__full { display: block; margin-top: 4px; font-size: var(--t-lead); line-height: 1.3; }
+  .list { padding: 34px var(--edge) 0 clamp(84px, 8vw, 150px); padding-bottom: 150px; }
+  .track + .track { margin-top: 96px; }
+  .part { margin-top: 44px; } .part h3 { padding-left: 48px; } .part ol { margin-top: 8px; }
+  .part__fig { display: none; }
+  .track__head { padding-left: 48px; }
+  /* The wire from the lit scene to the lesson it shows. */
+  .les::before { content: ''; position: absolute; right: 100%; top: 50%; width: 130px; height: 2.5px; margin: -1px 4px 0 0; border-radius: 2px; background: var(--key-lo); transform: scaleX(0); transform-origin: left; transition: transform 260ms var(--ease); }
+  .les.is-on::before { transform: none; }
+  .les.is-on:not(.is-done) .lamp-n { background: var(--key-top); color: var(--key-ink); box-shadow: none; }
+  .les.is-on.is-done .lamp-n { box-shadow: 0 0 0 2.5px var(--ground), 0 0 0 5px var(--key-lo); }
+}
+@media (min-width: 1000px) and (max-width: 1240px) { .walk { grid-template-columns: 48% 1fr; } .list { padding-left: 86px; } .part h3, .track__head { padding-left: 48px; } }
+
+@media (max-width: 999px) {
+  :root { --bar: 66px; }
+  .jumps { gap: 16px; padding-top: 6px; }
+  .jump { grid-template-columns: 1fr; } .jump__name { justify-self: start; padding-bottom: 1px; border-width: 2px; font-size: var(--t-small); line-height: 1.25; } .jump[aria-current] .jump__name { letter-spacing: -.035em; }
+  .jump__sum { margin-top: 2px; line-height: 1.3; text-align: left; } .jump__bar { margin-top: 5px; }
+  .top { padding-bottom: 14px; }
+  .track { padding-top: 26px; } .track + .track { margin-top: 26px; }
+  .track__head { padding-inline: var(--edge); }
+  .part { margin-top: 22px; } .part ol { padding: 6px var(--edge) 0; }
+  .part__head { position: relative; display: flex; align-items: center; height: 132px; padding-left: var(--edge); overflow: hidden; background: var(--field); }
+  .part__head h3 { position: relative; z-index: 1; width: 41%; font-size: 1.44rem; }
+  .part__fig { position: absolute; right: 0; top: 0; bottom: 0; width: 56%; } .part__fig svg.face { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%); mask-image: linear-gradient(90deg, transparent, #000 24%); }
+  .part__fig .pool { inset: 0 -14% -20% 4%; }
+  .les { grid-template-columns: 30px 1fr auto; gap: 0 10px; min-height: 54px; } .lamp-n { width: 30px; height: 30px; margin-left: -4px; }
+}
+
+/* ---------- The end ---------- */
+.walk__end { position: relative; z-index: 2; display: none; width: 100%; height: clamp(70px, 9vw, 150px); overflow: visible; }
+.walk__end .ground { fill: var(--ground); }
+@media (min-width: 1000px) { .walk__end { display: block; margin-top: calc(-1 * clamp(70px, 9vw, 150px)); } }
+.end { position: relative; z-index: 2; display: grid; background: var(--ground); gap: 44px clamp(40px, 8vw, 130px); padding: clamp(44px, 4vw, 64px) var(--edge) clamp(40px, 5vw, 80px); }
+.end .link { scroll-margin-top: calc(var(--bar) + 14px); } /* Shift+Tab from the footer does not put it under the bar */
+.end h2 { margin-bottom: 14px; font-size: 1.5rem; } .end__soon p + p { margin-top: 10px; } .end p { max-width: 34em; text-wrap: pretty; }
+@media (max-width: 350px) { :root { --bar: 86px; } }
+@media (min-width: 1000px) { .end { grid-template-columns: 1fr 1fr; } }

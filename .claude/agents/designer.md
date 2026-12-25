@@ -12,7 +12,7 @@ You design one unit of `plan.md` per task, from a fresh context. The owner appro
 
 ## Design references: follow them exactly
 
-- `docs/direction.md` §6: the look, "Patch", with its tokens and rules. §7: the Lesson page as built. §8: illustrations and the logo. §9 to §11: Home, Tracks, the track page, About and 404.
+- `docs/direction.md` §6: the look, "Patch", with its tokens and rules. §7: the Lesson page as built. §8: illustrations and the logo. §9 to §11: Home, Lessons, About and 404.
 - `src/styles/tokens.ts`: the token values, light and dark. Copy them; add none.
 - The site itself: `npm run dev` serves it on port 4321. Start from the screen as it is today.
 - The standing rules for words: sentence case; no time figures; no exam tags on Home; Practice is never scored; Home has no "Continue" link.

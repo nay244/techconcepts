@@ -28,6 +28,6 @@ test('at 1440 the board never scrolls, no label is cut, the figure box is 440 (t
   expect(errors).toEqual([]);
 });
 
-test('the Networking track page shows IP Address’s spot at stop 3 with its description (case 28)', async ({ page }) => {
+test('the Lessons page lists IP Address as Networking’s lesson 3 (case 28)', async ({ page }) => {
   await checkCard(page, 'ip-address', 3, 'An address laid out as four tiles on a plate, 192, 168, 1 and 10, with a dot between each. Under each number its 8 bits are engraved. The first tile, 192 over 11000000, is lit.');
 });

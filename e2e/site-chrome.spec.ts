@@ -12,7 +12,7 @@ import { transitionsDone } from './support';
 
 const PAGE_PROJECTS = ['d1440-dark'];
 const LESSON = '/networking/dhcp';
-const PAGES = ['/', '/tracks', '/how-the-internet-works', '/networking', '/about', '/glossary', '/does-not-exist', LESSON];
+const PAGES = ['/', '/tracks', '/about', '/glossary', '/does-not-exist', LESSON];
 const SCHEMES = ['light', 'dark'] as const;
 type Scheme = (typeof SCHEMES)[number];
 const WIDTHS = [320, 350, 351, 375, 520, 521, 720, 721, 959, 960, 1440, 1920];
@@ -170,8 +170,6 @@ test.describe('the header and the footer', () => {
       '/': null,
       '/does-not-exist': null,
       '/tracks': ['Lessons', 'page'],
-      '/how-the-internet-works': ['Lessons', 'true'],
-      '/networking': ['Lessons', 'true'],
       '/glossary': ['Glossary', 'page'],
       '/about': ['About', 'page'],
       [LESSON]: ['Lessons', 'true'],

@@ -4,7 +4,7 @@ import {
   collectErrors,
   hydrated,
   kicker,
-  lessonCard,
+  lessonRow,
   logRows,
   moveBy,
   nextButton,
@@ -35,8 +35,6 @@ const HOME_FACTS = 'Free. No account. Your progress stays in this browser.';
 const HERO_START = 'Start with lesson 1: HTTP';
 /** Where every Start button leads: the first lesson of the first track. */
 const START_PATH = '/how-the-internet-works/what-is-http';
-const INTERNET_TRACK = '/how-the-internet-works';
-const INTERNET_PARTS = ['Loading a web page', 'Getting the data there', 'Behind the scenes', 'Email', 'Files and remote control', 'The seal'];
 /** Home's track cards: one link each, to the track's panel on Tracks. */
 /** Home's tracks to begin with, in order along the cable. */
 const trackCards = (page: Page) => page.locator('main .cable > li.leg');
@@ -45,21 +43,12 @@ const demo = (page: Page) => page.locator('main .demo');
 
 /** The lesson Home shows from the inside, and links into at each of its parts. */
 const OSI_PATH = '/networking/osi-model';
-/** Every lesson the track lists, ready or not, in the order it lists them. */
-/** The Tracks page's panels, one per track, in Home's order. */
-const trackPanels = (page: Page) => page.locator('main article.panel');
-const panelOf = (page: Page, id: string) => page.locator(`main article.panel#${id}`);
+/** The Lessons page's two tracks, and a track's count in the bar between them. */
+const trackSection = (page: Page, id: string) => page.locator(`main section.track#${id}`);
+const trackCount = (page: Page, id: string) => page.locator(`main .jump[data-track="${id}"] .jump__sum`);
+/** A row's mark: "Done", the step it stands at, or hidden on a lesson not started. */
+const stateOf = (row: Locator) => row.locator('.les__at');
 const headerTracksLink = (page: Page) => page.getByRole('navigation', { name: 'Site' }).getByRole('link', { name: 'Lessons', exact: true });
-/** The track page's route: every lesson the track lists, ready or not, as a stop in its part, in order. */
-const routeStops = (page: Page) => page.locator('main .route .route-stage li.stop');
-const readyStops = (page: Page) => page.locator('main .route li.stop:not(.stop--soon)');
-const soonStops = (page: Page) => page.locator('main .route li.stop--soon');
-const stageTitles = (page: Page) => page.locator('main .route .route-stage h2');
-/** The track page's side column: the strip's words and the up-next card's button. */
-const stripWords = (page: Page) => page.locator('main .side .strip__w');
-const sideButton = (page: Page) => page.locator('main .side .upnext__btn');
-/** A stop's status words: Not started, In progress, ✓ Done or Not ready yet. */
-const stateOf = (stop: Locator) => stop.locator('.stop__k');
 
 /** Walks a lesson with the forward button to its last position, its last Practice ("Next lesson"), where it counts as finished. */
 async function finishLesson(page: Page, path: string): Promise<void> {
@@ -77,8 +66,8 @@ test.describe('desktop', () => {
 
   test('the share image has its description: og:image:alt once, straight after og:image, on a page of every template', async ({ page }) => {
     const words = 'TechConcepts. See how technology really works. A home router with its lid lifted, one message lit on the board inside.';
-    // Home, the tracks page, a track, About, a lesson, and the 404 page.
-    for (const path of ['/', '/tracks', '/networking', '/about', '/networking/dhcp', '/this-page-does-not-exist']) {
+    // Home, Lessons, About, a lesson, and the 404 page.
+    for (const path of ['/', '/tracks', '/about', '/networking/dhcp', '/this-page-does-not-exist']) {
       await page.goto(path);
       await hydrated(page);
       await expect(page.locator('meta[property="og:image:alt"]'), path).toHaveCount(1);
@@ -330,8 +319,8 @@ test.describe('desktop', () => {
     }
   });
 
-  test('Home, Tracks, the track pages and About show no time figure', async ({ page }) => {
-    for (const path of ['/', '/tracks', INTERNET_TRACK, '/networking', '/about', '/glossary']) {
+  test('Home, Lessons, About and the Glossary show no time figure', async ({ page }) => {
+    for (const path of ['/', '/tracks', '/about', '/glossary']) {
       await open(page, path);
       await expect(page.locator('body')).not.toContainText(/\b\d+ ?min\b|\bminutes\b|one sitting|Short guided/i);
     }
@@ -345,8 +334,8 @@ test.describe('desktop', () => {
       const isLesson = LESSONS.some((l) => l.path === path);
       if (isLesson) await expect(page.getByRole('contentinfo'), path).toHaveCount(0);
       else await expect(page.getByRole('contentinfo').getByRole('link', { name: 'Lessons', exact: true }), path).toHaveAttribute('href', '/tracks');
-      // "page" only where the link is this very page; on a track page, inside the Lessons section, it is "true".
-      const current = path === '/tracks' ? 'page' : path === '/networking' || path === INTERNET_TRACK || isLesson ? 'true' : null;
+      // "page" only where the link is this very page; on a lesson, inside the Lessons section, it is "true".
+      const current = path === '/tracks' ? 'page' : isLesson ? 'true' : null;
       if (current) await expect(headerTracksLink(page), path).toHaveAttribute('aria-current', current);
       else await expect(headerTracksLink(page), path).not.toHaveAttribute('aria-current');
     }
@@ -401,273 +390,46 @@ test.describe('desktop', () => {
     await expect(page).toHaveURL(/\/glossary$/);
   });
 
-  test.describe('Tracks page', () => {
-    test("Tracks: How the Internet Works then Networking then A+, each panel id'd for Home's links", async ({ page }) => {
+  // The page's layout, progress states, drawing and keyboard are lessons.spec.ts's.
+  test.describe('Lessons page', () => {
+    test('Lessons: both tracks on one page, each id’d for Home’s links, and the first row opens the first lesson', async ({ page }) => {
       await open(page, '/tracks');
-      await expect(page).toHaveTitle('Tracks · TechConcepts');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pick a track');
-      await expect(page.locator('main')).toContainText('Each track is a set of short visual lessons, taken in order.');
-      expect(await trackPanels(page).evaluateAll((panels) => panels.map((p) => p.id))).toEqual(['how-the-internet-works', 'networking', 'comptia-a-plus']);
-      await expect(trackPanels(page).getByRole('heading', { level: 2 })).toHaveText(['How the Internet Works', 'Networking Concepts', 'CompTIA A+']);
-      // A track's name links to its page; A+ has no page yet.
-      await expect(panelOf(page, 'how-the-internet-works').getByRole('heading', { level: 2 }).getByRole('link')).toHaveAttribute('href', INTERNET_TRACK);
-      await expect(panelOf(page, 'networking').getByRole('heading', { level: 2 }).getByRole('link')).toHaveAttribute('href', '/networking');
-      await expect(panelOf(page, 'comptia-a-plus').getByRole('heading', { level: 2 }).getByRole('link')).toHaveCount(0);
-      for (const id of ['how-the-internet-works', 'networking']) {
-        await expect(panelOf(page, id).getByRole('link', { name: 'See the whole track', exact: true }), id).toHaveAttribute('href', `/${id}`);
-      }
-
-      // The order to take the tracks in is said before the cards, in the head, and points a newcomer at the first two (D18).
-      const order = page.locator('main .tp-head__words p').nth(1);
-      await expect(order).toHaveText(
-        'New to IT? Start with How the Internet Works, then go deeper with Networking Concepts. Every lesson is Watch, Learn, then Practice.',
-      );
-      await expect(order.getByRole('link', { name: 'How the Internet Works', exact: true })).toHaveAttribute('href', '#how-the-internet-works');
-      await expect(order.getByRole('link', { name: 'Networking Concepts', exact: true })).toHaveAttribute('href', '#networking');
-      await expect(page.locator('main .outro')).toHaveCount(0);
-      await expect(page.locator('main em')).toHaveCount(0);
-
-      // Home's links land each panel clear of the sticky header, once any smooth scroll has settled.
-      await open(page, '/tracks#networking');
-      const measure = () =>
-        page.evaluate(() => {
-          const panel = document.querySelector('#networking .cs-tab')!.getBoundingClientRect();
-          const head = document.querySelector('.site-head')!.getBoundingClientRect();
-          return { y: window.scrollY, panelTop: panel.top, headBottom: head.bottom };
-        });
-      await expect
-        .poll(async () => {
-          const a = await measure();
-          await page.waitForTimeout(120);
-          const b = await measure();
-          return a.y === b.y && b.y > 0;
-        }, { message: '#networking settles' })
-        .toBe(true);
-      const at = await measure();
-      expect(at.panelTop, "the Networking card's tab is below the header").toBeGreaterThanOrEqual(at.headBottom);
-
-      await panelOf(page, 'networking').getByRole('heading', { level: 2 }).getByRole('link').click();
-      await expect(page).toHaveURL(/\/networking$/);
-    });
-
-    test('Tracks: first visit says Start and First lesson, the strip reads "0 of 20 lessons done"', async ({ page }) => {
-      await open(page, '/tracks');
-      const internet = panelOf(page, 'how-the-internet-works');
-      const networking = panelOf(page, 'networking');
-      await expect(internet.locator('.strip__w')).toHaveText('0 of 14 lessons done');
-      await expect(networking.locator('.strip__w')).toHaveText('0 of 20 lessons done');
-      await expect(internet.locator('.strip__sq i')).toHaveCount(14);
-      await expect(networking.locator('.strip__sq i')).toHaveCount(20);
-      // A first visit has no square marked current.
-      await expect(page.locator('main .strip__sq i[data-state="current"]')).toHaveCount(0);
-
-      const firstNetworking = NETWORKING_LESSONS[0]!.path;
-      for (const [panel, first] of [
-        [internet, START_PATH],
-        [networking, firstNetworking],
-      ] as const) {
-        await expect(panel.locator('.upnext .btn')).toHaveText('Start');
-        await expect(panel.locator('.upnext .btn')).toHaveAttribute('href', first);
-        // On a first visit the box says "First lesson": "Start here" is the first track's tab, and means the track.
-        await expect(panel.locator('.upnext__k')).toHaveText('First lesson');
-        await expect(panel.locator('.upnext__n')).toHaveText('Lesson 01');
-        await expect(panel.locator('.upnext')).not.toHaveText(/Start here/);
-        await expect(panel.locator('.upnext .lm-svg')).toHaveCount(0);
-      }
-      await expect(page.locator('main .cs-tab').first()).toHaveText('Start here');
-      await expect(internet.locator('.upnext__t')).toHaveText('HTTP');
-      await expect(internet.locator('.upnext__s')).toHaveText('Asking for web pages');
-      // Nothing on the page offers to go on from somewhere.
+      await expect(page).toHaveTitle('Lessons · TechConcepts');
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Start at lesson 1, or anywhere.');
+      await expect(page.locator('main section.track h2')).toHaveText(['How the Internet Works', 'Networking Concepts']);
+      await expect(trackSection(page, 'how-the-internet-works').locator('a.les')).toHaveCount(14);
+      await expect(trackSection(page, 'networking').locator('a.les')).toHaveCount(20);
+      // A first visit: nothing says done or carry on.
+      await expect(page.locator('main .les.is-done, main .les.is-started')).toHaveCount(0);
       await expect(page.getByRole('link', { name: /continue|resume/i })).toHaveCount(0);
-      await expect(page.locator('main')).not.toContainText(/Last opened|Up next|%/);
 
-      await networking.locator('.upnext .btn').click();
-      await expect(page).toHaveURL(new RegExp(`${firstNetworking}$`));
+      await page.locator('#go').click();
+      await expect(page).toHaveURL(new RegExp(`${START_PATH}$`));
       await expect(kicker(page)).toHaveText('Overview');
     });
 
-    test('Tracks: A+ is Not ready yet with no lesson link', async ({ page }) => {
-      await open(page, '/tracks');
-      const aplus = panelOf(page, 'comptia-a-plus');
-      await expect(aplus.getByRole('heading', { level: 2 })).toHaveText('CompTIA A+');
-      await expect(aplus).toContainText('Hardware, operating systems, networking and troubleshooting, mapped to the A+ exam objectives.');
-      await expect(aplus.locator('.cs-tab')).toHaveText('Not ready yet');
-      await expect(aplus.locator('.trk__soon')).toHaveText('Lesson 1 is being written. Each lesson will follow the A+ exam objectives.');
-      await expect(page.locator('main')).not.toContainText('Coming soon');
-      await expect(page.locator('main')).not.toContainText('Lessons on the way');
-      await expect(aplus.locator('.btn, .panel__off, .next')).toHaveCount(0);
-      // No link and no control anywhere in the panel, and no strip: A+ has no lessons yet.
-      await expect(aplus.locator('a, button, [tabindex]')).toHaveCount(0);
-      await expect(aplus.locator('.strip')).toHaveCount(0);
-    });
-  });
-
-  test.describe('Track page', () => {
-    test('Track page: Networking lists 20 stops in its parts, all ready, OSI Model first, the card says First lesson and Start', async ({ page }) => {
-      await open(page, '/networking');
-      await expect(page).toHaveTitle('Networking Concepts · TechConcepts');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Networking Concepts');
-      // No word of the title is picked out in a colour.
-      await expect(page.locator('h1 em')).toHaveCount(0);
-
-      // Every lesson is a stop inside its part, and each part counts its own stops.
-      await expect(routeStops(page)).toHaveCount(20);
-      for (const stage of await page.locator('main .route .route-stage').all()) {
-        const n = await stage.locator('li.stop').count();
-        await expect(stage.locator('.route-stage__count')).toHaveText(`${n} ${n === 1 ? 'lesson' : 'lessons'}`);
-      }
-      await expect(readyStops(page)).toHaveCount(20);
-      await expect(readyStops(page).locator('h3')).toHaveText(['OSI Model', 'Packets', 'IP Address', 'MAC Address', 'Switch', 'ARP', 'Subnetting', 'Router', 'DHCP', 'Ports', 'TCP/UDP', 'NAT', 'DNS', 'HTTP', 'HTTPS', 'TLS/SSL', 'Firewalls', 'Proxies', 'Load Balancers', 'VPN']);
-      // The four lessons Networking shares with the tour link to Networking's own pages.
-      await expect(lessonCard(page, 'what-is-dns').locator('h3 a')).toHaveAttribute('href', '/networking/what-is-dns');
-      await expect(soonStops(page)).toHaveCount(0);
-
-      // A first visit: OSI Model is the first ready stop, Not started, and its name is its one link; the route has no button.
-      const first = readyStops(page).first();
-      await expect(first.locator('h3')).toHaveText('OSI Model');
-      await expect(stateOf(first)).toHaveText('Not started');
-      await expect(first.locator('h3 a')).toHaveAttribute('href', OSI_PATH);
-      await expect(first.locator('a')).toHaveCount(1);
-      await expect(page.locator('main .route .btn')).toHaveCount(0);
-      await expect(page.locator('main .side .upnext__k')).toHaveText('First lesson');
-      await expect(sideButton(page)).toHaveText('Start');
-      await expect(sideButton(page)).toHaveAttribute('href', OSI_PATH);
-      await expect(stripWords(page)).toHaveText('0 of 20 lessons done');
-
-      // Gone: the cover, the counts, the exam chips and Clear my progress. Nothing on the page is a button.
-      await expect(page.locator('main .cover, main .stats, main .toolbar')).toHaveCount(0);
-      await expect(page.locator('main button')).toHaveCount(0);
-
-      // After the last stop, the way to the gentler track; the line about lessons still to come is shown only while one is not ready.
-      await expect(page.locator('main .route__end')).toHaveText('New to IT? How the Internet Works is the gentler start.');
-      await expect(page.locator('main .route__end a')).toHaveAttribute('href', INTERNET_TRACK);
-    });
-
-    test('Track page: every ready stop says its lesson is checked, with the day', async ({ page }) => {
-      await open(page, '/networking');
-      await expect(lessonCard(page, 'osi-model').locator('.stamp')).toHaveText(/^Checked \d{1,2} [A-Z][a-z]{2} \d{4}$/);
-      for (const lesson of NETWORKING_LESSONS) {
-        await expect(lessonCard(page, lesson.slug).locator('.stamp'), lesson.slug).toHaveText(/^Checked \d{1,2} [A-Z][a-z]{2} \d{4}$/);
-      }
-      await expect(page.locator('main .route li.stop:not(.stop--soon) .stamp')).toHaveCount(NETWORKING_LESSONS.length);
-      await expect(page.locator('main .route li.stop--soon .stamp')).toHaveCount(0);
-    });
-
-    test('Track page: How the Internet Works has six parts and 14 stops, none with a drawing', async ({ page }) => {
-      await open(page, INTERNET_TRACK);
-      await expect(page).toHaveTitle('How the Internet Works · TechConcepts');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('How the Internet Works');
-      await expect(page.locator('h1 em')).toHaveCount(0);
-      await expect(stageTitles(page)).toHaveText(INTERNET_PARTS);
-
-      await expect(routeStops(page)).toHaveCount(14);
-      await expect(soonStops(page)).toHaveCount(0);
-      // No lesson drawing on the page (2.106): the only svg in a stop is the stamp's tick.
-      for (const stop of await readyStops(page).all()) {
-        await expect(stop.locator('svg:not(.stamp svg)')).toHaveCount(0);
-        await expect(stop.locator('svg')).toHaveCount(1);
-      }
-      await expect(page.locator('main svg.name-tile, main .nt-full')).toHaveCount(0);
-      // The side column starts with HTTP.
-      await expect(sideButton(page)).toHaveText('Start');
-      await expect(sideButton(page)).toHaveAttribute('href', START_PATH);
-      await expect(stripWords(page)).toHaveText('0 of 14 lessons done');
-
-      // Every lesson is ready, so the closing line only points on to Networking.
-      await expect(page.locator('main .route__end')).toHaveText('Ready for more? Networking Concepts goes deeper.');
-      await expect(page.locator('main .route__end a')).toHaveAttribute('href', '/networking');
-    });
-
-    test("Track page: at 1440×900 the window scrolls to the last stop, and the up-next button stays on screen, clear of the header, and does not move once stuck", async ({ page }) => {
-      await page.setViewportSize({ width: 1440, height: 900 });
-      await open(page, '/networking');
-      const buttonBox = async () => (await sideButton(page).boundingBox())!;
-      const headFoot = async () => (await page.locator('header.site-head').boundingBox())!.y + (await page.locator('header.site-head').boundingBox())!.height;
-      expect(await buttonBox(), 'the side column has a button').not.toBeNull();
-      // The window scrolls (the route no longer has a box of its own), and a wheel over the side column moves it.
-      expect((await pageOverflow(page)).down, 'the page is longer than the window').toBeGreaterThan(0);
-      await expect(page.locator('main .routebox')).toHaveCount(0);
-      expect(await page.evaluate(() => getComputedStyle(document.querySelector('main .side')!).position)).toBe('sticky');
-      const side = (await page.locator('main .side').boundingBox())!;
-      await page.mouse.move(side.x + 40, side.y + 200);
-      await page.mouse.wheel(0, 150);
-      await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await settledFrame(page);
-
-      // From the top to the end in steps of at most 150px: the button is wholly on screen below the header at every step,
-      // and from the first step past 16px until the last stop is in view its top does not change.
-      const max = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
-      let stuck: number | null = null;
-      let last = false;
-      const steps = Array.from({ length: Math.ceil(max / 150) + 1 }, (_, i) => Math.min(i * 150, max));
-      for (const y of steps) {
-        await page.evaluate((to) => window.scrollTo(0, to), y);
-        await settledFrame(page);
-        await transitionsDone(page);
-        const box = await buttonBox();
-        const view = page.viewportSize()!;
-        expect(box.y, `y ${y}: top clear of the header`).toBeGreaterThanOrEqual((await headFoot()) - 1);
-        expect(box.y + box.height, `y ${y}: foot on screen`).toBeLessThanOrEqual(view.height);
-        const lastStopIn = await routeStops(page).last().evaluate((el) => el.getBoundingClientRect().bottom <= window.innerHeight);
-        if (y > 16 && !lastStopIn && !last) {
-          stuck ??= box.y;
-          expect(Math.abs(box.y - stuck), `y ${y}: the button has not moved`).toBeLessThanOrEqual(1);
-        }
-        if (lastStopIn) last = true;
-      }
-      expect(stuck, 'the button stuck at some step').not.toBeNull();
-      await expect(routeStops(page).last()).toBeInViewport();
-      await expect(page.locator('header.site-head')).toBeInViewport();
-    });
-
-    test("Track page: where the screen is 700px tall the side column sticks; below that it scrolls with the page, and in one column it does not stick", async ({ page }) => {
-      const position = (size: { width: number; height: number }) =>
-        page.setViewportSize(size).then(() => open(page, '/networking')).then(() => page.evaluate(() => getComputedStyle(document.querySelector('main .side')!).position));
-      expect(await position({ width: 1440, height: 700 })).toBe('sticky');
-      expect(await position({ width: 1440, height: 699 })).toBe('static');
-      expect(await position({ width: 1024, height: 650 })).toBe('static');
-      expect(await position({ width: 1280, height: 720 })).toBe('sticky');
-      expect(await position({ width: 1023, height: 900 })).toBe('static');
-    });
-
-    test("Track page: at 1280×720 and 1024×700 the up-next button is in view, with no lesson drawing on the card", async ({ page }) => {
-      for (const size of [{ width: 1280, height: 720 }, { width: 1024, height: 700 }]) {
-        await page.setViewportSize(size);
-        for (const path of ['/networking', INTERNET_TRACK]) {
-          await open(page, path);
-          await expect(page.locator('main .side .side-now__art, main .side svg'), path).toHaveCount(0);
-          await expect(sideButton(page), path).toBeInViewport({ ratio: 1 });
-          expect(await page.evaluate(() => window.scrollY), path).toBe(0);
-        }
-      }
-    });
-
-    test('Track page: ?for=network-plus lists every lesson, no error', async ({ page }) => {
-      const errors = collectErrors(page);
-      await open(page, '/networking?for=network-plus');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Networking Concepts');
-      await expect(routeStops(page)).toHaveCount(20);
-      await expect(readyStops(page)).toHaveCount(NETWORKING_LESSONS.length);
-      await expect(page.locator('main button')).toHaveCount(0);
-      expect(errors).toEqual([]);
-    });
-
-    test('Track page: breadcrumb Tracks goes to /tracks', async ({ page }) => {
-      await open(page, '/networking');
-      const crumbs = page.getByRole('navigation', { name: 'Breadcrumb' });
-      await expect(crumbs).toHaveText(/^Tracks\s*\/\s*Networking Concepts$/);
-      expect(((await crumbs.textContent()) ?? '').split('/')).toHaveLength(2);
-      await expect(crumbs.locator('[aria-current="page"]')).toHaveText('Networking Concepts');
-      await crumbs.getByRole('link', { name: 'Tracks', exact: true }).click();
-      await expect(page).toHaveURL(/\/tracks$/);
-    });
-
-    test('the old lesson address forwards to the track', async ({ page }) => {
-      for (const path of ['/networking/how-the-internet-works', '/networking/how-the-internet-works?step=7', '/networking/how-the-internet-works/']) {
+    test('the old track addresses lead to their part of the Lessons page, in one hop', async ({ page }) => {
+      for (const [path, id] of [
+        ['/how-the-internet-works', 'how-the-internet-works'],
+        ['/networking', 'networking'],
+        ['/networking/', 'networking'],
+        ['/networking?for=network-plus', 'networking'],
+        ['/networking#stage-3', 'networking'],
+        ['/networking/how-the-internet-works', 'how-the-internet-works'],
+        ['/networking/how-the-internet-works?step=7', 'how-the-internet-works'],
+        ['/networking/how-the-internet-works/', 'how-the-internet-works'],
+      ] as const) {
+        const landed: string[] = [];
+        const note = (frame: import('@playwright/test').Frame) => {
+          if (frame === page.mainFrame()) landed.push(new URL(frame.url()).pathname);
+        };
+        page.on('framenavigated', note);
         await page.goto(path);
-        await expect(page, path).toHaveURL(/\/how-the-internet-works$/);
-        await expect(page.getByRole('heading', { level: 1 }), path).toHaveText('How the Internet Works');
+        await expect(page, path).toHaveURL(new RegExp(`/tracks#${id}$`));
+        await expect(trackSection(page, id), path).toBeInViewport();
+        page.off('framenavigated', note);
+        // The old address, then /tracks: nothing between them.
+        expect(landed.filter((p) => p !== '/tracks').length, path).toBe(1);
       }
     });
   });
@@ -684,7 +446,7 @@ test.describe('desktop', () => {
       await expect(page.getByText('Lesson 13 of 20', { exact: true })).toBeVisible();
       await expect(page.locator('.console__track nav [aria-current="page"]')).toContainText('DNS');
       await expect(page.getByRole('link', { name: /Tracks/ }).first()).toBeVisible();
-      await expect(page.locator('a[href="/networking"]').first()).toBeVisible();
+      await expect(page.locator('a[href="/tracks#networking"]').first()).toBeVisible();
       await open(page, '/how-the-internet-works/what-is-dns');
       await expect(page.getByText('Lesson 6 of 14', { exact: true })).toBeVisible();
     });
@@ -724,29 +486,31 @@ test.describe('desktop', () => {
 
     test('progress is by lesson: finishing DNS in the tour counts it in Networking, and opening it there makes Networking the last track', async ({ page }) => {
       await finishLesson(page, '/how-the-internet-works/what-is-dns');
-      await open(page, '/networking');
-      await expect(stripWords(page)).toHaveText('1 of 20 lessons done');
-      await expect(stateOf(lessonCard(page, 'what-is-dns'))).toHaveText('✓ Done');
+      await open(page, '/tracks');
+      await expect(trackCount(page, 'networking')).toHaveText('1 of 20 done');
+      await expect(stateOf(lessonRow(page, 'what-is-dns'))).toHaveText('Done');
       await open(page, '/networking/what-is-dns');
       const stored = await page.evaluate(() => Object.entries(window.localStorage).map(([k, v]) => `${k}=${v}`).join('\n'));
       expect(stored).toMatch(/"lastTrack":\s*"networking"/);
     });
   });
 
-  test('finishing DHCP shows ✓ Done on the track and 1 of 20 done on Tracks, leaves Home as it was, and Reset progress on About clears them', async ({ page }) => {
+  test('finishing DHCP marks it done on Lessons and counts it, leaves Home as it was, and Reset progress on About clears them', async ({ page }) => {
     const dhcp = LESSONS.find((lesson) => lesson.slug === 'dhcp');
     expect(dhcp, 'DHCP is a ready lesson').toBeDefined();
     await finishLesson(page, dhcp!.path);
 
-    await open(page, '/networking');
-    const card = lessonCard(page, 'dhcp');
-    await expect(stateOf(card)).toHaveText('✓ Done');
-    // The stop's one link is the lesson's name, to the lesson as a finished lesson's record leads (the button is the card's, which goes on to the next lesson).
-    await expect(card.locator('a')).toHaveCount(1);
-    await expect(card.locator('h3 a')).toHaveAttribute('href', new RegExp(`^${dhcp!.path}(\\?step=\\d+)?$`));
-    await expect(card.locator('.btn')).toHaveCount(0);
-    await expect(sideButton(page)).toHaveText('Start');
-    await expect(stripWords(page)).toHaveText('1 of 20 lessons done');
+    await open(page, '/tracks');
+    const row = lessonRow(page, 'dhcp');
+    await expect(stateOf(row)).toHaveText('Done');
+    await expect(row).toHaveAttribute('href', dhcp!.path);
+    await expect(trackCount(page, 'networking')).toHaveText('1 of 20 done');
+    // It is in the tour too under its own slug, what-is-dhcp, which is another lesson.
+    await expect(trackCount(page, 'how-the-internet-works')).toHaveText('0 of 14 done');
+    // The next lesson is the first not done of the track last read.
+    const nextUp = NETWORKING_LESSONS[0]!;
+    await expect(page.locator('#say')).toHaveText(`Next is ${nextUp.title}.`);
+    await expect(page.locator('#go')).toHaveAttribute('href', nextUp.path);
 
     await open(page, '/');
     // Home shows no progress: a returning visitor sees the same hero and the same track cards as a first visit.
@@ -755,36 +519,15 @@ test.describe('desktop', () => {
     await expect(heroStart(page)).toHaveAttribute('href', START_PATH);
     await expect(trackCards(page).locator('.leg__count')).toHaveText(['14 lessons', '20 lessons']);
 
-    // On Tracks, Networking's strip counts DHCP done, and its panel moves on to the next lesson not done; How the
-    // Internet Works still reads as a first visit.
-    await open(page, '/tracks');
-    const networking = panelOf(page, 'networking');
-    await expect(networking.locator('.strip__w')).toHaveText('1 of 20 lessons done');
-    await expect(networking.locator('.strip__sq i[data-state="done"]')).toHaveCount(1);
-    await expect(networking.locator('.upnext__k')).toHaveText('Up next');
-    // The next lesson is the first ready one in the track's order that is not done: here, the first that is not DHCP.
-    const nextUp = NETWORKING_LESSONS.find((lesson) => lesson.slug !== 'dhcp')!;
-    await expect(networking.locator('.upnext__t')).toHaveText(nextUp.title);
-    await expect(networking.locator('.upnext .btn')).toHaveText('Start');
-    await expect(networking.locator('.upnext .btn')).toHaveAttribute('href', nextUp.path);
-    await expect(panelOf(page, 'how-the-internet-works').locator('.strip__w')).toHaveText('0 of 14 lessons done');
-    await expect(panelOf(page, 'how-the-internet-works').locator('.upnext__k')).toHaveText('First lesson');
-
-    // Clearing progress lives on About now; the track page reads as a first visit after it.
+    // Clearing progress lives on About; Lessons reads as a first visit after it.
     await open(page, '/about');
     await page.getByRole('button', { name: 'Reset progress' }).click();
     await page.getByRole('button', { name: 'Reset', exact: true }).click();
     await expect(page.locator('.a-reset [role="status"]')).toHaveText('Progress cleared');
-    await open(page, '/networking');
-    await expect(stateOf(card)).toHaveText('Not started');
-    await expect(stripWords(page)).toHaveText('0 of 20 lessons done');
-
-    await open(page, '/');
-    await expect(homeFacts(page)).toHaveText(HOME_FACTS);
-    await expect(trackCards(page).nth(1).locator('.leg__count')).toHaveText('20 lessons');
     await open(page, '/tracks');
-    await expect(panelOf(page, 'networking').locator('.strip__w')).toHaveText('0 of 20 lessons done');
-    await expect(panelOf(page, 'networking').locator('.upnext__k')).toHaveText('First lesson');
+    await expect(stateOf(lessonRow(page, 'dhcp'))).toBeHidden();
+    await expect(trackCount(page, 'networking')).toHaveText('20 lessons');
+    await expect(page.locator('#say')).toHaveText('Start at lesson 1, or anywhere.');
   });
 
   test('progress saved before this update still shows, then moves to the new record', async ({ page }) => {
@@ -797,8 +540,8 @@ test.describe('desktop', () => {
     });
     await page.evaluate((value) => window.localStorage.setItem('techconcepts:v1', value), v1);
 
-    await open(page, '/networking');
-    await expect(stateOf(lessonCard(page, 'dhcp'))).toHaveText('✓ Done');
+    await open(page, '/tracks');
+    await expect(stateOf(lessonRow(page, 'dhcp'))).toHaveText('Done');
 
     await open(page, '/networking/subnetting?step=1');
     await expect
@@ -822,31 +565,15 @@ test.describe('desktop', () => {
     await page.evaluate((value) => window.localStorage.setItem('techconcepts:v2', value), old);
 
     // Step 30 of the old lesson was step 4 of UDP: HTTP, HTTPS and TCP before it are finished.
-    await open(page, INTERNET_TRACK);
-    for (const slug of ['what-is-http', 'what-is-https', 'what-is-tcp']) await expect(stateOf(lessonCard(page, slug)), slug).toHaveText('✓ Done');
-    await expect(stateOf(lessonCard(page, 'what-is-udp'))).toHaveText('In progress');
-    await expect(stateOf(lessonCard(page, 'what-is-ip'))).toHaveText('Not started');
-    await expect(stripWords(page)).toHaveText('3 of 14 lessons done');
-    // The side card goes on where they were, and the route marks UDP's stop. The page draws no lesson figure.
-    await expect(page.locator('main .side .upnext__t')).toHaveText('UDP');
-    await expect(page.locator('main svg.name-tile')).toHaveCount(0);
-    await expect(sideButton(page)).toHaveText('Continue');
-    await expect(sideButton(page)).toHaveAttribute('href', '/how-the-internet-works/what-is-udp?step=4');
-    await expect(lessonCard(page, 'what-is-udp')).toHaveClass(/\bstop--now\b/);
-
-    // Tracks goes on where they were too: How the Internet Works' panel continues UDP; Networking counts HTTP and HTTPS done, as they are its lessons too.
     await open(page, '/tracks');
-    const internet = panelOf(page, 'how-the-internet-works');
-    await expect(internet.locator('.strip__w')).toHaveText('3 of 14 lessons done');
-    await expect(internet.locator('.upnext .btn')).toHaveText('Continue');
-    await expect(internet.locator('.upnext .btn')).toHaveAttribute('href', '/how-the-internet-works/what-is-udp?step=4');
-    await expect(internet.locator('.upnext__k')).toHaveText('Up next');
-    await expect(internet.locator('.upnext__n')).toHaveText('Lesson 04');
-    await expect(internet.locator('.upnext__t')).toHaveText('UDP');
-    await expect(internet.locator('.strip__sq i[data-state="current"]')).toHaveCount(1);
+    for (const slug of ['what-is-http', 'what-is-https', 'what-is-tcp']) await expect(stateOf(lessonRow(page, slug, 'how-the-internet-works')), slug).toHaveText('Done');
+    await expect(stateOf(lessonRow(page, 'what-is-udp', 'how-the-internet-works'))).toHaveText('Step 4 of 5');
+    await expect(stateOf(lessonRow(page, 'what-is-ip', 'how-the-internet-works'))).toBeHidden();
+    await expect(trackCount(page, 'how-the-internet-works')).toHaveText('3 of 14 done');
+    await expect(page.locator('#say')).toHaveText('Carry on with UDP.');
+    await expect(page.locator('#go')).toHaveAttribute('href', '/how-the-internet-works/what-is-udp?step=4');
     // HTTP and HTTPS are also Networking's lessons, and progress is by lesson, so Networking counts them done (E6).
-    await expect(panelOf(page, 'networking').locator('.strip__w')).toHaveText('2 of 20 lessons done');
-    await expect(panelOf(page, 'networking').locator('.upnext .btn')).toHaveText('Start');
+    await expect(trackCount(page, 'networking')).toHaveText('2 of 20 done');
 
     // Home says nothing of where they are: its first track card reads as on a first visit.
     await open(page, '/');
@@ -934,24 +661,15 @@ test.describe('without JavaScript', () => {
     }
   });
 
-  test('every lesson is listed, each with one link, and the first ready one says First lesson and Start', async ({ page }) => {
-    await page.goto('/networking');
-    // Each part, each stop and each ready lesson's link shows, with nothing left to filter or clear.
+  test('every lesson is listed on Lessons with its link, and the page offers the first one', async ({ page }) => {
+    await page.goto('/tracks');
     expect(NETWORKING_LESSONS.length).toBeGreaterThan(0);
-    await expect(routeStops(page)).toHaveCount(20);
-    for (const stop of await routeStops(page).all()) await expect(stop).toBeVisible();
-    for (const stage of await page.locator('main .route-stage').all()) await expect(stage).toBeVisible();
-    for (const lesson of NETWORKING_LESSONS) {
-      await expect(lessonCard(page, lesson.slug), lesson.title).toBeVisible();
-      await expect(lessonCard(page, lesson.slug).locator('h3 a'), lesson.title).toHaveAttribute('href', lesson.path);
+    await expect(page.locator('main a.les')).toHaveCount(34);
+    for (const lesson of LESSONS) {
+      const row = page.locator(`main a.les[href="${lesson.path}"]`);
+      await expect(row, lesson.title).toBeVisible();
     }
-    // The server render is a first visit: the first ready stop's link and the side card's button go to the first lesson.
-    const first = readyStops(page).first();
-    await expect(first.locator('a')).toHaveCount(1);
-    await expect(first.locator('h3 a')).toHaveAttribute('href', NETWORKING_LESSONS[0]!.path);
-    await expect(page.locator('main .side .upnext__k')).toHaveText('First lesson');
-    await expect(sideButton(page)).toHaveText('Start');
-    await expect(sideButton(page)).toHaveAttribute('href', NETWORKING_LESSONS[0]!.path);
+    await expect(page.locator('#go')).toHaveAttribute('href', START_PATH);
     // No control is left that cannot work.
     await expect(page.locator('button:visible')).toHaveCount(0);
   });

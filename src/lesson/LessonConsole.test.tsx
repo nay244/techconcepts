@@ -162,7 +162,7 @@ test('the bar says Step 2 of 5 at the line’s end, never the step title there, 
   expect(place()).toBe('Step 2 of 5');
   expect(topBar().querySelector('.tl__count')!.textContent).not.toMatch(/Neighbor Reply/);
   // The bar: "Tracks /" and the track's name; the lesson's name, its number and the OSI layer are not its words any more.
-  expect(within(topBar()).getByRole('link', { name: 'Networking Concepts' })).toHaveAttribute('href', '/networking');
+  expect(within(topBar()).getByRole('link', { name: 'Networking Concepts' })).toHaveAttribute('href', '/tracks#networking');
   expect(within(topBar()).getByRole('link', { name: 'Tracks' })).toHaveAttribute('href', '/tracks');
   expect(topBar()).not.toHaveTextContent(/Lesson 9 of 20|OSI layer/);
   // The words carry the OSI badge; the track column's head carries the lesson's name and its place.
@@ -333,7 +333,7 @@ test('the end row names the next ready lesson, or says the last ready one for no
   expect(within(explanation()).getByText(/last ready one/)).toHaveTextContent(
     'That’s the whole lesson, and the last ready one for now. Lessons 18 to 20 are coming soon.',
   );
-  expect(within(explanation()).getByRole('link', { name: 'Back to the track' })).toHaveAttribute('href', '/networking');
+  expect(within(explanation()).getByRole('link', { name: 'Back to the track' })).toHaveAttribute('href', '/tracks#networking');
 });
 
 test('a saved lesson offers Resume at its furthest step; a finished one says ✓ Done', async () => {
@@ -435,7 +435,7 @@ test('the bar’s first cell is "Tracks / <track>", the lesson’s name heads th
   renderConsole();
   const trk = topBar().querySelector('.top__trk')!;
   expect(within(trk as HTMLElement).getByRole('link', { name: 'Tracks' })).toHaveAttribute('href', '/tracks');
-  expect(within(trk as HTMLElement).getByRole('link', { name: 'Networking Concepts' })).toHaveAttribute('href', '/networking');
+  expect(within(trk as HTMLElement).getByRole('link', { name: 'Networking Concepts' })).toHaveAttribute('href', '/tracks#networking');
   expect(trk.textContent).toMatch(/^Tracks\s*\/\s*Networking Concepts$/);
   expect(screen.queryByRole('banner')).toBeNull();
   expect(within(topBar()).queryByText('See how technology works')).toBeNull();

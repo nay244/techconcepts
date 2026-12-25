@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { collectErrors, hydrated, lessonCard, open, pageOverflow, playButton, replayButton, setSpeed } from './support';
+import { collectErrors, lessonRow, open, pageOverflow, playButton, replayButton, setSpeed } from './support';
 
 /**
  * Router's page checks (design D10, spec §8 and the attack cases in prototypes/d10-cases.md): the ones that need a
@@ -183,16 +183,14 @@ test('with reduced motion no candidate row animates; with motion it pulses (chec
   expect(await animationOf('no-preference')).toBe('tpanel-pulse');
 });
 
-test('the Networking track page lists Router at its stop with no drawing, and no card throws (check 24)', async ({ page }) => {
+test('the Lessons page lists Router as Networking’s eighth lesson, with no drawing of its own (check 24)', async ({ page }) => {
   await page.setViewportSize(DESKTOP);
   const errors = collectErrors(page);
-  await page.goto('/networking');
-  await hydrated(page);
-  const stop = lessonCard(page, 'router');
-  await expect(stop).toHaveCount(1);
-  await expect(stop.locator('svg[role="img"]')).toHaveCount(0);
-  // It is the eighth stop of the route.
-  const stops = page.locator('main .route li.stop');
-  expect(await stops.evaluateAll((els, el) => els.indexOf(el as HTMLElement), await stop.elementHandle())).toBe(7);
+  await page.goto('/tracks');
+  const row = lessonRow(page, 'router');
+  await expect(row).toHaveCount(1);
+  await expect(row.locator('svg[role="img"]')).toHaveCount(0);
+  const rows = page.locator('#networking a.les');
+  expect(await rows.evaluateAll((els, el) => els.indexOf(el as HTMLElement), await row.elementHandle())).toBe(7);
   expect(errors).toEqual([]);
 });

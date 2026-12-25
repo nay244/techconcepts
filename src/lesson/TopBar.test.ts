@@ -14,7 +14,7 @@ function topBarOf(lesson: Lesson, state = initialPlayback()): string {
     createElement(TopBar, {
       lesson,
       trackTitle: 'Networking Concepts',
-      trackUrl: '/networking',
+      trackUrl: '/tracks#networking',
       number: 10,
       total: 20,
       state,
@@ -38,7 +38,7 @@ test('the bar is a div with no landmark, holding "Tracks /", the track’s name 
   expect(doc.querySelector('header')).toBeNull();
   expect([...bar.querySelectorAll('a')].map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
     ['Tracks', '/tracks'],
-    ['Networking Concepts', '/networking'],
+    ['Networking Concepts', '/tracks#networking'],
   ]);
   expect(bar.querySelector('nav[aria-label="This lesson"]')).not.toBeNull();
   expect(html).not.toMatch(/stamp|Checked|logo|theme-toggle|topbar__brand|topbar__segments|Lesson 10 of 20|OSI/);

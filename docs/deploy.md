@@ -39,7 +39,7 @@ You do these once. Nothing here needs a password pasted into any tool; you sign 
 
 ## What to check on the preview
 
-- The `https://` address loads Home, `/tracks`, both track pages (`/how-the-internet-works` and `/networking`), one lesson from each track, `/about`, and a made-up address such as `/nothing-here` shows the 404 page.
+- The `https://` address loads Home, `/tracks` (and `/how-the-internet-works` and `/networking`, which redirect to its two parts), one lesson from each track, `/about`, and a made-up address such as `/nothing-here` shows the 404 page.
 - Each lesson steps through Overview, Watch, Learn and Practice, and Play runs its Watch steps.
 - On a phone-sized screen every page loads and scrolls, and a lesson fits one screen: the scene on top, then the Explain, Steps and Log tabs, with Back, Play and Next at the foot.
 - The browser console shows no errors.
