@@ -617,8 +617,8 @@ export default defineLesson({
             label: 'Online games',
             value: 'Xbox multiplayer has used UDP 3074',
             cite: [
-              cite('microsoft-gdk-udp', 'Preferred local UDP multiplayer port networking APIs', {
-                url: 'https://learn.microsoft.com/en-us/gaming/gdk/docs/features/console/networking/game-mesh/preferred-local-udp-multiplayer-port-networking#:~:text=All%20iterations%20of%20Xbox%20consoles%20have%20allowed%20you%20to%20use%20UDP%203074',
+              cite('microsoft-gdk-udp', 'Preferred UDP multiplayer port', {
+                url: 'https://docs.xbox.com/build/console-features/networking/game-mesh/preferred-local-udp-multiplayer-port-networking#:~:text=Historically%2C%20the%20port%20has%20been%20confined%20to%20UDP%203074',
               }),
               IANA_PORTS,
             ],
