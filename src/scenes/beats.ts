@@ -5,6 +5,6 @@ import type { Unit } from '../content/schema';
  * unit id. This is the one switch: a unit that is not here plays as it always has. It is kept out of the lesson files,
  * whose fact-checks cover every field in them, and it changes no fact.
  */
-const IN_BEATS: ReadonlySet<string> = new Set(['http']);
+const IN_BEATS: ReadonlySet<string> = new Set(['http', 'tcp', 'https', 'tls', 'ssh', 'smtp', 'pop3', 'imap']);
 
 export const playsInBeats = (unit: Unit): boolean => IN_BEATS.has(unit.id);

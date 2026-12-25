@@ -122,8 +122,8 @@ export function LessonConsole({ trackId, trackTitle, lesson, entry, total, next,
   // Each event waits as long as the figure's driver takes to play it.
   const [playing, dispatch] = usePlayback(lesson, (e) => {
     const { duration } = DRIVERS[lesson.figure];
-    const beats = lesson.units.some((u) => playsInBeats(u) && u.steps.some((s) => s.events.includes(e)));
-    return beats ? duration(e, figureData, true) : duration(e, figureData);
+    const step = lesson.units.filter(playsInBeats).flatMap((u) => u.steps).find((s) => s.events.includes(e));
+    return step === undefined ? duration(e, figureData) : duration(e, figureData, step.events);
   });
   const state = changed ? { ...initialPlayback(), speed: playing.speed } : playing;
   const { position, eventIndex } = state;

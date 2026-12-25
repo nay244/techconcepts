@@ -2406,7 +2406,7 @@ test.describe('B20: the phone’s key and leaders, the drawn callouts (cases 20 
               keyDisplay: [...document.querySelectorAll('.demo__key')].map((k) => getComputedStyle(k).display),
             };
           });
-          expect(read.order).toEqual(['Your laptop', '192.168.1.100', 'Wants example.net', 'DNS resolver', 'turns names into numbers', '192.0.2.53', 'The internet', 'routers pass messages along', 'Web server', '203.0.113.80 · port 80']);
+          expect(read.order).toEqual(['Your laptop', '192.168.1.100', 'Wants example.net', 'DNS resolver', 'turns names into IP addresses', '192.0.2.53', 'The internet', 'routers pass messages along', 'Web server', '203.0.113.80 · port 80']);
           expect(read.sizes.length).toBeGreaterThanOrEqual(10);
           for (const [text, size12] of read.sizes) expect(size12, text).toBeGreaterThanOrEqual(12);
           expect(read.calls).toBe(4);

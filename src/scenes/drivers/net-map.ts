@@ -70,6 +70,12 @@ const LOST_REST_MS = 650;
  * (`see`). One that changes nothing the browser has is followed by a short pause (`pause`).
  */
 const BEAT = { read: 1000, take: 650, fade: 250, see: 1100, pause: 400 };
+/** The same for a routine message (`fast`): a handshake's, or a short reply. It rides at its own quicker pace too. */
+const QUICK = { read: 500, take: 350, fade: 200, see: 700, pause: 300 };
+/** What it takes to read a message's sentence: a moment to find it, and then so much a word. No message is quicker than this. */
+const READING = { find: 450, perWord: 240 };
+/** A step takes this long at most: each message gives up the same share of what it has over its reading time. */
+const STEP_MS = 20_000;
 /** How far along its ride a message is when the sender's light goes off. */
 const LET_GO_AT = 0.25;
 /** A broadcast's ring: its size as it sets off, how much it grows, and where it rests, still, under reduced motion. */
@@ -168,18 +174,40 @@ function lengthOf(points: Point[]): number {
 
 const paceOf = (e: MessageEvent) => (e.fast === true ? FAST : SLOW);
 const travelOf = (e: MessageEvent, length: number): number => paceOf(e).ms + paceOf(e).perUnit * length;
-/** A message that goes from one place to another and gets there: the only kind the beats play. Any other plays as it always has. */
-const inBeats = (e: MessageEvent): boolean => e.outcome !== 'dropped' && e.kind !== 'broadcast' && !e.cues?.some((c) => c.cue === 'park');
+/** A message that goes from one place to another, or is lost on the way: the kinds the beats play. Any other plays as it always has. */
+const inBeats = (e: MessageEvent): boolean => e.kind !== 'broadcast' && !e.cues?.some((c) => c.cue === 'park');
 
 function dropAtOf(e: MessageEvent): number {
   if (e.dropAt === undefined) throw new Error(`The dropped message "${e.id}" needs "dropAt".`);
   return e.dropAt;
 }
 
-/** How long the map rests once a message is taken in: longer when the laptop has something new to look at. */
-const restOf = (e: MessageEvent): number => (e.to === 'laptop' || e.cues?.some((c) => c.cue === 'conn' || c.cue === 'page') === true ? BEAT.see : BEAT.pause);
+const beatOf = (e: MessageEvent) => (e.fast === true ? QUICK : BEAT);
+/** How long the map rests once a message is taken in: longer when there is something new to look at. */
+const restOf = (e: MessageEvent): number =>
+  beatOf(e)[e.outcome === 'dropped' || e.to === 'laptop' || e.cues?.some((c) => c.cue === 'conn' || c.cue === 'page') === true ? 'see' : 'pause'];
+/** A message's beats one after another, before its step's pace: a lost one fades where it stops. */
+function beatsTime(e: MessageEvent, data: NetMapData): number {
+  const travel = travelOf(e, lengthOf(routeOf(data, e)));
+  const beat = beatOf(e);
+  if (e.outcome === 'dropped') return beat.read + travel * dropAtOf(e) + LOST_FADE_MS + restOf(e);
+  return beat.read + travel + beat.take + beat.fade + restOf(e);
+}
+const readingTime = (e: MessageEvent): number => READING.find + READING.perWord * e.plain.split(/\s+/).length;
+/**
+ * How long a message plays in beats: long enough to read its sentence; and, in a step whose messages would take more
+ * than `STEP_MS` together, less, by the same share of what each has over its reading time.
+ */
+function beatsDuration(e: MessageEvent, data: NetMapData, step: readonly SceneEvent[]): number {
+  const messages = step.filter((m): m is MessageEvent => m.type === 'message' && inBeats(m));
+  const least = (m: MessageEvent) => readingTime(m);
+  const own = (m: MessageEvent) => Math.max(beatsTime(m, data), least(m));
+  const [all, reading] = [own, least].map((f) => messages.reduce((sum, m) => sum + f(m), 0)) as [number, number];
+  const share = all <= STEP_MS ? 1 : Math.max(0, (STEP_MS - reading) / (all - reading));
+  return least(e) + (own(e) - least(e)) * share;
+}
 
-function duration(event: SceneEvent, data: unknown, beats = false): number {
+function duration(event: SceneEvent, data: unknown, beats?: readonly SceneEvent[]): number {
   // A table event takes the time to be seen (an add, an update or a clear lands at once), and
   // so does a note that drops a packet; every other note lands at once.
   if (event.type === 'table') return event.op === 'replace' || event.op === 'match' || event.op === 'remove' ? TABLE_MS[event.op] : 0;
@@ -188,8 +216,8 @@ function duration(event: SceneEvent, data: unknown, beats = false): number {
     return has('drop') ? DROP_NOTE_MS : has('park') ? PARK_NOTE_MS : has('unpark') ? UNPARK_NOTE_MS : 0;
   }
   const travel = travelOf(event, lengthOf(routeOf(data as NetMapData, event)));
+  if (beats !== undefined && inBeats(event)) return beatsDuration(event, data as NetMapData, beats);
   if (event.outcome === 'dropped') return travel * dropAtOf(event) + LOST_FADE_MS + LOST_REST_MS;
-  if (beats && inBeats(event)) return BEAT.read + travel + BEAT.take + BEAT.fade + restOf(event);
   return travel + paceOf(event).rest;
 }
 
@@ -679,9 +707,13 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
       if (k > LET_GO_AT && event.from !== 'laptop') light(busies.get(event.from), false);
     };
 
-    if (view.beats === true && inBeats(event)) {
-      const ms = (at1x: number): number => at1x / o.speed;
-      const seat = (f: number, k: number): void => {
+    if (view.beats !== undefined && inBeats(event)) {
+      const beat = beatOf(event);
+      // Every part at the message's own pace in its step.
+      const pace = beatsDuration(event, map, view.beats) / beatsTime(event, map);
+      const ms = (at1x: number): number => (at1x * pace) / o.speed;
+      const ride1x = travelOf(event, r.total);
+      const place = (f: number, k: number): void => {
         ride(f, k);
         const [x, y] = onScreen(pointAt(r, f));
         o.onSeat?.(map.O[0] + x, map.O[1] + y);
@@ -690,23 +722,45 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
       };
       // The words beside the message name its carrier's place in the log, so the tiny one under the tag stays off.
       fade(over, 0);
-      seat(0, 0);
-      await wait(ms(BEAT.read), o.signal);
+      place(0, 0);
+      await wait(ms(beat.read), o.signal);
       if (o.signal.aborted) return;
+      if (event.outcome === 'dropped') {
+        const stop = dropAtOf(event);
+        if (o.reducedMotion) await wait(ms(ride1x * stop), o.signal);
+        else await animate(ms(ride1x * stop), (k) => place(stop * easeOut(k), k), o);
+        if (o.signal.aborted) return;
+        place(stop, 1);
+        trail.classList.add('lost');
+        edge.setAttribute('points', trail.getAttribute('points') ?? '');
+        fade(edge, TRAIL_OPACITY);
+        moveTo(drop, flatAt(r, stop));
+        fade(drop, 1);
+        o.onLand?.();
+        await animate(ms(LOST_FADE_MS), (k) => fade(tag, 1 - k), o);
+        if (o.signal.aborted) return;
+        if (o.reducedMotion) await wait(ms(LOST_FADE_MS), o.signal);
+        if (o.signal.aborted) return;
+        paint(landed);
+        await wait(ms(restOf(event)), o.signal);
+        if (o.signal.aborted) return;
+        clear();
+        return;
+      }
       // Under reduced motion it is seen at one end and then at the other, for as long as the ride would take.
-      if (o.reducedMotion) await wait(travel, o.signal);
-      else await animate(travel, (k) => seat(easeInOut(k), k), o);
+      if (o.reducedMotion) await wait(ms(ride1x), o.signal);
+      else await animate(ms(ride1x), (k) => place(easeInOut(k), k), o);
       if (o.signal.aborted) return;
-      seat(1, 1);
+      place(1, 1);
       light(busies.get(event.to), true);
-      await wait(ms(BEAT.take), o.signal);
+      await wait(ms(beat.take), o.signal);
       if (o.signal.aborted) return;
       paint(landed);
       o.onLand?.();
-      await animate(ms(BEAT.fade), (k) => [tag, trail].forEach((el) => fade(el, TRAIL_OPACITY * (1 - k))), o);
+      await animate(ms(beat.fade), (k) => [tag, trail].forEach((el) => fade(el, TRAIL_OPACITY * (1 - k))), o);
       if (o.signal.aborted) return;
       clear();
-      if (o.reducedMotion) await wait(ms(BEAT.fade), o.signal);
+      if (o.reducedMotion) await wait(ms(beat.fade), o.signal);
       await wait(ms(restOf(event)), o.signal);
       return;
     }

@@ -74,7 +74,7 @@ describe('1. five sections in today’s order, and today’s words plus D16’s 
     const texts = key.flatMap((band) => [...band.querySelectorAll('.demo__call')].flatMap((call) => [...call.children].map((el) => squash(el.textContent))));
     expect(texts).toEqual([
       'Your laptop', '192.168.1.100', 'Wants example.net',
-      'DNS resolver', 'turns names into numbers', '192.0.2.53',
+      'DNS resolver', 'turns names into IP addresses', '192.0.2.53',
       'The internet', 'routers pass messages along',
       'Web server', '203.0.113.80 · port 80',
     ]);

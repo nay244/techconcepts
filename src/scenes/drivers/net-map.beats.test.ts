@@ -2,13 +2,14 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { drawNetMap, type NetMapData } from '../../art/scenes/net-map';
 import http from '../../content/lessons/what-is-http';
-import type { Lesson } from '../../content/schema';
+import tcp from '../../content/lessons/what-is-tcp';
+import type { Lesson, MessageEvent } from '../../content/schema';
 import { deriveState } from '../../engine/timeline';
 import { playsInBeats } from '../beats';
 import { sceneViewOf } from '../driver';
 import { netMapDriver } from './net-map';
 
-/** D31: a unit in src/scenes/beats.ts plays one beat at a time. HTTP alone has it. */
+/** D31 and D32: a unit in src/scenes/beats.ts plays one beat at a time. */
 const lessons = Object.values(import.meta.glob<Lesson>(['../../content/lessons/*.ts', '!../../content/lessons/*.test.ts'], { import: 'default', eager: true }));
 const drawn = drawNetMap();
 const data = drawn.data as NetMapData;
@@ -17,13 +18,14 @@ const unit = http.units[0]!;
 beforeEach(() => vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance'] }));
 afterEach(() => vi.useRealTimers());
 
-function playing(step: number, index: number, beats: boolean, reducedMotion = false) {
+function playing(step: number, index: number, beats: boolean, reducedMotion = false, lesson = http) {
+  const unit = lesson.units[0]!;
   document.body.innerHTML = drawn.svg;
   const root = document.querySelector<SVGSVGElement>('svg[data-figure="net-map"]')!;
   const driver = netMapDriver.create(root, data);
   const own = beats ? unit : { ...unit, id: 'other' };
   const event = unit.steps[step - 1]!.events[index]!;
-  const view = sceneViewOf(own, deriveState(http, step, index));
+  const view = sceneViewOf(own, deriveState(lesson, step, index));
   const seats: [number, number][] = [];
   const onLand = vi.fn();
   const over = vi.fn();
@@ -33,24 +35,25 @@ function playing(step: number, index: number, beats: boolean, reducedMotion = fa
   return { root, event, seats, onLand, over, controller, driver, own };
 }
 
-test('only HTTP plays in beats, and only its scene view says so', () => {
-  expect(lessons.filter((l) => l.units.some((u) => playsInBeats(u))).map((l) => l.slug)).toEqual(['what-is-http']);
-  expect(sceneViewOf(unit, deriveState(http, 1, 0)).beats).toBe(true);
+test('the lessons whose words have passed play in beats, and only their scene views say so', () => {
+  expect(lessons.filter((l) => l.units.some((u) => playsInBeats(u))).map((l) => l.slug)).toEqual(['http', 'https', 'imap', 'pop3', 'smtp', 'ssh', 'tcp', 'tls'].map((s) => `what-is-${s}`));
+  expect(sceneViewOf(unit, deriveState(http, 2, 0)).beats).toBe(unit.steps[1]!.events);
   expect(sceneViewOf({ ...unit, id: 'other' }, deriveState(http, 1, 0))).not.toHaveProperty('beats');
 });
 
 test('a message in beats takes its reading, its ride, its landing and a rest; a table event takes what it took', () => {
   const [get, ok] = unit.steps[3]!.events as [never, never];
+  const step = unit.steps[3]!.events;
   const ride = netMapDriver.duration(get, data) - 450;
-  expect(netMapDriver.duration(get, data, true)).toBeCloseTo(1000 + ride + 650 + 250 + 400);
-  expect(netMapDriver.duration(ok, data, true)).toBeCloseTo(1000 + ride + 650 + 250 + 1100);
+  expect(netMapDriver.duration(get, data, step)).toBeCloseTo(1000 + ride + 650 + 250 + 400);
+  expect(netMapDriver.duration(ok, data, step)).toBeCloseTo(1000 + ride + 650 + 250 + 1100);
   const row = unit.steps[3]!.events[2]!;
-  expect(netMapDriver.duration(row, data, true)).toBe(netMapDriver.duration(row, data));
+  expect(netMapDriver.duration(row, data, step)).toBe(netMapDriver.duration(row, data));
 });
 
 test.each([false, true])('it stands at the sender, lands at the receiver, and ends on what show draws (reduced motion %s)', async (rm) => {
   const { root, event, seats, onLand, over, driver, own } = playing(4, 1, true, rm);
-  const total = netMapDriver.duration(event, data, true);
+  const total = netMapDriver.duration(event, data, unit.steps[3]!.events);
   await vi.advanceTimersByTimeAsync(990);
   expect(new Set(seats.map(String)).size).toBe(1);
   expect(root.querySelector('#nm-lapState')!.textContent).toBe('Waiting for the page');
@@ -84,4 +87,52 @@ test('an abort stops it: nothing is reported after', async () => {
   await vi.advanceTimersByTimeAsync(4000);
   expect(seats.length).toBe(n);
   expect(onLand).not.toHaveBeenCalled();
+});
+
+/** What a step's messages take, one after another, as they play in beats. */
+const inBeats = lessons.filter((l) => l.units.some((u) => playsInBeats(u))).flatMap((l) => l.units[0]!.steps.map((step, i) => ({ at: `${l.slug} ${i + 1}`, step, ms: step.events.map((e) => netMapDriver.duration(e, data, step.events)) })));
+
+test('no step passes 21 seconds, and every message stays long enough for its sentence to be read', () => {
+  for (const { at, step, ms } of inBeats) {
+    expect(ms.reduce((a, b) => a + b, 0), at).toBeLessThan(21_000);
+    step.events.forEach((e, i) => {
+      if (e.type === 'message') expect(ms[i], `${at} ${e.id}`).toBeGreaterThanOrEqual(449 + 240 * e.plain.split(/\s+/).length);
+    });
+  }
+});
+
+test('HTTP takes exactly the time the owner approved', () => {
+  const of = (e: MessageEvent, rest: number) => netMapDriver.duration(e, data) - 450 + 1000 + 650 + 250 + rest;
+  for (const step of http.units[0]!.steps)
+    for (const e of step.events) if (e.type === 'message') expect(netMapDriver.duration(e, data, step.events), e.id).toBeCloseTo(of(e, e.to === 'laptop' || e.cues?.some((c) => c.cue === 'conn') ? 1100 : 400));
+});
+
+test('every message of every lesson in beats plays, in its own time, to what show draws', async () => {
+  for (const lesson of lessons.filter((l) => l.units.some((u) => playsInBeats(u)))) {
+    for (const [s, step] of lesson.units[0]!.steps.entries()) {
+      for (const [i, event] of step.events.entries()) {
+        if (event.type !== 'message') continue;
+        // Without its thousands of frames, but for TCP: the beats and the end are the same.
+        const { root, onLand, over, driver, own } = playing(s + 1, i, true, lesson !== tcp, lesson);
+        await vi.advanceTimersByTimeAsync(netMapDriver.duration(event, data, step.events) + 120);
+        expect(over, `${lesson.slug} ${event.id}`).toHaveBeenCalled();
+        expect(onLand, `${lesson.slug} ${event.id}`).toHaveBeenCalledTimes(1);
+        const ended = root.outerHTML;
+        driver.show(sceneViewOf(own, deriveState(lesson, s + 1, i + 1)));
+        expect(root.outerHTML === ended, `${lesson.slug} ${event.id} ends on what show draws`).toBe(true);
+      }
+    }
+  }
+}, 120_000);
+
+test.each([false, true])('a lost message stops short, is marked lost, and never lights the laptop (reduced motion %s)', async (rm) => {
+  const { root, event, seats, onLand } = playing(3, 2, true, rm, tcp);
+  expect((event as MessageEvent).outcome).toBe('dropped');
+  const lost = () => root.querySelector<SVGElement>('#nm-drop')!.style.opacity;
+  await vi.advanceTimersByTimeAsync(900);
+  expect([lost(), onLand.mock.calls.length]).toEqual(['0', 0]);
+  await vi.advanceTimersByTimeAsync(1300);
+  expect([lost(), onLand.mock.calls.length]).toEqual(['1', 1]);
+  expect(seats.at(-1)![0]).toBeGreaterThan(100);
+  expect(root.querySelectorAll('#nm-busy-laptop.on')).toHaveLength(0);
 });

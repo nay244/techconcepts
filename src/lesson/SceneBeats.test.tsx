@@ -3,9 +3,11 @@ import { act, render, renderHook } from '@testing-library/react';
 import { createRef } from 'react';
 import { expect, test, vi } from 'vitest';
 import http from '../content/lessons/what-is-http';
-import type { SceneEvent } from '../content/schema';
+import smtp from '../content/lessons/what-is-smtp';
+import tcp from '../content/lessons/what-is-tcp';
+import type { MessageEvent, SceneEvent } from '../content/schema';
 import { deriveState } from '../engine/timeline';
-import { backOf, fitOf, hasHeight, htmlFor, LANE, SceneBeats, useFit } from './SceneBeats';
+import { backOf, fitOf, hasHeight, htmlFor, LANE, SceneBeats, tagAt, useFit } from './SceneBeats';
 
 /** D31 (prototypes/d31-network-pane.md): the Network pane one beat at a time. */
 const unit = http.units[0]!;
@@ -128,4 +130,59 @@ test('the map is set for the lowest the pane gets in the step, so the table’s 
     expect(result.current).toEqual(last);
   }
   vi.unstubAllGlobals();
+});
+
+/** D32 (prototypes/d32-beats.md): the lessons with three rows in the window, and SMTP's lower map. */
+const THREE_ROWS = { deep: false, three: true };
+const SMTP = { deep: true, three: true };
+
+test('a window of three rows has its height, and a sentence of three lines room over it, down to the owner’s own window', () => {
+  for (const [w, h] of [[650, 252], [650, 201], [650, 171], [602, 195], [602, 151]] as const) {
+    for (const kind of [THREE_ROWS, SMTP]) {
+      const fit = fitOf(w, h, Math.min(h, 171), false, kind);
+      expect(fit.side, `${w}×${h}`).toBe(true);
+      // Two lines of who and whom, then the sentence: 18px a line, or 16 in the lowest panes.
+      const line = fit.band.height < 160 ? 2 * 16 : 3 * 18;
+      expect(fit.band.height - hasHeight(fit), `${w}×${h}`).toBeGreaterThanOrEqual(33 + line);
+      expect(fit.has).toBeGreaterThanOrEqual(224);
+      expect(fit.x + 523 * fit.scale).toBeLessThanOrEqual(w - 9.9);
+    }
+  }
+});
+
+test('SMTP’s map comes down to Sam’s server and its name, inside the pane or over the band', () => {
+  for (const [w, h] of [...SIZES, [650, 171]] as const) {
+    const fit = fitOf(w, h, h, false, SMTP);
+    const foot = fit.y + 300 * fit.scale;
+    expect(foot, `${w}×${h}`).toBeLessThanOrEqual(fit.side ? h : fit.band.top);
+    expect(fit.y - 30 * fit.scale, `${w}×${h}`).toBeGreaterThanOrEqual(10.9);
+  }
+});
+
+test('to and from Sam’s server the words keep left of the message, over the server’s name, and move without a jump', () => {
+  const fit = fitOf(650, 201, 171, false, SMTP);
+  const e = { from: 'out', to: 'in' } as MessageEvent;
+  // Your mail server, the middle routers, and down the cable to Sam's.
+  const way = [[400, 140], [305, 146], [276, 150], [226, 171], [237, 177], [381, 254], [406, 242]] as const;
+  const seats = way.slice(1).flatMap(([x, y], i) => Array.from({ length: 40 }, (_, k) => [way[i]![0] + ((x - way[i]![0]) * k) / 40, way[i]![1] + ((y - way[i]![1]) * k) / 40] as [number, number]));
+  const at = seats.map((s) => tagAt(e, s, [70, 20], fit, 650));
+  at.forEach(([left, top], i) => {
+    expect(left).toBeGreaterThanOrEqual(fit.band.left + fit.band.width + 6);
+    expect(top + 20).toBeLessThanOrEqual(fit.y + 300 * fit.scale - 9);
+    if (i > 0) expect(Math.hypot(left - at[i - 1]![0], top - at[i - 1]![1]), String(seats[i])).toBeLessThan(8);
+  });
+});
+
+test('a lost message says so only once it is lost, and the laptop’s window does not change', () => {
+  const own = tcp.units[0]!;
+  const event = own.steps[2]!.events.find((e) => e.type === 'message' && e.outcome === 'dropped')!;
+  const draw = (taken: boolean) =>
+    render(<SceneBeats unit={own} step={own.steps[2]!} derived={deriveState(tcp, 3, 2)} flight={event} taken={taken} speed={1} fit={fitOf(769, 498)} tag={createRef()} />).container;
+  expect(line(draw(false))).toEqual(['Reply', 'Web server to Laptop', '2 of 3', 'Sends bytes 1461 to 2920.']);
+  expect(line(draw(true))).toEqual(['Lost on the way', 'Web server to Laptop', '2 of 3', 'Sends bytes 1461 to 2920, which are lost on the way.']);
+  expect(draw(true).querySelector('.beats__has')).not.toHaveAttribute('data-new');
+});
+
+test('of SMTP’s two servers, the one a step does not touch steps back', () => {
+  expect([1, 4, 5].map((p) => backOf(smtp.units[0]!, deriveState(smtp, p, 0)))).toEqual(['resolver in', 'in', 'resolver']);
 });

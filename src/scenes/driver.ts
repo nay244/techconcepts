@@ -42,8 +42,8 @@ export interface SceneView {
    * `landed` is still the message.
    */
   landed: MessageEvent | NoteEvent | null;
-  /** The unit plays one beat at a time (src/scenes/beats.ts). Left out where it does not. */
-  beats?: true;
+  /** The unit plays one beat at a time (src/scenes/beats.ts): the step's events, which share its time. Left out where it does not. */
+  beats?: readonly SceneEvent[];
 }
 
 /** The latest message or note of the current step that has been applied, or null (`SceneView.landed`). */
@@ -68,7 +68,7 @@ export function sceneViewOf(unit: Unit, derived: DerivedState): SceneView {
     board: derived.board,
     active: derived.active,
     landed: landedEvent(derived),
-    ...(playsInBeats(unit) ? { beats: true as const } : {}),
+    ...(playsInBeats(unit) ? { beats: derived.events } : {}),
   };
 }
 
@@ -133,7 +133,7 @@ export interface DriverModule {
   /**
    * How long `event` plays, in ms at 1×: the sum of the mockup's waits and
    * tweens for that event, including the gap after it. Playback waits this long
-   * (divided by the speed) before it applies the event. `beats` says its unit plays one beat at a time.
+   * (divided by the speed) before it applies the event. `beats`, the events of its step, says its unit plays one beat at a time.
    */
-  duration(event: SceneEvent, data: unknown, beats?: boolean): number;
+  duration(event: SceneEvent, data: unknown, beats?: readonly SceneEvent[]): number;
 }
