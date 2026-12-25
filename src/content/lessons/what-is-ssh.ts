@@ -431,7 +431,7 @@ export default defineLesson({
           title: 'Key Exchange and Host Key Check',
           sub: 'Make shared keys and check the server',
           narrative:
-            'The two sides now need keys that only they have, and your laptop needs to know it has reached the right server. In the **key exchange**, each side sends the public half of a new key and keeps the other half. Both work out the same **shared secret**, which never crosses the network. The server also signs the exchange with its **host key**, the key a server proves its identity with. Your laptop looks for that key in **known_hosts**, its list of servers it knows. The first time, it asks you to check the key’s fingerprint. If the key later changes, ssh warns you. Then each side sends **NEWKEYS**, and from then on everything is encrypted.',
+            'The two sides now need keys that only they have, and your laptop needs to know it has reached the right server. In the **key exchange**, each side sends the public half of a new key and keeps the other half. Both work out the same **shared secret**, which never crosses the network. The server also signs the exchange with its **host key**, the key a server proves its identity with. Your laptop looks for that key in **known_hosts**, its list of servers it knows. The first time, it asks you to check the key’s fingerprint. If the key later changes, ssh warns you. Then each side sends **NEWKEYS**, and everything after it is encrypted.',
           deep: [
             {
               text: 'The exchange works like Diffie-Hellman (here X25519 combined with a post-quantum method).',
