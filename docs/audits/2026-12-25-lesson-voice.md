@@ -1,6 +1,6 @@
 # The voice of the lessons: an audit
 
-2026-12-25. Audit only: no lesson, track, glossary or test file was changed. Nothing here has been applied.
+2026-12-25. Audit only: no lesson, track, glossary or test file was changed by it. The owner approved the voice and the pilot the same day (direction 2.157); §9 says which rule edits were made.
 
 **Asked for by the owner:** the way lessons are explained "does not feel like it's aimed at the appropriate audience and more like it's worded for a younger audience rather than young adults to adults."
 
@@ -312,7 +312,7 @@ Proposed as a new file, `docs/voice.md`, so that the rule is written once and th
 
 ## 9. The exact rule edits
 
-Proposed, not applied. The three files asked for come first; the others repeat the same rule and would contradict it if left.
+The three files asked for come first; the others repeat the same rule and would contradict it if left. **Applied on 2026-12-25:** `docs/voice.md`, `docs/content-model.md`, `PRODUCT.md`, `README.md`, the comment in `src/content/schema.ts`, and a voice-rewrite section in `docs/briefs/author-lesson.md`. **Not applied:** `.claude/agents/author.md` and `CLAUDE.md`, which wait for the owner's own word (until then the brief carries the rule), and the Learn subtitle, which the owner has not approved. The quotes below are the text as it was at the audit.
 
 ### `docs/content-model.md`, end of the "Backing" part of §3
 
@@ -402,7 +402,7 @@ The first rule needs an exception, or an author will undo the rewrite.
 
 Rests on: `lead-1`, `lead-2`, `fact-files`, `fact-response`, `fact-status`, `why-1`, `why-2`, `why-3`, `why-4`.
 
-**No new source needed.** One wording to watch: "follows the same rules" restates "the same kind of interface" (`what-is-http.ts:626`) in `why-1`. If the checker objects, use the original words. **Optional, and would need a new citation:** naming "404 Not Found", the status code most readers have met. The lesson cites the 4xx family but not 404 itself.
+**No new source needed.** One wording to watch: "follows the same rules" restates "the same kind of interface" (`what-is-http.ts:626`) in `why-1`. If the checker objects, use the original words. **Optional:** naming "404 Not Found", the status code most readers have met. (Corrected after the audit was first committed: the lesson does cite 404, in step 4's Go deeper and in Practice. No Learn statement names it, so the Overview could not trace to one until `fact-status` did.)
 
 ### 10.2 What is HTTP: Watch step 3, TCP Connection
 
