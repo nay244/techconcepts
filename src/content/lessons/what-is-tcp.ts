@@ -4,15 +4,14 @@ import type { Backing, SceneEvent, TableDef } from '../schema';
 import { cite } from '../sources';
 
 /**
- * TCP, lesson 3 of How the Internet Works’ 14. The laptop and the web server shake hands, then the page comes
+ * TCP, lesson 3 of How the Internet Works’ 14. The laptop and the web server set up a connection, then the page comes
  * back in three pieces. The second is lost on the way; the laptop holds the third, says exactly what it is
  * missing, gets the lost piece again, and the connection closes.
  *
- * The words are the approved mockup's (internet-v2.html, from FIGS/protocols.mjs), changed only where a source does
- * not state them. The addresses, the client's port 50422, the times, the 120-byte request and the page's three pieces
+ * The words follow docs/voice.md. The addresses, the client's port 50422, the times, the 120-byte request and the page's three pieces
  * of 4380 bytes are example data (RFC 5737 and RFC 1918 addresses, an ephemeral port, made-up numbers): no source
  * states them, and the scene's events carry them beside the claims they trace to. No message size is shown: no
- * source states one. The analogy (numbered postcards) cites nothing.
+ * source states one.
  */
 
 // ---------------------------------------------------------------- citations
@@ -91,7 +90,7 @@ const msgOf =
 export default defineLesson({
   slug: 'what-is-tcp',
   title: 'TCP',
-  subtitle: 'Delivery you can count on',
+  subtitle: 'Reliable, in-order delivery',
   level: 'beginner',
   certTags: [],
   summary:
@@ -105,7 +104,7 @@ export default defineLesson({
       id: 'tcp',
       name: 'TCP',
       fullName: 'Transmission Control Protocol',
-      purpose: 'Delivery you can count on',
+      purpose: 'Reliable, in-order delivery',
       group: 'core',
       osi: { layers: [4], cite: OSI_L4 },
       backing: { traces: ['fact-defined', 'lead-1'] },
@@ -131,8 +130,8 @@ export default defineLesson({
           traces: ['lead-1', 'fact-network', 'fact-rides', 'term-seq', 'term-ack', 'term-retransmission'],
         },
         description:
-          'It’s like sending a long letter as numbered postcards, with the other side writing back “got everything up to card 12”. If card 13 never comes, you send it again.',
-        backing: { analogy: true },
+          'Without TCP, every app would have to notice lost data and fix the gaps itself. With it, a browser asks for a page and gets all of it, in order, even when the network drops part of it. That reliability costs time. Setting up a connection takes one round trip before any data moves, and when a piece is lost, the data behind it waits until it has been sent again. This is why a network that loses packets is slow even when nothing is lost for good.',
+        backing: { traces: ['why-1', 'fact-handshake', 'fact-hold', 'fact-cost'] },
         facts: [
           {
             label: 'Used for',
@@ -170,9 +169,9 @@ export default defineLesson({
         {
           id: 'three-way-handshake',
           title: 'Three-Way Handshake',
-          sub: 'Hello, hello back, OK',
+          sub: 'Both sides agree to connect',
           narrative:
-            'Before any data moves, both sides make sure they can hear each other. The laptop says hello and gives a starting number. The server says hello back with its own number and confirms it heard. The laptop confirms too. That’s the **three-way handshake**, and after it there’s a **connection**: an agreed, two-way line.',
+            'Before any data moves, the two computers set up a **connection**. The laptop sends a **SYN** with its starting sequence number, the number it will count its bytes from. The server answers with a **SYN-ACK**, which acknowledges the laptop’s number and gives its own. The laptop acknowledges that with an **ACK**. This is the **three-way handshake**. Each side now knows where the other’s numbering starts, so every byte that follows can be numbered and confirmed.',
           deep: [
             {
               text: 'SYN means synchronize: each side picks a random starting sequence number, so stray or forged pieces don’t fit.',
@@ -228,14 +227,15 @@ export default defineLesson({
               src: LAPTOP,
               dst: WEB,
               size: '—',
-              sum: 'Hello. My numbers start here.',
+              sum: 'Asks to connect and gives its starting number.',
               info: 'SYN, seq 0',
-              st: 'Saying hello',
+              st: 'Opening a connection',
             }),
             ...msgOf(
               'term-handshake',
               'fact-handshake',
               'fact-numbers',
+              'term-ack',
               'fact-rides',
               'fact-ports',
               'lead-1',
@@ -250,7 +250,7 @@ export default defineLesson({
               src: WEB,
               dst: LAPTOP,
               size: '—',
-              sum: 'Hello back. I heard you, and mine start here.',
+              sum: 'Accepts, acknowledges that number and gives its own.',
               info: 'SYN-ACK, seq 0, ack 1',
             }),
             ...msgOf(
@@ -272,7 +272,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: WEB,
               size: '—',
-              sum: 'Heard you too. We’re connected.',
+              sum: 'Acknowledges the server’s number. The connection is open.',
               info: 'ACK, ack 1: connection open',
               st: 'Connected',
               known: true,
@@ -280,15 +280,15 @@ export default defineLesson({
             }),
           ],
           backing: {
-            traces: ['term-handshake', 'fact-handshake', 'fact-numbers', 'term-seq', 'lead-1'],
+            traces: ['term-handshake', 'fact-handshake', 'fact-numbers', 'term-seq', 'term-ack', 'lead-1'],
           },
         },
         {
           id: 'sequence-and-acknowledgement',
           title: 'Sequence and Acknowledgement',
-          sub: 'The other side says what arrived',
+          sub: 'The server confirms what arrived',
           narrative:
-            'The laptop sends its request for the page, 120 bytes long. TCP numbers every byte, so these are bytes 1 to 120. The server writes back: “got everything up to 120.” That reply is an **acknowledgement**, an **ACK**, and the byte numbers are **sequence numbers**. Nothing counts as delivered until it’s acknowledged.',
+            'The laptop sends its request for the page, 120 bytes long. TCP numbers every byte, so these are bytes 1 to 120. The server replies with an **acknowledgement**, an **ACK**, which confirms that everything up to byte 120 arrived. The byte numbers are **sequence numbers**. Nothing counts as delivered until it’s acknowledged.',
           deep: [
             {
               text: 'Sequence numbers count bytes, not pieces, and really start from the random number chosen in the handshake; here they start at 1 to stay readable.',
@@ -311,7 +311,7 @@ export default defineLesson({
             },
             {
               label: 'ACK',
-              value: '121: “send byte 121 next”',
+              value: '121: the next byte the server expects',
               backing: { traces: ['term-ack', 'fact-numbers'] },
             },
             {
@@ -344,7 +344,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: WEB,
               size: '—',
-              sum: 'Here are bytes 1 to 120: a request for the page.',
+              sum: 'Sends bytes 1 to 120, a request for the page.',
               info: 'seq 1, 120 bytes (the page request)',
               st: 'Sent the request',
               known: true,
@@ -366,7 +366,7 @@ export default defineLesson({
               src: WEB,
               dst: LAPTOP,
               size: '—',
-              sum: 'Got everything up to byte 120.',
+              sum: 'Confirms that everything up to byte 120 arrived.',
               info: 'ACK 121',
             }),
           ],
@@ -377,9 +377,9 @@ export default defineLesson({
         {
           id: 'packet-loss',
           title: 'Packet Loss',
-          sub: 'Piece 2 never arrives',
+          sub: 'One piece of the page is lost on the way',
           narrative:
-            'The server sends the page back in three pieces of 1460 bytes, called **segments**. Piece 1 arrives. Piece 2 is dropped on the way, perhaps by a busy router. Piece 3 arrives. The laptop can’t pass piece 3 to the browser yet, or the page would have a hole in it, so it holds on to it and waits.',
+            'The server sends the page back in three pieces of 1460 bytes, called **segments**. Piece 1 arrives, but piece 2 is dropped on the way, perhaps by a busy router. Piece 3 arrives. TCP delivers bytes in order, so the laptop holds piece 3 and waits for piece 2 before passing it to the browser.',
           deep: [
             {
               text: 'Routers drop packets when their queues are full. That’s normal, not a fault.',
@@ -435,7 +435,7 @@ export default defineLesson({
               src: WEB,
               dst: LAPTOP,
               size: '—',
-              sum: 'Bytes 1 to 1460, the start of the page.',
+              sum: 'Sends bytes 1 to 1460, the start of the page.',
               info: 'seq 1, 1460 bytes',
               st: 'Receiving the page',
               rows: [{ key: '1', cells: ['1', '1–1460', 'Arrived'] }],
@@ -460,7 +460,7 @@ export default defineLesson({
               src: WEB,
               dst: LAPTOP,
               size: '—',
-              sum: 'Bytes 1461 to 2920. This one is lost on the way.',
+              sum: 'Sends bytes 1461 to 2920, which are lost on the way.',
               info: 'seq 1461, 1460 bytes (lost)',
             }),
             ...msgOf(
@@ -484,7 +484,7 @@ export default defineLesson({
               src: WEB,
               dst: LAPTOP,
               size: '—',
-              sum: 'Bytes 2921 to 4380. It arrives, but there’s a gap before it.',
+              sum: 'Sends bytes 2921 to 4380. They arrive, but there’s a gap before them.',
               info: 'seq 2921, 1460 bytes (out of order)',
               st: 'Piece 2 is missing',
               rows: [
@@ -500,9 +500,9 @@ export default defineLesson({
         {
           id: 'duplicate-ack-and-sack',
           title: 'Duplicate ACK and SACK',
-          sub: '“I’m missing a bit”',
+          sub: 'The laptop reports what is missing',
           narrative:
-            'The laptop tells the server exactly where it stands: “I still need byte 1461, but I have 2921 to 4380.” It’s the same ACK number it sent after piece 1, so it’s a **duplicate ACK**, and the note about what did arrive is a **selective acknowledgement**, a **SACK**. Now the server knows precisely what to send.',
+            'The laptop sends an ACK that still names byte 1461 as the next one it expects, and reports that bytes 2921 to 4380 have arrived. It’s the same ACK number it sent after piece 1, so it’s a **duplicate ACK**. The report of what did arrive is a **selective acknowledgement**, a **SACK**. Now the server knows precisely what to send.',
           deep: [
             {
               text: 'After piece 1 the laptop had already sent ACK 1461.',
@@ -571,7 +571,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: WEB,
               size: '—',
-              sum: 'Still waiting for byte 1461. I already have 2921 to 4380.',
+              sum: 'Repeats that it expects byte 1461 and reports that 2921 to 4380 arrived.',
               info: 'ACK 1461 (duplicate), SACK 2921–4380',
             }),
           ],
@@ -582,9 +582,9 @@ export default defineLesson({
         {
           id: 'retransmission',
           title: 'Retransmission',
-          sub: 'Then the page is whole',
+          sub: 'The lost piece is sent again',
           narrative:
-            'The server sends piece 2 again. This time it arrives, the hole is filled, and the laptop passes all 4380 bytes to the browser, in order. Then it confirms: “got everything up to 4380.” Sending a lost piece again is a **retransmission**. The browser never knew anything went wrong.',
+            'The server sends piece 2 again. This time it arrives and fills the gap, so the laptop can pass pieces 2 and 3 to the browser, in order. Then it acknowledges everything up to byte 4380. Sending a lost piece again is a **retransmission**. The browser still gets the whole page, in order, but later.',
           deep: [
             {
               text: 'Only the missing segment was resent, not the whole page.',
@@ -644,7 +644,7 @@ export default defineLesson({
               src: WEB,
               dst: LAPTOP,
               size: '—',
-              sum: 'Bytes 1461 to 2920, sent again.',
+              sum: 'Sends bytes 1461 to 2920 again.',
               info: 'seq 1461, 1460 bytes (retransmission)',
               rows: [
                 { key: '2', cells: ['2', '1461–2920', 'Arrived (resent)'] },
@@ -669,7 +669,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: WEB,
               size: '—',
-              sum: 'Got everything up to byte 4380.',
+              sum: 'Confirms that everything up to byte 4380 arrived.',
               info: 'ACK 4381',
               st: 'Page complete',
               done: true,
@@ -682,9 +682,9 @@ export default defineLesson({
         {
           id: 'connection-teardown',
           title: 'Connection Teardown',
-          sub: 'Saying goodbye',
+          sub: 'Both sides close the connection',
           narrative:
-            'With the page done, the laptop closes the line politely: “I’m finished.” The server agrees and says it’s finished too, and the laptop confirms. Closing on purpose with **FIN** messages means neither side is left waiting for data that will never come.',
+            'With the page done, the laptop starts closing the connection by sending a **FIN**, which means it has no more data to send. The server acknowledges it and sends a FIN of its own, and the laptop acknowledges that. Closing on purpose this way means neither side is left waiting for data that will never come.',
           deep: [
             {
               text: 'Each direction closes on its own, so a close is often four messages (FIN, ACK, FIN, ACK); here the server combines its ACK and its FIN.',
@@ -739,7 +739,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: WEB,
               size: '—',
-              sum: 'I’m finished.',
+              sum: 'Says it has no more data to send.',
               info: 'FIN',
             }),
             ...msgOf(
@@ -759,7 +759,7 @@ export default defineLesson({
               src: WEB,
               dst: LAPTOP,
               size: '—',
-              sum: 'OK. I’m finished too.',
+              sum: 'Acknowledges that and says it has no more data either.',
               info: 'FIN, ACK',
             }),
             ...msgOf(
@@ -780,7 +780,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: WEB,
               size: '—',
-              sum: 'Goodbye.',
+              sum: 'Acknowledges the server’s FIN. The connection closes.',
               info: 'ACK: connection closed',
               st: 'Closed, page complete',
               done: true,
@@ -796,14 +796,14 @@ export default defineLesson({
         lead: [
           {
             id: 'lead-1',
-            text: 'TCP turned a network that loses things into a line you can count on: every byte numbered, every arrival confirmed, and the one lost piece sent again.',
+            text: 'TCP gives reliable, in-order delivery over a network that can lose data: every byte is numbered, every arrival is confirmed, and a lost piece is sent again.',
             cite: [tcp('2.2'), tcp('3.4')],
           },
         ],
         terms: [
           {
             id: 'term-handshake',
-            idea: 'Hello, hello back, OK',
+            idea: 'Three messages that open a connection',
             name: 'Three-way handshake',
             cite: [tcp('3.5'), tcp('3.4.1')],
           },
@@ -821,7 +821,7 @@ export default defineLesson({
           },
           {
             id: 'term-ack',
-            idea: '“Got everything up to here”',
+            idea: 'Confirms that everything before a given byte arrived',
             name: 'ACK',
             cite: [tcp('4'), tcp('3.4')],
           },
@@ -833,7 +833,7 @@ export default defineLesson({
           },
           {
             id: 'term-sack',
-            idea: '“Here’s what did arrive”',
+            idea: 'Selective acknowledgement: a list of the later data that did arrive',
             name: 'SACK',
             cite: [rfc('rfc-2018', '1', true), rfc('rfc-2018', '3', true)],
           },
@@ -845,7 +845,7 @@ export default defineLesson({
           },
           {
             id: 'term-fin',
-            idea: 'Closing the line on purpose',
+            idea: 'Closing the connection on purpose',
             name: 'FIN',
             cite: [tcp('3.1'), tcp('4'), tcp('3.6')],
           },
@@ -859,7 +859,7 @@ export default defineLesson({
         why: [
           {
             id: 'why-1',
-            text: 'Without TCP, every app would have to notice lost pieces and fix them itself. With it, the browser just asks for a page and gets all of it, in order, even though the network underneath dropped part of it.',
+            text: 'Without TCP, every app would have to notice lost data and fix the gaps itself. With it, a browser asks for a page and gets all of it, in order, even when the network drops part of it.',
             cite: [rfc('rfc-8085', '3.3'), tcp('2.2')],
           },
         ],
@@ -959,14 +959,14 @@ export default defineLesson({
             id: 'fact-handshake',
             label: 'Opens with',
             value:
-              'a three-way handshake (SYN, SYN-ACK, ACK), which sets up a connection, an agreed two-way line; data is handed over only after it, one round trip later',
+              'a three-way handshake (SYN, SYN-ACK, ACK), which sets up a connection, an agreed two-way path for data between two computers; setting it up takes one round trip, before any data moves',
             cite: [tcp('3.5'), tcp('4'), tcp('2.2'), rfc('rfc-7413', '1')],
           },
           {
             id: 'fact-numbers',
             label: 'Starting numbers',
             value:
-              'Each side’s starting number is chosen in the handshake and is hard to guess; the example shows it as 0. The SYN uses that number up, so the first byte of data is number 1, and an ACK names the next byte expected.',
+              'Each side’s starting sequence number, the number it counts its bytes from, is chosen and shared in the handshake and is hard to guess; the example shows it as 0. The SYN uses that number up, so the first byte of data is number 1, and an ACK names the next byte expected.',
             cite: [tcp('3.1'), tcp('3.4'), tcp('3.4.1')],
           },
           {
@@ -1009,14 +1009,14 @@ export default defineLesson({
             id: 'fact-cost',
             label: 'Retransmission',
             value:
-              'costs about one extra round trip, and loss also makes TCP slow down, which is why lossy networks are slow even when nothing is lost for good.',
+              'costs about one extra round trip, and loss also makes TCP slow down, which is why a network that loses packets is slow even when nothing is lost for good.',
             cite: [rfc('rfc-8985', '1.1'), rfc('rfc-2018', '1'), rfc('rfc-5681', '3.2')],
           },
           {
             id: 'fact-close',
             label: 'Closing',
             value:
-              'each direction closes on its own: each side sends a FIN (“no more data from me”) and the other ACKs it, often four messages; a side can send its ACK with its own FIN (FIN-ACK), making three. An RST ends a connection at once.',
+              'each direction closes on its own: each side sends a FIN, which means it has no more data to send, and the other ACKs it, often four messages; a side can send its ACK with its own FIN (FIN-ACK), making three. An RST ends a connection at once.',
             cite: [tcp('3.6.1'), tcp('3.6'), tcp('3.10.7.4'), tcp('3.1'), tcp('3.8')],
           },
           {
@@ -1044,7 +1044,7 @@ export default defineLesson({
             },
             {
               text: 'Nothing. The page just has a gap.',
-              feedback: 'Not quite. TCP never hands over a page with a hole in it. It resends the missing piece.',
+              feedback: 'Not quite. TCP never hands over data with a gap in it. It resends the missing piece.',
               cite: [tcp('2.2'), tcp('3.10.7.4'), tcp('3.8')],
             },
           ],
@@ -1055,18 +1055,18 @@ export default defineLesson({
           prompt: 'What is the three-way handshake for?',
           options: [
             {
-              text: 'Both sides confirm they can hear each other and agree on starting numbers.',
-              feedback: 'Yes. After it, both know the line works both ways.',
+              text: 'It opens the connection, and each side confirms the other’s starting number.',
+              feedback: 'Yes. After it, each side knows where the other’s numbering starts.',
               cite: [tcp('3.4.1'), tcp('3.5')],
             },
             {
               text: 'It encrypts the connection.',
-              feedback: 'Not quite. Encryption is TLS’s job, after the handshake. TCP’s handshake just opens the line.',
+              feedback: 'Not quite. Encryption is TLS’s job, after the handshake. TCP’s handshake only opens the connection.',
               cite: [rfc('rfc-9293', '7'), rfc('rfc-9110', '4.3.3')],
             },
             {
               text: 'It finds the server’s address.',
-              feedback: 'Not quite. That’s DNS, before TCP starts. The handshake checks both sides can hear each other.',
+              feedback: 'Not quite. That’s DNS, before TCP starts. The handshake then opens a connection to that address.',
               cite: [rfc('rfc-1034', '5.2.1', true), rfc('rfc-9110', '4.3.2', true), tcp('3.4.1')],
             },
           ],

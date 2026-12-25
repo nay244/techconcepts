@@ -227,7 +227,7 @@ test('18 and 24: a started row and the key open its step, a finished shared less
     await expect(row).toHaveClass(/is-done/);
     await expect(row).toHaveAttribute('href', `/${track}/what-is-http`);
     // 52: a screen reader hears it, and the check and number are decoration.
-    await expect(row).toHaveAccessibleName('Asking for web pages HTTP Done');
+    await expect(row).toHaveAccessibleName('Requesting web pages HTTP Done');
     await expect(row.locator('.lamp-n')).toHaveAttribute('aria-hidden', 'true');
   }
   await expect(udp).toHaveAccessibleName('Quick, no guarantees UDP Step 3 of 5');

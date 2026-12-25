@@ -155,7 +155,7 @@ test.describe('desktop', () => {
       await d.locator('.demo__parts label', { hasText: 'Learn' }).click();
       await expect(page.locator('#demo-learn')).toBeChecked();
       await expect(d.locator('.demo__pane--watch')).toBeHidden();
-      await expect(d.locator('.demo__pane--learn .demo__lead')).toContainText('In HTTP/1.1, getting a web page is a conversation in plain text.');
+      await expect(d.locator('.demo__pane--learn .demo__lead')).toContainText('The browser requests a page or file from a web server');
       await expect(d.locator('.demo__terms dd')).toContainText(['Client', 'URL', 'IP address']);
       // The same exchange with the line sealed is the next lesson.
       const sealed = d.locator('.demo__sealed');
@@ -164,10 +164,10 @@ test.describe('desktop', () => {
       await expect(sealed.getByRole('link')).toHaveText('Lesson 2: HTTPS');
       await expect(sealed.getByRole('link')).toHaveAttribute('href', '/how-the-internet-works/what-is-https');
       // The sources are the block D5 designed (the cases below, in "H1"); here, that the first is the lesson's first.
-      await expect(d.locator('.demo__src .stamp')).toHaveText('Checked 11 Nov 2026, 20 sources');
+      await expect(d.locator('.demo__src .stamp')).toHaveText('Checked 25 Dec 2026, 21 sources');
       const sources = d.locator('.demo__src a:visible');
-      await expect(sources).toHaveText(['RFC 9114', 'RFC 9110', 'RFC 3986']);
-      await expect(sources.first()).toHaveAttribute('href', 'https://www.rfc-editor.org/rfc/rfc9114.html');
+      await expect(sources).toHaveText(['RFC 9110', 'RFC 9114', 'RFC 3986']);
+      await expect(sources.first()).toHaveAttribute('href', 'https://www.rfc-editor.org/rfc/rfc9110.html');
 
       await d.locator('.demo__pane--learn .demo__next').click();
       await expect(page.locator('#demo-practice')).toBeChecked();
@@ -1155,7 +1155,7 @@ test.describe('phone', { tag: '@phone' }, () => {
 
 test.describe('H1: Home’s Learn part, the lesson’s stamp and sources, and the page on the laptop', () => {
   const HTTP_PATH = '/how-the-internet-works/what-is-http';
-  const STAMP = 'Checked 11 Nov 2026, 20 sources';
+  const STAMP = 'Checked 25 Dec 2026, 21 sources';
   const sizes = [
     { width: 375, height: 812 },
     { width: 1440, height: 900 },
@@ -1192,18 +1192,18 @@ test.describe('H1: Home’s Learn part, the lesson’s stamp and sources, and th
     }
   }
 
-  /** Case 15: closed, three links; open, twenty; closed again, the block is as tall as it was. */
+  /** Case 15: closed, three links; open, twenty-one; closed again, the block is as tall as it was. */
   async function openAndClose(page: Page): Promise<void> {
     const links = src(page).locator('a:visible');
     await expect(links).toHaveCount(3);
-    await expect(summary(page)).toHaveText('Show the other 17', { useInnerText: true });
+    await expect(summary(page)).toHaveText('Show the other 18', { useInnerText: true });
     const first = await heightOf(src(page));
     await summary(page).click();
-    await expect(links).toHaveCount(20);
-    await expect(summary(page)).toHaveText('Hide the other 17', { useInnerText: true });
+    await expect(links).toHaveCount(21);
+    await expect(summary(page)).toHaveText('Hide the other 18', { useInnerText: true });
     await summary(page).click();
     await expect(links).toHaveCount(3);
-    await expect(summary(page)).toHaveText('Show the other 17', { useInnerText: true });
+    await expect(summary(page)).toHaveText('Show the other 18', { useInnerText: true });
     expect(await heightOf(src(page))).toBe(first);
   }
 
@@ -1214,21 +1214,21 @@ test.describe('H1: Home’s Learn part, the lesson’s stamp and sources, and th
       return { text: el.textContent?.replace(/\s+/g, ' ').trim() ?? '', tag: el.tagName, folded: el.closest('.demo__more > ol, .demo__more > ul') !== null };
     });
     await page.locator('.demo__sealed a').focus();
-    for (const name of ['RFC 9114', 'RFC 9110', 'RFC 3986']) {
+    for (const name of ['RFC 9110', 'RFC 9114', 'RFC 3986']) {
       await page.keyboard.press('Tab');
       expect((await where()).text).toBe(name);
     }
     await page.keyboard.press('Tab');
     expect(await where()).toMatchObject({ tag: 'SUMMARY', folded: false });
     await page.keyboard.press('Enter');
-    await expect(summary(page)).toHaveText('Hide the other 17', { useInnerText: true });
+    await expect(summary(page)).toHaveText('Hide the other 18', { useInnerText: true });
     await page.keyboard.press('Tab');
     expect(await where()).toMatchObject({ tag: 'A', text: 'RFC 791', folded: true });
     expect((await page.evaluate(() => document.activeElement!.getAttribute('title')))!.length).toBeGreaterThan(5);
     await page.keyboard.press('Shift+Tab');
     expect((await where()).tag).toBe('SUMMARY');
     await page.keyboard.press('Space');
-    await expect(summary(page)).toHaveText('Show the other 17', { useInnerText: true });
+    await expect(summary(page)).toHaveText('Show the other 18', { useInnerText: true });
     await page.keyboard.press('Tab');
     expect((await where()).folded).toBe(false);
   }
@@ -1244,7 +1244,7 @@ test.describe('H1: Home’s Learn part, the lesson’s stamp and sources, and th
     expect(await wide()).toBe(0);
     expect(await clipped()).toBe(0);
     await summary(page).click();
-    await expect(summary(page)).toHaveText('Hide the other 17', { useInnerText: true });
+    await expect(summary(page)).toHaveText('Hide the other 18', { useInnerText: true });
     expect(await wide()).toBe(0);
     expect(await clipped()).toBe(0);
   }
@@ -1254,14 +1254,14 @@ test.describe('H1: Home’s Learn part, the lesson’s stamp and sources, and th
       test.describe(`${size.width}x${size.height}, ${colorScheme}, scripts on`, () => {
         test.use({ viewport: size, colorScheme, isMobile: false, hasTouch: false });
 
-        test('the block is the lesson’s stamp, then its sources: 20 in all, 3 shown, the rest behind one control', async ({ page }) => {
+        test('the block is the lesson’s stamp, then its sources: 21 in all, 3 shown, the rest behind one control', async ({ page }) => {
           await learn(page);
           const stamp = src(page).locator('.stamp');
           await expect(stamp).toHaveText(STAMP);
           expect(await stamp.evaluate((el) => el.tagName)).toBe('SPAN');
-          await expect(src(page).locator('a')).toHaveCount(20);
+          await expect(src(page).locator('a')).toHaveCount(21);
           await expect(src(page)).not.toContainText('Sources:');
-          expect(squash(await src(page).innerText())).toBe(`${STAMP} 1 RFC 9114 2 RFC 9110 3 RFC 3986 Show the other 17`);
+          expect(squash(await src(page).innerText())).toBe(`${STAMP} 1 RFC 9110 2 RFC 9114 3 RFC 3986 Show the other 18`);
         });
 
         test('it opens in place and closes to the height it had', async ({ page }) => {
@@ -1269,14 +1269,14 @@ test.describe('H1: Home’s Learn part, the lesson’s stamp and sources, and th
           await openAndClose(page);
         });
 
-        test('open, the numbers run 1 to 20 and the lists say what they are', async ({ page }) => {
+        test('open, the numbers run 1 to 21 and the lists say what they are', async ({ page }) => {
           await learn(page);
           await summary(page).click();
           const nums = await src(page).locator('.demo__num').allTextContents();
-          expect(nums).toEqual(Array.from({ length: 20 }, (_, i) => String(i + 1)));
+          expect(nums).toEqual(Array.from({ length: 21 }, (_, i) => String(i + 1)));
           const lists = src(page).locator('ol.demo__list');
           await expect(lists.nth(0)).toHaveAttribute('aria-label', 'Sources');
-          await expect(lists.nth(1)).toHaveAttribute('aria-label', 'Sources 4 to 20');
+          await expect(lists.nth(1)).toHaveAttribute('aria-label', 'Sources 4 to 21');
           await expect(lists.nth(1)).toHaveAttribute('start', '4');
         });
 
@@ -1286,7 +1286,7 @@ test.describe('H1: Home’s Learn part, the lesson’s stamp and sources, and th
           const links = src(page).locator('a');
           const hrefs = await links.evaluateAll((a) => a.map((el) => (el as HTMLAnchorElement).href));
           expect(hrefs).toEqual(foot.hrefs);
-          expect(hrefs).toHaveLength(20);
+          expect(hrefs).toHaveLength(21);
           expect(await links.evaluateAll((a) => a.map((el) => el.getAttribute('title')))).toEqual(foot.labels);
           expect(await links.last().getAttribute('title')).toMatch(/^RFC 6335: /);
           expect(await links.evaluateAll((a) => a.filter((el) => el.hasAttribute('target')).length)).toBe(0);
@@ -1317,7 +1317,7 @@ test.describe('H1: Home’s Learn part, the lesson’s stamp and sources, and th
           expect(await heightOf(summary(page)), `the control, ${state}`).toBeGreaterThanOrEqual(44);
           if (phone) {
             const heights = await src(page).locator('a:visible').evaluateAll((a) => a.map((el) => el.getBoundingClientRect().height));
-            expect(heights.length).toBe(state === 'open' ? 20 : 3);
+            expect(heights.length).toBe(state === 'open' ? 21 : 3);
             for (const h of heights) expect(h).toBeGreaterThanOrEqual(44);
           }
         }
@@ -1364,7 +1364,7 @@ test.describe('H1: Home’s Learn part, the lesson’s stamp and sources, and th
     const d = demo(page);
     await expect(d.locator('.demo__say:visible')).toContainText('You type http://example.net and press Enter');
     await d.locator('.demo__parts label', { hasText: 'Learn' }).click();
-    await expect(d.locator('.demo__pane--learn .demo__lead')).toContainText('In HTTP/1.1, getting a web page is a conversation in plain text.');
+    await expect(d.locator('.demo__pane--learn .demo__lead')).toContainText('The browser requests a page or file from a web server');
     expect(await page.locator('main .demo').textContent()).not.toContain('HyperText');
     await page.goto(HTTP_PATH);
     await expect(page.locator('body')).toContainText('Hypertext Transfer Protocol');

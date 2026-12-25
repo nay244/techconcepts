@@ -539,7 +539,7 @@ test('12, 13: no stamp on the lesson at any place; Learn still ends with "Source
 
 test('14: Home’s demo still shows the stamp', async ({ page }) => {
   await open(page, '/');
-  await expect(page.locator('.demo__src .stamp')).toHaveText('Checked 11 Nov 2026, 20 sources');
+  await expect(page.locator('.demo__src .stamp')).toHaveText('Checked 25 Dec 2026, 21 sources');
 });
 
 // ---------------------------------------------------------------- the guide (cases 32 to 40)

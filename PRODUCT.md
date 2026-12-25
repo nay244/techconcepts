@@ -10,13 +10,13 @@ web
 
 ## Users
 
-**Primary: a beginner** (the owner, 2026-11-15). Someone new to IT who wants to understand how a piece of technology works: what happens when a page loads, what a router does, why a firewall drops a message. They arrive with no account, on a phone or a desktop, and take one short lesson at a time, untimed.
+**Primary: an adult beginner** (the owner, 2026-11-15 and 2026-12-25). A young adult or adult new to IT who wants to understand how a piece of technology works: what happens when a page loads, what a router does, why a firewall drops a message. They arrive with no account, on a phone or a desktop, and take one short lesson at a time, untimed.
 
 **Also served: certification candidates** (CompTIA A+, Network+, Security+, CySA+), who include the owner studying for their own exams. Each lesson carries exam tags, and exam-level detail sits in Go deeper, closed by default. When the two audiences pull apart, the beginner wins.
 
 ## Product Purpose
 
-TechConcepts is a set of short visual lessons on how technology works, starting with networking. A lesson runs Overview, Watch, Learn, Practice: the reader watches a small scene play, reads what happened in plain words and then by name, and tries a few questions.
+TechConcepts is a set of short visual lessons on how technology works, starting with networking. A lesson runs Overview, Watch, Learn, Practice: the reader watches a small scene play, reads what happened and why, with each term defined where it first appears, and tries a few questions.
 
 Success is a reader who can say truthfully what happened and why, and who was told nothing false on the way. A wrong lesson is worse than a missing one. The launch bar is the owner's: all three tracks complete, every lesson verified, phone layouts done.
 
@@ -42,7 +42,7 @@ When the two conflict, accuracy wins: a scene shows only what a cited Learn stat
 
 - **Lesson shape:** Overview, Watch (a few steps, each playing events on one figure), Learn, Practice. Practice is never scored or saved. Lessons are untimed.
 - **Content rules:** every fact cites a registered primary source; every Watch part traces to a cited Learn statement; the build fails on a breach. Per-track limits cap steps, facts, questions and word counts.
-- **Voice in lessons:** second person, warm, beginner first. The everyday idea, then the precise term. One new idea per step.
+- **Voice in lessons:** second person, direct, written for an adult new to IT. The real term, defined where it first appears; the mechanism, explained directly. One new idea per step. `docs/voice.md` is the guide.
 - **Not a game:** no gamified words or mechanics. Not a study planner.
 - **Stack:** Astro static site with React islands, deployed to Cloudflare Workers static assets. Figures are drawn at build time as inline SVG; nothing is drawn at runtime.
 - **Page weight:** a page's HTML stays at or under 250 KB gzipped, and the JavaScript a lesson page loads at or under 200 KB gzipped. The build fails on a breach.
@@ -69,7 +69,7 @@ There are no testimonials, user numbers, customers, press, pricing or endorsemen
 ## Product Principles
 
 1. **Accuracy outranks everything.** Speed, lesson count and polish all give way to it.
-2. **Beginner first.** Plain words before the term; depth is offered, never required.
+2. **Beginner first, adult always.** No background assumed; intelligence and patience assumed. Every term is defined on first use; depth is offered, never required.
 3. **Watch, then read.** The scene carries the idea; the words name what the reader just saw.
 4. **Nothing asked of the reader.** No account, no cost, no tracking that follows them, nothing that fails when storage does.
 5. **Phone and desktop alike.** Neither is the afterthought.

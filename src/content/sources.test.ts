@@ -323,6 +323,8 @@ describe('the OSI Model lesson’s sources', () => {
       'rfc-7239', 'microsoft-what-is-proxy', 'microsoft-windows-proxy', 'microsoft-app-gateway-tls', 'paloalto-proxy-server', 'cloudflare-how-works', 'cloudflare-http-headers', 'cloudflare-gateway-proxy', 'cloudflare-tls-decryption', 'google-swp-overview', 'google-swp-tls', 'google-https-lb', 'google-cdn-overview',
       // Job 16: the new lesson VPN.
       'rfc-4301', 'rfc-4303', 'rfc-7296', 'rfc-3948', 'cisco-what-is-vpn', 'cisco-wifi-security', 'paloalto-what-is-vpn', 'paloalto-vpn-tunnel', 'paloalto-ipsec', 'microsoft-windows-vpn', 'microsoft-azure-vpn-p2s', 'google-cloud-vpn',
+      // The voice rewrite of What is HTTP.
+      'rfc-9205',
     ]);
     expect(SOURCES['microsoft-osi']!.publisher).not.toBe(SOURCES['cisco-ipip-decap']!.publisher);
   });
