@@ -113,7 +113,7 @@ test('each protocol keeps its name, full name, purpose and group, and a badge wi
     ['IP', 'Internet Protocol', 'Addresses and routes', 'core'],
     ['DNS', 'Domain Name System', 'Names into IP addresses', 'app'],
     ['DHCP', 'Dynamic Host Configuration Protocol', 'Getting an address', 'app'],
-    ['ICMP', 'Internet Control Message Protocol', 'Network check-ups', 'core'],
+    ['ICMP', 'Internet Control Message Protocol', 'Network tests and errors', 'core'],
     ['SMTP', 'Simple Mail Transfer Protocol', 'Sending email', 'app'],
     ['POP3', 'Post Office Protocol, version 3', 'Downloading email', 'app'],
     ['IMAP', 'Internet Message Access Protocol', 'Email kept in sync', 'app'],
@@ -268,7 +268,7 @@ test('a step with no messages says what the laptop is doing, and why the log is 
     ['http', 'Client Request', 'Preparing a request', 'Nothing on the network yet. The browser is still getting ready.'],
     ['https', 'Client Request', 'Preparing a secure request', 'Nothing on the network yet. The browser is still getting ready.'],
     ['ip', 'Routing Decision', 'Not local: send to the router', 'Nothing on the network yet. The laptop is working out where to send the packet.'],
-    ['dhcp', 'Client Initialization', 'On the Wi-Fi, can’t talk yet', 'Nothing on the network yet. The laptop has no address to send from.'],
+    ['dhcp', 'Client Initialization', 'On the Wi-Fi, no address yet', 'Nothing on the network yet. The laptop has no address to send from.'],
   ]);
   // Only those steps set a status of their own; every other status comes with a message.
   expect(internet.units.flatMap((u) => u.steps.filter((s) => s.status !== undefined || s.idle !== undefined)).length).toBe(quiet.length);
@@ -566,7 +566,7 @@ test('each table takes the mockup’s words: its title, who keeps it, its column
     [
       'readable',
       'What someone watching can read',
-      'FTP has no seal',
+      'FTP encrypts nothing',
       'message',
       [['Message', false], ['They can read', true]],
       'Nothing yet. Nothing has been sent.',
@@ -652,7 +652,7 @@ test('the log is the packet log of internet-v2.html, with its widths, and the pa
     ['Your message goes to your mail server, then Sam’s', { laptop: 'Sending to sam@example.org', url: 'Mail' }],
     ['Your mail app downloads the mailbox to your laptop', { laptop: 'Checking mail', url: 'Mail' }],
     ['Your mail stays on the server, in sync', { laptop: 'Checking mail', url: 'Mail' }],
-    ['One line for commands, another for the file', { laptop: 'Uploading report.pdf', url: 'Files' }],
+    ['One connection for commands, another for the file', { laptop: 'Uploading report.pdf', url: 'Files' }],
     ['Running a command on another computer over SSH', { laptop: 'Opening a terminal', url: 'Terminal' }],
     ['The TLS handshake, step by step', { laptop: 'Ready to start TLS', url: 'techconcepts.app' }],
   ]);
