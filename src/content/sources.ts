@@ -3500,6 +3500,16 @@ export const SOURCES: SourceRegistry = defineSources([
     publisher: 'Red Hat',
     url: 'https://www.redhat.com/en/blog/osi-model-bean-dip',
   },
+  // The offline, online and disconnected mail models: what POP3 and IMAP each do with your mail.
+  {
+    id: 'rfc-1733',
+    kind: 'rfc',
+    short: 'RFC 1733',
+    title: 'Distributed Electronic Mail Models in IMAP4',
+    publisher: 'IETF',
+    url: 'https://www.rfc-editor.org/rfc/rfc1733.html',
+    anchor: 'https://www.rfc-editor.org/rfc/rfc1733.html#section-{n}',
+  },
   {
     id: 'aws-osi-model',
     kind: 'vendor',
