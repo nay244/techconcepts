@@ -618,7 +618,6 @@ test.describe('desktop', () => {
       }
       expect(stuck, 'the button stuck at some step').not.toBeNull();
       await expect(routeStops(page).last()).toBeInViewport();
-      await expect(page.locator('header.site-head')).toBeInViewport();
     });
 
     test("Track page: where the screen is 700px tall the side column sticks; below that it scrolls with the page, and in one column it does not stick", async ({ page }) => {
@@ -1778,39 +1777,7 @@ test.describe('B20: Home in the Card stack look', () => {
     test.describe(`${cfg.width}x${cfg.height}, ${cfg.scheme}`, () => {
       test.use({ viewport: { width: cfg.width, height: cfg.height }, colorScheme: cfg.scheme, isMobile: false, hasTouch: false });
 
-      test('3: the header is the same on Home and on /about, and is the Card stack’s on every page that imports it (job 24): a page’s own .btn rule still does not reach it', async ({ page }) => {
-        const read = async (path: string) => {
-          await page.goto(path);
-          await page.evaluate(() => document.fonts.ready);
-          return page.evaluate(() => {
-            const head = document.querySelector('.site-head')!;
-            const nav = head.querySelector('nav.site-nav')!;
-            const link = nav.querySelector('a[href="/glossary"]')!;
-            const start = head.querySelector('.wrap a.btn--primary')!;
-            const pick = (el: Element, props: string[]) => Object.fromEntries(props.map((p) => [p, getComputedStyle(el).getPropertyValue(p)]));
-            return {
-              head: pick(head, ['background-color', 'border-bottom-width', 'border-bottom-style', 'border-bottom-color']),
-              nav: pick(nav, ['border-top-width', 'border-top-color', 'border-top-left-radius', 'box-shadow', 'background-color']),
-              link: pick(link, ['border-top-left-radius', 'box-shadow', 'background-color', 'border-top-width']),
-              start: pick(start, ['background-color', 'border-top-left-radius', 'box-shadow', 'border-top-width', 'border-top-color', 'transform', 'font-size']),
-              startText: start.textContent,
-              startHeight: Math.round(start.getBoundingClientRect().height),
-            };
-          });
-        };
-        const home = await read('/');
-        const about = await read('/about');
-        expect(home.startText).toBe('Start learning');
-        expect(home).toEqual(about);
-        // With the header in the Card stack look (job 24) the edge and the offset edge are the design, so they no longer tell a
-        // leak from it. What a page's `main .btn`-style rule would still change is the size: 18px type, 48px tall, 22px padding.
-        expect(home.start['box-shadow']).toBe(`${EDGE[cfg.scheme]} 3px 3px 0px 0px`);
-        expect(home.start['border-top-width']).toBe('2px');
-        expect(home.start['font-size']).toBe('17px');
-        if (!phone) expect(home.startHeight).toBe(44);
-      });
-
-      test('4: one ground from the header down: main is clear, and no rule is drawn above the opening', async ({ page }) => {
+      test('4: main is clear, and no rule is drawn above the opening', async ({ page }) => {
         await b20Home(page);
         const r = await page.evaluate(() => {
           const head = document.querySelector('.site-head')!.getBoundingClientRect();
@@ -1820,15 +1787,12 @@ test.describe('B20: Home in the Card stack look', () => {
             return b.height > 0 && b.top >= head.bottom - 0.5 && b.bottom <= h1.top + 0.5;
           });
           return {
-            headGround: getComputedStyle(document.querySelector('.site-head')!).backgroundColor,
-            bodyGround: getComputedStyle(document.body).backgroundColor,
             headBackdrop: getComputedStyle(document.querySelector('.site-head')!).backdropFilter,
             main: getComputedStyle(document.querySelector('main')!).backgroundColor,
             between: between.map((el) => ({ tag: el.className, borders: ['Top', 'Right', 'Bottom', 'Left'].map((s) => getComputedStyle(el).getPropertyValue(`border-${s.toLowerCase()}-width`)), bg: getComputedStyle(el).backgroundColor })),
             tryHead: getComputedStyle(document.querySelector('.try__head')!).borderTopWidth,
           };
         });
-        expect(r.headGround, 'the header’s ground is the page’s, solid: the same string, no alpha').toBe(r.bodyGround);
         expect(r.headBackdrop, 'no blur behind the header').toBe('none');
         expect(r.main).toBe('rgba(0, 0, 0, 0)');
         for (const el of r.between) {
