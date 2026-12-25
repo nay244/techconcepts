@@ -259,12 +259,4 @@ const currentOf = (l: (typeof links)[number]) => (current !== l.key ? undefined 
       margin-right: -6px;
     }
   }
-  /* 0s, not global.css's 0.01ms: a transition of 0.01ms still paints its old value for one frame (job 28). */
-  @media (prefers-reduced-motion: reduce) {
-    .site-head *,
-    .site-head *::before,
-    .site-head *::after {
-      transition-duration: 0s !important;
-    }
-  }
 </style>
