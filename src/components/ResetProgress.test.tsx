@@ -47,6 +47,7 @@ describe('asking', () => {
     started();
     mount();
     await press('Reset progress');
+    expect(group()).toHaveFocus();
     await userEvent.tab();
     expect(button('Reset')).toHaveFocus();
     await userEvent.tab();
