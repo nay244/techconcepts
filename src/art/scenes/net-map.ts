@@ -8,6 +8,7 @@
 // the parts. Its ids carry an `nm-` prefix, so they stay unique on the page.
 import type { DrawnFigure } from './types';
 import { k, G, S, L, D, n1, tubePieces, tubeSvg } from '../common.ts';
+import { scopeIds } from '../ids';
 import { NAME_SERVER_SITES, NET_MAP_BASE_PLACES, NET_MAP_LAPTOP_ADDR, NET_MAP_LAYERS, NET_MAP_LINKS, NET_MAP_LISTENER_ADDR, NET_MAP_PHONE_ADDR, NET_MAP_TAG_MAX } from './net-map-layers';
 import './net-map.css';
 
@@ -649,4 +650,13 @@ export function drawNetMap(only?: readonly string[]): DrawnFigure {
   const { svg, layers } = mapSvg(only);
   const data: NetMapData = { ...camera(), routes: routesOf(layers), tops: tops(), bays: bays() };
   return { svg, data };
+}
+
+/**
+ * The laptop alone, its page drawn and its screen lit, for a page to end on (Home, About): the map's own laptop, with
+ * `techconcepts.app` in its address bar. `tag` scopes its ids, so copies on one page stay apart.
+ */
+export function laptopWithPage(tag: string): string {
+  const parts = scopeIds(laptop(ID, 'techconcepts.app'), tag).replace('class="nm-glow"', 'class="nm-glow on"');
+  return `<svg class="lm-svg nm" viewBox="-62 70 90 96" aria-hidden="true">${parts}</svg>`;
 }

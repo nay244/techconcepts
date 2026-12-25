@@ -1,4 +1,7 @@
 ---
+import '../../styles/global.css';
+import '../../art/lumen.css';
+import '../../components/site.css';
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { lessonFigure } from '../../lib/figures';
 import { drawFigure } from '../../art/scenes';
@@ -45,7 +48,7 @@ const nextFigure = next === null ? null : lessonFigure(next);
 // The site's header stands on top and the page has no footer (one screen); the console marks its own <main id="main">.
 ---
 
-<BaseLayout title={lesson.title} description={lesson.summary} current="tracks" main={false} footer={false} canonical={entry.canonical}>
+<BaseLayout tokens title={lesson.title} description={lesson.summary} current="tracks" main={false} footer={false} canonical={entry.canonical}>
   <LessonConsole
     client:load
     trackId={track.id}

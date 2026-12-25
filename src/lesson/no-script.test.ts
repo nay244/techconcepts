@@ -46,11 +46,10 @@ test.each(['dhcp', 'what-is-http', 'osi-model'])('without JavaScript, %s says it
   const isHidden = (el: Element): boolean => el.closest(hidden) !== null;
 
   // The controls that cannot work: the theme button, the view switch, the playback controls, the timeline's buttons, the
-  // bar's lessons button, the sheet with its Close, the key line. Every button on the page is under one of them, but the
-  // header's menu button under 960px, which does nothing without JavaScript on every page (E6).
+  // bar's lessons button, the sheet with its Close, the key line. Every button on the page is under one of them.
   for (const selector of ['.theme-toggle', '.stage__views', '.console__controls', '.timeline__nav', '.top__lessons', '.sheet', '.keys'])
     expect(hidden).toContain(selector);
-  const buttons = [...doc.querySelectorAll('body button:not(.site-head .menu-btn)')];
+  const buttons = [...doc.querySelectorAll('body button')];
   expect(buttons.length).toBeGreaterThan(5);
   for (const button of buttons) expect(isHidden(button), button.outerHTML.slice(0, 120)).toBe(true);
   expect(isHidden(doc.querySelector('.theme-toggle')!)).toBe(true);
@@ -111,6 +110,6 @@ test.each(['dhcp', 'what-is-http'])('%s: one main, one #main after the bar and t
   expect(doc.querySelectorAll('h1')).toHaveLength(2);
   // Both homes of the lesson's name are in the markup; the width's CSS shows one of them (E3).
   expect([...doc.querySelectorAll('h1')].map((h) => h.textContent)).toEqual([...doc.querySelectorAll('h1')].map(() => getLesson(slug)!.title));
-  expect(doc.querySelector('.site-head a[aria-current="true"]')!.textContent).toBe('Tracks');
+  expect(doc.querySelector('.site-head a[aria-current="true"]')!.textContent).toBe('Lessons');
   expect(doc.querySelectorAll('.site-head a.btn--primary')).toHaveLength(0);
 });

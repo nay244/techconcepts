@@ -1,6 +1,5 @@
 ---
-import '../styles/global.css';
-import '../art/lumen.css';
+import type { ComponentProps } from 'astro/types';
 import LumenDefs from '../components/LumenDefs.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -24,7 +23,7 @@ interface Props {
    */
   main?: boolean;
   /** Which header link is the current section (marked aria-current="page"). */
-  current?: 'tracks' | 'glossary' | 'how' | 'about';
+  current?: 'tracks' | 'glossary' | 'about';
   /**
    * The path of the one address search engines should index for this page, when it is served at more than one: a lesson
    * several tracks list is at a URL in each, and names the first listing track's. Left out, the page's own path.
@@ -36,12 +35,19 @@ interface Props {
    * footer.
    */
   footer?: boolean;
+  /** The chapter light the footer stands in (SiteFooter), on a page of system.css. */
+  footerLight?: ComponentProps<typeof SiteFooter>['light'];
+  /**
+   * Whether to write the Patch tokens (tokens.ts) into the head, for a page that loads global.css. A page imports its own
+   * stylesheet, global.css or system.css; the layout imports none.
+   */
+  tokens?: boolean;
 }
 
 const SITE_NAME = 'TechConcepts';
 const DEFAULT_IMAGE = '/og-default.png';
 const DEFAULT_IMAGE_ALT = 'TechConcepts. See how technology really works. A home router with its lid lifted, one message lit on the board inside.';
-const { title, description, image = DEFAULT_IMAGE, imageAlt, chrome = true, main = true, current, canonical, footer = true } = Astro.props;
+const { title, description, image = DEFAULT_IMAGE, imageAlt, chrome = true, main = true, current, canonical, footer = true, footerLight, tokens = false } = Astro.props;
 
 // Home passes the bare site name; every other page is "<page> · TechConcepts".
 const fullTitle = title === SITE_NAME ? SITE_NAME : `${title} · ${SITE_NAME}`;
@@ -64,7 +70,7 @@ const bootScript = `${themeBootScript}\ndocument.documentElement.classList.add("
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {/* Before anything paints: the theme boot script, then the tokens it selects between. */}
     <script is:inline set:html={bootScript} />
-    <style is:inline set:html={tokensToCss()} />
+    {tokens && <style is:inline set:html={tokensToCss()} />}
     {
       /* Without JavaScript nothing can switch the theme or play a lesson, so those controls are hidden: the
          header's theme toggle (the console's too); and in the lesson console the view switch, the phone's tabs, the playback
@@ -90,7 +96,7 @@ const bootScript = `${themeBootScript}\ndocument.documentElement.classList.add("
   </head>
   <body>
     <LumenDefs />
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">Skip to the page</a>
     {
       chrome ? (
         <>
@@ -102,7 +108,7 @@ const bootScript = `${themeBootScript}\ndocument.documentElement.classList.add("
           ) : (
             <slot />
           )}
-          {footer && <SiteFooter />}
+          {footer && <SiteFooter light={footerLight} />}
         </>
       ) : (
         <slot />

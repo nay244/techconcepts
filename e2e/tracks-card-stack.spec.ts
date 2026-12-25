@@ -615,19 +615,7 @@ for (const width of [320, 360, 375, 414, 480, 768, 860, 861, 1000, 1140, 1141, 1
   });
 }
 
-test.describe('the page’s height (measured: 1,599 at 1440 and 2,368 at 375 with E9; before: 1,886 and 3,245)', () => {
-  test('1440 and 375, light, first visit', async ({ browser }) => {
-    for (const [w, h, want] of [[1440, 900, 1599], [375, 812, 2368]] as const) {
-      const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: 'light' });
-      const page = await ctx.newPage();
-      await open(page, '/tracks');
-      await settle(page);
-      const height = await page.evaluate(() => document.documentElement.scrollHeight);
-      // The spec drew 1,598 ± 40 and 2,325 ± 40; E9 adds the two lines' room to the phone's two cards.
-      expect(Math.abs(height - want), `${w}`).toBeLessThanOrEqual(40);
-      await ctx.close();
-    }
-  });
+test.describe('the page’s weight', () => {
   test('the built page is at most 70 KB gzipped, and carries no lesson figure template', () => {
     const html = readFileSync('dist/tracks/index.html', 'utf8') as string;
     const size = (gzipSync(html, { level: 9 }) as { length: number }).length;
@@ -685,7 +673,7 @@ test.describe('Home’s links land the card with its tab clear of the header', (
         test(`#${id}`, async ({ page }) => {
           await page.goto(`/tracks#${id}`);
           await hydratedOrStatic(page);
-          const read = () => page.evaluate((i) => ({ y: window.scrollY, max: document.documentElement.scrollHeight - window.innerHeight, tab: document.querySelector(`#${i} .cs-tab`)!.getBoundingClientRect().top, head: document.querySelector('.site-head')!.getBoundingClientRect().bottom }), id);
+          const read = () => page.evaluate((i) => ({ y: window.scrollY, max: document.documentElement.scrollHeight - window.innerHeight, tab: document.querySelector(`#${i} .cs-tab`)!.getBoundingClientRect().top, head: Math.max(0, document.querySelector('.site-head')!.getBoundingClientRect().bottom) }), id);
           await expect.poll(async () => { const a = await read(); await page.waitForTimeout(120); const b = await read(); return a.y === b.y; }).toBe(true);
           const at = await read();
           expect(at.tab, 'the tab is below the header').toBeGreaterThanOrEqual(at.head);

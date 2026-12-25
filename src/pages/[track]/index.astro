@@ -6,6 +6,8 @@
 // browser's progress; until it has loaded, and without JavaScript, they show a first visit, every lesson listed. No
 // lesson figure is drawn here (the lessons draw their own). The look's shared parts are src/styles/card-stack.css; the
 // rules below are this page's own and scoped to it.
+import '../../styles/global.css';
+import '../../art/lumen.css';
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { getEntries, getLesson, type AvailableSummary } from '../../content/registry';
 import type { Lesson } from '../../content/schema';
@@ -56,7 +58,7 @@ const parts = routeParts(trackParts(track, entries, lessonOf, lessonStamp));
 const slim = islandEntries(entries);
 ---
 
-<BaseLayout title={track.title} current="tracks" description={track.description}>
+<BaseLayout tokens title={track.title} current="tracks" description={track.description}>
   <div class="wrap tk" style={`--strip-longest: "${stripLongest(entries)}"`}>
     <div class="side">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -79,17 +81,10 @@ const slim = islandEntries(entries);
 </BaseLayout>
 
 <style>
-  /* The 68px sticky header must not hide what has keyboard focus: the root keeps 80px above anything scrolled into view
-     (as /tracks does) and 12px below it, for the footer's rings, and while the header's menu is open (below 960px; from there up the menu is not drawn) its
-     height, 329px at 320 to 959 wide on this page, plus 12px. If the menu's links change, this number changes with them. */
+  /* The root keeps 80px above anything scrolled into view and 12px below it, for the footer's rings. */
   :global(html) {
     scroll-padding-top: 80px;
     scroll-padding-bottom: 12px;
-  }
-  @media (max-width: 959px) {
-    :global(html:has(#menu-panel:not([hidden]))) {
-      scroll-padding-top: 341px;
-    }
   }
 
   .tk {
@@ -598,7 +593,7 @@ const slim = islandEntries(entries);
   @media (min-width: 1024px) and (min-height: 700px) {
     .tk .side {
       position: sticky;
-      top: 92px;
+      top: 24px;
     }
   }
   @media (min-width: 1200px) and (max-height: 820px) {

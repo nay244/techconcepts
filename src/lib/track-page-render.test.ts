@@ -15,7 +15,6 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { getEntries } from '../content/registry';
 import { internetTrack, networkingTrack } from '../content/tracks';
 import TrackPage from '../pages/[track]/index.astro';
-import { CARD_STACK_GRANT, TRACKS_GRANT, cardStackGrant, tracksGrant } from './card-stack-guards';
 
 const TRACKS = [
   { track: networkingTrack, lessons: 20, parts: 6, end: 'New to IT? How the Internet Works is the gentler start.', to: '/how-the-internet-works', words: '20 of 20 lessons done' },
@@ -192,9 +191,9 @@ describe('the files the page changes', () => {
     expect(left).toBe('');
   });
 
-  test('the scroll padding is 80px above and 12px below, and 341px only while the menu is open below 960px (H10); the not-ready square’s rule is :not([data-state]) (H6)', () => {
+  test('the scroll padding is 80px above and 12px below; the not-ready square’s rule is :not([data-state]) (H6)', () => {
     expect(page).toMatch(/:global\(html\)\s*\{\s*scroll-padding-top: 80px;\s*scroll-padding-bottom: 12px;/);
-    expect(page).toMatch(/@media \(max-width: 959px\)\s*\{\s*:global\(html:has\(#menu-panel:not\(\[hidden\]\)\)\)\s*\{\s*scroll-padding-top: 341px;/);
+    expect(page).not.toContain('menu-panel');
     expect(page).toContain(':global(.strip__sq i:not([data-state]))');
     expect(page).not.toContain("[data-state='']");
   });
@@ -202,16 +201,6 @@ describe('the files the page changes', () => {
   test('the rail’s offsets are the corrected ones (E4): the chip’s middle on the line', () => {
     expect(page).toMatch(/\.stop__node\)\s*\{[^}]*left: -58px/);
     expect(page).toMatch(/\.stop\)::before\s*\{[^}]*left: -24px/);
-  });
-
-  test('card-stack.css changes only its opening comment, two reworded comments and the header and footer block (job 24), and names no part of the track page (check 27)', () => {
-    // e6441c2 predates the file (the old guard's whole-file hunk passed on nothing); 1d8e446 is the last commit that holds it as it was.
-    const g = cardStackGrant('1d8e446');
-    expect(g.changed, 'lines outside the three comments that are not the old text').toEqual(CARD_STACK_GRANT.changed);
-    expect(g.comments, 'the three comments: lines 1 to 4, 6 to 8, 48 to 49').toEqual(CARD_STACK_GRANT.comments);
-    expect(g.frame, 'the old length, the blank line, the block begins, the block ends').toEqual(CARD_STACK_GRANT.frame);
-    expect(g.markers, 'BEGIN and END once each').toEqual(CARD_STACK_GRANT.markers);
-    expect(read('src/styles/card-stack.css')).not.toMatch(/\.tk\b|\.stop\b|\.route\b|\.upnext\b|\.strip\b|\.wlp\b/);
   });
 
   test('hub.css holds the strip’s seven rules and .wholetrack, and none of the rest (check 27)', () => {

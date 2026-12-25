@@ -1,89 +1,48 @@
 ---
+// The site's header (prototypes/d27-home.md, "Press Enter"): the mark, three places and the light switch, straight on the
+// page's ground. It stands on both stylesheets (system.css and global.css + tokens.ts), so it carries its own styles and
+// the tokens they need, set on its own elements and never on :root (prototypes/d27-cases.md S2). The skip link is
+// BaseLayout's first element and is styled here with it.
 import { logoMark } from '../art/logo';
-import './ThemeToggle.css';
-import './site.css';
 
 interface Props {
   /** The section the page belongs to; its link gets aria-current ("page" on the section's own page, else "true"). */
-  current?: 'tracks' | 'glossary' | 'how' | 'about';
+  current?: 'tracks' | 'glossary' | 'about';
 }
 
 const { current } = Astro.props;
-// Start learning opens the Tracks page, so it is not offered on Tracks or any track page (both pass current="tracks").
-const showStart = current !== 'tracks';
 const links = [
-  { key: 'tracks', href: '/tracks', label: 'Tracks' },
+  { key: 'tracks', href: '/tracks', label: 'Lessons' },
   { key: 'glossary', href: '/glossary', label: 'Glossary' },
-  { key: 'how', href: '/#try', label: 'How a lesson works' },
-  { key: 'sources', href: '/#sources', label: 'Sources' },
   { key: 'about', href: '/about', label: 'About' },
 ] as const;
 // The current section's link is "page" when it is this very page (/tracks), and "true" when this page sits inside its
-// section (a track page under Tracks), so a screen reader does not call a link to another page "current page".
+// section (a lesson under Lessons), so a screen reader does not call a link to another page "current page".
 const here = Astro.url.pathname.replace(/\/$/, '') || '/';
 const currentOf = (l: (typeof links)[number]) => (current !== l.key ? undefined : l.href === here ? 'page' : 'true');
 ---
 
 <header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="TechConcepts home">
-      <Fragment set:html={logoMark()} />
-      <b>TechConcepts</b>
-    </a>
-    <nav class="pillnav site-nav" aria-label="Site">
-      {links.map((l) => <a href={l.href} aria-current={currentOf(l)}>{l.label}</a>)}
-    </nav>
-    <div class="head-end">
-      <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Switch theme">
-        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
-        </svg>
-        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
-          <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
-        </svg>
-      </button>
-      {showStart && <a class="btn btn--primary btn--small" href="/tracks">Start learning</a>}
-      <button type="button" class="icon-btn menu-btn" id="menu" aria-expanded="false" aria-controls="menu-panel" aria-label="Menu">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"></path></svg>
-      </button>
-    </div>
-  </div>
-  <nav class="menu-panel" id="menu-panel" aria-label="Site menu" hidden>
+  <a class="brand" href="/" aria-label="TechConcepts home">
+    <Fragment set:html={logoMark()} />
+    <span>TechConcepts</span>
+  </a>
+  <nav class="site-nav" aria-label="Site">
     {links.map((l) => <a href={l.href} aria-current={currentOf(l)}>{l.label}</a>)}
-    {showStart && <a class="btn btn--primary" href="/tracks">Start learning</a>}
   </nav>
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="4.2"></circle>
+      <path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"></path>
+    </svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"></path>
+    </svg>
+  </button>
 </header>
 
 <script>
   import { wireThemeToggle } from '../scripts/theme-toggle';
-
-  // The narrow-screen menu. Without JavaScript the button does nothing and the panel stays hidden.
-  const button = document.getElementById('menu');
-  const panel = document.getElementById('menu-panel');
-  if (button && panel) {
-    const setOpen = (open: boolean) => {
-      button.setAttribute('aria-expanded', String(open));
-      panel.hidden = !open;
-    };
-    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
-    panel.addEventListener('click', (e) => {
-      if ((e.target as Element).closest('a')) setOpen(false);
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-        button.focus();
-      }
-    });
-    // Below 960px the open menu lies over the page, so it closes when focus moves outside the header: Tab past its last
-    // link, Shift+Tab past the brand to the skip link, or a tap on a control in the page. Focus stays where it went (D25).
-    document.addEventListener('focusin', (e) => {
-      if (button.getAttribute('aria-expanded') !== 'true') return;
-      if (e.target instanceof Element && e.target.closest('.site-head')) return;
-      setOpen(false);
-    });
-  }
 
   // The theme button. Without JavaScript it cannot work, so BaseLayout's <noscript> style hides it.
   const themeButton = document.getElementById('theme-toggle');
@@ -91,107 +50,213 @@ const currentOf = (l: (typeof links)[number]) => (current !== l.key ? undefined 
 </script>
 
 <style is:global>
-  .site-head {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    border-bottom: 1px solid var(--line);
-    background: color-mix(in srgb, var(--ground) 88%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+  /* The header's, the footer's and the skip link's own tokens, from system.css. The names are its names; on a page of the
+     other stylesheet they hold only inside these elements. */
+  .site-head,
+  .site-foot,
+  a.skip-link {
+    --ground: #f6f9fb;
+    --ink: #10171d;
+    --text: #2d3942;
+    --quiet: #4a5862;
+    --key-lo: #f2752a;
+    --focus: #10171d;
+    --edge: clamp(20px, 4.45vw, 104px);
+    --ease: cubic-bezier(0.22, 1, 0.3, 1);
   }
-  .site-head .wrap {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    height: 68px;
-    gap: 16px;
+  [data-theme='dark'] .site-head,
+  [data-theme='dark'] .site-foot,
+  [data-theme='dark'] a.skip-link {
+    --ground: #101315;
+    --ink: #f5f7f8;
+    --text: #cdd4d8;
+    --quiet: #a0abb2;
+    --key-lo: #f0702e;
+    --focus: #ffffff;
   }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    /* The lockup (docs/direction.md §8): the mark is 1.3 times the name's size, 0.36 of it away. */
-    gap: 0.36em;
-    justify-self: start;
-    color: var(--ink-strong);
-    font: 700 22px/1 var(--display);
-    letter-spacing: 0.005em;
-    text-decoration: none;
-  }
-  .brand b {
-    font: inherit;
-  }
-  .brand .logo {
-    flex: none;
-    width: 1.3em;
-    height: 1.3em;
-  }
-  .pillnav {
-    display: flex;
-    gap: 2px;
-    padding: 3px;
-    border-radius: var(--r-btn);
-    background: color-mix(in srgb, var(--card) 70%, transparent);
-    box-shadow: inset 0 0 0 1px var(--line-strong);
-  }
-  .pillnav a {
-    padding: 8px 14px;
-    border-radius: 2px;
-    color: var(--ink);
-    font: 600 16px/1 var(--display);
-    letter-spacing: 0.01em;
-    text-decoration: none;
-  }
-  .pillnav a:not([aria-current]):hover {
-    color: var(--ink-strong);
-  }
-  .pillnav a[aria-current] {
-    /* The section you are in: on the page ground, with the orange under it. */
-    background: var(--bg-soft);
-    box-shadow: inset 0 -2px 0 var(--here);
-    color: var(--ink-strong);
-  }
-  .head-end {
-    justify-self: end;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .menu-btn,
-  .menu-panel {
-    display: none;
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .site-head,
+    :root:not([data-theme]) .site-foot,
+    :root:not([data-theme]) a.skip-link {
+      --ground: #101315;
+      --ink: #f5f7f8;
+      --text: #cdd4d8;
+      --quiet: #a0abb2;
+      --key-lo: #f0702e;
+      --focus: #ffffff;
+    }
   }
 
-  @media (max-width: 959px) {
-    .site-head .wrap {
-      grid-template-columns: 1fr auto;
+  /* Off the top of the page until it is focused, then above the header. */
+  a.skip-link {
+    position: absolute;
+    top: -80px;
+    left: var(--edge);
+    z-index: 50;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: var(--ground);
+    font: 400 1.0625rem/1.6 var(--sans);
+    text-decoration: none;
+  }
+  a.skip-link:focus {
+    top: 12px;
+  }
+
+  /* No strip and no frame. */
+  .site-head {
+    --head-h: 76px;
+    position: relative;
+    z-index: 20;
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: var(--head-h);
+    padding-inline: var(--edge);
+    color: var(--text);
+  }
+  @media (max-width: 720px) {
+    .site-head {
+      --head-h: 60px;
     }
-    .site-nav,
-    .head-end .btn {
+  }
+  .site-head .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 44px;
+    color: var(--ink);
+    font: 600 1.25rem/1.6 var(--sans);
+    letter-spacing: -0.025em;
+    text-decoration: none;
+  }
+  .site-head .brand .logo {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    --logo-accent: var(--key-lo);
+  }
+  .site-head .site-nav {
+    display: flex;
+    gap: clamp(2px, 1.4vw, 22px);
+    margin-left: auto;
+  }
+  .site-head .site-nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 10px;
+    color: var(--text);
+    font: 400 1.0625rem/1.6 var(--sans);
+    letter-spacing: normal;
+    text-decoration: none;
+  }
+  .site-head .site-nav a::after {
+    content: '';
+    position: absolute;
+    inset: auto 10px 7px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 240ms var(--ease);
+  }
+  .site-head .site-nav a:hover {
+    color: var(--ink);
+  }
+  .site-head .site-nav a:hover::after {
+    transform: none;
+  }
+  .site-head .site-nav a[aria-current] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .site-head .site-nav a[aria-current]::after {
+    background: var(--key-lo);
+    transform: none;
+  }
+  /* Forced colours paint over a background: the line under the current page stays, in the text's colour. */
+  @media (forced-colors: active) {
+    .site-head .site-nav a::after {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+  }
+  .site-head .theme-toggle {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 -10px 0 clamp(2px, 1.4vw, 20px);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .site-head .theme-toggle svg {
+    width: 22px;
+    height: 22px;
+  }
+  .site-head .theme-toggle .sun {
+    display: none;
+  }
+  [data-theme='dark'] .site-head .theme-toggle .moon {
+    display: none;
+  }
+  [data-theme='dark'] .site-head .theme-toggle .sun {
+    display: block;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .site-head .theme-toggle .moon {
       display: none;
     }
-    .menu-btn {
-      display: grid;
+    :root:not([data-theme]) .site-head .theme-toggle .sun {
+      display: block;
     }
-    .menu-panel {
-      border-top: 1px solid var(--line);
-      padding: 8px 16px 16px;
+  }
+  .site-head a:focus-visible,
+  .site-head button:focus-visible,
+  .site-foot a:focus-visible,
+  a.skip-link:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+  @media (max-width: 520px) {
+    .site-head .brand {
+      min-width: 44px;
     }
-    .menu-panel:not([hidden]) {
-      display: grid;
-      gap: 2px;
+    .site-head .brand span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
-    .menu-panel a {
-      padding: 12px 4px;
-      border-bottom: 1px solid var(--line);
-      color: var(--ink-strong);
-      font: 600 17px/1.2 var(--sans);
-      text-decoration: none;
+    .site-head .site-nav a {
+      padding-inline: 8px;
+      font-size: 1rem;
     }
-    .menu-panel .btn {
-      margin-top: 12px;
-      border-bottom: 0;
-      color: var(--accent-ink);
+  }
+  /* The switch's ring stays inside a narrow window: its margin gives back 4px of the 10. */
+  @media (max-width: 350px) {
+    .site-head {
+      padding-inline: 14px;
+    }
+    .site-head .site-nav a {
+      padding-inline: 4px;
+    }
+    .site-head .theme-toggle {
+      margin-right: -6px;
     }
   }
 </style>

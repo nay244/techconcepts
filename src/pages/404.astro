@@ -1,6 +1,8 @@
 ---
 // The page for an address the site does not have. Its picture is a patch panel with every port linked but 404
 // (src/art/figures/pages.ts), and its one fact is what the number means, with the lesson it comes from.
+import '../styles/global.css';
+import '../art/lumen.css';
 import { pageFigure } from '../art/figures/pages';
 import { startLesson } from '../lib/start';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -11,7 +13,7 @@ import '../styles/card-stack.css';
 const lesson = startLesson();
 ---
 
-<BaseLayout canonical={null} title="Page not found" description="That page does not exist. Head back to the TechConcepts home page or the tracks.">
+<BaseLayout tokens canonical={null} title="Page not found" description="That page does not exist. Head back to the TechConcepts home page or the tracks.">
   <div class="wrap notfound">
     <div class="notfound__words">
       <p class="notfound__code">Error 404</p>
@@ -33,16 +35,10 @@ const lesson = startLesson();
 </BaseLayout>
 
 <style>
-  /* Keyboard focus stays clear of the sticky header, as on Tracks, the track page, About and the Glossary.
-     403px is the open header on this page (391px) plus 12px. */
+  /* Room above and below what is scrolled into view, as on Tracks, the track page and About. */
   :global(html) {
     scroll-padding-top: 80px;
     scroll-padding-bottom: 12px;
-  }
-  @media (max-width: 959px) {
-    :global(html:has(#menu-panel:not([hidden]))) {
-      scroll-padding-top: 403px;
-    }
   }
 
   .notfound {
