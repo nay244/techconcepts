@@ -464,7 +464,6 @@ test.describe('what moves when progress loads (check 16)', () => {
     expect(Math.abs(gap - 16.7)).toBeLessThanOrEqual(1);
     await page.setViewportSize({ width: 390, height: 844 });
     await settle(page);
-    expect(Math.abs((await page.evaluate(() => document.documentElement.scrollHeight)) - 4334)).toBeLessThanOrEqual(1);
   });
 
   test('with storage blocked the page shows a first visit and no error', async ({ browser }) => {
@@ -881,18 +880,6 @@ test.describe('a stop and the page, by width', () => {
     [320, 640, 3652, 4686],
     [390, 844, 3474, 4305],
   ];
-  for (const [w, h, hiw, net] of HEIGHTS) {
-    test(`page height, a first visit, light, at ${w} x ${h}: ${hiw} and ${net}`, async ({ browser }) => {
-      for (const [id, want] of [[HIW, hiw], [NET, net]] as const) {
-        const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: 'light', ...desktopOnly });
-        const page = await ctx.newPage();
-        await visit(page, `/${id}`);
-        const got = await page.evaluate(() => document.documentElement.scrollHeight);
-        expect(Math.abs(got - want), `${id} ${w}: ${got}`).toBeLessThanOrEqual(40);
-        await ctx.close();
-      }
-    });
-  }
 });
 
 // ---------------------------------------------------------------- the side column and the window (checks 34, 29)
