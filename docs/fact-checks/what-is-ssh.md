@@ -1,7 +1,7 @@
 ```json fact-check
 {
   "slug": "what-is-ssh",
-  "hash": "9b2a0a30249d012368df49d4f954ad4f9c2bcba1ff37f8a90fb4ca0f3955e864",
+  "hash": "11d8716dcefe62433eef8fe86769910f9f6edcc9b70e95c7a59e896991ec7049",
   "checked": "2026-12-25",
   "checker": "claude-opus-5-6",
   "verdicts": {
@@ -68,11 +68,11 @@
     "units[0].steps[4].events[2] (event \"m18\")": "✅",
     "units[0].steps[4].events[3] (event \"m19\")": "✅",
     "units[0].steps[4].events[4] (event \"agreed-6\")": "✅",
-    "units[0].steps[5] (step \"interactive-session\")": "⚠️",
+    "units[0].steps[5] (step \"interactive-session\")": "✅",
     "units[0].steps[5].facts[0] (step \"interactive-session\", fact \"You type\")": "✅",
     "units[0].steps[5].facts[1] (step \"interactive-session\", fact \"Each key\")": "✅",
     "units[0].steps[5].facts[2] (step \"interactive-session\", fact \"Output\")": "✅",
-    "units[0].steps[5].facts[3] (step \"interactive-session\", fact \"A watcher sees\")": "⚠️",
+    "units[0].steps[5].facts[3] (step \"interactive-session\", fact \"A watcher sees\")": "✅",
     "units[0].steps[5].events[0] (event \"m20\")": "✅",
     "units[0].steps[5].events[1] (event \"m21\")": "✅",
     "units[0].steps[5].events[2] (event \"m22\")": "✅",
@@ -126,8 +126,8 @@
     "units[0].learn.facts[9] (\"fact-hostkey\")": "✅",
     "units[0].learn.facts[10] (\"fact-newkeys\")": "✅",
     "units[0].learn.facts[11] (\"fact-keylogin\")": "✅",
-    "units[0].learn.facts[12] (\"fact-session\")": "⚠️",
-    "units[0].learn.facts[13] (\"fact-typing\")": "⚠️",
+    "units[0].learn.facts[12] (\"fact-session\")": "✅",
+    "units[0].learn.facts[13] (\"fact-typing\")": "✅",
     "units[0].learn.facts[14] (\"fact-messages\")": "✅",
     "units[0].learn.facts[15] (\"fact-name\")": "✅",
     "units[0].learn.facts[16] (\"fact-purpose\")": "✅",
@@ -308,13 +308,13 @@
   "overrides": [],
   "quotes": {
     "checked": "2026-12-25",
-    "count": 236,
-    "digest": "1559772c166d9c220d8e624510e2aa6a9e7f67241db9259d3b80864853500352",
+    "count": 205,
+    "digest": "75422962fd6d4eb8871a4a7988aa411ae4244acd65460738cced12d2fed86d45",
     "files": {
-      "cloudflare-ssh": "9c1893ee107d72f51a8aedaa537594de0d7d97a887c94c6dcbf8b8f4dcacbe86",
-      "baeldung-ssh-intro": "3de727a25f1dac4d4ff7c44853e93262293e5a67ac32da8264dbffa5d7d05b1c",
+      "cloudflare-ssh": "0731220352b4f4da09dfcc4832c84da7696e9f376668d56f598f2ed512e1c9a9",
+      "baeldung-ssh-intro": "60af1fe1ac66ff800680f3cd2fd2e9bba88d3f4cd89b715da6a85ac92a071a80",
       "rfc-4253": "b471173305154f6c66facffcf7a4a25fc5c32765cb30542120be6c20a88f1ed3",
-      "cisco-ssh-configure": "0d29ca5b2b8769fec75f1d19f90b9b71af4c04efa2c41291bc6025c1beaac525",
+      "cisco-ssh-configure": "3ab79779e7c0014aa06ebe6c6b15f81003f4d179ce74b3c49cbf883f258c5497",
       "nist-ir-7966": "f6e53e3eb033f995488ec71ee0c025044e03d5ce3c8dbee36e69e186174e8e64",
       "rfc-9941": "91b16505e6ab7a0dc676ebed94d8f984a73a3cfecffa8c45101c245953571cd5",
       "rfc-10042": "c874dfaa7414d90123c398c7a0575ed922f0d01131c0ed79edee146c33ac539c",
@@ -379,7 +379,7 @@
     "units[0].steps[1].events[1] (event \"m7\")": "37ca0e9a4684adbc975d50932ccf2a139470023ed422a02b06169bef0066038a",
     "units[0].steps[1].events[2] (event \"agreed-2\")": "168734fd38f3d1043d992527cb54a8f461138611a72dd091e9e78a8148d896ae",
     "units[0].steps[1].events[3] (event \"agreed-3\")": "73dcb760cc76c6eb301c61d69dd11b4904aa460f38853a4e995b1a46be8983bf",
-    "units[0].steps[2] (step \"key-exchange-and-host-key-check\")": "b84d9679e729615e05ecb0fb589003f5f8608d741fac085817fe9f77be0acfba",
+    "units[0].steps[2] (step \"key-exchange-and-host-key-check\")": "6f8230d1a4ead322c90da5ee8c53a17ee7b55216c5c7e953dde10d5e69f11150",
     "units[0].steps[2].facts[0] (step \"key-exchange-and-host-key-check\", fact \"Shared secret\")": "48f384675bf4ed712a097eb710004d7889841b55b922a5ebd9fc68eaef3690af",
     "units[0].steps[2].facts[1] (step \"key-exchange-and-host-key-check\", fact \"Host key\")": "b9d4cebc0f7bab385265ba6a3eb1b39d2deb879eaa3daa1d65d59b58d0ab0096",
     "units[0].steps[2].facts[2] (step \"key-exchange-and-host-key-check\", fact \"Checked against\")": "db715ab79de360934d83b0a972fe6f5dd49799b031992f23e6abd4fad7f3722d",
@@ -409,11 +409,11 @@
     "units[0].steps[4].events[2] (event \"m18\")": "eb5cbd241f6a4fd5255a0464306a5ba297cd60d3d686cf5446498817a79702aa",
     "units[0].steps[4].events[3] (event \"m19\")": "e353e51a3ed7f67d7929e6078b8ffcbc5b81aad3f8b7580f194996df9828443e",
     "units[0].steps[4].events[4] (event \"agreed-6\")": "9449899302a501113e3b1b05e9c13a8b4ed0f8bba82aea5ca1db2c68403f7a4e",
-    "units[0].steps[5] (step \"interactive-session\")": "7911fb1ca2ff2eeba5208b029a7154c58df144b765f7c8ee8c14108b6d2f0822",
+    "units[0].steps[5] (step \"interactive-session\")": "d2e83e49e4387f963d49ebffbcf8e77263701c9bf4500bcc776eaa41cdcd17f2",
     "units[0].steps[5].facts[0] (step \"interactive-session\", fact \"You type\")": "1ed86c2649f382c5fbb13d08045ddec13f75bdb8289a507d5adaf476f9aec630",
     "units[0].steps[5].facts[1] (step \"interactive-session\", fact \"Each key\")": "b7705e60c9b29038c1e8bb772c154e6faf56d7b8e543051c0ff254bfffa1b58e",
     "units[0].steps[5].facts[2] (step \"interactive-session\", fact \"Output\")": "19227f52ec3e5007efd5115b195c84aaba74c0194eb85c6f21abfc2c64d7a412",
-    "units[0].steps[5].facts[3] (step \"interactive-session\", fact \"A watcher sees\")": "538c3fef1ad326f16b434e0330b5e73ef2699603f2d82c9be40764def2cd862b",
+    "units[0].steps[5].facts[3] (step \"interactive-session\", fact \"A watcher sees\")": "482488c0af5a895b9e47e4ae9a01f4252454e8c58e4046832d35f9a744c493d1",
     "units[0].steps[5].events[0] (event \"m20\")": "eb77a7b9807af9d045a09968e309960657da44911824d2f9a2977b1210d0f5a9",
     "units[0].steps[5].events[1] (event \"m21\")": "6ff1ddc2443b50cf2491eb1d870dd544d791b41929559b85fe26b741a5fc3435",
     "units[0].steps[5].events[2] (event \"m22\")": "e0aeb7e2d4f60892f15f0514f2807c546ab4e1d447f2fb6478bcfd1b89636838",
@@ -467,8 +467,8 @@
     "units[0].learn.facts[9] (\"fact-hostkey\")": "041b025f43a1f3ed7561bbcd481534f18ebfc86206e25ad620cecbdb9fc0accc",
     "units[0].learn.facts[10] (\"fact-newkeys\")": "e3146ee1f38ad4839d57a9341c7a2dce3d80a0697cc20c3264692c8a48e94f5d",
     "units[0].learn.facts[11] (\"fact-keylogin\")": "2bc3f226585a49d129b0327a9f1beb0eb4596c1c20447a3a30f2cea1effacd7b",
-    "units[0].learn.facts[12] (\"fact-session\")": "cac6a28970f665dd9b6eb4bae2302923d63f185c2aa3f83c6a6e9c86782b8b39",
-    "units[0].learn.facts[13] (\"fact-typing\")": "24b28270c6df8a05358dbcad0e82dbb7f59e84fe4320d327e7fbe416151d92f2",
+    "units[0].learn.facts[12] (\"fact-session\")": "9b0d3bf3575a0a3ccc4e179e345d4b3d54bdd06fc2d4a23515a54cbde101f290",
+    "units[0].learn.facts[13] (\"fact-typing\")": "23730b95a23d5324bed9823fddfed140288a076ed3a46ed074fbb269d662d273",
     "units[0].learn.facts[14] (\"fact-messages\")": "2efff739bacff0807dacfee754868e3c36c8a3cac8826053fc1902bc1279a00d",
     "units[0].learn.facts[15] (\"fact-name\")": "15ca1d4898308428c356af246c21448c70c304bbc7bcc24df65a3ee15a721990",
     "units[0].learn.facts[16] (\"fact-purpose\")": "07e62ba9ceb25f8bd78afa8bb2f9feb7b67e55e37cd7182a6c9c1809fe577fe7",
@@ -494,427 +494,454 @@
 
 ### units[0].osi — ✅
 
-Claim: {"layers": [7]}
+Claim: OSI layer 7.
 
 - `cloudflare-ssh` §How does SSH contrast with other protocols for tunneling?
   > (SSH's exact OSI layer is not strictly defined, but most sources describe it as a layer
   > 7/application layer protocol, like HTTP, FTP, and SMTP.)
 - `baeldung-ssh-intro` §2. What Is Secure Shell?
-  > It is an application layer protocol that is in the 7th layer of the Open Systems
-  > Interconnection (OSI) network model.
-- Note: Two independent publishers place SSH at layer 7. No standard I read names an OSI layer for it, and the badge leaves out that the placing is by custom.
+  > It is an application layer protocol that is in the 7th layer of the Open Systems Interconnection
+  > (OSI) network model.
+- Note: Two independent pages, a vendor explainer and a community article, place SSH at layer 7. The badge leaves out that no standard fixes the layer, which Cloudflare says itself; no source I met puts SSH at another single layer. RFC 4251 names its lowest part a transport layer protocol, which is the name of a part of SSH and not an OSI placement.
+- Note: current on 2026-12-25. `cloudflare-ssh`, `baeldung-ssh-intro` are in force or live, as the list of sources below records.
 
 ### units[0].steps[0].deep[0] (step "version-exchange", Go deeper) — ✅
 
 Claim: The line is SSH-protoversion-softwareversion, here SSH-2.0-OpenSSH_9.9 on both sides.
 
 - `rfc-4253` §4.2
-  > When the connection has been established, both sides MUST send an identification string.
-  > This identification string MUST be … SSH-protoversion-softwareversion SP comments CR LF
+  > When the connection has been established, both sides MUST send an identification string. This
+  > identification string MUST be SSH-protoversion-softwareversion SP comments CR LF … an example of
+  > a valid identification string is SSH-2.0-billsSSH_3.6.3q3
 - `cisco-ssh-configure` §SSH Client Debug (Linux/macOS)
-  > debug1: Local version string SSH-2.0-OpenSSH_10.2
-- Note: RFC 4253 defines the format of this line. The 9.9 is example data; the optional comment field is left out. RFC 4253 is the current SSH transport layer standard; no later RFC obsoletes it, and none of its updates touches this.
+  > debug1: Local version string SSH-2.0-OpenSSH_10.2 debug1: Remote protocol version 2.0, remote
+  > software version Cisco-1.25
+- Note: defining standard. RFC 4253 defines the version line and what follows it.
+- Note: Leaves out the optional comments field and the line ending. OpenSSH_9.9 is this example’s version; the real log shows the same shape with a later one.
+- Note: current on 2026-12-25. `rfc-4253`, `cisco-ssh-configure` are in force or live, as the list of sources below records.
 
 ### units[0].steps[0].deep[1] (step "version-exchange", Go deeper) — ✅
 
 Claim: SSH-1, the older version, was never a written standard and is much weaker.
 
 - `rfc-4253` §5
-  > Earlier versions of this protocol have not been formally documented, but it is widely
-  > known that they use 'protoversion' of "1.x" (e.g., "1.5" or "1.3").
+  > Earlier versions of this protocol have not been formally documented, but it is widely known that
+  > they use 'protoversion' of "1.x"
 - `cisco-ssh-configure` §Configure SSH Version 2
-  > When configuring SSH, ensure that SSHv2 is enabled, as it provides stronger encryption
-  > and significantly better security than SSHv1.
+  > ensure that SSHv2 is enabled, as it provides stronger encryption and significantly better
+  > security than SSHv1.
 - `nist-ir-7966` §3.1
-  > Earlier versions of the protocol have serious known vulnerabilities that preclude their
-  > use.
-- Note: RFC 4253 is the standard that defines how version 2.0 treats the older versions, and it confirms the first half. Cisco and NIST independently confirm the second. RFC 4253 is the current SSH transport layer standard; no later RFC obsoletes it, and none of its updates touches this.
+  > Earlier versions of the protocol have serious known vulnerabilities that preclude their use.
+- Note: defining standard. RFC 4253 defines the version number field and how it treats the older versions.
+- Note: Leaves out that notes on SSH-1 existed in the README files of its source code. The weakness is stated by Cisco and by NIST independently.
+- Note: current on 2026-12-25. `rfc-4253`, `cisco-ssh-configure`, `nist-ir-7966` are in force or live, as the list of sources below records.
 
 ### units[0].steps[0].deep[2] (step "version-exchange", Go deeper) — ✅
 
 Claim: The line is sent before anything is encrypted, so anyone watching can read which software a server runs.
 
 - `rfc-4253` §4.2
-  > When the connection has been established, both sides MUST send an identification string.
-  > This identification string MUST be … SSH-protoversion-softwareversion SP comments CR LF
-- `rfc-4253` §4.2
-  > Key exchange will begin immediately after sending this identifier.
+  > When the connection has been established, both sides MUST send an identification string. This
+  > identification string MUST be SSH-protoversion-softwareversion SP comments CR LF … The
+  > 'softwareversion' string is primarily used to trigger compatibility extensions and to indicate
+  > the capabilities of an implementation. … Key exchange will begin immediately after sending this
+  > identifier.
 - `rfc-4253` §6.3
-  > An encryption algorithm and a key will be negotiated during the key exchange.
+  > An encryption algorithm and a key will be negotiated during the key exchange. When encryption is
+  > in effect, the packet length, padding length, payload, and padding fields of each packet MUST be
+  > encrypted with the given algorithm.
 - `cisco-ssh-configure` §SSH Client Debug (Linux/macOS)
   > debug1: Remote protocol version 2.0, remote software version Cisco-1.25
-- Note: RFC 4253 defines the order: the line goes out first, and a cipher is only agreed afterwards, so the line is readable. RFC 4253 is the current SSH transport layer standard; no later RFC obsoletes it, and none of its updates touches this.
+- Note: defining standard. RFC 4253 defines the version line and what follows it; RFC 4253 defines packet encryption.
+- Note: The line comes before the key exchange that sets up encryption, so it is readable on the wire; the Cisco log shows the software name being read from it. A server’s operator may alter the name, which is left out.
+- Note: current on 2026-12-25. `rfc-4253`, `cisco-ssh-configure` are in force or live, as the list of sources below records.
 
 ### units[0].steps[1].deep[0] (step "algorithm-negotiation", Go deeper) — ✅
 
 Claim: The main kinds chosen are key exchange (here sntrup761x25519-sha512, which mixes X25519 with a post-quantum method; a newer choice, mlkem768x25519-sha256, pairs X25519 with ML-KEM), host key type (ssh-ed25519), cipher (chacha20-poly1305@openssh.com or aes256-gcm) and MAC, which AES-GCM builds in. Compression is usually none.
 
 - `rfc-4253` §7.1
-  > Key exchange begins by each side sending the following packet: … byte SSH_MSG_KEXINIT
-- `rfc-4253` §7.1
-  > The chosen encryption algorithm to each direction MUST be the first algorithm on the
-  > client's name-list that is also on the server's name-list.
+  > Key exchange begins by each side sending the following packet: byte SSH_MSG_KEXINIT byte[16]
+  > cookie (random bytes) name-list kex_algorithms name-list server_host_key_algorithms name-list
+  > encryption_algorithms_client_to_server
 - `rfc-9941` §1
-  > This document specifies a hybrid construction using both sntrup761 and X25519, in the
-  > intention that a hybrid would be secure if either algorithms is secure.
+  > Streamlined NTRU Prime [NTRUPrimePQCS] [NTRUPrime] [NTRUPrimeWeb] provides post-quantum small
+  > lattice-based key-encapsulation mechanisms. … This document specifies a hybrid construction
+  > using both sntrup761 and X25519
 - `rfc-10042` §2.3.3
-  > mlkem768x25519-sha256 defines that the traditional client and server public keys C_PK1
-  > and S_PK1 belong to the Curve25519 curve [RFC7748]. … The post-quantum C_PK2 and S_CT2
-  > represent ML-KEM-768 public key and ciphertext from the client and server, respectively
+  > The post-quantum C_PK2 and S_CT2 represent ML-KEM-768 public key and ciphertext from the client
+  > and server, respectively
 - `rfc-8709` §1
-  > OpenSSH 6.5 [OpenSSH-6.5] introduced support for using Ed25519 for server and user
-  > authentication and was then followed by other SSH implementations. … This document
-  > describes the method implemented by OpenSSH and others and formalizes the use of the
-  > name "ssh-ed25519".
+  > This document describes the method implemented by OpenSSH and others and formalizes the use of
+  > the name "ssh-ed25519".
 - `iana-ssh-parameters` §Encryption Algorithm Names
-  > AEAD_AES_256_GCM Section 6.2 chacha20-poly1305
+  > Encryption Algorithm Names … Section 6.2 chacha20-poly1305
 - `cisco-ssh-configure` §Debug and Show Commands
   > Encryption
-  > Algorithms:chacha20-poly1305@openssh.com,aes128-gcm@openssh.com,aes256-gcm@openssh.com,aes128-gcm,aes256-gcm,aes128-ctr,aes192-ctr,aes256-ctr
+  > Algorithms:chacha20-poly1305@openssh.com,aes128-gcm@openssh.com,aes256-gcm@openssh.com
 - `rfc-5647` §6.2
   > AEAD_AES_256_GCM is specified in Section 5.2 of [RFC5116].
 - `openbsd-man-ssh-config` §DESCRIPTION
-  > The default is: chacha20-poly1305@openssh.com,
-  > aes128-gcm@openssh.com,aes256-gcm@openssh.com, aes128-ctr,aes192-ctr,aes256-ctr
+  > The default is: chacha20-poly1305@openssh.com, aes128-gcm@openssh.com,aes256-gcm@openssh.com
 - `rfc-5647` §5.1
-  > Because an AEAD algorithm such as AES-GCM uses the encryption key to provide both
-  > confidentiality and data integrity, the integrity key is not used with AES-GCM.
+  > If AES-GCM is selected as the encryption algorithm for a given tunnel, AES-GCM MUST also be
+  > selected as the Message Authentication Code (MAC) algorithm. … Because an AEAD algorithm such as
+  > AES-GCM uses the encryption key to provide both confidentiality and data integrity, the
+  > integrity key is not used with AES-GCM.
 - `cisco-ssh-configure` §SSH Client Debug (Linux/macOS)
-  > debug1: kex: server->client cipher: aes128-gcm@openssh.com MAC: <implicit> compression:
-  > none
+  > debug1: kex: server->client cipher: aes128-gcm@openssh.com MAC: <implicit> compression: none
 - `rfc-4253` §6.2
   > none REQUIRED no compression
 - `openbsd-man-ssh-config` §DESCRIPTION
   > Specifies whether to use compression. The argument must be yes or no (the default).
-- Note: What each marked document defines: RFC 4253 the negotiation and its lists, RFC 9941 the sntrup761 hybrid, RFC 10042 the ML-KEM hybrids, RFC 8709 the Ed25519 key type, RFC 5647 AES-GCM in SSH.
-- Note: The ML-KEM method is the newer one: RFC 9941 is dated April 2026 and RFC 10042 August 2026.
-- Note: Left out: the ChaCha20 cipher builds in its own integrity check too, so it needs no separate MAC either.
+- Note: defining standard. RFC 4253 defines KEXINIT and how methods are chosen; RFC 9941 defines the sntrup761x25519-sha512 method; RFC 10042 defines the mlkem768x25519-sha256 method; RFC 8709 defines the ssh-ed25519 key type; RFC 5647 defines the 256-bit AES-GCM cipher for SSH; RFC 5647 defines AES-GCM’s use in SSH, with its integrity check; RFC 4253 defines the compression methods.
+- Note: Leaves out that chacha20-poly1305 also carries its own integrity check, that each direction may differ, and the language lists. “Newer” holds: the ML-KEM method is in the later RFC, which says its layout follows the sntrup761 one. IANA lists both methods as recommended to implement.
+- Note: IANA’s entry for chacha20-poly1305 refers to a draft; the claim rests on what OpenSSH and Cisco ship, not on the draft.
+- Note: current on 2026-12-25. `rfc-4253`, `rfc-9941`, `rfc-10042`, `rfc-8709`, `iana-ssh-parameters`, `cisco-ssh-configure`, `rfc-5647`, `openbsd-man-ssh-config` are in force or live, as the list of sources below records.
 
 ### units[0].steps[2].deep[0] (step "key-exchange-and-host-key-check", Go deeper) — ✅
 
 Claim: The exchange works like Diffie-Hellman (here X25519 combined with a post-quantum method).
 
 - `rfc-9941` §3
-  > The key agreement is done by the X25519 Diffie-Hellman protocol as described in Section
-  > 3 ("Key Exchange Methods") of [RFC8731] and by the key encapsulation method described in
+  > The key agreement is done by the X25519 Diffie-Hellman protocol as described in Section 3 ("Key
+  > Exchange Methods") of [RFC8731] and by the key encapsulation method described in
   > [NTRUPrimePQCS].
 - `rfc-9941` §1
-  > This document specifies a hybrid construction using both sntrup761 and X25519, in the
-  > intention that a hybrid would be secure if either algorithms is secure.
+  > Streamlined NTRU Prime [NTRUPrimePQCS] [NTRUPrime] [NTRUPrimeWeb] provides post-quantum small
+  > lattice-based key-encapsulation mechanisms. … This document specifies a hybrid construction
+  > using both sntrup761 and X25519
 - `rfc-4253` §8
-  > The Diffie-Hellman (DH) key exchange provides a shared secret that cannot be determined
-  > by either party alone. The key exchange is combined with a signature with the host key
-  > to provide host authentication.
-- Note: RFC 9941 defines this method, and RFC 4253 the Diffie-Hellman exchange it follows. The post-quantum half is a key encapsulation, which the claim leaves unnamed.
+  > The Diffie-Hellman (DH) key exchange provides a shared secret that cannot be determined by
+  > either party alone. The key exchange is combined with a signature with the host key to provide
+  > host authentication.
+- Note: defining standard. RFC 9941 defines the sntrup761x25519-sha512 method and its messages; RFC 9941 defines the sntrup761x25519-sha512 method; RFC 4253 defines the key exchange and the host key’s signature on it.
+- Note: Says loosely that the whole exchange works like Diffie-Hellman; the post-quantum part is a key encapsulation, carried in the same two messages.
+- Note: current on 2026-12-25. `rfc-9941`, `rfc-4253` are in force or live, as the list of sources below records.
 
 ### units[0].steps[2].deep[1] (step "key-exchange-and-host-key-check", Go deeper) — ✅
 
 Claim: If a server’s host key ever changes, ssh warns you, because that’s exactly what an attacker in the middle would look like.
 
 - `rfc-4251` §9.3.4
-  > If the public key of the server had been securely distributed to the client prior to
-  > that session initiation, the key offered to the client by the attack device will not
-  > match the key stored on the client. In that case, the user SHOULD be given a warning
-  > that the offered host key does not match the host key cached on the client.
+  > the key offered to the client by the attack device will not match the key stored on the client.
+  > In that case, the user SHOULD be given a warning that the offered host key does not match the
+  > host key cached on the client.
 - `openbsd-man-ssh` §AUTHENTICATION
   > If a host's identification ever changes, ssh warns about this and disables password
   > authentication to prevent server spoofing or man-in-the-middle attacks
-- Note: RFC 4251 defines how SSH treats a host key that does not match. The claim leaves out innocent causes, such as a reinstalled server; the Practice question says only that it might be an attack.
+- Note: defining standard. RFC 4251 defines how a client should treat a host key that does not match.
+- Note: Leaves out harmless reasons for a changed key, such as a reinstalled server; the warning still comes.
+- Note: current on 2026-12-25. `rfc-4251`, `openbsd-man-ssh` are in force or live, as the list of sources below records.
 
 ### units[0].steps[2].deep[2] (step "key-exchange-and-host-key-check", Go deeper) — ✅
 
 Claim: Fingerprints look like SHA256: followed by a long string of characters.
 
 - `microsoft-openssh-get-started` §Connect to OpenSSH Server
-  > The authenticity of host 'servername (10.00.00.001)' can't be established. ECDSA key
-  > fingerprint is SHA256:(<a large string>).
+  > The authenticity of host 'servername (10.00.00.001)' can't be established. ECDSA key fingerprint
+  > is SHA256:(<a large string>). Are you sure you want to continue connecting (yes/no)?
 - `cisco-ssh-configure` §SSH Client Debug (Linux/macOS)
   > debug1: Server host key: ssh-rsa SHA256:5wvYU0FIJQmz+eHACVJMvoaX3WSgXkyem/3tOgyOYuQ
-- Note: Two independent vendors show the same form. The older MD5 form is left out.
+- Note: Leaves out the older MD5 form, which is a legacy option.
+- Note: current on 2026-12-25. `microsoft-openssh-get-started`, `cisco-ssh-configure` are in force or live, as the list of sources below records.
 
 ### units[0].steps[2].deep[3] (step "key-exchange-and-host-key-check", Go deeper) — ✅
 
 Claim: The session ID from this exchange is signed again in the login step.
 
 - `rfc-4253` §7.2
-  > The exchange hash H from the first key exchange is additionally used as the session
-  > identifier, which is a unique identifier for this connection. It is used by
-  > authentication methods as a part of the data that is signed as a proof of possession of
-  > a private key.
-- Note: RFC 4253 defines the session identifier. The value is first signed by the server with its host key during the exchange, then by the client in the login. Said more loosely: this holds for a key login, which is what the lesson shows. RFC 4253 is the current SSH transport layer standard; no later RFC obsoletes it, and none of its updates touches this.
+  > The exchange hash H from the first key exchange is additionally used as the session identifier,
+  > which is a unique identifier for this connection. It is used by authentication methods as a part
+  > of the data that is signed as a proof of possession of a private key.
+- Note: defining standard. RFC 4253 defines the session identifier and the keys made from the exchange.
+- Note: “Again” is loose: the server signs this same value in the exchange (RFC 4253’s section 8, read in this run), and the client signs data that includes it when logging in with a key, as in this lesson. A password login does not sign it.
+- Note: current on 2026-12-25. `rfc-4253` is in force or live, as the list of sources below records.
 
 ### units[0].steps[3].deep[0] (step "public-key-authentication", Go deeper) — ✅
 
 Claim: First the laptop asks for the login service, and the server accepts.
 
 - `rfc-4253` §10
-  > After the key exchange, the client requests a service. The service is identified by a
-  > name.
-- `rfc-4253` §10
-  > If the server supports the service (and permits the client to use it), it MUST respond
-  > with the following: … byte SSH_MSG_SERVICE_ACCEPT
-- Note: RFC 4253 defines the service request. RFC 4253 is the current SSH transport layer standard; no later RFC obsoletes it, and none of its updates touches this.
+  > After the key exchange, the client requests a service. … reserved: ssh-userauth ssh-connection …
+  > If the server supports the service (and permits the client to use it), it MUST respond with the
+  > following: byte SSH_MSG_SERVICE_ACCEPT
+- Note: defining standard. RFC 4253 defines the service request and its answer.
+- Note: current on 2026-12-25. `rfc-4253` is in force or live, as the list of sources below records.
 
 ### units[0].steps[3].deep[1] (step "public-key-authentication", Go deeper) — ✅
 
 Claim: The server looks the public key up in alex’s ~/.ssh/authorized_keys.
 
 - `microsoft-azure-ssh-detailed` §SSH keys use and benefits
-  > When you create an Azure VM by specifying the public key, Azure copies the public key
-  > (in the .pub format) to the ~/.ssh/authorized_keys folder on the VM.
+  > Azure copies the public key (in the .pub format) to the ~/.ssh/authorized_keys folder on the VM.
 - `microsoft-openssh-server-config` §AuthorizedKeysFile
-  > The default is .ssh/authorized_keys.
+  > The default is .ssh/authorized_keys. If you don't specify an absolute path, OpenSSH looks for
+  > the file relative to your home directory
 - `openbsd-man-sshd-config` §DESCRIPTION
-  > Specifies the file that contains the public keys used for user authentication.
+  > Specifies the file that contains the public keys used for user authentication. … The default is
+  > ".ssh/authorized_keys .ssh/authorized_keys2".
 - `openbsd-man-sshd` §AUTHORIZED_KEYS FILE FORMAT
-  > AuthorizedKeysFile specifies the files containing public keys for public key
-  > authentication; if this option is not specified, the default is ~/.ssh/authorized_keys
-  > and ~/.ssh/authorized_keys2.
+  > AuthorizedKeysFile specifies the files containing public keys for public key authentication; if
+  > this option is not specified, the default is ~/.ssh/authorized_keys
 - `rfc-4252` §7
-  > This method works by sending a signature created with a private key of the user. The
-  > server MUST check that the key is a valid authenticator for the user, and MUST check
-  > that the signature is valid.
-- Note: RFC 4252 defines the check of the key against the user. The file is the OpenSSH default; other locations can be set, and Windows uses another file for administrators.
+  > When the server receives this message, it MUST check whether the supplied key is acceptable for
+  > authentication
+- Note: defining standard. RFC 4252 defines login with a public key: its messages, signature and checks.
+- Note: The RFC defines the check; the file is OpenSSH’s default place for the allowed keys, stated by Microsoft and by OpenBSD. Leaves out that the path can be configured.
+- Note: current on 2026-12-25. `microsoft-azure-ssh-detailed`, `microsoft-openssh-server-config`, `openbsd-man-sshd-config`, `openbsd-man-sshd`, `rfc-4252` are in force or live, as the list of sources below records.
 
 ### units[0].steps[3].deep[2] (step "public-key-authentication", Go deeper) — ✅
 
 Claim: The signature covers this session’s ID, so it can’t be reused in another session.
 
 - `rfc-4253` §7.2
-  > The exchange hash H from the first key exchange is additionally used as the session
-  > identifier, which is a unique identifier for this connection. It is used by
-  > authentication methods as a part of the data that is signed as a proof of possession of
-  > a private key.
+  > The exchange hash H from the first key exchange is additionally used as the session identifier,
+  > which is a unique identifier for this connection. It is used by authentication methods as a part
+  > of the data that is signed as a proof of possession of a private key.
 - `rfc-4252` §7
-  > The value of 'signature' is a signature by the corresponding private key over the
-  > following data, in the following order: … session identifier
+  > The value of 'signature' is a signature by the corresponding private key over the following
+  > data, in the following order: string session identifier
 - `rfc-4252` §1
-  > The session identifier uniquely identifies this session and is suitable for signing in
-  > order to prove ownership of a private key.
-- Note: RFC 4253 defines the session identifier and RFC 4252 the data that is signed. Both are current.
+  > The session identifier uniquely identifies this session and is suitable for signing in order to
+  > prove ownership of a private key.
+- Note: defining standard. RFC 4253 defines the session identifier and the keys made from the exchange; RFC 4252 defines login with a public key: its messages, signature and checks; RFC 4252 defines the SSH login protocol and its use of the session identifier.
+- Note: current on 2026-12-25. `rfc-4253`, `rfc-4252` are in force or live, as the list of sources below records.
 
 ### units[0].steps[3].deep[3] (step "public-key-authentication", Go deeper) — ✅
 
 Claim: Passwords also work, over the encrypted connection, but keys are safer, and a passphrase can protect the private key.
 
 - `rfc-4252` §8
-  > Note that even though the cleartext password is transmitted in the packet, the entire
-  > packet is encrypted by the transport layer.
+  > Note that even though the cleartext password is transmitted in the packet, the entire packet is
+  > encrypted by the transport layer.
 - `microsoft-azure-ssh-detailed` §Overview of SSH and keys
-  > Although SSH provides an encrypted connection, using passwords with SSH connections
-  > still leaves the VM vulnerable to brute-force attacks. We recommend connecting to a VM
-  > over SSH using a public-private key pair, also known as SSH keys.
+  > Although SSH provides an encrypted connection, using passwords with SSH connections still leaves
+  > the VM vulnerable to brute-force attacks. We recommend connecting to a VM over SSH using a
+  > public-private key pair, also known as SSH keys.
 - `rfc-4251` §9.4.5
   > If the server has been compromised, using password authentication will reveal a valid
-  > username/password combination to the attacker, which may lead to further compromises. …
-  > This vulnerability can be mitigated by using an alternative form of authentication.
+  > username/password combination to the attacker, which may lead to further compromises. This
+  > vulnerability can be mitigated by using an alternative form of authentication.
 - `rfc-4252` §7
-  > Private keys are often stored in an encrypted form at the client host, and the user must
-  > supply a passphrase before the signature can be generated.
+  > Private keys are often stored in an encrypted form at the client host, and the user must supply
+  > a passphrase before the signature can be generated.
 - `rfc-4251` §9.4.4
-  > This risk can be mitigated by the use of passphrases on private keys
-- Note: RFC 4252 defines both login methods. That keys are safer is confirmed by Microsoft and by RFC 4251 independently.
+  > This risk can be mitigated by the use of passphrases on private keys; however, this is not an
+  > enforceable policy.
+- Note: defining standard. RFC 4252 defines login with a password; RFC 4252 defines login with a public key: its messages, signature and checks.
+- Note: That keys are safer is stated by Microsoft (guessing attacks) and by RFC 4251 (a compromised server learns a password).
+- Note: current on 2026-12-25. `rfc-4252`, `microsoft-azure-ssh-detailed`, `rfc-4251` are in force or live, as the list of sources below records.
 
 ### units[0].steps[3].deep[4] (step "public-key-authentication", Go deeper) — ✅
 
 Claim: ssh-agent holds unlocked keys so you don’t retype the passphrase.
 
 - `rfc-9987` §1
-  > Holding keys in an agent offers usability and security advantages to loading and
-  > unwrapping them at each use, as each key unwrapping may require entry of a passphrase.
+  > Holding keys in an agent offers usability and security advantages to loading and unwrapping them
+  > at each use, as each key unwrapping may require entry of a passphrase.
 - `microsoft-openssh-overview` §OpenSSH for Windows overview
   > ssh-agent stores private keys used for public key authentication
-- Note: RFC 9987 is the current definition of the SSH agent protocol. ssh-agent is the OpenSSH program of that kind.
+- Note: defining standard. RFC 9987 defines the SSH agent and what it holds.
+- Note: current on 2026-12-25. `rfc-9987`, `microsoft-openssh-overview` are in force or live, as the list of sources below records.
 
 ### units[0].steps[4].deep[0] (step "channel-open", Go deeper) — ✅
 
 Claim: Channel types include session (a shell or one command), direct-tcpip (forwarding a port from your side) and forwarded-tcpip (forwarding a port from the server’s side).
 
 - `rfc-4254` §6
-  > A session is a remote execution of a program. The program may be a shell, an
-  > application, a system command, or some built-in subsystem.
+  > A session is a remote execution of a program. The program may be a shell, an application, a
+  > system command, or some built-in subsystem.
 - `rfc-4254` §6.1
-  > A session is started by sending the following message. … string "session"
+  > A session is started by sending the following message. byte SSH_MSG_CHANNEL_OPEN string
+  > "session"
 - `rfc-4254` §7.2
-  > When a connection comes to a locally forwarded TCP/IP port, the following packet is sent
-  > to the other side. … string "direct-tcpip"
-- `rfc-4254` §7.2
-  > When a connection comes to a port for which remote forwarding has been requested, a
-  > channel is opened to forward the port to the other side. … string "forwarded-tcpip"
-- Note: RFC 4254 defines these channel types. RFC 4254 is the current SSH connection standard; not obsoleted.
+  > When a connection comes to a port for which remote forwarding has been requested, a channel is
+  > opened to forward the port to the other side. … string "forwarded-tcpip" … When a connection
+  > comes to a locally forwarded TCP/IP port, the following packet is sent to the other side. …
+  > string "direct-tcpip"
+- Note: defining standard. RFC 4254 defines a session; RFC 4254 defines the session channel type; RFC 4254 defines the two port-forwarding channel types.
+- Note: The text says “include”, so X11 and other types are left open.
+- Note: current on 2026-12-25. `rfc-4254` is in force or live, as the list of sources below records.
 
 ### units[0].steps[4].deep[1] (step "channel-open", Go deeper) — ✅
 
 Claim: Requests on a session include pty-req (a terminal), env, shell, exec (one command) and subsystem (such as sftp).
 
 - `rfc-4254` §6.2
-  > A pseudo-terminal can be allocated for the session by sending the following message. …
-  > string "pty-req"
+  > A pseudo-terminal can be allocated for the session by sending the following message. byte
+  > SSH_MSG_CHANNEL_REQUEST uint32 recipient channel string "pty-req"
 - `rfc-4254` §6.4
-  > Environment variables may be passed to the shell/command to be started later.
+  > Environment variables may be passed to the shell/command to be started later. … string "env"
 - `rfc-4254` §6.5
-  > This message will request that the user's default shell (typically defined in
-  > /etc/passwd in UNIX systems) be started at the other end.
-- `rfc-4254` §6.5
-  > This message will request that the server start the execution of the given command.
-- `rfc-4254` §6.5
-  > This last form executes a predefined subsystem. It is expected that these will include a
-  > general file transfer mechanism, and possibly other features.
+  > This message will request that the user's default shell (typically defined in /etc/passwd in
+  > UNIX systems) be started at the other end. … This message will request that the server start the
+  > execution of the given command. … This last form executes a predefined subsystem. It is expected
+  > that these will include a general file transfer mechanism, and possibly other features.
 - `openbsd-man-sshd-config` §DESCRIPTION
-  > The command sftp-server implements the SFTP file transfer subsystem.
+  > Configures an external subsystem (e.g. file transfer daemon). … The command sftp-server
+  > implements the SFTP file transfer subsystem.
 - `microsoft-openssh-overview` §OpenSSH for Windows overview
   > sftp is the service that provides the Secure File Transfer Protocol, and runs over SSH
-- Note: RFC 4254 defines the requests. SFTP as a subsystem is OpenSSH's own term. RFC 4254 is the current SSH connection standard; not obsoleted.
+- Note: defining standard. RFC 4254 defines the pty-req request; RFC 4254 defines the env request; RFC 4254 defines the shell, exec and subsystem requests.
+- Note: current on 2026-12-25. `rfc-4254`, `openbsd-man-sshd-config`, `microsoft-openssh-overview` are in force or live, as the list of sources below records.
 
 ### units[0].steps[4].deep[2] (step "channel-open", Go deeper) — ✅
 
 Claim: Each channel has its own flow-control window.
 
 - `rfc-4254` §5
-  > Channels are flow-controlled. No data may be sent to a channel until a message is
-  > received to indicate that window space is available.
-- Note: RFC 4254 defines the channel window; each side states an initial size when a channel is opened (§5.1). RFC 4254 is the current SSH connection standard; not obsoleted.
+  > Channels are flow-controlled. No data may be sent to a channel until a message is received to
+  > indicate that window space is available.
+- Note: defining standard. RFC 4254 defines channels, their numbers and their windows.
+- Note: current on 2026-12-25. `rfc-4254` is in force or live, as the list of sources below records.
 
 ### units[0].steps[5].deep[0] (step "interactive-session", Go deeper) — ✅
 
 Claim: Most of a keystroke packet isn’t the keystroke: the smallest SSH packet is about 28 bytes.
 
 - `rfc-4253` §5.3
-  > The minimum packet size is in the order of 28 bytes (depending on negotiated
-  > algorithms). The increase is negligible for large packets, but very significant for
-  > one-byte packets (telnet-type sessions).
-- Note: RFC 4253 defines the SSH packet. The exact minimum depends on the algorithms, which the claim covers with its rounding word. RFC 4253 is the current SSH transport layer standard; no later RFC obsoletes it, and none of its updates touches this.
+  > The minimum packet size is in the order of 28 bytes (depending on negotiated algorithms). The
+  > increase is negligible for large packets, but very significant for one-byte packets (telnet-type
+  > sessions).
+- Note: defining standard. RFC 4253 defines the packet format and gives its overhead.
+- Note: A round figure: the exact size depends on the methods chosen, and the source says so.
+- Note: current on 2026-12-25. `rfc-4253` is in force or live, as the list of sources below records.
 
 ### units[0].steps[5].deep[1] (step "interactive-session", Go deeper) — ✅
 
 Claim: Because the size and timing of packets can leak a little information, SSH software can send dummy packets to hide it.
 
 - `rfc-4251` §9.3.9
-  > For example, it has been shown that traffic analysis of an SSH session can yield
-  > information about the length of the password - [Openwall] and [USENIX]. Implementers
-  > should use the SSH_MSG_IGNORE packet, along with the inclusion of random lengths of
-  > padding, to thwart attempts at traffic analysis.
+  > it has been shown that traffic analysis of an SSH session can yield information about the length
+  > of the password - [Openwall] and [USENIX]. Implementers should use the SSH_MSG_IGNORE packet,
+  > along with the inclusion of random lengths of padding, to thwart attempts at traffic analysis.
 - `openbsd-man-ssh-config` §DESCRIPTION
-  > Specifies whether ssh(1) should try to obscure inter-keystroke timings from passive
-  > observers of network traffic. If enabled, then for interactive sessions, ssh(1) will
-  > send keystrokes at fixed intervals of a few tens of milliseconds and will send fake
-  > keystroke packets for some time after typing ceases.
-- Note: Two independent sources: an IETF standard and the OpenSSH manual.
+  > Specifies whether ssh(1) should try to obscure inter-keystroke timings from passive observers of
+  > network traffic. If enabled, then for interactive sessions, ssh(1) will send keystrokes at fixed
+  > intervals of a few tens of milliseconds and will send fake keystroke packets for some time after
+  > typing ceases.
+- Note: Two independent documents: the RFC names the leak and the ignore packet, and OpenSSH’s manual describes the fake keystrokes it sends.
+- Note: current on 2026-12-25. `rfc-4251`, `openbsd-man-ssh-config` are in force or live, as the list of sources below records.
 
 ### units[0].steps[5].deep[2] (step "interactive-session", Go deeper) — ✅
 
 Claim: When the shell ends, the server reports how it ended and closes the channel.
 
 - `rfc-4254` §6.10
-  > When the command running at the other end terminates, the following message can be sent
-  > to return the exit status of the command. Returning the status is RECOMMENDED. No
-  > acknowledgement is sent for this message. The channel needs to be closed with
-  > SSH_MSG_CHANNEL_CLOSE after this message.
-- Note: RFC 4254 defines the exit status message. Sending it is recommended rather than required, which the claim leaves out. RFC 4254 is the current SSH connection standard; not obsoleted.
+  > When the command running at the other end terminates, the following message can be sent to
+  > return the exit status of the command. Returning the status is RECOMMENDED. … The channel needs
+  > to be closed with SSH_MSG_CHANNEL_CLOSE after this message.
+- Note: defining standard. RFC 4254 defines the report of how a program ended.
+- Note: Leaves out that the status report is recommended and not required.
+- Note: current on 2026-12-25. `rfc-4254` is in force or live, as the list of sources below records.
 
 ### units[0].learn.lead[0] ("lead-1") — ✅
 
 Claim: SSH set up an encrypted connection, checked that the server was the one you meant, logged you in with a key, then carried every keystroke to the server.
 
 - `rfc-4251` §1
-  > Secure Shell (SSH) is a protocol for secure remote login and other secure network
-  > services over an insecure network.
-- `rfc-4251` §1
-  > The Transport Layer Protocol [SSH-TRANS] provides server authentication,
+  > Secure Shell (SSH) is a protocol for secure remote login and other secure network services over
+  > an insecure network. … The Transport Layer Protocol [SSH-TRANS] provides server authentication,
   > confidentiality, and integrity.
 - `rfc-4251` §4.1
-  > The server host key is used during key exchange to verify that the client is really
-  > talking to the correct server.
+  > The server host key is used during key exchange to verify that the client is really talking to
+  > the correct server.
 - `rfc-4252` §7
-  > This method works by sending a signature created with a private key of the user. The
-  > server MUST check that the key is a valid authenticator for the user, and MUST check
-  > that the signature is valid.
+  > With this method, the possession of a private key serves as authentication. This method works by
+  > sending a signature created with a private key of the user.
 - `rfc-4254` §6.6
-  > Data transfer for a session is done using SSH_MSG_CHANNEL_DATA and
-  > SSH_MSG_CHANNEL_EXTENDED_DATA packets and the window mechanism.
-- Note: Each marked document defines its own part of SSH: the architecture, the key login and the session data. All are current.
+  > Data transfer for a session is done using SSH_MSG_CHANNEL_DATA and SSH_MSG_CHANNEL_EXTENDED_DATA
+  > packets and the window mechanism.
+- Note: defining standard. RFC 4251 defines SSH’s architecture: what it is for, its name and its three parts; RFC 4251 defines the host key and how a client comes to trust it; RFC 4252 defines login with a public key: its messages, signature and checks; RFC 4254 defines how a session’s data is carried.
+- Note: A recap of this lesson’s example, so “with a key” is the case shown and not the only one.
+- Note: current on 2026-12-25. `rfc-4251`, `rfc-4252`, `rfc-4254` are in force or live, as the list of sources below records.
 
 ### units[0].learn.terms[0] ("term-version") — ✅
 
 Claim: Version exchange: Each side says which SSH version and which software it runs
 
 - `rfc-4253` §4.2
-  > When the connection has been established, both sides MUST send an identification string.
-  > This identification string MUST be … SSH-protoversion-softwareversion SP comments CR LF
-- `rfc-4253` §4.2
-  > The 'softwareversion' string is primarily used to trigger compatibility extensions and
-  > to indicate the capabilities of an implementation.
-- Note: RFC 4253 defines the version exchange. RFC 4253 is the current SSH transport layer standard; no later RFC obsoletes it, and none of its updates touches this.
+  > When the connection has been established, both sides MUST send an identification string. This
+  > identification string MUST be SSH-protoversion-softwareversion SP comments CR LF
+- Note: defining standard. RFC 4253 defines the version line and what follows it.
+- Note: current on 2026-12-25. `rfc-4253` is in force or live, as the list of sources below records.
 
 ### units[0].learn.terms[1] ("term-kexinit") — ✅
 
 Claim: Algorithm negotiation (KEXINIT): The message where each side lists the methods it can use
 
 - `rfc-4253` §7.1
-  > Key exchange begins by each side sending the following packet: … byte SSH_MSG_KEXINIT
-- `rfc-4253` §7.1
-  > Each supported (allowed) algorithm MUST be listed in order of preference, from most to
-  > least.
-- Note: RFC 4253 defines the negotiation and its message. RFC 4253 is the current SSH transport layer standard; no later RFC obsoletes it, and none of its updates touches this.
+  > Key exchange begins by each side sending the following packet: byte SSH_MSG_KEXINIT … Each
+  > supported (allowed) algorithm MUST be listed in order of preference, from most to least.
+- Note: defining standard. RFC 4253 defines KEXINIT and how methods are chosen.
+- Note: current on 2026-12-25. `rfc-4253` is in force or live, as the list of sources below records.
 
 ### units[0].learn.terms[2] ("term-kex") — ✅
 
 Claim: Key exchange: How both sides work out the same secret without sending it
 
 - `rfc-4253` §8
-  > The Diffie-Hellman (DH) key exchange provides a shared secret that cannot be determined
-  > by either party alone. The key exchange is combined with a signature with the host key
-  > to provide host authentication.
+  > The Diffie-Hellman (DH) key exchange provides a shared secret that cannot be determined by
+  > either party alone. The key exchange is combined with a signature with the host key to provide
+  > host authentication.
 - `rfc-9941` §3
-  > The key agreement is done by the X25519 Diffie-Hellman protocol as described in Section
-  > 3 ("Key Exchange Methods") of [RFC8731] and by the key encapsulation method described in
+  > The key agreement is done by the X25519 Diffie-Hellman protocol as described in Section 3 ("Key
+  > Exchange Methods") of [RFC8731] and by the key encapsulation method described in
   > [NTRUPrimePQCS].
 - `rfc-7748` §6.1
-  > Both now share K = X25519(a, X25519(b, 9)) = X25519(b, X25519(a, 9)) as a shared secret.
-- Note: RFC 4253 defines the key exchange, and RFC 9941 the method in this example. Only the public values are in the messages; the secret is computed at each end.
+  > Using their generated values and the received input, Alice computes X25519(a, K_B) and Bob
+  > computes X25519(b, K_A). Both now share K = X25519(a, X25519(b, 9)) = X25519(b, X25519(a, 9)) as
+  > a shared secret.
+- Note: defining standard. RFC 4253 defines the key exchange and the host key’s signature on it; RFC 9941 defines the sntrup761x25519-sha512 method and its messages.
+- Note: Leaves out how the post-quantum half of the secret is made.
+- Note: current on 2026-12-25. `rfc-4253`, `rfc-9941`, `rfc-7748` are in force or live, as the list of sources below records.
 
 ### units[0].learn.terms[3] ("term-hostkey") — ✅
 
 Claim: Host key: The key a server proves its identity with
 
 - `rfc-4251` §4.1
-  > The server host key is used during key exchange to verify that the client is really
-  > talking to the correct server.
+  > The server host key is used during key exchange to verify that the client is really talking to
+  > the correct server.
 - `rfc-4253` §8
-  > C verifies that K_S really is the host key for S (e.g., using certificates or a local
-  > database).
-- Note: RFC 4251 defines the host key and RFC 4253 how it is used. Both are current.
+  > S sends (K_S || f || s) to C. … C verifies that K_S really is the host key for S (e.g., using
+  > certificates or a local database).
+- Note: defining standard. RFC 4251 defines the host key and how a client comes to trust it; RFC 4253 defines the key exchange and the host key’s signature on it.
+- Note: current on 2026-12-25. `rfc-4251`, `rfc-4253` are in force or live, as the list of sources below records.
 
 ### units[0].learn.terms[4] ("term-knownhosts") — ✅
 
 Claim: known_hosts: Your list of servers and their saved host keys
 
 - `rfc-4251` §4.1
-  > The client has a local database that associates each host name (as typed by the user)
-  > with the corresponding public host key.
+  > The client has a local database that associates each host name (as typed by the user) with the
+  > corresponding public host key.
 - `microsoft-azure-ssh-quick` §SSH into your VM
-  > The VM is added to your ~/.ssh/known_hosts file, and you won't be asked to connect again
-  > until either the public key on your Azure VM changes or the server name is removed from
+  > The VM is added to your ~/.ssh/known_hosts file, and you won't be asked to connect again until
+  > either the public key on your Azure VM changes or the server name is removed from
   > ~/.ssh/known_hosts.
 - `cisco-ssh-configure` §SSH Client Debug (Linux/macOS)
-  > debug1: Host '10.82.139.71' is known and matches the RSA host key. … debug1: Found key
-  > in /Users/ciscouser/.ssh/known_hosts:2
-- Note: RFC 4251 defines the client's list of host names and keys; the file's name comes from the Microsoft and Cisco pages, which agree independently.
+  > debug1: Found key in /Users/ciscouser/.ssh/known_hosts:2
+- Note: defining standard. RFC 4251 defines the host key and how a client comes to trust it.
+- Note: The RFC defines the client’s local list of host names and keys; Microsoft and Cisco each show it under this file name.
+- Note: current on 2026-12-25. `rfc-4251`, `microsoft-azure-ssh-quick`, `cisco-ssh-configure` are in force or live, as the list of sources below records.
 
 ### units[0].learn.terms[5] ("term-keypair") — ✅
 
 Claim: Key pair: A private key that stays on your computer, and a public half that goes on the server
 
 - `rfc-4252` §7
-  > This method works by sending a signature created with a private key of the user. The
-  > server MUST check that the key is a valid authenticator for the user, and MUST check
-  > that the signature is valid.
+  > With this method, the possession of a private key serves as authentication. This method works by
+  > sending a signature created with a private key of the user. … Private keys are often stored in
+  > an encrypted form at the client host
 - `microsoft-azure-ssh-detailed` §Overview of SSH and keys
   > The public key is placed on your VM. The private key remains on your local system.
 - `microsoft-openssh-keys` §Key pairs
-  > The public key is what is placed on the SSH server and can be shared without
-  > compromising the private key.
-- Note: RFC 4252 defines how the pair is used to log in. The two Microsoft pages count as one source.
+  > The public key is what is placed on the SSH server and can be shared without compromising the
+  > private key.
+- Note: defining standard. RFC 4252 defines login with a public key: its messages, signature and checks.
+- Note: current on 2026-12-25. `rfc-4252`, `microsoft-azure-ssh-detailed`, `microsoft-openssh-keys` are in force or live, as the list of sources below records.
 
 ### units[0].learn.terms[6] ("term-channel") — ✅
 
@@ -923,217 +950,226 @@ Claim: Channel: One separate conversation inside the connection
 - `rfc-4254` §5
   > All terminal sessions, forwarded connections, etc., are channels. Either side may open a
   > channel. Multiple channels are multiplexed into a single connection.
-- Note: RFC 4254 defines the channel. RFC 4254 is the current SSH connection standard; not obsoleted.
+- Note: defining standard. RFC 4254 defines channels, their numbers and their windows.
+- Note: current on 2026-12-25. `rfc-4254` is in force or live, as the list of sources below records.
 
 ### units[0].learn.terms[7] ("term-shell") — ✅
 
 Claim: Shell: The program that reads your commands
 
 - `rfc-4254` §6.5
-  > Once the session has been set up, a program is started at the remote end. The program
-  > can be a shell, an application program, or a subsystem with a host-independent name.
-- `rfc-4254` §6.5
-  > All input and output from these SHOULD be redirected to the channel or to the encrypted
-  > tunnel.
+  > This message will request that the user's default shell (typically defined in /etc/passwd in
+  > UNIX systems) be started at the other end. … All input and output from these SHOULD be
+  > redirected to the channel or to the encrypted tunnel.
 - `microsoft-openssh-server-config` §Configuring the default shell for OpenSSH in Windows
-  > The default command shell provides the experience a user sees when connecting to the
-  > server by using SSH.
-- Note: RFC 4254 defines the shell as the program a session starts and feeds with the user's input; Microsoft's page calls it a command shell. The claim puts that in plain words.
+  > The default command shell provides the experience a user sees when connecting to the server by
+  > using SSH. The initial default in Windows is the Windows command prompt (cmd.exe).
+- Note: defining standard. RFC 4254 defines the shell, exec and subsystem requests.
+- Note: “Reads your commands” is a beginner’s wording of the two passages: a program, called a command shell or command prompt, that is started on the server and takes its input from the channel. Leaves out that a shell also runs what it reads, which the lesson says elsewhere.
+- Note: current on 2026-12-25. `rfc-4254`, `microsoft-openssh-server-config` are in force or live, as the list of sources below records.
 
 ### units[0].learn.pattern ("pattern") — ✅
 
-Claim: Version Exchange > Negotiation > Key Exchange > Authentication > Channel | Every SSH login goes this way. Everything after the key exchange is encrypted.
+Claim: Version Exchange, Negotiation, Key Exchange, Authentication, Channel. Every SSH login goes this way. Everything after the key exchange is encrypted.
 
 - `rfc-4253` §4.2
-  > When the connection has been established, both sides MUST send an identification string.
-  > This identification string MUST be … SSH-protoversion-softwareversion SP comments CR LF
+  > When the connection has been established, both sides MUST send an identification string. This
+  > identification string MUST be SSH-protoversion-softwareversion SP comments CR LF … Key exchange
+  > will begin immediately after sending this identifier.
 - `rfc-4253` §7.1
-  > Key exchange begins by each side sending the following packet: … byte SSH_MSG_KEXINIT
+  > Key exchange begins by each side sending the following packet: byte SSH_MSG_KEXINIT
 - `rfc-4253` §8
-  > The Diffie-Hellman (DH) key exchange provides a shared secret that cannot be determined
-  > by either party alone. The key exchange is combined with a signature with the host key
-  > to provide host authentication.
+  > The Diffie-Hellman (DH) key exchange provides a shared secret that cannot be determined by
+  > either party alone. The key exchange is combined with a signature with the host key to provide
+  > host authentication.
 - `rfc-4252` §1
-  > The SSH authentication protocol is a general-purpose user authentication protocol. It is
-  > intended to be run over the SSH transport layer protocol [SSH-TRANS].
+  > The session identifier uniquely identifies this session and is suitable for signing in order to
+  > prove ownership of a private key.
 - `rfc-4254` §5
   > All terminal sessions, forwarded connections, etc., are channels. Either side may open a
   > channel. Multiple channels are multiplexed into a single connection.
 - `rfc-4251` §1
-  > It runs over the user authentication protocol.
+  > The client sends a service request once a secure transport layer connection has been
+  > established. A second service request is sent after user authentication is complete.
 - `rfc-4253` §7.3
-  > Key exchange ends by each side sending an SSH_MSG_NEWKEYS message. This message is sent
-  > with the old keys and algorithms. All messages sent after this message MUST use the new
-  > keys and algorithms.
-- Note: The marked RFCs define the five stages and their order. Left out: the no-encryption cipher, which exists but is not recommended, and logins that need no proof.
+  > Key exchange ends by each side sending an SSH_MSG_NEWKEYS message. This message is sent with the
+  > old keys and algorithms. All messages sent after this message MUST use the new keys and
+  > algorithms.
+- Note: defining standard. RFC 4253 defines the version line and what follows it; RFC 4253 defines KEXINIT and how methods are chosen; RFC 4253 defines the key exchange and the host key’s signature on it; RFC 4252 defines the SSH login protocol and its use of the session identifier; RFC 4254 defines channels, their numbers and their windows; RFC 4251 defines SSH’s architecture: what it is for, its name and its three parts; RFC 4253 defines NEWKEYS.
+- Note: Leaves out reused connections, which skip the first steps, and the cipher named none, which the RFC recommends against.
+- Note: current on 2026-12-25. `rfc-4253`, `rfc-4252`, `rfc-4254`, `rfc-4251` are in force or live, as the list of sources below records.
 
 ### units[0].learn.why[0] ("why-1") — ✅
 
 Claim: Before SSH, people used Telnet and rlogin, which were far less safe: Telnet sent everything as plain text.
 
 - `rfc-4251` §4.1
-  > while still providing a much higher level of security than that offered by older
-  > solutions (e.g., telnet [RFC0854] and rlogin [RFC1282]).
+  > while still providing a much higher level of security than that offered by older solutions
+  > (e.g., telnet [RFC0854] and rlogin [RFC1282]).
 - `nist-ir-7966` §3
-  > What distinguishes the SSH protocol from earlier remote administration protocols, such
-  > as telnet, remote shell (rsh), remote login (rlogin), and remote copy (rcp), is its
-  > built-in support for robust security features such as secure user and device
-  > authentication and transmission encryption. SSH has almost completely taken the place of
-  > these insecure remote administration protocols.
+  > What distinguishes the SSH protocol from earlier remote administration protocols, such as
+  > telnet, remote shell (rsh), remote login (rlogin), and remote copy (rcp), is its built-in
+  > support for robust security features such as secure user and device authentication and
+  > transmission encryption. SSH has almost completely taken the place of these insecure remote
+  > administration protocols.
 - `nist-sp800-123` §6.5
-  > do not use less secure protocols (e.g., telnet, FTP, NFS, HTTP) unless absolutely
-  > required and tunneled over an encrypted protocol, such as SSH, SSL, or IPsec.
+  > Use secure protocols that can provide encryption of both passwords and data (e.g., SSH, HTTPS);
+  > do not use less secure protocols (e.g., telnet, FTP, NFS, HTTP)
 - `cloudflare-ssh` §What is the Secure Shell (SSH) protocol?
-  > Older remote management protocols like Telnet transported administrators' commands in a
-  > form that anyone could see.
-- Note: NIST and Cloudflare independently confirm that Telnet had no encryption.
+  > Older remote management protocols like Telnet transported administrators' commands in a form
+  > that anyone could see.
+- Note: Leaves out Telnet’s rarely used encryption option.
+- Note: current on 2026-12-25. `rfc-4251`, `nist-ir-7966`, `nist-sp800-123`, `cloudflare-ssh` are in force or live, as the list of sources below records.
 
 ### units[0].learn.why[1] ("why-2") — ✅
 
 Claim: SSH does the same job over an encrypted connection, checks that you’ve reached the right server, and lets you log in with a key instead of a password.
 
 - `rfc-4251` §1
-  > The Transport Layer Protocol [SSH-TRANS] provides server authentication,
+  > Secure Shell (SSH) is a protocol for secure remote login and other secure network services over
+  > an insecure network. … The Transport Layer Protocol [SSH-TRANS] provides server authentication,
   > confidentiality, and integrity.
 - `rfc-4251` §4.1
-  > The server host key is used during key exchange to verify that the client is really
-  > talking to the correct server.
+  > The server host key is used during key exchange to verify that the client is really talking to
+  > the correct server.
 - `rfc-4252` §7
-  > This method works by sending a signature created with a private key of the user. The
-  > server MUST check that the key is a valid authenticator for the user, and MUST check
-  > that the signature is valid.
-- Note: RFC 4251 and RFC 4252 define these three services. Both are current.
+  > With this method, the possession of a private key serves as authentication. This method works by
+  > sending a signature created with a private key of the user.
+- Note: defining standard. RFC 4251 defines SSH’s architecture: what it is for, its name and its three parts; RFC 4251 defines the host key and how a client comes to trust it; RFC 4252 defines login with a public key: its messages, signature and checks.
+- Note: current on 2026-12-25. `rfc-4251`, `rfc-4252` are in force or live, as the list of sources below records.
 
 ### units[0].learn.why[2] ("why-3") — ✅
 
 Claim: Administrators use it as a standard way to log in to and manage remote machines, from servers to routers.
 
 - `microsoft-openssh-overview` §OpenSSH for Windows overview
-  > OpenSSH is the open-source version of the Secure Shell (SSH) tools used by
-  > administrators of Linux and other non-Windows for cross-platform management of remote
-  > systems.
+  > OpenSSH is the open-source version of the Secure Shell (SSH) tools used by administrators of
+  > Linux and other non-Windows for cross-platform management of remote systems.
 - `nist-ir-7966` §3
-  > Today, SSH software is natively included and used as the primary remote administration
-  > mechanism for many operating systems and devices, including Linux, Unix, routers,
-  > firewalls, network appliances, security appliances, and other systems.
+  > Today, SSH software is natively included and used as the primary remote administration mechanism
+  > for many operating systems and devices, including Linux, Unix, routers, firewalls, network
+  > appliances
 - `cisco-ssh-configure` §Introduction
   > This document describes how to configure and debug Secure Shell (SSH) on Cisco routers.
-- Note: Three independent sources agree.
+- Note: current on 2026-12-25. `microsoft-openssh-overview`, `nist-ir-7966`, `cisco-ssh-configure` are in force or live, as the list of sources below records.
 
 ### units[0].learn.deep[0] ("deep-1", Learn's Go deeper) — ✅
 
 Claim: SSH has three layers: transport (version, key exchange, encryption), user authentication (publickey, password, keyboard-interactive) and connection (channels).
 
 - `rfc-4251` §1
-  > It consists of three major components:
-- `rfc-4251` §1
-  > The Transport Layer Protocol [SSH-TRANS] provides server authentication,
-  > confidentiality, and integrity.
-- `rfc-4251` §1
-  > The User Authentication Protocol [SSH-USERAUTH] authenticates the client-side user to
-  > the server.
-- `rfc-4251` §1
-  > The Connection Protocol [SSH-CONNECT] multiplexes the encrypted tunnel into several
-  > logical channels.
+  > It consists of three major components: o The Transport Layer Protocol [SSH-TRANS] provides
+  > server authentication, confidentiality, and integrity. … The User Authentication Protocol
+  > [SSH-USERAUTH] authenticates the client-side user to the server. … The Connection Protocol
+  > [SSH-CONNECT] multiplexes the encrypted tunnel into several logical channels.
 - `rfc-4253` §4.2
-  > When the connection has been established, both sides MUST send an identification string.
-  > This identification string MUST be … SSH-protoversion-softwareversion SP comments CR LF
+  > When the connection has been established, both sides MUST send an identification string. This
+  > identification string MUST be SSH-protoversion-softwareversion SP comments CR LF
 - `rfc-4252` §7
   > The only REQUIRED authentication 'method name' is "publickey" authentication.
 - `rfc-4252` §8
-  > Password authentication uses the following packets.
+  > All implementations SHOULD support password authentication.
 - `rfc-4256` §1
   > The name for this authentication method is "keyboard-interactive".
 - `rfc-4254` §5
   > All terminal sessions, forwarded connections, etc., are channels. Either side may open a
   > channel. Multiple channels are multiplexed into a single connection.
-- Note: RFC 4251 defines the three parts, RFC 4252 the first two methods and RFC 4256 the third. Host-based login is left out.
+- Note: defining standard. RFC 4251 defines SSH’s architecture: what it is for, its name and its three parts; RFC 4253 defines the version line and what follows it; RFC 4252 defines login with a public key: its messages, signature and checks; RFC 4252 defines login with a password; RFC 4256 defines the keyboard-interactive login method; RFC 4254 defines channels, their numbers and their windows.
+- Note: Leaves out the rarer host-based login.
+- Note: current on 2026-12-25. `rfc-4251`, `rfc-4253`, `rfc-4252`, `rfc-4256`, `rfc-4254` are in force or live, as the list of sources below records.
 
 ### units[0].learn.deep[1] ("deep-2", Learn's Go deeper) — ✅
 
 Claim: One connection can also forward ports, either way or as a SOCKS proxy (ssh -D), and copy files (scp, sftp).
 
 - `rfc-4254` §7.2
-  > When a connection comes to a port for which remote forwarding has been requested, a
-  > channel is opened to forward the port to the other side. … string "forwarded-tcpip"
-- `rfc-4254` §7.2
-  > When a connection comes to a locally forwarded TCP/IP port, the following packet is sent
-  > to the other side. … string "direct-tcpip"
+  > When a connection comes to a port for which remote forwarding has been requested, a channel is
+  > opened to forward the port to the other side. … string "forwarded-tcpip" … When a connection
+  > comes to a locally forwarded TCP/IP port, the following packet is sent to the other side. …
+  > string "direct-tcpip"
 - `microsoft-hdinsight-ssh-tunnel` §Create a tunnel using the SSH command
   > ssh -C2qTnNf -D 9876 sshuser@CLUSTERNAME-ssh.azurehdinsight.net
 - `openbsd-man-ssh` §DESCRIPTION
-  > Currently the SOCKS4 and SOCKS5 protocols are supported, and ssh will act as a SOCKS
-  > server.
+  > Specifies a local “dynamic” application-level port forwarding. … Currently the SOCKS4 and SOCKS5
+  > protocols are supported, and ssh will act as a SOCKS server.
 - `microsoft-openssh-overview` §OpenSSH for Windows overview
   > scp is a file copy utility that runs on SSH
 - `microsoft-openssh-overview` §OpenSSH for Windows overview
   > sftp is the service that provides the Secure File Transfer Protocol, and runs over SSH
 - `openbsd-man-sftp` §DESCRIPTION
-  > sftp is a file transfer program, similar to ftp(1), which performs all operations over
-  > an encrypted ssh(1) transport.
+  > sftp is a file transfer program, similar to ftp(1), which performs all operations over an
+  > encrypted ssh(1) transport.
 - `nist-ir-7966` §3.2
-  > File transfers. SSH is used as the foundation of the Secure Copy (scp) and Secure File
-  > Transfer Protocol (SFTP) protocols.
-- Note: RFC 4254 defines the forwarding channels. The SOCKS option rests on Microsoft and OpenSSH, and the file tools on Microsoft, OpenSSH and NIST.
+  > SSH is used as the foundation of the Secure Copy (scp) and Secure File Transfer Protocol (SFTP)
+  > protocols.
+- Note: defining standard. RFC 4254 defines the two port-forwarding channel types.
+- Note: current on 2026-12-25. `rfc-4254`, `microsoft-hdinsight-ssh-tunnel`, `openbsd-man-ssh`, `microsoft-openssh-overview`, `openbsd-man-sftp`, `nist-ir-7966` are in force or live, as the list of sources below records.
 
 ### units[0].learn.deep[2] ("deep-3", Learn's Go deeper) — ✅
 
 Claim: On servers you run, use keys and turn off password logins.
 
 - `microsoft-azure-ssh-detailed` §Overview of SSH and keys
-  > Although SSH provides an encrypted connection, using passwords with SSH connections
-  > still leaves the VM vulnerable to brute-force attacks. We recommend connecting to a VM
-  > over SSH using a public-private key pair, also known as SSH keys.
+  > Although SSH provides an encrypted connection, using passwords with SSH connections still leaves
+  > the VM vulnerable to brute-force attacks. We recommend connecting to a VM over SSH using a
+  > public-private key pair, also known as SSH keys.
 - `microsoft-azure-ssh-detailed` §SSH keys use and benefits
-  > In an Azure Linux VM that uses SSH keys for authentication, Azure disables the SSH
-  > server's password authentication system and only allows for SSH key authentication.
+  > In an Azure Linux VM that uses SSH keys for authentication, Azure disables the SSH server's
+  > password authentication system and only allows for SSH key authentication.
 - `openbsd-man-sshd-config` §DESCRIPTION
   > Specifies whether password authentication is allowed. The default is yes.
 - `rfc-4251` §9.4.5
   > If the server has been compromised, using password authentication will reveal a valid
-  > username/password combination to the attacker, which may lead to further compromises. …
-  > This vulnerability can be mitigated by using an alternative form of authentication.
-- Note: Microsoft gives the advice whole. RFC 4251 independently advises replacing password logins with keys, and the OpenSSH manual gives the setting that turns them off.
+  > username/password combination to the attacker, which may lead to further compromises. This
+  > vulnerability can be mitigated by using an alternative form of authentication. For example,
+  > public key authentication makes no assumptions about security on the server.
+- Note: Advice, not a fact about the protocol. Microsoft recommends keys and turns password login off; RFC 4251 independently says to replace password login with another form such as keys, and gives its reason; OpenBSD’s manual names the setting.
+- Note: current on 2026-12-25. `microsoft-azure-ssh-detailed`, `openbsd-man-sshd-config`, `rfc-4251` are in force or live, as the list of sources below records.
 
 ### units[0].learn.facts[0] ("fact-port") — ✅
 
 Claim: Port: 22
 
 - `rfc-4253` §4.1
-  > When used over TCP/IP, the server normally listens for connections on port 22. This port
-  > number has been registered with the IANA, and has been officially assigned for SSH.
+  > When used over TCP/IP, the server normally listens for connections on port 22. This port number
+  > has been registered with the IANA, and has been officially assigned for SSH.
 - `iana-ports` §Registry
-  > The Secure Shell (SSH) Protocol 22
-- Note: RFC 4253 names the port and the live IANA registry assigns it. A server can be set to another port, which is left out.
+  > tcp The Secure Shell (SSH) Protocol 22
+- Note: defining standard. RFC 4253 defines SSH over TCP and its port; the IANA registry assigns port numbers.
+- Note: The port can be changed; 22 is the default.
+- Note: current on 2026-12-25. `rfc-4253`, `iana-ports` are in force or live, as the list of sources below records.
 
 ### units[0].learn.facts[1] ("fact-replaced") — ✅
 
 Claim: Replaced: Telnet (23), rlogin
 
 - `rfc-4251` §4.1
-  > while still providing a much higher level of security than that offered by older
-  > solutions (e.g., telnet [RFC0854] and rlogin [RFC1282]).
+  > while still providing a much higher level of security than that offered by older solutions
+  > (e.g., telnet [RFC0854] and rlogin [RFC1282]).
 - `nist-ir-7966` §3
-  > What distinguishes the SSH protocol from earlier remote administration protocols, such
-  > as telnet, remote shell (rsh), remote login (rlogin), and remote copy (rcp), is its
-  > built-in support for robust security features such as secure user and device
-  > authentication and transmission encryption. SSH has almost completely taken the place of
-  > these insecure remote administration protocols.
+  > What distinguishes the SSH protocol from earlier remote administration protocols, such as
+  > telnet, remote shell (rsh), remote login (rlogin), and remote copy (rcp), is its built-in
+  > support for robust security features such as secure user and device authentication and
+  > transmission encryption. SSH has almost completely taken the place of these insecure remote
+  > administration protocols.
 - `iana-ports` §Registry
-  > Telnet 23
-- Note: The IANA registry is what defines the port number 23 for Telnet. Two independent sources confirm the replacement.
+  > telnet tcp Telnet 23
+- Note: defining standard. the IANA registry assigns port numbers.
+- Note: current on 2026-12-25. `rfc-4251`, `nist-ir-7966`, `iana-ports` are in force or live, as the list of sources below records.
 
 ### units[0].learn.facts[2] ("fact-logins") — ✅
 
 Claim: Logins: public key, password
 
 - `rfc-4252` §7
-  > This method works by sending a signature created with a private key of the user. The
-  > server MUST check that the key is a valid authenticator for the user, and MUST check
-  > that the signature is valid.
+  > With this method, the possession of a private key serves as authentication. This method works by
+  > sending a signature created with a private key of the user.
 - `rfc-4252` §8
-  > All implementations SHOULD support password authentication.
-- Note: RFC 4252 defines both methods. Others exist and are left out. RFC 4252 is the current SSH authentication standard; not obsoleted.
+  > Note that even though the cleartext password is transmitted in the packet, the entire packet is
+  > encrypted by the transport layer.
+- Note: defining standard. RFC 4252 defines login with a public key: its messages, signature and checks; RFC 4252 defines login with a password.
+- Note: Leaves out keyboard-interactive and host-based login; the lesson names the first elsewhere.
+- Note: current on 2026-12-25. `rfc-4252` is in force or live, as the list of sources below records.
 
 ### units[0].learn.facts[3] ("fact-also") — ✅
 
@@ -1144,544 +1180,542 @@ Claim: Also does: SFTP, scp, port forwarding
 - `microsoft-openssh-overview` §OpenSSH for Windows overview
   > scp is a file copy utility that runs on SSH
 - `openbsd-man-sftp` §DESCRIPTION
-  > sftp is a file transfer program, similar to ftp(1), which performs all operations over
-  > an encrypted ssh(1) transport.
+  > sftp is a file transfer program, similar to ftp(1), which performs all operations over an
+  > encrypted ssh(1) transport.
 - `nist-ir-7966` §3.2
-  > File transfers. SSH is used as the foundation of the Secure Copy (scp) and Secure File
-  > Transfer Protocol (SFTP) protocols.
+  > SSH is used as the foundation of the Secure Copy (scp) and Secure File Transfer Protocol (SFTP)
+  > protocols.
 - `rfc-4254` §7.2
-  > When a connection comes to a port for which remote forwarding has been requested, a
-  > channel is opened to forward the port to the other side. … string "forwarded-tcpip"
-- Note: RFC 4254 defines the forwarding. The file tools are confirmed by Microsoft and NIST independently.
+  > When a connection comes to a port for which remote forwarding has been requested, a channel is
+  > opened to forward the port to the other side. … string "forwarded-tcpip" … When a connection
+  > comes to a locally forwarded TCP/IP port, the following packet is sent to the other side. …
+  > string "direct-tcpip"
+- Note: defining standard. RFC 4254 defines the two port-forwarding channel types.
+- Note: current on 2026-12-25. `microsoft-openssh-overview`, `openbsd-man-sftp`, `nist-ir-7966`, `rfc-4254` are in force or live, as the list of sources below records.
 
 ### units[0].learn.facts[4] ("fact-defined") — ✅
 
 Claim: Defined in: RFC 4251 to 4254
 
 - `rfc-4251` §1
-  > It consists of three major components:
+  > Secure Shell (SSH) is a protocol for secure remote login and other secure network services over
+  > an insecure network. It consists of three major components:
 - `rfc-4252` §1
   > The SSH authentication protocol is a general-purpose user authentication protocol.
 - `rfc-4253` §1
   > The SSH transport layer is a secure, low level transport protocol.
 - `rfc-4254` §1
-  > The SSH Connection Protocol has been designed to run on top of the SSH transport layer
-  > and user authentication protocols ([SSH-TRANS] and [SSH-USERAUTH]).
-- Note: Each of the four RFCs defines one part of SSH version 2. All four are updated by later RFCs and none is obsoleted. Those updates and RFC 4250, the assigned numbers, are left out.
+  > The SSH Connection Protocol has been designed to run on top of the SSH transport layer and user
+  > authentication protocols
+- Note: defining standard. RFC 4251 defines SSH’s architecture: what it is for, its name and its three parts; RFC 4252 defines the SSH login protocol and its use of the session identifier; RFC 4253 defines the SSH transport layer; RFC 4254 defines the SSH connection protocol.
+- Note: Leaves out RFC 4250, which holds the assigned numbers, and the later RFCs that update these four.
+- Note: current on 2026-12-25. `rfc-4251`, `rfc-4252`, `rfc-4253`, `rfc-4254` are in force or live, as the list of sources below records.
 
 ### units[0].learn.facts[5] ("fact-tcp") — ✅
 
 Claim: TCP connection: an agreed two-way path for data between two computers, opened by the TCP handshake of three short messages (SYN, SYN-ACK, ACK)
 
 - `rfc-9293` §3.5
-  > The "three-way handshake" is the procedure used to establish a connection.
-- `rfc-9293` §3.5
-  > In line 2 of Figure 6, TCP Peer A begins by sending a SYN segment indicating that it
-  > will use sequence numbers starting with sequence number 100. In line 3, TCP Peer B sends
-  > a SYN and acknowledges the SYN it received from TCP Peer A. … At line 4, TCP Peer A
-  > responds with an empty segment containing an ACK for TCP Peer B's SYN;
+  > The "three-way handshake" is the procedure used to establish a connection. … SYN-SENT -->
+  > <SEQ=100><CTL=SYN> … ESTABLISHED <-- <SEQ=300><ACK=101><CTL=SYN,ACK> … ESTABLISHED -->
+  > <SEQ=101><ACK=301><CTL=ACK>
 - `rfc-9293` §2.2
-  > Data flow is supported bidirectionally over TCP connections
+  > TCP is connection oriented … Data flow is supported bidirectionally over TCP connections
 - `rfc-9293` §4
   > A logical communication path identified by a pair of sockets.
-- Note: RFC 9293 is the current TCP standard (STD 7) and defines the connection and its handshake. The path runs between programs on two computers, which the claim says more loosely.
+- Note: defining standard. RFC 9293 defines the three-way handshake; RFC 9293 defines TCP and its two-way connections; RFC 9293’s glossary defines a connection.
+- Note: current on 2026-12-25. `rfc-9293` is in force or live, as the list of sources below records.
 
 ### units[0].learn.facts[6] ("fact-rides") — ✅
 
 Claim: SSH rides on: TCP; the server listens on port 22
 
 - `rfc-4253` §4.1
-  > When used over TCP/IP, the server normally listens for connections on port 22. This port
-  > number has been registered with the IANA, and has been officially assigned for SSH.
+  > When used over TCP/IP, the server normally listens for connections on port 22. This port number
+  > has been registered with the IANA, and has been officially assigned for SSH.
 - `rfc-4251` §1
-  > The transport layer will typically be run over a TCP/IP connection, but might also be
-  > used on top of any other reliable data stream.
-- Note: RFC 4253 and RFC 4251 define this. Other transports are possible and left out.
+  > The transport layer will typically be run over a TCP/IP connection, but might also be used on
+  > top of any other reliable data stream.
+- Note: defining standard. RFC 4253 defines SSH over TCP and its port; RFC 4251 defines SSH’s architecture: what it is for, its name and its three parts.
+- Note: Leaves out that another reliable stream could carry SSH.
+- Note: current on 2026-12-25. `rfc-4253`, `rfc-4251` are in force or live, as the list of sources below records.
 
 ### units[0].learn.facts[7] ("fact-choice") — ✅
 
 Claim: Choosing methods: each side sends its list of what it can use, best first, as key exchange begins; both then take the first item on the client’s list that the server also has
 
 - `rfc-4253` §7.1
-  > Key exchange begins by each side sending the following packet: … byte SSH_MSG_KEXINIT
-- `rfc-4253` §7.1
-  > Each supported (allowed) algorithm MUST be listed in order of preference, from most to
-  > least.
-- `rfc-4253` §7.1
-  > The chosen encryption algorithm to each direction MUST be the first algorithm on the
-  > client's name-list that is also on the server's name-list.
+  > Key exchange begins by each side sending the following packet: byte SSH_MSG_KEXINIT … Each
+  > supported (allowed) algorithm MUST be listed in order of preference, from most to least. … The
+  > chosen encryption algorithm to each direction MUST be the first algorithm on the client's
+  > name-list that is also on the server's name-list.
 - `rfc-4253` §4.2
   > Key exchange will begin immediately after sending this identifier.
-- Note: RFC 4253 defines the rule. For the key exchange method there are extra conditions about the host key, which are left out. RFC 4253 is the current SSH transport layer standard; no later RFC obsoletes it, and none of its updates touches this.
+- Note: defining standard. RFC 4253 defines KEXINIT and how methods are chosen; RFC 4253 defines the version line and what follows it.
+- Note: Leaves out the extra condition on key exchange methods, that a suitable host key must exist.
+- Note: current on 2026-12-25. `rfc-4253` is in force or live, as the list of sources below records.
 
 ### units[0].learn.facts[8] ("fact-algorithms") — ✅
 
 Claim: In this example: key exchange sntrup761x25519-sha512 (X25519 with a post-quantum method), host key and login key ssh-ed25519, cipher chacha20-poly1305
 
 - `rfc-9941` §1
-  > This document specifies a hybrid construction using both sntrup761 and X25519, in the
-  > intention that a hybrid would be secure if either algorithms is secure.
+  > Streamlined NTRU Prime [NTRUPrimePQCS] [NTRUPrime] [NTRUPrimeWeb] provides post-quantum small
+  > lattice-based key-encapsulation mechanisms. … This document specifies a hybrid construction
+  > using both sntrup761 and X25519
 - `iana-ssh-parameters` §Key Exchange Method Names
   > sntrup761x25519-sha512 SHOULD
 - `rfc-8709` §1
   > OpenSSH 6.5 [OpenSSH-6.5] introduced support for using Ed25519 for server and user
-  > authentication and was then followed by other SSH implementations. … This document
-  > describes the method implemented by OpenSSH and others and formalizes the use of the
-  > name "ssh-ed25519".
+  > authentication and was then followed by other SSH implementations.
 - `rfc-4252` §7
   > Any public key algorithm may be offered for use in authentication.
 - `iana-ssh-parameters` §Public Key Algorithm Names
   > ssh-ed25519 ssh-ed25519
 - `iana-ssh-parameters` §Encryption Algorithm Names
-  > AEAD_AES_256_GCM Section 6.2 chacha20-poly1305
+  > Encryption Algorithm Names … Section 6.2 chacha20-poly1305
 - `cisco-ssh-configure` §Debug and Show Commands
   > Encryption
-  > Algorithms:chacha20-poly1305@openssh.com,aes128-gcm@openssh.com,aes256-gcm@openssh.com,aes128-gcm,aes256-gcm,aes128-ctr,aes192-ctr,aes256-ctr
-- Note: RFC 9941 defines the key exchange method, RFC 8709 the key type and RFC 4252 its use in a login. The cipher is confirmed by the live IANA registry and by Cisco. OpenSSH writes the cipher name with its own domain after it.
+  > Algorithms:chacha20-poly1305@openssh.com,aes128-gcm@openssh.com,aes256-gcm@openssh.com
+- Note: defining standard. RFC 9941 defines the sntrup761x25519-sha512 method; RFC 8709 defines the ssh-ed25519 key type; RFC 4252 defines login with a public key: its messages, signature and checks.
+- Note: These are one possible outcome, labelled as this example’s. The cipher’s full name on the wire ends in @openssh.com, which the lesson gives in Go deeper.
+- Note: current on 2026-12-25. `rfc-9941`, `iana-ssh-parameters`, `rfc-8709`, `rfc-4252`, `cisco-ssh-configure` are in force or live, as the list of sources below records.
 
 ### units[0].learn.facts[9] ("fact-hostkey") — ✅
 
 Claim: Host key: the server sends it in its key exchange reply and signs the exchange with it; your laptop checks it against its list of known servers (~/.ssh/known_hosts), and the first time asks you to check the key’s fingerprint; if the key later differs from the saved one, ssh warns you
 
 - `rfc-4253` §8
-  > and signature s on H with its private host key. S sends (K_S || f || s) to C.
+  > The server then responds with the following: byte SSH_MSG_KEXDH_REPLY string server public host
+  > key and certificates (K_S) mpint f string signature of H
 - `rfc-4251` §4.1
-  > The client has a local database that associates each host name (as typed by the user)
-  > with the corresponding public host key.
-- `rfc-4251` §4.1
-  > compare against that key on all future connections to that host.
+  > The client has a local database that associates each host name (as typed by the user) with the
+  > corresponding public host key.
 - `rfc-4251` §9.3.4
-  > Server administrators are encouraged to make host key fingerprints available for
-  > checking by some means whose security does not rely on the integrity of the actual host
-  > keys.
-- `rfc-4251` §9.3.4
-  > If the public key of the server had been securely distributed to the client prior to
-  > that session initiation, the key offered to the client by the attack device will not
-  > match the key stored on the client. In that case, the user SHOULD be given a warning
-  > that the offered host key does not match the host key cached on the client.
+  > the key offered to the client by the attack device will not match the key stored on the client.
+  > In that case, the user SHOULD be given a warning that the offered host key does not match the
+  > host key cached on the client.
 - `openbsd-man-ssh` §AUTHENTICATION
   > If a host's identification ever changes, ssh warns about this and disables password
   > authentication to prevent server spoofing or man-in-the-middle attacks
-- `openbsd-man-ssh` §AUTHENTICATION
-  > Host keys are stored in ~/.ssh/known_hosts in the user's home directory.
 - `microsoft-openssh-get-started` §Connect to OpenSSH Server
-  > The authenticity of host 'servername (10.00.00.001)' can't be established. ECDSA key
-  > fingerprint is SHA256:(<a large string>).
+  > The authenticity of host 'servername (10.00.00.001)' can't be established. ECDSA key fingerprint
+  > is SHA256:(<a large string>). Are you sure you want to continue connecting (yes/no)?
 - `microsoft-azure-ssh-quick` §SSH into your VM
-  > If you're connecting to this VM for the first time, you'll be asked to verify the host's
-  > fingerprint.
-- `microsoft-azure-ssh-quick` §SSH into your VM
-  > The VM is added to your ~/.ssh/known_hosts file, and you won't be asked to connect again
-  > until either the public key on your Azure VM changes or the server name is removed from
+  > The VM is added to your ~/.ssh/known_hosts file, and you won't be asked to connect again until
+  > either the public key on your Azure VM changes or the server name is removed from
   > ~/.ssh/known_hosts.
 - `cisco-ssh-configure` §SSH Client Debug (Linux/macOS)
-  > debug1: Host '10.82.139.71' is known and matches the RSA host key. … debug1: Found key
-  > in /Users/ciscouser/.ssh/known_hosts:2
-- Note: RFC 4253 defines the reply and the signature, and RFC 4251 the check of the host key.
-- Note: That a first visit shows the fingerprint is on both Microsoft pages. The same OpenSSH manual page confirms it independently, in its part on verifying host keys, and RFC 4251 gives the reason.
+  > debug1: Found key in /Users/ciscouser/.ssh/known_hosts:2
+- Note: defining standard. RFC 4253 defines the key exchange and the host key’s signature on it; RFC 4251 defines the host key and how a client comes to trust it; RFC 4251 defines how a client should treat a host key that does not match.
+- Note: Leaves out certified host keys and the system-wide list of known hosts.
+- Note: current on 2026-12-25. `rfc-4253`, `rfc-4251`, `openbsd-man-ssh`, `microsoft-openssh-get-started`, `microsoft-azure-ssh-quick`, `cisco-ssh-configure` are in force or live, as the list of sources below records.
 
 ### units[0].learn.facts[10] ("fact-newkeys") — ✅
 
 Claim: Encryption starts: when both sides have sent NEWKEYS, at the end of the key exchange; from then on every message is encrypted and checked with the new keys
 
 - `rfc-4253` §7.3
-  > Key exchange ends by each side sending an SSH_MSG_NEWKEYS message. This message is sent
-  > with the old keys and algorithms. All messages sent after this message MUST use the new
-  > keys and algorithms.
+  > Key exchange ends by each side sending an SSH_MSG_NEWKEYS message. This message is sent with the
+  > old keys and algorithms. All messages sent after this message MUST use the new keys and
+  > algorithms.
 - `rfc-4253` §6.3
-  > An encryption algorithm and a key will be negotiated during the key exchange.
+  > An encryption algorithm and a key will be negotiated during the key exchange. When encryption is
+  > in effect, the packet length, padding length, payload, and padding fields of each packet MUST be
+  > encrypted with the given algorithm.
 - `rfc-4253` §6.4
-  > Data integrity is protected by including with each packet a MAC that is computed from a
-  > shared secret, packet sequence number, and the contents of the packet.
-- `rfc-4253` §6.4
-  > After key exchange, the 'mac' for the selected MAC algorithm will be computed before
-  > encryption
+  > Data integrity is protected by including with each packet a MAC that is computed from a shared
+  > secret, packet sequence number, and the contents of the packet.
 - `rfc-4253` §4.2
   > Key exchange will begin immediately after sending this identifier.
-- Note: RFC 4253 defines the message and what changes with it. Each direction switches when its own side has sent it, which the claim rounds to both. RFC 4253 is the current SSH transport layer standard; no later RFC obsoletes it, and none of its updates touches this.
+- Note: defining standard. RFC 4253 defines NEWKEYS; RFC 4253 defines packet encryption; RFC 4253 defines the integrity check on each packet; RFC 4253 defines the version line and what follows it.
+- Note: Each direction in fact switches on its own NEWKEYS; “when both sides have sent” is the point at which both are encrypted.
+- Note: current on 2026-12-25. `rfc-4253` is in force or live, as the list of sources below records.
 
 ### units[0].learn.facts[11] ("fact-keylogin") — ✅
 
 Claim: Key login: the laptop asks whether its public key is allowed, then sends a signature made with its private key over the session ID, and the server checks it; the server finds the allowed keys in ~/.ssh/authorized_keys, and the private key itself never crosses
 
 - `rfc-4252` §7
-  > the following message is provided for querying whether authentication using the
-  > "publickey" method would be acceptable.
-- `rfc-4252` §7
-  > The value of 'signature' is a signature by the corresponding private key over the
-  > following data, in the following order: … session identifier
-- `rfc-4252` §7
-  > When the server receives this message, it MUST check whether the supplied key is
-  > acceptable for authentication, and if so, it MUST check whether the signature is
-  > correct.
+  > With this method, the possession of a private key serves as authentication. This method works by
+  > sending a signature created with a private key of the user. … The server MUST check that the key
+  > is a valid authenticator for the user, and MUST check that the signature is valid. … the
+  > following message is provided for querying whether authentication using the "publickey" method
+  > would be acceptable. … The value of 'signature' is a signature by the corresponding private key
+  > over the following data, in the following order: string session identifier
 - `rfc-4253` §7.2
-  > The exchange hash H from the first key exchange is additionally used as the session
-  > identifier, which is a unique identifier for this connection. It is used by
-  > authentication methods as a part of the data that is signed as a proof of possession of
-  > a private key.
+  > The exchange hash H from the first key exchange is additionally used as the session identifier,
+  > which is a unique identifier for this connection. It is used by authentication methods as a part
+  > of the data that is signed as a proof of possession of a private key.
 - `microsoft-azure-ssh-detailed` §SSH keys use and benefits
-  > When you create an Azure VM by specifying the public key, Azure copies the public key
-  > (in the .pub format) to the ~/.ssh/authorized_keys folder on the VM.
+  > Azure copies the public key (in the .pub format) to the ~/.ssh/authorized_keys folder on the VM.
 - `openbsd-man-sshd` §AUTHORIZED_KEYS FILE FORMAT
-  > AuthorizedKeysFile specifies the files containing public keys for public key
-  > authentication; if this option is not specified, the default is ~/.ssh/authorized_keys
-  > and ~/.ssh/authorized_keys2.
+  > AuthorizedKeysFile specifies the files containing public keys for public key authentication; if
+  > this option is not specified, the default is ~/.ssh/authorized_keys
 - `microsoft-azure-ssh-detailed` §Overview of SSH and keys
   > The public key is placed on your VM. The private key remains on your local system.
 - `openbsd-man-ssh-agent` §DESCRIPTION
   > Authentication passphrases and private keys never go over the network
-- Note: RFC 4252 defines the login and RFC 4253 the session ID. The file is the OpenSSH default. The question before the signature is optional in the standard.
+- Note: defining standard. RFC 4252 defines login with a public key: its messages, signature and checks; RFC 4253 defines the session identifier and the keys made from the exchange.
+- Note: Leaves out that a client may skip the question and send the signature at once.
+- Note: current on 2026-12-25. `rfc-4252`, `rfc-4253`, `microsoft-azure-ssh-detailed`, `openbsd-man-sshd`, `openbsd-man-ssh-agent` are in force or live, as the list of sources below records.
 
-### units[0].learn.facts[12] ("fact-session") — ⚠️
+### units[0].learn.facts[12] ("fact-session") — ✅
 
-Claim: Session: opened as a channel, which each side knows by a number, here 0 (one connection carries many channels at once); pty-req asks for a terminal (such as 80 by 24), then shell starts one; output comes back as CHANNEL_DATA
+Claim: Session: opened as a channel, which each side knows by a number, here 0 (one connection carries many channels at once); pty-req asks for a terminal (such as 80 by 24), then the shell request starts the shell; output comes back as CHANNEL_DATA
 
-- `rfc-4254` §5
-  > Channels are identified by numbers at each end.
 - `rfc-4254` §5
   > All terminal sessions, forwarded connections, etc., are channels. Either side may open a
-  > channel. Multiple channels are multiplexed into a single connection.
+  > channel. Multiple channels are multiplexed into a single connection. … Channels are identified
+  > by numbers at each end.
 - `rfc-4254` §6.1
-  > A session is started by sending the following message. … string "session"
+  > A session is started by sending the following message.
 - `rfc-4254` §6.2
-  > A pseudo-terminal can be allocated for the session by sending the following message. …
-  > string "pty-req"
-- `rfc-4254` §6.2
+  > A pseudo-terminal can be allocated for the session by sending the following message. … uint32
   > terminal width, characters (e.g., 80) uint32 terminal height, rows (e.g., 24)
 - `rfc-4254` §6.5
-  > This message will request that the user's default shell (typically defined in
-  > /etc/passwd in UNIX systems) be started at the other end.
+  > This message will request that the user's default shell (typically defined in /etc/passwd in
+  > UNIX systems) be started at the other end.
 - `rfc-4254` §6.6
-  > Data transfer for a session is done using SSH_MSG_CHANNEL_DATA and
-  > SSH_MSG_CHANNEL_EXTENDED_DATA packets and the window mechanism.
-- Note: RFC 4254 defines the session channel, its requests and its data message; the rest of the fact matches it. RFC 4254 is the current SSH connection standard; not obsoleted.
-- Note: What is wrong: the words "pty-req asks for a terminal (such as 80 by 24), then shell starts one" read as if the shell request starts a terminal. By §6.2 the terminal comes from pty-req, and by §6.5 the shell request starts the user's shell. Fixed when it says that the shell request starts a shell.
+  > Data transfer for a session is done using SSH_MSG_CHANNEL_DATA and SSH_MSG_CHANNEL_EXTENDED_DATA
+  > packets and the window mechanism.
+- Note: defining standard. RFC 4254 defines channels, their numbers and their windows; RFC 4254 defines the session channel type; RFC 4254 defines the pty-req request; RFC 4254 defines the shell, exec and subsystem requests; RFC 4254 defines how a session’s data is carried.
+- Note: Error output may come in a second kind of data message, which is left out.
+- Note: current on 2026-12-25. `rfc-4254` is in force or live, as the list of sources below records.
 
-### units[0].learn.facts[13] ("fact-typing") — ⚠️
+### units[0].learn.facts[13] ("fact-typing") — ✅
 
-Claim: Typing: each key goes as you type, as one byte in its own small encrypted packet, and the server’s terminal echoes it back; a watcher can see only the size and timing of the packets
+Claim: Typing: each key goes as you type, as one byte in its own small encrypted packet, and the server’s terminal echoes it back; a watcher can’t read what is typed, but can still see the size and timing of the packets
 
 - `rfc-4253` §5.3
-  > The minimum packet size is in the order of 28 bytes (depending on negotiated
-  > algorithms). The increase is negligible for large packets, but very significant for
-  > one-byte packets (telnet-type sessions).
+  > The minimum packet size is in the order of 28 bytes (depending on negotiated algorithms). The
+  > increase is negligible for large packets, but very significant for one-byte packets (telnet-type
+  > sessions).
 - `rfc-4254` §8
+  > All 'encoded terminal modes' (as passed in a pty request) are encoded into a byte stream. … 53
   > ECHO Enable echoing.
 - `rfc-4254` §6.2
-  > The 'encoded terminal modes' are described in Section 8.
+  > A pseudo-terminal can be allocated for the session by sending the following message.
 - `rfc-4251` §9.3.9
-  > Passive monitoring of any protocol may give an attacker some information about the
-  > session, the user, or protocol specific information that they would otherwise not be
-  > able to garner.
+  > it has been shown that traffic analysis of an SSH session can yield information about the length
+  > of the password - [Openwall] and [USENIX]. Implementers should use the SSH_MSG_IGNORE packet,
+  > along with the inclusion of random lengths of padding, to thwart attempts at traffic analysis.
 - `openbsd-man-ssh-config` §DESCRIPTION
-  > Specifies whether ssh(1) should try to obscure inter-keystroke timings from passive
-  > observers of network traffic. If enabled, then for interactive sessions, ssh(1) will
-  > send keystrokes at fixed intervals of a few tens of milliseconds and will send fake
-  > keystroke packets for some time after typing ceases.
+  > Specifies whether ssh(1) should try to obscure inter-keystroke timings from passive observers of
+  > network traffic. If enabled, then for interactive sessions, ssh(1) will send keystrokes at fixed
+  > intervals of a few tens of milliseconds and will send fake keystroke packets for some time after
+  > typing ceases.
 - `rfc-4253` §6.3
-  > When encryption is in effect, the packet length, padding length, payload, and padding
-  > fields of each packet MUST be encrypted with the given algorithm.
-- Note: The first half holds: one byte for each ordinary key, echoed by the terminal on the server. RFC 4253 and RFC 4254 define the packet and the terminal modes.
-- Note: What is wrong: the claim says a watcher can see "only" the size and timing of the packets. RFC 4253 §6.3 encrypts the fields of the SSH packet, not the TCP and IP headers around it, so a watcher also sees which two addresses are talking and on which port. That is so for every SSH session, and the lesson's own event log shows those addresses. A beginner would believe that SSH hides who is connected to whom. Fixed when it says that a watcher can't read what is typed, but can still see the size and timing of the packets, without "only".
+  > An encryption algorithm and a key will be negotiated during the key exchange. When encryption is
+  > in effect, the packet length, padding length, payload, and padding fields of each packet MUST be
+  > encrypted with the given algorithm.
+- Note: defining standard. RFC 4253 defines the packet format and gives its overhead; RFC 4254 defines the terminal modes, echo among them; RFC 4254 defines the pty-req request; RFC 4253 defines packet encryption.
+- Note: Simplifies: a key such as an arrow sends several bytes, and passwords are not echoed. OpenSSH by default evens out keystroke timing, so the true rhythm may be hidden; a watcher still sees packets, their size and when they pass, and the lesson’s Go deeper says software can hide the rest.
+- Note: current on 2026-12-25. `rfc-4253`, `rfc-4254`, `rfc-4251`, `openbsd-man-ssh-config` are in force or live, as the list of sources below records.
 
 ### units[0].learn.facts[14] ("fact-messages") — ✅
 
 Claim: Messages: KEXINIT; KEX_ECDH_INIT and KEX_ECDH_REPLY, which carry each side’s temporary public key; NEWKEYS; USERAUTH_REQUEST, USERAUTH_PK_OK and USERAUTH_SUCCESS; CHANNEL_OPEN, CHANNEL_OPEN_CONFIRMATION, CHANNEL_REQUEST and CHANNEL_DATA
 
 - `rfc-4253` §7.1
-  > Key exchange begins by each side sending the following packet: … byte SSH_MSG_KEXINIT
+  > Key exchange begins by each side sending the following packet: byte SSH_MSG_KEXINIT
 - `rfc-4253` §7.3
-  > Key exchange ends by each side sending an SSH_MSG_NEWKEYS message. This message is sent
-  > with the old keys and algorithms. All messages sent after this message MUST use the new
-  > keys and algorithms.
+  > Key exchange ends by each side sending an SSH_MSG_NEWKEYS message. This message is sent with the
+  > old keys and algorithms. All messages sent after this message MUST use the new keys and
+  > algorithms.
 - `rfc-9941` §3
-  > The SSH_MSG_KEX_ECDH_INIT's value Q_C that holds the client's ephemeral public key
-- `rfc-9941` §3
-  > The SSH_MSG_KEX_ECDH_REPLY's value Q_S that holds the server's ephemeral public key
+  > The SSH_MSG_KEX_ECDH_INIT's value Q_C that holds the client's ephemeral public key … The
+  > SSH_MSG_KEX_ECDH_REPLY's value Q_S that holds the server's ephemeral public key
 - `rfc-4252` §7
-  > byte SSH_MSG_USERAUTH_REQUEST … byte SSH_MSG_USERAUTH_PK_OK
+  > byte SSH_MSG_USERAUTH_REQUEST … byte SSH_MSG_USERAUTH_PK_OK … The server MUST respond with
+  > SSH_MSG_USERAUTH_SUCCESS (if no more authentications are needed)
 - `rfc-4252` §5.3
   > Authentication is complete when the server has responded with SSH_MSG_USERAUTH_SUCCESS.
 - `rfc-4254` §5.1
-  > The remote side then decides whether it can open the channel, and responds with either
-  > SSH_MSG_CHANNEL_OPEN_CONFIRMATION or SSH_MSG_CHANNEL_OPEN_FAILURE.
+  > byte SSH_MSG_CHANNEL_OPEN string channel type … byte SSH_MSG_CHANNEL_OPEN_CONFIRMATION uint32
+  > recipient channel
 - `rfc-4254` §6.2
   > byte SSH_MSG_CHANNEL_REQUEST uint32 recipient channel string "pty-req"
 - `rfc-4254` §6.6
-  > Data transfer for a session is done using SSH_MSG_CHANNEL_DATA and
-  > SSH_MSG_CHANNEL_EXTENDED_DATA packets and the window mechanism.
-- Note: The marked RFCs define these messages. The names are given without their common prefix. All are current.
+  > Data transfer for a session is done using SSH_MSG_CHANNEL_DATA and SSH_MSG_CHANNEL_EXTENDED_DATA
+  > packets and the window mechanism.
+- Note: defining standard. RFC 4253 defines KEXINIT and how methods are chosen; RFC 4253 defines NEWKEYS; RFC 9941 defines the sntrup761x25519-sha512 method and its messages; RFC 4252 defines login with a public key: its messages, signature and checks; RFC 4252 defines when login is complete; RFC 4254 defines the messages that open a channel; RFC 4254 defines the pty-req request; RFC 4254 defines how a session’s data is carried.
+- Note: The names are given without their common SSH_MSG_ start. The server’s value also holds the post-quantum ciphertext, which is left out.
+- Note: current on 2026-12-25. `rfc-4253`, `rfc-9941`, `rfc-4252`, `rfc-4254` are in force or live, as the list of sources below records.
 
 ### units[0].learn.facts[15] ("fact-name") — ✅
 
 Claim: Stands for: Secure Shell
 
 - `rfc-4251` §1
-  > Secure Shell (SSH) is a protocol for secure remote login and other secure network
-  > services over an insecure network.
-- Note: RFC 4251 defines SSH and gives the full name. RFC 4251 is the current SSH architecture standard; not obsoleted.
+  > Secure Shell (SSH) is a protocol for secure remote login and other secure network services over
+  > an insecure network.
+- Note: defining standard. RFC 4251 defines SSH’s architecture: what it is for, its name and its three parts.
+- Note: current on 2026-12-25. `rfc-4251` is in force or live, as the list of sources below records.
 
 ### units[0].learn.facts[16] ("fact-purpose") — ✅
 
 Claim: Purpose: secure remote login: a command line on another computer, over an encrypted connection that others on the way can’t read or change unnoticed
 
 - `rfc-4251` §1
-  > Secure Shell (SSH) is a protocol for secure remote login and other secure network
-  > services over an insecure network.
-- `rfc-4251` §1
-  > The Transport Layer Protocol [SSH-TRANS] provides server authentication,
+  > Secure Shell (SSH) is a protocol for secure remote login and other secure network services over
+  > an insecure network. … The Transport Layer Protocol [SSH-TRANS] provides server authentication,
   > confidentiality, and integrity.
 - `rfc-4254` §1
-  > It provides interactive login sessions, remote execution of commands, forwarded TCP/IP
-  > connections, and forwarded X11 connections.
+  > It provides interactive login sessions, remote execution of commands
 - `nist-ir-7966` §3
-  > Secure Shell (SSH) is a protocol for securely logging into a remote host and executing
-  > commands on that host (e.g., administrative commands).
-- Note: RFC 4251 and RFC 4254 define what SSH is for. Confidentiality and integrity are what the claim puts as not read and not changed unnoticed.
+  > Secure Shell (SSH) is a protocol for securely logging into a remote host and executing commands
+  > on that host (e.g., administrative commands).
+- Note: defining standard. RFC 4251 defines SSH’s architecture: what it is for, its name and its three parts; RFC 4254 defines the SSH connection protocol.
+- Note: current on 2026-12-25. `rfc-4251`, `rfc-4254`, `nist-ir-7966` are in force or live, as the list of sources below records.
 
 ### units[0].learn.facts[17] ("fact-secret") — ✅
 
 Claim: Shared secret: each side combines the other’s public key with its own private one and gets the same secret, which never crosses the network; the keys that encrypt the connection are made from it
 
 - `rfc-4253` §8
-  > The Diffie-Hellman (DH) key exchange provides a shared secret that cannot be determined
-  > by either party alone. The key exchange is combined with a signature with the host key
-  > to provide host authentication.
+  > The Diffie-Hellman (DH) key exchange provides a shared secret that cannot be determined by
+  > either party alone. The key exchange is combined with a signature with the host key to provide
+  > host authentication.
 - `rfc-4253` §7.2
-  > The key exchange produces two values: a shared secret K, and an exchange hash H.
   > Encryption and authentication keys are derived from these.
 - `rfc-9941` §3
-  > The key agreement is done by the X25519 Diffie-Hellman protocol as described in Section
-  > 3 ("Key Exchange Methods") of [RFC8731] and by the key encapsulation method described in
+  > The key agreement is done by the X25519 Diffie-Hellman protocol as described in Section 3 ("Key
+  > Exchange Methods") of [RFC8731] and by the key encapsulation method described in
   > [NTRUPrimePQCS].
 - `rfc-7748` §6.1
-  > Alice computes X25519(a, K_B) and Bob computes X25519(b, K_A).
-- `rfc-7748` §6.1
-  > Both now share K = X25519(a, X25519(b, 9)) = X25519(b, X25519(a, 9)) as a shared secret.
-- Note: RFC 4253 defines the key exchange and the keys made from it, and RFC 9941 the method here. Said more loosely: the post-quantum half works by the server sending a wrapped secret, not by combining keys.
+  > Using their generated values and the received input, Alice computes X25519(a, K_B) and Bob
+  > computes X25519(b, K_A). Both now share K = X25519(a, X25519(b, 9)) = X25519(b, X25519(a, 9)) as
+  > a shared secret.
+- Note: defining standard. RFC 4253 defines the key exchange and the host key’s signature on it; RFC 4253 defines the session identifier and the keys made from the exchange; RFC 9941 defines the sntrup761x25519-sha512 method and its messages.
+- Note: Told for the X25519 half; the post-quantum half reaches the same secret another way, and it too is never sent in the clear.
+- Note: current on 2026-12-25. `rfc-4253`, `rfc-9941`, `rfc-7748` are in force or live, as the list of sources below records.
 
 ### units[0].learn.facts[18] ("fact-command") — ✅
 
 Claim: The ssh command: ssh user@host connects and logs you in on the named computer
 
 - `microsoft-openssh-get-started` §Connect to OpenSSH Server
-  > ssh domain\username@servername
+  > From a PowerShell prompt, run the following command. ssh domain\username@servername
 - `cisco-ssh-configure` §SSH Client Debug (Linux/macOS)
   > ssh -i ~/.ssh/cisco1024 -v ciscoadmin@10.82.139.71
 - `openbsd-man-ssh` §DESCRIPTION
   > ssh connects and logs into the specified destination, which may be specified as either
-  > [user@]hostname or a URI of the form
-- Note: Three independent vendors agree. The user still has to prove who they are, which other parts of the lesson teach.
+  > [user@]hostname
+- Note: current on 2026-12-25. `microsoft-openssh-get-started`, `cisco-ssh-configure`, `openbsd-man-ssh` are in force or live, as the list of sources below records.
 
 ### units[0].learn.facts[19] ("fact-version") — ✅
 
 Claim: Version line: one line of text that each side sends once the TCP connection is open: SSH-2.0, then the name and version of its software (here OpenSSH_9.9)
 
 - `rfc-4253` §4.2
-  > When the connection has been established, both sides MUST send an identification string.
-  > This identification string MUST be … SSH-protoversion-softwareversion SP comments CR LF
+  > When the connection has been established, both sides MUST send an identification string. This
+  > identification string MUST be SSH-protoversion-softwareversion SP comments CR LF Since the
+  > protocol being defined in this set of documents is version 2.0, the 'protoversion' MUST be
+  > "2.0".
 - `cisco-ssh-configure` §SSH Client Debug (Linux/macOS)
-  > debug1: Local version string SSH-2.0-OpenSSH_10.2 debug1: Remote protocol version 2.0,
-  > remote software version Cisco-1.25
+  > debug1: Local version string SSH-2.0-OpenSSH_10.2
 - `openbsd-man-ssh-config` §DESCRIPTION
-  > The version keyword matches against the version string of ssh(1), for example
-  > “OpenSSH_10.0”.
-- Note: RFC 4253 defines the line. The 9.9 is example data. RFC 4253 is the current SSH transport layer standard; no later RFC obsoletes it, and none of its updates touches this.
+  > The version keyword matches against the version string of ssh(1), for example “OpenSSH_10.0”.
+- Note: defining standard. RFC 4253 defines the version line and what follows it.
+- Note: current on 2026-12-25. `rfc-4253`, `cisco-ssh-configure`, `openbsd-man-ssh-config` are in force or live, as the list of sources below records.
 
 ### units[0].practice[0].options[0] (question "host-key-changed") — ✅
 
-Claim: Someone could be pretending to be the server, so stop and check. | Feedback: Right. A changed host key is exactly what an attacker in the middle would look like. Check with whoever runs the server. | Right: yes
+Claim: Someone could be pretending to be the server, so stop and check. / Right. A changed host key is exactly what an attacker in the middle would look like. Check with whoever runs the server. (right: true)
 
 - `rfc-4251` §9.3.4
-  > If the public key of the server had been securely distributed to the client prior to
-  > that session initiation, the key offered to the client by the attack device will not
-  > match the key stored on the client. In that case, the user SHOULD be given a warning
-  > that the offered host key does not match the host key cached on the client.
-- `rfc-4251` §9.3.4
-  > Server administrators are encouraged to make host key fingerprints available for
-  > checking
+  > the key offered to the client by the attack device will not match the key stored on the client.
+  > In that case, the user SHOULD be given a warning that the offered host key does not match the
+  > host key cached on the client. … Server administrators are encouraged to make host key
+  > fingerprints available for checking by some means
 - `openbsd-man-ssh` §AUTHENTICATION
   > If a host's identification ever changes, ssh warns about this and disables password
   > authentication to prevent server spoofing or man-in-the-middle attacks
-- Note: Two independent sources: an IETF standard and the OpenSSH manual. A change can also be innocent, which the answer allows for with its first words.
+- Note: Checking with whoever runs the server is the RFC’s advice in plain words.
+- Note: current on 2026-12-25. `rfc-4251`, `openbsd-man-ssh` are in force or live, as the list of sources below records.
 
 ### units[0].practice[0].options[1] (question "host-key-changed") — ✅
 
-Claim: Your password has expired. | Feedback: Not quite. The host key identifies the server; it has nothing to do with your password. | Right: no
+Claim: Your password has expired. / Not quite. The host key identifies the server; it has nothing to do with your password. (right: false)
 
 - `rfc-4251` §4.1
-  > The server host key is used during key exchange to verify that the client is really
-  > talking to the correct server.
+  > The server host key is used during key exchange to verify that the client is really talking to
+  > the correct server.
 - `rfc-4252` §8
-  > Password authentication uses the following packets.
-- Note: RFC 4251 defines the host key and RFC 4252 the password login, as separate things.
+  > Note that even though the cleartext password is transmitted in the packet, the entire packet is
+  > encrypted by the transport layer.
+- Note: defining standard. RFC 4251 defines the host key and how a client comes to trust it; RFC 4252 defines login with a password.
+- Note: current on 2026-12-25. `rfc-4251`, `rfc-4252` are in force or live, as the list of sources below records.
 
 ### units[0].practice[0].options[2] (question "host-key-changed") — ✅
 
-Claim: Nothing: it changes every time. | Feedback: Not quite. A host key stays the same from one visit to the next, and your laptop compares it each time. A change is worth a warning. | Right: no
+Claim: Nothing: it changes every time. / Not quite. A host key stays the same from one visit to the next, and your laptop compares it each time. A change is worth a warning. (right: false)
 
 - `rfc-4251` §4.1
-  > save the key in a local database, and compare against that key on all future connections
-  > to that host.
+  > save the key in a local database, and compare against that key on all future connections to that
+  > host.
 - `microsoft-azure-ssh-quick` §SSH into your VM
-  > The VM is added to your ~/.ssh/known_hosts file, and you won't be asked to connect again
-  > until either the public key on your Azure VM changes or the server name is removed from
+  > The VM is added to your ~/.ssh/known_hosts file, and you won't be asked to connect again until
+  > either the public key on your Azure VM changes or the server name is removed from
   > ~/.ssh/known_hosts.
-- Note: RFC 4251 defines this check. An administrator can replace a host key on purpose, which is left out.
+- Note: defining standard. RFC 4251 defines the host key and how a client comes to trust it.
+- Note: Leaves out planned key changes, which are rare.
+- Note: current on 2026-12-25. `rfc-4251`, `microsoft-azure-ssh-quick` are in force or live, as the list of sources below records.
 
 ### units[0].practice[1].options[0] (question "what-crosses") — ✅
 
-Claim: Your private key. | Feedback: Not quite. The private key never leaves your laptop. | Right: no
+Claim: Your private key. / Not quite. The private key never leaves your laptop. (right: false)
 
 - `rfc-4252` §7
-  > This method works by sending a signature created with a private key of the user. The
-  > server MUST check that the key is a valid authenticator for the user, and MUST check
-  > that the signature is valid.
+  > With this method, the possession of a private key serves as authentication. This method works by
+  > sending a signature created with a private key of the user.
 - `microsoft-azure-ssh-detailed` §Overview of SSH and keys
   > The public key is placed on your VM. The private key remains on your local system.
-- Note: RFC 4252 defines the login: a signature is sent, not the key.
+- Note: defining standard. RFC 4252 defines login with a public key: its messages, signature and checks.
+- Note: current on 2026-12-25. `rfc-4252`, `microsoft-azure-ssh-detailed` are in force or live, as the list of sources below records.
 
 ### units[0].practice[1].options[1] (question "what-crosses") — ✅
 
-Claim: A signature made with your private key. | Feedback: Yes. The server checks it with your public key. No secret is sent. | Right: yes
+Claim: A signature made with your private key. / Yes. The server checks it with your public key. No secret is sent. (right: true)
 
 - `rfc-4252` §7
-  > This method works by sending a signature created with a private key of the user. The
-  > server MUST check that the key is a valid authenticator for the user, and MUST check
-  > that the signature is valid.
-- `rfc-4252` §7
-  > string public key to be used for authentication string signature
+  > With this method, the possession of a private key serves as authentication. This method works by
+  > sending a signature created with a private key of the user. … The server MUST check that the key
+  > is a valid authenticator for the user, and MUST check that the signature is valid.
 - `openbsd-man-ssh-agent` §DESCRIPTION
   > Authentication passphrases and private keys never go over the network
-- Note: RFC 4252 defines the login. The public key is sent too, but it is no secret.
+- Note: defining standard. RFC 4252 defines login with a public key: its messages, signature and checks.
+- Note: The public key and the user name cross as well; neither is a secret.
+- Note: current on 2026-12-25. `rfc-4252`, `openbsd-man-ssh-agent` are in force or live, as the list of sources below records.
 
 ### units[0].practice[1].options[2] (question "what-crosses") — ✅
 
-Claim: Your password, encrypted. | Feedback: Not quite. With a key, no password is sent at all. | Right: no
+Claim: Your password, encrypted. / Not quite. With a key, no password is sent at all. (right: false)
 
 - `rfc-4252` §7
-  > This method works by sending a signature created with a private key of the user. The
-  > server MUST check that the key is a valid authenticator for the user, and MUST check
-  > that the signature is valid.
+  > With this method, the possession of a private key serves as authentication. This method works by
+  > sending a signature created with a private key of the user.
 - `rfc-4252` §8
-  > Note that even though the cleartext password is transmitted in the packet, the entire
-  > packet is encrypted by the transport layer.
-- Note: RFC 4252 defines the two methods separately. A server that asks for both is a rarer case and is left out. RFC 4252 is the current SSH authentication standard; not obsoleted.
+  > byte SSH_MSG_USERAUTH_REQUEST string user name string service name string "password"
+- Note: defining standard. RFC 4252 defines login with a public key: its messages, signature and checks; RFC 4252 defines login with a password.
+- Note: Leaves out a server set to ask for both.
+- Note: current on 2026-12-25. `rfc-4252` is in force or live, as the list of sources below records.
 
-## Traced, example and unbacked parts
+## Traced, example and analogy parts, and unbacked items
 
-- title (unbacked): ✅
-- units[0].name (unbacked): ✅
-- backing (the lesson's subtitle and summary) (traced): ✅
-- units[0].backing (the unit's full name and purpose) (traced): ✅
-- units[0].scene.backing (the scene) (traced): ✅
-- units[0].overview.hookBacking (the Overview hook) (traced): ✅
-- units[0].overview.backing (the Overview description) (traced): ✅
-- units[0].overview.facts[0] (Overview fact "Used for") (traced): ✅
-- units[0].overview.facts[1] (Overview fact "Port") (traced): ✅
-- units[0].overview.facts[2] (Overview fact "Checks the server by") (traced): ✅
-- units[0].overview.facts[3] (Overview fact "Logs you in with") (traced): ✅
-- units[0].overview.facts[4] (Overview fact "This example") (example): ✅
-- units[0].steps[0] (step "version-exchange") (traced): ✅
-- units[0].steps[0].facts[0] (step "version-exchange", fact "To") (example): ✅
-- units[0].steps[0].facts[1] (step "version-exchange", fact "Port") (traced): ✅
-- units[0].steps[0].facts[2] (step "version-exchange", fact "Both send") (traced): ✅
-- units[0].steps[0].facts[3] (step "version-exchange", fact "Encrypted?") (traced): ✅
-- units[0].steps[0].events[0] (event "m1") (traced): ✅
-- units[0].steps[0].events[1] (event "m2") (traced): ✅
-- units[0].steps[0].events[2] (event "m3") (traced): ✅
-- units[0].steps[0].events[3] (event "m4") (traced): ✅
-- units[0].steps[0].events[4] (event "m5") (traced): ✅
-- units[0].steps[0].events[5] (event "agreed-1") (traced): ✅
-- units[0].steps[1] (step "algorithm-negotiation") (traced): ✅
-- units[0].steps[1].facts[0] (step "algorithm-negotiation", fact "Sent by") (traced): ✅
-- units[0].steps[1].facts[1] (step "algorithm-negotiation", fact "Key exchange") (traced): ✅
-- units[0].steps[1].facts[2] (step "algorithm-negotiation", fact "Host key") (traced): ✅
-- units[0].steps[1].facts[3] (step "algorithm-negotiation", fact "Cipher") (traced): ✅
-- units[0].steps[1].events[0] (event "m6") (traced): ✅
-- units[0].steps[1].events[1] (event "m7") (traced): ✅
-- units[0].steps[1].events[2] (event "agreed-2") (traced): ✅
-- units[0].steps[1].events[3] (event "agreed-3") (traced): ✅
-- units[0].steps[2] (step "key-exchange-and-host-key-check") (traced): ✅
-- units[0].steps[2].facts[0] (step "key-exchange-and-host-key-check", fact "Shared secret") (traced): ✅
-- units[0].steps[2].facts[1] (step "key-exchange-and-host-key-check", fact "Host key") (traced): ✅
-- units[0].steps[2].facts[2] (step "key-exchange-and-host-key-check", fact "Checked against") (traced): ✅
-- units[0].steps[2].facts[3] (step "key-exchange-and-host-key-check", fact "Then") (traced): ✅
-- units[0].steps[2].events[0] (event "m8") (traced): ✅
-- units[0].steps[2].events[1] (event "m9") (traced): ✅
-- units[0].steps[2].events[2] (event "agreed-4") (traced): ✅
-- units[0].steps[2].events[3] (event "m10") (traced): ✅
-- units[0].steps[2].events[4] (event "m11") (traced): ✅
-- units[0].steps[3] (step "public-key-authentication") (traced): ✅
-- units[0].steps[3].facts[0] (step "public-key-authentication", fact "User") (example): ✅
-- units[0].steps[3].facts[1] (step "public-key-authentication", fact "Key") (traced): ✅
-- units[0].steps[3].facts[2] (step "public-key-authentication", fact "Server checks") (traced): ✅
-- units[0].steps[3].facts[3] (step "public-key-authentication", fact "Secret sent") (traced): ✅
-- units[0].steps[3].events[0] (event "m12") (traced): ✅
-- units[0].steps[3].events[1] (event "m13") (traced): ✅
-- units[0].steps[3].events[2] (event "m14") (traced): ✅
-- units[0].steps[3].events[3] (event "m15") (traced): ✅
-- units[0].steps[3].events[4] (event "agreed-5") (traced): ✅
-- units[0].steps[4] (step "channel-open") (traced): ✅
-- units[0].steps[4].facts[0] (step "channel-open", fact "Channel") (traced): ✅
-- units[0].steps[4].facts[1] (step "channel-open", fact "Requests") (traced): ✅
-- units[0].steps[4].facts[2] (step "channel-open", fact "One connection") (traced): ✅
-- units[0].steps[4].facts[3] (step "channel-open", fact "Prompt") (example): ✅
-- units[0].steps[4].events[0] (event "m16") (traced): ✅
-- units[0].steps[4].events[1] (event "m17") (traced): ✅
-- units[0].steps[4].events[2] (event "m18") (traced): ✅
-- units[0].steps[4].events[3] (event "m19") (traced): ✅
-- units[0].steps[4].events[4] (event "agreed-6") (traced): ✅
-- units[0].steps[5] (step "interactive-session") (traced): ⚠️ What is wrong: the last sentence of the narrative repeats the fault of "fact-typing": a watcher also sees the addresses and ports of the two computers, so its "only" would leave a beginner believing that SSH hides who is connected to whom.
-- units[0].steps[5].facts[0] (step "interactive-session", fact "You type") (example): ✅
-- units[0].steps[5].facts[1] (step "interactive-session", fact "Each key") (traced): ✅
-- units[0].steps[5].facts[2] (step "interactive-session", fact "Output") (example): ✅
-- units[0].steps[5].facts[3] (step "interactive-session", fact "A watcher sees") (traced): ⚠️ What is wrong: it repeats the fault of "fact-typing": a watcher also sees the addresses and ports of the two computers, so its "only" would leave a beginner believing that SSH hides who is connected to whom.
-- units[0].steps[5].events[0] (event "m20") (traced): ✅
-- units[0].steps[5].events[1] (event "m21") (traced): ✅
-- units[0].steps[5].events[2] (event "m22") (traced): ✅
-- units[0].steps[5].events[3] (event "m23") (traced): ✅
-- units[0].steps[5].events[4] (event "m24") (traced): ✅
-- units[0].steps[5].events[5] (event "m25") (traced): ✅
-- units[0].practice[0].prompt (question "host-key-changed") (unbacked): ✅
-- units[0].practice[1].prompt (question "what-crosses") (unbacked): ✅
+Each traced item was read against the words of the Learn parts it names. Nothing in one goes beyond them. The clock times, the laptop’s port and the addresses are example data; the addresses are in the private and documentation ranges. The first three events are marked as carried over IP: that is in the RFC 9293 section the TCP fact cites, and the addresses in the log are IP addresses. There are no analogy parts.
+
+- `title` (unbacked): ✅
+- `units[0].name` (unbacked): ✅
+- `backing (the lesson's subtitle and summary)` (traced): ✅
+- `units[0].backing (the unit's full name and purpose)` (traced): ✅
+- `units[0].scene.backing (the scene)` (traced): ✅
+- `units[0].overview.hookBacking (the Overview hook)` (traced): ✅
+- `units[0].overview.backing (the Overview description)` (traced): ✅
+- `units[0].overview.facts[0] (Overview fact "Used for")` (traced): ✅
+- `units[0].overview.facts[1] (Overview fact "Port")` (traced): ✅
+- `units[0].overview.facts[2] (Overview fact "Checks the server by")` (traced): ✅
+- `units[0].overview.facts[3] (Overview fact "Logs you in with")` (traced): ✅
+- `units[0].overview.facts[4] (Overview fact "This example")` (example): ✅
+- `units[0].steps[0] (step "version-exchange")` (traced): ✅
+- `units[0].steps[0].facts[0] (step "version-exchange", fact "To")` (example): ✅
+- `units[0].steps[0].facts[1] (step "version-exchange", fact "Port")` (traced): ✅
+- `units[0].steps[0].facts[2] (step "version-exchange", fact "Both send")` (traced): ✅
+- `units[0].steps[0].facts[3] (step "version-exchange", fact "Encrypted?")` (traced): ✅
+- `units[0].steps[0].events[0] (event "m1")` (traced): ✅
+- `units[0].steps[0].events[1] (event "m2")` (traced): ✅
+- `units[0].steps[0].events[2] (event "m3")` (traced): ✅
+- `units[0].steps[0].events[3] (event "m4")` (traced): ✅
+- `units[0].steps[0].events[4] (event "m5")` (traced): ✅
+- `units[0].steps[0].events[5] (event "agreed-1")` (traced): ✅
+- `units[0].steps[1] (step "algorithm-negotiation")` (traced): ✅
+- `units[0].steps[1].facts[0] (step "algorithm-negotiation", fact "Sent by")` (traced): ✅
+- `units[0].steps[1].facts[1] (step "algorithm-negotiation", fact "Key exchange")` (traced): ✅
+- `units[0].steps[1].facts[2] (step "algorithm-negotiation", fact "Host key")` (traced): ✅
+- `units[0].steps[1].facts[3] (step "algorithm-negotiation", fact "Cipher")` (traced): ✅
+- `units[0].steps[1].events[0] (event "m6")` (traced): ✅
+- `units[0].steps[1].events[1] (event "m7")` (traced): ✅
+- `units[0].steps[1].events[2] (event "agreed-2")` (traced): ✅
+- `units[0].steps[1].events[3] (event "agreed-3")` (traced): ✅
+- `units[0].steps[2] (step "key-exchange-and-host-key-check")` (traced): ✅
+- `units[0].steps[2].facts[0] (step "key-exchange-and-host-key-check", fact "Shared secret")` (traced): ✅
+- `units[0].steps[2].facts[1] (step "key-exchange-and-host-key-check", fact "Host key")` (traced): ✅
+- `units[0].steps[2].facts[2] (step "key-exchange-and-host-key-check", fact "Checked against")` (traced): ✅
+- `units[0].steps[2].facts[3] (step "key-exchange-and-host-key-check", fact "Then")` (traced): ✅
+- `units[0].steps[2].events[0] (event "m8")` (traced): ✅
+- `units[0].steps[2].events[1] (event "m9")` (traced): ✅
+- `units[0].steps[2].events[2] (event "agreed-4")` (traced): ✅
+- `units[0].steps[2].events[3] (event "m10")` (traced): ✅
+- `units[0].steps[2].events[4] (event "m11")` (traced): ✅
+- `units[0].steps[3] (step "public-key-authentication")` (traced): ✅
+- `units[0].steps[3].facts[0] (step "public-key-authentication", fact "User")` (example): ✅
+- `units[0].steps[3].facts[1] (step "public-key-authentication", fact "Key")` (traced): ✅
+- `units[0].steps[3].facts[2] (step "public-key-authentication", fact "Server checks")` (traced): ✅
+- `units[0].steps[3].facts[3] (step "public-key-authentication", fact "Secret sent")` (traced): ✅
+- `units[0].steps[3].events[0] (event "m12")` (traced): ✅
+- `units[0].steps[3].events[1] (event "m13")` (traced): ✅
+- `units[0].steps[3].events[2] (event "m14")` (traced): ✅
+- `units[0].steps[3].events[3] (event "m15")` (traced): ✅
+- `units[0].steps[3].events[4] (event "agreed-5")` (traced): ✅
+- `units[0].steps[4] (step "channel-open")` (traced): ✅ Remark: the server’s confirmation is named in Learn’s list of messages (“fact-messages”), which this step’s own trace list leaves out; the lesson does back it.
+- `units[0].steps[4].facts[0] (step "channel-open", fact "Channel")` (traced): ✅
+- `units[0].steps[4].facts[1] (step "channel-open", fact "Requests")` (traced): ✅
+- `units[0].steps[4].facts[2] (step "channel-open", fact "One connection")` (traced): ✅
+- `units[0].steps[4].facts[3] (step "channel-open", fact "Prompt")` (example): ✅
+- `units[0].steps[4].events[0] (event "m16")` (traced): ✅
+- `units[0].steps[4].events[1] (event "m17")` (traced): ✅
+- `units[0].steps[4].events[2] (event "m18")` (traced): ✅
+- `units[0].steps[4].events[3] (event "m19")` (traced): ✅
+- `units[0].steps[4].events[4] (event "agreed-6")` (traced): ✅
+- `units[0].steps[5] (step "interactive-session")` (traced): ✅
+- `units[0].steps[5].facts[0] (step "interactive-session", fact "You type")` (example): ✅
+- `units[0].steps[5].facts[1] (step "interactive-session", fact "Each key")` (traced): ✅
+- `units[0].steps[5].facts[2] (step "interactive-session", fact "Output")` (example): ✅
+- `units[0].steps[5].facts[3] (step "interactive-session", fact "A watcher sees")` (traced): ✅
+- `units[0].steps[5].events[0] (event "m20")` (traced): ✅
+- `units[0].steps[5].events[1] (event "m21")` (traced): ✅
+- `units[0].steps[5].events[2] (event "m22")` (traced): ✅
+- `units[0].steps[5].events[3] (event "m23")` (traced): ✅
+- `units[0].steps[5].events[4] (event "m24")` (traced): ✅
+- `units[0].steps[5].events[5] (event "m25")` (traced): ✅
+- `units[0].practice[0].prompt (question "host-key-changed")` (unbacked): ✅
+- `units[0].practice[1].prompt (question "what-crosses")` (unbacked): ✅
 
 ## Sources
 
-All checked on 2026-12-25.
-
-- `baeldung-ssh-intro`: live, a signed post updated April 24, 2026; read in the browser because the site refused a command-line read. The registry has it as a community source, which is right.
-- `cisco-ssh-configure`: live, updated July 30, 2026.
-- `cloudflare-ssh`: live; read in the browser because the site refused a command-line read.
-- `iana-ports`: the live registry, last updated 2026-12-24.
-- `iana-ssh-parameters`: the live registry, last updated 2026-12-24.
-- `microsoft-azure-ssh-detailed`: live, with no notice that it is retired or archived.
-- `microsoft-azure-ssh-quick`: live, with no notice that it is retired or archived.
-- `microsoft-hdinsight-ssh-tunnel`: live, with no notice that it is retired or archived.
-- `microsoft-openssh-get-started`: live, with no notice that it is retired or archived.
-- `microsoft-openssh-keys`: live, with no notice that it is retired or archived.
-- `microsoft-openssh-overview`: live, with no notice that it is retired or archived.
-- `microsoft-openssh-server-config`: live, with no notice that it is retired or archived.
-- `nist-ir-7966`: the NIST page for it shows the final version, with no notice that it is withdrawn or superseded.
-- `nist-sp800-123`: the NIST page for it shows the final version, with no notice that it is withdrawn or superseded.
-- `openbsd-man-sftp`: live, the current manual page on the project's own site.
-- `openbsd-man-ssh`: live, the current manual page on the project's own site.
-- `openbsd-man-ssh-agent`: live, the current manual page on the project's own site.
-- `openbsd-man-ssh-config`: live, the current manual page on the project's own site.
-- `openbsd-man-sshd`: live, the current manual page on the project's own site.
-- `openbsd-man-sshd-config`: live, the current manual page on the project's own site.
-- `rfc-10042`: the RFC Editor lists it as not obsoleted and not updated.
-- `rfc-4251`: the RFC Editor lists it as not obsoleted; updated by RFC 8308 and RFC 9141. I read what those change (algorithms, extension messages and links), and no claim here is affected.
-- `rfc-4252`: the RFC Editor lists it as not obsoleted; updated by RFC 8308 and RFC 8332. I read what those change (algorithms, extension messages and links), and no claim here is affected.
-- `rfc-4253`: the RFC Editor lists it as not obsoleted; updated by RFC 6668, 8268, 8308, 8332, 8709, 8758 and 9142. I read what those change (algorithms, extension messages and links), and no claim here is affected.
-- `rfc-4254`: the RFC Editor lists it as not obsoleted; updated by RFC 8308. I read what those change (algorithms, extension messages and links), and no claim here is affected.
-- `rfc-4256`: the RFC Editor lists it as not obsoleted and not updated.
-- `rfc-5647`: the RFC Editor lists it as not obsoleted and not updated.
-- `rfc-7748`: the RFC Editor lists it as not obsoleted and not updated.
-- `rfc-8709`: the RFC Editor lists it as not obsoleted and not updated.
-- `rfc-9293`: the RFC Editor lists it as not obsoleted and not updated.
-- `rfc-9941`: the RFC Editor lists it as not obsoleted and not updated.
-- `rfc-9987`: the RFC Editor lists it as not obsoleted and not updated.
+- `baeldung-ssh-intro`: current. Live, last updated 24 April 2026 (a command-line read was refused, so it was read in the browser). Checked 2026-12-25.
+- `cisco-ssh-configure`: current. Live, recertified 30 July 2026. Checked 2026-12-25.
+- `cloudflare-ssh`: current. Live and describes current practice (a command-line read was refused, so it was read in the browser). Checked 2026-12-25.
+- `iana-ports`: current. The live registry, last updated 24 December 2026. Checked 2026-12-25.
+- `iana-ssh-parameters`: current. The live registry, last updated 24 December 2026. Checked 2026-12-25.
+- `microsoft-azure-ssh-detailed`: current. Live, page updated July 2025. Checked 2026-12-25.
+- `microsoft-azure-ssh-quick`: current. Live, page updated July 2025. Checked 2026-12-25.
+- `microsoft-hdinsight-ssh-tunnel`: current. Live, page updated May 2026. Checked 2026-12-25.
+- `microsoft-openssh-get-started`: current. Live, page updated September 2026. Checked 2026-12-25.
+- `microsoft-openssh-keys`: current. Live, page updated April 2026. Checked 2026-12-25.
+- `microsoft-openssh-overview`: current. Live, page updated May 2025. Checked 2026-12-25.
+- `microsoft-openssh-server-config`: current. Live, page updated August 2025. Checked 2026-12-25.
+- `nist-ir-7966`: current. Final, October 2015; NIST’s page shows no withdrawal or later revision. Checked 2026-12-25.
+- `nist-sp800-123`: current. Final, July 2008; NIST’s page shows no withdrawal or later revision. Checked 2026-12-25.
+- `openbsd-man-sftp`: current. Live, the manual page for the current OpenBSD and OpenSSH. Checked 2026-12-25.
+- `openbsd-man-ssh`: current. Live, the manual page for the current OpenBSD and OpenSSH. Checked 2026-12-25.
+- `openbsd-man-ssh-agent`: current. Live, the manual page for the current OpenBSD and OpenSSH. Checked 2026-12-25.
+- `openbsd-man-ssh-config`: current. Live, the manual page for the current OpenBSD and OpenSSH. Checked 2026-12-25.
+- `openbsd-man-sshd`: current. Live, the manual page for the current OpenBSD and OpenSSH. Checked 2026-12-25.
+- `openbsd-man-sshd-config`: current. Live, the manual page for the current OpenBSD and OpenSSH. Checked 2026-12-25.
+- `rfc-10042`: current. Published in 2026, not obsoleted or updated. Checked 2026-12-25.
+- `rfc-4251`: current. Not obsoleted; updated by RFC 8308 (extension negotiation) and RFC 9141 (FTP references), neither of which touches what the lesson says. Checked 2026-12-25.
+- `rfc-4252`: current. Not obsoleted; updated by RFC 8308 and RFC 8332 (RSA with SHA-2), neither of which changes the login methods described. Checked 2026-12-25.
+- `rfc-4253`: current. Not obsoleted; updated by RFCs 6668, 8268, 8308, 8332, 8709, 8758 and 9142, which change algorithm lists and add extensions, not the steps, messages, version line or port. Checked 2026-12-25.
+- `rfc-4254`: current. Not obsoleted; updated by RFC 8308, which adds extension negotiation and leaves these messages as they are. Checked 2026-12-25.
+- `rfc-4256`: current. Not obsoleted or updated. Checked 2026-12-25.
+- `rfc-5647`: current. Not obsoleted or updated. Checked 2026-12-25.
+- `rfc-7748`: current. Not obsoleted or updated. Checked 2026-12-25.
+- `rfc-8709`: current. Not obsoleted or updated. Checked 2026-12-25.
+- `rfc-9293`: current. The current TCP standard; it obsoletes RFC 793, and is not obsoleted or updated. Checked 2026-12-25.
+- `rfc-9941`: current. Published in 2026, not obsoleted or updated. Checked 2026-12-25.
+- `rfc-9987`: current. Published in 2026, not obsoleted or updated. Checked 2026-12-25.
 
 ## Limit overrides
 
