@@ -192,8 +192,8 @@ export function htmlFor(fit: Fit): string[] {
   return (fit.close ? 19 + 14 * lines.length : 23 + 17 * lines.length) > height ? lines.slice(0, -1) : lines;
 }
 
-/** The window's height in the column beside the map: the line over it takes 72px, or 54px where its first two rows share one. */
-export const hasHeight = (fit: Fit): number => Math.min(fit.band.height - (fit.band.width < 240 ? 74 : 58), 88);
+/** The window's height in the column beside the map: the line over it takes 69px, with a sentence of two lines, and 6px stand between. */
+export const hasHeight = (fit: Fit): number => Math.min(fit.band.height - 75, 88);
 
 /** What the browser has, from the messages it has been sent and the cues they brought. */
 interface Has {
