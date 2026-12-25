@@ -161,7 +161,7 @@ export function useFit(box: RefObject<HTMLElement | null>, on: boolean, unit: Un
     watch.observe(el);
     return () => watch.disconnect();
   }, [box, on]);
-  const most = useMemo(() => mostRows(unit), [unit]);
+  const most = useMemo(() => (on ? mostRows(unit) : []), [on, unit]);
   if (!on || size === null) return null;
   const lowest = (rows: number) => (size.table ? size.all - rows : size.h);
   const h = lowest(step === null ? NO_ROWS : most[step - 1]!);
