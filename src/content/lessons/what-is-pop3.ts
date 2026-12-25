@@ -68,6 +68,9 @@ const GOOGLE_APP_PASSWORD = vendor(
 const LAPTOP = '192.168.1.100:50950';
 const MAIL = '203.0.113.70:995';
 
+const CISA_OSI = cite('cisa-ddos-guide', 'Attack Possibilities by OSI Layer', { url: 'https://www.cisa.gov/sites/default/files/publications/DDoS%20Quick%20Guide.pdf#page=1' });
+const AWS_OSI = vendor('aws-osi-model', 'https://aws.amazon.com/what-is/osi-model/', 'What are the seven layers of the OSI model?', 'email%20clients%20can%20communicate%20using%20POP3');
+
 const mailbox: TableDef = {
   id: 'mailbox',
   title: 'Your mailbox on the server',
@@ -114,7 +117,7 @@ export default defineLesson({
       fullName: 'Post Office Protocol, version 3',
       purpose: 'Downloading email',
       group: 'app',
-      osi: 'spans',
+      osi: { layers: [7], cite: [CISA_OSI, AWS_OSI] },
       backing: { traces: ['term-pop3', 'fact-defined'] },
       scene: {
         title: 'Your mail app empties the mailbox onto your laptop',

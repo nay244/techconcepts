@@ -110,6 +110,9 @@ const GOOGLE_STORAGE = vendor(
 const LAPTOP = '192.168.1.100:50972';
 const MAIL = '203.0.113.70:993';
 
+const JUMPCLOUD_OSI = vendor('jumpcloud-layer-7', 'https://jumpcloud.com/it-index/understanding-layer-7-the-application-layer-of-the-osi-model', 'Common Protocols at the Application Layer', 'Internet%20Message%20Access%20Protocol%20(IMAP)');
+const FREECODECAMP_OSI = cite('freecodecamp-osi-model', 'OSI Layer 7', { url: 'https://www.freecodecamp.org/news/osi-model-networking-layers-explained-in-plain-english/#heading-osi-layer-7' });
+
 const inbox: TableDef = {
   id: 'inbox',
   title: 'Your inbox, on the server',
@@ -156,7 +159,7 @@ export default defineLesson({
       fullName: 'Internet Message Access Protocol',
       purpose: 'Email kept in sync',
       group: 'app',
-      osi: 'spans',
+      osi: { layers: [7], cite: [JUMPCLOUD_OSI, FREECODECAMP_OSI] },
       backing: { traces: ['term-imap', 'fact-stays', 'fact-name', 'why-2', 'deep-sync'] },
       scene: {
         title: 'Your mail stays on the server, in sync',

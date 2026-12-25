@@ -56,7 +56,8 @@ export const SOURCE_HOSTS: Record<SourceKind, readonly string[]> = {
   // messages DORA.
   // Baeldung's computer-science tutorials joined with What is SSH: with Cloudflare's page, its "Introduction to SSH" is the second publisher that places SSH at an OSI layer.
   // Red Hat's blog joined with What is TLS: it puts SSL encryption at layer 6.
-  community: ['canonical.com', 'www.baeldung.com', 'www.redhat.com'],
+  // freeCodeCamp's article on the OSI model joined with IMAP's badge.
+  community: ['canonical.com', 'www.baeldung.com', 'www.redhat.com', 'www.freecodecamp.org'],
   // Three joined with What is HTTPS: what a browser shows and tries first is in its maker's own help pages
   // (Microsoft's and Google's), and what Let's Encrypt issues is in its own documentation.
   vendor: [
@@ -76,6 +77,9 @@ export const SOURCE_HOSTS: Record<SourceKind, readonly string[]> = {
     'docs.cloud.google.com',
     // IBM's own explainer pages joined with What is TLS: its OSI page is the first that puts SSL/TLS at a layer by name.
     'www.ibm.com',
+    // AWS's and JumpCloud's explainer pages joined with POP3's and IMAP's badges: each puts the protocol at OSI layer 7.
+    'aws.amazon.com',
+    'jumpcloud.com',
   ],
   'cert-objectives': ['www.comptia.org', 'partners.comptia.org', 'learningnetwork.cisco.com'],
 };
@@ -3495,6 +3499,30 @@ export const SOURCES: SourceRegistry = defineSources([
     title: 'Decyphering the OSI model of networking: 7 layers of bean dip',
     publisher: 'Red Hat',
     url: 'https://www.redhat.com/en/blog/osi-model-bean-dip',
+  },
+  {
+    id: 'aws-osi-model',
+    kind: 'vendor',
+    short: 'AWS OSI model',
+    title: 'What is the OSI model?',
+    publisher: 'Amazon Web Services',
+    url: 'https://aws.amazon.com/what-is/osi-model/',
+  },
+  {
+    id: 'jumpcloud-layer-7',
+    kind: 'vendor',
+    short: 'JumpCloud layer 7',
+    title: 'Understanding Layer 7: The Application Layer of the OSI Model',
+    publisher: 'JumpCloud',
+    url: 'https://jumpcloud.com/it-index/understanding-layer-7-the-application-layer-of-the-osi-model',
+  },
+  {
+    id: 'freecodecamp-osi-model',
+    kind: 'community',
+    short: 'freeCodeCamp',
+    title: 'The OSI Model – The 7 Layers of Networking Explained in Plain English',
+    publisher: 'freeCodeCamp',
+    url: 'https://www.freecodecamp.org/news/osi-model-networking-layers-explained-in-plain-english/',
   },
 ]);
 
