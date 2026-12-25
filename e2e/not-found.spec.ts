@@ -153,7 +153,7 @@ test.describe('words and structure', () => {
     }
   });
 
-  test('13: the page whole at the deep address: no error but its own 404, no failed request, the face loaded, the menu opens', async ({ page }) => {
+  test('13: the page whole at the deep address: no error but its own 404, no failed request, the face loaded', async ({ page }) => {
     const errors: string[] = [];
     const failed: string[] = [];
     const assets: string[] = [];
@@ -172,9 +172,6 @@ test.describe('words and structure', () => {
       expect(await page.evaluate(() => [...document.fonts].some((f) => f.family.replace(/"/g, '') === 'Barlow Semi Condensed' && f.status === 'loaded'))).toBe(true);
       await expect(page.getByRole('img', { name: /Port 404 is empty and its light is off/ })).toBeVisible();
     }
-    await visit(page, DEEP, 375, 812);
-    await page.locator('#menu').click();
-    await expect(page.locator('#menu-panel')).toBeVisible();
     expect(errors).toEqual([]);
     expect(failed).toEqual([]);
     expect(assets, 'every /_astro/ response is 200 (304 when the second visit is cached)').toEqual([]);
@@ -222,9 +219,6 @@ test.describe('words and structure', () => {
         expect(mine.words).toEqual((await read('/about')).words);
         await visit(page, MISSING, size.width, size.height, colorScheme);
         expect(await page.locator('.site-head [aria-current="page"]').count()).toBe(0);
-        // Start learning: in the header's end at 1440, in the menu's panel at 375.
-        if (size.width === 1440) await expect(page.locator('.head-end').getByText('Start learning')).toBeVisible();
-        else await expect(page.locator('#menu-panel').getByText('Start learning')).toHaveCount(1);
       });
     }
   }
@@ -424,7 +418,7 @@ test.describe('dark edges (check 14)', () => {
 
 test.describe('width', () => {
   for (const colorScheme of SCHEMES) {
-    test(`30: no sideways scroll at every width from 320 to 1440, at the top and at the foot, the menu open below 960, ${colorScheme}`, async ({ page }) => {
+    test(`30: no sideways scroll at every width from 320 to 1440, at the top and at the foot, ${colorScheme}`, async ({ page }) => {
       test.setTimeout(480_000);
       const widths = new Set<number>([860, 861, 959, 960]);
       for (let w = 320; w <= 400; w++) widths.add(w);
@@ -436,13 +430,6 @@ test.describe('width', () => {
         expect((await pageOverflow(page)).sideways, `${width} top`).toBe(0);
         await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
         expect((await pageOverflow(page)).sideways, `${width} foot`).toBe(0);
-        if (width < 960) {
-          await page.locator('#menu').click();
-          await transitionsDone(page);
-          expect((await pageOverflow(page)).sideways, `${width} menu open`).toBe(0);
-          await page.locator('#menu').click();
-          await transitionsDone(page);
-        }
       }
       for (const width of [320, 1440]) {
         await visit(page, DEEP, width, 700, colorScheme);
@@ -612,33 +599,11 @@ test.describe('heights and weight', () => {
 test.describe('the scroll padding', () => {
   const padding = (page: Page) => page.evaluate(() => [getComputedStyle(document.documentElement).scrollPaddingTop, getComputedStyle(document.documentElement).scrollPaddingBottom]);
 
-  test('43: 80px above and 12px below; the open menu makes it 403px below 960; closed and Escape bring it back', async ({ page }) => {
+  test('43: 80px above and 12px below', async ({ page }) => {
     for (const [width, height] of [[1440, 900], [375, 812]] as const) {
       await visit(page, MISSING, width, height);
       expect(await padding(page)).toEqual(['80px', '12px']);
     }
-    for (const width of [320, 375, 390, 768, 959]) {
-      await visit(page, MISSING, width, 800);
-      await page.locator('#menu').click();
-      await transitionsDone(page);
-      expect((await padding(page))[0], `${width} open`).toBe('403px');
-      await page.locator('#menu').click();
-      await transitionsDone(page);
-      expect((await padding(page))[0], `${width} closed`).toBe('80px');
-      await page.locator('#menu').click();
-      await transitionsDone(page);
-      await page.keyboard.press('Escape');
-      await transitionsDone(page);
-      expect((await padding(page))[0], `${width} escape`).toBe('80px');
-      expect(await page.evaluate(() => document.activeElement?.id)).toBe('menu');
-    }
-    await visit(page, MISSING, 900, 800);
-    await page.locator('#menu').click();
-    await transitionsDone(page);
-    expect((await padding(page))[0]).toBe('403px');
-    await page.setViewportSize({ width: 1000, height: 800 });
-    await transitionsDone(page);
-    expect((await padding(page))[0]).toBe('80px');
   });
 
   test('44: the padding reaches only this page', async ({ page }) => {
@@ -651,15 +616,6 @@ test.describe('the scroll padding', () => {
     expect((await at('/networking/dhcp'))[0]).toBe('69px');
     expect(await at('/about')).toEqual(['80px', '12px']);
     expect(await at('/glossary')).toEqual(['80px', '12px']);
-  });
-
-  test('45: the open header is 391px tall here', async ({ page }) => {
-    for (const width of [320, 375, 390, 768]) {
-      await visit(page, MISSING, width, 900);
-      await page.locator('#menu').click();
-      await transitionsDone(page);
-      near((await box(page, '.site-head')).height, 391, 1, `${width}`);
-    }
   });
 
   test('49: the scroll is instant', async ({ page }) => {

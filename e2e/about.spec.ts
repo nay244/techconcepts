@@ -101,32 +101,6 @@ test.describe('the page reads the Card stack, and only this page and its neighbo
     await visit(page, '/about');
     expect(await rootStyle(page, 'scrollBehavior')).toBe(testInfo.project.name === 'reduced-motion' ? 'auto' : 'smooth');
   });
-
-  test('the open menu adds its own height to the padding below 960px, and not once the window is wider', async ({ page }) => {
-    for (const w of [320, 375, 768, 959]) {
-      await page.setViewportSize({ width: w, height: 800 });
-      await visit(page, '/about');
-      await page.locator('#menu').click();
-      await settle(page);
-      expect(await rootStyle(page, 'scrollPaddingTop'), `${w}`).toBe('403px');
-      const head = await page.locator('.site-head').evaluate((el) => el.getBoundingClientRect().height);
-      expect(Math.abs(head - 391), `${w} header`).toBeLessThanOrEqual(1);
-      await page.keyboard.press('Escape');
-      await settle(page);
-      expect(await rootStyle(page, 'scrollPaddingTop'), `${w} closed`).toBe('80px');
-    }
-  });
-
-  test('the menu opened at 900 and the window widened to 1200: the padding is 80px again', async ({ page }) => {
-    await page.setViewportSize({ width: 900, height: 800 });
-    await visit(page, '/about');
-    await page.locator('#menu').click();
-    await settle(page);
-    expect(await rootStyle(page, 'scrollPaddingTop')).toBe('403px');
-    await page.setViewportSize({ width: 1200, height: 800 });
-    await settle(page);
-    expect(await rootStyle(page, 'scrollPaddingTop')).toBe('80px');
-  });
 });
 
 // ---------------------------------------------------------------- no sideways scroll (A-8, A-9, A-10, A-11)
@@ -422,7 +396,7 @@ test.describe('the list of sections and the addresses', () => {
     }
   });
 
-  test('nothing on the page but the header is sticky or fixed', async ({ page }) => {
+  test('nothing in main is sticky or fixed', async ({ page }) => {
     for (const [w, h] of [
       [1440, 900],
       [375, 812],
@@ -836,16 +810,10 @@ const focusRead = (page: Page): Promise<Stop | null> =>
   });
 
 /** Tab from the header to the footer, then Shift+Tab from the footer's first link back to the crumb; every stop in main, read once the scroll has stopped. */
-async function walk(page: Page, menu: boolean, frame = true): Promise<{ forward: Stop[]; back: Stop[] }> {
-  if (menu) {
-    await page.locator('#menu').click();
-    await settle(page, frame);
-    await page.locator('#menu').focus();
-  } else {
-    // Tab starts from the header's logo, whatever was clicked before (a browser starts from the last click otherwise).
-    await page.locator('.site-head .brand').focus();
-    await settle(page, frame);
-  }
+async function walk(page: Page, frame = true): Promise<{ forward: Stop[]; back: Stop[] }> {
+  // Tab starts from the header's logo, whatever was clicked before (a browser starts from the last click otherwise).
+  await page.locator('.site-head .brand').focus();
+  await settle(page, frame);
   const forward: Stop[] = [];
   for (let i = 0; i < 80; i += 1) {
     await page.keyboard.press('Tab');
@@ -893,10 +861,10 @@ test.describe('Tab and Shift+Tab never leave focus under the header', () => {
   test.setTimeout(240_000);
 
   for (const [w, h] of VIEWS) {
-    test(`at ${w} x ${h}, the menu closed: 11 stops, in order, forward and back`, async ({ page }) => {
+    test(`at ${w} x ${h}, 11 stops, in order, forward and back`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       await visit(page, '/about');
-      const { forward, back } = await walk(page, false);
+      const { forward, back } = await walk(page);
       expect(forward.map((s) => s.name)).toEqual(NAMES);
       expect(back.map((s) => s.name)).toEqual([...NAMES].reverse());
       expectClear(forward, `${w} forward`);
@@ -904,37 +872,17 @@ test.describe('Tab and Shift+Tab never leave focus under the header', () => {
     });
   }
 
-  for (const [w, h] of VIEWS.filter(([x]) => x < 960)) {
-    test(`at ${w} x ${h}, the menu open: 11 stops, none under the open header`, async ({ page }) => {
-      await page.setViewportSize({ width: w, height: h });
-      await visit(page, '/about');
-      const { forward, back } = await walk(page, true);
-      expect(forward.map((s) => s.name)).toEqual(NAMES);
-      expect(back.map((s) => s.name)).toEqual([...NAMES].reverse());
-      expectClear(forward, `${w} open forward`);
-      expectClear(back, `${w} open back`);
-      // The panel folds away once focus leaves the header (D25); Menu opens it again for the height.
-      expect(await page.locator('#menu').getAttribute('aria-expanded')).toBe('false');
-      await page.locator('#menu').click();
-      await settle(page);
-      const head = await page.locator('.site-head').evaluate((el) => el.getBoundingClientRect().height);
-      expect(Math.abs(head - 391)).toBeLessThanOrEqual(1);
-    });
-  }
-
-  for (const [w, h, menu] of [
-    [320, 640, false],
-    [375, 812, false],
-    [1440, 900, false],
-    [320, 640, true],
-    [390, 844, true],
+  for (const [w, h] of [
+    [320, 640],
+    [375, 812],
+    [1440, 900],
   ] as const) {
-    test(`at ${w} x ${h}, the fold open${menu ? ', the menu open' : ''}: 24 stops`, async ({ page }) => {
+    test(`at ${w} x ${h}, the fold open: 24 stops`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       await visit(page, '/about');
       await page.locator('.a-src__more > summary').click();
       await settle(page);
-      const { forward, back } = await walk(page, menu);
+      const { forward, back } = await walk(page);
       expect(forward).toHaveLength(24);
       expect(back).toHaveLength(24);
       expectClear(forward, `${w} fold forward`);
@@ -948,7 +896,7 @@ test.describe('Tab and Shift+Tab never leave focus under the header', () => {
     await page.goto('/about');
     await page.evaluate(() => document.fonts.ready);
     await settle(page);
-    const { forward, back } = await walk(page, false);
+    const { forward, back } = await walk(page);
     expect(forward.map((s) => s.name)).toEqual(NAMES.slice(0, 10));
     expect(back).toHaveLength(10);
     expectClear([...forward, ...back], 'storage blocked');
@@ -959,7 +907,7 @@ test.describe('Tab and Shift+Tab never leave focus under the header', () => {
     const page = await ctx.newPage();
     await page.goto(`${baseURL}/about`);
     await page.evaluate(() => document.fonts.ready);
-    const { forward, back } = await walk(page, false, false);
+    const { forward, back } = await walk(page, false);
     expect(forward.map((s) => s.name)).toEqual(NAMES.slice(0, 10));
     expect(back).toHaveLength(10);
     expectClear([...forward, ...back], 'javascript off');

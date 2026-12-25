@@ -906,7 +906,7 @@ test.describe('the window scrolls and the side column sticks', () => {
           await page.setViewportSize({ width: w, height: h });
           await visit(page, t.path, seedName === 'S1' ? S1 : undefined, seedName === 'S1' ? 'what-is-udp' : null);
           const pos = await page.locator('.side').evaluate((el) => [getComputedStyle(el).position, getComputedStyle(el).top]);
-          expect(pos).toEqual(['sticky', '92px']);
+          expect(pos).toEqual(['sticky', '24px']);
           const side = (await page.locator('.side').boundingBox())!;
           await page.mouse.move(side.x + 40, side.y + 120);
           await page.mouse.wheel(0, 600);
@@ -1025,56 +1025,16 @@ test.describe('the header and the footer are the site’s', () => {
       });
     }
   }
-  test('the header is sticky at every width, and the footer follows main at the end of the page', async ({ page }) => {
+  test('the header scrolls with the page at every width, and the footer follows main at the end of the page', async ({ page }) => {
     for (const w of [375, 1023, 1024, 1440]) {
       await page.setViewportSize({ width: w, height: 800 });
       for (const t of TRACKS) {
         await open(page, t.path);
-        expect(await page.locator('.site-head').evaluate((el) => getComputedStyle(el).position), `${t.id} ${w}`).toBe('sticky');
+        expect(await page.locator('.site-head').evaluate((el) => getComputedStyle(el).position), `${t.id} ${w}`).toBe('relative');
         const g = await page.evaluate(() => ({ next: document.querySelector('main')!.nextElementSibling!.matches('footer.site-foot'), full: document.querySelector('.site-foot')!.getBoundingClientRect().width === document.documentElement.clientWidth }));
         expect(g).toEqual({ next: true, full: true });
       }
     }
-  });
-  for (const w of [320, 375, 390, 959]) {
-    test(`the open menu is 329px at ${w}, and the root's scroll padding follows it`, async ({ page }) => {
-      await page.setViewportSize({ width: w, height: 800 });
-      await open(page, `/${NET}`);
-      const padding = () => page.evaluate(() => getComputedStyle(document.documentElement).scrollPaddingTop);
-      expect(await padding()).toBe('80px');
-      await page.locator('#menu').click();
-      await settle(page);
-      const h = await page.locator('.site-head').evaluate((el) => el.getBoundingClientRect().height);
-      expect(Math.abs(h - 329)).toBeLessThanOrEqual(2);
-      expect(await padding()).toBe('341px');
-      await page.keyboard.press('Escape');
-      await settle(page);
-      expect(await padding()).toBe('80px');
-    });
-  }
-  test('with JavaScript off the menu never opens and the padding stays 80px', async ({ browser }) => {
-    const ctx = await browser.newContext({ viewport: { width: 375, height: 800 }, javaScriptEnabled: false });
-    const page = await ctx.newPage();
-    await page.goto(`/${NET}`);
-    expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollPaddingTop)).toBe('80px');
-    await expect(page.locator('#menu-panel')).toBeHidden();
-    await ctx.close();
-  });
-  test('H10: the menu opened at 900 and the window widened to 1200: the padding is 80px and Tab from the header lands the crumb near the top', async ({ page }) => {
-    await page.setViewportSize({ width: 900, height: 800 });
-    await open(page, `/${NET}`);
-    await page.locator('#menu').click();
-    await settle(page);
-    expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollPaddingTop)).toBe('341px');
-    await page.setViewportSize({ width: 1200, height: 800 });
-    await settle(page);
-    expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollPaddingTop)).toBe('80px');
-    // The closed header: 68px and its 1px edge.
-    expect(Math.round(await page.locator('.site-head').evaluate((el) => el.getBoundingClientRect().height))).toBeLessThanOrEqual(69);
-    await page.locator('.site-head .brand').focus();
-    for (let i = 0; i < 12 && !(await page.evaluate(() => document.activeElement?.closest('main') != null)); i += 1) await page.keyboard.press('Tab');
-    await settle(page);
-    expect(await page.locator('main .crumbs a').evaluate((el) => el.getBoundingClientRect().top)).toBeLessThan(200);
   });
 });
 
@@ -1099,14 +1059,8 @@ const focusRead = (page: Page): Promise<Stop | null> =>
     return { name: (el.textContent ?? '').trim().slice(0, 30), clearTop: box.top - grow - head, clearBottom: innerHeight - (box.bottom + grow), isStop: li !== null };
   });
 
-async function walk(page: Page, menu: boolean): Promise<{ forward: Stop[]; back: Stop[] }> {
-  if (menu) {
-    await page.locator('#menu').click();
-    await settle(page);
-    await page.locator('#menu').focus();
-  } else {
-    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-  }
+async function walk(page: Page): Promise<{ forward: Stop[]; back: Stop[] }> {
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
   const forward: Stop[] = [];
   for (let i = 0; i < 120; i += 1) {
     await page.keyboard.press('Tab');
@@ -1134,10 +1088,10 @@ test.describe('Tab and Shift+Tab never leave focus under the header', () => {
   const sizes = [[320, 640], [375, 812], [390, 844], [1440, 900], [1024, 700]] as const;
   for (const t of TRACKS) {
     for (const [w, h] of sizes) {
-      test(`${t.id} at ${w} x ${h}, the menu closed, with a lesson in progress`, async ({ page }) => {
+      test(`${t.id} at ${w} x ${h}, with a lesson in progress`, async ({ page }) => {
         await page.setViewportSize({ width: w, height: h });
         await visit(page, t.path, S1, 'what-is-udp');
-        const { forward, back } = await walk(page, false);
+        const { forward, back } = await walk(page);
         // The crumb, the button, one link a lesson, the last line's link.
         expect(forward).toHaveLength(t.lessons + 3);
         expect(forward[0]!.name).toBe('Tracks');
@@ -1152,26 +1106,6 @@ test.describe('Tab and Shift+Tab never leave focus under the header', () => {
         }
         expect(back.at(-1)!.name).toBe('Tracks');
         expect(back).toHaveLength(t.lessons + 3);
-      });
-    }
-  }
-  for (const t of TRACKS) {
-    for (const [w, h] of [[320, 640], [375, 812], [390, 844]] as const) {
-      test(`${t.id} at ${w} x ${h}, the menu open: no focused element in main is under the open header`, async ({ page }) => {
-        await page.setViewportSize({ width: w, height: h });
-        await visit(page, t.path, S1, 'what-is-udp');
-        const { forward, back } = await walk(page, true);
-        expect(forward.length).toBeGreaterThanOrEqual(t.lessons + 3);
-        for (const s of [...forward, ...back]) {
-          expect(s.clearTop, s.name).toBeGreaterThanOrEqual(0);
-          expect(s.clearBottom, s.name).toBeGreaterThanOrEqual(0);
-        }
-        // The panel folds away once focus leaves the header (D25); Menu opens it again for the height.
-        expect(await page.locator('#menu').getAttribute('aria-expanded')).toBe('false');
-        await page.locator('#menu').click();
-        await settle(page);
-        const head = await page.locator('.site-head').evaluate((el) => el.getBoundingClientRect().height);
-        expect(Math.abs(head - 329)).toBeLessThanOrEqual(2);
       });
     }
   }

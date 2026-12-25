@@ -481,7 +481,7 @@ test.describe('the Glossary in the Card stack look', () => {
     await page.setViewportSize(SIZES[1]);
     await page.goto('/glossary');
     await page.keyboard.press('Tab');
-    expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe('Skip to content');
+    expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe('Skip to the page');
     await page.keyboard.press('Enter');
     await page.keyboard.press('Tab');
     await settle(page);
@@ -810,41 +810,6 @@ test.describe('the Glossary in the Card stack look', () => {
     }
   });
 
-  // ---- G-11: scroll padding and the open header
-
-  test('with the menu open the scroll padding is 403px and the header 391px, below 960px; Escape closes it', async ({ page }) => {
-    for (const width of [320, 375, 390, 768, 959]) {
-      await page.setViewportSize({ width, height: 800 });
-      await page.goto('/glossary');
-      await page.click('#menu');
-      await settle(page);
-      expect(Math.abs((await box(page, '.site-head')).height - 391), `${width} header`).toBeLessThanOrEqual(1);
-      expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollPaddingTop), `${width}`).toBe('403px');
-      await page.keyboard.press('Escape');
-      await settle(page);
-      expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollPaddingTop), `${width} closed`).toBe('80px');
-    }
-  });
-
-  test('the 403px padding does not outlive the menu on a wide window (an open menu at 900, the window widened to 1200)', async ({ page }) => {
-    await page.setViewportSize({ width: 900, height: 800 });
-    await page.goto('/glossary');
-    await page.click('#menu');
-    await settle(page);
-    await page.setViewportSize({ width: 1200, height: 800 });
-    await settle(page);
-    expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollPaddingTop)).toBe('80px');
-  });
-
-  test('with JavaScript off the padding is 80px and the menu button does nothing', async ({ browser, baseURL }) => {
-    const ctx = await browser.newContext({ baseURL, viewport: { width: 375, height: 812 }, javaScriptEnabled: false });
-    const page = await ctx.newPage();
-    await page.goto('/glossary');
-    await page.click('#menu');
-    expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollPaddingTop)).toBe('80px');
-    await ctx.close();
-  });
-
   // ---- G-12: colour and edges
 
   for (const view of [
@@ -1043,15 +1008,11 @@ test.describe('the Glossary in the Card stack look', () => {
   // ---- the keyboard: checks 9 and 10, cases K-1 and K-2
 
   for (const size of [SIZES[0], SIZES[1], SIZES[2], SIZES[3], SIZES[5]]) {
-    for (const menu of size.width < 960 ? [false, true] : [false]) {
-      test(`keyboard at ${size.width} × ${size.height}, menu ${menu ? 'open' : 'closed'}: no ring under the header, a stuck bar or the keys, none cut by the window's foot`, async ({ page }) => {
+    {
+      test(`keyboard at ${size.width} × ${size.height}, no ring under the header, a stuck bar or the keys, none cut by the window's foot`, async ({ page }) => {
         test.setTimeout(240_000);
         await page.setViewportSize(size);
         await page.goto('/glossary');
-        if (menu) {
-          await page.click('#menu');
-          await settle(page);
-        }
         const failures: string[] = [];
         const names = await page.locator('section.gl-letter').evaluateAll((s) => s.map((x) => x.id));
         const lastId = names[names.length - 1]!;
@@ -1111,9 +1072,9 @@ test.describe('the Glossary in the Card stack look', () => {
           await settle(page);
         };
 
-        // The way into main: from the header (the open menu's links first) to the stamp.
+        // The way into main: from the header's mark to the stamp.
         const stamp = await page.locator('.gl-stamp a').elementHandle();
-        await page.locator(menu ? '#menu' : '.site-head .brand').focus();
+        await page.locator('.site-head .brand').focus();
         let entered = 0;
         while (!(await page.evaluate(() => document.activeElement?.closest('main') !== null && document.activeElement?.closest('main') !== undefined)) && entered < 14) {
           await press('Tab');
