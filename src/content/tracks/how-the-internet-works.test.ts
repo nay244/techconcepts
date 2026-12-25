@@ -107,7 +107,7 @@ test('each lesson is one protocol, its fields taken from the section', () => {
 test('each protocol keeps its name, full name, purpose and group, and a badge with layers cites them', () => {
   const rows = [
     ['HTTP', 'Hypertext Transfer Protocol', 'Requesting web pages', 'app'],
-    ['HTTPS', 'HTTP Secure', 'Web pages, sealed', 'security'],
+    ['HTTPS', 'HTTP Secure', 'Encrypted web pages', 'security'],
     ['TCP', 'Transmission Control Protocol', 'Reliable, in-order delivery', 'core'],
     ['UDP', 'User Datagram Protocol', 'Quick, no guarantees', 'core'],
     ['IP', 'Internet Protocol', 'Addresses and routes', 'core'],
@@ -118,8 +118,8 @@ test('each protocol keeps its name, full name, purpose and group, and a badge wi
     ['POP3', 'Post Office Protocol, version 3', 'Downloading email', 'app'],
     ['IMAP', 'Internet Message Access Protocol', 'Email kept in sync', 'app'],
     ['FTP', 'File Transfer Protocol', 'Moving files', 'app'],
-    ['SSH', 'Secure Shell', 'Remote control, sealed', 'security'],
-    ['TLS/SSL', 'Transport Layer Security (SSL is its old name)', 'The seal itself', 'security'],
+    ['SSH', 'Secure Shell', 'Encrypted remote login', 'security'],
+    ['TLS/SSL', 'Transport Layer Security (SSL is its old name)', 'Encryption and proof of identity', 'security'],
   ];
   expect(TOUR).toHaveLength(rows.length);
   TOUR.forEach((lesson, i) => {
@@ -370,13 +370,13 @@ test('each protocol’s table ends with the mockup’s rows', () => {
     ['/logo.png', 'image/png', '200 OK', '9 KB'],
   ]);
   expect(cells('https', 'seen')).toEqual([
-    ['DNS lookup', 'the name techconcepts.app, and its number'],
+    ['DNS lookup', 'the name techconcepts.app and its IP address'],
     ['TCP connection', 'both addresses, and port 443'],
-    ['TLS hello', 'the name techconcepts.app'],
-    ['The keys', 'nothing: they never crossed'],
+    ['ClientHello', 'the name techconcepts.app'],
+    ['The keys', 'nothing: the shared secret never crossed'],
     ['The request', 'encrypted data, about 440 bytes'],
     ['The reply', 'encrypted data, about 18 KB'],
-    ['The page itself', 'nothing: it’s sealed'],
+    ['The page itself', 'nothing: it’s encrypted'],
   ]);
   // Both ways count from 1, so two rows can show the same packet number.
   expect(cells('udp', 'voice')).toEqual([
@@ -577,15 +577,15 @@ test('each table takes the mockup’s words: its title, who keeps it, its column
       'for this session',
       'item',
       [['Item', false], ['Agreed', false]],
-      'Nothing yet. The two sides haven’t spoken.',
+      'Nothing yet. The two sides haven’t exchanged any messages.',
     ],
     [
       'handshake',
       'The handshake so far',
-      'what each side has said and checked',
+      'what has been agreed and checked',
       'item',
       [['Item', false], ['Value', true]],
-      'Nothing yet. The TCP line is open, but neither side has said hello.',
+      'Nothing yet. The TCP connection is open, but the TLS handshake hasn’t started.',
     ],
   ]);
   // Only UDP's says its key is hidden; every other table keys on a column it shows.
@@ -636,7 +636,7 @@ test('the log is the packet log of internet-v2.html, with its widths, and the pa
   ]);
   expect(internet.units.map((u) => [u.scene.title, u.scene.labels])).toEqual([
     ['Your browser asks a web server for a page', { laptop: 'Wants example.net', url: 'example.net' }],
-    ['The same asking and answering, sealed on the way', { laptop: 'Wants techconcepts.app', url: 'techconcepts.app' }],
+    ['Your browser requests a page over HTTPS', { laptop: 'Wants techconcepts.app', url: 'techconcepts.app' }],
     ['A page arrives whole, though a piece got lost', { laptop: 'Wants a page', url: 'example.net' }],
     ['Your voice goes out in small packets, no promises', { laptop: 'In a call with Sam', url: 'Call' }],
     [
@@ -653,8 +653,8 @@ test('the log is the packet log of internet-v2.html, with its widths, and the pa
     ['Your mail app empties the mailbox onto your laptop', { laptop: 'Checking mail', url: 'Mail' }],
     ['Your mail stays on the server, in sync', { laptop: 'Checking mail', url: 'Mail' }],
     ['One line for commands, another for the file', { laptop: 'Uploading report.pdf', url: 'Files' }],
-    ['A sealed line for typing on a faraway server', { laptop: 'Opening a terminal', url: 'Terminal' }],
-    ['The handshake that seals a line, step by step', { laptop: 'Wants a sealed line', url: 'techconcepts.app' }],
+    ['Running a command on another computer over SSH', { laptop: 'Opening a terminal', url: 'Terminal' }],
+    ['The TLS handshake, step by step', { laptop: 'Ready to start TLS', url: 'techconcepts.app' }],
   ]);
 });
 

@@ -85,12 +85,12 @@ test('Learn ends on the sealed version: HTTPS, the next lesson, in that lessonâ€
   const { sealed } = homeDemo();
   const https = getLesson('what-is-https')!;
   expect(sealed).toEqual({ title: 'HTTPS', lead: https.units[0]!.learn.lead.map((s) => s.text).join(' '), url: '/how-the-internet-works/what-is-https', number: 2 });
-  expect(sealed.lead).toContain('seal the line');
+  expect(sealed.lead).toContain('sets up encryption with the site');
 });
 
 test('the sealed box reads the checked lead, word for word: two statements, one space between', () => {
   expect(homeDemo().sealed.lead).toBe(
-    'HTTPS is HTTP with one extra job before the asking: seal the line. After that the conversation is the same, but only the two ends can read it.',
+    'HTTPS is HTTP with one step added before the browser requests a page: it sets up encryption with the site. After that the requests and responses are the same, but only the two ends can read them, and nobody in between can change them unnoticed.',
   );
 });
 
