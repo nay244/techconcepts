@@ -49,7 +49,7 @@ const OSI_PATH = '/networking/osi-model';
 /** The Tracks page's panels, one per track, in Home's order. */
 const trackPanels = (page: Page) => page.locator('main article.panel');
 const panelOf = (page: Page, id: string) => page.locator(`main article.panel#${id}`);
-const headerTracksLink = (page: Page) => page.getByRole('navigation', { name: 'Site' }).getByRole('link', { name: 'Tracks', exact: true });
+const headerTracksLink = (page: Page) => page.getByRole('navigation', { name: 'Site' }).getByRole('link', { name: 'Lessons', exact: true });
 /** The track page's route: every lesson the track lists, ready or not, as a stop in its part, in order. */
 const routeStops = (page: Page) => page.locator('main .route .route-stage li.stop');
 const readyStops = (page: Page) => page.locator('main .route li.stop:not(.stop--soon)');
@@ -107,36 +107,6 @@ test.describe('desktop', () => {
       await heroStart(page).click();
       await expect(page).toHaveURL(new RegExp(`${START_PATH}$`));
       await expect(kicker(page)).toHaveText('Overview');
-    });
-
-    test('Home: How a lesson works and Sources each land their section clear of the sticky header', async ({ page }) => {
-      const nav = page.getByRole('navigation', { name: 'Site', exact: true });
-      const links = [
-        { id: 'try', link: nav.getByRole('link', { name: 'How a lesson works', exact: true }) },
-        { id: 'sources', link: nav.getByRole('link', { name: 'Sources', exact: true }) },
-      ];
-      for (const { id, link } of links) {
-        await open(page, '/');
-        await link.click();
-        await expect(page).toHaveURL(new RegExp(`/#${id}$`));
-        // Wait for the scroll to settle (it is smooth, except under reduced motion), with the heading on screen.
-        const measure = () =>
-          page.evaluate((sectionId) => {
-            const h2 = document.querySelector(`#${sectionId} h2`)!.getBoundingClientRect();
-            const head = document.querySelector('.site-head')!.getBoundingClientRect();
-            return { y: window.scrollY, h2Top: h2.top, h2Bottom: h2.bottom, headBottom: head.bottom, height: window.innerHeight };
-          }, id);
-        await expect
-          .poll(async () => {
-            const a = await measure();
-            await page.waitForTimeout(120);
-            const b = await measure();
-            return a.y === b.y && b.y > 0 && b.h2Bottom <= b.height;
-          }, { message: `#${id} settles on screen` })
-          .toBe(true);
-        const at = await measure();
-        expect(at.h2Top, `#${id}'s heading starts below the header`).toBeGreaterThanOrEqual(at.headBottom);
-      }
     });
 
     test('Home: the demo steps through how a web page arrives over HTTP, lighting the way each message takes', async ({ page }) => {
@@ -350,7 +320,7 @@ test.describe('desktop', () => {
     for (const { path } of ALL_PAGES) {
       await open(page, path);
       await page.keyboard.press('Tab');
-      const skip = page.getByRole('link', { name: 'Skip to content' });
+      const skip = page.getByRole('link', { name: 'Skip to the page' });
       await expect(skip, path).toBeFocused();
       await page.keyboard.press('Enter');
       await expect(page, path).toHaveURL(/#main$/);
@@ -367,15 +337,15 @@ test.describe('desktop', () => {
     }
   });
 
-  test('the header’s Tracks link and the footer’s All tracks link open /tracks on every page; Tracks is current on /tracks and the track pages', async ({ page }) => {
-    // Every page has the site header; a lesson has no footer (one screen) and is inside the Tracks section, so "true".
+  test('the header’s Lessons link and the footer’s open /tracks on every page; Lessons is current on /tracks and the pages under it', async ({ page }) => {
+    // Every page has the site header; a lesson has no footer (one screen) and is inside the Lessons section, so "true".
     for (const { path } of ALL_PAGES) {
       await open(page, path);
       await expect(headerTracksLink(page), path).toHaveAttribute('href', '/tracks');
       const isLesson = LESSONS.some((l) => l.path === path);
       if (isLesson) await expect(page.getByRole('contentinfo'), path).toHaveCount(0);
-      else await expect(page.getByRole('contentinfo').getByRole('link', { name: 'All tracks', exact: true }), path).toHaveAttribute('href', '/tracks');
-      // "page" only where the link is this very page; on a track page, inside the Tracks section, it is "true".
+      else await expect(page.getByRole('contentinfo').getByRole('link', { name: 'Lessons', exact: true }), path).toHaveAttribute('href', '/tracks');
+      // "page" only where the link is this very page; on a track page, inside the Lessons section, it is "true".
       const current = path === '/tracks' ? 'page' : path === '/networking' || path === INTERNET_TRACK || isLesson ? 'true' : null;
       if (current) await expect(headerTracksLink(page), path).toHaveAttribute('aria-current', current);
       else await expect(headerTracksLink(page), path).not.toHaveAttribute('aria-current');
@@ -383,26 +353,6 @@ test.describe('desktop', () => {
     await open(page, '/');
     await headerTracksLink(page).click();
     await expect(page).toHaveURL(/\/tracks$/);
-  });
-
-  test('Start learning opens /tracks on Home, About and 404, and is absent on Tracks and the track pages; the footer lists How the Internet Works above Networking', async ({ page }) => {
-    const hasNoStart = ['/tracks', '/networking', INTERNET_TRACK, ...LESSONS.map((l) => l.path)];
-    for (const { path } of ALL_PAGES) {
-      await open(page, path);
-      if (hasNoStart.includes(path)) {
-        await expect(page.locator('.site-head a.btn--primary, #menu-panel a.btn--primary'), path).toHaveCount(0);
-      } else {
-        await expect(page.locator('.site-head .head-end a.btn--primary'), path).toHaveText('Start learning');
-        await expect(page.locator('.site-head .head-end a.btn--primary'), path).toHaveAttribute('href', '/tracks');
-        await expect(page.locator('#menu-panel a.btn--primary'), path).toHaveAttribute('href', '/tracks');
-      }
-      // A lesson has no footer.
-      if (LESSONS.some((l) => l.path === path)) continue;
-      const footer = page.getByRole('contentinfo');
-      await expect(footer.getByRole('link', { name: 'How the Internet Works', exact: true }), path).toHaveAttribute('href', INTERNET_TRACK);
-      const order = await footer.locator('a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
-      expect(order.indexOf(INTERNET_TRACK), path).toBeLessThan(order.indexOf('/networking'));
-    }
   });
 
   test("the header's theme button switches the theme, saves it, and names the theme it switches to", async ({ page }) => {
@@ -422,17 +372,12 @@ test.describe('desktop', () => {
     await expect(page.locator('.site-head .theme-toggle')).toHaveAccessibleName(`Switch to ${before} theme`);
   });
 
-  test('the header links are Tracks, Glossary, How a lesson works, Sources and About, and the menu lists the same five', async ({ page }) => {
+  test('the header links are Lessons, Glossary and About', async ({ page }) => {
     for (const { path } of ALL_PAGES) {
       await open(page, path);
       const nav = page.getByRole('navigation', { name: 'Site', exact: true });
-      await expect(nav.getByRole('link'), path).toHaveText(['Tracks', 'Glossary', 'How a lesson works', 'Sources', 'About']);
-      expect(await nav.getByRole('link').evaluateAll((as) => as.map((a) => a.getAttribute('href'))), path).toEqual(['/tracks', '/glossary', '/#try', '/#sources', '/about']);
-      await expect(nav.getByRole('link', { name: 'Practice' }), path).toHaveCount(0);
-      // The phone's menu is drawn from the same list, in the same order (its panel is hidden until opened).
-      const menu = page.locator('#menu-panel');
-      expect(await menu.locator('a:not(.btn)').evaluateAll((as) => as.map((a) => a.textContent)), path).toEqual(['Tracks', 'Glossary', 'How a lesson works', 'Sources', 'About']);
-      expect(await menu.locator('a:not(.btn)').evaluateAll((as) => as.map((a) => a.getAttribute('href'))), path).toEqual(['/tracks', '/glossary', '/#try', '/#sources', '/about']);
+      await expect(nav.getByRole('link'), path).toHaveText(['Lessons', 'Glossary', 'About']);
+      expect(await nav.getByRole('link').evaluateAll((as) => as.map((a) => a.getAttribute('href'))), path).toEqual(['/tracks', '/glossary', '/about']);
     }
   });
 
@@ -445,40 +390,15 @@ test.describe('desktop', () => {
     }
   });
 
-  test('the footer lists Glossary after All tracks and opens /glossary on every page', async ({ page }) => {
+  test('the footer lists Lessons, Glossary and About, and Glossary opens /glossary', async ({ page }) => {
     for (const { path } of SITE_PAGES) {
       await open(page, path);
-      const footer = page.getByRole('contentinfo');
-      await expect(footer.getByRole('link', { name: 'Glossary', exact: true }), path).toHaveAttribute('href', '/glossary');
-      const learn = footer.locator('div:has(> h3:text-is("Learn")) > ul a');
-      expect(await learn.evaluateAll((as) => as.map((a) => a.getAttribute('href'))), path).toEqual(['/how-the-internet-works', '/networking', '/tracks', '/glossary', '/#try']);
+      const links = page.getByRole('contentinfo').getByRole('link');
+      expect(await links.evaluateAll((as) => as.map((a) => a.getAttribute('href'))), path).toEqual(['/tracks', '/glossary', '/about']);
     }
     await open(page, '/');
     await page.getByRole('contentinfo').getByRole('link', { name: 'Glossary', exact: true }).click();
     await expect(page).toHaveURL(/\/glossary$/);
-  });
-
-  test('the menu button takes over at 959px and the row of five shows at 960px, on every page', async ({ page }) => {
-    for (const { path } of ALL_PAGES) {
-      await page.setViewportSize({ width: 959, height: 800 });
-      await open(page, path);
-      await expect(page.locator('.menu-btn'), path).toBeVisible();
-      await expect(page.locator('.site-nav'), path).toBeHidden();
-      await page.setViewportSize({ width: 960, height: 800 });
-      await expect(page.locator('.menu-btn'), path).toBeHidden();
-      await expect(page.locator('.site-nav'), path).toBeVisible();
-      for (const box of await page.locator('.site-nav a').evaluateAll((as) => as.map((a) => a.getBoundingClientRect().height))) expect(Math.round(box), path).toBe(LESSONS.some((l) => l.path === path) ? 32 : 36);
-      const start = page.locator('.site-head .head-end a.btn--primary');
-      if (['/tracks', '/networking', INTERNET_TRACK, ...LESSONS.map((l) => l.path)].includes(path)) await expect(start, path).toHaveCount(0);
-      else expect((await start.boundingBox())!.width, path).toBeGreaterThanOrEqual(122);
-    }
-  });
-
-  test('at 959px the opened menu lists the five, then Start learning where the page has it', async ({ page }) => {
-    await page.setViewportSize({ width: 959, height: 800 });
-    await open(page, '/glossary');
-    await page.locator('#menu').click();
-    await expect(page.locator('#menu-panel a')).toHaveText(['Tracks', 'Glossary', 'How a lesson works', 'Sources', 'About', 'Start learning']);
   });
 
   test.describe('Tracks page', () => {

@@ -53,18 +53,17 @@ const hereStops = (page: Page) => page.getByRole('navigation', { name: 'This les
 
 // ---------------------------------------------------------------- the header (cases 1, 2, 4, 5)
 
-test('1, 2, 4: the site’s header stands on top, 69px with its rule; its links, the one theme button, one way home; no footer', async ({ page }) => {
+test('1, 2, 4: the site’s header stands on top, 69px; its links, the one theme button, one way home; no footer', async ({ page }) => {
   for (const [w, h] of [[1440, 900], [1280, 800]] as const) {
     for (const path of [DHCP, HTTP]) {
       await at(page, w, h, path);
       near(await box(page, '.site-head'), [0, 0, w, 69], `${path} header at ${w}`, 1);
       await expect(page.getByRole('contentinfo')).toHaveCount(0);
       const nav = page.getByRole('navigation', { name: 'Site' });
-      await expect(nav.getByRole('link')).toHaveText(['Tracks', 'Glossary', 'How a lesson works', 'Sources', 'About']);
-      expect(await nav.getByRole('link').evaluateAll((a) => a.map((l) => l.getAttribute('href')))).toEqual(['/tracks', '/glossary', '/#try', '/#sources', '/about']);
-      await expect(nav.getByRole('link', { name: 'Tracks' })).toHaveAttribute('aria-current', 'true');
+      await expect(nav.getByRole('link')).toHaveText(['Lessons', 'Glossary', 'About']);
+      expect(await nav.getByRole('link').evaluateAll((a) => a.map((l) => l.getAttribute('href')))).toEqual(['/tracks', '/glossary', '/about']);
+      await expect(nav.getByRole('link', { name: 'Lessons' })).toHaveAttribute('aria-current', 'true');
       expect(await nav.locator('[aria-current]').count()).toBe(1);
-      await expect(page.locator('.site-head a.btn--primary, #menu-panel a.btn--primary')).toHaveCount(0);
       await expect(page.locator('.theme-toggle')).toHaveCount(1);
       await expect(page.locator('.site-head .theme-toggle')).toHaveCount(1);
       await expect(page.locator('[id="theme-toggle"]')).toHaveCount(1);
@@ -92,7 +91,7 @@ test('2: no other page of the lesson’s header changes: one banner, one main, o
   await expect(page.getByRole('banner')).toHaveCount(1);
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
+  await expect(page.getByRole('link', { name: 'Skip to the page' })).toBeFocused();
   await page.keyboard.press('Enter');
   expect(page.url()).toMatch(/#main$/);
   await page.keyboard.press('Tab');
