@@ -718,7 +718,7 @@ export default defineLesson({
           },
           {
             id: 'deep-firewalls',
-            text: 'Because it can be used to map a network, many firewalls limit it.',
+            text: 'ICMP can be used to map a network, and firewalls can limit it.',
             cite: [rfc4890('3.2'), rfc4890('3'), rfc9099('2.1.4'), rfc2923('3'), PALO_DROP],
           },
           {
