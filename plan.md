@@ -68,6 +68,7 @@ Accuracy: lesson words, glossary definitions, numbers and claims are checked, so
 | B47 | build, after B45, beside B46 | builder | **Lessons** (D28) at `/tracks`; `/how-the-internet-works` and `/networking` redirect to its two parts; every link to a track page follows | tracks, track-page and lesson specs |
 | B48 | build, after B45, beside B46 | builder | **Glossary, About, 404** (D29) | glossary, about, not-found specs |
 | B49 | build, after the rest | builder | **The sweep.** Card stack and whatever nothing uses goes; `docs/direction.md` sections 6, 9 and 11 and `PRODUCT.md` say what is built | `npm test`, `npm run build`; then CI's end-to-end pass |
+| F31 | found, not started | none yet | **Two lines run off the screen on a phone (375px)**, both there before the redesign and found by the wording session: the quick facts in TLS/SSL's Go deeper, where a long technical name cannot wrap, and a line in Switch's Learn. The first is a fix in the shared lesson styles, so it waits for the wording branch to land | no sideways overflow at 375 and 320 on any lesson |
 
 ### Rulings for the build
 
