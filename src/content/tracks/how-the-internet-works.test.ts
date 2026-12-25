@@ -106,9 +106,9 @@ test('each lesson is one protocol, its fields taken from the section', () => {
 
 test('each protocol keeps its name, full name, purpose and group, and a badge with layers cites them', () => {
   const rows = [
-    ['HTTP', 'Hypertext Transfer Protocol', 'Asking for web pages', 'app'],
+    ['HTTP', 'Hypertext Transfer Protocol', 'Requesting web pages', 'app'],
     ['HTTPS', 'HTTP Secure', 'Web pages, sealed', 'security'],
-    ['TCP', 'Transmission Control Protocol', 'Delivery you can count on', 'core'],
+    ['TCP', 'Transmission Control Protocol', 'Reliable, in-order delivery', 'core'],
     ['UDP', 'User Datagram Protocol', 'Quick, no guarantees', 'core'],
     ['IP', 'Internet Protocol', 'Addresses and routes', 'core'],
     ['DNS', 'Domain Name System', 'Names into numbers', 'app'],
