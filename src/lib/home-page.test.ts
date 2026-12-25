@@ -1,5 +1,5 @@
-// Home rendered with Astro's container and parsed with jsdom (B20, prototypes/d17-cases.md cases 1, 2, 10 and 21): the words
-// the page says, its scripts, and the key's place in it. Vitest runs before any build, so this reads the render, not dist/.
+// Home rendered with Astro's container and parsed with jsdom (prototypes/d27-home.md): the sections and their words, the
+// links, the images and the scripts. Vitest runs before any build, so this reads the render, not dist/.
 import { getContainerRenderer } from '@astrojs/react/container-renderer';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { loadRenderers } from 'astro:container';
@@ -10,9 +10,6 @@ import { JSDOM } from 'jsdom';
 import { beforeAll, describe, expect, test } from 'vitest';
 import Home from '../pages/index.astro';
 
-/** Today's words, captured from Home's render before B20: the text nodes of `main`, in the page and in its drawings. */
-const TODAY = JSON.parse(readFileSync('src/lib/home-words.fixture.json', 'utf8')) as { html: string[]; svg: string[] };
-
 let html = '';
 let doc: Document;
 beforeAll(async () => {
@@ -22,85 +19,156 @@ beforeAll(async () => {
 });
 
 const squash = (text: string | null | undefined): string => (text ?? '').replace(/\s+/g, ' ').trim();
+const texts = (selector: string): string[] => [...doc.querySelectorAll(selector)].map((el) => squash(el.textContent));
+const main = (): Element => doc.querySelector('main')!;
 
-/** The text nodes of `main` (not its styles or scripts), split into the page's own and the drawings'. */
-function textsOf(root: Element, skip: (el: Element) => boolean = () => false): { html: string[]; svg: string[] } {
-  const out = { html: [] as string[], svg: [] as string[] };
-  const walker = doc.createTreeWalker(root, 4);
-  let node: Node | null;
-  while ((node = walker.nextNode())) {
-    const text = squash(node.textContent);
-    const parent = node.parentElement!;
-    if (text === '' || parent.closest('style,script') !== null || skip(parent)) continue;
-    (parent.closest('svg') !== null ? out.svg : out.html).push(text);
+describe('the page', () => {
+  test('M12: the prototype’s title and description', () => {
+    expect(doc.title).toBe('TechConcepts: you press Enter, then what?');
+    expect(doc.querySelector('meta[name="description"]')!.getAttribute('content')).toBe('Short lessons you watch: how a web page, an email or a message really gets where it is going, one step at a time.');
+  });
+
+  test('one h1, and the sections’ headings in order', () => {
+    expect(texts('main h1')).toEqual(['You press Enter. Then what?']);
+    expect(texts('main h2:not(.step h2)')).toEqual([
+      'A lesson looks like this.',
+      'New to IT? Start here.',
+      'Know the basics? Go inside the network.',
+      'Where the facts come from',
+      'This one did too.',
+    ]);
+    expect(texts('.note h3')).toEqual(['Watch it happen', 'Read what it was', 'Check the log', 'Test yourself']);
+  });
+
+  test('the words the spec gives', () => {
+    const all = squash(main().textContent);
+    for (const words of [
+      'TechConcepts slows it down, so you can watch each step and then learn its name.',
+      'Free. No account.',
+      'That was lesson 1.',
+      'The whole lesson keeps a log of every message, goes deeper where you want it to, and ends with two questions.',
+      'How the Internet Works is 14 short lessons, from opening a web page to sending email, written for people starting out.',
+      'Networking Concepts is 20 lessons on how devices find each other and talk. Some of what they show:',
+      'That sentence is from lesson 1, and that is the document it rests on. Every lesson has been through an independent check of every claim against its sources, and lists them at the end.',
+      'Web pages arrive the same basic way: your browser asks for one, and a web server sends it back.',
+    ]) {
+      expect(all, words).toContain(words);
+    }
+    expect(doc.querySelector('footer.site-foot')!.getAttribute('data-light')).toBe('orange');
+  });
+
+  test('33: no Continue link, no exam tag, no time figure', () => {
+    const all = squash(main().textContent);
+    expect(all).not.toMatch(/continue|resume|pick up where|where you left|Network\+|Security\+|CCNA|lessons done|in progress/i);
+    expect(all).not.toMatch(/\b\d+ ?min\b|\bminutes\b|one sitting/i);
+  });
+});
+
+describe('36. links', () => {
+  test('Open lesson 1 twice, every row to its lesson, and the three places on other pages', () => {
+    const hrefs = [...main().querySelectorAll('a')].map((a) => [squash(a.textContent), a.getAttribute('href')]);
+    expect(hrefs.filter(([t]) => t === 'Open lesson 1').map(([, h]) => h)).toEqual(['/how-the-internet-works/what-is-http', '/how-the-internet-works/what-is-http']);
+    expect(hrefs.filter(([t]) => t!.startsWith('See all'))).toEqual([
+      ['See all 14 lessons', '/tracks#how-the-internet-works'],
+      ['See all 20 lessons', '/tracks#networking'],
+    ]);
+    expect(hrefs).toContainEqual(['How a lesson is made and checked', '/about#facts']);
+    expect(hrefs).toContainEqual(['Or pick another lesson', '/tracks']);
+    for (const a of main().querySelectorAll('.rows a, .flow a')) expect(a.getAttribute('href')).toMatch(/^\/(how-the-internet-works|networking)\/[a-z-]+$/);
+    expect(main().querySelectorAll('a[href="#"], a[data-href]')).toHaveLength(0);
+  });
+
+  test('the bar is a link to the steps, named for what it does', () => {
+    const bar = doc.querySelector('#enter')!;
+    expect([bar.getAttribute('href'), bar.getAttribute('aria-label')]).toEqual(['#steps', 'Press Enter and watch example.net load']);
+    expect(doc.querySelector('#steps')).not.toBeNull();
+  });
+});
+
+describe('the parts the scene and the captures need', () => {
+  test('35: every capture has its size and is lazy, in both themes', () => {
+    const images = [...main().querySelectorAll('img')];
+    expect(images).toHaveLength(12);
+    for (const img of images) {
+      expect(Number(img.getAttribute('width'))).toBeGreaterThan(300);
+      expect(Number(img.getAttribute('height'))).toBeGreaterThan(50);
+      expect(img.getAttribute('loading')).toBe('lazy');
+      expect(img.getAttribute('src')).not.toMatch(/^data:/);
+      expect(img.getAttribute('alt')!.length).toBeGreaterThan(10);
+    }
+    expect(images.filter((i) => i.classList.contains('night'))).toHaveLength(6);
+    expect(images.filter((i) => i.classList.contains('day'))).toHaveLength(6);
+  });
+
+  test('38: every id on the page is there once', () => {
+    const ids = [...doc.querySelectorAll('[id]')].map((el) => el.id);
+    expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+  });
+
+  test('34: no island; the engine’s data is small and reads back', () => {
+    expect(html).not.toContain('astro-island');
+    const engine = doc.querySelector('#engine')!.textContent!;
+    expect(engine).not.toContain('<');
+    expect(engine.length).toBeLessThan(4000);
+    expect(JSON.parse(engine).messages).toHaveLength(5);
+  });
+
+  test('five steps and the end, five picks, and the live region', () => {
+    expect([...doc.querySelectorAll('.step')].map((s) => s.getAttribute('data-step'))).toEqual(['1', '2', '3', '4', '5', '6']);
+    expect([...doc.querySelectorAll('.pick')].map((p) => p.getAttribute('aria-label'))).toEqual([
+      'Step 1: Client Request',
+      'Step 2: DNS Resolution',
+      'Step 3: TCP Connection',
+      'Step 4: HTTP Exchange',
+      'Step 5: Render Page',
+    ]);
+    expect(doc.querySelector('#live')!.getAttribute('aria-live')).toBe('polite');
+    expect(doc.querySelector('#over')!.getAttribute('aria-hidden')).toBe('true');
+  });
+});
+
+// ---------------------------------------------------------------- the styles, read as source (the built CSS is minified)
+
+const css = (readFileSync('src/styles/home.css', 'utf8') as string).replace(/\/\*[\s\S]*?\*\//g, '');
+const DARK = "[data-theme='dark']";
+
+interface Rule {
+  media: string;
+  selector: string;
+  body: string;
+}
+function rules(source: string, media = ''): Rule[] {
+  const out: Rule[] = [];
+  let i = 0;
+  while (i < source.length) {
+    const open = source.indexOf('{', i);
+    if (open < 0) break;
+    const prelude = source.slice(i, open).trim();
+    let depth = 1;
+    let end = open + 1;
+    for (; depth > 0 && end < source.length; end++) depth += source[end] === '{' ? 1 : source[end] === '}' ? -1 : 0;
+    const body = source.slice(open + 1, end - 1);
+    if (prelude.startsWith('@media')) out.push(...rules(body, prelude.replace(/^@media\s*/, '')));
+    else out.push({ media, selector: prelude.replace(/\s+/g, ' '), body });
+    i = end;
   }
   return out;
 }
+const declarations = (body: string): string => body.split(';').map((d) => d.trim()).filter(Boolean).sort().join(';');
+function withoutTwin(source: string): string[] {
+  const all = rules(source);
+  const twins = all.filter((r) => r.media === '(prefers-color-scheme: dark)');
+  return all
+    .filter((r) => r.media === '' && r.selector.includes(DARK))
+    .filter((r) => {
+      const wanted = r.selector.split(',').map((s) => s.trim().replace(DARK, ':root:not([data-theme])'));
+      return !twins.some((t) => declarations(t.body) === declarations(r.body) && wanted.every((w) => t.selector.split(',').map((s) => s.trim()).includes(w)));
+    })
+    .map((r) => r.selector);
+}
 
-describe('1. five sections in today’s order, and today’s words plus D16’s three hints and the key', () => {
-  test('the h1 and the four h2s, in order', () => {
-    const main = doc.querySelector('main')!;
-    expect([...main.querySelectorAll('h1, h2')].map((h) => squash(h.textContent))).toEqual([
-      'See how technology really works.',
-      'Try one, right here',
-      'Get started with the basics',
-      'Where the facts come from',
-      'Lift the lid',
-    ]);
-    expect([...main.children].filter((el) => el.tagName === 'SECTION').map((el) => el.className.split(' ')[0])).toEqual(['open', 'try', 'order', 'facts', 'close']);
-  });
-
-  test('every text in main is today’s, plus exactly the three hints, their arrows and the key', () => {
-    const main = doc.querySelector('main')!;
-    const now = textsOf(main, (el) => el.closest('.demo__key, .demo__hint') !== null);
-    // Nothing added, nothing removed, in today's order.
-    expect(now.html).toEqual(TODAY.html);
-    // The drawings' words are unchanged: the key repeats the callouts, it does not take them out.
-    expect(now.svg).toEqual(TODAY.svg);
-    const hints = [...main.querySelectorAll('.demo__hint')].map((h) => squash(h.textContent));
-    expect(hints).toEqual([
-      '←→Arrow keys switch between Watch, Learn and Practice.',
-      '←→Arrow keys move between the steps.',
-      '↑↓Arrow keys choose an answer.',
-    ]);
-    expect([...main.querySelectorAll('.demo__hint kbd')].map((k) => k.textContent)).toEqual(['←', '→', '←', '→', '↑', '↓']);
-  });
-
-  test('the key’s ten texts are the drawing’s four callouts’ texts, in order, shown once in the key and still in the drawing', () => {
-    const main = doc.querySelector('main')!;
-    const key = [...main.querySelectorAll('.demo__key')];
-    expect(key).toHaveLength(2);
-    // An element's own words: the name, each line; an address that breaks at its dot is one text.
-    const texts = key.flatMap((band) => [...band.querySelectorAll('.demo__call')].flatMap((call) => [...call.children].map((el) => squash(el.textContent))));
-    expect(texts).toEqual([
-      'Your laptop', '192.168.1.100', 'Wants example.net',
-      'DNS resolver', 'turns names into numbers', '192.0.2.53',
-      'The internet', 'routers pass messages along',
-      'Web server', '203.0.113.80 · port 80',
-    ]);
-    const drawn = new Set(textsOf(main).svg);
-    for (const t of texts) expect(drawn.has(t), `"${t}" is still drawn in the SVG`).toBe(true);
-    // The drawing is cropped, not changed: its four callouts are where they were.
-    expect(main.querySelectorAll('.demo__scene svg .nm-call').length).toBeGreaterThanOrEqual(4);
-    expect(main.querySelectorAll('.demo__crop > svg')).toHaveLength(1);
-    // Each address breaks only at its dot.
-    expect([...main.querySelectorAll('.demo__addr > span')].map((s) => squash(s.textContent))).toEqual(['192.168.1.100', '192.0.2.53', '203.0.113.80 ·', 'port 80']);
-  });
-});
-
-describe('2. two scripts and no island', () => {
-  test('the page has exactly the two script elements it had, and no astro-island', () => {
-    expect(html).not.toContain('astro-island');
-    // The layout's two scripts (the theme and the header); the render keeps them as text.
-    expect(html.match(/<script/g)).toHaveLength(2);
-    expect(doc.querySelectorAll('script')).toHaveLength(2);
-  });
-});
-
-describe('10. the number stays in the markup', () => {
-  test('each step’s digit is in its chip, so a tick can be drawn over it without taking it out', () => {
-    expect([...doc.querySelectorAll('.demo__n')].map((n) => n.textContent)).toEqual(['1', '2', '3', '4', '5']);
-    expect(doc.querySelector('.demo__rows')!.getAttribute('style')).toBe('--steps:5');
-    expect([...doc.querySelectorAll('.demo__row .demo__t b')].map((b) => squash(b.textContent))).toEqual(['Client Request', 'DNS Resolution', 'TCP Connection', 'HTTP Exchange', 'Render Page']);
-  });
+test('S6: every dark rule of Home’s styles has its twin for no script, and one taken out is found by name', () => {
+  expect(rules(css).filter((r) => r.selector.includes(DARK)).length).toBeGreaterThanOrEqual(5);
+  expect(withoutTwin(css)).toEqual([]);
+  expect(withoutTwin(css.replace(':root:not([data-theme]) .shot.day { display: none; }', ''))).toEqual(["[data-theme='dark'] .shot.day"]);
 });

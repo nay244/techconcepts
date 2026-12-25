@@ -1,0 +1,782 @@
+import { expect, test, type Page } from '@playwright/test';
+import { settledFrame, scrollSettled, pageOverflow } from './support';
+
+/*
+ * Home (prototypes/d27-home.md; prototypes/d27-cases.md, the B46 attack cases, whose numbers the tests carry). The scene
+ * runs on requestAnimationFrame, so where time matters the page's clock is Playwright's: `run` is the reader waiting.
+ * Each test sets its own window, so the file runs the same in any desktop project.
+ */
+
+const LESSON = '/how-the-internet-works/what-is-http';
+const size = (page: Page, width: number, height = 900) => page.setViewportSize({ width, height });
+const calm = (page: Page) => page.emulateMedia({ reducedMotion: 'reduce' });
+
+interface Options {
+  width?: number;
+  height?: number;
+  clock?: boolean;
+  theme?: 'light' | 'dark';
+}
+
+async function home(page: Page, { width = 1440, height = 900, clock = false, theme }: Options = {}): Promise<void> {
+  await size(page, width, height);
+  if (theme) await page.addInitScript((t) => localStorage.setItem('techconcepts:theme', t), theme);
+  if (clock) await page.clock.install();
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+}
+
+/** Lets the page's clock run, then finishes the CSS moves it started, which the fake clock does not drive. */
+async function run(page: Page, ms: number): Promise<void> {
+  await page.clock.runFor(ms);
+  await finish(page);
+}
+const finish = (page: Page) =>
+  page.evaluate(() => {
+    for (const a of document.getAnimations()) if (Number.isFinite(Number(a.effect?.getTiming().iterations))) a.finish();
+  });
+
+const onStep = (page: Page): Promise<string> => page.evaluate(() => document.querySelector('.stage.is-playing .step.is-on')?.getAttribute('data-step') ?? '0');
+const playLabel = (page: Page) => page.locator('#play');
+const state = (page: Page) =>
+  page.evaluate(() => ({
+    step: document.querySelector('.stage.is-playing .step.is-on')?.getAttribute('data-step') ?? '0',
+    done: document.querySelector<HTMLElement>('#enter')!.style.getPropertyValue('--done'),
+    message: document.querySelector('#nm-tag-1')!.getAttribute('transform'),
+    picture: document.querySelector('#map svg')!.getAttribute('viewBox'),
+    scroll: scrollY,
+  }));
+
+/** Presses Enter's bar and gets the scene to its first step. */
+async function start(page: Page): Promise<void> {
+  await page.locator('#enter').click();
+  await run(page, 200);
+}
+
+/** A box in the window. */
+const box = (page: Page, selector: string) =>
+  page.locator(selector).first().evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return { top: r.top, left: r.left, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
+  });
+const inWindow = async (page: Page, selector: string): Promise<boolean> => {
+  const b = await box(page, selector);
+  const w = page.viewportSize()!;
+  return b.width > 0 && b.top >= -0.5 && b.left >= -0.5 && b.right <= w.width + 0.5 && b.bottom <= w.height + 0.5;
+};
+
+test.describe('1. no sideways scroll', () => {
+  for (const width of [320, 350, 375, 768, 999, 1000, 1024, 1240, 1241, 1440, 1920]) {
+    test(`at ${width}: at rest, in every step and at the end`, async ({ page }) => {
+      await calm(page);
+      await home(page, { width, height: 800 });
+      expect((await pageOverflow(page)).sideways, 'at rest').toBe(0);
+      await page.locator('#enter').click();
+      await expect.poll(() => onStep(page)).toBe('1');
+      for (let step = 1; step <= 6; step += 1) {
+        await expect.poll(() => onStep(page)).toBe(String(step));
+        await settledFrame(page);
+        expect((await pageOverflow(page)).sideways, `step ${step}`).toBe(0);
+        if (step < 6) await page.locator('#next').click();
+      }
+    });
+  }
+
+  for (const width of [320, 375, 1440]) {
+    test(`2: every purpose line 41 characters long at ${width}: rows grow, names stay whole, nothing scrolls`, async ({ page }) => {
+      await home(page, { width });
+      const names = await page.evaluate(() => {
+        for (const row of document.querySelectorAll('.rows a, .flow a')) {
+          const name = row.querySelector('.name')!;
+          const words = row.querySelector('span:not(.name)');
+          const line = 'Abcdefgh ijklmnop qrstuvwx yzabcdef ghijk'.slice(0, 41);
+          if (words) words.textContent = line;
+          else row.firstChild!.textContent = line;
+        }
+        return [...document.querySelectorAll('.rows .name, .flow .name')].map((n) => n.getClientRects().length);
+      });
+      expect(names).toEqual(names.map(() => 1));
+      expect((await pageOverflow(page)).sideways).toBe(0);
+    });
+  }
+});
+
+test.describe('2. the first screen', () => {
+  for (const [width, height] of [[1440, 900], [375, 812], [320, 568], [1024, 600]] as const) {
+    test(`3: the headline, the whole Enter key and part of the lit laptop at ${width}×${height}`, async ({ page }) => {
+      await home(page, { width, height });
+      expect(await inWindow(page, 'h1')).toBe(true);
+      expect(await inWindow(page, '.enter__key')).toBe(true);
+      const laptop = await box(page, '#nm-busy-laptop');
+      expect(laptop.width).toBeGreaterThan(10);
+      expect(laptop.top).toBeLessThan(height);
+      expect(laptop.bottom).toBeGreaterThan(0);
+    });
+  }
+
+  test('4: in a short window, 812×375, starting shows the caption and every control', async ({ page }) => {
+    await calm(page);
+    await home(page, { width: 812, height: 375 });
+    await page.locator('#enter').click();
+    await expect.poll(() => onStep(page)).toBe('1');
+    await scrollSettled(page);
+    for (const selector of ['.step.is-on h2', '.step.is-on .step__words', '#back', '#next', '.pick[data-go="1"]', '.pick[data-go="5"]']) {
+      expect(await inWindow(page, selector), selector).toBe(true);
+    }
+  });
+});
+
+test.describe('3. Enter starts the scene', () => {
+  test.describe('5: a click, Enter and Space on the bar, and Enter with nothing focused', () => {
+    for (const [name, act] of [
+      ['a click', async (page: Page) => page.locator('#enter').click()],
+      ['Enter on the bar', async (page: Page) => page.locator('#enter').press('Enter')],
+      ['Space on the bar', async (page: Page) => page.locator('#enter').press(' ')],
+      ['Enter with nothing focused', async (page: Page) => page.keyboard.press('Enter')],
+    ] as const) {
+      test(name, async ({ page }) => {
+        await home(page, { clock: true });
+        await act(page);
+        await run(page, 1200);
+        expect(await onStep(page)).toBe('1');
+        await expect(playLabel(page)).toHaveText('Pause');
+        expect(await page.evaluate(() => scrollY), 'Space does not also scroll the page').toBe(0);
+      });
+    }
+
+    test.describe('by tap', () => {
+      test.use({ hasTouch: true });
+      test('a tap', async ({ page }) => {
+        await home(page, { width: 375, height: 812, clock: true });
+        await page.locator('#enter').tap();
+        await run(page, 600);
+        expect(await onStep(page)).toBe('1');
+      });
+    });
+  });
+
+  test('6: Enter follows a focused link, and does nothing scrolled away, with a modifier, or held', async ({ page }) => {
+    await home(page, { clock: true });
+    await page.locator('.site-nav a').first().focus();
+    await page.keyboard.press('Enter');
+    await page.waitForURL(/\/tracks$/);
+
+    await page.goto('/');
+    await page.evaluate(() => scrollTo({ top: 500, behavior: 'instant' }));
+    await page.keyboard.press('Enter');
+    await run(page, 600);
+    expect(await onStep(page), 'scrolled 500').toBe('0');
+    expect(await page.evaluate(() => scrollY)).toBe(500);
+
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    for (const key of ['Control+Enter', 'Meta+Enter', 'Alt+Enter', 'Shift+Enter']) {
+      await page.keyboard.press(key);
+      await run(page, 600);
+      expect(await onStep(page), key).toBe('0');
+    }
+    // The second keydown of a held key says `repeat`.
+    await page.evaluate(() => dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', repeat: true, bubbles: true })));
+    await run(page, 600);
+    expect(await onStep(page), 'a repeat').toBe('0');
+
+    // Held on the bar: the run is not restarted for as long as the key is down.
+    await page.locator('#enter').focus();
+    await page.keyboard.down('Enter');
+    await run(page, 6000);
+    const before = await onStep(page);
+    await page.keyboard.down('Enter');
+    await run(page, 600);
+    await page.keyboard.up('Enter');
+    expect(before).not.toBe('1');
+    expect(await onStep(page), 'held').toBe(before);
+  });
+
+  test('7: Enter with nothing focused does nothing while the scene plays, is paused or has ended', async ({ page }) => {
+    await home(page, { clock: true });
+    await start(page);
+    await page.locator('.pick[data-go="3"]').click();
+    await run(page, 500);
+    const press = async () => {
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      await page.keyboard.press('Enter');
+      await run(page, 500);
+    };
+    await press();
+    expect(await onStep(page)).toBe('3');
+    await playLabel(page).click();
+    await press();
+    expect(await onStep(page)).toBe('3');
+    await expect(playLabel(page)).toHaveText('Play');
+    await page.locator('.pick[data-go="5"]').click();
+    await page.locator('#next').click();
+    await run(page, 500);
+    await press();
+    expect(await onStep(page)).toBe('6');
+  });
+
+  test('8: two quick clicks are one run, at step 1', async ({ page }) => {
+    await home(page, { clock: true });
+    await page.locator('#enter').dblclick();
+    await run(page, 1200);
+    expect(await onStep(page)).toBe('1');
+    await expect(page.locator('#live')).toHaveText(/^Step 1 of 5\. /);
+  });
+
+  test('9: Enter pressed before the fonts arrive: once they have, the small bar sits under the header and the caption is whole', async ({ page }) => {
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route('**/*.woff2', async (route) => {
+      await held;
+      await route.continue();
+    });
+    await size(page, 375, 812);
+    await calm(page);
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.locator('#enter').click();
+    await expect.poll(() => onStep(page)).toBe('1');
+    release();
+    await page.evaluate(() => document.fonts.ready);
+    await settledFrame(page);
+    await expect.poll(async () => {
+      const head = await box(page, '.site-head');
+      const bar = await box(page, '.enter__bar');
+      return bar.top - head.bottom;
+    }).toBeGreaterThanOrEqual(0);
+    await expect.poll(() => page.locator('#steps').evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
+  });
+});
+
+test.describe('4. to the end and back', () => {
+  test('10: Next from step 1 to the end by keyboard lands on Open lesson 1; Play it again returns to step 1', async ({ page }) => {
+    await home(page, { clock: true });
+    await start(page);
+    await page.locator('#next').focus();
+    for (let i = 0; i < 5; i += 1) {
+      await page.keyboard.press('Enter');
+      await run(page, 100);
+    }
+    expect(await onStep(page)).toBe('6');
+    await expect(page.locator('.end .key')).toBeFocused();
+    await expect(page.locator('.ctl')).toBeHidden();
+    expect((await state(page)).done).toBe('1');
+
+    await page.locator('#again').click();
+    await run(page, 100);
+    expect(await onStep(page)).toBe('1');
+    expect(Number((await state(page)).done)).toBeLessThan(0.02);
+    await expect(page.locator('.ctl')).toBeVisible();
+    expect(await page.locator('#nm-page [data-part="text"]').first().evaluate((el) => (el as SVGElement).style.opacity)).toBe('0');
+  });
+
+  test('11: the run ends by itself while the reader is further down: the focus and the scroll do not move', async ({ page }) => {
+    await home(page, { clock: true });
+    await start(page);
+    await page.evaluate(() => {
+      (document.activeElement as HTMLElement | null)?.blur();
+      scrollTo({ top: 500, behavior: 'instant' });
+    });
+    await run(page, 90_000);
+    expect(await onStep(page)).toBe('6');
+    expect(await page.evaluate(() => scrollY)).toBe(500);
+    expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+  });
+
+  test('12: Back to step 1 by keyboard keeps the focus on Back, which then does nothing', async ({ page }) => {
+    await home(page, { clock: true });
+    await start(page);
+    await page.locator('#next').click();
+    await page.locator('#back').focus();
+    await page.keyboard.press('Enter');
+    await run(page, 100);
+    expect(await onStep(page)).toBe('1');
+    await expect(page.locator('#back')).toBeFocused();
+    await expect(page.locator('#back')).toHaveAttribute('aria-disabled', 'true');
+    await page.keyboard.press('Enter');
+    await run(page, 100);
+    expect(await onStep(page)).toBe('1');
+  });
+
+  test('13: Back goes back and pauses; Next keeps what it was; a number plays', async ({ page }) => {
+    await home(page, { clock: true });
+    await start(page);
+    await page.locator('.pick[data-go="3"]').click();
+    await page.locator('#back').click();
+    await run(page, 100);
+    expect(await onStep(page)).toBe('2');
+    await expect(playLabel(page)).toHaveText('Play');
+    await page.locator('#next').click();
+    await run(page, 100);
+    expect(await onStep(page)).toBe('3');
+    await expect(playLabel(page)).toHaveText('Play');
+    await page.locator('.pick[data-go="4"]').click();
+    await run(page, 100);
+    await expect(playLabel(page)).toHaveText('Pause');
+    await page.locator('#next').click();
+    await run(page, 100);
+    await expect(playLabel(page)).toHaveText('Pause');
+  });
+
+  test('14: a number pressed during a message’s ride leaves one message, the new step’s, and no trail', async ({ page }) => {
+    await home(page, { clock: true });
+    await start(page);
+    await page.locator('.pick[data-go="2"]').click();
+    await run(page, 2500);
+    await page.locator('.pick[data-go="4"]').click();
+    await run(page, 1000);
+    await expect(page.locator('.talk.on')).toHaveCount(1);
+    await expect(page.locator('.talk')).toContainText('GET / HTTP/1.1');
+    expect(await page.locator('#nm-trail').evaluate((el) => (el as SVGElement).style.opacity)).toBe('0');
+  });
+});
+
+test.describe('5. pause', () => {
+  async function midRide(page: Page): Promise<void> {
+    await home(page, { clock: true });
+    await start(page);
+    await page.locator('.pick[data-go="3"]').click();
+    await run(page, 2600);
+    await playLabel(page).click();
+    await run(page, 50);
+  }
+
+  test('15: the message and the bar do not move for 2 s, and the picture rests within 1.5 s', async ({ page }) => {
+    await midRide(page);
+    const at = await state(page);
+    await run(page, 1500);
+    const rest = await state(page);
+    await run(page, 2000);
+    const later = await state(page);
+    expect([rest.message, rest.done, later.message, later.done]).toEqual([at.message, at.done, at.message, at.done]);
+    expect(later.picture).toBe(rest.picture);
+  });
+
+  test('16: paused stays paused when scrolled away and back; playing goes on from the same moment', async ({ page }) => {
+    await midRide(page);
+    const to = (top: number) => page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), top);
+    const paused = (await state(page)).done;
+    await to(3000);
+    await run(page, 3000);
+    await to(0);
+    await run(page, 1000);
+    await expect(playLabel(page)).toHaveText('Play');
+    expect((await state(page)).done).toBe(paused);
+
+    await playLabel(page).click();
+    await run(page, 200);
+    await to(3000);
+    await settledFrame(page);
+    await run(page, 100);
+    const away = Number((await state(page)).done);
+    await run(page, 20_000);
+    expect(Number((await state(page)).done)).toBeCloseTo(away, 3);
+    await to(0);
+    await settledFrame(page);
+    await run(page, 100);
+    expect(Number((await state(page)).done) - away).toBeLessThan(0.01);
+    expect(await onStep(page)).toBe('3');
+  });
+
+  test('17: a theme switch while paused recolours the message and moves nothing', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await midRide(page);
+    await run(page, 2000);
+    const colours = () => page.evaluate(() => [getComputedStyle(document.querySelector('.talk')!).backgroundColor, getComputedStyle(document.querySelector('#nm-trail')!).stroke, getComputedStyle(document.querySelector('.place.on')!).color]);
+    const before = await colours();
+    const at = await state(page);
+    await page.locator('#theme-toggle').click();
+    await run(page, 1000);
+    const after = await colours();
+    for (const i of [0, 1, 2]) expect(after[i], `colour ${i}`).not.toBe(before[i]);
+    expect(await state(page)).toEqual(at);
+  });
+
+  test('18: across 1440, 375, 999, 1000 and back, and on a phone turned over: the same step and time, all of it in the window', async ({ page }) => {
+    await midRide(page);
+    const at = await state(page);
+    for (const [width, height] of [[375, 812], [999, 900], [1000, 900], [1440, 900], [812, 375], [375, 812]] as const) {
+      await size(page, width, height);
+      await settledFrame(page);
+      await run(page, 1500);
+      const now = await state(page);
+      expect([now.step, now.done], `${width}×${height}`).toEqual([at.step, at.done]);
+      await expect(playLabel(page)).toHaveText('Play');
+      await page.evaluate(() => scrollTo({ top: document.querySelector<HTMLElement>('#stage')!.offsetHeight - innerHeight, behavior: 'instant' }));
+      const talk = await box(page, '.talk');
+      expect(talk.left, `${width} slip`).toBeGreaterThanOrEqual(0);
+      expect(talk.right, `${width} slip`).toBeLessThanOrEqual(width);
+      for (const selector of ['#back', '#play', '#next']) expect(await inWindow(page, selector), `${width} ${selector}`).toBe(true);
+      expect(await page.locator('#steps').evaluate((el) => el.scrollHeight - el.clientHeight), `${width} caption whole`).toBeLessThanOrEqual(height > 600 ? 1 : 400);
+      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    }
+  });
+});
+
+test.describe('6. the live region and what a screen reader gets', () => {
+  test('19: each step’s heading is read once, on a press and when the run moves on; a pause, a resize and a theme switch read nothing', async ({ page }) => {
+    await home(page, { clock: true });
+    await page.evaluate(() => {
+      const said: string[] = [];
+      (window as unknown as { said: string[] }).said = said;
+      new MutationObserver(() => said.push(document.querySelector('#live')!.textContent!)).observe(document.querySelector('#live')!, { childList: true });
+    });
+    const said = () => page.evaluate(() => (window as unknown as { said: string[] }).said);
+    await start(page);
+    await run(page, 16_000);
+    const headings = await page.locator('.step h2').allTextContents();
+    const first = await said();
+    expect(first[0]).toContain(headings[0]);
+    expect(first[1]).toContain(headings[1]);
+    expect(new Set(first).size).toBe(first.length);
+    await playLabel(page).click();
+    const quiet = (await said()).length;
+    await size(page, 1100, 900);
+    await run(page, 1000);
+    await page.locator('#theme-toggle').click();
+    await run(page, 1000);
+    expect((await said()).length).toBe(quiet);
+    await page.locator('#next').click();
+    await run(page, 100);
+    expect((await said()).length).toBe(quiet + 1);
+  });
+
+  test('20: while the scene moves, a screen reader gets the current step’s messages and who sent each, and no other step’s', async ({ page }) => {
+    await home(page, { clock: true });
+    await start(page);
+    await page.locator('.pick[data-go="2"]').click();
+    await run(page, 100);
+    const tree = await page.locator('#steps').ariaSnapshot();
+    expect(tree).toContain('Request from Your laptop:');
+    expect(tree).toContain('Reply from The DNS resolver:');
+    expect(tree).toContain('example.net is 203.0.113.80.');
+    expect(tree).not.toContain('SYN-ACK');
+    expect(tree).not.toContain('Connection open');
+    // Heard, not seen: the list takes no room in the caption.
+    expect((await box(page, '.step.is-on .said')).width).toBeLessThanOrEqual(1);
+    expect((await box(page, '.step.is-on .said')).height).toBeLessThanOrEqual(1);
+  });
+});
+
+test.describe('7. reduced motion', () => {
+  test('21: set before the start, no caret, no Play button, the step stays put, and its messages are text', async ({ page }) => {
+    await calm(page);
+    await home(page, { clock: true });
+    expect(await page.locator('.caret').evaluate((el) => el.getAnimations().length)).toBe(0);
+    await page.locator('#enter').click();
+    await run(page, 200);
+    await expect(playLabel(page)).toBeHidden();
+    await page.locator('#next').click();
+    await run(page, 20_000);
+    expect(await onStep(page)).toBe('2');
+    await expect(page.locator('.step.is-on .said li')).toHaveCount(2);
+    expect((await box(page, '.step.is-on .said')).height).toBeGreaterThan(30);
+  });
+
+  test('22: set in mid-play, the step settles at once and Play goes; unset, Play returns and nothing starts', async ({ page }) => {
+    await home(page, { clock: true });
+    await start(page);
+    await page.locator('.pick[data-go="3"]').click();
+    await run(page, 2600);
+    await calm(page);
+    await run(page, 100);
+    const settled = await state(page);
+    await run(page, 5000);
+    expect(await state(page)).toEqual(settled);
+    expect(Number(settled.done)).toBeCloseTo(3 / 5, 3);
+    await expect(playLabel(page)).toBeHidden();
+
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await run(page, 100);
+    await expect(playLabel(page)).toBeVisible();
+    await expect(playLabel(page)).toHaveText('Play');
+    await run(page, 5000);
+    expect(await onStep(page)).toBe('3');
+    expect((await state(page)).done).toBe(settled.done);
+  });
+});
+
+test.describe('9. step 4’s messages', () => {
+  for (const [width, height] of [[320, 700], [375, 812], [999, 900], [1000, 900], [1240, 900], [1440, 900]] as const) {
+    test(`25: both read whole at ${width}, clear of the caption, the bar and the controls`, async ({ page }) => {
+      await home(page, { width, height, clock: true });
+      await start(page);
+      await page.locator('.pick[data-go="4"]').click();
+      let now = 0;
+      // Each ride's start, middle and end, for the request and then the reply.
+      for (const at of [3300, 4350, 5700, 10_200, 11_250, 12_600]) {
+        await run(page, at - now);
+        now = at;
+        const talk = await box(page, '.talk');
+        const clear = async (selector: string) => {
+          const other = await box(page, selector);
+          const apart = talk.right <= other.left + 0.5 || talk.left >= other.right - 0.5 || talk.bottom <= other.top + 0.5 || talk.top >= other.bottom - 0.5;
+          expect(apart, `${at}: the message against ${selector} (${JSON.stringify(talk)} ${JSON.stringify(other)})`).toBe(true);
+        };
+        expect(talk.width, `${at}: a message`).toBeGreaterThan(100);
+        expect(await inWindow(page, '.talk'), `${at}: in the window`).toBe(true);
+        await clear('.step.is-on h2');
+        await clear('.step.is-on .step__words');
+        await clear('.enter__bar');
+        await clear('#next');
+        await clear('.pick[data-go="1"]');
+        expect(await page.locator('.talk').evaluate((el) => el.scrollWidth - el.clientWidth), `${at}: not cut`).toBeLessThanOrEqual(0);
+      }
+    });
+  }
+});
+
+test.describe('8. no script', () => {
+  test.use({ javaScriptEnabled: false });
+  for (const [width, scheme] of [[375, 'light'], [375, 'dark'], [1440, 'light'], [1440, 'dark']] as const) {
+    test(`23 and 24: ${width}px, ${scheme}: five steps with their messages, every section and link, in the system’s theme`, async ({ page }) => {
+      const fetched: string[] = [];
+      page.on('request', (r) => /\.avif$/.test(r.url()) && fetched.push(r.url()));
+      await page.emulateMedia({ colorScheme: scheme });
+      await size(page, width, 900);
+      await page.goto('/');
+      await expect(page.locator('.step:visible h2')).toHaveCount(5);
+      await expect(page.locator('.said:visible li')).toHaveCount(await page.locator('.said li').count());
+      await expect(page.getByText('That was lesson 1.')).toBeHidden();
+      await expect(page.locator('.ctl')).toBeHidden();
+      await expect(page.locator('#theme-toggle')).toBeHidden();
+      for (const name of ['A lesson looks like this.', 'This one did too.']) await expect(page.getByRole('heading', { name })).toBeVisible();
+      await expect(page.locator('.rows a:visible, .flow a:visible')).toHaveCount(13);
+      await page.locator('#enter').click();
+      await expect(page).toHaveURL(/#steps$/);
+      // Read through, so the lazy captures load: only this theme's.
+      for (let y = 0; y < 9000; y += 600) await page.mouse.wheel(0, 600);
+      await expect.poll(() => fetched.length).toBeGreaterThan(0);
+      await settledFrame(page);
+      expect(fetched.filter((u) => u.includes(scheme === 'dark' ? '-light' : '-dark'))).toEqual([]);
+      const lum = (selector: string) => page.locator(selector).first().evaluate((el) => {
+        const [r, g, b] = getComputedStyle(el).backgroundColor.match(/\d+/g)!.map(Number);
+        return (r! + g! + b!) / 3;
+      });
+      for (const selector of ['body', '.room', '.way1', '.way2', '.last', '.site-foot']) {
+        if (scheme === 'dark') expect(await lum(selector), selector).toBeLessThan(80);
+        else expect(await lum(selector), selector).toBeGreaterThan(150);
+      }
+      expect(await page.locator('.last .fig').evaluate((el) => getComputedStyle(el).getPropertyValue('--lit-b').trim())).toBe('#f2701f');
+      expect((await pageOverflow(page)).sideways).toBe(0);
+    });
+  }
+});
+
+test.describe('10. contrast', () => {
+  /**
+   * Every piece of text against what is really painted behind it: the page is photographed with its text made invisible,
+   * and the worst pixel under each text's lines is compared with its colour.
+   */
+  async function worst(page: Page): Promise<{ text: string; ratio: number; need: number }[]> {
+    const texts = await page.evaluate(() => {
+      const out: { text: string; colour: string; rects: number[][] }[] = [];
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let node: Node | null;
+      while ((node = walk.nextNode())) {
+        const el = node.parentElement!;
+        const text = node.textContent!.trim();
+        if (!text || el.closest('svg, script, noscript, style, .sr, .skip-link')) continue;
+        let shown = true;
+        for (let a: Element | null = el; a; a = a.parentElement) {
+          const c = getComputedStyle(a);
+          if (c.display === 'none' || c.visibility === 'hidden' || Number(c.opacity) === 0) shown = false;
+          if (a.classList.contains('said') && getComputedStyle(a).clipPath !== 'none') shown = false;
+        }
+        if (!shown) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const rects = [...range.getClientRects()].filter((r) => r.width > 2 && r.height > 2).map((r) => [r.left + scrollX, r.top + scrollY, r.width, r.height]);
+        if (rects.length) out.push({ text: text.slice(0, 40), colour: getComputedStyle(el).color, rects });
+      }
+      return out;
+    });
+    await page.addStyleTag({ content: '*, *::before, *::after { color: transparent !important; text-shadow: none !important; text-decoration-color: transparent !important; caret-color: transparent !important; transition: none !important; }' });
+    const shot = (await page.screenshot({ fullPage: true })).toString('base64');
+    return page.evaluate(
+      async ({ shot, texts }) => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${shot}`;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const g = canvas.getContext('2d', { willReadFrequently: true })!;
+        g.drawImage(image, 0, 0);
+        const lum = ([r, g2, b]: number[]) => {
+          const f = (v: number) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+          return 0.2126 * f(r!) + 0.7152 * f(g2!) + 0.0722 * f(b!);
+        };
+        const ratio = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+        return texts.map(({ text, colour, rects }) => {
+          const fg = lum(colour.match(/\d+/g)!.slice(0, 3).map(Number));
+          let low = 21;
+          for (const [x, y, w, h] of rects) {
+            const data = g.getImageData(Math.round(x!) + 1, Math.round(y!) + 1, Math.max(1, Math.round(w!) - 2), Math.max(1, Math.round(h!) - 2)).data;
+            for (let i = 0; i < data.length; i += 4 * 7) low = Math.min(low, ratio(fg, lum([data[i]!, data[i + 1]!, data[i + 2]!])));
+          }
+          return { text, ratio: low, need: 4.5 };
+        });
+      },
+      { shot, texts },
+    );
+  }
+
+  for (const theme of ['light', 'dark'] as const) {
+    for (const [width, height] of [[375, 812], [1440, 900]] as const) {
+      test(`26: every text is 4.5:1 or better on what is behind it, ${theme} at ${width}`, async ({ page }) => {
+        await calm(page);
+        await home(page, { width, height, theme });
+        const rest = await worst(page);
+        expect(rest.length).toBeGreaterThan(40);
+        expect(rest.filter((t) => t.ratio < t.need)).toEqual([]);
+      });
+
+      test(`26: and in a step of the scene, ${theme} at ${width}`, async ({ page }) => {
+        await calm(page);
+        await home(page, { width, height, theme });
+        for (const step of [2, 4]) {
+          await page.goto('/');
+          await page.locator('#enter').click();
+          await expect.poll(() => onStep(page)).toBe('1');
+          await page.locator(`.pick[data-go="${step}"]`).click();
+          await settledFrame(page);
+          const all = await worst(page);
+          // The message's slip has an arrow's shape, cut out of its own box; its words are read by their own pair.
+          expect(all.filter((t) => t.ratio < t.need && !/^(GET|HTTP|Host|Content-Type|LOOKUP|ANSWER|What|example\.net is)/.test(t.text)), `step ${step}`).toEqual([]);
+          const slip = await page.locator('.talk').evaluate((el) => [getComputedStyle(el).color, getComputedStyle(el).backgroundColor]);
+          expect(slip[0]).not.toBe(slip[1]);
+        }
+      });
+    }
+
+    test(`26 and M2: the leaders into the capture are 3:1 on the room, ${theme}`, async ({ page }) => {
+      await home(page, { theme });
+      const [lead, sky] = await page.evaluate(() => [getComputedStyle(document.querySelector('.leads path')!).stroke, getComputedStyle(document.querySelector('.room')!).backgroundColor]);
+      const lum = (c: string) => {
+        const [r, g, b] = c.match(/\d+/g)!.slice(0, 3).map((v) => (Number(v) / 255 <= 0.04045 ? Number(v) / 255 / 12.92 : ((Number(v) / 255 + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+      };
+      const [a, b] = [lum(lead!), lum(sky!)];
+      expect((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toBeGreaterThanOrEqual(3);
+    });
+  }
+});
+
+test.describe('11. the keyboard', () => {
+  const name = (page: Page) =>
+    page.evaluate(() => {
+      const el = document.activeElement as HTMLElement;
+      return (el.getAttribute('aria-label') ?? el.textContent ?? '').replace(/\s+/g, ' ').trim();
+    });
+
+  test('27: while the scene waits, Tab goes header, bar, then the page; the controls and the end’s buttons are no stop', async ({ page }) => {
+    await home(page);
+    const stops: string[] = [];
+    for (let i = 0; i < 8; i += 1) {
+      await page.keyboard.press('Tab');
+      stops.push(await name(page));
+    }
+    expect(stops).toEqual(['Skip to the page', 'TechConcepts home', 'Lessons', 'Glossary', 'About', expect.stringMatching(/^Switch to (light|dark) theme$/), 'Press Enter and watch example.net load', expect.stringMatching(/HTTP$/)]);
+  });
+
+  test('27: in the scene Tab takes the controls in order, and at the end only its two buttons', async ({ page }) => {
+    await calm(page);
+    await home(page);
+    await page.locator('#enter').focus();
+    await page.keyboard.press('Enter');
+    await expect.poll(() => onStep(page)).toBe('1');
+    const stops: string[] = [];
+    for (let i = 0; i < 8; i += 1) {
+      await page.keyboard.press('Tab');
+      stops.push(await name(page));
+    }
+    expect(stops).toEqual(['Back', 'Next', 'Step 1: Client Request', 'Step 2: DNS Resolution', 'Step 3: TCP Connection', 'Step 4: HTTP Exchange', 'Step 5: Render Page', expect.stringContaining('HTTP')]);
+    for (let i = 0; i < 5; i += 1) await page.locator('#next').click();
+    await expect.poll(() => onStep(page)).toBe('6');
+    await page.locator('#enter').focus();
+    const end: string[] = [];
+    for (let i = 0; i < 3; i += 1) {
+      await page.keyboard.press('Tab');
+      end.push(await name(page));
+    }
+    expect(end).toEqual(['Open lesson 1', 'Play it again', expect.stringContaining('HTTP')]);
+  });
+
+  test('28: the ring on a pick, a grey key and a link on each field is whole', async ({ page }) => {
+    await calm(page);
+    await home(page, { width: 320, height: 700 });
+    const cut = () =>
+      page.evaluate(() => {
+        const el = document.activeElement as HTMLElement;
+        const c = getComputedStyle(el);
+        const out = parseFloat(c.outlineWidth) + parseFloat(c.outlineOffset);
+        const r = el.getBoundingClientRect();
+        const clipped: string[] = c.outlineStyle === 'none' ? ['no ring'] : [];
+        if (r.left - out < -0.5 || r.right + out > innerWidth + 0.5) clipped.push('the window');
+        for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+          const s = getComputedStyle(a);
+          if (s.overflowX === 'visible' && s.overflowY === 'visible') continue;
+          const b = a.getBoundingClientRect();
+          if (r.left - out < b.left - 0.5 || r.right + out > b.right + 0.5 || r.top - out < b.top - 0.5 || r.bottom + out > b.bottom + 0.5) clipped.push(a.className);
+        }
+        return clipped;
+      });
+    const ring = async (selector: string) => {
+      // Reached by keyboard, so the ring is drawn.
+      await page.locator(selector).first().focus();
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Tab');
+      await scrollSettled(page);
+      expect(await cut(), selector).toEqual([]);
+    };
+    for (const selector of ['.way1 .rows a', '.way1 .key', '.way2 .flow a', '.way2 .key', '.trace__how a', '.last__do .key', '.last__do a.link']) await ring(selector);
+    await page.locator('#enter').click();
+    await expect.poll(() => onStep(page)).toBe('1');
+    await ring('.pick[data-go="1"]');
+    await ring('.pick[data-go="5"]');
+    await ring('#next');
+  });
+});
+
+test.describe('13 and 14. weight and links', () => {
+  test('34: the HTML is under 250 KB gzipped, with no island and no font or image inlined', async ({ page }) => {
+    await page.goto('/');
+    const [bytes, html] = await page.evaluate(async () => {
+      const html = await (await fetch('/')).text();
+      const zipped = new Blob([html]).stream().pipeThrough(new CompressionStream('gzip'));
+      return [(await new Response(zipped).arrayBuffer()).byteLength, html] as const;
+    });
+    expect(bytes).toBeLessThan(250 * 1024);
+    expect(html).not.toContain('astro-island');
+    expect(html).not.toMatch(/data:(font|image)\//);
+  });
+
+  for (const theme of ['light', 'dark'] as const) {
+    for (const [width, parts] of [[1440, ['lesson', 'ask']], [375, ['m-scene', 'm-words', 'm-log', 'ask']]] as const) {
+      test(`35: in ${theme} at ${width} only those captures are fetched, and the page does not move as they land`, async ({ page }) => {
+        const fetched: string[] = [];
+        page.on('request', (r) => /\.avif$/.test(r.url()) && fetched.push(r.url().split('/').at(-1)!.replace(/\..*/, '')));
+        await home(page, { width, theme });
+        const before = await page.evaluate(() => document.documentElement.scrollHeight);
+        for (let y = 0; y < before; y += 500) {
+          await page.evaluate((top) => scrollTo({ top, behavior: 'instant' }), y);
+          await settledFrame(page);
+        }
+        await page.waitForLoadState('networkidle');
+        await expect.poll(() => [...new Set(fetched)].sort()).toEqual(parts.map((p) => `${p}-${theme}`).sort());
+        expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(before);
+      });
+    }
+  }
+
+  test('37: a lesson link opens a new tab on a modified click', async ({ page, context }) => {
+    await page.goto('/');
+    for (const click of [{ button: 'middle' as const }, { modifiers: ['ControlOrMeta' as const] }]) {
+      const opened = context.waitForEvent('page');
+      await page.locator('.last__do .key').click(click);
+      const tab = await opened;
+      await tab.waitForURL(new RegExp(`${LESSON}$`));
+      await tab.close();
+      await expect(page).toHaveURL(/\/$/);
+    }
+  });
+});

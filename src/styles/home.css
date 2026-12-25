@@ -1,0 +1,249 @@
+/* Home's own styles (prototypes/d27-home.md), on system.css. The names of the map's parts are net-map.css's; these rules
+   say `svg.nm` so they outweigh it whichever sheet loads first. Every [data-theme='dark'] rule has a twin for a reader in
+   the dark with no script (src/lib/home-page.test.ts).
+
+   The stage and the lesson under it stand in one room, so the map can run past the foot of the screen. */
+.room { background: var(--sky); }
+
+/* ---------- The stage: the address bar, the key and the map ---------- */
+.stage { --bar-h: clamp(64px, 7.2vw, 112px); --st: var(--sky); position: relative; margin-top: calc(-1 * var(--head-h)); padding-top: var(--head-h); background: var(--st); overflow-x: clip; }
+.stage[data-light='orange'] { --light: #ff8f45; }
+[data-theme='dark'] .stage { --light: #f0702e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .stage { --light: #f0702e; } }
+.open { position: relative; z-index: 5; padding: clamp(18px, 1.7vw, 30px) var(--edge) clamp(22px, 2.1vw, 34px); }
+.open__under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 40px; margin-top: clamp(12px, 1.2vw, 20px); }
+.open__under .t-lead { max-width: 36em; }
+
+.enter { position: relative; z-index: 6; display: flex; align-items: center; margin-inline: var(--edge); color: inherit; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.enter:focus-visible { outline-offset: 12px; border-radius: 30px; }
+.enter__bar { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; align-items: center; height: var(--bar-h); padding-left: clamp(18px, 2.9vw, 44px); overflow: hidden; border-radius: clamp(20px, 2.4vw, 36px) 14px 14px clamp(20px, 2.4vw, 36px); background: var(--raise); color: var(--ink); font-size: clamp(1.3rem, 3.05vw, 3rem); letter-spacing: -.03em; white-space: nowrap; box-shadow: 0 34px 60px -30px var(--cast), 0 2px 5px -2px var(--cast), inset 0 1px 0 rgb(255 255 255 / .09); transition: height 620ms var(--ease-move), font-size 620ms var(--ease-move); }
+.enter__bar em { color: var(--quiet); font-style: normal; }
+.caret { display: inline-block; width: .055em; min-width: 2px; height: 1.05em; margin-left: .07em; border-radius: 2px; background: var(--key-lo); animation: caret 1.15s steps(1, end) infinite; }
+@keyframes caret { 55% { opacity: 0; } }
+.enter__load { position: absolute; inset: auto 0 0; height: 5px; background: var(--key-lo); transform: scaleX(var(--done, 0)); transform-origin: left; }
+/* The key: taller than the bar, dished, lit, and it goes down. */
+.enter__key { --lip: clamp(11px, 1.45vw, 22px); --kh: calc(var(--bar-h) + clamp(16px, 1.9vw, 30px)); position: relative; flex: none; width: clamp(108px, 17.5vw, 272px); height: var(--kh); margin-left: clamp(5px, .7vw, 11px); border-radius: clamp(16px, 1.7vw, 26px); background: linear-gradient(var(--key-side) 55%, var(--key-foot)); box-shadow: 0 2px 2px var(--cast), 0 40px 90px -12px var(--light), 0 18px 34px -16px var(--cast); transition: height 620ms var(--ease-move), width 620ms var(--ease-move); }
+.enter__top { position: absolute; inset: 3px clamp(6px, .75vw, 12px) var(--lip); display: flex; align-items: center; justify-content: center; gap: .5em; border-radius: clamp(12px, 1.35vw, 21px); background: radial-gradient(115% 130% at 50% -25%, var(--key-hi), var(--key-top) 50%, var(--key-lo)); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .6), inset 0 -10px 24px -12px rgb(255 220 190 / .5); color: var(--key-ink); font-size: clamp(1.15rem, 2.1vw, 2.1rem); font-weight: 600; letter-spacing: -.025em; transition: transform 120ms var(--ease), font-size 620ms var(--ease-move); }
+.enter__top svg { width: 1em; height: 1em; }
+.enter:hover .enter__top { filter: brightness(1.05) saturate(1.05); }
+.enter:active .enter__top, .enter.is-down .enter__top { transform: translateY(calc(var(--lip) - 4px)); transition-duration: 70ms; }
+
+.map { position: relative; z-index: 1; margin: 34px 0 10px; }
+.map svg { overflow: hidden; animation: none; }
+.st-pool { opacity: 0; transition: opacity 900ms ease; }
+.st-pool.on { opacity: var(--glow-op); }
+.sp { stop-color: var(--light); }
+.pkt { will-change: transform; }
+svg.nm .pkt .iso-solid > .iso-top { fill: color-mix(in srgb, var(--msg) 86%, #fff); }
+svg.nm .pkt .iso-solid > .iso-fill { fill: var(--msg); }
+svg.nm .pkt .iso-solid > .iso-shade { fill: color-mix(in srgb, var(--msg) 66%, #000); }
+svg.nm .nm-trail { stroke: var(--msg); stroke-width: 4px; filter: none; }
+svg.nm .nm-conn { stroke: var(--lit-b); stroke-width: 4px; opacity: .8; }
+svg.nm .nm-glow { fill: url(#lm-top); } svg.nm .nm-glow.on { opacity: .92; }
+svg.nm .nm-px { fill: #ee6a1c; opacity: 1; } svg.nm .nm-px.soft { fill: #e9a878; } svg.nm .nm-page-bg { fill: #fff4e9; }
+svg.nm .nm-url { fill: #c4ccd1; }
+
+/* The steps as they read with no script: a list. */
+.steps { position: relative; z-index: 4; display: grid; gap: 44px; padding: 20px var(--edge) 70px; }
+.step { max-width: 40em; }
+.step__name { margin-top: 10px; color: var(--act); font-size: 1.0625rem; font-weight: 700; }
+.step__words { margin-top: 14px; font-size: clamp(1.0625rem, 1.32vw, 1.25rem); line-height: 1.5; text-wrap: pretty; }
+.said { display: grid; gap: 8px; margin-top: 18px; }
+.said li { display: flex; gap: 10px; color: var(--ink); }
+.said .sign { margin-top: .45em; color: var(--msg); }
+.said .name { color: var(--text); font-size: .92em; }
+.stage .ctl, .stage .over { display: none; }
+
+/* ---------- With the script: one room, two states ---------- */
+.js .stage { height: max(100svh, 640px); }
+.js .map { position: absolute; inset: 0 0 -150px; margin: 0; -webkit-mask-image: linear-gradient(#000 calc(100% - 130px), transparent); mask-image: linear-gradient(#000 calc(100% - 130px), transparent); }
+.js .map svg { width: 100%; height: 100%; }
+.js .open { transition: opacity 260ms ease, transform 620ms var(--ease-move); }
+.js .enter { transition: transform 620ms var(--ease-move); }
+.js .is-playing .open { opacity: 0; transform: translateY(-30px); pointer-events: none; }
+.js .is-playing { --bar-h: clamp(48px, 4.2vw, 64px); }
+.js .is-playing .enter { transform: translateY(var(--lift, 0)); }
+.js .is-playing .enter__bar { font-size: clamp(1.1rem, 1.6vw, 1.5rem); }
+.js .is-playing .enter__key { width: clamp(92px, 9.4vw, 140px); --lip: 9px; --kh: calc(var(--bar-h) + 10px); }
+.js .is-playing .enter__top { font-size: 1.15rem; }
+.js .is-playing .caret { display: none; }
+.js .steps { position: absolute; left: var(--edge); top: calc(var(--head-h) + 64px + 6.6vh); display: block; width: clamp(330px, 30vw, 480px); padding: 0; }
+.js .step { display: none; position: relative; }
+.js .said { position: absolute; top: 0; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.js .is-playing .steps { max-height: calc(100% - var(--head-h) - 64px - 6.6vh - 116px); overflow-y: auto; scrollbar-width: thin; }
+.js .is-playing .step.is-on { display: block; }
+.js .is-playing .step.is-on > * { animation: say 420ms var(--ease) backwards; }
+.js .is-playing .step.is-on > :nth-child(2) { animation-delay: 160ms; }
+.js .is-playing .step.is-on > :nth-child(n + 3) { animation-delay: 260ms; }
+.js .is-playing.is-starting .step.is-on > * { animation-delay: 560ms; }
+@keyframes say { from { opacity: 0; } }
+.js .stage h2.t-big { font-size: clamp(1.8rem, 3.75vw, 3.7rem); letter-spacing: -.042em; line-height: 1; overflow-wrap: break-word; }
+.end__do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 28px; }
+.end { display: none; }
+.js .is-end .end { display: block; } .js .stage.is-end .ctl { display: none; }
+
+/* What stands over the map: names of places, and what a message says. Sizes stay put while the camera moves. */
+.js .stage .over { display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.over svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.over line { stroke: var(--ink); stroke-width: 1.25; } .over circle { fill: var(--ink); }
+.over line.m { stroke: var(--msg); stroke-width: 2.5; }
+.place { position: absolute; left: 0; top: 0; color: var(--ink); font-size: 1.0625rem; font-weight: 600; line-height: 1.3; white-space: nowrap; opacity: 0; transition: opacity 400ms; text-shadow: 0 0 6px var(--st), 0 0 6px var(--st), 0 0 12px var(--st); }
+.place span { display: block; font-weight: 400; font-size: var(--t-small); }
+.place.on { opacity: 1; }
+.talk { position: absolute; left: 0; top: 0; max-width: min(340px, 78vw); padding: 11px 22px 12px 18px; background: var(--msg); color: var(--msg-ink); font-size: clamp(1.125rem, 1.5vw, 1.375rem); font-weight: 500; letter-spacing: -.012em; line-height: 1.25; opacity: 0; transition: opacity 180ms; }
+.talk.on { opacity: 1; }
+/* The slip points the way the message goes: a request away from you, a reply back. */
+.talk.is-request { padding-right: 36px; border-radius: 12px 0 0 12px; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%); }
+.talk.is-reply { padding-left: 36px; border-radius: 0 12px 12px 0; clip-path: polygon(20px 0, 100% 0, 100% 100%, 20px 100%, 0 50%); }
+.talk .sign { margin-right: .3em; } .talk .name { display: block; margin-top: 3px; font-size: .78em; font-weight: 400; }
+.talk.is-open { display: flex; max-width: none; } .talk.is-open .sign { margin-top: .42em; font-size: .92em; } .talk.is-open .name { margin: 0; font-size: .92em; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+
+/* Pause, back, next, and the five steps strung on one cable. */
+.js .stage .ctl { position: absolute; z-index: 6; inset: auto var(--edge) 26px; display: flex; align-items: flex-end; gap: 10px; visibility: hidden; opacity: 0; transition: opacity 300ms 250ms; }
+.js .is-playing .ctl { visibility: visible; opacity: 1; }
+.ctl .key > span { min-width: 48px; padding-inline: 14px; }
+.ctl .key[aria-disabled='true'] { opacity: .45; cursor: default; }
+.ctl .key[aria-disabled='true']:active > span { transform: none; }
+.ctl #play > span { min-width: 104px; }
+.picks { position: relative; flex: 1; display: flex; margin-left: clamp(10px, 4vw, 70px); }
+.picks__wire { position: absolute; left: 10%; right: 10%; top: 1px; width: 80%; height: 40px; overflow: visible; }
+.picks__wire path { fill: none; stroke: var(--wire); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.picks ol { position: relative; flex: 1; display: flex; }
+.picks li { flex: 1; display: flex; justify-content: center; }
+.pick { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 44px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--ink); font: 400 var(--t-small)/1.2 var(--sans); cursor: pointer; }
+.pick i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--raise); color: var(--ink); font-style: normal; font-weight: 600; box-shadow: 0 0 0 2px var(--wire); transition: background 200ms; }
+.pick.was i { box-shadow: 0 0 0 2px var(--act); }
+.pick[aria-current] { color: var(--ink); font-weight: 600; }
+.pick[aria-current] i { background: var(--key-top); color: var(--key-ink); box-shadow: 0 0 0 5px color-mix(in srgb, var(--key-lo) 35%, transparent); }
+.pick:hover { color: var(--ink); }
+@media (min-width: 1000px) {
+  .js .stage::before { content: ''; position: absolute; z-index: 2; inset: 0 auto 0 0; width: 45vw; background: linear-gradient(90deg, var(--st) 62%, transparent); opacity: 0; transition: opacity 500ms; pointer-events: none; }
+  .js .stage.is-playing::before { opacity: 1; }
+}
+@media (max-width: 999px) {
+  .open__under { gap: 4px; }
+  .js .steps { top: auto; bottom: 0; left: 0; right: 0; width: auto; min-width: 0; padding: 0 var(--edge); }
+  .js .is-playing .steps { top: calc(100% - var(--sheet)); bottom: 134px; max-height: none; }
+  .js .is-end .steps { bottom: 0; }
+  .js .stage.is-playing::after { content: ''; position: absolute; z-index: 2; inset: auto 0 -152px; height: calc(var(--sheet) + 196px); background: linear-gradient(transparent, var(--st) 48px); pointer-events: none; }
+  .js .stage.is-playing::before { content: ''; position: absolute; z-index: 2; inset: 0 0 auto; height: 122px; background: linear-gradient(var(--st) 58%, transparent); pointer-events: none; }
+  .js .stage h2.t-big { font-size: clamp(1.7rem, 7.9vw, 2.6rem); }
+  .step__name { margin-top: 6px; } .step__words { margin-top: 9px; font-size: 1.0625rem; line-height: 1.42; }
+  .js .stage .ctl { flex-wrap: wrap; justify-content: center; bottom: 16px; gap: 10px; }
+  .picks { order: -1; flex: 0 0 100%; margin: 0; } .pick { min-width: 48px; } .pick span { display: none; } .pick i { margin-top: 5px; }
+  .picks__wire { top: 5px; }
+  .talk { padding-block: 8px 9px; }
+}
+
+/* ---------- What a lesson is: the real page, with leaders into it ---------- */
+.lesson .pool { display: none; }
+@media (min-width: 1000px) { .lesson .pool { display: block; inset: 44% 8% 2% -12%; opacity: .5; } }
+.lesson { --lead: var(--key-side); }
+[data-theme='dark'] .lesson { --lead: var(--key-lo); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .lesson { --lead: var(--key-lo); } }
+.lesson { --u: calc(min(100vw, 1900px) / 1440); position: relative; padding-top: clamp(90px, 11vw, 170px); }
+.shot { display: block; width: 100%; height: auto; }
+.shot.night { display: none; }
+[data-theme='dark'] .shot.day { display: none; }
+[data-theme='dark'] .shot.night { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .shot.day { display: none; }
+  :root:not([data-theme]) .shot.night { display: block; }
+}
+.note h3 { font-size: clamp(1.45rem, 1.9vw, 1.75rem); letter-spacing: -.03em; line-height: 1.1; }
+.note p { margin-top: 8px; }
+@media (min-width: 1000px) {
+  .lesson__board { position: relative; left: 50%; width: calc(1440 * var(--u)); height: calc(1290 * var(--u)); margin-left: calc(-720 * var(--u)); }
+  .lesson .t-huge { position: absolute; left: calc(64 * var(--u)); top: 0; width: 9.4em; }
+  .cut, .note { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); }
+  .cut { overflow: hidden; border-radius: 12px; box-shadow: 0 60px 90px -50px var(--cast), 0 8px 30px -14px var(--cast); }
+  .leads { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
+  .leads path { fill: none; stroke: var(--lead); stroke-width: 2; vector-effect: non-scaling-stroke; } .leads circle { fill: var(--lead); }
+  .cut.phone { display: none; }
+}
+@media (max-width: 999px) {
+  .lesson__board { display: grid; }
+  .lesson .t-huge { padding-inline: var(--edge); margin-bottom: 28px; max-width: 10em; }
+  .leads, .cut.desk { display: none; }
+  .cut { overflow: hidden; box-shadow: 0 30px 50px -30px var(--cast); }
+  .cut.phone.a, .cut.phone.c, .cut.phone.d { margin-left: var(--edge); border-radius: 14px 0 0 14px; }
+  .cut.phone.b { margin-right: var(--edge); border-radius: 0 14px 14px 0; }
+  .cut.phone.b img { -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); } .cut.phone.b { box-shadow: none; }
+  .cut.phone.c img { width: 560px; max-width: none; } .cut.phone.d img { width: 480px; max-width: none; }
+  .note { position: relative; margin: 0 var(--edge) 32px; padding: 38px 0 0; max-width: 34em; }
+  .note::before { content: ''; position: absolute; left: 24px; top: 0; width: 2px; height: 34px; background: var(--lead); } .note::after { content: ''; position: absolute; left: 20px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--lead); }
+  .cut.a { order: 1; } .note.a { order: 2; } .cut.b { order: 3; } .note.b { order: 4; } .cut.c { order: 5; } .note.c { order: 6; } .cut.d { order: 7; } .note.d { order: 8; }
+}
+
+/* ---------- The two places ---------- */
+[data-light='blue'] > .edge { --above: var(--sky); } .second > .edge { --above: #b3d4fb; }
+[data-theme='dark'] .second > .edge { --above: #0e294b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .second > .edge { --above: #0e294b; } }
+.edge { display: block; background: var(--above, var(--ground)); width: 100%; height: clamp(70px, 11.5vw, 190px); overflow: visible; }
+.edge .ground { fill: var(--field); }
+.way { position: relative; background: var(--field); overflow: clip; }
+.way .link, .way .t-lead { color: var(--ink); }
+.way1 { padding: clamp(10px, 1vw, 20px) var(--edge) clamp(60px, 10vw, 170px); }
+.way1 .fig { position: absolute; right: -9vw; top: -3vw; width: 66vw; }
+.way1 .pool { inset: 8% -4% -12% -4%; }
+.way1__say { position: relative; max-width: 33rem; }
+.way1__say .t-lead { margin-top: 20px; }
+.rows { position: relative; width: min(100%, 27.5rem); margin: 34px 0 34px; }
+.way2 { display: grid; grid-template-columns: 5fr 7fr; gap: 0 5vw; align-items: center; padding: clamp(10px, 3vw, 50px) var(--edge) clamp(6px, 1vw, 16px); }
+.edge--out { --above: var(--field) !important; } .edge--out .ground { fill: var(--ground); }
+.way2 .fig { width: 52vw; margin-left: -15.5vw; }
+.way2 .pool { inset: 2% -6% -14% -6%; }
+.way2 .t-lead { margin-top: 18px; max-width: 32em; }
+.flow { margin: 30px 0 38px; font-size: clamp(1.35rem, 2.2vw, 2.15rem); letter-spacing: -.03em; line-height: 1.15; }
+.flow a { display: flex; flex-wrap: wrap; gap: 0 .5em; align-items: center; min-height: 44px; padding-block: .2em; color: var(--ink); text-decoration: none; }
+.flow a:hover span:first-child { text-decoration: underline; text-decoration-color: var(--key-lo); text-decoration-thickness: 3px; text-underline-offset: .16em; }
+.flow .name { font-size: .62em; color: var(--text); letter-spacing: 0; white-space: nowrap; }
+@media (max-width: 999px) {
+  .way1 .fig { position: relative; right: auto; top: auto; width: 128%; margin: -10px -4% 34px -6%; }
+  .way2 { display: block; } .way2 .fig { width: 126%; margin: 0 -20% 40px; }
+  /* Both lists read the same way on a phone: plain words, a wire, the name at the right. */
+  .rows, .flow { width: 100%; max-width: 34rem; margin-block: 22px 24px; font-size: var(--t-row); letter-spacing: -.015em; line-height: 1.2; }
+  .row, .flow a { display: flex; flex-wrap: nowrap; gap: 12px; min-height: 46px; padding-block: 5px; }
+  .flow a::before { content: ''; order: 1; flex: 1 1 18px; min-width: 18px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--wire)); opacity: .7; }
+  .flow .name { order: 2; font-size: .82em; }
+}
+
+/* ---------- One sentence, followed ---------- */
+.trace { position: relative; padding: clamp(14px, 3vw, 50px) var(--edge) clamp(40px, 5vw, 80px); overflow: clip; }
+.trace blockquote { margin: 0; max-width: 17.5em; font-size: clamp(2rem, 4.5vw, 4.9rem); color: var(--ink); font-weight: 500; letter-spacing: -.042em; line-height: 1.04; text-wrap: pretty; }
+.trace__doc { --docf: clamp(4rem, 12.4vw, 13rem); position: relative; display: flex; align-items: flex-start; margin-top: 30px; }
+.trace__wire { flex: 1; min-width: 40px; height: calc(var(--docf) * .5 + 130px); margin-left: 10px; overflow: visible; }
+.trace__wire.cable .c1 { stroke-width: 13px; } .trace__wire.cable .c2 { stroke-width: 10px; } .trace__wire.cable .c3 { stroke-width: 4px; }
+.plug { position: relative; flex: none; width: 54px; height: 34px; margin: calc(var(--docf) * .5 + 113px) 26px 0 -6px; border-radius: 7px 4px 4px 7px; background: linear-gradient(var(--key-hi), var(--key-top) 40%, var(--key-lo)); box-shadow: inset 0 0 0 1.5px var(--key-side); }
+.plug::after { content: ''; position: absolute; left: 100%; top: 8px; width: 10px; height: 18px; border-radius: 0 3px 3px 0; background: var(--key-side); }
+.doc { position: relative; flex: none; padding-top: 130px; color: var(--ink); text-decoration: none; }
+.doc b { position: relative; display: block; font: 400 var(--docf)/1 var(--mono); letter-spacing: -.07em; word-spacing: -.34em; white-space: nowrap; }
+.doc .link + .link { margin-left: 0; }
+.doc > span { color: var(--ink); position: relative; display: block; width: fit-content; margin-top: 12px; font-size: var(--t-lead); }
+.doc > span:last-child { margin-top: 2px; }
+.trace__how { position: relative; max-width: 27em; margin-top: 56px; } .trace__how p + p { margin-top: 10px; }
+@media (max-width: 999px) {
+  .trace__how { margin-top: 26px; } .trace { padding-bottom: 14px; }
+  .way1 .fig { margin-top: -26px; margin-bottom: 22px; } .way2 .fig { margin-top: -14px; margin-bottom: 44px; } .way1 { padding-bottom: 26px; }
+  .trace__doc { --docf: clamp(4.2rem, 21vw, 10rem); display: block; }
+  .trace__wire { display: block; width: 46%; height: 96px; } .plug { position: absolute; left: calc(46% + 8px); top: 79px; margin: 0; }
+  .doc { display: block; padding-top: 34px; }
+}
+
+/* ---------- The last beat ---------- */
+.last { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--field); overflow: clip; }
+.last__say { position: relative; z-index: 1; align-self: center; padding: 30px 0 90px var(--edge); }
+.last__say .t-lead { max-width: 25em; color: var(--ink); }
+.last__say h2 { margin: 18px 0 38px; font-size: clamp(3.2rem, 7.9vw, 8.6rem); letter-spacing: -.05em; line-height: .93; }
+.last .fig { align-self: end; width: 47vw; margin: 0 0 1vw 1vw; }
+.last .fig svg { overflow: visible; }
+.last .pool { inset: 14% -10% -10% -6%; }
+.last__do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+@media (max-width: 899px) { .last { display: block; } .last__say { padding: 10px var(--edge) 0; } .last .fig { width: 100vw; margin: 34px 0 0 -2vw; } }
+
+@media (prefers-reduced-motion: reduce) { .js .stage .is-on .said { display: grid; position: static; width: auto; height: auto; margin-top: 18px; overflow: visible; clip-path: none; white-space: normal; } .caret { opacity: 1; } }
+
+.way2__h { font-size: clamp(2.05rem, 4.1vw, 4.4rem); } .way2__h span { display: block; }
+.whole { white-space: nowrap; }
+@media (min-width: 1000px) and (max-width: 1240px) { .way1 .fig { right: -26vw; top: 2vw; } .way1 .rows { width: 25rem; } }
+@media (max-width: 350px) { .enter__bar { padding-left: 14px; font-size: 1.1rem; } .enter__key { width: 96px; } .stage .enter__top { gap: .3em; font-size: 1.05rem; } .stage .talk { font-size: 1rem; } }

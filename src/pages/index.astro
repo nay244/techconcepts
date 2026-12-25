@@ -1,1291 +1,222 @@
 ---
-// Home (docs/direction.md §9). The page is a small lesson: under the headline a visitor can step through lesson 1,
-// how a web page arrives over HTTP, read its Learn part and answer its first question, all without a script. Then
-// come the tracks to begin with, where the facts come from, and the way into lesson 1.
-// Every lesson word and every number is worked out from the content when the page is built (src/lib/home.ts).
-// Nothing reads progress: a returning visitor sees the same page.
-// The look is the Card stack (prototypes/d17-home-card-stack.md): cards with a hard edge on Patch's ground. It is scoped to this
-// page, so the header, the footer and every other page keep Patch.
-import '../styles/global.css';
-import '../art/lumen.css';
-import { coverStill, type CoverId } from '../art/figures/covers';
-import { pageFigure } from '../art/figures/pages';
-import { cropViewBox } from '../art/ids';
-import { factCheckSentence } from '../lib/about';
-import { lessonCheckCounts } from '../lib/checked';
-import { PARTS, demoCss, foldSources, homeDemo, homeStops } from '../lib/home';
-import { startLesson } from '../lib/start';
-import Rich from '../lesson/Rich';
-import Stamp from '../components/Stamp';
-import BaseLayout from '../layouts/BaseLayout.astro';
+// Home (prototypes/d27-home.md, "Press Enter"): the moment itself. Pressing Enter plays lesson 1's five steps on the
+// network map; below it, what a lesson looks like, the way into both tracks, and one sentence followed to its document.
+// Every lesson word and every number is worked out from the content when the page is built (src/lib/home.ts). With no
+// script the five steps are a list and every link works. Nothing reads progress.
+import '../styles/system.css';
 import '../art/scenes/net-map.css';
-import '../components/site.css';
-import '../styles/card-stack.css';
+import '../styles/home.css';
+import { homePage } from '../lib/home';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import askDark from '../assets/home/ask-dark.avif';
+import askLight from '../assets/home/ask-light.avif';
+import lessonDark from '../assets/home/lesson-dark.avif';
+import lessonLight from '../assets/home/lesson-light.avif';
+import logDark from '../assets/home/m-log-dark.avif';
+import logLight from '../assets/home/m-log-light.avif';
+import sceneDark from '../assets/home/m-scene-dark.avif';
+import sceneLight from '../assets/home/m-scene-light.avif';
+import wordsDark from '../assets/home/m-words-dark.avif';
+import wordsLight from '../assets/home/m-words-light.avif';
 
-const start = startLesson();
-const demo = homeDemo();
-const stops = homeStops();
-const checks = lessonCheckCounts();
-const factCheck = factCheckSentence(checks.checked, checks.total);
+const page = homePage();
+const { lesson, tracks, fact } = page;
+const LAST = page.steps.length;
 
-const PART_WORDS = { watch: 'Watch', learn: 'Learn', practice: 'Practice' } as const;
-const last = demo.steps.length;
-// Learn's foot (prototypes/d5-home-sources.md): the stamp, the first three sources, and the rest behind a <details>.
-const { shown, folded } = foldSources(demo.learn.sources);
-const List = demo.learn.numbered ? 'ol' : 'ul';
-
-// A cover, cropped close to its plate. Each copy on the page tags its own ids.
-const coverArt = (id: CoverId): string => cropViewBox(coverStill(id, `home-${id}`), '30 20 540 378');
-
-// The demo's states, as CSS (src/lib/home.ts): which part, step and answer shows, and what each lights.
-const css = demoCss(demo);
-
-// The phone's key: the drawing's own callouts, in two bands. An address breaks only at its " · ".
-const addrParts = (text: string): string[] => text.split(/(?<= ·) /);
+// Each capture of the lesson page, in both themes; home.css shows the one for the theme and the width. `lazy` keeps the
+// ones it hides from being fetched.
+const shot = (night: ImageMetadata, day: ImageMetadata, alt: string) => [
+  { src: night.src, width: night.width, height: night.height, alt, class: 'shot night' },
+  { src: day.src, width: day.width, height: day.height, alt, class: 'shot day' },
+];
+const PAGE_ALT = 'A lesson page, part way through. A message crosses a map of a network, with the words for this step beside it and a log of every message below.';
+const CUTS = [
+  { class: 'cut desk', style: '--x:-150;--y:300;--w:1260', images: shot(lessonDark, lessonLight, PAGE_ALT) },
+  { class: 'cut desk', style: '--x:770;--y:1000;--w:420', images: shot(askDark, askLight, 'The end of a lesson: two questions, each with three answers.') },
+  { class: 'cut phone a', images: shot(sceneDark, sceneLight, 'A lesson’s scene: a message crosses a map of a network.') },
+  { class: 'cut phone b', images: shot(wordsDark, wordsLight, 'The words for one step of a lesson.') },
+  { class: 'cut phone c', images: shot(logDark, logLight, 'The log: each message with its time and addresses.') },
+  { class: 'cut phone d', images: shot(askDark, askLight, 'The end of a lesson: two questions.') },
+];
+const NOTES = [
+  { class: 'note a', style: '--x:700;--y:118;--w:330', title: 'Watch it happen', words: 'One step at a time. Pause it, slow it down, or go back whenever you like.' },
+  { class: 'note b', style: '--x:1160;--y:520;--w:226', title: 'Read what it was', words: 'Plain words for each step. The technical details wait under Go deeper until you want them.' },
+  { class: 'note c', style: '--x:250;--y:1092;--w:360', title: 'Check the log', words: 'Every message is listed, with where it came from and where it went.' },
+  { class: 'note d', style: '--x:1226;--y:1090;--w:176', title: 'Test yourself', words: 'Each answer says why it’s right or not. Nothing is scored or saved.' },
+];
+const engine = JSON.stringify(page.engine).replace(/</g, '\\u003c');
 ---
 
-<BaseLayout tokens
-  title="TechConcepts"
-  description="Short visual lessons on how technology works. Watch a real exchange play one step at a time, read what happened in plain words, then try a few questions. Free, with no account."
->
-  <section class="open wrap" aria-labelledby="home-title">
-    <h1 id="home-title">See how technology really works.</h1>
-    <div class="open__side">
-      <p class="open__say">Short lessons you watch first. Each one plays a real exchange a step at a time, then says what happened in plain words.</p>
-      <div class="open__acts">
-        <a class="btn btn--primary" href={start.url}>Start with lesson 1: {start.title}</a>
-        <a class="btn" href="/tracks">See the tracks</a>
-      </div>
-      <p class="open__facts">Free. No account. Your progress stays in this browser.</p>
-    </div>
-  </section>
-
-  <section class="try wrap" id="try" aria-labelledby="try-title">
-    <header class="try__head">
-      <h2 id="try-title">Try one, right here</h2>
-      <p>
-        A browser asks a web server for a page. This is lesson {demo.lesson.number} of {demo.lesson.track}, <a href={demo.lesson.url}>{demo.lesson.title}</a>.
-      </p>
-    </header>
-
-    <div class="demo">
-      <style is:inline set:html={css}></style>
-      {PARTS.map((part, i) => <input class="demo__in demo__in--part" type="radio" name="demo-part" id={`demo-${part}`} checked={i === 0} aria-label={`${PART_WORDS[part]} part`} />)}
-      {
-        demo.steps.map((step) => (
-          <input class="demo__in demo__in--step" type="radio" name="demo-step" id={`demo-s${step.n}`} checked={step.n === 1} aria-label={`Watch, step ${step.n} of ${last}: ${step.title}`} />
-        ))
-      }
-      {demo.practice.options.map((option, i) => <input class="demo__in demo__in--answer" type="radio" name="demo-answer" id={`demo-a${i + 1}`} aria-label={`Answer: ${option.text}`} />)}
-
-      <div class="demo__ui">
-        <div class="demo__parts" aria-hidden="true">
-          {PARTS.map((part) => <label for={`demo-${part}`}>{PART_WORDS[part]}</label>)}
+<BaseLayout title="TechConcepts: you press Enter, then what?" description="Short lessons you watch: how a web page, an email or a message really gets where it is going, one step at a time." footerLight="orange">
+  <div class="room">
+    <section class="stage" id="stage" data-light="orange" aria-label="What happens when you press Enter">
+      <div class="open">
+        <h1 class="t-giant">You press Enter. Then what?</h1>
+        <div class="open__under">
+          <p class="t-lead">TechConcepts slows it down, so you can watch each step and then learn its name.</p>
+          <p class="t-lead quiet">Free. No account.</p>
         </div>
-        <p class="demo__hint demo__hint--part" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd><span>Arrow keys switch between Watch, Learn and Practice.</span></p>
-
-        <figure class="demo__scene">
-          <div class="demo__key demo__key--above" aria-hidden="true">
-            {
-              demo.key.above.map((call) => (
-                <p class={call.end ? 'demo__call demo__call--end' : 'demo__call'}>
-                  <b>{call.name}</b>
-                  {call.lines.map((line) =>
-                    line.kind === 'addr' ? (
-                      <span class="demo__addr">
-                        {addrParts(line.text).map((piece, i) => (i === 0 ? <span>{piece}</span> : <Fragment>{' '}<span>{piece}</span></Fragment>))}
-                      </span>
-                    ) : line.kind === 'state' ? (
-                      <i>{line.text}</i>
-                    ) : (
-                      <span>{line.text}</span>
-                    ),
-                  )}
-                </p>
-              ))
-            }
-          </div>
-          <div class="demo__crop"><Fragment set:html={demo.scene} /></div>
-          <div class="demo__key demo__key--below" aria-hidden="true">
-            {
-              demo.key.below.map((call) => (
-                <p class={call.end ? 'demo__call demo__call--end' : 'demo__call'}>
-                  <b>{call.name}</b>
-                  {call.lines.map((line) =>
-                    line.kind === 'addr' ? (
-                      <span class="demo__addr">
-                        {addrParts(line.text).map((piece, i) => (i === 0 ? <span>{piece}</span> : <Fragment>{' '}<span>{piece}</span></Fragment>))}
-                      </span>
-                    ) : line.kind === 'state' ? (
-                      <i>{line.text}</i>
-                    ) : (
-                      <span>{line.text}</span>
-                    ),
-                  )}
-                </p>
-              ))
-            }
-          </div>
-        </figure>
-
-        <div class="demo__pane demo__pane--watch">
-          <ol class="demo__rows" aria-hidden="true" style={`--steps:${last}`}>
-            {
-              demo.steps.map((step) => (
-                <li>
-                  <label class="demo__row" for={`demo-s${step.n}`}>
-                    <span class="demo__n">{step.n}</span>
-                    <span class="demo__t">
-                      <b>{step.title}</b>
-                      <small>{step.sub}</small>
+      </div>
+      <a class="enter" id="enter" href="#steps" aria-label="Press Enter and watch example.net load">
+        <span class="enter__bar"><span><em>http://</em>example.net<i class="caret"></i></span><span class="enter__load"></span></span>
+        <span class="enter__key"><span class="enter__top">Enter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v6a4 4 0 0 1-4 4H5M9.5 10.2 4.6 15l4.9 4.8"></path></svg></span></span>
+      </a>
+      <div class="map" id="map"><Fragment set:html={page.scene} /></div>
+      <div class="over" id="over" aria-hidden="true">
+        <svg></svg>
+        {page.places.map((p) => (
+          <p class="place" data-at={p.at}>
+            {p.name}
+            {p.sub && <span>{p.sub}</span>}
+            {'addr' in p && <span class="name">{p.addr}</span>}
+          </p>
+        ))}
+        <p class="talk"></p>
+      </div>
+      <ol class="steps" id="steps">
+        {page.steps.map((s) => (
+          <li class="step" data-step={s.n}>
+            <h2 class="t-big" set:html={s.heading} />
+            <p class="name step__name">{s.name}</p>
+            <p class="step__words" set:html={s.words} />
+            {s.said.length > 0 && (
+              <ul class="said">
+                {s.said.map((m) => (
+                  <li class={`is-${m.kind}`}>
+                    <i class="sign" aria-hidden="true"></i>
+                    <span>
+                      <span class="sr">{m.from}</span>
+                      {m.words && <Fragment set:html={`${m.words} `} />}
+                      <span class="name">{m.lines.map((line, i) => <Fragment>{i > 0 && <br />}{line}</Fragment>)}</span>
                     </span>
-                  </label>
-                </li>
-              ))
-            }
-          </ol>
-          <p class="demo__hint demo__hint--step" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd><span>Arrow keys move between the steps.</span></p>
-          <div class="demo__says" aria-live="polite">
-            {
-              demo.steps.map((step) => (
-                <div class={`demo__say demo__say--${step.n}`}>
-                  <p>
-                    <Rich text={step.narrative} />
-                  </p>
-                  {step.messages.length > 0 && (
-                    <ul class="demo__msgs">
-                      {step.messages.map((m) => (
-                        <li data-kind={m.kind}>
-                          <span>
-                            {m.from} to {m.to}
-                          </span>
-                          <b>{m.tag}</b>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              ))
-            }
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+        <li class="step end" data-step={LAST + 1}>
+          <h2 class="t-big">That was lesson {lesson.number}.</h2>
+          <p class="name step__name">{lesson.title}</p>
+          <p class="step__words">The whole lesson keeps a log of every message, goes deeper where you want it to, and ends with {page.questions}.</p>
+          <div class="end__do">
+            <a class="key" href={lesson.url}><span>Open lesson {lesson.number}</span></a>
+            <button class="key key--cap" id="again" type="button"><span>Play it again</span></button>
           </div>
-          <div class="demo__nexts" aria-hidden="true">
-            {
-              demo.steps.map((step) =>
-                step.n < last ? (
-                  <label class={`btn btn--primary demo__next demo__next--${step.n}`} for={`demo-s${step.n + 1}`}>
-                    Next step
-                  </label>
-                ) : (
-                  <label class={`btn btn--primary demo__next demo__next--${step.n}`} for="demo-learn">
-                    Go to Learn
-                  </label>
-                ),
-              )
-            }
-          </div>
-        </div>
-
-        <div class="demo__pane demo__pane--learn">
-          <p class="demo__lead"><Rich text={demo.learn.lead} /></p>
-          <dl class="demo__terms">
-            {
-              demo.learn.terms.map((term) => (
-                <div>
-                  <dt>{term.idea}</dt>
-                  <dd>{term.name}</dd>
-                </div>
-              ))
-            }
-          </dl>
-          <p class="demo__sealed">
-            <b>And {demo.sealed.title}?</b>
-            <Rich text={demo.sealed.lead} />
-            <a href={demo.sealed.url}>
-              Lesson {demo.sealed.number}: {demo.sealed.title}
-            </a>
-          </p>
-          <div class="demo__src">
-            <p class="demo__stamp"><Stamp stamp={demo.learn.stamp} /></p>
-            {
-              shown.length > 0 && (
-                <List class="demo__list" role="list" aria-label="Sources">
-                  {shown.map((source, i) => (
-                    <li>
-                      {demo.learn.numbered && <span class="demo__num">{i + 1}</span>}
-                      <a href={source.url} title={source.label}>{source.name}</a>
-                    </li>
-                  ))}
-                </List>
-              )
-            }
-            {
-              folded.length > 0 && (
-                <details class="demo__more">
-                  <summary>
-                    <span class="demo__closed">Show the other {folded.length}</span>
-                    <span class="demo__open">Hide the other {folded.length}</span>
-                  </summary>
-                  <List class="demo__list" role="list" start={demo.learn.numbered ? shown.length + 1 : undefined} aria-label={`Sources ${shown.length + 1} to ${demo.learn.sources.length}`}>
-                    {folded.map((source, i) => (
-                      <li>
-                        {demo.learn.numbered && <span class="demo__num">{shown.length + i + 1}</span>}
-                        <a href={source.url} title={source.label}>{source.name}</a>
-                      </li>
-                    ))}
-                  </List>
-                </details>
-              )
-            }
-          </div>
-          <div class="demo__nexts" aria-hidden="true">
-            <label class="btn btn--primary demo__next demo__next--on" for="demo-practice">Go to Practice</label>
-          </div>
-        </div>
-
-        <div class="demo__pane demo__pane--practice">
-          <p class="demo__lead">{demo.practice.prompt}</p>
-          <div class="demo__picks" aria-hidden="true">
-            {
-              demo.practice.options.map((option, i) => (
-                <label class="demo__pick" for={`demo-a${i + 1}`}>
-                  {option.text}
-                </label>
-              ))
-            }
-          </div>
-          <p class="demo__hint demo__hint--answer" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd><span>Arrow keys choose an answer.</span></p>
-          <div aria-live="polite">
-            {
-              demo.practice.options.map((option, i) => (
-                <p class={`demo__why demo__why--${i + 1}`} data-right={option.right ? '' : undefined}>
-                  <Rich text={option.feedback} />
-                </p>
-              ))
-            }
-          </div>
-          <p class="demo__after">
-            Nothing is scored. <a href={demo.lesson.url}>Open the whole lesson</a>
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="order" aria-labelledby="order-title">
-    <div class="wrap">
-      <h2 id="order-title">Get started with the basics</h2>
-      <ol class="cable">
-        {
-          stops.map((stop) => (
-            <li class="leg">
-              <div class="leg__art" aria-hidden="true">
-                <Fragment set:html={coverArt(stop.cover)} />
-              </div>
-              <p class="leg__order">{stop.order}</p>
-              <h3>
-                <a href={stop.href}>{stop.title}</a>
-              </h3>
-              <p class="leg__blurb">{stop.blurb}</p>
-              <p class="leg__count">
-                <span class="leg__run" aria-hidden="true">
-                  {Array.from({ length: stop.lessons.planned }, (_, i) => (
-                    <i data-ready={i < stop.lessons.ready ? '' : undefined} />
-                  ))}
-                </span>
-                {stop.count}
-              </p>
-            </li>
-          ))
-        }
+        </li>
       </ol>
+      <div class="ctl" role="group" aria-label="Playback">
+        <button class="key key--cap" id="back" type="button" aria-label="Back"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></span></button>
+        <button class="key key--cap" id="play" type="button"><span>Pause</span></button>
+        <button class="key key--cap" id="next" type="button" aria-label="Next"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span></button>
+        <div class="picks">
+          <svg class="picks__wire" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16Q50 38 100 16Q150 38 200 16Q250 38 300 16Q350 38 400 16"></path></svg>
+          <ol>
+            {page.steps.map((s) => (
+              <li>
+                <button type="button" class="pick" data-go={s.n} aria-label={`Step ${s.n}: ${s.name}`}><i aria-hidden="true">{s.n}</i><span>{s.name}</span></button>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+      <p class="sr" id="live" aria-live="polite"></p>
+    </section>
+
+    <section class="lesson" aria-labelledby="lesson-h" data-light="orange">
+      <div class="lesson__board">
+        <i class="pool"></i>
+        <h2 class="t-huge" id="lesson-h">A lesson looks like this.</h2>
+        {CUTS.map((cut) => (
+          <div class={cut.class} style={cut.style}>
+            {cut.images.map((img) => <img {...img} loading="lazy" decoding="async" />)}
+          </div>
+        ))}
+        {NOTES.map((n) => (
+          <div class={n.class} style={n.style}>
+            <h3>{n.title}</h3>
+            <p>{n.words}</p>
+          </div>
+        ))}
+        <svg class="leads" viewBox="0 0 1440 1290" aria-hidden="true"><path d="M684 146H560Q520 146 517 190L484 628"></path><circle cx="484" cy="630" r="5"></circle><path d="M1146 536H1092"></path><circle cx="1088" cy="536" r="5"></circle><path d="M234 1108H190Q160 1108 160 1078V1000"></path><circle cx="160" cy="996" r="5"></circle><path d="M1212 1106H1172"></path><circle cx="1168" cy="1106" r="5"></circle></svg>
+      </div>
+    </section>
+  </div>
+
+  <section aria-labelledby="way1-h" data-light="blue">
+    <svg class="edge cable" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path class="ground" d="M0 20C360 190 980 210 1440 60V171H0Z"></path><path class="c1" d="M0 20C360 190 980 210 1440 60"></path><path class="c2" d="M0 20C360 190 980 210 1440 60"></path><path class="c3" d="M0 20C360 190 980 210 1440 60"></path></svg>
+    <div class="way way1">
+      <div class="fig"><div class="pool"></div><Fragment set:html={tracks.first.cover} /></div>
+      <div class="way1__say">
+        <h2 class="t-huge" id="way1-h">New to IT? <br />Start here.</h2>
+        <p class="t-lead"><b>{tracks.first.title}</b> is {tracks.first.count} short lessons, from opening a web page to sending email, written for people starting out.</p>
+        <ul class="rows">
+          {tracks.first.rows.map((r) => (
+            <li><a class="row" href={r.url}>{r.plain}<span class="name">{r.name}</span></a></li>
+          ))}
+        </ul>
+        <a class="key" href={`/tracks#${tracks.first.id}`}><span>See all {tracks.first.count} lessons</span></a>
+      </div>
     </div>
   </section>
 
-  <section class="facts" id="sources" aria-labelledby="facts-title">
-    <div class="wrap facts__grid">
-      <div class="facts__art" aria-hidden="true">
-        <Fragment set:html={pageFigure('sources')} />
-      </div>
+  <section aria-labelledby="way2-h" data-light="green" class="second">
+    <svg class="edge cable" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path class="ground" d="M0 120C420 200 900 150 1440 10V171H0Z"></path><path class="c1" d="M0 120C420 200 900 150 1440 10"></path><path class="c2" d="M0 120C420 200 900 150 1440 10"></path><path class="c3" d="M0 120C420 200 900 150 1440 10"></path></svg>
+    <div class="way way2">
+      <div class="fig"><div class="pool"></div><Fragment set:html={tracks.second.cover} /></div>
       <div>
-        <h2 id="facts-title">Where the facts come from</h2>
-        <p>Each lesson lists the standards it draws on under Sources at the end of Learn. {factCheck}</p>
-        <p><a href="/about#facts">How a lesson is made and checked</a></p>
+        <h2 class="t-huge way2__h" id="way2-h">Know the basics? <span>Go inside the network.</span></h2>
+        <p class="t-lead"><b>{tracks.second.title}</b> is {tracks.second.count} lessons on how devices find each other and talk. Some of what they show:</p>
+        <ul class="flow">
+          {tracks.second.rows.map((r) => (
+            <li><a href={r.url}><span>{r.plain}</span> <span class="name">{r.name}</span></a></li>
+          ))}
+        </ul>
+        <a class="key key--cap" href={`/tracks#${tracks.second.id}`}><span>See all {tracks.second.count} lessons</span></a>
       </div>
+    </div>
+    <svg class="edge edge--out cable" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path class="ground" d="M0 20C420 210 960 190 1440 40V171H0Z"></path><path class="c1" d="M0 20C420 210 960 190 1440 40"></path><path class="c2" d="M0 20C420 210 960 190 1440 40"></path><path class="c3" d="M0 20C420 210 960 190 1440 40"></path></svg>
+  </section>
+
+  <section class="trace" aria-labelledby="trace-h">
+    <h2 class="sr" id="trace-h">Where the facts come from</h2>
+    <blockquote>{fact.text}</blockquote>
+    <div class="trace__doc">
+      <svg class="trace__wire cable" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="c1" d="M0 0C0 85 34 100 100 100"></path><path class="c2" d="M0 0C0 85 34 100 100 100"></path><path class="c3" d="M0 0C0 85 34 100 100 100"></path></svg><i class="plug"></i>
+      <div class="doc">
+        <b>{fact.doc}</b>
+        <span>{fact.title}</span>
+        <span>
+          {fact.links.map((c, i) => (
+            <Fragment>{i > 0 && ' and '}<a class="link link--tap" href={c.url}>{i > 0 ? 'section' : 'Read section'} {c.section}</a></Fragment>
+          ))}
+        </span>
+      </div>
+    </div>
+    <div class="trace__how">
+      <p>That sentence is from lesson {lesson.number}, and that is the document it rests on. Every lesson has been through an independent check of every claim against its sources, and lists them at the end.</p>
+      <p><a class="link link--tap" href="/about#facts">How a lesson is made and checked</a></p>
     </div>
   </section>
 
-  <section class="close" aria-labelledby="close-title">
-    <div class="wrap close__grid">
-      <div>
-        <h2 id="close-title">Lift the lid</h2>
-        <p>Lesson 1 is {start.title}: what happens when you ask for a web page. You can stop anywhere and pick it up later.</p>
-        <a class="btn btn--primary" href={start.url}>Start with lesson 1: {start.title}</a>
+  <section aria-labelledby="last-h" data-light="orange">
+    <svg class="edge cable" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path class="ground" d="M0 50C500 220 1000 170 1440 90V171H0Z"></path><path class="c1" d="M0 50C500 220 1000 170 1440 90"></path><path class="c2" d="M0 50C500 220 1000 170 1440 90"></path><path class="c3" d="M0 50C500 220 1000 170 1440 90"></path></svg>
+    <div class="last">
+      <div class="last__say">
+        <p class="t-lead">{page.last}</p>
+        <h2 id="last-h">This one did too.</h2>
+        <div class="last__do">
+          <a class="key" href={lesson.url}><span>Open lesson {lesson.number}</span></a>
+          <a class="link link--tap" href="/tracks">Or pick another lesson</a>
+        </div>
       </div>
-      <div class="close__art" aria-hidden="true">
-        <Fragment set:html={pageFigure('inside')} />
-      </div>
+      <div class="fig"><div class="pool"></div><Fragment set:html={page.laptop} /></div>
     </div>
   </section>
+
+  <script type="application/json" id="engine" is:inline set:html={engine}></script>
 </BaseLayout>
 
-<style>
-  :global(html) {
-    scroll-behavior: smooth;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    :global(html) {
-      scroll-behavior: auto;
-    }
-  }
-  /* The root keeps 80px above anything scrolled into view and 12px below it (the footer's rings).
-     Every scroll margin below is what a landing wanted less the 80px, so each lands where it always has. */
-  :global(html) {
-    scroll-padding-top: 80px;
-    scroll-padding-bottom: 12px;
-  }
-  :global(main) {
-    --gap: clamp(56px, 7vw, 96px);
-  }
-  h2 {
-    margin: 0;
-    font-size: clamp(28px, 2.6vw, 34px);
-    line-height: 1.1;
-    letter-spacing: 0;
-  }
-  section[id] {
-    /* A link lands 88px under the window's top: the root's 80px padding and these 8px. */
-    scroll-margin-top: 8px;
-  }
-  /* Links are ink, underlined; blue means a request and nothing else. */
-  a:not(.btn) {
-    text-decoration-thickness: 1.5px;
-  }
-  a:not(.btn):focus-visible {
-    border-radius: 3px;
-  }
-
-  /* ---------- The opening: the line on the desk, set large, and what to do about it ---------- */
-  .open {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 28px clamp(24px, 4vw, 64px);
-    align-items: end;
-    padding-top: clamp(40px, 5.6vw, 80px);
-    padding-bottom: clamp(44px, 5.2vw, 76px);
-  }
-  .open h1 {
-    margin: 0;
-    font-size: clamp(50px, 7.4vw, 104px);
-    line-height: 0.94;
-    letter-spacing: -0.012em;
-    text-wrap: balance;
-  }
-  .open__say {
-    margin: 0;
-    max-width: 27em;
-    color: var(--ink-strong);
-    font-size: 20px;
-    line-height: 1.5;
-  }
-  .open__acts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-top: 28px;
-  }
-  .open__facts {
-    margin: 22px 0 0;
-    color: var(--muted);
-    font-size: 15px;
-  }
-
-  /* ---------- The demo: a stack of three cards, Watch, Learn and Practice, switched by radio buttons alone ---------- */
-  .try {
-    padding-bottom: 0;
-  }
-  .try__head {
-    padding: 0 0 18px;
-  }
-  .try__head p {
-    margin: 6px 0 0;
-    color: var(--ink);
-    font-size: 17px;
-  }
-  /* The demo is the grid: the tabs' row, the card's top edge, the part's rows, the card's foot edge. The card itself is
-     .demo::before, a grid item across all of them; the card beneath it is its box-shadow and the one beneath that
-     (dithered) is .demo::after. */
-  .demo {
-    --tab: 50px;
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
-    grid-template-rows: var(--tab) 2px auto auto auto auto 1fr 2px;
-    grid-template-areas:
-      '.     parts'
-      'top   top'
-      'scene hint'
-      'scene rows'
-      'scene keys'
-      'scene says'
-      'scene nexts'
-      'foot  foot';
-    /* The longest part's room: D16's 503, the tabs' 50 and the two edges. */
-    min-height: 555px;
-    padding: 0 2px;
-    margin-right: calc(2 * var(--cs-stack));
-    overflow: visible;
-  }
-  .demo::before {
-    content: '';
-    grid-row: top-start / foot-end;
-    grid-column: 1 / -1;
-    margin: 0 -2px;
-    border: 2px solid var(--cs-edge);
-    border-radius: var(--cs-r);
-    background: var(--cs-card);
-    /* the card beneath: its right and bottom edge */
-    box-shadow:
-      var(--cs-stack) var(--cs-stack) 0 -2px var(--cs-card),
-      var(--cs-stack) var(--cs-stack) 0 0 var(--cs-edge);
-  }
-  .demo::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    grid-row: top-start / foot-end;
-    grid-column: 1 / -1;
-    inset: calc(2 * var(--cs-stack)) calc(-2 * var(--cs-stack) - 2px) calc(-2 * var(--cs-stack)) calc(2 * var(--cs-stack));
-    border: 2px solid var(--cs-edge);
-    border-radius: var(--cs-r);
-    background: var(--cs-dither);
-  }
-  /* The radio buttons are out of sight, and still reached by Tab and the arrow keys. Each sits in the grid area where its
-     group shows its result, so focusing it (a tap on a label does) scrolls nowhere when that place is on screen, and
-     only as far as that place when it is not. Chrome scrolls a focused element only when its own box lies outside the
-     scroll port (the window less the root's padding), margins not counted; so each radio's box is 81px tall, and with the
-     -10px margin its 80px of padding and 70px (the header's height, and no more) put the landing where it always was. The
-     bottom margins are what they were (360, 80 and 324px) less the 80px of padding above and the 12px below. */
-  .demo__in {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 1px;
-    height: 81px;
-    margin: 0;
-    opacity: 0;
-    pointer-events: none;
-    scroll-margin-top: -10px;
-  }
-  /* The tabs, the figure and the top of the part; */
-  .demo__in--part {
-    grid-area: parts;
-    scroll-margin-bottom: 268px;
-  }
-  /* the top of the narration, clear of the phone's Next bar; */
-  .demo__in--step {
-    grid-area: says;
-    scroll-margin-bottom: -12px;
-  }
-  /* the question, its three answers and the hint below them. */
-  .demo__in--answer {
-    grid-area: rows;
-    scroll-margin-bottom: 232px;
-  }
-  .demo__ui {
-    display: contents;
-  }
-  /* Index tabs, standing on the card's top edge. */
-  .demo__parts {
-    grid-area: parts;
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: end;
-    height: calc(var(--tab) + 2px);
-    margin: 0 0 -2px -2px;
-  }
-  .demo__parts label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    height: 46px;
-    padding: 0 22px;
-    border: 2px solid var(--cs-edge);
-    border-radius: var(--cs-r-in) var(--cs-r-in) 0 0;
-    background: var(--cs-quiet);
-    color: var(--ink);
-    font: 600 17px/1 var(--display);
-    letter-spacing: 0.01em;
-    cursor: pointer;
-  }
-  .demo__parts label + label {
-    margin-left: -2px;
-  }
-  .demo__parts label::before {
-    content: '';
-    display: none;
-    width: 9px;
-    height: 9px;
-    border-radius: 2px;
-    background: var(--cs-here);
-    box-shadow: 0 0 0 1.5px var(--cs-edge);
-  }
-  /* The key hints: a strip of label tape by each group while that group has keyboard focus. */
-  .demo__hint {
-    display: none;
-    width: fit-content;
-    padding: 5px 10px 5px 8px;
-    border: 1px solid var(--cs-hair);
-    border-radius: 6px;
-    background: var(--cs-quiet);
-    color: var(--ink-strong);
-    font: 600 15px/1.25 var(--display);
-    letter-spacing: 0.01em;
-  }
-  .demo__hint--part {
-    grid-area: hint;
-    margin: 12px 18px 0;
-  }
-  .demo__hint--step {
-    grid-area: keys;
-    margin: 12px 18px 0;
-  }
-  .demo__hint--answer {
-    margin: 12px 0 0;
-  }
-  .demo__hint kbd {
-    display: inline-grid;
-    place-items: center;
-    min-width: 22px;
-    height: 22px;
-    margin-right: 2px;
-    padding: 0 3px;
-    border: 1.5px solid var(--cs-edge);
-    border-bottom-width: 3px;
-    border-radius: 4px;
-    background: var(--cs-card);
-    font: 700 12px/1 var(--mono);
-    vertical-align: 1px;
-  }
-  .demo__hint kbd + kbd {
-    margin-left: 1px;
-  }
-  .demo__hint span {
-    margin-left: 6px;
-  }
-  .demo__in--part:focus-visible ~ .demo__ui .demo__hint--part,
-  .demo__in--step:focus-visible ~ .demo__ui .demo__hint--step,
-  .demo__in--answer:focus-visible ~ .demo__ui .demo__hint--answer {
-    display: block;
-  }
-  /* The scene: the figure on the card's own paper, a hard rule between it and the words. 6px at the sides keeps the
-     drawing 720px wide at 1440, so its callout names stay 12px. */
-  .demo__scene {
-    grid-area: scene;
-    display: grid;
-    place-items: center;
-    margin: 0;
-    padding: 12px 6px;
-    border-right: 2px solid var(--cs-edge);
-    border-radius: var(--cs-r-in) 0 0 var(--cs-r-in);
-    background: var(--cs-card);
-  }
-  .demo__scene :global(svg) {
-    width: 100%;
-    max-height: 100%;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .demo__scene :global(*) {
-      transition: none !important;
-    }
-  }
-  /* The phone's key, its crop box and its leaders: off above 860px, where the drawing's own callouts show. */
-  .demo__key {
-    display: none;
-  }
-  .demo__crop {
-    width: 100%;
-  }
-  :global(.nm .home-leads) {
-    display: none;
-  }
-  :global(.nm .home-leads path) {
-    fill: none;
-    stroke: var(--cs-hair);
-    stroke-width: 1px;
-    vector-effect: non-scaling-stroke;
-  }
-  :global(.nm .home-leads circle) {
-    fill: var(--muted);
-  }
-  .demo__pane {
-    display: none;
-    min-height: 0;
-  }
-  .demo__pane--learn,
-  .demo__pane--practice {
-    grid-column: 2;
-    grid-row: rows-start / nexts-end;
-    padding: 20px 20px 22px;
-  }
-  /* The steps. */
-  .demo__rows {
-    grid-area: rows;
-    display: grid;
-    gap: 2px;
-    margin: 0;
-    padding: 16px 16px 0;
-    list-style: none;
-  }
-  .demo__row {
-    display: grid;
-    grid-template-columns: 30px 1fr;
-    gap: 12px;
-    align-items: center;
-    padding: 6px 10px;
-    border: 2px solid transparent;
-    border-radius: var(--cs-r-in);
-    cursor: pointer;
-  }
-  .demo__n {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    border: 2px solid var(--cs-edge);
-    border-radius: 6px;
-    background: var(--cs-card);
-    color: var(--ink-strong);
-    font: 700 14px/1 var(--mono);
-  }
-  /* A step behind you: a tick, drawn, in the done colour. The number stays in the markup. */
-  .demo__n::after {
-    content: '';
-    display: none;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 13px;
-    height: 7px;
-    margin: -6px 0 0 -7px;
-    border: solid var(--cs-done);
-    border-width: 0 0 3px 3px;
-    transform: rotate(-45deg);
-  }
-  .demo__row b {
-    display: block;
-    color: var(--ink-strong);
-    font: 600 17px/1.25 var(--display);
-  }
-  .demo__row small {
-    display: block;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.35;
-  }
-  .demo__says {
-    grid-area: says;
-    margin: 14px 18px 0;
-    padding-top: 14px;
-    border-top: 1px solid var(--cs-hair);
-  }
-  .demo__say,
-  .demo__why {
-    display: none;
-    margin: 0;
-    color: var(--ink-strong);
-    font-size: 16px;
-    line-height: 1.5;
-  }
-  .demo__say {
-    font-size: 16.5px;
-    line-height: 1.55;
-  }
-  .demo__say p {
-    margin: 0;
-  }
-  /* What the step sends: who to whom, and the words on the message. A request has the blue bar, a reply the brown. */
-  .demo__msgs {
-    display: grid;
-    gap: 5px;
-    margin: 12px 0 0;
-    padding: 0;
-    list-style: none;
-    font-size: 14.5px;
-  }
-  .demo__msgs li {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 6px 10px 6px 11px;
-    border-left: 5px solid var(--cs-request);
-    border-radius: 2px 6px 6px 2px;
-    background: var(--cs-quiet);
-    color: var(--ink-strong);
-  }
-  .demo__msgs li[data-kind='response'] {
-    border-left-color: var(--cs-response);
-  }
-  .demo__msgs b {
-    color: var(--ink-strong);
-    font: 700 13px/1.6 var(--mono);
-    white-space: nowrap;
-  }
-  .demo__sealed {
-    margin: 14px 0 0;
-    padding: 12px 14px;
-    border-radius: var(--cs-r-in);
-    background: var(--cs-quiet);
-    color: var(--ink-strong);
-    font-size: 15px;
-    line-height: 1.45;
-  }
-  .demo__sealed b {
-    display: block;
-    color: var(--ink-strong);
-    font: 600 17px/1.3 var(--display);
-  }
-  .demo__sealed a {
-    display: block;
-    margin-top: 4px;
-  }
-  .demo__nexts {
-    margin-top: 14px;
-  }
-  .demo__pane--watch > .demo__nexts {
-    grid-area: nexts;
-    align-self: start;
-    margin: 16px 18px 20px;
-  }
-  .demo__pane--learn > .demo__nexts {
-    margin-top: 16px;
-  }
-  .demo__next {
-    display: none;
-  }
-  .demo__next--on {
-    display: inline-flex;
-  }
-  .demo__lead {
-    margin: 0;
-    color: var(--ink-strong);
-    font-size: 17px;
-    line-height: 1.55;
-  }
-  .demo__terms {
-    display: grid;
-    gap: 8px;
-    margin: 14px 0 0;
-  }
-  .demo__terms div {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 12px;
-    align-items: baseline;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--cs-hair);
-    font-size: 15px;
-    line-height: 1.4;
-  }
-  .demo__terms dd {
-    margin: 0;
-    color: var(--ink-strong);
-    font: 600 16.5px/1.3 var(--display);
-  }
-  .demo__after {
-    margin: 14px 0 0;
-    color: var(--muted);
-    font-size: 15px;
-  }
-  :global(.stamp[data-checked] svg) {
-    color: var(--cs-done-text);
-  }
-  /* ---- D5: Learn's foot. The lesson's stamp, then its sources by their short names. ---- */
-  .demo__src { margin: 12px 0 0; }
-  .demo__stamp { margin: 0; line-height: 1; }
-  .demo__list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 10px;
-    margin: 2px 0 0;
-    padding: 0;
-    list-style: none;
-    font: 400 14.5px/1.3 var(--sans);
-  }
-  /* A numbered list keeps the lesson's numbers, in a gutter as wide as the stamp's mark and its gap. */
-  .demo__list > li { display: grid; grid-template-columns: 15px minmax(0, 1fr); column-gap: 6px; align-items: center; min-height: 28px; }
-  ul.demo__list { padding-left: 21px; }
-  ul.demo__list > li { grid-template-columns: minmax(0, 1fr); }
-  .demo__num { color: var(--muted); font: 600 12px/1 var(--mono); text-align: right; }
-  .demo__list a { justify-self: start; padding: 4px 0; text-underline-offset: 2px; overflow-wrap: anywhere; }
-  .demo__more { margin: 4px 0 0; }
-  .demo__more > summary {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    min-height: 44px;
-    border-top: 1px solid var(--cs-hair);
-    color: var(--ink-strong);
-    font: 600 15px/1.2 var(--display);
-    letter-spacing: 0.01em;
-    list-style: none;
-    cursor: pointer;
-    -webkit-user-select: none;
-    user-select: none;
-  }
-  .demo__more > summary::-webkit-details-marker { display: none; }
-  /* A small square with a plus, a minus once open: the family's marker, in line with the stamp's ring. */
-  .demo__more > summary::before {
-    content: '';
-    flex: none;
-    width: 16px;
-    height: 16px;
-    border: 2px solid var(--cs-edge);
-    border-radius: 4px;
-    background:
-      linear-gradient(var(--ink-strong), var(--ink-strong)) center / 7px 1.5px no-repeat,
-      linear-gradient(var(--ink-strong), var(--ink-strong)) center / 1.5px 7px no-repeat;
-  }
-  .demo__more[open] > summary::before {
-    background: linear-gradient(var(--ink-strong), var(--ink-strong)) center / 7px 1.5px no-repeat;
-  }
-  .demo__more > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .demo__more > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
-  .demo__open, .demo__more[open] .demo__closed { display: none; }
-  .demo__more[open] .demo__open { display: inline; }
-  .demo__more > .demo__list { margin: 0 0 4px; }
-  /* A phone: every link is a row 44px tall. The list that is always shown stays three across; the folded one, with
-     two-figure numbers and every kind of name, is two across. */
-  @media (max-width: 860px) {
-    .demo__list { gap: 0 6px; }
-    .demo__list > li { grid-template-columns: auto minmax(0, 1fr); column-gap: 5px; min-height: 44px; }
-    ul.demo__list > li { grid-template-columns: minmax(0, 1fr); }
-    .demo__list a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
-    .demo__more > .demo__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
-    .demo__more > .demo__list > li { grid-template-columns: 15px minmax(0, 1fr); column-gap: 6px; }
-    .demo__more > ul.demo__list > li { grid-template-columns: minmax(0, 1fr); }
-  }
-  /* ---- end of D5: Learn's foot ---- */
-  /* Practice: each answer is a pressable card with a ring at the left. */
-  .demo__picks {
-    display: grid;
-    gap: 12px;
-    margin: 16px var(--cs-off) 0 0;
-  }
-  .demo__pick {
-    position: relative;
-    display: flex;
-    align-items: center;
-    min-height: 48px;
-    padding: 10px 14px 10px 46px;
-    border: 2px solid var(--cs-edge);
-    border-radius: var(--cs-r-in);
-    background: var(--cs-card);
-    box-shadow: var(--cs-off) var(--cs-off) 0 var(--cs-edge);
-    color: var(--ink-strong);
-    font-size: 16px;
-    line-height: 1.4;
-    cursor: pointer;
-    transition:
-      transform 80ms var(--ease-out),
-      box-shadow 80ms var(--ease-out);
-  }
-  .demo__pick:hover {
-    background: var(--cs-quiet);
-  }
-  .demo__pick::before,
-  .demo__pick::after {
-    content: '';
-    position: absolute;
-    left: 14px;
-    top: 50%;
-  }
-  .demo__pick::before {
-    width: 20px;
-    height: 20px;
-    margin-top: -10px;
-    border: 2px solid var(--cs-edge);
-    border-radius: 50%;
-    background: var(--cs-card);
-  }
-  .demo__why {
-    margin-top: 16px;
-    padding: 10px 12px;
-    border-left: 5px solid var(--cs-edge);
-    border-radius: 2px 6px 6px 2px;
-    background: var(--cs-quiet);
-    font-size: 15.5px;
-  }
-  .demo__why[data-right] {
-    border-left-color: var(--cs-done);
-  }
-
-  @media (min-width: 861px) {
-    /* The heading stands beside the tabs: its words end before the tabs begin. */
-    .try__head {
-      width: 57%;
-    }
-    .demo {
-      margin-top: calc(-1 * var(--tab));
-    }
-  }
-
-  /* ---------- The tracks: each is a card with its own tab and one card beneath ---------- */
-  .order {
-    padding: var(--gap) 0 0;
-  }
-  .cable {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px;
-    margin: 62px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .leg {
-    position: relative;
-    display: grid;
-    grid-template-rows: auto auto auto 1fr auto;
-    border: 2px solid var(--cs-edge);
-    border-radius: 0 var(--cs-r) var(--cs-r) var(--cs-r);
-    background: var(--cs-card);
-    box-shadow:
-      var(--cs-stack) var(--cs-stack) 0 -2px var(--cs-card),
-      var(--cs-stack) var(--cs-stack) 0 0 var(--cs-edge);
-  }
-  .leg__art {
-    border-bottom: 2px solid var(--cs-edge);
-    border-radius: 0 var(--cs-r-in) 0 0;
-    background: var(--cs-card);
-    overflow: hidden;
-  }
-  /* "Start here", "Then go deeper": the card's index tab. */
-  .leg__order {
-    position: absolute;
-    left: -2px;
-    bottom: 100%;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    height: 34px;
-    margin: 0;
-    padding: 0 14px;
-    border: 2px solid var(--cs-edge);
-    border-bottom: 0;
-    border-radius: var(--cs-r-in) var(--cs-r-in) 0 0;
-    background: var(--cs-card);
-    color: var(--ink-strong);
-    font: 600 16px/1 var(--display);
-    letter-spacing: 0.01em;
-  }
-  .leg:first-child .leg__order::before {
-    content: '';
-    width: 9px;
-    height: 9px;
-    border-radius: 2px;
-    background: var(--cs-here);
-    box-shadow: 0 0 0 1.5px var(--cs-edge);
-  }
-  .leg h3 {
-    margin: 20px 24px 0;
-    font-size: 26px;
-  }
-  .leg h3 a {
-    text-decoration-color: var(--cs-hair);
-    text-decoration-thickness: 2px;
-  }
-  .leg h3 a:hover {
-    text-decoration-color: currentColor;
-  }
-  .leg__blurb {
-    margin: 8px 24px 0;
-    font-size: 16.5px;
-    line-height: 1.5;
-  }
-  .leg__count {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    align-self: end;
-    gap: 6px 10px;
-    margin: 14px 24px 22px;
-    color: var(--muted);
-    font-size: 15px;
-  }
-  .leg__run {
-    display: flex;
-    gap: 3px;
-  }
-  .leg__run i {
-    width: 10px;
-    height: 10px;
-    border-radius: 2px;
-    box-shadow: inset 0 0 0 1.5px var(--cs-edge);
-  }
-  .leg__run i[data-ready] {
-    background: var(--cs-edge);
-    box-shadow: none;
-  }
-
-  /* ---------- Where the facts come from, and the way in: one card each ---------- */
-  .facts,
-  .close {
-    padding: var(--gap) 0 0;
-  }
-  .facts__grid,
-  .close__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    width: calc(100% - 64px);
-    max-width: 1240px;
-    padding: 0;
-    gap: 0;
-    align-items: stretch;
-    border: 2px solid var(--cs-edge);
-    border-radius: var(--cs-r);
-    background: var(--cs-card);
-  }
-  .facts__grid > div,
-  .close__grid > div {
-    align-self: center;
-    padding: clamp(24px, 4vw, 56px);
-  }
-  .facts__grid > .facts__art,
-  .close__grid > .close__art {
-    align-self: stretch;
-    display: grid;
-    align-items: center;
-    padding: clamp(12px, 2vw, 28px);
-  }
-  .facts__art {
-    border-right: 2px solid var(--cs-edge);
-  }
-  .close__art {
-    border-left: 2px solid var(--cs-edge);
-  }
-  .facts p,
-  .close p {
-    max-width: 34em;
-    margin: 14px 0 0;
-    color: var(--ink);
-    font-size: 18px;
-    line-height: 1.55;
-  }
-  .close .btn {
-    margin-top: 26px;
-  }
-
-  /* ---------- Phone and tablet (860px and below) ---------- */
-  @media (max-width: 860px) {
-    :global(main) {
-      /* How far a card's edge sits outside the page's 32px gutter: 14px from the screen's edge. */
-      --out: 18px;
-    }
-    .open {
-      grid-template-columns: minmax(0, 1fr);
-      align-items: start;
-    }
-    .open__say {
-      font-size: 19px;
-    }
-    .open__acts {
-      gap: 14px;
-    }
-    .try__head p {
-      font-size: 16.5px;
-    }
-    /* A card's edge sits 14px from the screen's; the words inside it start at 32px, under the header's logo. */
-    .demo {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: var(--tab) 2px auto auto auto auto auto auto 2px;
-      grid-template-areas: 'parts' 'top' 'hint' 'scene' 'rows' 'keys' 'says' 'nexts' 'foot';
-      min-height: 0;
-      margin: 0 calc(-1 * var(--out) + 2 * var(--cs-stack)) 0 calc(-1 * var(--out));
-    }
-    /* The tabs span the card, so its top corners are square: the first and last tab carry its edges up. */
-    .demo::before {
-      border-radius: 0 0 var(--cs-r) var(--cs-r);
-    }
-    .demo__parts {
-      margin-left: -2px;
-      margin-right: -2px;
-    }
-    .demo__parts label {
-      flex: 1;
-      justify-content: center;
-      padding: 0 6px;
-    }
-    .demo__pane--learn,
-    .demo__pane--practice {
-      grid-column: 1;
-      padding: 18px 16px 20px;
-    }
-    .demo__hint--part {
-      margin: 12px 16px 12px;
-    }
-    .demo__hint--step {
-      margin: 12px 16px 0;
-    }
-    /* The figure: the drawing is cropped to lesson 1's layer (the crop's own CSS is generated, src/lib/home.ts), with its
-       callouts moved out of it into a key above and below. */
-    .demo__scene {
-      display: block;
-      place-items: normal;
-      padding: 0;
-      border-right: 0;
-      border-bottom: 2px solid var(--cs-edge);
-      border-radius: 0;
-      overflow: hidden;
-    }
-    .demo__scene :global(.nm-call) {
-      display: none;
-    }
-    :global(.nm .home-leads) {
-      display: inline;
-    }
-    .demo__key {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0 12px;
-      padding: 12px 16px 4px;
-    }
-    .demo__key--below {
-      padding: 4px 16px 12px;
-    }
-    .demo__call {
-      margin: 0;
-    }
-    .demo__call--end {
-      text-align: right;
-    }
-    .demo__call b {
-      display: block;
-      color: var(--ink-strong);
-      font: 700 12px/1.4 var(--mono);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-    .demo__call span,
-    .demo__call i {
-      display: block;
-      color: var(--muted);
-      font: 400 13px/1.35 var(--sans);
-    }
-    .demo__call .demo__addr {
-      color: var(--ink);
-      font: 500 12px/1.4 var(--mono);
-    }
-    .demo__call .demo__addr > span {
-      display: inline;
-      color: inherit;
-      font: inherit;
-      white-space: nowrap;
-    }
-    /* The steps as a strip of five tiles, and the step on show named under it, so the figure, the step, its narration and
-       Next fit one screen. The rows lend their number and words to the strip's grid (display: contents). */
-    .demo__rows {
-      grid-template-columns: repeat(var(--steps, 5), minmax(0, 1fr));
-      gap: 8px;
-      padding: 16px 16px 0;
-    }
-    .demo__rows > li,
-    .demo__row {
-      display: contents;
-    }
-    .demo__n {
-      grid-row: 1;
-      width: auto;
-      height: 46px;
-      border-radius: var(--cs-r-in);
-      background: var(--tile-bg, var(--cs-card));
-      font-size: 16px;
-      cursor: pointer;
-    }
-    .demo__t {
-      display: none;
-      grid-row: 2;
-      grid-column: 1 / -1;
-      padding-top: 12px;
-    }
-    /* The title's line stays the row's 1.25: the prototype measures so (811px at step 1), though the spec's text says 1.2. */
-    .demo__row .demo__t b {
-      font-size: 21px;
-    }
-    .demo__row .demo__t small {
-      font-size: 14.5px;
-    }
-    .demo__says {
-      margin: 12px 16px 0;
-    }
-    /* Next stays at the foot of the screen while the card is on it, as the card's foot. */
-    .demo__nexts,
-    .demo__pane--watch > .demo__nexts {
-      position: sticky;
-      bottom: 0;
-      z-index: 2;
-      margin: 16px 0 0;
-      padding: 10px calc(16px + var(--cs-off)) calc(10px + var(--cs-off) + env(safe-area-inset-bottom)) 16px;
-      border-top: 2px solid var(--cs-edge);
-      border-radius: 0 0 var(--cs-r-in) var(--cs-r-in);
-      background: var(--cs-card);
-    }
-    .demo__pane--learn > .demo__nexts {
-      margin: 16px -16px -20px;
-    }
-    .demo__next {
-      width: 100%;
-    }
-    .cable {
-      gap: 62px;
-      margin-top: 58px;
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .leg {
-      margin: 0 calc(-1 * var(--out) + var(--cs-stack)) 0 calc(-1 * var(--out));
-    }
-    .leg h3 {
-      margin: 18px 16px 0;
-      font-size: 24px;
-    }
-    .leg__blurb {
-      margin: 8px 16px 0;
-    }
-    .leg__count {
-      margin: 14px 16px 20px;
-    }
-    .facts__grid,
-    .close__grid {
-      grid-template-columns: minmax(0, 1fr);
-      width: calc(100% - 28px);
-    }
-    .facts__grid > div,
-    .close__grid > div {
-      padding: 22px 16px 26px;
-    }
-    .facts__grid > .facts__art,
-    .close__grid > .close__art {
-      padding: 8px;
-      border: 0;
-      border-bottom: 2px solid var(--cs-edge);
-    }
-    .close__art {
-      order: -1;
-    }
-  }
-
-  /* The lit way: a flat line in the "here" colour. No glow. */
-  :global(#main .nm .nm-trail) {
-    stroke: var(--cs-here);
-    stroke-width: 3.5px;
-    filter: none;
-  }
-  :global(#main .nm .nm-trail-edge) {
-    stroke: var(--cs-edge);
-    stroke-width: 7.5px;
-  }
-  :global(#main .nm .nm-glow) {
-    display: none;
-  }
-</style>
+<script>
+  import '../scripts/home-scene';
+</script>
