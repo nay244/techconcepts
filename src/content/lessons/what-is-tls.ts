@@ -235,7 +235,7 @@ export default defineLesson({
           title: 'ServerHello',
           sub: 'The server chooses, and both sides make the keys',
           narrative:
-            'The server answers with a **ServerHello**: it picks TLS 1.3 and one cipher suite, and sends its own key share. Each side now combines its own secret half with the other’s public half, and both get the same **shared secret**. It never crosses the network, so nobody watching can work it out. After this message, everything the server sends is encrypted.',
+            'The server answers with a **ServerHello**: it picks TLS 1.3 and one cipher suite, and sends its own key share. Each side now combines its own secret half with the other’s public half, and both get the same **shared secret**. Neither the secret halves nor the shared secret ever cross the network, so nobody watching can work it out. After this message, everything the server sends is encrypted.',
           deep: [
             {
               text: 'This is elliptic-curve Diffie-Hellman, X25519, paired here with ML-KEM, a post-quantum method. Every connection uses fresh key shares, so someone who records the traffic and later steals the server’s private key still can’t decrypt it; that’s forward secrecy. From the shared secret, both sides derive separate keys for each direction (with HKDF). If the client guessed the wrong method, the server sends a HelloRetryRequest, costing a round trip.',
