@@ -1,7 +1,7 @@
 ```json fact-check
 {
   "slug": "what-is-tls",
-  "hash": "172b9fca6a30898903fb110198c4263ba824df409598c0b2980e4cf13074890a",
+  "hash": "794a3504809b85e1ab515f9331a0cf78e6e4e776a8964596ba0aad958f327ba0",
   "checked": "2026-12-25",
   "checker": "claude-opus-5-6",
   "verdicts": {
@@ -180,7 +180,8 @@
     {
       "id": "nist-sp800-52r2",
       "current": true,
-      "checked": "2026-12-25"
+      "checked": "2026-12-25",
+      "note": "Current, not withdrawn. NIST noted on 2026-11-19 that it will be revised; no draft or newer revision is out."
     },
     {
       "id": "nist-sp800-77r1",
@@ -307,7 +308,7 @@
   "quotes": {
     "checked": "2026-12-25",
     "count": 205,
-    "digest": "92f7f08a18c012729cd0639232416cac13e3020e4e40d4a8819fd9dcc8588532",
+    "digest": "8291ab567dc26ad1e9f21a86205aaf762460551c22d9f769162025611789def3",
     "files": {
       "rfc-9846": "b1bee06a814f92ca4677c85b97519be53869b2bf8edc79ade955fb51c0402b17",
       "rfc-9849": "56cf7f40c41b2566bfe9c3df18e73cd649b7c0e33690439a43582a65a3b3a0cc",
@@ -319,8 +320,8 @@
       "rfc-5280": "a2f2628c0a83b873fc4786abd921f9b2c02395954b655d190bf16b831633345d",
       "rfc-9162": "a0e432ce7580c99fcc8faf0cf3f6191f9ce6b4864f949158e020d4ecb295081f",
       "rfc-6797": "7cefa03f77547532580b7f877b4e6388bb66c20631b624667a0065c14ae3d364",
-      "microsoft-edge-secure": "ef0f1552aef9d4d0957d65297af7b760eedb383ff16a02d15cc3c48a73924aa8",
-      "google-chrome-secure": "0b39e42fa496993ac8dd1745e3879ae1a8f813fc85c92a17ff38536e218e7c67",
+      "microsoft-edge-secure": "b0a1c3bde16ff198d6a18f0c431ff0ff102a55d7243c1fcd559105f71560f6d5",
+      "google-chrome-secure": "532d0ddd358886c8f24b3e4ccec4f9259e0e26a1287caf1fbd79470254b297ba",
       "rfc-5116": "8762fee7c85e682fce609c75e0f5040ee7efa8fca96969ffd85df37585e0eda1",
       "rfc-6176": "026957e8ee1cbe85ad04a1cf3a0fae1ad71fa001e809c813a63d79d3bd79a3eb",
       "rfc-8996": "a8250792df7fc533328f2021dbdcce847bbdfbc703de89a93e18ce165d4b8d14",
@@ -330,9 +331,9 @@
       "nist-sp800-77r1": "2343fd37c8cf23a8bfb594b481a867298f4177adf3146228bd365d2b9affe30e",
       "microsoft-ms-sstp": "69a3d331dba16b0101260787fd203b359c542f634a3b2a506d8997c540d58fdc",
       "rfc-7568": "84e8adcafd4cde891e258342f9d5c3381f746d0ff40b196a8b83bb0b6a43c7d1",
-      "paloalto-tls-handshake": "4b167be6e35886cda501667d68f9391d388386f0ed7466a518f431e086c9c661",
-      "paloalto-tls-certificate": "f2b3ff9c60496862028534fcef458b642394d5c39fe00d82ecb918b96c1fabb3",
-      "cloudflare-tls": "4bb3e87c092fe1fbd128edad5cba8d76c62fed17877e936914f963aa1ae76dd4",
+      "paloalto-tls-handshake": "3c052849f988c320d3071742d8c6233634f816b8e44746d30e791af49410674c",
+      "paloalto-tls-certificate": "c5a14ff26c571d811b47fc25f8d1e441b66f29432490342ffc10071aac0ca8d8",
+      "cloudflare-tls": "563ff2cc44c4fb0410d0ed754dcc67ffb376033d5f8291c428b7411b044b6166",
       "microsoft-app-service-certificates": "0ba92c1ce96e676d2760bba43c913d73b0f0f46b1c580db14ce92f9985d8247d",
       "cloudflare-client-certificates": "d7ad409a66861e1100e0fdd5581921fb56b1fa8ffd7f455a085242f157f0122b",
       "rfc-9852": "79059256740e9453965a1c922e2f4b95c67063fa79e002997eb6da6b4617a34d",
@@ -368,7 +369,7 @@
     "units[0].steps[0].facts[3] (step \"clienthello\", fact \"Key share\")": "53333bf9d2317d9bbbeccd40227984fd32590d5b07c4d4b124810487b9397389",
     "units[0].steps[0].events[0] (event \"m1\")": "efffb9cde83bffd4f392a09e69335bf1a06d6e21545bef81d09a5440f3755be1",
     "units[0].steps[0].events[1] (event \"handshake-1\")": "27cea632f78295a83d927965dea367f3c901122d31707d612462bea3e9321d71",
-    "units[0].steps[1] (step \"serverhello\")": "415d03c5bdbd45185df49c5cbc20bb077823a6efada0dda5ae0fa91103d219ba",
+    "units[0].steps[1] (step \"serverhello\")": "9b5047e2efc2d55326abf66d1cd7deaadadb40bf8a9f1b8b57dfb8f7f1f0c926",
     "units[0].steps[1].facts[0] (step \"serverhello\", fact \"Version\")": "9831944105faf478816b233e44f236b45aece3d77a08a3538d3f75004d67df02",
     "units[0].steps[1].facts[1] (step \"serverhello\", fact \"Cipher suite\")": "25d3a98eecd8b933b74ad851d2e3eebfda94c76990c37e825d024206e9fe1477",
     "units[0].steps[1].facts[2] (step \"serverhello\", fact \"Key exchange\")": "836d30bb9a4933837f4e37d09392dde4c64b7882a023a8ddf915ab3327f7dfac",
@@ -474,331 +475,294 @@
 
 # Fact-check: what-is-tls
 
-119 of 120 items pass. One does not: the OSI badge.
-
 ## Claims
 
 ### units[0].osi — ⚠️
 
-Badge: spans several layers.
+Text: the badge says the topic spans layers.
 
-- Note: checked every source fetched for this lesson, and a few vendor pages found by search, for one that places TLS at a single layer. Two do.
-- Note: NIST SP 800-77r1, which this lesson cites, sorts security controls by layer in its section 2.1 (PDF page 21) and lists TLS as a transport layer control; section 8 (PDF page 103) calls TLS a transport layer protocol. NIST uses the four-layer IP model there, and says the lines between layers are not always clear.
-- Note: IBM's Informix documentation, "A high level view of TLS/SSL" (https://www.ibm.com/docs/en/informix-servers/14.10.0?topic=tls-high-level-view-tlsssl), places TLS at the presentation layer of the OSI model by name. The page is live.
-- Note: against that, Microsoft's TLS protocol page puts TLS between the application and transport layers, and RFC 9846 gives no OSI layer.
-
-What is wrong: a badge that spans layers passes only when no allowed source puts the topic at a single layer. NIST puts TLS at the transport layer and IBM at the presentation layer, so the badge is not confirmed by this rule.
+- Note: Not passed. The badge fails when two allowed publishers put the topic at the same single OSI layer, and two or more put TLS/SSL at layer 6, the presentation layer.
+- Note: IBM's Informix Servers 14.10 documentation (https://www.ibm.com/docs/en/informix-servers/14.10.0?topic=tls-high-level-view-tlsssl) places TLS/SSL in the presentation layer of the OSI model, and IBM's OSI explainer (https://www.ibm.com/think/topics/osi-model) lists SSL/TLS under layer 6 as well.
+- Note: CISA's DDoS Quick Guide of October 2020 (https://www.cisa.gov/sites/default/files/publications/DDoS%20Quick%20Guide.pdf), a table by OSI layer, handles SSL in its row for layer 6 and in no other row.
+- Note: Cohesity's NetBackup IT Analytics documentation (https://docs.cohesity.com/docs/netbackupitanalytics/11.8/140578616-171083185-0/v161341211-171083185) says TLS runs in the presentation layer, and a Red Hat blog post on the OSI model (https://www.redhat.com/en/blog/osi-model-bean-dip) puts SSL encryption at layer 6.
+- Note: Against a single layer: Check Point (https://www.checkpoint.com/cyber-hub/network-security/what-is-network-security/6-types-of-network-security-protocols/) says layer 5, JumpCloud says TLS works across several layers, and NIST SP 800-77r1 puts TLS at the transport layer of the four-layer TCP/IP model, which is not the OSI model. None of these undoes the agreement above.
+- Note: The sheet does not show which vendors the site allows, so I could not confirm that IBM and Cohesity are on that list. CISA is an allowed agency and a vendor's blog is an allowed community source, so the finding does not rest on IBM or Cohesity alone.
 
 ### units[0].steps[0].deep[0] (step "clienthello", Go deeper) — ✅
 
-Text: TLS 1.3 has five cipher suites, such as TLS_AES_128_GCM_SHA256 and
-TLS_CHACHA20_POLY1305_SHA256. The site’s name goes in the server_name extension (SNI), unencrypted,
-so one server can hold certificates for many sites. The supported groups list the key-exchange
-methods. A post-quantum hybrid is now widely used: X25519 with ML-KEM, named X25519MLKEM768.
+Text: TLS 1.3 has five cipher suites, such as TLS_AES_128_GCM_SHA256 and TLS_CHACHA20_POLY1305_SHA256. The site’s name goes in the server_name extension (SNI), unencrypted, so one server can hold certificates for many sites. The supported groups list the key-exchange methods. A post-quantum hybrid is now widely used: X25519 with ML-KEM, named X25519MLKEM768.
 
 - `rfc-9846` §B.4
-  > This specification defines the following cipher suites for use with TLS 1.3. …
-  > TLS_AES_128_GCM_SHA256 | {0x13,0x01} … TLS_AES_256_GCM_SHA384 | {0x13,0x02} …
-  > TLS_CHACHA20_POLY1305_SHA256 | {0x13,0x03} … TLS_AES_128_CCM_SHA256 | {0x13,0x04} …
-  > TLS_AES_128_CCM_8_SHA256 | {0x13,0x05}
+  > A cipher suite defines the pair of the AEAD algorithm and hash algorithm to be used with HKDF. … |
+  > TLS_AES_128_GCM_SHA256 | {0x13,0x01} | … | TLS_AES_256_GCM_SHA384 | {0x13,0x02} | … |
+  > TLS_CHACHA20_POLY1305_SHA256 | {0x13,0x03} | … | TLS_AES_128_CCM_SHA256 | {0x13,0x04} | … |
+  > TLS_AES_128_CCM_8_SHA256 | {0x13,0x05} |
 - `rfc-9849` §1
-  > The plaintext Server Name Indication (SNI) extension in ClientHello messages, which leaks
-  > the target domain for a given connection, is perhaps the most sensitive information left
-  > unencrypted in TLS 1.3.
+  > The plaintext Server Name Indication (SNI) extension in ClientHello messages, which leaks the target
+  > domain for a given connection, is perhaps the most sensitive information left unencrypted in TLS
+  > 1.3.
 - `nist-sp800-52r2` §E.3
-  > however, the client still sends the server name indication (SNI) extension (see Section
-  > 3.4.1.2) to the server in plain text.
+  > the client still sends the server name indication (SNI) extension (see Section 3.4.1.2) to the
+  > server in plain text
 - `rfc-6066` §3
-  > It may be desirable for clients to provide this information to facilitate secure connections
-  > to servers that host multiple 'virtual' servers at a single underlying network address. … A
-  > server that receives a client hello containing the "server_name" extension MAY use the
-  > information contained in the extension to guide its selection of an appropriate certificate
-  > to return to the client
+  > A server that receives a client hello containing the "server_name" extension MAY use the information
+  > contained in the extension to guide its selection of an appropriate certificate to return to the
+  > client
 - `rfc-9846` §4.5.1.2
   > The "server_name" [RFC6066] extension is used to guide certificate selection.
 - `rfc-9846` §4.3.7
-  > When sent by the client, the "supported_groups" extension indicates the named groups which
-  > the client supports for key exchange, ordered from most preferred to least preferred.
+  > the "supported_groups" extension indicates the named groups which the client supports for key
+  > exchange
 - `rfc-10024` §Abstract
   > This document defines three hybrid key agreement mechanisms for TLS 1.3 -- X25519MLKEM768,
   > SecP256r1MLKEM768, and SecP384r1MLKEM1024 -- that combine the post-quantum ML-KEM
   > (Module-Lattice-Based Key Encapsulation Mechanism) with an ECDHE (Ephemeral Elliptic Curve
   > Diffie-Hellman) exchange.
 - `rfc-10024` §2
-  > The first group uses X25519 [RFC7748], is widely deployed, and often serves as the most
-  > practical choice for a single PQ/T hybrid combiner [RFC9794] in TLS 1.3.
+  > The first group uses X25519 [RFC7748], is widely deployed, and often serves as the most practical
+  > choice for a single PQ/T hybrid combiner [RFC9794] in TLS 1.3.
 - `cloudflare-pqc-support` §Browsers
-  > Default in Chrome 131+ … Default in Edge 131+ … Default in Firefox 132+ (Desktop), 145+
-  > (Android) … Default in Safari 26+
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties; RFC 6066 defines the server_name extension; RFC 10024 defines the X25519MLKEM768 group for TLS 1.3.
-- Note: Leaves out that a newer extension (Encrypted Client Hello) can hide the name; the cited sections treat the readable name as the ordinary case.
-- Note: Other documents have registered a few further TLS 1.3 suites; the five are the ones the standard itself defines.
-- Note: current: `rfc-9846`, `rfc-9849`, `nist-sp800-52r2`, `rfc-6066`, `rfc-10024`, `cloudflare-pqc-support` were checked on 2026-12-25; details under Sources.
+  > Key agreement: ✅ Default in Chrome 131+ … Key agreement: ✅ Default in Edge 131+ … Key agreement: ✅
+  > Default in Firefox 132+ (Desktop), 145+ (Android) … Key agreement: ✅ Default in Safari 26+
+- Note: RFC 9846 defines the TLS 1.3 cipher suites and the supported groups; RFC 6066 defines the server_name extension; RFC 10024 defines the X25519MLKEM768 group. The table in RFC 9846 has exactly five suites.
+- Note: Says loosely: Encrypted Client Hello can hide the name (the same section of RFC 9849 describes it), and it is left out. A plain name is still the ordinary case. The name being unencrypted is not what lets one server hold many certificates; the name being sent at all is, and that is how the sentence reads.
+- Note: Wide use of the hybrid rests on two sources: RFC 10024 and the vendor list, where every major browser has it on by default.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].steps[1].deep[0] (step "serverhello", Go deeper) — ✅
 
-Text: This is elliptic-curve Diffie-Hellman, X25519, paired here with ML-KEM, a post-quantum method.
-Every connection uses fresh key shares, so someone who records the traffic and later steals the
-server’s private key still can’t decrypt it; that’s forward secrecy. From the shared secret, both
-sides derive separate keys for each direction (with HKDF). If the client guessed the wrong method,
-the server sends a HelloRetryRequest, costing a round trip.
+Text: This is elliptic-curve Diffie-Hellman, X25519, paired here with ML-KEM, a post-quantum method. Every connection uses fresh key shares, so someone who records the traffic and later steals the server’s private key still can’t decrypt it; that’s forward secrecy. From the shared secret, both sides derive separate keys for each direction (with HKDF). If the client guessed the wrong method, the server sends a HelloRetryRequest, costing a round trip.
 
 - `rfc-9846` §7.4.2
-  > The ECDH shared secret is the result of applying the ECDH scalar multiplication function to
-  > the secret key (into scalar input) and the peer's public key (into u-coordinate point
-  > input).
+  > The ECDH shared secret is the result of applying the ECDH scalar multiplication function to the
+  > secret key (into scalar input) and the peer's public key (into u-coordinate point input).
 - `rfc-10024` §Abstract
   > This document defines three hybrid key agreement mechanisms for TLS 1.3 -- X25519MLKEM768,
   > SecP256r1MLKEM768, and SecP384r1MLKEM1024 -- that combine the post-quantum ML-KEM
   > (Module-Lattice-Based Key Encapsulation Mechanism) with an ECDHE (Ephemeral Elliptic Curve
   > Diffie-Hellman) exchange.
 - `rfc-10024` §2
-  > The first group uses X25519 [RFC7748], is widely deployed, and often serves as the most
-  > practical choice for a single PQ/T hybrid combiner [RFC9794] in TLS 1.3.
+  > The first group uses X25519 [RFC7748], is widely deployed, and often serves as the most practical
+  > choice for a single PQ/T hybrid combiner [RFC9794] in TLS 1.3.
 - `cloudflare-pqc-support` §Browsers
-  > Default in Chrome 131+ … Default in Edge 131+ … Default in Firefox 132+ (Desktop), 145+
-  > (Android) … Default in Safari 26+
+  > Key agreement: ✅ Default in Chrome 131+ … Key agreement: ✅ Default in Edge 131+ … Key agreement: ✅
+  > Default in Firefox 132+ (Desktop), 145+ (Android) … Key agreement: ✅ Default in Safari 26+
 - `rfc-9846` §4.3.8
-  > Clients MAY send an empty client_shares list to request group selection from the server, at
-  > the cost of an additional round trip (see Section 4.2.4). … Clients and Servers MUST NOT
-  > reuse a key share for multiple connections.
+  > Selecting a group based on KeyShareEntry may result in the use of a less preferred group than the
+  > client and server mutually support, though saving the round trip of HelloRetryRequest. … Clients and
+  > Servers MUST NOT reuse a key share for multiple connections.
 - `rfc-9846` §F.1
-  > If the long-term keying material (in this case the signature keys in certificate-based
-  > authentication modes or the external/resumption PSK in PSK with asymmetric key exchange
-  > modes) is compromised after the handshake is complete, this does not compromise the security
-  > of the session key … If fresh asymmetric keys are used for each connection, then the output
-  > keys are forward secret.
+  > does not compromise the security of the session key … If fresh asymmetric keys are used for each
+  > connection, then the output keys are forward secret.
 - `rfc-9846` §7.3
-  > The traffic keying material is generated from an input traffic secret value using: …
-  > [sender] denotes the sending side.
+  > The traffic keying material is generated from an input traffic secret value using:
+  > [sender]_write_key = HKDF-Expand-Label(Secret, "key", "", key_length) … [sender] denotes the sending
+  > side.
 - `rfc-9846` §F.1.1
-  > Key derivation in TLS 1.3 uses HKDF as defined in [RFC5869] and its two components,
-  > HKDF-Extract and HKDF-Expand.
+  > Key derivation in TLS 1.3 uses HKDF as defined in [RFC5869] and its two components, HKDF-Extract and
+  > HKDF-Expand.
 - `rfc-5869` §Abstract
-  > This document specifies a simple Hashed Message Authentication Code (HMAC)-based key
-  > derivation function (HKDF), which can be used as a building block in various protocols and
-  > applications.
+  > This document specifies a simple Hashed Message Authentication Code (HMAC)-based key derivation
+  > function (HKDF), which can be used as a building block in various protocols and applications.
 - `rfc-9846` §4.2.1
-  > If the server selects an asymmetric key exchange group and the client did not offer a
-  > compatible "key_share" extension in the initial ClientHello, the server MUST respond with a
-  > HelloRetryRequest (Section 4.2.4) message.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties; RFC 10024 defines the X25519MLKEM768 group for TLS 1.3; RFC 5869 defines HKDF.
-- Note: Leaves out resumption with a pre-shared key alone, which has no key share. ML-KEM is a key encapsulation method, so the pairing is described loosely.
-- Note: current: `rfc-9846`, `rfc-10024`, `cloudflare-pqc-support`, `rfc-5869` were checked on 2026-12-25; details under Sources.
+  > If the server selects an asymmetric key exchange group and the client did not offer a compatible
+  > "key_share" extension in the initial ClientHello, the server MUST respond with a HelloRetryRequest
+  > (Section 4.2.4) message.
+- Note: RFC 9846 defines the key exchange, the key share rule, the per-direction keys and HelloRetryRequest; RFC 10024 defines the hybrid with ML-KEM; RFC 5869 defines HKDF.
+- Note: Leaves out resumption with a pre-shared key alone, which gives up forward secrecy and is the rarer case.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].steps[2].deep[0] (step "certificate-verification", Go deeper) — ✅
 
-Text: The server sends a chain: its own certificate and an intermediate CA’s. The root CA is already
-in the browser’s or system’s trust store. The browser also checks the certificate hasn’t been
-revoked, and certificates are recorded in public Certificate Transparency logs, where anyone can
-spot one issued by mistake. A self-signed certificate isn’t trusted, because nobody vouches for it.
+Text: The server sends a chain: its own certificate and an intermediate CA’s. The root CA is already in the browser’s or system’s trust store. The browser also checks the certificate hasn’t been revoked, and certificates are recorded in public Certificate Transparency logs, where anyone can spot one issued by mistake. A self-signed certificate isn’t trusted, because nobody vouches for it.
 
 - `rfc-9846` §4.5.1
   > The sender's certificate MUST come in the first CertificateEntry in the list. Each following
-  > certificate SHOULD directly certify the one immediately preceding it. Because certificate
-  > validation requires that trust anchors be distributed independently, a certificate that
-  > specifies a trust anchor MAY be omitted from the chain, provided that supported peers are
-  > known to possess any omitted certificates.
+  > certificate SHOULD directly certify the one immediately preceding it. Because certificate validation
+  > requires that trust anchors be distributed independently, a certificate that specifies a trust
+  > anchor MAY be omitted from the chain
 - `rfc-5280` §3.2
-  > comprising a certificate of the public key owner (the end entity) signed by one CA, and zero
-  > or more additional certificates of CAs signed by other CAs. Such chains, called
-  > certification paths, are required because a public key user is only initialized with a
-  > limited number of assured CA public keys.
+  > may be needed, comprising a certificate of the public key owner (the end entity) signed by one CA,
+  > and zero or more additional certificates of CAs signed by other CAs.
 - `rfc-5280` §6.1
-  > certificate 1 is issued by the trust anchor; … certificate n is the certificate to be
-  > validated (i.e., the target certificate)
+  > (b) certificate 1 is issued by the trust anchor; (c) certificate n is the certificate to be
+  > validated (i.e., the target certificate); and (d) for all x in {1, ..., n}, the certificate was
+  > valid at the time in question.
 - `rfc-5280` §6.1.3
-  > At the current time, the certificate is not revoked. This may be determined by obtaining the
-  > appropriate CRL (Section 6.3), by status information, or by out-of-band mechanisms.
+  > (2) The certificate validity period includes the current time. (3) At the current time, the
+  > certificate is not revoked.
 - `nist-sp800-52r2` §4.2.2
   > The client shall perform revocation checking of the server certificate.
 - `rfc-9162` §Abstract
-  > publicly logging the existence of Transport Layer Security (TLS) server certificates as they
-  > are issued or observed, in a manner that allows anyone to audit certification authority (CA)
-  > activity and notice the issuance of suspect certificates
+  > This document describes version 2.0 of the Certificate Transparency (CT) protocol for publicly
+  > logging the existence of Transport Layer Security (TLS) server certificates as they are issued or
+  > observed, in a manner that allows anyone to audit certification authority (CA) activity and notice
+  > the issuance of suspect certificates
 - `nist-sp800-52r2` §3.4.2.15
-  > This is done through the use of public logs of certificates, public log monitoring, and
-  > public certificate auditing. … Monitors watch certificate logs for suspicious certificates,
-  > such as those that were not authorized by the domain they claim to represent.
+  > Certificate logs are cryptographically assured records of certificates that are open to public
+  > scrutiny. … Monitors watch certificate logs for suspicious certificates, such as those that were not
+  > authorized by the domain they claim to represent.
 - `rfc-6797` §11.3
-  > that organization's root certification authority (CA) certificate is not typically embedded
-  > by default in browser and/or operating system CA certificate stores … then secure
-  > connections to that site will fail, per the HSTS design.
+  > that organization's root certification authority (CA) certificate is not typically embedded by
+  > default in browser and/or operating system CA certificate stores … then secure connections to that
+  > site will fail, per the HSTS design.
 - `microsoft-edge-secure` §Verify the connection icon in the address bar
-  > Outdated security configuration (not valid, expired, self-signed) … This website's
-  > certificate is invalid, or something is severely wrong with the security of the site.
+  > Outdated security configuration (not valid, expired, self-signed) This website's certificate is
+  > invalid, or something is severely wrong with the security of the site.
 - `google-chrome-secure` §Resolve security and connection issues
-  > The Chrome Root Program lists the root certificates trusted by Chrome to authenticate HTTPS
-  > sites. … Chrome will add custom root certificates from the certificates used by your
-  > computer's operating system.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties; RFC 5280 defines the Internet profile of X.509 certificates, the CA's part in it and how a chain is validated; RFC 9162 defines Certificate Transparency version 2.0 and obsoletes the first version.
-- Note: Leaves out chains with more than one intermediate, certificates that carry no revocation information (RFC 9608), and browsers that accept a certificate when its status can't be fetched.
-- Note: A self-signed certificate can be trusted when someone installs it by hand; the ordinary case is that it is refused.
-- Note: current: `rfc-9846`, `rfc-5280`, `nist-sp800-52r2`, `rfc-9162`, `rfc-6797`, `microsoft-edge-secure`, `google-chrome-secure` were checked on 2026-12-25; details under Sources.
+  > The Chrome Root Program lists the root certificates trusted by Chrome to authenticate HTTPS sites. …
+  > Chrome will add custom root certificates from the certificates used by your computer's operating
+  > system.
+- Note: RFC 9846 defines the Certificate message and its order; RFC 5280 defines path validation, with the dates and the revocation check; RFC 9162 defines Certificate Transparency 2.0, and NIST says the same of public logs independently.
+- Note: Says loosely: how thoroughly a browser looks up revocation varies, and RFC 9608 lets it skip the check for a certificate marked as having no revocation data. RFC 5280 and NIST both make the check part of the ordinary procedure.
+- Note: Self-signed certificates: the browser vendor lists them as invalid, and RFC 6797 says connections fail when the signer is in no trust store.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].steps[3].deep[0] (step "handshake-finished", Go deeper) — ✅
 
-Text: Finished carries an HMAC over a hash of the whole handshake. In TLS 1.3, the server’s
-EncryptedExtensions, Certificate, CertificateVerify and Finished all arrive in one flight right
-after the ServerHello; this walkthrough takes them one at a time to show each job. A resumed
-connection can even send data with its very first message (0-RTT), at the cost of replay protection.
+Text: Finished carries an HMAC over a hash of the whole handshake. In TLS 1.3, the server’s EncryptedExtensions, Certificate, CertificateVerify and Finished all arrive in one flight right after the ServerHello; this walkthrough takes them one at a time to show each job. A resumed connection can even send data with its very first message (0-RTT), at the cost of replay protection.
 
 - `rfc-9846` §4.5.3
-  > The verify_data value is computed as follows: … HMAC(finished_key, Transcript-Hash(Handshake
-  > Context, Certificate*, CertificateVerify*))
+  > verify_data = HMAC(finished_key, Transcript-Hash(Handshake Context, Certificate*,
+  > CertificateVerify*))
 - `rfc-9846` §4.1
-  > Many of the cryptographic computations in TLS make use of a transcript hash. This value is
-  > computed by hashing the concatenation of each included handshake message
+  > This value is computed by hashing the concatenation of each included handshake message
 - `rfc-9846` §4.4.1
-  > In all handshakes, the server MUST send the EncryptedExtensions message immediately after
-  > the ServerHello message.
+  > In all handshakes, the server MUST send the EncryptedExtensions message immediately after the
+  > ServerHello message.
 - `rfc-9846` §4.5
   > These three messages are always sent as the last messages in their handshake flight.
 - `rfc-9846` §2.3
-  > TLS 1.3 allows clients to send data on the first flight ("early data"). … There are no
-  > guarantees of non-replay between connections.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: Leaves out the optional CertificateRequest in the server's flight.
-- Note: current: `rfc-9846` was checked on 2026-12-25; details under Sources.
+  > When clients and servers share a PSK (either obtained externally or via a previous handshake), TLS
+  > 1.3 allows clients to send data on the first flight ("early data"). … There are no guarantees of
+  > non-replay between connections.
+- Note: RFC 9846 defines the Finished message, the transcript hash, the server flight and 0-RTT.
+- Note: Says loosely: the server's Finished covers the messages up to that point, and the client's covers those plus the server's Finished.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].steps[4].deep[0] (step "encrypted-application-data", Go deeper) — ✅
 
-Text: Each message travels in one or more TLS records of up to 16 KB, protected with AEAD (here
-AES-128-GCM), which encrypts and authenticates in one go. Every record has its own sequence number,
-so records can’t be replayed or reordered. Keys can be refreshed mid-connection with KeyUpdate. A
-watcher still sees each record’s size and timing.
+Text: Each message travels in one or more TLS records of up to 16 KB, protected with AEAD (here AES-128-GCM), which encrypts and authenticates in one go. Every record has its own sequence number, so records can’t be replayed or reordered. Keys can be refreshed mid-connection with KeyUpdate. A watcher still sees each record’s size and timing.
 
 - `rfc-9846` §5.1
-  > The record layer fragments information blocks into TLSPlaintext records carrying data in
-  > chunks of 2^14 bytes or less.
+  > The record layer fragments information blocks into TLSPlaintext records carrying data in chunks of
+  > 2^14 bytes or less.
 - `rfc-9846` §5.2
-  > AEAD functions provide a unified encryption and authentication operation which turns
-  > plaintext into authenticated ciphertext and back again.
+  > AEAD functions provide a unified encryption and authentication operation which turns plaintext into
+  > authenticated ciphertext and back again. … If the decryption fails, the receiver MUST terminate the
+  > connection with a "bad_record_mac" alert.
 - `rfc-9846` §5.3
-  > A 64-bit sequence number is maintained separately for reading and writing records. The
-  > appropriate sequence number is incremented by one after reading or writing each record.
+  > A 64-bit sequence number is maintained separately for reading and writing records. The appropriate
+  > sequence number is incremented by one after reading or writing each record.
 - `rfc-9846` §F.2
   > An attacker should not be able to cause the receiver to accept a record which it has already
   > accepted or cause the receiver to accept record N+1 without having first processed record N.
 - `rfc-9846` §4.7.3
   > The KeyUpdate handshake message is used to indicate that the sender is updating its sending
-  > cryptographic keys. This message can be sent by either peer after it has sent a Finished
-  > message.
+  > cryptographic keys. This message can be sent by either peer after it has sent a Finished message.
 - `rfc-9846` §F.3
-  > TLS is susceptible to a variety of traffic analysis attacks based on observing the length
-  > and timing of encrypted packets
+  > TLS is susceptible to a variety of traffic analysis attacks based on observing the length and timing
+  > of encrypted packets
 - `rfc-9846` §9.1
-  > A TLS-compliant application MUST implement the TLS_AES_128_GCM_SHA256 [GCM] cipher suite and
-  > SHOULD implement the TLS_AES_256_GCM_SHA384 [GCM] and TLS_CHACHA20_POLY1305_SHA256 [RFC8439]
-  > cipher suites
+  > A TLS-compliant application MUST implement the TLS_AES_128_GCM_SHA256 [GCM] cipher suite and SHOULD
+  > implement the TLS_AES_256_GCM_SHA384 [GCM] and TLS_CHACHA20_POLY1305_SHA256 [RFC8439] cipher suites
 - `rfc-5116` §5.1
-  > The AEAD_AES_128_GCM authenticated encryption algorithm works as specified in [GCM], using
-  > AES-128 as the block cipher
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties; RFC 5116 defines the AEAD interface and AEAD_AES_128_GCM.
-- Note: 16 KB is 2^14 bytes. Several short messages may share one record, and padding can blur a record's size.
-- Note: The replay protection is within one connection; the 0-RTT exception is taught in the step before.
-- Note: current: `rfc-9846`, `rfc-5116` were checked on 2026-12-25; details under Sources.
+  > The AEAD_AES_128_GCM authenticated encryption algorithm works as specified in [GCM], using AES-128
+  > as the block cipher
+- Note: RFC 9846 defines the record layer, sequence numbers and KeyUpdate; RFC 5116 defines AEAD_AES_128_GCM.
+- Note: Leaves out that short messages may share a record and that padding can blur sizes. 2^14 bytes is 16 KB.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].steps[5].deep[0] (step "close-notify", Go deeper) — ✅
 
-Text: TLS alerts carry a level and a description: close_notify ends a connection normally, and
-others report errors, such as bad_certificate, handshake_failure or decrypt_error. Cutting a
-connection without close_notify, to make a download look complete, is a truncation attack. SSL 2.0
-and 3.0, TLS 1.0 and TLS 1.1 are all retired; use 1.2 or 1.3.
+Text: TLS alerts carry a level and a description: close_notify ends a connection normally, and others report errors, such as bad_certificate, handshake_failure or decrypt_error. Cutting a connection without close_notify, to make a download look complete, is a truncation attack. SSL 2.0 and 3.0, TLS 1.0 and TLS 1.1 are all retired; use 1.2 or 1.3.
 
 - `rfc-9846` §6
-  > Alert messages convey a description of the alert and a legacy field that conveyed the
-  > severity level of the message in previous versions of TLS. … The "close_notify" alert is
-  > used to indicate orderly closure of one direction of the connection.
+  > Alert messages convey a description of the alert and a legacy field that conveyed the severity level
+  > of the message in previous versions of TLS. … struct { AlertLevel level; AlertDescription
+  > description; } Alert;
 - `rfc-9846` §6.1
-  > The client and the server must share knowledge that the connection is ending in order to
-  > avoid a truncation attack. … If a transport-level close is received prior to a
+  > The client and the server must share knowledge that the connection is ending in order to avoid a
+  > truncation attack. … close_notify: This alert notifies the recipient that the sender will not send
+  > any more messages on this connection. … If a transport-level close is received prior to a
   > "close_notify", the receiver cannot know that all the data that was sent has been received.
 - `rfc-9846` §6.2
-  > The following error alerts are defined: … handshake_failure: Receipt of a
-  > "handshake_failure" alert message indicates that the sender was unable to negotiate an
-  > acceptable set of security parameters … bad_certificate: A certificate was corrupt,
-  > contained signatures that did not verify correctly, etc. … decrypt_error: A handshake (not
-  > record layer) cryptographic operation failed
+  > handshake_failure: Receipt of a "handshake_failure" alert message indicates that the sender was
+  > unable to negotiate an acceptable set of security parameters given the options available.
+  > bad_certificate: A certificate was corrupt, contained signatures that did not verify correctly, etc.
+  > … decrypt_error: A handshake (not record layer) cryptographic operation failed
 - `rfc-6176` §2
-  > Sessions can be easily terminated. A man-in-the-middle can easily insert a TCP FIN to close
-  > the session, and the peer is unable to determine whether or not it was a legitimate end of
-  > the session.
+  > Sessions can be easily terminated. A man-in-the-middle can easily insert a TCP FIN to close the
+  > session, and the peer is unable to determine whether or not it was a legitimate end of the session.
 - `rfc-9846` §E.5
-  > The security of SSL 2.0 [SSL2], SSL 3.0 [RFC6101], TLS 1.0 [RFC2246], and TLS 1.1 [RFC4346]
-  > are considered insufficient for the reasons enumerated in [RFC6176], [RFC7568], and
-  > [RFC8996] and they MUST NOT be negotiated for any reason.
+  > The security of SSL 2.0 [SSL2], SSL 3.0 [RFC6101], TLS 1.0 [RFC2246], and TLS 1.1 [RFC4346] are
+  > considered insufficient for the reasons enumerated in [RFC6176], [RFC7568], and [RFC8996] and they
+  > MUST NOT be negotiated for any reason.
 - `rfc-8996` §Abstract
-  > This document formally deprecates Transport Layer Security (TLS) versions 1.0 (RFC 2246) and
-  > 1.1 (RFC 4346).
+  > This document formally deprecates Transport Layer Security (TLS) versions 1.0 (RFC 2246) and 1.1
+  > (RFC 4346).
 - `rfc-9325` §3.1.1
-  > Implementations MUST NOT negotiate SSL version 2. … Implementations MUST NOT negotiate SSL
-  > version 3. … Implementations MUST NOT negotiate TLS version 1.0 [RFC2246]. … Implementations
-  > MUST NOT negotiate TLS version 1.1 [RFC4346]. … Implementations MUST support TLS 1.2
-  > [RFC5246]. … Implementations SHOULD support TLS 1.3 [RFC8446]
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties; RFC 8996 is the document that deprecates TLS 1.0 and 1.1.
-- Note: The level is a legacy field in TLS 1.3 but is still carried. RFC 9852 now requires TLS 1.3 for new protocols; TLS 1.2 stays allowed for existing ones.
-- Note: current: `rfc-9846`, `rfc-6176`, `rfc-8996`, `rfc-9325` were checked on 2026-12-25; details under Sources.
+  > Implementations MUST NOT negotiate SSL version 2. … Implementations MUST NOT negotiate SSL version
+  > 3. … Implementations MUST NOT negotiate TLS version 1.0 [RFC2246]. … Implementations MUST NOT
+  > negotiate TLS version 1.1 [RFC4346]. … Implementations MUST support TLS 1.2 [RFC5246]. …
+  > Implementations SHOULD support TLS 1.3 [RFC8446]
+- Note: RFC 9846 defines the alert protocol and rules out the old versions; RFC 8996 is the document that retires TLS 1.0 and 1.1. RFC 9325 gives the second statement for all four, and for using 1.2 or 1.3.
+- Note: In TLS 1.3 the level field is still carried but can be ignored; the sentence leaves that out. RFC 9852, which updates RFC 9325, asks new protocols to require 1.3 and does not retire 1.2.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.lead[0] ("lead-1") — ✅
 
-Text: In one round trip, the browser and the server agree on secret keys although others can watch,
-the server proves who it is, and both check that the handshake wasn’t changed on the way.
+Text: In one round trip, the browser and the server agree on secret keys although others can watch, the server proves who it is, and both check that the handshake wasn’t changed on the way.
 
 - `rfc-9846` §2
-  > The handshake protocol allows peers to negotiate a protocol version, select cryptographic
-  > algorithms, authenticate each other (with client authentication being optional), and
-  > establish shared secret keying material. … Authenticate the server (and, optionally, the
-  > client) and provide key confirmation and handshake integrity.
+  > Authentication: Authenticate the server (and, optionally, the client) and provide key confirmation
+  > and handshake integrity. … Finished: A MAC (Message Authentication Code) over the entire handshake.
 - `rfc-9846` §F.1
-  > Secrecy of the session keys: The shared session keys should be known only to the
-  > communicating parties and not to the attacker
+  > The shared session keys should be known only to the communicating parties and not to the attacker
 - `rfc-9846` §2.3
-  > the 0-RTT data is just added to the 1-RTT handshake in the first flight.
+  > The rest of the handshake uses the same messages as for a 1-RTT handshake with PSK resumption.
 - `microsoft-sql-tls-1-3` §Differences between TLS 1.2 and TLS 1.3
-  > TLS 1.3 reduces the number of round trips from two to one during the handshake phase, making
-  > it faster and more secure than TLS 1.2.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: The browser's own Finished follows the round trip.
-- Note: current: `rfc-9846`, `microsoft-sql-tls-1-3` were checked on 2026-12-25; details under Sources.
+  > TLS 1.3 reduces the number of round trips from two to one during the handshake phase
+- Note: RFC 9846 defines the handshake. The Microsoft page states the single round trip independently.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.terms[0] ("term-clienthello") — ✅
 
 Text: ClientHello: The browser’s opening message: what it supports
 
 - `rfc-9846` §4.2.2
-  > When a client first connects to a server, it is REQUIRED to send the ClientHello as its
-  > first TLS message. … A list of the symmetric cipher options supported by the client
+  > When a client first connects to a server, it is REQUIRED to send the ClientHello as its first TLS
+  > message. … cipher_suites: A list of the symmetric cipher options supported by the client
 - `rfc-9846` §2
-  > the client sends the ClientHello (Section 4.2.2) message, which contains a random nonce
-  > (ClientHello.random); its offered protocol versions; a list of symmetric cipher/hash pairs
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: current: `rfc-9846` was checked on 2026-12-25; details under Sources.
+  > In the Key Exchange phase, the client sends the ClientHello (Section 4.2.2) message, which contains
+  > a random nonce (ClientHello.random); its offered protocol versions; a list of symmetric cipher/hash
+  > pairs; either a list of asymmetric key exchange shares
+- Note: RFC 9846 defines the ClientHello.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.terms[1] ("term-serverhello") — ✅
 
 Text: ServerHello: The server’s choice, with its key share
 
 - `rfc-9846` §2
-  > It then responds with its own ServerHello (Section 4.2.3), which indicates the negotiated
-  > connection parameters. … the ServerHello contains a "key_share" extension with the server's
-  > ephemeral asymmetric key exchange share
+  > It then responds with its own ServerHello (Section 4.2.3), which indicates the negotiated connection
+  > parameters. … If asymmetric key establishment is in use, then the ServerHello contains a "key_share"
+  > extension with the server's ephemeral asymmetric key exchange share
 - `rfc-9846` §4.2.3
-  > cipher_suite: The single cipher suite selected by the server from the
-  > ClientHello.cipher_suites list.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: current: `rfc-9846` was checked on 2026-12-25; details under Sources.
+  > cipher_suite: The single cipher suite selected by the server from the ClientHello.cipher_suites
+  > list.
+- Note: RFC 9846 defines the ServerHello.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.terms[2] ("term-suite") — ✅
 
 Text: Cipher suite: A set of encryption methods, such as TLS_AES_128_GCM_SHA256
 
 - `rfc-9846` §B.4
-  > A cipher suite defines the pair of the AEAD algorithm and hash algorithm to be used with
-  > HKDF. … TLS_AES_128_GCM_SHA256 | {0x13,0x01}
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: Said loosely: a TLS 1.3 suite is one encryption algorithm paired with one hash.
-- Note: current: `rfc-9846` was checked on 2026-12-25; details under Sources.
+  > A cipher suite defines the pair of the AEAD algorithm and hash algorithm to be used with HKDF. … |
+  > TLS_AES_128_GCM_SHA256 | {0x13,0x01} |
+- Note: RFC 9846 defines TLS 1.3 cipher suites. "Encryption methods" is a loose name for an encryption algorithm paired with a hash.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.terms[3] ("term-keyshare") — ✅
 
@@ -807,53 +771,50 @@ Text: Key share: The public half of a key, sent across
 - `rfc-9846` §4.3.8
   > The "key_share" extension contains the endpoint's cryptographic parameters.
 - `rfc-9846` §7.4.2
-  > The public key to put into the KeyShareEntry.key_exchange structure is the result of
-  > applying the ECDH scalar multiplication function to the secret key
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: current: `rfc-9846` was checked on 2026-12-25; details under Sources.
+  > The public key to put into the KeyShareEntry.key_exchange structure is the result of applying the
+  > ECDH scalar multiplication function to the secret key of appropriate length
+- Note: RFC 9846 defines the key_share extension. With the ML-KEM hybrid the server's share is not strictly a public key; the line keeps to the ordinary idea.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.terms[4] ("term-shared") — ✅
 
 Text: Shared secret: The same secret, made on both sides
 
 - `rfc-7748` §6.1
-  > Using their generated values and the received input, Alice computes X25519(a, K_B) and Bob
-  > computes X25519(b, K_A). … as a shared secret.
+  > Alice generates 32 random bytes in a[0] to a[31] and transmits K_A = X25519(a, 9) to Bob … Bob
+  > similarly generates 32 random bytes in b[0] to b[31], computes K_B = X25519(b, 9), and transmits it
+  > to Alice. … Both now share K = X25519(a, X25519(b, 9)) = X25519(b, X25519(a, 9)) as a shared secret.
 - `rfc-9846` §7.4.2
-  > The ECDH shared secret is the result of applying the ECDH scalar multiplication function to
-  > the secret key (into scalar input) and the peer's public key (into u-coordinate point
-  > input).
+  > The ECDH shared secret is the result of applying the ECDH scalar multiplication function to the
+  > secret key (into scalar input) and the peer's public key (into u-coordinate point input).
 - `rfc-9846` §F.1
   > The handshake needs to output the same set of session keys on both sides of the handshake
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: current: `rfc-7748`, `rfc-9846` were checked on 2026-12-25; details under Sources.
+- Note: RFC 9846 defines how TLS 1.3 computes the secret; RFC 7748 describes the same exchange.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.terms[5] ("term-cert") — ✅
 
-Text: Certificate: What proves a server’s identity: a name tied to a public key, signed by someone
-trusted
+Text: Certificate: What proves a server’s identity: a name tied to a public key, signed by someone trusted
 
 - `rfc-5280` §3.1
-  > This confidence is obtained through the use of public key certificates, which are data
-  > structures that bind public key values to subjects. The binding is asserted by having a
-  > trusted CA digitally sign each certificate.
-- Note: defining standard: RFC 5280 defines the Internet profile of X.509 certificates, the CA's part in it and how a chain is validated.
-- Note: The proof is completed by CertificateVerify, which the lesson teaches separately.
-- Note: current: `rfc-5280` was checked on 2026-12-25; details under Sources.
+  > This confidence is obtained through the use of public key certificates, which are data structures
+  > that bind public key values to subjects. The binding is asserted by having a trusted CA digitally
+  > sign each certificate.
+- Note: RFC 5280 defines the Internet profile of X.509 certificates.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.terms[6] ("term-ca") — ✅
 
 Text: Certificate authority (CA): The organisation that signs certificates
 
 - `rfc-5280` §3
-  > CAs are responsible for indicating the revocation status of the certificates that they
-  > issue. … The binding is asserted by having a trusted CA digitally sign each certificate.
+  > CA: certification authority; … CAs are responsible for indicating the revocation status of the
+  > certificates that they issue.
 - `rfc-9846` §C.2
-  > certificates should always be verified to ensure proper signing by a trusted certificate
-  > authority (CA).
-- Note: defining standard: RFC 5280 defines the Internet profile of X.509 certificates, the CA's part in it and how a chain is validated.
-- Note: The passage about signing stands in 3.1, inside the cited section 3.
-- Note: current: `rfc-5280`, `rfc-9846` were checked on 2026-12-25; details under Sources.
+  > certificates should always be verified to ensure proper signing by a trusted certificate authority
+  > (CA)
+- Note: RFC 5280 defines the CA as the part of the system that issues certificates; RFC 9846 states the signing and gives the name used here.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.terms[7] ("term-finished") — ✅
 
@@ -863,218 +824,214 @@ Text: Finished: Proof that nobody changed the handshake
   > It is essential for providing authentication of the handshake and of the computed keys.
 - `rfc-9846` §2
   > Finished: A MAC (Message Authentication Code) over the entire handshake.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: current: `rfc-9846` was checked on 2026-12-25; details under Sources.
+- Note: RFC 9846 defines the Finished message.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.terms[8] ("term-close") — ✅
 
 Text: close_notify: The encrypted alert saying a side has finished sending
 
 - `rfc-9846` §6.1
-  > This alert notifies the recipient that the sender will not send any more messages on this
-  > connection.
+  > close_notify: This alert notifies the recipient that the sender will not send any more messages on
+  > this connection.
 - `rfc-9846` §6
-  > TLS provides an Alert content type to indicate closure information and errors. Like other
-  > messages, alert messages are encrypted as specified by the current connection state.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: Sent in the clear only before any key exists, which is not the ordinary case.
-- Note: current: `rfc-9846` was checked on 2026-12-25; details under Sources.
+  > Like other messages, alert messages are encrypted as specified by the current connection state.
+- Note: RFC 9846 defines the close_notify alert. The alert is encrypted once the handshake keys exist, which is the ordinary case.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.pattern ("pattern") — ✅
 
-Text: ClientHello, ServerHello, Certificate, Finished, Application Data. Every full handshake starts
-this way; a resumed one skips the certificate. After Finished, the app’s data travels encrypted
-until close_notify.
+Text: ClientHello, ServerHello, Certificate, Finished, Application Data. Every full handshake starts this way; a resumed one skips the certificate. After Finished, the app’s data travels encrypted until close_notify.
 
 - `rfc-9846` §2
-  > Once the handshake is complete, the peers use the established keys to protect the
-  > application-layer traffic. … Figure 1 below shows the basic full TLS handshake:
+  > Specifically: Certificate: The certificate of the endpoint and any per-certificate extensions. …
+  > Upon receiving the server's messages, the client responds with its Authentication messages, namely
+  > Certificate and CertificateVerify (if requested), and Finished. At this point, the handshake is
+  > complete
 - `rfc-9846` §2.2
-  > As the server is authenticating via a PSK, it does not send a Certificate or a
-  > CertificateVerify message.
+  > As the server is authenticating via a PSK, it does not send a Certificate or a CertificateVerify
+  > message.
 - `rfc-9846` §4.7
-  > TLS also allows other messages to be sent after the main handshake. These messages use a
-  > handshake content type and are encrypted under the appropriate application traffic key.
+  > These messages use a handshake content type and are encrypted under the appropriate application
+  > traffic key.
 - `rfc-9846` §4.5.3
-  > Once a side has sent its Finished message and has received and validated the Finished
-  > message from its peer, it may begin to send and receive Application Data over the
-  > connection.
+  > Once a side has sent its Finished message and has received and validated the Finished message from
+  > its peer, it may begin to send and receive Application Data over the connection.
 - `rfc-9846` §6.1
-  > This alert notifies the recipient that the sender will not send any more messages on this
-  > connection.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: The list keeps the main messages and leaves out EncryptedExtensions, CertificateVerify and the retry detour, each of which the lesson teaches elsewhere; the listed messages still come in this order in every full handshake.
-- Note: current: `rfc-9846` was checked on 2026-12-25; details under Sources.
+  > close_notify: This alert notifies the recipient that the sender will not send any more messages on
+  > this connection.
+- Note: RFC 9846 defines the message flow. EncryptedExtensions and CertificateVerify are left out of the short list, and so is the rarer HelloRetryRequest.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.why[0] ("why-1") — ✅
 
-Text: TLS gives any app three things at once: privacy (nobody can read it), integrity (nobody can
-change it unnoticed) and authentication (you know who’s on the other end).
+Text: TLS gives any app three things at once: privacy (nobody can read it), integrity (nobody can change it unnoticed) and authentication (you know who’s on the other end).
 
 - `rfc-9846` §1
-  > The primary goal of TLS is to provide a secure channel between two communicating peers … The
-  > server side of the channel is always authenticated … Data sent over the channel after
-  > establishment is only visible to the endpoints. … Data sent over the channel after
-  > establishment cannot be modified by attackers without detection.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: Leaves out that the client is usually not authenticated by TLS.
-- Note: current: `rfc-9846` was checked on 2026-12-25; details under Sources.
+  > Authentication: The server side of the channel is always authenticated; the client side is
+  > optionally authenticated. … Confidentiality: Data sent over the channel after establishment is only
+  > visible to the endpoints. … Integrity: Data sent over the channel after establishment cannot be
+  > modified by attackers without detection. … TLS is application protocol independent; higher-level
+  > protocols can layer on top of TLS transparently.
+- Note: RFC 9846 defines the protocol and its three properties. In the ordinary case only the server is authenticated, which is the browser's view here.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.why[1] ("why-2") — ✅
 
 Text: HTTPS, secure email, VPNs and many other apps borrow it instead of inventing their own.
 
 - `rfc-9325` §1
-  > are used to protect data exchanged over a wide variety of application protocols, including
-  > HTTP [RFC9112] [RFC9113], IMAP [RFC9051], Post Office Protocol (POP) [STD53], SIP [RFC3261],
-  > SMTP [RFC5321]
+  > are used to protect data exchanged over a wide variety of application protocols, including HTTP
+  > [RFC9112] [RFC9113], IMAP [RFC9051], Post Office Protocol (POP) [STD53], SIP [RFC3261], SMTP
+  > [RFC5321]
 - `nist-sp800-77r1` §8.2
-  > Although these are still called SSL VPNs, they now use the TLS protocol rather than the
-  > older SSL protocol.
+  > The most common IPsec alternative is the SSL VPN. Although these are still called SSL VPNs, they now
+  > use the TLS protocol rather than the older SSL protocol.
 - `nist-sp800-52r2` §1
   > TLS is a layered protocol that runs on top of a reliable transport protocol—typically the
-  > Transmission Control Protocol (TCP). Application protocols, such as the Hypertext Transfer
-  > Protocol (HTTP) and the Internet Message Access Protocol (IMAP), can run above TLS.
+  > Transmission Control Protocol (TCP). Application protocols, such as the Hypertext Transfer Protocol
+  > (HTTP) and the Internet Message Access Protocol (IMAP), can run above TLS.
 - `rfc-9846` §1
   > TLS is application protocol independent; higher-level protocols can layer on top of TLS
   > transparently.
 - `microsoft-ms-sstp` §1.3 Overview
-  > This protocol provides an encrypted tunnel (an SSTP tunnel) by means of the SSL/TLS
-  > protocol. When a client establishes an SSTP-based VPN connection, it first establishes a TCP
-  > connection to the SSTP server over TCP port 443.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: Confirmed for VPNs by NIST and Microsoft, and for secure email by RFC 9325 and NIST.
-- Note: current: `rfc-9325`, `nist-sp800-77r1`, `nist-sp800-52r2`, `rfc-9846`, `microsoft-ms-sstp` were checked on 2026-12-25; details under Sources.
+  > This protocol provides an encrypted tunnel (an SSTP tunnel) by means of the SSL/TLS protocol. When a
+  > client establishes an SSTP-based VPN connection, it first establishes a TCP connection to the SSTP
+  > server over TCP port 443.
+- Note: HTTPS and email rest on RFC 9325 and NIST SP 800-52r2; VPNs on NIST SP 800-77r1 and the Microsoft protocol document.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.deep[0] ("deep-1", Learn's Go deeper) — ✅
 
 Text: SSL was Netscape’s original (SSL 2.0 in 1995, 3.0 in 1996).
 
 - `nist-sp800-52r2` §1.1
-  > The Secure Sockets Layer (SSL) protocol was designed by the Netscape Corporation to meet the
-  > security needs of client and server applications. Version 1 of SSL was never released. SSL
-  > 2.0 was released in 1995 but had well-known security vulnerabilities, which were addressed
-  > by the 1996 release of SSL 3.0.
+  > The Secure Sockets Layer (SSL) protocol was designed by the Netscape Corporation … SSL 2.0 was
+  > released in 1995 but had well-known security vulnerabilities, which were addressed by the 1996
+  > release of SSL 3.0.
 - `rfc-6176` §6.2
-  > Hickman, Kipp, "The SSL Protocol", Netscape Communications Corp., Feb 9, 1995.
+  > [SSL2] Hickman, Kipp, "The SSL Protocol", Netscape Communications Corp., Feb 9, 1995.
 - `rfc-7568` §1
-  > Since it was released in 1996, the SSLv3 protocol [RFC6101] has been subject to a long
-  > series of attacks
-- Note: 1995 and Netscape are stated by NIST and RFC 6176; 1996 by NIST and RFC 7568.
-- Note: current: `nist-sp800-52r2`, `rfc-6176`, `rfc-7568` were checked on 2026-12-25; details under Sources.
+  > Since it was released in 1996, the SSLv3 protocol [RFC6101] has been subject to a long series of
+  > attacks
+- Note: Netscape and 1995 are in both the NIST guide and RFC 6176's reference entry; 1996 is in the NIST guide and RFC 7568. History, so the age of these sources does not matter.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.deep[1] ("deep-2", Learn's Go deeper) — ✅
 
-Text: TLS 1.0 followed in 1999, 1.2 in 2008, and 1.3 in 2018, which cut the handshake to one round
-trip and removed old, weak options such as RSA key exchange, CBC ciphers, RC4 and SHA-1.
+Text: TLS 1.0 followed in 1999, 1.2 in 2008, and 1.3 in 2018, which cut the handshake to one round trip and removed old, weak options such as RSA key exchange, CBC ciphers, RC4 and SHA-1.
 
 - `rfc-8996` §Abstract
-  > TLS version 1.2 became the recommended version for IETF protocols in 2008 (subsequently
-  > being obsoleted by TLS version 1.3 in 2018)
+  > TLS version 1.2 became the recommended version for IETF protocols in 2008 (subsequently being
+  > obsoleted by TLS version 1.3 in 2018)
 - `rfc-9325` §3.1.1
-  > TLS 1.0 (published in 1999) does not support many modern, strong cipher suites. … the
+  > TLS 1.0 (published in 1999) does not support many modern, strong cipher suites. … with the
   > standardization of TLS 1.2 in 2008
 - `rfc-9846` §12.2
-  > RFC 2246, DOI 10.17487/RFC2246, January 1999, … RFC 5246, DOI 10.17487/RFC5246, August 2008,
-  > … RFC 8446, DOI 10.17487/RFC8446, August 2018,
+  > [RFC2246] Dierks, T. and C. Allen, "The TLS Protocol Version 1.0", RFC 2246, DOI 10.17487/RFC2246,
+  > January 1999 … [RFC5246] Dierks, T. and E. Rescorla, "The Transport Layer Security (TLS) Protocol
+  > Version 1.2", RFC 5246, DOI 10.17487/RFC5246, August 2008
 - `rfc-9325` §8.1
-  > RFC 5246, DOI 10.17487/RFC5246, August 2008, … RFC 8446, DOI 10.17487/RFC8446, August 2018,
+  > [RFC8446] Rescorla, E., "The Transport Layer Security (TLS) Protocol Version 1.3", RFC 8446, DOI
+  > 10.17487/RFC8446, August 2018
 - `microsoft-sql-tls-1-3` §Differences between TLS 1.2 and TLS 1.3
-  > TLS 1.3 reduces the number of round trips from two to one during the handshake phase …
-  > Here's a list of algorithms and ciphers removed in TLS 1.3: … RC4 stream cipher … RSA key
-  > exchange … SHA-1 hash function … CBC (block) mode ciphers
+  > TLS 1.3 reduces the number of round trips from two to one during the handshake phase … Here's a list
+  > of algorithms and ciphers removed in TLS 1.3: RC4 stream cipher RSA key exchange SHA-1 hash function
+  > CBC (block) mode ciphers
 - `paloalto-tls-handshake` §TLS Handshake FAQs
-  > A standard TLS 1.2 handshake takes approximately two round trips between the client and
-  > server, while TLS 1.3 reduces this to one.
+  > A standard TLS 1.2 handshake takes approximately two round trips between the client and server,
+  > while TLS 1.3 reduces this to one.
 - `nist-sp800-52r2` §1.1
-  > the removal of cipher suites that use RSA key transport or static Diffie-Hellman (DH) key
-  > exchanges, the CBC mode of operation, or SHA-1.
+  > the removal of cipher suites that use RSA key transport or static Diffie-Hellman (DH) key exchanges,
+  > the CBC mode of operation, or SHA-1
 - `rfc-9846` §1.3
-  > The list of supported symmetric encryption algorithms has been pruned of all algorithms that
-  > are considered legacy. … Static RSA and Diffie-Hellman cipher suites have been removed
+  > The list of supported symmetric encryption algorithms has been pruned of all algorithms that are
+  > considered legacy. Those that remain are all Authenticated Encryption with Associated Data (AEAD)
+  > algorithms. … Static RSA and Diffie-Hellman cipher suites have been removed
 - `rfc-9846` §E.5
-  > Implementations MUST NOT offer or negotiate RC4 cipher suites for any version of TLS for any
-  > reason.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: Leaves out TLS 1.1 (2006). SHA-1 survives only as a legacy marker for old certificate signatures.
-- Note: current: `rfc-8996`, `rfc-9325`, `rfc-9846`, `microsoft-sql-tls-1-3`, `paloalto-tls-handshake`, `nist-sp800-52r2` were checked on 2026-12-25; details under Sources.
+  > Implementations MUST NOT offer or negotiate RC4 cipher suites for any version of TLS for any reason.
+- Note: RFC 9846 defines TLS 1.3 and lists what it dropped. 1999, 2008 and 2018 each appear in two RFCs. RC4, CBC, RSA key exchange and SHA-1 are named by Microsoft, and all but RC4 by NIST; RFC 9846 covers RC4.
+- Note: Leaves out that SHA-1 code points survive for old certificates only.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.deep[2] ("deep-3", Learn's Go deeper) — ✅
 
 Text: “SSL certificate” is still a common name for a TLS certificate.
 
 - `paloalto-tls-certificate` §TLS vs SSL Certificates
-  > While the term "SSL certificate" is still widely used in marketing, the SSL (Secure Sockets
-  > Layer) protocol is technically obsolete. TLS (Transport Layer Security) is the modern, more
-  > secure successor.
+  > While the term "SSL certificate" is still widely used in marketing, the SSL (Secure Sockets Layer)
+  > protocol is technically obsolete. TLS (Transport Layer Security) is the modern, more secure
+  > successor.
 - `cloudflare-tls` §What is a TLS certificate?
-  > (the certificate is also known as an "SSL certificate" because of the naming confusion
-  > described above)
+  > the certificate is also known as an "SSL certificate" because of the naming confusion described
+  > above
 - `microsoft-app-service-certificates` §Add and manage TLS/SSL certificates in Azure App Service
   > The certificates are currently called Transport Layer Security (TLS) certificates. They were
   > previously known as Secure Sockets Layer (SSL) certificates.
-- Note: current: `paloalto-tls-certificate`, `cloudflare-tls`, `microsoft-app-service-certificates` were checked on 2026-12-25; details under Sources.
+- Note: Palo Alto Networks and Cloudflare each say the older name is still in use.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.deep[3] ("deep-4", Learn's Go deeper) — ✅
 
 Text: Mutual TLS (mTLS) asks the client for a certificate too.
 
 - `rfc-9846` §4.4.2
-  > A server which is authenticating with a certificate MAY optionally request a certificate
-  > from the client.
+  > A server which is authenticating with a certificate MAY optionally request a certificate from the
+  > client.
 - `cloudflare-client-certificates` §Client certificates (mTLS)
-  > Mutual TLS (mTLS) adds a second check: the server also verifies the client's identity using
-  > a client certificate.
+  > Mutual TLS (mTLS) adds a second check: the server also verifies the client's identity using a client
+  > certificate.
 - `paloalto-tls-handshake` §TLS Handshake FAQs
-  > In a two-way handshake, also known as Mutual TLS (mTLS), both the client and the server must
-  > present certificates.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: current: `rfc-9846`, `cloudflare-client-certificates`, `paloalto-tls-handshake` were checked on 2026-12-25; details under Sources.
+  > In a two-way handshake, also known as Mutual TLS (mTLS), both the client and the server must present
+  > certificates.
+- Note: RFC 9846 defines the CertificateRequest message; two vendors give the name mutual TLS.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[0] ("fact-current") — ✅
 
 Text: Current: TLS 1.3 (1.2 still common)
 
 - `rfc-9846` §Abstract
-  > This document specifies version 1.3 of the Transport Layer Security (TLS) protocol.
+  > This document specifies version 1.3 of the Transport Layer Security (TLS) protocol. TLS allows
+  > client/server applications to communicate over the Internet in a way that is designed to prevent
+  > eavesdropping, tampering, and message forgery.
 - `rfc-9852` §1
-  > TLS 1.3 [TLS13] is in widespread use and fixes most known deficiencies with TLS 1.2. … TLS
-  > 1.2 [TLS12] is in use and can be configured such that it provides good security properties.
+  > TLS 1.3 [TLS13] is in widespread use and fixes most known deficiencies with TLS 1.2. … TLS 1.2
+  > [TLS12] is in use and can be configured such that it provides good security properties.
 - `rfc-9325` §3.1.1
   > TLS 1.2 is implemented and deployed more widely than TLS 1.3 at this time
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: current: `rfc-9846`, `rfc-9852`, `rfc-9325` were checked on 2026-12-25; details under Sources.
+- Note: RFC 9846 is the current TLS 1.3 specification (July 2026). RFC 9852 and RFC 9325 both say 1.2 is still in use.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[1] ("fact-retired") — ✅
 
 Text: Retired: SSL 2.0, 3.0, TLS 1.0, 1.1
 
 - `rfc-9846` §E.5
-  > The security of SSL 2.0 [SSL2], SSL 3.0 [RFC6101], TLS 1.0 [RFC2246], and TLS 1.1 [RFC4346]
-  > are considered insufficient for the reasons enumerated in [RFC6176], [RFC7568], and
-  > [RFC8996] and they MUST NOT be negotiated for any reason.
+  > The security of SSL 2.0 [SSL2], SSL 3.0 [RFC6101], TLS 1.0 [RFC2246], and TLS 1.1 [RFC4346] are
+  > considered insufficient for the reasons enumerated in [RFC6176], [RFC7568], and [RFC8996] and they
+  > MUST NOT be negotiated for any reason.
 - `rfc-8996` §Abstract
-  > This document formally deprecates Transport Layer Security (TLS) versions 1.0 (RFC 2246) and
-  > 1.1 (RFC 4346).
+  > This document formally deprecates Transport Layer Security (TLS) versions 1.0 (RFC 2246) and 1.1
+  > (RFC 4346).
 - `rfc-9325` §3.1.1
-  > Implementations MUST NOT negotiate SSL version 2. … Implementations MUST NOT negotiate SSL
-  > version 3. … Implementations MUST NOT negotiate TLS version 1.0 [RFC2246]. … Implementations
-  > MUST NOT negotiate TLS version 1.1 [RFC4346]. … Implementations MUST support TLS 1.2
-  > [RFC5246]. … Implementations SHOULD support TLS 1.3 [RFC8446]
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties; RFC 8996 is the document that deprecates TLS 1.0 and 1.1.
-- Note: current: `rfc-9846`, `rfc-8996`, `rfc-9325` were checked on 2026-12-25; details under Sources.
+  > Implementations MUST NOT negotiate SSL version 2. … Implementations MUST NOT negotiate SSL version
+  > 3. … Implementations MUST NOT negotiate TLS version 1.0 [RFC2246]. … Implementations MUST NOT
+  > negotiate TLS version 1.1 [RFC4346].
+- Note: RFC 9846 bars all four versions; RFC 8996 is the document that retires TLS 1.0 and 1.1; RFC 9325 bars all four too.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[2] ("fact-gives") — ✅
 
 Text: Gives: privacy, integrity, authentication
 
 - `rfc-9846` §1
-  > The primary goal of TLS is to provide a secure channel between two communicating peers … The
-  > server side of the channel is always authenticated … Data sent over the channel after
-  > establishment is only visible to the endpoints. … Data sent over the channel after
-  > establishment cannot be modified by attackers without detection.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: current: `rfc-9846` was checked on 2026-12-25; details under Sources.
+  > Authentication: The server side of the channel is always authenticated; the client side is
+  > optionally authenticated. … Confidentiality: Data sent over the channel after establishment is only
+  > visible to the endpoints. … Integrity: Data sent over the channel after establishment cannot be
+  > modified by attackers without detection.
+- Note: RFC 9846 defines the protocol and its three properties. Privacy is the everyday word for confidentiality.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[3] ("fact-certs") — ✅
 
@@ -1083,174 +1040,158 @@ Text: Certificates: X.509, from a CA
 - `rfc-9846` §4.5.1.2
   > The certificate type MUST be X.509v3 [RFC5280], unless explicitly negotiated otherwise
 - `rfc-5280` §3.1
-  > This confidence is obtained through the use of public key certificates, which are data
-  > structures that bind public key values to subjects. The binding is asserted by having a
-  > trusted CA digitally sign each certificate.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties; RFC 5280 defines the Internet profile of X.509 certificates, the CA's part in it and how a chain is validated.
-- Note: current: `rfc-9846`, `rfc-5280` were checked on 2026-12-25; details under Sources.
+  > This confidence is obtained through the use of public key certificates, which are data structures
+  > that bind public key values to subjects. The binding is asserted by having a trusted CA digitally
+  > sign each certificate.
+- Note: RFC 9846 defines which certificate type TLS uses; RFC 5280 defines the certificate and the CA's signature.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[4] ("fact-defined") — ✅
 
 Text: Defined in: RFC 9846
 
 - `rfc-9846` §Abstract
-  > This document specifies version 1.3 of the Transport Layer Security (TLS) protocol. … This
-  > document obsoletes RFC 8446, which specified TLS 1.3.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: current: `rfc-9846` was checked on 2026-12-25; details under Sources.
+  > This document specifies version 1.3 of the Transport Layer Security (TLS) protocol. … This document
+  > obsoletes RFC 8446, which specified TLS 1.3.
+- Note: RFC 9846 defines TLS 1.3 and obsoletes RFC 8446.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[5] ("fact-handshake") — ✅
 
-Text: TLS 1.3 handshake: runs on the TCP connection: the ClientHello offers cipher suites (sets of
-encryption methods) and a key share; the server picks a suite and answers with ServerHello, its
-certificate, CertificateVerify and Finished; the client’s Finished ends it; it costs one round trip,
-and everything after the key exchange is encrypted
+Text: TLS 1.3 handshake: runs on the TCP connection: the ClientHello offers cipher suites (sets of encryption methods) and a key share; the server picks a suite and answers with ServerHello, its certificate, CertificateVerify and Finished; the client’s Finished ends it; it costs one round trip, and everything after the key exchange is encrypted
 
 - `rfc-9846` §Abstract
-  > This document specifies version 1.3 of the Transport Layer Security (TLS) protocol.
+  > This document specifies version 1.3 of the Transport Layer Security (TLS) protocol. TLS allows
+  > client/server applications to communicate over the Internet in a way that is designed to prevent
+  > eavesdropping, tampering, and message forgery.
 - `rfc-9846` §2
-  > Everything after this phase is encrypted. … Upon receiving the server's messages, the client
-  > responds with its Authentication messages, namely Certificate and CertificateVerify (if
-  > requested), and Finished. … At this point, the handshake is complete
+  > Everything after this phase is encrypted. … In the Key Exchange phase, the client sends the
+  > ClientHello (Section 4.2.2) message, which contains a random nonce (ClientHello.random); its offered
+  > protocol versions; a list of symmetric cipher/hash pairs; either a list of asymmetric key exchange
+  > shares … It then responds with its own ServerHello (Section 4.2.3), which indicates the negotiated
+  > connection parameters. … If asymmetric key establishment is in use, then the ServerHello contains a
+  > "key_share" extension with the server's ephemeral asymmetric key exchange share … CertificateVerify:
+  > A signature over the entire handshake using the private key corresponding to the public key in the
+  > Certificate message. … Upon receiving the server's messages, the client responds with its
+  > Authentication messages, namely Certificate and CertificateVerify (if requested), and Finished. At
+  > this point, the handshake is complete
 - `rfc-9846` §4.2.1
   > A list of cipher suites which indicates the AEAD algorithm/HKDF hash pairs which the client
-  > supports. … a "key_share" (Section 4.3.8) extension which contains key exchange shares for
-  > some or all of these groups. … the server will send the Certificate (Section 4.5.1) and
-  > CertificateVerify (Section 4.5.2) messages.
+  > supports.
 - `rfc-9846` §4.2.3
-  > cipher_suite: The single cipher suite selected by the server from the
-  > ClientHello.cipher_suites list.
+  > cipher_suite: The single cipher suite selected by the server from the ClientHello.cipher_suites
+  > list.
 - `rfc-9846` §2.3
-  > the 0-RTT data is just added to the 1-RTT handshake in the first flight.
+  > The rest of the handshake uses the same messages as for a 1-RTT handshake with PSK resumption.
 - `rfc-9112` §9.7
-  > It initiates a connection to the server on the appropriate port and sends the TLS
-  > ClientHello to begin the TLS handshake. When the TLS handshake has finished, the client may
-  > then initiate the first HTTP request. All HTTP data MUST be sent as TLS "application data"
+  > It initiates a connection to the server on the appropriate port and sends the TLS ClientHello to
+  > begin the TLS handshake.
 - `rfc-9001` §1
-  > Absent packet loss, most new connections can be established and secured within a single
-  > round trip
+  > Absent packet loss, most new connections can be established and secured within a single round trip
 - `nist-sp800-52r2` §1
   > TLS is a layered protocol that runs on top of a reliable transport protocol—typically the
-  > Transmission Control Protocol (TCP). Application protocols, such as the Hypertext Transfer
-  > Protocol (HTTP) and the Internet Message Access Protocol (IMAP), can run above TLS.
+  > Transmission Control Protocol (TCP). Application protocols, such as the Hypertext Transfer Protocol
+  > (HTTP) and the Internet Message Access Protocol (IMAP), can run above TLS.
 - `microsoft-tls-protocol` §Transport Layer Security protocol
   > TLS and SSL assume that a connection-oriented transport, typically TCP, is in use.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties; RFC 9112 defines HTTP/1.1, its request line and how it is carried over TLS.
-- Note: Leaves out EncryptedExtensions, and that QUIC carries the same handshake without TCP.
-- Note: current: `rfc-9846`, `rfc-9112`, `rfc-9001`, `nist-sp800-52r2`, `microsoft-tls-protocol` were checked on 2026-12-25; details under Sources.
+- Note: RFC 9846 defines the handshake; RFC 9112 defines how HTTP starts TLS on its connection. NIST and Microsoft both name TCP as the usual transport.
+- Note: Leaves out QUIC, EncryptedExtensions and the rarer retry.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[6] ("fact-runs-on") — ✅
 
-Text: Runs on: a TCP connection already opened by TCP’s three-way handshake; TLS sits between TCP
-and the app, and when it is done, TCP closes the connection (FIN)
+Text: Runs on: a TCP connection already opened by TCP’s three-way handshake; TLS sits between TCP and the app, and when it is done, TCP closes the connection (FIN)
 
 - `rfc-9846` §1
-  > the only requirement from the underlying transport is a reliable, in-order data stream. …
-  > higher-level protocols can layer on top of TLS transparently.
+  > the only requirement from the underlying transport is a reliable, in-order data stream
 - `nist-sp800-52r2` §1
   > TLS is a layered protocol that runs on top of a reliable transport protocol—typically the
-  > Transmission Control Protocol (TCP). Application protocols, such as the Hypertext Transfer
-  > Protocol (HTTP) and the Internet Message Access Protocol (IMAP), can run above TLS.
+  > Transmission Control Protocol (TCP). Application protocols, such as the Hypertext Transfer Protocol
+  > (HTTP) and the Internet Message Access Protocol (IMAP), can run above TLS.
 - `microsoft-tls-protocol` §Transport Layer Security protocol
-  > The TLS (and SSL) protocols are located between the application protocol layer and the
-  > TCP/IP layer
+  > The TLS (and SSL) protocols are located between the application protocol layer and the TCP/IP layer
 - `microsoft-tls-protocol` §Transport Layer Security protocol
   > TLS and SSL assume that a connection-oriented transport, typically TCP, is in use.
 - `rfc-9293` §3.5
   > The "three-way handshake" is the procedure used to establish a connection.
 - `rfc-9293` §3.1
-  > FIN: 1 bit … No more data from sender.
+  > FIN: 1 bit No more data from sender.
 - `rfc-9293` §3.6
-  > CLOSE is an operation meaning "I have no more data to send." … When the other TCP peer has
-  > both acknowledged the FIN and sent a FIN of its own, the first TCP peer can ACK this FIN.
+  > In this case, a FIN segment can be constructed and placed on the outgoing segment queue.
 - `rfc-9112` §9.7
-  > It initiates a connection to the server on the appropriate port and sends the TLS
-  > ClientHello to begin the TLS handshake. When the TLS handshake has finished, the client may
-  > then initiate the first HTTP request. All HTTP data MUST be sent as TLS "application data"
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties; RFC 9293 defines TCP, its three-way handshake and its FIN close; RFC 9112 defines HTTP/1.1, its request line and how it is carried over TLS.
-- Note: Leaves out QUIC and DTLS, which don't run over TCP.
-- Note: current: `rfc-9846`, `nist-sp800-52r2`, `microsoft-tls-protocol`, `rfc-9293`, `rfc-9112` were checked on 2026-12-25; details under Sources.
+  > It initiates a connection to the server on the appropriate port and sends the TLS ClientHello to
+  > begin the TLS handshake.
+- Note: RFC 9293 defines TCP's opening and closing; RFC 9846 defines what TLS needs from the transport; RFC 9112 defines the order for HTTP. The place between TCP and the app rests on NIST and Microsoft.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[7] ("fact-inside") — ✅
 
-Text: Here, encrypted: HTTPS: the browser’s HTTP, such as GET / and a 200 OK reply, sent as TLS
-application data on TCP port 443
+Text: Here, encrypted: HTTPS: the browser’s HTTP, such as GET / and a 200 OK reply, sent as TLS application data on TCP port 443
 
 - `rfc-9112` §9.7
-  > It initiates a connection to the server on the appropriate port and sends the TLS
-  > ClientHello to begin the TLS handshake. When the TLS handshake has finished, the client may
-  > then initiate the first HTTP request. All HTTP data MUST be sent as TLS "application data"
+  > All HTTP data MUST be sent as TLS "application data"
 - `rfc-9110` §4.2.2
-  > If the port subcomponent is empty or not given, TCP port 443 (the reserved port for HTTP
-  > over TLS) is the default.
+  > TCP port 443 (the reserved port for HTTP over TLS) is the default.
 - `rfc-9112` §3
-  > A request-line begins with a method token, followed by a single space (SP), the
-  > request-target, and another single space (SP), and ends with the protocol version. … If the
-  > target URI's path component is empty, the client MUST send "/" as the path within the
-  > origin-form of request-target.
+  > If the target URI's path component is empty, the client MUST send "/" as the path within the
+  > origin-form of request-target. … GET /where?q=now HTTP/1.1
 - `rfc-9110` §15.3.1
   > The 200 (OK) status code indicates that the request has succeeded.
 - `iana-ports` §Registry
-  > http protocol over TLS/SSL
-- Note: defining standard: RFC 9112 defines HTTP/1.1, its request line and how it is carried over TLS; RFC 9110 defines the https scheme with its default port, and the 200 status code; the IANA registry is where TCP port 443 is assigned to https; the entry's name is https, its protocol tcp and its number 443.
-- Note: current: `rfc-9112`, `rfc-9110`, `iana-ports` were checked on 2026-12-25; details under Sources.
+  > https tcp … http protocol over TLS/SSL 443
+- Note: RFC 9112 and RFC 9110 define HTTP over TLS, the request line and the 200 status; IANA's registry defines port 443.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[8] ("fact-used") — ✅
 
 Text: Used by: HTTPS, secure email, VPNs and many other apps
 
 - `rfc-9325` §1
-  > are used to protect data exchanged over a wide variety of application protocols, including
-  > HTTP [RFC9112] [RFC9113], IMAP [RFC9051], Post Office Protocol (POP) [STD53], SIP [RFC3261],
-  > SMTP [RFC5321]
+  > are used to protect data exchanged over a wide variety of application protocols, including HTTP
+  > [RFC9112] [RFC9113], IMAP [RFC9051], Post Office Protocol (POP) [STD53], SIP [RFC3261], SMTP
+  > [RFC5321]
 - `nist-sp800-52r2` §1
   > TLS is a layered protocol that runs on top of a reliable transport protocol—typically the
-  > Transmission Control Protocol (TCP). Application protocols, such as the Hypertext Transfer
-  > Protocol (HTTP) and the Internet Message Access Protocol (IMAP), can run above TLS.
+  > Transmission Control Protocol (TCP). Application protocols, such as the Hypertext Transfer Protocol
+  > (HTTP) and the Internet Message Access Protocol (IMAP), can run above TLS.
 - `rfc-9112` §9.7
-  > Conceptually, HTTP/TLS is simply sending HTTP messages over a connection secured via TLS
-  > [TLS13].
+  > Conceptually, HTTP/TLS is simply sending HTTP messages over a connection secured via TLS [TLS13].
 - `rfc-8314` §1
-  > TLS version 1.2 or greater be used for all traffic between MUAs and Mail Submission Servers,
-  > and also between MUAs and Mail Access Servers.
+  > TLS version 1.2 or greater be used for all traffic between MUAs and Mail Submission Servers, and
+  > also between MUAs and Mail Access Servers.
 - `nist-sp800-77r1` §8.2
-  > Although these are still called SSL VPNs, they now use the TLS protocol rather than the
-  > older SSL protocol.
+  > The most common IPsec alternative is the SSL VPN. Although these are still called SSL VPNs, they now
+  > use the TLS protocol rather than the older SSL protocol.
 - `microsoft-ms-sstp` §1.3 Overview
-  > This protocol provides an encrypted tunnel (an SSTP tunnel) by means of the SSL/TLS
-  > protocol. When a client establishes an SSTP-based VPN connection, it first establishes a TCP
-  > connection to the SSTP server over TCP port 443.
-- Note: defining standard: RFC 9112 defines HTTP/1.1, its request line and how it is carried over TLS; RFC 8314 defines how email submission and access use TLS.
-- Note: current: `rfc-9325`, `nist-sp800-52r2`, `rfc-9112`, `rfc-8314`, `nist-sp800-77r1`, `microsoft-ms-sstp` were checked on 2026-12-25; details under Sources.
+  > This protocol provides an encrypted tunnel (an SSTP tunnel) by means of the SSL/TLS protocol. When a
+  > client establishes an SSTP-based VPN connection, it first establishes a TCP connection to the SSTP
+  > server over TCP port 443.
+- Note: RFC 8314 defines the use of TLS for mail submission and access; RFC 9112 defines HTTP over TLS. VPNs rest on NIST and Microsoft.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[9] ("fact-sni") — ✅
 
-Text: Name (SNI): the ClientHello names the site in plain text, so one server can hold certificates
-for many sites
+Text: Name (SNI): the ClientHello names the site in plain text, so one server can hold certificates for many sites
 
 - `rfc-9849` §1
-  > The plaintext Server Name Indication (SNI) extension in ClientHello messages, which leaks
-  > the target domain for a given connection, is perhaps the most sensitive information left
-  > unencrypted in TLS 1.3.
+  > The plaintext Server Name Indication (SNI) extension in ClientHello messages, which leaks the target
+  > domain for a given connection, is perhaps the most sensitive information left unencrypted in TLS
+  > 1.3.
 - `nist-sp800-52r2` §E.3
-  > however, the client still sends the server name indication (SNI) extension (see Section
-  > 3.4.1.2) to the server in plain text.
+  > the client still sends the server name indication (SNI) extension (see Section 3.4.1.2) to the
+  > server in plain text
 - `rfc-6066` §3
-  > It may be desirable for clients to provide this information to facilitate secure connections
-  > to servers that host multiple 'virtual' servers at a single underlying network address. … A
-  > server that receives a client hello containing the "server_name" extension MAY use the
-  > information contained in the extension to guide its selection of an appropriate certificate
-  > to return to the client
+  > A server that receives a client hello containing the "server_name" extension MAY use the information
+  > contained in the extension to guide its selection of an appropriate certificate to return to the
+  > client
 - `rfc-9846` §4.5.1.2
   > The "server_name" [RFC6066] extension is used to guide certificate selection.
-- Note: defining standard: RFC 6066 defines the server_name extension; RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: Leaves out Encrypted Client Hello.
-- Note: current: `rfc-9849`, `nist-sp800-52r2`, `rfc-6066`, `rfc-9846` were checked on 2026-12-25; details under Sources.
+- Note: RFC 6066 defines the server_name extension; RFC 9846 defines its use in choosing a certificate. Encrypted Client Hello, the exception, is left out.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[10] ("fact-kx") — ✅
 
-Text: Key exchange: usually X25519, now widely paired with ML-KEM, a post-quantum method (together
-named X25519MLKEM768)
+Text: Key exchange: usually X25519, now widely paired with ML-KEM, a post-quantum method (together named X25519MLKEM768)
 
 - `rfc-10024` §Abstract
   > This document defines three hybrid key agreement mechanisms for TLS 1.3 -- X25519MLKEM768,
@@ -1258,512 +1199,479 @@ named X25519MLKEM768)
   > (Module-Lattice-Based Key Encapsulation Mechanism) with an ECDHE (Ephemeral Elliptic Curve
   > Diffie-Hellman) exchange.
 - `rfc-10024` §2
-  > The first group uses X25519 [RFC7748], is widely deployed, and often serves as the most
-  > practical choice for a single PQ/T hybrid combiner [RFC9794] in TLS 1.3.
+  > The first group uses X25519 [RFC7748], is widely deployed, and often serves as the most practical
+  > choice for a single PQ/T hybrid combiner [RFC9794] in TLS 1.3.
 - `cloudflare-pqc-support` §Browsers
-  > Default in Chrome 131+ … Default in Edge 131+ … Default in Firefox 132+ (Desktop), 145+
-  > (Android) … Default in Safari 26+
-- Note: defining standard: RFC 10024 defines the X25519MLKEM768 group for TLS 1.3.
-- Note: "Usually" rests on the wide deployment RFC 10024 reports and on the browser defaults Cloudflare lists.
-- Note: current: `rfc-10024`, `cloudflare-pqc-support` were checked on 2026-12-25; details under Sources.
+  > Key agreement: ✅ Default in Chrome 131+ … Key agreement: ✅ Default in Edge 131+ … Key agreement: ✅
+  > Default in Firefox 132+ (Desktop), 145+ (Android) … Key agreement: ✅ Default in Safari 26+
+- Note: RFC 10024 defines the hybrid group. That it is widely used is stated by RFC 10024 and shown by the vendor list of browser defaults. "Usually" leaves room for the NIST curves.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[11] ("fact-fs") — ✅
 
-Text: Forward secrecy: fresh key shares for every connection, so a private key stolen later can’t
-decrypt recorded traffic
+Text: Forward secrecy: fresh key shares for every connection, so a private key stolen later can’t decrypt recorded traffic
 
 - `rfc-9846` §4.3.8
   > Clients and Servers MUST NOT reuse a key share for multiple connections.
 - `rfc-9846` §F.1
-  > If the long-term keying material (in this case the signature keys in certificate-based
-  > authentication modes or the external/resumption PSK in PSK with asymmetric key exchange
-  > modes) is compromised after the handshake is complete, this does not compromise the security
-  > of the session key … If fresh asymmetric keys are used for each connection, then the output
-  > keys are forward secret.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: Leaves out resumption with a pre-shared key alone, and 0-RTT data.
-- Note: current: `rfc-9846` was checked on 2026-12-25; details under Sources.
+  > is compromised after the handshake is complete, this does not compromise the security of the session
+  > key … If fresh asymmetric keys are used for each connection, then the output keys are forward
+  > secret.
+- Note: RFC 9846 defines the key share rule and the forward secrecy property. It leaves out resumption with a pre-shared key alone, and that the fresh keys must be erased.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[12] ("fact-keys") — ✅
 
 Text: Keys: derived from the shared secret with HKDF, separate for each direction
 
 - `rfc-9846` §7.3
-  > [sender]_write_key = HKDF-Expand-Label(Secret, "key", "", key_length) … [sender] denotes the
-  > sending side.
+  > The traffic keying material is generated from an input traffic secret value using:
+  > [sender]_write_key = HKDF-Expand-Label(Secret, "key", "", key_length) … [sender] denotes the sending
+  > side.
 - `rfc-9846` §F.1.1
-  > Key derivation in TLS 1.3 uses HKDF as defined in [RFC5869] and its two components,
-  > HKDF-Extract and HKDF-Expand.
+  > Key derivation in TLS 1.3 uses HKDF as defined in [RFC5869] and its two components, HKDF-Extract and
+  > HKDF-Expand.
 - `rfc-5869` §Abstract
-  > This document specifies a simple Hashed Message Authentication Code (HMAC)-based key
-  > derivation function (HKDF), which can be used as a building block in various protocols and
-  > applications.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties; RFC 5869 defines HKDF.
-- Note: current: `rfc-9846`, `rfc-5869` were checked on 2026-12-25; details under Sources.
+  > This document specifies a simple Hashed Message Authentication Code (HMAC)-based key derivation
+  > function (HKDF), which can be used as a building block in various protocols and applications.
+- Note: RFC 9846 defines the traffic keys, one set for each sender; RFC 5869 defines HKDF.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[13] ("fact-checks") — ✅
 
-Text: Certificate checks: the name matches, the dates are valid, the signatures lead back to a CA
-the browser trusts, and it hasn’t been revoked
+Text: Certificate checks: the name matches, the dates are valid, the signatures lead back to a CA the browser trusts, and it hasn’t been revoked
 
 - `rfc-9525` §6.3
-  > the matching of the reference identifier against the presented identifier MUST be performed
-  > by comparing the set of domain name labels using a case-insensitive ASCII comparison
+  > Each label MUST match in order for the names to be considered a match
 - `rfc-5280` §6.1.3
-  > The certificate validity period includes the current time. … At the current time, the
+  > (2) The certificate validity period includes the current time. (3) At the current time, the
   > certificate is not revoked.
 - `rfc-5280` §6.1
-  > certificate 1 is issued by the trust anchor; … certificate n is the certificate to be
-  > validated (i.e., the target certificate)
+  > (b) certificate 1 is issued by the trust anchor; (c) certificate n is the certificate to be
+  > validated (i.e., the target certificate); and (d) for all x in {1, ..., n}, the certificate was
+  > valid at the time in question.
 - `rfc-9846` §C.2
-  > certificates should always be verified to ensure proper signing by a trusted certificate
-  > authority (CA).
+  > certificates should always be verified to ensure proper signing by a trusted certificate authority
+  > (CA)
 - `nist-sp800-52r2` §4.2.2
   > The client shall perform revocation checking of the server certificate.
-- Note: defining standard: RFC 9525 defines how a client matches the name in a TLS certificate; RFC 5280 defines the Internet profile of X.509 certificates, the CA's part in it and how a chain is validated.
-- Note: Leaves out wildcard names and certificates that carry no revocation information (RFC 9608).
-- Note: current: `rfc-9525`, `rfc-5280`, `rfc-9846`, `nist-sp800-52r2` were checked on 2026-12-25; details under Sources.
+- Note: RFC 9525 defines matching the name; RFC 5280 defines the dates, chain and revocation checks. How thoroughly each browser looks up revocation varies, and that is left out; NIST states the check independently.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[14] ("fact-chain") — ✅
 
-Text: Chain: the site’s certificate is signed by an intermediate, which is signed by a root
-certificate the browser or system already trusts
+Text: Chain: the site’s certificate is signed by an intermediate, which is signed by a root certificate the browser or system already trusts
 
 - `rfc-5280` §3.2
-  > comprising a certificate of the public key owner (the end entity) signed by one CA, and zero
-  > or more additional certificates of CAs signed by other CAs. Such chains, called
-  > certification paths, are required because a public key user is only initialized with a
-  > limited number of assured CA public keys.
+  > may be needed, comprising a certificate of the public key owner (the end entity) signed by one CA,
+  > and zero or more additional certificates of CAs signed by other CAs.
 - `rfc-5280` §6.1
-  > certificate 1 is issued by the trust anchor; … certificate n is the certificate to be
-  > validated (i.e., the target certificate)
+  > (b) certificate 1 is issued by the trust anchor; (c) certificate n is the certificate to be
+  > validated (i.e., the target certificate); and (d) for all x in {1, ..., n}, the certificate was
+  > valid at the time in question.
 - `google-chrome-secure` §Resolve security and connection issues
-  > The Chrome Root Program lists the root certificates trusted by Chrome to authenticate HTTPS
-  > sites. … Chrome will add custom root certificates from the certificates used by your
-  > computer's operating system.
+  > The Chrome Root Program lists the root certificates trusted by Chrome to authenticate HTTPS sites. …
+  > Chrome will add custom root certificates from the certificates used by your computer's operating
+  > system.
 - `rfc-9846` §4.5.1
   > The sender's certificate MUST come in the first CertificateEntry in the list. Each following
-  > certificate SHOULD directly certify the one immediately preceding it. Because certificate
-  > validation requires that trust anchors be distributed independently, a certificate that
-  > specifies a trust anchor MAY be omitted from the chain, provided that supported peers are
-  > known to possess any omitted certificates.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: Leaves out longer and shorter chains.
-- Note: current: `rfc-5280`, `google-chrome-secure`, `rfc-9846` were checked on 2026-12-25; details under Sources.
+  > certificate SHOULD directly certify the one immediately preceding it. Because certificate validation
+  > requires that trust anchors be distributed independently, a certificate that specifies a trust
+  > anchor MAY be omitted from the chain
+- Note: RFC 9846 defines the chain the server sends. A chain may have more than one intermediate or none; one is the ordinary case. The Chrome page shows the browser and system root stores.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[15] ("fact-certverify") — ✅
 
-Text: CertificateVerify: the server’s signature over the whole handshake with its certificate’s
-private key (such as ecdsa_secp256r1_sha256), proving the certificate is its own
+Text: CertificateVerify: the server’s signature over the whole handshake with its certificate’s private key (such as ecdsa_secp256r1_sha256), proving the certificate is its own
 
 - `rfc-9846` §4.5.2
   > This message is used to provide explicit proof that an endpoint possesses the private key
-  > corresponding to its certificate. The CertificateVerify message also provides integrity for
-  > the handshake up to this point.
+  > corresponding to its certificate. … The private signing key corresponding to the certificate sent in
+  > the previous message
 - `rfc-9846` §4.3.3
-  > /* ECDSA algorithms */ ecdsa_secp256r1_sha256(0x0403),
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: The signature covers the handshake up to and including the Certificate message.
-- Note: current: `rfc-9846` was checked on 2026-12-25; details under Sources.
+  > the "signature_algorithms" extension, which originally appeared in TLS 1.2, applies to signatures in
+  > CertificateVerify messages. … /* ECDSA algorithms */ ecdsa_secp256r1_sha256(0x0403)
+- Note: RFC 9846 defines CertificateVerify and the signature scheme named here. The signature covers the handshake up to that message.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[16] ("fact-rtt") — ✅
 
 Text: Round trips: one for a TLS 1.3 handshake; TLS 1.2 took two
 
 - `rfc-9846` §2.3
-  > the 0-RTT data is just added to the 1-RTT handshake in the first flight.
+  > The rest of the handshake uses the same messages as for a 1-RTT handshake with PSK resumption.
 - `microsoft-sql-tls-1-3` §Differences between TLS 1.2 and TLS 1.3
-  > TLS 1.3 reduces the number of round trips from two to one during the handshake phase, making
-  > it faster and more secure than TLS 1.2.
+  > TLS 1.3 reduces the number of round trips from two to one during the handshake phase
 - `paloalto-tls-handshake` §TLS Handshake FAQs
-  > A standard TLS 1.2 handshake takes approximately two round trips between the client and
-  > server, while TLS 1.3 reduces this to one.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: current: `rfc-9846`, `microsoft-sql-tls-1-3`, `paloalto-tls-handshake` were checked on 2026-12-25; details under Sources.
+  > A standard TLS 1.2 handshake takes approximately two round trips between the client and server,
+  > while TLS 1.3 reduces this to one.
+- Note: RFC 9846 defines the 1-RTT handshake; Microsoft and Palo Alto Networks each state two for TLS 1.2 and one for 1.3.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[17] ("fact-records") — ✅
 
-Text: Records: each up to 16 KB, encrypted and checked with AEAD (AES-128-GCM, AES-256-GCM or
-ChaCha20-Poly1305) and numbered, so none can be replayed or reordered; one altered on the way ends
-the connection
+Text: Records: each up to 16 KB, encrypted and checked with AEAD (AES-128-GCM, AES-256-GCM or ChaCha20-Poly1305) and numbered, so none can be replayed or reordered; one altered on the way ends the connection
 
 - `rfc-9846` §5.1
-  > The record layer fragments information blocks into TLSPlaintext records carrying data in
-  > chunks of 2^14 bytes or less.
+  > The record layer fragments information blocks into TLSPlaintext records carrying data in chunks of
+  > 2^14 bytes or less.
 - `rfc-9846` §5.2
-  > AEAD functions provide a unified encryption and authentication operation which turns
-  > plaintext into authenticated ciphertext and back again. … If the decryption fails, the
-  > receiver MUST terminate the connection with a "bad_record_mac" alert.
+  > AEAD functions provide a unified encryption and authentication operation which turns plaintext into
+  > authenticated ciphertext and back again. … If the decryption fails, the receiver MUST terminate the
+  > connection with a "bad_record_mac" alert.
 - `rfc-9846` §5.3
-  > A 64-bit sequence number is maintained separately for reading and writing records. The
-  > appropriate sequence number is incremented by one after reading or writing each record.
+  > A 64-bit sequence number is maintained separately for reading and writing records. The appropriate
+  > sequence number is incremented by one after reading or writing each record.
 - `rfc-9846` §9.1
-  > A TLS-compliant application MUST implement the TLS_AES_128_GCM_SHA256 [GCM] cipher suite and
-  > SHOULD implement the TLS_AES_256_GCM_SHA384 [GCM] and TLS_CHACHA20_POLY1305_SHA256 [RFC8439]
-  > cipher suites
+  > A TLS-compliant application MUST implement the TLS_AES_128_GCM_SHA256 [GCM] cipher suite and SHOULD
+  > implement the TLS_AES_256_GCM_SHA384 [GCM] and TLS_CHACHA20_POLY1305_SHA256 [RFC8439] cipher suites
 - `rfc-9846` §F.2
   > An attacker should not be able to cause the receiver to accept a record which it has already
   > accepted or cause the receiver to accept record N+1 without having first processed record N.
 - `rfc-5116` §5.1
-  > The AEAD_AES_128_GCM authenticated encryption algorithm works as specified in [GCM], using
-  > AES-128 as the block cipher
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties; RFC 5116 defines the AEAD interface and AEAD_AES_128_GCM.
-- Note: The replay protection is within one connection, as the cited section on the record layer gives it. The 0-RTT exception is the next fact in the lesson, so a reader is told of it.
-- Note: Leaves out the two CCM suites.
-- Note: current: `rfc-9846`, `rfc-5116` were checked on 2026-12-25; details under Sources.
+  > The AEAD_AES_128_GCM authenticated encryption algorithm works as specified in [GCM], using AES-128
+  > as the block cipher
+- Note: RFC 9846 defines the record layer; RFC 5116 defines AEAD_AES_128_GCM. The two rarer CCM suites are left out.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[18] ("fact-0rtt") — ✅
 
 Text: 0-RTT: a resumed connection may send data in its first message, but that data can be replayed
 
 - `rfc-9846` §2.3
-  > TLS 1.3 allows clients to send data on the first flight ("early data"). … There are no
-  > guarantees of non-replay between connections.
+  > When clients and servers share a PSK (either obtained externally or via a previous handshake), TLS
+  > 1.3 allows clients to send data on the first flight ("early data"). … There are no guarantees of
+  > non-replay between connections.
 - `rfc-9846` §2.2
-  > PSKs can also be established in a previous connection and then used to establish a new
-  > connection ("session resumption" or "resuming" with a PSK).
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: current: `rfc-9846` was checked on 2026-12-25; details under Sources.
+  > PSKs can also be established in a previous connection and then used to establish a new connection
+  > ("session resumption" or "resuming" with a PSK).
+- Note: RFC 9846 defines 0-RTT and resumption.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[19] ("fact-trunc") — ✅
 
-Text: close_notify: each side says it has finished sending, so a cut-off connection can’t pass for a
-complete one (a truncation attack); other alerts report errors
+Text: close_notify: each side says it has finished sending, so a cut-off connection can’t pass for a complete one (a truncation attack); other alerts report errors
 
 - `rfc-9846` §6.1
-  > The client and the server must share knowledge that the connection is ending in order to
-  > avoid a truncation attack. … Each party MUST send a "close_notify" alert before closing its
-  > write side of the connection
+  > The client and the server must share knowledge that the connection is ending in order to avoid a
+  > truncation attack. … If a transport-level close is received prior to a "close_notify", the receiver
+  > cannot know that all the data that was sent has been received. Each party MUST send a "close_notify"
+  > alert before closing its write side of the connection
 - `rfc-9846` §6
   > Alerts are divided into two classes: closure alerts and error alerts.
 - `rfc-6176` §2
-  > Sessions can be easily terminated. A man-in-the-middle can easily insert a TCP FIN to close
-  > the session, and the peer is unable to determine whether or not it was a legitimate end of
-  > the session.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: Leaves out user_canceled, a second closure alert.
-- Note: current: `rfc-9846`, `rfc-6176` were checked on 2026-12-25; details under Sources.
+  > Sessions can be easily terminated. A man-in-the-middle can easily insert a TCP FIN to close the
+  > session, and the peer is unable to determine whether or not it was a legitimate end of the session.
+- Note: RFC 9846 defines the alerts and names the truncation attack; RFC 6176 describes the same attack on SSL 2.0.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[20] ("fact-stands") — ✅
 
 Text: Stands for: Transport Layer Security; SSL (Secure Sockets Layer) is its old name
 
 - `rfc-9846` §Abstract
-  > This document specifies version 1.3 of the Transport Layer Security (TLS) protocol.
+  > This document specifies version 1.3 of the Transport Layer Security (TLS) protocol. TLS allows
+  > client/server applications to communicate over the Internet in a way that is designed to prevent
+  > eavesdropping, tampering, and message forgery.
 - `nist-sp800-77r1` §8.2
-  > Although these are still called SSL VPNs, they now use the TLS protocol rather than the
-  > older SSL protocol.
+  > The most common IPsec alternative is the SSL VPN. Although these are still called SSL VPNs, they now
+  > use the TLS protocol rather than the older SSL protocol.
 - `microsoft-app-service-certificates` §Add and manage TLS/SSL certificates in Azure App Service
   > The certificates are currently called Transport Layer Security (TLS) certificates. They were
   > previously known as Secure Sockets Layer (SSL) certificates.
 - `paloalto-tls-certificate` §TLS vs SSL Certificates
-  > While the term "SSL certificate" is still widely used in marketing, the SSL (Secure Sockets
-  > Layer) protocol is technically obsolete. TLS (Transport Layer Security) is the modern, more
-  > secure successor.
+  > While the term "SSL certificate" is still widely used in marketing, the SSL (Secure Sockets Layer)
+  > protocol is technically obsolete. TLS (Transport Layer Security) is the modern, more secure
+  > successor.
 - `nist-sp800-52r2` §1.1
-  > The Secure Sockets Layer (SSL) protocol was designed by the Netscape Corporation … While TLS
-  > 1.0 is based on SSL 3.0, and the differences between them are not dramatic
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: Leaves out that SSL 3.0 and TLS 1.0 are different versions that don't interoperate; as a name, SSL is the older one.
-- Note: current: `rfc-9846`, `nist-sp800-77r1`, `microsoft-app-service-certificates`, `paloalto-tls-certificate`, `nist-sp800-52r2` were checked on 2026-12-25; details under Sources.
+  > The Secure Sockets Layer (SSL) protocol was designed by the Netscape Corporation … While TLS 1.0 is
+  > based on SSL 3.0, and the differences between them are not dramatic, they are significant enough
+  > that TLS 1.0 and SSL 3.0 do not interoperate.
+- Note: RFC 9846 gives the full name of TLS. "Old name" is loose for a predecessor protocol, and the vendor pages use it the same way; NIST gives the full name of SSL.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[21] ("fact-purpose") — ✅
 
-Text: Purpose: a secure channel between two ends: encrypted, unchanged on the way, with the server’s
-identity checked
+Text: Purpose: a secure channel between two ends: encrypted, unchanged on the way, with the server’s identity checked
 
 - `rfc-9846` §1
-  > The primary goal of TLS is to provide a secure channel between two communicating peers … The
-  > server side of the channel is always authenticated … Data sent over the channel after
-  > establishment is only visible to the endpoints. … Data sent over the channel after
-  > establishment cannot be modified by attackers without detection.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: current: `rfc-9846` was checked on 2026-12-25; details under Sources.
+  > The primary goal of TLS is to provide a secure channel between two communicating peers …
+  > Authentication: The server side of the channel is always authenticated; the client side is
+  > optionally authenticated. … Confidentiality: Data sent over the channel after establishment is only
+  > visible to the endpoints. … Integrity: Data sent over the channel after establishment cannot be
+  > modified by attackers without detection.
+- Note: RFC 9846 defines the protocol and states its goal.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[22] ("fact-hello") — ✅
 
-Text: ClientHello carries: the TLS versions the browser speaks, its cipher suites, a random number,
-and a key share made fresh for this connection, for the method it guesses the server will pick; a
-wrong guess costs a HelloRetryRequest and another round trip
+Text: ClientHello carries: the TLS versions the browser speaks, its cipher suites, a random number, and a key share made fresh for this connection, for the method it guesses the server will pick; a wrong guess costs a HelloRetryRequest and another round trip
 
 - `rfc-9846` §2
-  > the client sends the ClientHello (Section 4.2.2) message, which contains a random nonce
-  > (ClientHello.random); its offered protocol versions; a list of symmetric cipher/hash pairs;
-  > either a list of asymmetric key exchange shares
+  > In the Key Exchange phase, the client sends the ClientHello (Section 4.2.2) message, which contains
+  > a random nonce (ClientHello.random); its offered protocol versions; a list of symmetric cipher/hash
+  > pairs; either a list of asymmetric key exchange shares
 - `rfc-9846` §4.3.8
-  > at the cost of an additional round trip (see Section 4.2.4). … Clients and Servers MUST NOT
-  > reuse a key share for multiple connections.
+  > Selecting a group based on KeyShareEntry may result in the use of a less preferred group than the
+  > client and server mutually support, though saving the round trip of HelloRetryRequest. … Clients and
+  > Servers MUST NOT reuse a key share for multiple connections.
 - `rfc-9846` §4.2.1
-  > If the server selects an asymmetric key exchange group and the client did not offer a
-  > compatible "key_share" extension in the initial ClientHello, the server MUST respond with a
-  > HelloRetryRequest (Section 4.2.4) message.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: current: `rfc-9846` was checked on 2026-12-25; details under Sources.
+  > If the server selects an asymmetric key exchange group and the client did not offer a compatible
+  > "key_share" extension in the initial ClientHello, the server MUST respond with a HelloRetryRequest
+  > (Section 4.2.4) message.
+- Note: RFC 9846 defines the ClientHello, the key share and HelloRetryRequest. A browser may send more than one share; one guess is the ordinary idea.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[23] ("fact-secret") — ✅
 
-Text: Shared secret: each side sends the public half of a new key and keeps the other half;
-combining its secret half with the other’s public half gives both the same secret, which never
-crosses the network, and nobody watching can work it out
+Text: Shared secret: each side sends the public half of a new key and keeps the other half; combining its secret half with the other’s public half gives both the same secret, which never crosses the network, and nobody watching can work it out
 
 - `rfc-7748` §6.1
-  > Alice generates 32 random bytes in a[0] to a[31] and transmits K_A = X25519(a, 9) to Bob …
-  > Bob similarly generates 32 random bytes in b[0] to b[31], computes K_B = X25519(b, 9), and
-  > transmits it to Alice. … Alice computes X25519(a, K_B) and Bob computes X25519(b, K_A). … as
-  > a shared secret.
+  > Alice generates 32 random bytes in a[0] to a[31] and transmits K_A = X25519(a, 9) to Bob … Bob
+  > similarly generates 32 random bytes in b[0] to b[31], computes K_B = X25519(b, 9), and transmits it
+  > to Alice. … Both now share K = X25519(a, X25519(b, 9)) = X25519(b, X25519(a, 9)) as a shared secret.
 - `rfc-9846` §7.4.2
-  > The ECDH shared secret is the result of applying the ECDH scalar multiplication function to
-  > the secret key (into scalar input) and the peer's public key (into u-coordinate point
-  > input).
+  > The public key to put into the KeyShareEntry.key_exchange structure is the result of applying the
+  > ECDH scalar multiplication function to the secret key of appropriate length … The ECDH shared secret
+  > is the result of applying the ECDH scalar multiplication function to the secret key (into scalar
+  > input) and the peer's public key (into u-coordinate point input).
 - `rfc-9846` §4.3.8
   > Clients and Servers MUST NOT reuse a key share for multiple connections.
 - `rfc-9846` §F.1
-  > Secrecy of the session keys: The shared session keys should be known only to the
-  > communicating parties and not to the attacker
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: Exact for the X25519 part; in the ML-KEM part the server returns a ciphertext made with the client's public key.
-- Note: current: `rfc-7748`, `rfc-9846` were checked on 2026-12-25; details under Sources.
+  > The shared session keys should be known only to the communicating parties and not to the attacker
+- Note: RFC 9846 defines the exchange in TLS 1.3; RFC 7748 describes it step by step, with only the public values sent.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[24] ("fact-why-cert") — ✅
 
-Text: Why a certificate: the key exchange alone doesn’t show who is on the other end: without a
-checked certificate, an impostor in the middle could do the same key exchange
+Text: Why a certificate: the key exchange alone doesn’t show who is on the other end: without a checked certificate, an impostor in the middle could do the same key exchange
 
 - `rfc-9846` §C.5
-  > Using a public key contained in a certificate but without validation of the certificate
-  > chain or any of its contents. … Either technique used alone is vulnerable to
-  > man-in-the-middle attacks and therefore unsafe for general use.
+  > Using a public key contained in a certificate but without validation of the certificate chain or any
+  > of its contents. Either technique used alone is vulnerable to man-in-the-middle attacks and
+  > therefore unsafe for general use.
 - `microsoft-app-service-certificates` §Frequently asked questions
   > X25519MLKEM768 combines classical and post-quantum key exchange to establish TLS keys. The
   > certificate authenticates your app through a separate part of the TLS handshake.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: current: `rfc-9846`, `microsoft-app-service-certificates` were checked on 2026-12-25; details under Sources.
+- Note: RFC 9846 is the document that defines TLS server authentication and what is lost without it. The Microsoft page says the certificate does its work apart from the key exchange.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[25] ("fact-sent") — ✅
 
-Text: Certificate message: the server sends its own certificate first, then the one that signed it
-(here the intermediate’s); the root, which the browser already holds, can be left out
+Text: Certificate message: the server sends its own certificate first, then the one that signed it (here the intermediate’s); the root, which the browser already holds, can be left out
 
 - `rfc-9846` §4.5.1
   > The sender's certificate MUST come in the first CertificateEntry in the list. Each following
-  > certificate SHOULD directly certify the one immediately preceding it. … a certificate that
-  > specifies a trust anchor MAY be omitted from the chain
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: current: `rfc-9846` was checked on 2026-12-25; details under Sources.
+  > certificate SHOULD directly certify the one immediately preceding it. Because certificate validation
+  > requires that trust anchors be distributed independently, a certificate that specifies a trust
+  > anchor MAY be omitted from the chain
+- Note: RFC 9846 defines the Certificate message and its order.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].learn.facts[26] ("fact-finished") — ✅
 
-Text: Finished: a code (an HMAC) over every handshake message so far, made with a key from the
-handshake; each side checks the other’s, and if it doesn’t match, the connection ends
+Text: Finished: a code (an HMAC) over every handshake message so far, made with a key from the handshake; each side checks the other’s, and if it doesn’t match, the connection ends
 
 - `rfc-9846` §2
-  > A failure of the handshake or other protocol error triggers the termination of the
-  > connection … Finished: A MAC (Message Authentication Code) over the entire handshake.
+  > Finished: A MAC (Message Authentication Code) over the entire handshake.
 - `rfc-9846` §4.5
-  > Finished: A MAC over the value Transcript-Hash(Handshake Context, Certificate,
-  > CertificateVerify) using a MAC key derived from the Base Key.
+  > Finished: A MAC over the value Transcript-Hash(Handshake Context, Certificate, CertificateVerify)
+  > using a MAC key derived from the Base Key.
 - `rfc-9846` §4.5.3
-  > Recipients of Finished messages MUST verify that the contents are correct and if incorrect
-  > MUST terminate the connection with a "decrypt_error" alert. … HMAC [RFC2104] uses the Hash
-  > algorithm for the handshake.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: current: `rfc-9846` was checked on 2026-12-25; details under Sources.
+  > Recipients of Finished messages MUST verify that the contents are correct and if incorrect MUST
+  > terminate the connection with a "decrypt_error" alert. … verify_data = HMAC(finished_key,
+  > Transcript-Hash(Handshake Context, Certificate*, CertificateVerify*))
+- Note: RFC 9846 defines the Finished message, its key and what happens when it does not match.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].practice[0].options[0] (question "same-secret") — ✅
 
-Text: The server sends it, protected by a password. (not the answer) Feedback: Not quite. The key
-itself never crosses the network.
+Text: The server sends it, protected by a password. Feedback: Not quite. The key itself never crosses the network. (not the answer)
 
 - `rfc-9846` §F.1
-  > Secrecy of the session keys: The shared session keys should be known only to the
-  > communicating parties and not to the attacker
+  > The shared session keys should be known only to the communicating parties and not to the attacker
 - `rfc-7748` §6.1
-  > Alice generates 32 random bytes in a[0] to a[31] and transmits K_A = X25519(a, 9) to Bob …
-  > Bob similarly generates 32 random bytes in b[0] to b[31], computes K_B = X25519(b, 9), and
-  > transmits it to Alice.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: current: `rfc-9846`, `rfc-7748` were checked on 2026-12-25; details under Sources.
+  > Alice generates 32 random bytes in a[0] to a[31] and transmits K_A = X25519(a, 9) to Bob … Bob
+  > similarly generates 32 random bytes in b[0] to b[31], computes K_B = X25519(b, 9), and transmits it
+  > to Alice. … Both now share K = X25519(a, X25519(b, 9)) = X25519(b, X25519(a, 9)) as a shared secret.
+- Note: The option is wrong and the feedback is right for that. RFC 9846 defines the exchange; RFC 7748 shows that only public values are sent.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].practice[0].options[1] (question "same-secret") — ✅
 
-Text: Each sends a public half, and combining the halves gives both the same secret. (the answer)
-Feedback: Right. That’s the key exchange, and nobody watching can work the secret out.
+Text: Each sends a public half, and combining the halves gives both the same secret. Feedback: Right. That’s the key exchange, and nobody watching can work the secret out. (the answer)
 
 - `rfc-7748` §6.1
-  > Alice generates 32 random bytes in a[0] to a[31] and transmits K_A = X25519(a, 9) to Bob …
-  > Bob similarly generates 32 random bytes in b[0] to b[31], computes K_B = X25519(b, 9), and
-  > transmits it to Alice. … as a shared secret.
+  > Alice generates 32 random bytes in a[0] to a[31] and transmits K_A = X25519(a, 9) to Bob … Bob
+  > similarly generates 32 random bytes in b[0] to b[31], computes K_B = X25519(b, 9), and transmits it
+  > to Alice. … Both now share K = X25519(a, X25519(b, 9)) = X25519(b, X25519(a, 9)) as a shared secret.
 - `rfc-9846` §F.1
-  > Secrecy of the session keys: The shared session keys should be known only to the
-  > communicating parties and not to the attacker
+  > The shared session keys should be known only to the communicating parties and not to the attacker
 - `rfc-9846` §2
   > The combination of the ClientHello and the ServerHello determines the shared keys.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: current: `rfc-7748`, `rfc-9846` were checked on 2026-12-25; details under Sources.
+- Note: The option is the answer and the feedback is right for that. RFC 9846 defines the exchange.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].practice[0].options[2] (question "same-secret") — ✅
 
-Text: It’s inside the certificate. (not the answer) Feedback: Not quite. The certificate proves who
-the server is. The key comes from the key exchange.
+Text: It’s inside the certificate. Feedback: Not quite. The certificate proves who the server is. The key comes from the key exchange. (not the answer)
 
 - `microsoft-app-service-certificates` §Frequently asked questions
   > X25519MLKEM768 combines classical and post-quantum key exchange to establish TLS keys. The
   > certificate authenticates your app through a separate part of the TLS handshake.
 - `rfc-9846` §2
-  > The combination of the ClientHello and the ServerHello determines the shared keys.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: current: `microsoft-app-service-certificates`, `rfc-9846` were checked on 2026-12-25; details under Sources.
+  > The combination of the ClientHello and the ServerHello determines the shared keys. …
+  > CertificateVerify: A signature over the entire handshake using the private key corresponding to the
+  > public key in the Certificate message.
+- Note: The option is wrong and the feedback is right for that. RFC 9846 defines which messages make the keys and which prove identity.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].practice[1].options[0] (question "certificate-proves") — ✅
 
-Text: That the key really belongs to techconcepts.app. (the answer) Feedback: Yes. A trusted CA
-vouches for the name and the key.
+Text: That the key really belongs to techconcepts.app. Feedback: Yes. A trusted CA vouches for the name and the key. (the answer)
 
 - `rfc-5280` §3.1
-  > This confidence is obtained through the use of public key certificates, which are data
-  > structures that bind public key values to subjects. The binding is asserted by having a
-  > trusted CA digitally sign each certificate.
-- Note: defining standard: RFC 5280 defines the Internet profile of X.509 certificates, the CA's part in it and how a chain is validated.
-- Note: current: `rfc-5280` was checked on 2026-12-25; details under Sources.
+  > This confidence is obtained through the use of public key certificates, which are data structures
+  > that bind public key values to subjects. The binding is asserted by having a trusted CA digitally
+  > sign each certificate.
+- Note: The option is the answer and the feedback is right for that. RFC 5280 defines the certificate.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].practice[1].options[1] (question "certificate-proves") — ✅
 
-Text: That the site has no viruses. (not the answer) Feedback: Not quite. A certificate says nothing
-about what’s on the site, only who it is.
+Text: That the site has no viruses. Feedback: Not quite. A certificate says nothing about what’s on the site, only who it is. (not the answer)
 
 - `rfc-5280` §3.1
-  > This confidence is obtained through the use of public key certificates, which are data
-  > structures that bind public key values to subjects. The binding is asserted by having a
-  > trusted CA digitally sign each certificate.
+  > This confidence is obtained through the use of public key certificates, which are data structures
+  > that bind public key values to subjects. The binding is asserted by having a trusted CA digitally
+  > sign each certificate.
 - `microsoft-edge-secure` §Verify the connection icon in the address bar
-  > However, even websites with valid certificates may have a poor reputation, so always check
-  > the URL in the address bar to be sure you’re on the intended site before you enter any
-  > information.
-- Note: defining standard: RFC 5280 defines the Internet profile of X.509 certificates, the CA's part in it and how a chain is validated.
-- Note: current: `rfc-5280`, `microsoft-edge-secure` were checked on 2026-12-25; details under Sources.
+  > However, even websites with valid certificates may have a poor reputation, so always check the URL
+  > in the address bar to be sure you’re on the intended site before you enter any information.
+- Note: The option is wrong and the feedback is right for that. RFC 5280 defines what a certificate binds, which is a key to a subject; the Edge page says a valid certificate does not make a site reputable.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
 ### units[0].practice[1].options[2] (question "certificate-proves") — ✅
 
-Text: That the connection is encrypted. (not the answer) Feedback: Not quite. The keys from the key
-exchange do the encrypting. The certificate proves identity.
+Text: That the connection is encrypted. Feedback: Not quite. The keys from the key exchange do the encrypting. The certificate proves identity. (not the answer)
 
 - `rfc-9846` §1
-  > The primary goal of TLS is to provide a secure channel between two communicating peers … The
-  > server side of the channel is always authenticated … Data sent over the channel after
-  > establishment is only visible to the endpoints. … Data sent over the channel after
-  > establishment cannot be modified by attackers without detection.
+  > A handshake protocol (Section 4) that authenticates the communicating parties, negotiates
+  > cryptographic algorithms and parameters, and establishes shared keying material. … A record protocol
+  > (Section 5) that uses the parameters established by the handshake protocol to protect traffic
+  > between the communicating peers.
 - `microsoft-app-service-certificates` §Frequently asked questions
   > X25519MLKEM768 combines classical and post-quantum key exchange to establish TLS keys. The
   > certificate authenticates your app through a separate part of the TLS handshake.
-- Note: defining standard: RFC 9846 is the current definition of TLS 1.3: its messages, fields, alerts, record layer, key schedule and stated security properties.
-- Note: Confirmed by the standard, which separates authentication from confidentiality, and by Microsoft's answer on the same point.
-- Note: current: `rfc-9846`, `microsoft-app-service-certificates` were checked on 2026-12-25; details under Sources.
+- Note: The option is wrong and the feedback is right for that. RFC 9846 defines the two parts: the handshake makes the keys and the record protocol uses them.
+- Note: Every source above was found current on 2026-12-25 (see Sources).
 
-## Traced, example, analogy and unbacked items
+## Traced, example and analogy parts, and unbacked items
 
-- ✅ title (unbacked)
-- ✅ units[0].name (unbacked)
-- ✅ backing (the lesson's subtitle and summary) (traced)
-- ✅ units[0].backing (the unit's full name and purpose) (traced)
-- ✅ units[0].scene.backing (the scene) (traced)
-- ✅ units[0].overview.hookBacking (the Overview hook) (traced)
-- ✅ units[0].overview.backing (the Overview description) (traced)
-- ✅ units[0].overview.facts[0] (Overview fact "Used by") (traced)
-- ✅ units[0].overview.facts[1] (Overview fact "Current version") (traced)
-- ✅ units[0].overview.facts[2] (Overview fact "SSL") (traced)
-- ✅ units[0].overview.facts[3] (Overview fact "Proves identity with") (traced)
-- ✅ units[0].overview.facts[4] (Overview fact "Sits") (traced)
-- ✅ units[0].overview.facts[5] (Overview fact "This example") (traced)
-- ✅ units[0].steps[0] (step "clienthello") (traced)
-- ✅ units[0].steps[0].facts[0] (step "clienthello", fact "Versions") (traced)
-- ✅ units[0].steps[0].facts[1] (step "clienthello", fact "Cipher suites") (traced)
-- ✅ units[0].steps[0].facts[2] (step "clienthello", fact "Name (SNI)") (traced)
-- ✅ units[0].steps[0].facts[3] (step "clienthello", fact "Key share") (traced)
-- ✅ units[0].steps[0].events[0] (event "m1") (traced)
-- ✅ units[0].steps[0].events[1] (event "handshake-1") (traced)
-- ✅ units[0].steps[1] (step "serverhello") (traced)
-- ✅ units[0].steps[1].facts[0] (step "serverhello", fact "Version") (traced)
-- ✅ units[0].steps[1].facts[1] (step "serverhello", fact "Cipher suite") (traced)
-- ✅ units[0].steps[1].facts[2] (step "serverhello", fact "Key exchange") (traced)
-- ✅ units[0].steps[1].facts[3] (step "serverhello", fact "Forward secrecy") (traced)
-- ✅ units[0].steps[1].events[0] (event "m2") (traced)
-- ✅ units[0].steps[1].events[1] (event "handshake-2") (traced)
-- ✅ units[0].steps[1].events[2] (event "handshake-3") (traced)
-- ✅ units[0].steps[1].events[3] (event "handshake-4") (traced)
-- ✅ units[0].steps[2] (step "certificate-verification") (traced)
-- ✅ units[0].steps[2].facts[0] (step "certificate-verification", fact "Certificate for") (traced)
-- ✅ units[0].steps[2].facts[1] (step "certificate-verification", fact "Signed by") (traced)
-- ✅ units[0].steps[2].facts[2] (step "certificate-verification", fact "Checks") (traced)
-- ✅ units[0].steps[2].facts[3] (step "certificate-verification", fact "Proof of the key") (traced)
-- ✅ units[0].steps[2].events[0] (event "m3") (traced)
-- ✅ units[0].steps[2].events[1] (event "handshake-5") (traced)
-- ✅ units[0].steps[2].events[2] (event "handshake-6") (traced)
-- ✅ units[0].steps[2].events[3] (event "m4") (traced)
-- ✅ units[0].steps[2].events[4] (event "handshake-7") (traced)
-- ✅ units[0].steps[3] (step "handshake-finished") (traced)
-- ✅ units[0].steps[3].facts[0] (step "handshake-finished", fact "Server sends") (traced)
-- ✅ units[0].steps[3].facts[1] (step "handshake-finished", fact "Browser sends") (traced)
-- ✅ units[0].steps[3].facts[2] (step "handshake-finished", fact "Proves") (traced)
-- ✅ units[0].steps[3].facts[3] (step "handshake-finished", fact "Round trips") (traced)
-- ✅ units[0].steps[3].events[0] (event "m5") (traced)
-- ✅ units[0].steps[3].events[1] (event "m6") (traced)
-- ✅ units[0].steps[3].events[2] (event "handshake-8") (traced)
-- ✅ units[0].steps[4] (step "encrypted-application-data") (traced)
-- ✅ units[0].steps[4].facts[0] (step "encrypted-application-data", fact "Record type") (traced)
-- ✅ units[0].steps[4].facts[1] (step "encrypted-application-data", fact "Cipher") (traced)
-- ✅ units[0].steps[4].facts[2] (step "encrypted-application-data", fact "Each record") (traced)
-- ✅ units[0].steps[4].facts[3] (step "encrypted-application-data", fact "Changed on the way?") (traced)
-- ✅ units[0].steps[4].events[0] (event "m7") (traced)
-- ✅ units[0].steps[4].events[1] (event "m8") (traced)
-- ✅ units[0].steps[5] (step "close-notify") (traced)
-- ✅ units[0].steps[5].facts[0] (step "close-notify", fact "Alert") (traced)
-- ✅ units[0].steps[5].facts[1] (step "close-notify", fact "Sent") (traced)
-- ✅ units[0].steps[5].facts[2] (step "close-notify", fact "Stops") (traced)
-- ✅ units[0].steps[5].facts[3] (step "close-notify", fact "Then") (traced)
-- ✅ units[0].steps[5].events[0] (event "m9") (traced)
-- ✅ units[0].steps[5].events[1] (event "m10") (traced)
-- ✅ units[0].practice[0].prompt (question "same-secret") (unbacked)
-- ✅ units[0].practice[1].prompt (question "certificate-proves") (unbacked)
+Each traced item was read against the Learn parts its Traces line names. The times, ports, sizes and addresses in the event log are made-up values: 192.168.1.100 is a private address and 198.51.100.7 is a documentation address. The three cipher suites offered in the ClientHello log match the three encryption methods Learn lists.
 
-Two of these pass as simplifications. The ServerHello step says nobody can work the secret out because it never crosses the network; the Learn part gives the two as separate facts, and the fuller reason is that each side's secret half stays at home, which the sentence before it says. The certificate step's event and row say the certificate is signed by a CA the browser trusts; the trust comes through the intermediate, as the step's own fact says.
+- `title`: ✅
+- `units[0].name`: ✅
+- `backing (the lesson's subtitle and summary)`: ✅
+- `units[0].backing (the unit's full name and purpose)`: ✅
+- `units[0].scene.backing (the scene)`: ✅
+- `units[0].overview.hookBacking (the Overview hook)`: ✅
+- `units[0].overview.backing (the Overview description)`: ✅
+- `units[0].overview.facts[0] (Overview fact "Used by")`: ✅
+- `units[0].overview.facts[1] (Overview fact "Current version")`: ✅
+- `units[0].overview.facts[2] (Overview fact "SSL")`: ✅
+- `units[0].overview.facts[3] (Overview fact "Proves identity with")`: ✅
+- `units[0].overview.facts[4] (Overview fact "Sits")`: ✅
+- `units[0].overview.facts[5] (Overview fact "This example")`: ✅
+- `units[0].steps[0] (step "clienthello")`: ✅
+- `units[0].steps[0].facts[0] (step "clienthello", fact "Versions")`: ✅
+- `units[0].steps[0].facts[1] (step "clienthello", fact "Cipher suites")`: ✅
+- `units[0].steps[0].facts[2] (step "clienthello", fact "Name (SNI)")`: ✅
+- `units[0].steps[0].facts[3] (step "clienthello", fact "Key share")`: ✅
+- `units[0].steps[0].events[0] (event "m1")`: ✅
+- `units[0].steps[0].events[1] (event "handshake-1")`: ✅
+- `units[0].steps[1] (step "serverhello")`: ✅
+- `units[0].steps[1].facts[0] (step "serverhello", fact "Version")`: ✅
+- `units[0].steps[1].facts[1] (step "serverhello", fact "Cipher suite")`: ✅
+- `units[0].steps[1].facts[2] (step "serverhello", fact "Key exchange")`: ✅
+- `units[0].steps[1].facts[3] (step "serverhello", fact "Forward secrecy")`: ✅
+- `units[0].steps[1].events[0] (event "m2")`: ✅
+- `units[0].steps[1].events[1] (event "handshake-2")`: ✅
+- `units[0].steps[1].events[2] (event "handshake-3")`: ✅
+- `units[0].steps[1].events[3] (event "handshake-4")`: ✅
+- `units[0].steps[2] (step "certificate-verification")`: ✅
+- `units[0].steps[2].facts[0] (step "certificate-verification", fact "Certificate for")`: ✅
+- `units[0].steps[2].facts[1] (step "certificate-verification", fact "Signed by")`: ✅
+- `units[0].steps[2].facts[2] (step "certificate-verification", fact "Checks")`: ✅
+- `units[0].steps[2].facts[3] (step "certificate-verification", fact "Proof of the key")`: ✅
+- `units[0].steps[2].events[0] (event "m3")`: ✅
+- `units[0].steps[2].events[1] (event "handshake-5")`: ✅
+- `units[0].steps[2].events[2] (event "handshake-6")`: ✅
+- `units[0].steps[2].events[3] (event "m4")`: ✅
+- `units[0].steps[2].events[4] (event "handshake-7")`: ✅
+- `units[0].steps[3] (step "handshake-finished")`: ✅
+- `units[0].steps[3].facts[0] (step "handshake-finished", fact "Server sends")`: ✅
+- `units[0].steps[3].facts[1] (step "handshake-finished", fact "Browser sends")`: ✅
+- `units[0].steps[3].facts[2] (step "handshake-finished", fact "Proves")`: ✅
+- `units[0].steps[3].facts[3] (step "handshake-finished", fact "Round trips")`: ✅
+- `units[0].steps[3].events[0] (event "m5")`: ✅
+- `units[0].steps[3].events[1] (event "m6")`: ✅
+- `units[0].steps[3].events[2] (event "handshake-8")`: ✅
+- `units[0].steps[4] (step "encrypted-application-data")`: ✅
+- `units[0].steps[4].facts[0] (step "encrypted-application-data", fact "Record type")`: ✅
+- `units[0].steps[4].facts[1] (step "encrypted-application-data", fact "Cipher")`: ✅
+- `units[0].steps[4].facts[2] (step "encrypted-application-data", fact "Each record")`: ✅
+- `units[0].steps[4].facts[3] (step "encrypted-application-data", fact "Changed on the way?")`: ✅
+- `units[0].steps[4].events[0] (event "m7")`: ✅
+- `units[0].steps[4].events[1] (event "m8")`: ✅
+- `units[0].steps[5] (step "close-notify")`: ✅
+- `units[0].steps[5].facts[0] (step "close-notify", fact "Alert")`: ✅
+- `units[0].steps[5].facts[1] (step "close-notify", fact "Sent")`: ✅
+- `units[0].steps[5].facts[2] (step "close-notify", fact "Stops")`: ✅
+- `units[0].steps[5].facts[3] (step "close-notify", fact "Then")`: ✅
+- `units[0].steps[5].events[0] (event "m9")`: ✅
+- `units[0].steps[5].events[1] (event "m10")`: ✅
+- `units[0].practice[0].prompt (question "same-secret")`: ✅
+- `units[0].practice[1].prompt (question "certificate-proves")`: ✅
 
 ## Sources
 
-- `cloudflare-client-certificates`: current. Live page, last updated 12 October 2026. Checked 2026-12-25.
-- `cloudflare-pqc-support`: current. Live page, last updated 24 June 2026. Checked 2026-12-25.
-- `cloudflare-tls`: current. Live page, describes TLS 1.3 as the latest version. The site refused a command-line read, so it was read in the browser. Checked 2026-12-25.
-- `google-chrome-secure`: current. Live page. The section cited is in the page's Computer version, which a desktop browser is shown. Checked 2026-12-25.
-- `iana-ports`: current. The live registry, updated 24 December 2026. Checked 2026-12-25.
-- `microsoft-app-service-certificates`: current. Live page, dated 4 June 2026. Checked 2026-12-25.
-- `microsoft-edge-secure`: current. Live page, describes the current browser. Checked 2026-12-25.
-- `microsoft-ms-sstp`: current. Live page of the current open specification, dated 30 October 2024. Checked 2026-12-25.
-- `microsoft-sql-tls-1-3`: current. Live page, dated 8 December 2026. Checked 2026-12-25.
-- `microsoft-tls-protocol`: current. Live page, dated 1 November 2024, applies to Windows Server 2025 and Windows 11. Checked 2026-12-25.
-- `nist-sp800-52r2`: current. Final (August 2019), not withdrawn or superseded on CSRC. A planning note of 19 November 2026 says it will be revised; no draft is out. Checked 2026-12-25.
-- `nist-sp800-77r1`: current. Final (June 2020), not withdrawn or superseded on CSRC. Checked 2026-12-25.
-- `paloalto-tls-certificate`: current. Live explainer page, describes current practice. Checked 2026-12-25.
-- `paloalto-tls-handshake`: current. Live explainer page, describes current practice. Checked 2026-12-25.
-- `rfc-10024`: current. Proposed Standard, August 2026. Not obsoleted, by the RFC Editor's record. No updates. Checked 2026-12-25.
-- `rfc-5116`: current. Proposed Standard, February 2008. Not obsoleted, by the RFC Editor's record. No updates. Checked 2026-12-25.
-- `rfc-5280`: current. Proposed Standard, May 2008. Not obsoleted, by the RFC Editor's record. Updated by RFC 6818, RFC 8398, RFC 8399, RFC 9549, RFC 9598, RFC 9608, RFC 9618, RFC 9925, RFC 10007. None changes the checks cited; RFC 9608 lets a certificate say it has no revocation information. Checked 2026-12-25.
-- `rfc-5869`: current. Informational, May 2010. Not obsoleted, by the RFC Editor's record. No updates. Checked 2026-12-25.
-- `rfc-6066`: current. Proposed Standard, January 2011. Not obsoleted, by the RFC Editor's record. Updated by RFC 8446, RFC 8449, RFC 9325, RFC 9846. The server_name rules still hold. Checked 2026-12-25.
-- `rfc-6176`: current. Proposed Standard, March 2011. Not obsoleted, by the RFC Editor's record. Updated by RFC 8996. RFC 8996 only adds to what is retired. Checked 2026-12-25.
-- `rfc-6797`: current. Proposed Standard, November 2012. Not obsoleted, by the RFC Editor's record. No updates. Checked 2026-12-25.
-- `rfc-7568`: current. Proposed Standard, June 2015. Not obsoleted, by the RFC Editor's record. Updated by RFC 8996. RFC 8996 only adds to what is retired. Checked 2026-12-25.
-- `rfc-7748`: current. Informational, January 2016. Not obsoleted, by the RFC Editor's record. No updates. Checked 2026-12-25.
-- `rfc-8314`: current. Proposed Standard, January 2018. Not obsoleted, by the RFC Editor's record. Updated by RFC 8997. RFC 8997 updates its advice on TLS versions, which the claims resting on it do not touch. Checked 2026-12-25.
-- `rfc-8996`: current. Best Current Practice, March 2021. Not obsoleted, by the RFC Editor's record. No updates. Checked 2026-12-25.
-- `rfc-9001`: current. Proposed Standard, May 2021. Not obsoleted, by the RFC Editor's record. No updates. Checked 2026-12-25.
-- `rfc-9110`: current. Internet Standard, June 2022. Not obsoleted, by the RFC Editor's record. No updates. Checked 2026-12-25.
-- `rfc-9112`: current. Internet Standard, June 2022. Not obsoleted, by the RFC Editor's record. Updated by RFC 9931. RFC 9931 adds rules for upgrading a connection, not for TLS. Checked 2026-12-25.
-- `rfc-9162`: current. Experimental, December 2021. Not obsoleted, by the RFC Editor's record. No updates. Checked 2026-12-25.
-- `rfc-9293`: current. Internet Standard, August 2022. Not obsoleted, by the RFC Editor's record. No updates. Checked 2026-12-25.
-- `rfc-9325`: current. Best Current Practice, November 2022. Not obsoleted, by the RFC Editor's record. Updated by RFC 9852, RFC 10015. RFC 9852 asks new protocols for TLS 1.3 and RFC 10015 retires some TLS 1.2 key exchanges; neither changes a claim. Checked 2026-12-25.
-- `rfc-9525`: current. Proposed Standard, November 2023. Not obsoleted, by the RFC Editor's record. No updates. Checked 2026-12-25.
-- `rfc-9846`: current. Proposed Standard, July 2026. Not obsoleted, by the RFC Editor's record. No updates. Its verified erratum (E.2) touches no claim here. Checked 2026-12-25.
-- `rfc-9849`: current. Proposed Standard, March 2026. Not obsoleted, by the RFC Editor's record. No updates. Checked 2026-12-25.
-- `rfc-9852`: current. Best Current Practice, July 2026. Not obsoleted, by the RFC Editor's record. No updates. Checked 2026-12-25.
+- `cloudflare-client-certificates`: current. Live, and describes current practice. Checked 2026-12-25.
+- `cloudflare-pqc-support`: current. Live, last updated 2026-06-24. Checked 2026-12-25.
+- `cloudflare-tls`: current. Live; read in the browser, because the site refuses a command-line read. Checked 2026-12-25.
+- `google-chrome-secure`: current. Live; the section cited is on the page's Computer tab, which is the version read. Checked 2026-12-25.
+- `iana-ports`: current. The live registry, last updated 2026-12-24. Checked 2026-12-25.
+- `microsoft-app-service-certificates`: current. Live, and describes current practice. Checked 2026-12-25.
+- `microsoft-edge-secure`: current. Live, and describes current practice. Checked 2026-12-25.
+- `microsoft-ms-sstp`: current. Live, last updated 2024-10-30. Checked 2026-12-25.
+- `microsoft-sql-tls-1-3`: current. Live, for a current product. Checked 2026-12-25.
+- `microsoft-tls-protocol`: current. Live, last updated 2024-11-01. It lists older TLS versions, but the statements used here hold. Checked 2026-12-25.
+- `nist-sp800-52r2`: current. NIST lists it as final and not withdrawn. NIST noted on 2026-11-19 that it will be revised; no draft or newer revision is out. Checked 2026-12-25.
+- `nist-sp800-77r1`: current. NIST lists it as final, not withdrawn and not superseded. Checked 2026-12-25.
+- `paloalto-tls-certificate`: current. Live, and describes current practice. Checked 2026-12-25.
+- `paloalto-tls-handshake`: current. Live, and describes current practice. Checked 2026-12-25.
+- `rfc-10024`: current. The RFC Editor does not list it as obsoleted. Standards Track, August 2026. Checked 2026-12-25.
+- `rfc-5116`: current. The RFC Editor does not list it as obsoleted. No later RFC updates it. Checked 2026-12-25.
+- `rfc-5280`: current. The RFC Editor does not list it as obsoleted. Updated by RFCs 6818, 8398, 8399, 9549, 9598, 9608, 9618, 9925 and 10007, whose abstracts I read: RFC 9608 lets a client skip the revocation check for a certificate marked as having no revocation data, and RFC 9925 adds an unsigned form for special uses. The claims hold. Checked 2026-12-25.
+- `rfc-5869`: current. The RFC Editor does not list it as obsoleted. Informational. Checked 2026-12-25.
+- `rfc-6066`: current. The RFC Editor does not list it as obsoleted. Updated by RFCs 8446, 8449, 9325 and 9846; the server_name definition stands. Checked 2026-12-25.
+- `rfc-6176`: current. The RFC Editor does not list it as obsoleted. Updated by RFC 8996; the claims hold. Checked 2026-12-25.
+- `rfc-6797`: current. The RFC Editor does not list it as obsoleted. No later RFC updates it. Checked 2026-12-25.
+- `rfc-7568`: current. The RFC Editor does not list it as obsoleted. Updated by RFC 8996; the claim is a date. Checked 2026-12-25.
+- `rfc-7748`: current. The RFC Editor does not list it as obsoleted. Informational. Checked 2026-12-25.
+- `rfc-8314`: current. The RFC Editor does not list it as obsoleted. Updated by RFC 8997, on which TLS versions to use for mail; the claim that mail uses TLS holds. Checked 2026-12-25.
+- `rfc-8996`: current. The RFC Editor does not list it as obsoleted. No later RFC updates it. Checked 2026-12-25.
+- `rfc-9001`: current. The RFC Editor does not list it as obsoleted. No later RFC updates it. Checked 2026-12-25.
+- `rfc-9110`: current. The RFC Editor does not list it as obsoleted. No later RFC updates it. Checked 2026-12-25.
+- `rfc-9112`: current. The RFC Editor does not list it as obsoleted. Updated by RFC 9931, on switching protocols early; the claims hold. Checked 2026-12-25.
+- `rfc-9162`: current. The RFC Editor does not list it as obsoleted. Experimental; it obsoletes RFC 6962 and nothing replaces it. Checked 2026-12-25.
+- `rfc-9293`: current. The RFC Editor does not list it as obsoleted. No later RFC updates it. Checked 2026-12-25.
+- `rfc-9325`: current. The RFC Editor does not list it as obsoleted. Updated by RFC 9852 (new protocols must require TLS 1.3) and RFC 10015 (older TLS 1.2 key exchanges); the claims hold. Checked 2026-12-25.
+- `rfc-9525`: current. The RFC Editor does not list it as obsoleted. No later RFC updates it. Checked 2026-12-25.
+- `rfc-9846`: current. The RFC Editor does not list it as obsoleted. Standards Track, July 2026; it obsoletes RFC 8446. Checked 2026-12-25.
+- `rfc-9849`: current. The RFC Editor does not list it as obsoleted. No later RFC updates it. Checked 2026-12-25.
+- `rfc-9852`: current. The RFC Editor does not list it as obsoleted. No later RFC updates it. Checked 2026-12-25.
 
 ## Limit overrides
 
