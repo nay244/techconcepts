@@ -3451,6 +3451,15 @@ export const SOURCES: SourceRegistry = defineSources([
     publisher: 'Google',
     url: 'https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/overview',
   },
+  {
+    id: 'rfc-9205',
+    kind: 'rfc',
+    short: 'RFC 9205',
+    title: 'Building Protocols with HTTP',
+    publisher: 'IETF',
+    url: 'https://www.rfc-editor.org/rfc/rfc9205.html',
+    anchor: 'https://www.rfc-editor.org/rfc/rfc9205.html#section-{n}',
+  },
 ]);
 
 /**

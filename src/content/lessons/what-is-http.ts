@@ -87,7 +87,7 @@ export default defineLesson({
   summary:
     'When you open a web page, your browser requests it from a web server and the server sends it back. HTTP is the set of rules for those requests and responses. In HTTP/1.1 they are plain text, so you could read them yourself.',
   figure: 'net-map',
-  backing: { traces: ['lead-1', 'lead-2', 'why-2', 'fact-used'] },
+  backing: { traces: ['lead-1', 'lead-2', 'why-1', 'why-2', 'fact-used'] },
   units: [
     {
       id: 'http',
@@ -116,7 +116,7 @@ export default defineLesson({
       },
       overview: {
         hook: 'When you open a web page, your browser requests it from a web server and the server sends it back. HTTP is the set of rules for those requests and responses. In HTTP/1.1 they are plain text, so you could read them yourself.',
-        hookBacking: { traces: ['lead-1', 'lead-2', 'why-2', 'fact-used'] },
+        hookBacking: { traces: ['lead-1', 'lead-2', 'why-1', 'why-2', 'fact-used'] },
         description:
           'The browser requests the page first. If the page names other files, such as a stylesheet or images, the browser sends a separate request for each one it hasn’t already saved. Every response carries a status code that says how the request went, such as 200 OK. Because every web server follows the same rules, a browser can open a site it has never seen. Plain HTTP isn’t encrypted, so anyone on the way can read it. HTTPS fixes that.',
         backing: { traces: ['lead-2', 'fact-files', 'fact-response', 'term-status', 'fact-status', 'why-1', 'why-3', 'why-4'] },
@@ -323,7 +323,7 @@ export default defineLesson({
               cite: [
                 rfc('rfc-9112', '3', true),
                 rfc('rfc-9112', '3.2', true),
-                rfc('rfc-9110', '7.2'),
+                rfc('rfc-9110', '7.2', true),
                 rfc('rfc-9110', '9.3.2', true),
                 rfc('rfc-9110', '9.3.3', true),
                 rfc('rfc-9110', '9.3.4', true),
@@ -411,7 +411,7 @@ export default defineLesson({
               cite: [
                 rfc('rfc-9112', '9', true),
                 rfc('rfc-9114', '1.1'),
-                rfc('rfc-9114', '6.1'),
+                rfc('rfc-9114', '6.1', true),
                 rfc('rfc-9113', '1', true),
                 rfc('rfc-9111', '4.3', true),
                 rfc('rfc-9110', '13.1.3'),
@@ -674,13 +674,13 @@ export default defineLesson({
             id: 'fact-rides',
             label: 'Rides on',
             value: 'TCP, which rides on IP (HTTP/3: QUIC, on UDP)',
-            cite: [rfc('rfc-9112', '9', true), rfc('rfc-9293', '2.2'), rfc('rfc-9114', '1', true), rfc('rfc-9000', '1')],
+            cite: [rfc('rfc-9112', '9', true), rfc('rfc-9293', '2.2'), rfc('rfc-9114', '1', true), rfc('rfc-9000', '1', true), rfc('rfc-9110', '1.2')],
           },
           {
             id: 'fact-used',
             label: 'Used for',
             value: 'web pages, and apps that talk to servers',
-            cite: [rfc('rfc-9110', '1.2'), rfc('rfc-9110', '3.5'), rfc('rfc-9114', '1')],
+            cite: [rfc('rfc-9110', '1.2'), rfc('rfc-9110', '3.5'), rfc('rfc-9205', '1')],
           },
           {
             id: 'fact-url',
@@ -798,7 +798,7 @@ export default defineLesson({
             {
               text: 'It asks the DNS resolver for them.',
               feedback: 'Not quite. DNS turns the name into an address; it doesn’t hold the files. They come from the web server, one request each.',
-              cite: [rfc('rfc-1034', '5.2.1', true), rfc('rfc-9110', '4.3.2')],
+              cite: [rfc('rfc-1034', '5.2.1', true), rfc('rfc-9110', '4.3.2', true)],
             },
           ],
           answer: 1,
