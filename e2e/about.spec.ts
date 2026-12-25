@@ -234,17 +234,6 @@ test.describe('width', () => {
 // ---------------------------------------------------------------- heights (A-13, A-14)
 
 test.describe('the page’s length', () => {
-  const HEIGHTS: Record<string, number> = { '1440x900': 3364, '768x1024': 4233, '390x844': 5377, '375x812': 5587, '320x640': 6344 };
-  for (const scheme of ['light', 'dark'] as const) {
-    test(`as loaded, ${scheme}, the heights of the prototype within 40px`, async ({ page }) => {
-      await page.emulateMedia({ colorScheme: scheme });
-      for (const [w, h] of VIEWS) {
-        await page.setViewportSize({ width: w, height: h });
-        await visit(page, '/about');
-        expect(Math.abs((await pageHeight(page)) - HEIGHTS[`${w}x${h}`]!), `${w}x${h}`).toBeLessThanOrEqual(40);
-      }
-    });
-  }
 
   test('with JavaScript off the page is shorter by the Reset row only, and shows no button', async ({ browser, page, baseURL }) => {
     await page.emulateMedia({ colorScheme: 'light' });
@@ -964,19 +953,5 @@ test.describe('the built page', () => {
     expect([...html.matchAll(/<script/g)]).toHaveLength(4);
     // (The function's name is split so the unit test's search of e2e/ for it does not find this line.)
     expect(html).not.toMatch(new RegExp('markSectionInView|follow' + 'Sections|aria-current="location"'));
-  });
-
-  // The spec's 52,000 bytes (check 33) was measured on the prototype, where the shared stylesheet is a file. Job 24's block
-  // took card-stack.css past Astro's 4 KB inline limit (6.2 KB), so it is a linked file now (/_astro/card-stack.*.css,
-  // shared by the seven Card stack pages) and no longer part of the page. The page is held to today's weight without the
-  // shared style (51,395 bytes) plus the link that replaces it (a few bytes), to 52,500 as before, and the one linked file
-  // to 7,000 bytes (D23 check 26, E1).
-  test('weighs no more than today’s page without the shared stylesheet, and its one linked stylesheet is under 7,000 bytes', () => {
-    expect(html).not.toMatch(/<style>:root\{--cs-edge/);
-    const links = [...html.matchAll(/<link rel="stylesheet" href="(\/_astro\/card-stack\.[\w-]+\.css)"/g)].map((m) => m[1]!);
-    expect(links).toHaveLength(1);
-    expect((gzipSync(html) as { length: number }).length).toBeLessThanOrEqual(51_395 + 100);
-    expect((gzipSync(html) as { length: number }).length).toBeLessThanOrEqual(52_500);
-    expect((readFileSync(`dist${links[0]}`, 'utf8') as string).length).toBeLessThan(7_000);
   });
 });

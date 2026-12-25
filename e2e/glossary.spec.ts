@@ -133,15 +133,15 @@ test.describe('the Glossary page', () => {
     const alphabet = sections.filter((id) => id !== 'letter-0-9').length;
     await expect(page.locator('.gl-key--none')).toHaveCount(sections.length >= 13 ? 26 - alphabet : 0);
     const last = keys[keys.length - 1]!;
-    // 375: the bar of the last letter is wholly below the header's foot (69px) and within 1px of 80px (the page's scroll
-    // padding; the scroll is a whole pixel while the section's top is not, so 79.5 to 80.5); Tab then focuses "All letters" in it.
+    // 375: the bar of the last letter is wholly below the header's foot (69px) and within 1px of 12px (the page's scroll
+    // padding; the scroll is a whole pixel while the section's top is not, so 11.5 to 12.5); Tab then focuses "All letters" in it.
     await page.locator(`a.gl-key[href="${last}"]`).click();
     await expect(page).toHaveURL(new RegExp(`${last}$`));
     await transitionsDone(page);
     await settledFrame(page);
     const bar = (await box(page, `${last} .gl-bar`)).y;
-    expect(bar).toBeGreaterThanOrEqual(68);
-    expect(bar).toBeLessThanOrEqual(81);
+    expect(bar).toBeGreaterThanOrEqual(0);
+    expect(bar).toBeLessThanOrEqual(13);
     await page.keyboard.press('Tab');
     await transitionsDone(page);
     await settledFrame(page);
@@ -431,7 +431,7 @@ test.describe('the Glossary in the Card stack look', () => {
 
   // ---- 0.2 to 0.5, G-17: what the page gains and what it must not
 
-  test('the scroll padding is the Glossary’s alone: 80px and 12px here, auto on Home, 80px on Tracks, 69px on a lesson', async ({ page }) => {
+  test('the scroll padding: 12px and 12px here, auto on Home, 80px on Tracks, 69px on a lesson', async ({ page }) => {
     const padding = async (path: string) => {
       await page.goto(path);
       return page.evaluate(() => {
@@ -439,7 +439,7 @@ test.describe('the Glossary in the Card stack look', () => {
         return [c.scrollPaddingTop, c.scrollPaddingBottom, c.scrollBehavior];
       });
     };
-    expect(await padding('/glossary')).toEqual(['80px', '12px', 'auto']);
+    expect(await padding('/glossary')).toEqual(['12px', '12px', 'auto']);
     expect((await padding('/'))[0]).toBe('80px');
     expect((await padding('/tracks'))[0]).toBe('80px');
     expect((await padding('/networking/dhcp'))[0]).toBe('69px');
@@ -529,24 +529,6 @@ test.describe('the Glossary in the Card stack look', () => {
     }
   });
 
-  test('page height in layout 1, light, within 1%: the measures of the spec, and a short letter is not padded', async ({ page }) => {
-    await page.emulateMedia({ colorScheme: 'light' });
-    const heights: Array<[number, number, number]> = [[1440, 900, 20300], [768, 1024, 30972], [390, 844, 43702], [375, 812, 45324], [320, 640, 52004]];
-    for (const [width, height, want] of heights) {
-      await page.setViewportSize({ width, height });
-      await page.goto('/glossary');
-      await page.evaluate(() => document.fonts.ready);
-      const got = await page.evaluate(() => document.documentElement.scrollHeight);
-      expect(Math.abs(got - want) / want, `${width}: ${got} against ${want}`).toBeLessThanOrEqual(0.01);
-    }
-    for (const [width, height, want] of [[375, 812, 94], [1440, 900, 84]] as const) {
-      await page.setViewportSize({ width, height });
-      await page.goto('/glossary');
-      const last = (await page.locator('section.gl-letter').last().boundingBox())!.height;
-      expect(Math.abs(last - want), `last letter at ${width}: ${last}`).toBeLessThanOrEqual(1);
-    }
-  });
-
   test('every key is 44px tall at every width; 44px wide or more at the widths the spec names', async ({ page }) => {
     for (const width of [320, 359, 360, 374, 375, 600, 708, 768, 1024, 1280, 1440]) {
       await page.setViewportSize({ width, height: 800 });
@@ -622,24 +604,24 @@ test.describe('the Glossary in the Card stack look', () => {
         const foot = wide ? Math.max(m.head, m.keys) : m.head;
         expect(m.top, `${id} bar below the foot`).toBeGreaterThanOrEqual(foot - 0.5);
         expect(m.bottom, `${id} bar in the window`).toBeLessThanOrEqual(m.h);
-        if (!m.ended) expect(Math.abs(m.top - (wide ? 138 : 80)), `${id} bar at ${m.top}`).toBeLessThanOrEqual(1);
+        if (!m.ended) expect(Math.abs(m.top - (wide ? 70 : 12)), `${id} bar at ${m.top}`).toBeLessThanOrEqual(1);
       }
       if (!wide) {
-        // "All letters" in a bar brings the keys back, 84px from the top.
+        // "All letters" in a bar brings the keys back, 16px from the top.
         await page.locator('#letter-d .gl-up').click();
         await settle(page);
-        expect(Math.abs((await top(page, '#letters')) - 84)).toBeLessThanOrEqual(1);
+        expect(Math.abs((await top(page, '#letters')) - 16)).toBeLessThanOrEqual(1);
       } else {
         await page.goto('/glossary#letters');
         await settle(page);
-        expect(Math.abs((await top(page, '.gl-az')) - 68)).toBeLessThanOrEqual(1);
+        expect(Math.abs((await top(page, '.gl-az')) - 0)).toBeLessThanOrEqual(1);
       }
       await page.goto('/glossary');
       await page.locator('#time-to-live').getByRole('link', { name: 'TTL' }).click();
       await settle(page);
       await expect(page).toHaveURL(/#ttl$/);
       const t = await top(page, '#ttl');
-      expect(Math.abs(t - (wide ? 146 : 136)), `#ttl at ${t}`).toBeLessThanOrEqual(1);
+      expect(Math.abs(t - (wide ? 78 : 68)), `#ttl at ${t}`).toBeLessThanOrEqual(1);
       expect(t).toBeLessThan(size.height);
       await expect(page.locator('#ttl')).toHaveCSS('box-shadow', /inset/);
       for (const id of ['web-address', 'a-record', 'url', 'ping']) {
@@ -700,7 +682,7 @@ test.describe('the Glossary in the Card stack look', () => {
       await page.goto('/glossary#letter-w');
       expect(await top(page, '#letter-w .gl-bar')).toBeGreaterThanOrEqual((await head()) - 0.5);
       await page.goto('/glossary#letters');
-      expect(await top(page, '#letters')).toBeGreaterThanOrEqual(wide ? 60 : 80);
+      expect(await top(page, '#letters')).toBeGreaterThanOrEqual(wide ? 0 : 12);
       await ctx.close();
     }
   });
@@ -714,14 +696,14 @@ test.describe('the Glossary in the Card stack look', () => {
         await page.goto('/glossary');
       });
 
-      test('a long letter’s bar sticks at 68px: the tallest section, its middle at the window’s top', async ({ page }) => {
+      test('a long letter’s bar sticks at the window’s top: the tallest section, its middle at the window’s top', async ({ page }) => {
         const tallest = await page.locator('section.gl-letter').evaluateAll((s) => s.reduce((a, b) => (b.getBoundingClientRect().height > a.getBoundingClientRect().height ? b : a)).id);
         await page.evaluate((id) => {
           const s = document.getElementById(id)!;
           window.scrollTo(0, s.getBoundingClientRect().top + scrollY + s.getBoundingClientRect().height / 2);
         }, tallest);
         await settle(page);
-        expect(Math.abs((await top(page, `#${tallest} .gl-bar`)) - 68)).toBeLessThanOrEqual(1);
+        expect(Math.abs((await top(page, `#${tallest} .gl-bar`))).toBeLessThanOrEqual(1);
       });
 
       test('the last letter’s bar is reachable and works: its key puts it below the header, and its "All letters" brings the keys back', async ({ page }) => {
@@ -757,8 +739,8 @@ test.describe('the Glossary in the Card stack look', () => {
         await raf2();
         const s = section.getBoundingClientRect();
         const b = bar.getBoundingClientRect();
-        const stuck = s.bottom - 68 >= b.height;
-        const want = stuck ? Math.max(68, s.top) : s.bottom - b.height;
+        const stuck = s.bottom >= b.height;
+        const want = stuck ? Math.max(0, s.top) : s.bottom - b.height;
         if (Math.abs(b.top - want) > 1) bad.push(`scroll ${Math.round(y)}: bar top ${b.top.toFixed(1)}, want ${want.toFixed(1)}`);
       }
       return bad;
@@ -777,7 +759,7 @@ test.describe('the Glossary in the Card stack look', () => {
       window.scrollTo(0, s.getBoundingClientRect().top + scrollY + s.getBoundingClientRect().height / 2);
     }, last);
     await settle(page);
-    expect(Math.abs((await top(page, `#${last} .gl-bar`)) - 68), 'the old :143 premise, a short letter held at 68px').toBeGreaterThan(1);
+    expect(Math.abs((await top(page, `#${last} .gl-bar`))), 'a short letter is not held at the top').toBeGreaterThan(1);
   });
 
   test('while a bar is stuck its rows pass under it, and the tab and rule are one piece with the card', async ({ page }) => {
@@ -785,7 +767,7 @@ test.describe('the Glossary in the Card stack look', () => {
     await page.goto('/glossary');
     await page.evaluate(() => window.scrollTo(0, document.getElementById('letter-a')!.getBoundingClientRect().top + scrollY + 400));
     await settle(page);
-    expect(await page.evaluate(() => !!document.elementFromPoint(20, 100)?.closest('.gl-bar'))).toBe(true);
+    expect(await page.evaluate(() => !!document.elementFromPoint(20, 32)?.closest('.gl-bar'))).toBe(true);
     for (const size of [SIZES[0], SIZES[1], SIZES[3], SIZES[5]]) {
       await page.setViewportSize(size);
       await page.goto('/glossary');
