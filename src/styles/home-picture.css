@@ -1,0 +1,38 @@
+/* How Home's scene looks: the map, the message's slip and the names over the map (src/components/HomePicture.astro, drawn
+   by src/scripts/home-picture.ts). Kept apart from home.css so another picture can take its place. The names of the map's
+   parts are net-map.css's; these rules say `svg.nm` so they outweigh it whichever sheet loads first. */
+.stage .over { display: none; }
+.map { position: relative; z-index: 1; margin: 34px 0 10px; }
+.map svg { overflow: hidden; animation: none; }
+.st-pool { opacity: 0; transition: opacity 900ms ease; }
+.st-pool.on { opacity: var(--glow-op); }
+.sp { stop-color: var(--light); }
+.pkt { will-change: transform; }
+svg.nm .pkt .iso-solid > .iso-top { fill: color-mix(in srgb, var(--msg) 86%, #fff); }
+svg.nm .pkt .iso-solid > .iso-fill { fill: var(--msg); }
+svg.nm .pkt .iso-solid > .iso-shade { fill: color-mix(in srgb, var(--msg) 66%, #000); }
+svg.nm .nm-trail { stroke: var(--msg); stroke-width: 4px; filter: none; }
+svg.nm .nm-conn { stroke: var(--lit-b); stroke-width: 4px; opacity: .8; }
+svg.nm .nm-glow { fill: url(#lm-top); } svg.nm .nm-glow.on { opacity: .92; }
+svg.nm .nm-px { fill: #ee6a1c; opacity: 1; } svg.nm .nm-px.soft { fill: #e9a878; } svg.nm .nm-page-bg { fill: #fff4e9; }
+svg.nm .nm-url { fill: #c4ccd1; }
+.js .map { position: absolute; inset: 0 0 -150px; margin: 0; -webkit-mask-image: linear-gradient(#000 calc(100% - 130px), transparent); mask-image: linear-gradient(#000 calc(100% - 130px), transparent); }
+.js .map svg { width: 100%; height: 100%; }
+/* What stands over the map: names of places, and what a message says. Sizes stay put while the camera moves. */
+.js .stage .over { display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.over svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.over line { stroke: var(--ink); stroke-width: 1.25; } .over circle { fill: var(--ink); }
+.over line.m { stroke: var(--msg); stroke-width: 2.5; }
+.place { position: absolute; left: 0; top: 0; color: var(--ink); font-size: 1.0625rem; font-weight: 600; line-height: 1.3; white-space: nowrap; opacity: 0; transition: opacity 400ms; text-shadow: 0 0 6px var(--st), 0 0 6px var(--st), 0 0 12px var(--st); }
+.place span { display: block; font-weight: 400; font-size: var(--t-small); }
+.place.on { opacity: 1; }
+.talk { position: absolute; left: 0; top: 0; max-width: min(340px, 78vw); padding: 11px 22px 12px 18px; background: var(--msg); color: var(--msg-ink); font-size: clamp(1.125rem, 1.5vw, 1.375rem); font-weight: 500; letter-spacing: -.012em; line-height: 1.25; opacity: 0; transition: opacity 180ms; }
+.talk.on { opacity: 1; }
+/* The slip points the way the message goes: a request away from you, a reply back. */
+.talk.is-request { padding-right: 36px; border-radius: 12px 0 0 12px; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%); }
+.talk.is-reply { padding-left: 36px; border-radius: 0 12px 12px 0; clip-path: polygon(20px 0, 100% 0, 100% 100%, 20px 100%, 0 50%); }
+.talk .sign { margin-right: .3em; } .talk .name { display: block; margin-top: 3px; font-size: .78em; font-weight: 400; }
+.talk.is-open { display: flex; max-width: none; } .talk.is-open .sign { margin-top: .42em; font-size: .92em; } .talk.is-open .name { margin: 0; font-size: .92em; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+
+@media (max-width: 999px) { .talk { padding-block: 8px 9px; } }
+@media (max-width: 350px) { .stage .talk { font-size: 1rem; } }

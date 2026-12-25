@@ -1,6 +1,5 @@
-/* Home's own styles (prototypes/d27-home.md), on system.css. The names of the map's parts are net-map.css's; these rules
-   say `svg.nm` so they outweigh it whichever sheet loads first. Every [data-theme='dark'] rule has a twin for a reader in
-   the dark with no script (src/lib/home-page.test.ts).
+/* Home's own styles (prototypes/d27-home.md), on system.css; the scene's picture has its own,
+   home-picture.css. Every [data-theme='dark'] rule has a twin for a reader in the dark with no script (src/lib/home-page.test.ts).
 
    The stage and the lesson under it stand in one room, so the map can run past the foot of the screen. */
 .room { background: var(--sky); }
@@ -28,20 +27,6 @@
 .enter:hover .enter__top { filter: brightness(1.05) saturate(1.05); }
 .enter:active .enter__top, .enter.is-down .enter__top { transform: translateY(calc(var(--lip) - 4px)); transition-duration: 70ms; }
 
-.map { position: relative; z-index: 1; margin: 34px 0 10px; }
-.map svg { overflow: hidden; animation: none; }
-.st-pool { opacity: 0; transition: opacity 900ms ease; }
-.st-pool.on { opacity: var(--glow-op); }
-.sp { stop-color: var(--light); }
-.pkt { will-change: transform; }
-svg.nm .pkt .iso-solid > .iso-top { fill: color-mix(in srgb, var(--msg) 86%, #fff); }
-svg.nm .pkt .iso-solid > .iso-fill { fill: var(--msg); }
-svg.nm .pkt .iso-solid > .iso-shade { fill: color-mix(in srgb, var(--msg) 66%, #000); }
-svg.nm .nm-trail { stroke: var(--msg); stroke-width: 4px; filter: none; }
-svg.nm .nm-conn { stroke: var(--lit-b); stroke-width: 4px; opacity: .8; }
-svg.nm .nm-glow { fill: url(#lm-top); } svg.nm .nm-glow.on { opacity: .92; }
-svg.nm .nm-px { fill: #ee6a1c; opacity: 1; } svg.nm .nm-px.soft { fill: #e9a878; } svg.nm .nm-page-bg { fill: #fff4e9; }
-svg.nm .nm-url { fill: #c4ccd1; }
 
 /* The steps as they read with no script: a list. */
 .steps { position: relative; z-index: 4; display: grid; gap: 44px; padding: 20px var(--edge) 70px; }
@@ -52,12 +37,10 @@ svg.nm .nm-url { fill: #c4ccd1; }
 .said li { display: flex; gap: 10px; color: var(--ink); }
 .said .sign { margin-top: .45em; color: var(--msg); }
 .said .name { color: var(--text); font-size: .92em; }
-.stage .ctl, .stage .over { display: none; }
+.stage .ctl { display: none; }
 
 /* ---------- With the script: one room, two states ---------- */
 .js .stage { height: max(100svh, 640px); }
-.js .map { position: absolute; inset: 0 0 -150px; margin: 0; -webkit-mask-image: linear-gradient(#000 calc(100% - 130px), transparent); mask-image: linear-gradient(#000 calc(100% - 130px), transparent); }
-.js .map svg { width: 100%; height: 100%; }
 .js .open { transition: opacity 260ms ease, transform 620ms var(--ease-move); }
 .js .enter { transition: transform 620ms var(--ease-move); }
 .js .is-playing .open { opacity: 0; transform: translateY(-30px); pointer-events: none; }
@@ -82,21 +65,6 @@ svg.nm .nm-url { fill: #c4ccd1; }
 .end { display: none; }
 .js .is-end .end { display: block; } .js .stage.is-end .ctl { display: none; }
 
-/* What stands over the map: names of places, and what a message says. Sizes stay put while the camera moves. */
-.js .stage .over { display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-.over svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.over line { stroke: var(--ink); stroke-width: 1.25; } .over circle { fill: var(--ink); }
-.over line.m { stroke: var(--msg); stroke-width: 2.5; }
-.place { position: absolute; left: 0; top: 0; color: var(--ink); font-size: 1.0625rem; font-weight: 600; line-height: 1.3; white-space: nowrap; opacity: 0; transition: opacity 400ms; text-shadow: 0 0 6px var(--st), 0 0 6px var(--st), 0 0 12px var(--st); }
-.place span { display: block; font-weight: 400; font-size: var(--t-small); }
-.place.on { opacity: 1; }
-.talk { position: absolute; left: 0; top: 0; max-width: min(340px, 78vw); padding: 11px 22px 12px 18px; background: var(--msg); color: var(--msg-ink); font-size: clamp(1.125rem, 1.5vw, 1.375rem); font-weight: 500; letter-spacing: -.012em; line-height: 1.25; opacity: 0; transition: opacity 180ms; }
-.talk.on { opacity: 1; }
-/* The slip points the way the message goes: a request away from you, a reply back. */
-.talk.is-request { padding-right: 36px; border-radius: 12px 0 0 12px; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%); }
-.talk.is-reply { padding-left: 36px; border-radius: 0 12px 12px 0; clip-path: polygon(20px 0, 100% 0, 100% 100%, 20px 100%, 0 50%); }
-.talk .sign { margin-right: .3em; } .talk .name { display: block; margin-top: 3px; font-size: .78em; font-weight: 400; }
-.talk.is-open { display: flex; max-width: none; } .talk.is-open .sign { margin-top: .42em; font-size: .92em; } .talk.is-open .name { margin: 0; font-size: .92em; font-weight: 700; line-height: 1.5; white-space: nowrap; }
 
 /* Pause, back, next, and the five steps strung on one cable. */
 .js .stage .ctl { position: absolute; z-index: 6; inset: auto var(--edge) 26px; display: flex; align-items: flex-end; gap: 10px; visibility: hidden; opacity: 0; transition: opacity 300ms 250ms; }
@@ -132,7 +100,6 @@ svg.nm .nm-url { fill: #c4ccd1; }
   .js .stage .ctl { flex-wrap: wrap; justify-content: center; bottom: 16px; gap: 10px; }
   .picks { order: -1; flex: 0 0 100%; margin: 0; } .pick { min-width: 48px; } .pick span { display: none; } .pick i { margin-top: 5px; }
   .picks__wire { top: 5px; }
-  .talk { padding-block: 8px 9px; }
 }
 
 /* ---------- What a lesson is: the real page, with leaders into it ---------- */
@@ -246,4 +213,4 @@ svg.nm .nm-url { fill: #c4ccd1; }
 .way2__h { font-size: clamp(2.05rem, 4.1vw, 4.4rem); } .way2__h span { display: block; }
 .whole { white-space: nowrap; }
 @media (min-width: 1000px) and (max-width: 1240px) { .way1 .fig { right: -26vw; top: 2vw; } .way1 .rows { width: 25rem; } }
-@media (max-width: 350px) { .enter__bar { padding-left: 14px; font-size: 1.1rem; } .enter__key { width: 96px; } .stage .enter__top { gap: .3em; font-size: 1.05rem; } .stage .talk { font-size: 1rem; } }
+@media (max-width: 350px) { .enter__bar { padding-left: 14px; font-size: 1.1rem; } .enter__key { width: 96px; } .stage .enter__top { gap: .3em; font-size: 1.05rem; } }

@@ -1,0 +1,27 @@
+---
+// The picture of Home's scene: the map, and over it the names of the places and the message's slip, with the numbers the
+// motion needs (src/scripts/home-picture.ts). It stands inside #stage. Its words are read by nobody: the steps say them.
+import '../art/scenes/net-map.css';
+import '../styles/home-picture.css';
+import type { homePage } from '../lib/home';
+
+interface Props {
+  page: ReturnType<typeof homePage>;
+}
+const { page } = Astro.props;
+const engine = JSON.stringify(page.engine).replace(/</g, '\\u003c');
+---
+
+<div class="map" id="map"><Fragment set:html={page.scene} /></div>
+<div class="over" id="over" aria-hidden="true">
+  <svg></svg>
+  {page.places.map((p) => (
+    <p class="place" data-at={p.at}>
+      {p.name}
+      {p.sub && <span>{p.sub}</span>}
+      {'addr' in p && <span class="name">{p.addr}</span>}
+    </p>
+  ))}
+  <p class="talk"></p>
+</div>
+<script type="application/json" id="engine" is:inline set:html={engine}></script>

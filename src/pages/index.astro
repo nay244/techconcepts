@@ -4,8 +4,8 @@
 // Every lesson word and every number is worked out from the content when the page is built (src/lib/home.ts). With no
 // script the five steps are a list and every link works. Nothing reads progress.
 import '../styles/system.css';
-import '../art/scenes/net-map.css';
 import '../styles/home.css';
+import HomePicture from '../components/HomePicture.astro';
 import { homePage } from '../lib/home';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import askDark from '../assets/home/ask-dark.avif';
@@ -44,7 +44,6 @@ const NOTES = [
   { class: 'note c', style: '--x:250;--y:1092;--w:360', title: 'Check the log', words: 'Every message is listed, with where it came from and where it went.' },
   { class: 'note d', style: '--x:1226;--y:1090;--w:176', title: 'Test yourself', words: 'Each answer says why it’s right or not. Nothing is scored or saved.' },
 ];
-const engine = JSON.stringify(page.engine).replace(/</g, '\\u003c');
 ---
 
 <BaseLayout title="TechConcepts: you press Enter, then what?" description="Short lessons you watch: how a web page, an email or a message really gets where it is going, one step at a time." footerLight="orange">
@@ -61,18 +60,7 @@ const engine = JSON.stringify(page.engine).replace(/</g, '\\u003c');
         <span class="enter__bar"><span><em>http://</em>example.net<i class="caret"></i></span><span class="enter__load"></span></span>
         <span class="enter__key"><span class="enter__top">Enter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v6a4 4 0 0 1-4 4H5M9.5 10.2 4.6 15l4.9 4.8"></path></svg></span></span>
       </a>
-      <div class="map" id="map"><Fragment set:html={page.scene} /></div>
-      <div class="over" id="over" aria-hidden="true">
-        <svg></svg>
-        {page.places.map((p) => (
-          <p class="place" data-at={p.at}>
-            {p.name}
-            {p.sub && <span>{p.sub}</span>}
-            {'addr' in p && <span class="name">{p.addr}</span>}
-          </p>
-        ))}
-        <p class="talk"></p>
-      </div>
+      <HomePicture page={page} />
       <ol class="steps" id="steps">
         {page.steps.map((s) => (
           <li class="step" data-step={s.n}>
@@ -213,8 +201,6 @@ const engine = JSON.stringify(page.engine).replace(/</g, '\\u003c');
       <div class="fig"><div class="pool"></div><Fragment set:html={page.laptop} /></div>
     </div>
   </section>
-
-  <script type="application/json" id="engine" is:inline set:html={engine}></script>
 </BaseLayout>
 
 <script>

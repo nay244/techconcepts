@@ -129,7 +129,7 @@ describe('the parts the scene and the captures need', () => {
 
 // ---------------------------------------------------------------- the styles, read as source (the built CSS is minified)
 
-const css = (readFileSync('src/styles/home.css', 'utf8') as string).replace(/\/\*[\s\S]*?\*\//g, '');
+const css = ['home.css', 'home-picture.css'].map((f) => readFileSync(`src/styles/${f}`, 'utf8') as string).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
 const DARK = "[data-theme='dark']";
 
 interface Rule {

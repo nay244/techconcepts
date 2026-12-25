@@ -6,7 +6,8 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { getEntries, getLesson, trackTotals } from '../content/registry';
 import type { Lesson } from '../content/schema';
 import { tracks } from '../content/tracks';
-import { PICKS, homePage, homeStops, removeElements, rich, sentences } from './home';
+import { PICKS, homePage, homeStops, rich, sentences } from './home';
+import { removeElements } from './home-picture';
 
 // What the registry and the checks hand out in place of the real thing; empty unless a test sets one.
 const swapped = vi.hoisted(() => ({ lessons: new Map<string, unknown>(), subtitle: new Map<string, string>(), checks: null as { checked: number; total: number } | null }));
