@@ -1,155 +1,188 @@
 ---
-// The Glossary page (prototypes/d9-glossary.md): every entry A to Z under the letter keys, each with its written definition,
-// the sources it was checked against and the tracks whose lessons describe it. Built from `siteGlossary()`; no island, no script.
-import '../styles/global.css';
-import '../art/lumen.css';
+// The Glossary (prototypes/d29-pages.md, "Press Enter"): the page is its own index, every term and other name set beside
+// its letter, and the one you choose read beside it. Built from `siteGlossary()`. As served it is a dictionary; its
+// script (`scripts/glossary.ts`) adds the field, the choosing and the wire.
 import GlossaryEntry from '../components/GlossaryEntry.astro';
 import GlossaryKeys from '../components/GlossaryKeys.astro';
 import GlossaryStamp from '../components/GlossaryStamp.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteGlossary } from '../lib/glossary-site';
-import '../components/site.css';
-import '../styles/card-stack.css';
+import '../styles/system.css';
 
 const { letters, keys, stamp } = siteGlossary();
 const LEAD = 'Definitions written for this site, each one checked against its sources.';
-const NOTE =
-  'Under each definition are the sources it was checked against and the tracks whose lessons describe the term. A term with two meanings has a definition for each. New definitions are added once they pass the same check.';
 ---
 
-<BaseLayout tokens title="Glossary" current="glossary" description={LEAD}>
-  <div class="wrap gl">
-    <div class="gl-head">
-      <h1 class="disp">Glossary</h1>
-      <p class="gl-lead">{LEAD}</p>
-      <p class="gl-note">{NOTE}</p>
-      <GlossaryStamp stamp={stamp} />
+<BaseLayout title="Glossary" current="glossary" description={LEAD} main={false}>
+  <main id="main" class="gl" data-light="teal" tabindex="-1">
+    <div class="gl__left">
+      <h1 class="t-huge">Glossary</h1>
+      <p class="gl__lead">{LEAD} <GlossaryStamp stamp={stamp} /></p>
+      <form class="find" id="find" role="search">
+        <div class="find__bar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+          <label class="sr" for="q">Find a word</label>
+          <input id="q" type="text" placeholder="Find a word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" />
+          <button type="button" id="clear" aria-label="Clear" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+          </button>
+        </div>
+        <p class="sr" role="status" id="say"></p>
+      </form>
+      <GlossaryKeys keys={keys} />
+      <div class="hits" id="hits" hidden></div>
+      <div class="idx" id="idx">
+        {
+          letters.map((l) => (
+            <section class="let" id={l.id} aria-labelledby={`${l.id}-h`}>
+              <h2 id={`${l.id}-h`}>{l.letter}</h2>
+              <div class="ws">
+                {l.items.map((item) => <GlossaryEntry item={item} />)}
+              </div>
+            </section>
+          ))
+        }
+        <p class="gl__key">Words in grey are other names for a term.</p>
+      </div>
     </div>
-
-    <GlossaryKeys keys={keys} />
-
-    {
-      letters.map((l) => (
-        <section class="gl-letter" id={l.id}>
-          <div class="gl-bar">
-            <h2>{l.letter}</h2>
-            <a class="gl-up" href="#letters">All letters</a>
-          </div>
-          <dl class="gl-list">
-            {l.items.map((item) => <GlossaryEntry item={item} />)}
-          </dl>
-        </section>
-      ))
-    }
-  </div>
+    <div class="pane" id="pane"><div class="pool"></div></div>
+    <svg class="wire" id="wire" aria-hidden="true"><path></path><circle r="5"></circle></svg>
+  </main>
 </BaseLayout>
 
+<script>
+  import '../scripts/glossary';
+</script>
+
 <style is:global>
-/* The Glossary in the Card stack look (prototypes/d21-glossary.md, layout 1, Ledger). */
+/* The index as running text, the word you choose wired to its definition. With no script: a dictionary, names at the
+   left and definitions at the right. */
+/* What keyboard focus and addresses scroll to stays clear of the field, which sticks only with a script. */
+html.js { scroll-padding-top: 110px; }
+@media (max-width: 719px) { html.js { scroll-padding-top: 92px; } }
+.gl { position: relative; padding: clamp(18px, 2.4vw, 40px) var(--edge) 60px; overflow-x: clip; outline: 0; }
+.gl .t-huge { font-size: clamp(2.8rem, 5.6vw, 6rem); }
+.gl__lead { max-width: 33em; margin-top: 14px; text-wrap: pretty; }
+.gl__lead a { color: inherit; text-decoration-color: var(--wire); text-underline-offset: .25em; }
+.gl__lead a:hover { color: var(--ink); text-decoration-color: var(--key-lo); text-decoration-thickness: 2px; }
+.gl__key { margin-top: 28px; color: var(--quiet); font-size: var(--t-small); }
 
-/* Keyboard focus and anchors stay clear of this page's own sticky bar: each thing that can be scrolled to adds the
-   bar's height to the page's 12px. */
-html { scroll-padding-top: 12px; scroll-padding-bottom: 12px; }
+/* ---- the field: the site's address bar ---- */
+.find, .pane, .wire { display: none; }
+.js .find { display: block; position: sticky; top: 0; z-index: 4; margin: 20px 0 0 -14px; padding: 12px 0 14px 14px; background: linear-gradient(var(--ground) calc(100% - 16px), transparent); }
+.find__bar { display: flex; align-items: center; height: clamp(58px, 5.3vw, 76px); padding-left: clamp(16px, 1.7vw, 26px); border-radius: clamp(18px, 1.8vw, 26px); background: var(--raise); color: var(--ink); box-shadow: 0 26px 44px -26px var(--cast), 0 2px 5px -2px var(--cast), inset 0 1px 0 rgb(255 255 255 / .09); }
+.find__bar > svg { flex: none; width: 24px; height: 24px; color: var(--quiet); }
+.find input { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0 12px; border: 0; outline: 0; background: none; color: var(--ink); caret-color: var(--key-lo); font: 400 clamp(1.3rem, 2.1vw, 1.9rem)/1.2 var(--sans); letter-spacing: -.025em; }
+.find input::placeholder { color: var(--quiet); opacity: 1; }
+.find__bar:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+.find__bar:has(button:focus-visible) { outline: 0; }
+#clear { flex: none; display: grid; place-items: center; width: 48px; height: 48px; margin-right: 8px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; }
+#clear svg { width: 22px; height: 22px; }
 
-.gl { padding-top: 40px; padding-bottom: 80px; }
-.gl-head h1 { font-size: 64px; letter-spacing: -0.012em; }
-.gl-lead { max-width: 30em; margin: 14px 0 0; color: var(--ink-strong); font-size: 20px; line-height: 1.4; }
-.gl-note { max-width: 40em; margin: 10px 0 0; color: var(--ink); font-size: 16px; line-height: 1.55; }
-.gl-stamp { margin: 8px 0 0; }
-.gl-stamp .stamp { min-height: 44px; font-size: 15px; white-space: normal; }
+/* ---- letters ---- */
+.az { display: flex; flex-wrap: wrap; margin: 14px 0 0 -10px; }
+.az a { display: grid; place-items: center; min-width: 44px; height: 44px; color: var(--text); font-size: 1.1875rem; font-weight: 500; text-decoration: none; }
+.az a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--key-lo); text-decoration-thickness: 3px; text-underline-offset: .3em; }
 
-/* ---- the letters: 26 keys, each a small card. A letter with no term is the look's "not there yet": a dashed edge, not a link. ---- */
-.gl-az { margin: 20px 0 0; scroll-margin-top: 4px; }
-.gl-az ul { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
-.gl-key { display: grid; place-items: center; height: 44px; border: 2px solid var(--cs-edge); border-radius: var(--cs-r-in); background: var(--cs-card); color: var(--ink-strong); font: 700 19px/1 var(--display); text-decoration: none; }
-a.gl-key:hover { background: var(--cs-quiet); }
-a.gl-key:active { transform: translate(1px, 1px); }
-.gl-key--none { border-style: dashed; background: none; color: var(--muted); font-weight: 600; }
+/* ---- the words, no script: a dictionary ---- */
+.let { padding-top: 40px; }
+.let h2 { font-size: 3rem; font-weight: 400; line-height: 1; letter-spacing: -.04em; }
+.w { margin: 0; font-size: 1.375rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
+.w a { color: var(--ink); text-decoration: none; }
+.w a:hover { text-decoration: underline; text-decoration-color: var(--key-lo); text-decoration-thickness: 3px; text-underline-offset: .22em; }
+.w--see, .w--see a { color: var(--quiet); font-weight: 400; }
+html:not(.js) .w { margin-top: 26px; }
+html:not(.js) .w--see { margin-top: 14px; font-size: 1.0625rem; }
+html:not(.js) .def { max-width: 40em; margin-top: 6px; }
+html:not(.js) .def__name, html:not(.js) .gl__key { display: none; }
+html:not(.js) .def__one + .def__one { margin-top: 14px; }
+html:not(.js) .w:target a, html:not(.js) .w:target + .def .def__text { text-decoration: underline; text-decoration-color: var(--key-lo); text-decoration-thickness: 2px; text-underline-offset: .28em; }
+@media (min-width: 900px) {
+  html:not(.js) .ws { display: grid; grid-template-columns: 17rem minmax(0, 40em); gap: 24px 40px; padding-top: 14px; }
+  html:not(.js) .w { grid-column: 1; margin: 0; } html:not(.js) .w--see { grid-column: 1 / -1; margin: 0; } html:not(.js) .def { grid-column: 2; margin: 3px 0 0; }
+}
+.def__sense { margin-bottom: 4px; color: var(--ink); font-weight: 600; }
+.def__also b { font-weight: 400; color: inherit; }
+.def__foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 24px; font-size: var(--t-small); }
+.src summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; list-style: none; text-decoration: underline; text-decoration-color: var(--wire); text-underline-offset: .28em; }
+.src summary::-webkit-details-marker { display: none; }
+.src summary:hover { text-decoration-color: var(--key-lo); text-decoration-thickness: 2px; }
+.src[open] { flex-basis: 100%; }
+.src p { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.src p a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: inherit; text-decoration-color: var(--wire); text-underline-offset: .28em; }
+.src p a:hover { text-decoration-color: var(--key-lo); text-decoration-thickness: 2px; }
+.def__in { padding-block: 10px; }
 
-/* ---- a letter: an index tab on a rule, its card of terms beneath. The tab and "All letters" stay at the top
-   while the letter's terms pass, and leave with the card's last row. ---- */
-.gl-letter { margin-top: 28px; scroll-margin-top: 0; }
-.gl-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; height: 48px; margin-inline: -32px; padding-inline: 32px; background: var(--ground); }
-.gl-bar::after { content: ''; position: absolute; inset-inline: 32px; bottom: 0; height: 2px; background: var(--cs-edge); }
-.gl-bar h2 { position: relative; z-index: 1; display: grid; place-items: center; min-width: 48px; height: 38px; margin: 0; padding: 0 12px; border: 2px solid var(--cs-edge); border-bottom: 0; border-radius: var(--cs-r-in) var(--cs-r-in) 0 0; background: var(--cs-card); font-size: 24px; line-height: 1; }
-.gl-up { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 2px; color: var(--ink-strong); font: 600 15px/1 var(--display); letter-spacing: 0.02em; white-space: nowrap; text-decoration-color: var(--cs-hair); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-/* A stuck bar sits under the header: the ring is drawn inside the link so its top is never under it (D21 cases E12). */
-.gl-up:focus-visible { outline-offset: -3px; }
-/* A pointer that opens its card has its link flush under the bar (a pointer row has no padding): its ring is drawn inside too, or the bar's paper hides the ring's top. */
-.gl-entry--see:first-child .gl-see a:focus-visible { outline-offset: -3px; }
+/* ---- the words, with the script: running text ---- */
+.js .let { display: grid; grid-template-columns: clamp(38px, 4.4vw, 66px) minmax(0, 1fr); padding-top: clamp(10px, 1.2vw, 18px); }
+.js .let h2 { padding-top: 6px; color: var(--ink); font-size: clamp(1.9rem, 2.9vw, 2.75rem); line-height: 1; }
+.js .ws { display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 1.9vw, 30px); }
+.js .w { max-width: 100%; font-size: clamp(1.25rem, 1.72vw, 1.6rem); font-weight: 500; letter-spacing: -.025em; }
+.js .w--see { font-weight: 400; }
+.js .w a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+.js .w a:focus-visible { outline-offset: 1px; }
+.js .w .see { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.js .w a:has(.via) { flex-wrap: wrap; column-gap: .6em; padding-block: 8px; }
+.js .w .via { color: var(--quiet); font: 400 .74em/1.2 var(--mono); letter-spacing: 0; }
+.js .w.is-on a { box-shadow: inset 0 -3px var(--key-lo); }
+.js .w.is-on a:hover { text-decoration: none; }
+.js .w:not(.is-on) + .def, .js .def[hidden] { display: none; }
 
-/* ---- the card: one row a term. The rule under the tab is the card's top edge. ---- */
-.gl-list { margin: 0; border: 2px solid var(--cs-edge); border-top: 0; border-radius: 0 0 var(--cs-r) var(--cs-r); background: var(--cs-card); }
-.gl-entry { padding: 14px 14px 6px; border-top: 1px solid var(--line); scroll-margin-top: 56px; }
-.gl-entry:first-child { border-top: 0; }
-.gl-entry:last-child { border-radius: 0 0 var(--cs-r-in) var(--cs-r-in); }
-.gl-entry dt { margin: 0; }
-.gl-name { display: inline-block; max-width: 100%; color: var(--ink-strong); font: 700 20px/26px var(--display); letter-spacing: 0.005em; overflow-wrap: anywhere; }
-.gl-also { margin: 2px 0 0; color: var(--muted); font-size: 15px; line-height: 1.4; }
-.gl-also b { color: var(--ink); font-weight: 500; }
-.gl-entry dd { margin: 0; padding-top: 6px; }
-.gl-entry dd + dd { margin-top: 6px; padding-top: 12px; border-top: 1px dashed var(--cs-hair); }
-.gl-sense { margin: 0 0 2px; color: var(--ink-strong); font: 700 17px/1.25 var(--display); letter-spacing: 0.01em; }
-.gl-def { max-width: 36em; margin: 0; color: var(--ink-strong); font-size: 17px; line-height: 26px; }
-/* the two lines under a definition. Each link is 44px tall to a finger. */
-.gl-row { margin: 0; color: var(--muted); font: 600 15px/20px var(--display); letter-spacing: 0.02em; }
-.gl-row a { display: inline-block; max-width: 100%; padding-block: 12px; scroll-margin-top: 56px; }
-.gl-row .gl-label { margin-inline-end: 4px; }
-/* Card stack's links: ink with an underline, as on Home, Tracks and the track page. */
-a.gl-src, .gl-see a { color: var(--ink-strong); text-decoration-color: var(--cs-hair); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-a.gl-src:hover, .gl-see a:hover, .gl-up:hover { text-decoration-color: currentColor; }
-.gl-row--tracks { padding-block: 3px; }
-.gl-tracks { color: var(--ink); }
-/* another spelling, filed at its own letter: one line, the spelling then where to look */
-.gl-entry--see, .gl-entry--see:first-child { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; padding-block: 0; }
-.gl-name--see { color: var(--ink); font-weight: 600; font-size: 18px; }
-.gl-entry--see dd { padding-top: 0; }
-/* where you landed: orange is "here" */
-.gl-entry:target { background: var(--cs-here-wash); box-shadow: inset 4px 0 0 var(--cs-here); }
+.js .hits__what { margin: 16px 0 4px; }
+.js .hits { min-height: calc(100svh - 96px); }
+.js .hits__what b { font-weight: 600; }
+.none { max-width: 26em; padding: 26px 0 60px; }
+.none p { margin-bottom: 22px; }
+.none p:first-child { margin-bottom: 10px; color: var(--ink); font-size: var(--t-big); font-weight: 500; letter-spacing: -.035em; line-height: 1.08; overflow-wrap: anywhere; }
 
-@media (min-width: 640px) {
-  .gl-entry, .gl-entry:first-child { display: grid; grid-template-columns: 180px minmax(0, 1fr); column-gap: 24px; align-items: start; padding: 14px 20px 8px; }
-  .gl-entry dt { grid-row: 1 / span 9; }
-  .gl-entry dd { grid-column: 2; padding-top: 0; }
-  .gl-entry dd + dd { margin-top: 8px; padding-top: 14px; }
-  .gl-entry--see, .gl-entry--see:first-child { align-items: center; padding-block: 0; }
+/* ---- the definition, lit ---- */
+.js .def { position: relative; color: var(--ink); container-type: inline-size; }
+.js .def > * { position: relative; }
+.js .def__name { font-size: clamp(2.5rem, calc(100cqi / (var(--len) * var(--big, .62))), min(9.5rem, 18vh)); font-weight: 500; letter-spacing: -.022em; line-height: .94; outline: 0; }
+.js .def--two { --big: .9; }
+.js .def__also { margin-top: .9em; font-size: 1.0625rem; line-height: 1.4; }
+.js .def__also span { display: none; }
+.js .def__also b { overflow-wrap: anywhere; }
+.js .def__one { margin-top: 20px; }
+.js .def__text { font-size: clamp(1.25rem, 1.72vw, 1.6rem); letter-spacing: -.015em; line-height: 1.4; text-wrap: pretty; }
+.js .def__sense { font-size: 1.0625rem; }
+.js .def__foot { margin-top: 8px; }
+.js .def--two .def__text { font-size: clamp(1.1875rem, 1.42vw, 1.35rem); }
+.js .def--two .def__one { margin-top: 16px; }
+::highlight(found) { text-decoration: underline; text-decoration-color: var(--key-lo); text-decoration-thickness: 3px; }
+
+@media (min-width: 1000px) {
+  .js .gl { display: grid; grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); gap: 0 clamp(56px, 7.2vw, 130px); align-items: start; }
+  .js .pane { display: block; position: sticky; top: 0; max-height: 100vh; padding: clamp(30px, 7vh, 80px) 0 20px; }
+  .js .pane .def { max-height: calc(100vh - clamp(30px, 7vh, 80px) - 20px); overflow-y: auto; scrollbar-width: thin; padding: 4px; margin: -4px; }
+  .pane .pool { --glow-op: .5; inset: -6% -40% -16% -20%; transition: opacity 500ms; }
+  .pane.is-empty .pool { opacity: 0; }
+  .js .wire { display: block; position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .wire path { fill: none; stroke: var(--key-lo); stroke-width: 3; stroke-linecap: round; }
+  .wire circle { fill: var(--key-lo); }
+  .wire.is-new path { animation: reach 420ms var(--ease-move) backwards; }
+  .wire.is-new circle { animation: land 200ms 380ms backwards; }
+  .pane .def.is-new > * { animation: lit 320ms 160ms backwards; }
 }
-@media (min-width: 960px) {
-  .gl-entry, .gl-entry:first-child { grid-template-columns: 220px minmax(0, 1fr); padding-block: 14px; }
-  .gl-entry dd { display: grid; grid-template-columns: minmax(0, 1fr) 220px; column-gap: 24px; align-items: start; }
-  .gl-entry dd + dd { margin-top: 14px; }
-  .gl-entry--see, .gl-entry--see:first-child { padding-block: 0; }
-  .gl-entry--see dd { display: block; }
+@keyframes reach { from { stroke-dashoffset: 1; } }
+@keyframes land { from { opacity: 0; } }
+@keyframes lit { from { opacity: 0; } }
+
+@media (max-width: 999px) {
+  .js .def { flex: 0 0 100%; margin: 0 0 14px; padding: 40px 0 6px; }
+  .js .def::before { content: ''; position: absolute; inset: -30px calc(var(--edge) * -1 - 60px) -40px -120px; border-radius: 50%; background: radial-gradient(closest-side, var(--light), color-mix(in srgb, var(--light) 42%, transparent) 55%, transparent); opacity: var(--glow-op); }
+  /* the line from the word you chose down to its definition */
+  .js .def::after { content: ''; position: absolute; left: var(--from, 20px); top: -2px; width: 3px; height: 30px; border-radius: 3px; background: var(--key-lo); }
+  .js .let, .js .ws { position: relative; }
+  .js .w { position: relative; z-index: 1; }
+  .js .def__name { font-size: clamp(2.2rem, calc(88cqi / (var(--len) * .62)), 5.4rem); }
+  .js .let .def { width: calc(100% + 38px); margin-left: -38px; flex-basis: calc(100% + 38px); --from-shift: 38px; }
 }
-@media (min-width: 1200px) {
-  .gl-entry, .gl-entry:first-child { grid-template-columns: 280px minmax(0, 1fr); column-gap: 32px; }
-  .gl-entry dd { grid-template-columns: minmax(0, 1fr) 300px; column-gap: 32px; }
-}
-/* With a mouse, from 960px, the two lines close up: a link is 26px tall. A finger keeps 44px at every width. */
-@media (min-width: 960px) and (pointer: fine) {
-  .gl-row a { padding-block: 3px; }
-  .gl-row + .gl-row { margin-top: 4px; }
-  .gl-entry--see .gl-row a { padding-block: 7px; }
-}
-/* ---- from 1280px the 26 keys fit one row and stay at the top; a letter's tab then scrolls with its card ---- */
-@media (min-width: 1280px) {
-  .gl-az { position: sticky; top: 0; z-index: 6; margin-inline: -32px; padding: 10px 32px; border-bottom: 1px solid var(--cs-hair); background: var(--ground); }
-  .gl-az ul { grid-template-columns: repeat(26, minmax(0, 1fr)); gap: 2px; }
-  .gl-bar { position: relative; top: auto; }
-  .gl-up { display: none; }
-  .gl-letter { scroll-margin-top: 58px; }
-  .gl-entry, .gl-row a { scroll-margin-top: 66px; }
-}
-/* ---- a phone ---- */
-@media (max-width: 599px) {
-  .gl { padding-top: 28px; padding-inline: 14px; }
-  .gl-head h1 { font-size: 44px; }
-  .gl-lead { font-size: 18px; }
-  .gl-az ul { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
-  .gl-bar { margin-inline: -14px; padding-inline: 14px; }
-  .gl-bar::after { inset-inline: 14px; }
-}
-@media (max-width: 374px) {
-  .gl-az ul { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+@media (min-width: 1000px) and (pointer: fine) { .js .az { flex-wrap: nowrap; margin-left: -8px; } .js .az a { flex: 0 1 36px; min-width: 24px; } .js .w a { min-width: 0; } }
+@media (max-width: 719px) {
+  .js .find { margin-top: 12px; }
+  .az { justify-content: space-between; margin: 8px -6px 0; } .az a { flex: 1 0 13.5%; }
+  .js .w { font-size: 1.1875rem; }
+  .js .ws { gap: 0 20px; }
 }
 </style>

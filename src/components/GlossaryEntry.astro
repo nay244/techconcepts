@@ -1,57 +1,43 @@
 ---
-// One item of the Glossary page (prototypes/d9-glossary.md §3, prototypes/d9a-glossary-independent.md §3): an entry with a definition for each meaning, or a pointer
-// from another spelling to its entry. Styled by the page.
+// One item of the Glossary's index (prototypes/d29-pages.md): a term as a word with its definitions after it, or another
+// name as a grey word that leads to its term. Styled by the page; the page's script moves a definition to where it is read.
 import type { GlossaryItem } from '../lib/glossary';
 
 interface Props {
   item: GlossaryItem;
 }
 const { item } = Astro.props;
+const AND = new Intl.ListFormat('en', { type: 'conjunction' });
+// The name is as large as its longest word allows; a name of several words is never larger than a six-letter word.
+const nameWords = item.name.split(/\s+/);
+const len = Math.max(...nameWords.map((w) => w.length), nameWords.length > 1 ? 6 : 4);
 ---
 
 {
   item.kind === 'pointer' ? (
-    <div class="gl-entry gl-entry--see" id={item.id}>
-      <dt>
-        <span class="gl-name gl-name--see">{item.name}</span>
-      </dt>
-      <dd>
-        <p class="gl-row gl-see">
-          See <a href={`#${item.entryId}`}>{item.entryTerm}</a>
-        </p>
-      </dd>
-    </div>
+    <p class="w w--see" id={item.id}><a href={`#${item.entryId}`}>{item.name}<span class="see">, see {item.entryTerm}</span></a></p>
   ) : (
-    <div class="gl-entry" id={item.id}>
-      <dt>
-        <span class="gl-name">{item.name}</span>
+    <Fragment>
+      <h3 class="w" id={item.id}><a href={`#${item.id}`}>{item.name}</a></h3>
+      <div class:list={['def', { 'def--two': item.definitions.length > 1 }]} id={`def-${item.id}`} style={`--len:${len}`}>
+        <p class="def__name">{item.name}</p>
         {item.also.length > 0 && (
-          <p class="gl-also">
-            Also called {item.also.map((a, i) => <Fragment>{i > 0 ? ', ' : ''}<b>{a}</b></Fragment>)}
-          </p>
+          <p class="def__also"><span>Also called</span> {item.also.map((a, i) => <Fragment>{i > 0 ? ', ' : ''}<b class="name">{a}</b></Fragment>)}</p>
         )}
-      </dt>
-      {item.definitions.map((d) => (
-        <dd>
-          <div class="gl-body">
-            {d.label !== undefined && <p class="gl-sense">{d.label}</p>}
-            <p class="gl-def">{d.text}</p>
+        {item.definitions.map((d) => (
+          <div class="def__one">
+            {d.label !== undefined && <p class="def__sense">{d.label}</p>}
+            <p class="def__text">{d.text}</p>
+            <div class="def__foot">
+              <details class="src">
+                <summary>{d.sources.length} {d.sources.length === 1 ? 'source' : 'sources'}</summary>
+                <p>{d.sources.map((s) => <Fragment><a href={s.url} target="_blank" rel="noopener" title={s.places} aria-label={`${s.short}: ${s.places} (opens in a new tab)`}>{s.short}</a>{' '}</Fragment>)}</p>
+              </details>
+              {d.tracks.length > 0 && <p class="def__in">Described in {AND.format(d.tracks)}</p>}
+            </div>
           </div>
-          <div class="gl-foot">
-            <p class="gl-row">
-              <span class="gl-label">Sources</span>{' '}
-              {d.sources.map((s, i) => (
-                <Fragment>{i > 0 ? ', ' : ''}<a class="gl-src" href={s.url} target="_blank" rel="noopener" title={s.places} aria-label={`${s.short}: ${s.places} (opens in a new tab)`}>{s.short}</a></Fragment>
-              ))}
-            </p>
-            {d.tracks.length > 0 && (
-              <p class="gl-row gl-row--tracks">
-                <span class="gl-label">Described in</span> <span class="gl-tracks">{d.tracks.join(', ')}</span>
-              </p>
-            )}
-          </div>
-        </dd>
-      ))}
-    </div>
+        ))}
+      </div>
+    </Fragment>
   )
 }
