@@ -508,7 +508,7 @@ test('each table takes the mockup’s words: its title, who keeps it, its column
     ],
     [
       'written',
-      'What the packet’s header says',
+      'What’s written on the packet',
       'as it travels',
       'where',
       [['Where', false], ['From', false], ['To', false], ['TTL', false]],
