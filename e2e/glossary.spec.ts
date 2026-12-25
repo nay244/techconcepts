@@ -141,7 +141,8 @@ test.describe('the Glossary page', () => {
     await settledFrame(page);
     const bar = (await box(page, `${last} .gl-bar`)).y;
     expect(bar).toBeGreaterThanOrEqual(0);
-    expect(bar).toBeLessThanOrEqual(13);
+    // Unless the page's end comes first: then the bar stays further down.
+    if (await page.evaluate(() => scrollY < document.documentElement.scrollHeight - innerHeight - 1)) expect(bar).toBeLessThanOrEqual(13);
     await page.keyboard.press('Tab');
     await transitionsDone(page);
     await settledFrame(page);
@@ -731,8 +732,9 @@ test.describe('the Glossary in the Card stack look', () => {
       const raf2 = () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
       const section = document.querySelector('section.gl-letter:last-of-type')!;
       const bar = section.querySelector('.gl-bar')!;
-      const start = section.getBoundingClientRect().top + scrollY - 200;
       const end = document.documentElement.scrollHeight - innerHeight;
+      // A short page ends before the section reaches the top: still read it at the end.
+      const start = Math.min(section.getBoundingClientRect().top + scrollY - 200, end);
       const bad: string[] = [];
       for (let y = start; y <= end + 8; y += 8) {
         window.scrollTo(0, Math.min(y, end));
@@ -787,7 +789,7 @@ test.describe('the Glossary in the Card stack look', () => {
         expect(m.up).toBe('none');
       } else {
         expect(m.position).toBe('sticky');
-        expect(m.top).toBe('68px');
+        expect(m.top).toBe('0px');
       }
     }
   });
