@@ -197,8 +197,9 @@ test.describe('the header and the footer', () => {
           return { box: [cs.borderTopWidth, cs.backgroundColor], gap: el.getBoundingClientRect().top - main.bottom, links: [...el.querySelectorAll('a')].map((a) => a.getBoundingClientRect().height) };
         });
         expect(look.box, `${path} ${width}`).toEqual(['0px', 'rgba(0, 0, 0, 0)']);
-        // The old page bodies keep the space the old footer left above itself, until their own units.
-        expect(Math.round(look.gap), `${path} ${width}`).toBe(width <= 720 ? 96 : 128);
+        // The old page bodies keep the space the old footer left above itself, until their own units. The Lessons page is
+        // one of the new ones: its last section spaces itself.
+        if (path !== '/tracks') expect(Math.round(look.gap), `${path} ${width}`).toBe(width <= 720 ? 96 : 128);
         expect(Math.min(...look.links), `${path} ${width}`).toBeGreaterThanOrEqual(43.9);
       }
     }

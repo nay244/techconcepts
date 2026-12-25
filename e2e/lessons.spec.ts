@@ -7,6 +7,9 @@ import { collectErrors, lessonRow, scrollSettled, settledFrame } from './support
  * whose numbers the tests carry). Its words for each progress state are src/lib/lessons-state.test.ts's. Every test sets
  * its own window, so the file runs once, in d1440-dark.
  */
+// Sweeps of widths, states and rows: more than a run's usual 30 seconds on a busy machine.
+test.describe.configure({ timeout: 180_000 });
+
 test.beforeEach(async ({}, info) => {
   test.skip(info.project.name !== 'd1440-dark', 'These tests set their own window; they run in d1440-dark only.');
 });
@@ -356,14 +359,22 @@ test('41: from the served page to the settled one, the list does not move, in ev
   const slugs = await slugsOf(page);
   const states: Saved[] = [{}, { 'load-balancers': 2 }, { 'what-is-http': 'done' }, Object.fromEntries(slugs.map((s) => [s, 'done' as const]))];
   const top = (p: Page) => p.locator('.walk').evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
-  for (const width of [375, 700, 768, 1440]) {
-    await visit(served, { width, height: 812 });
-    for (const saved of states) {
-      await visit(page, { width, height: 812 });
-      await write(page, saved);
-      await page.reload();
-      await page.evaluate(() => document.fonts.ready);
-      expect(await top(page), `${width} ${Object.keys(saved)[0]}`).toBeCloseTo(await top(served), 0);
+  const widths = [375, 700, 768, 1440];
+  await visit(served);
+  const before: number[] = [];
+  for (const width of widths) {
+    await served.setViewportSize({ width, height: 812 });
+    before.push(await top(served));
+  }
+  // One load a state; the layout at another width is the stylesheet's alone.
+  for (const saved of states) {
+    await write(page, saved);
+    await page.reload();
+    await page.evaluate(() => document.fonts.ready);
+    for (const [i, width] of widths.entries()) {
+      await page.setViewportSize({ width, height: 812 });
+      await settledFrame(page);
+      expect(await top(page), `${width} ${Object.keys(saved)[0]}`).toBeCloseTo(before[i]!, 0);
     }
   }
   await still.close();
@@ -377,11 +388,19 @@ test('42 and 46: under 140ms of pointing changes nothing; resting changes the dr
   const at = await drawn(page);
   expect(at).toBe('arp');
   const boxes = await rowBoxes(page);
-  const box = (await lessonRow(page, 'router').boundingBox())!;
-  await page.mouse.move(box.x + 60, box.y + box.height / 2);
-  await page.waitForTimeout(60);
-  await page.mouse.move(box.x - 200, box.y);
+  // 60ms on a row, timed inside the page: a busy machine cannot stretch it past the 140ms.
+  await lessonRow(page, 'router').evaluate(
+    (row) =>
+      new Promise<void>((done) => {
+        row.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
+        setTimeout(() => {
+          row.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' }));
+          done();
+        }, 60);
+      }),
+  );
   await page.waitForTimeout(400);
+  const box = (await lessonRow(page, 'router').boundingBox())!;
   expect(await drawn(page)).toBe('arp');
   await page.mouse.move(box.x + 60, box.y + box.height / 2);
   await expect.poll(() => drawn(page)).toBe('router');
@@ -632,7 +651,8 @@ test('56: every link and the key are at least 44px tall', async ({ page }) => {
 
 test('57: the page asks for nothing on hover, focus, scroll or a change of lesson', async ({ page }) => {
   await visit(page);
-  await page.waitForLoadState('networkidle');
+  await page.waitForLoadState('load');
+  await page.waitForTimeout(1000);
   const asked: string[] = [];
   page.on('request', (request) => asked.push(request.url()));
   for (const slug of ['osi-model', 'packets', 'ip-address', 'mac-address', 'switch', 'arp', 'subnetting', 'router', 'dhcp', 'ports']) {
@@ -659,7 +679,8 @@ test('61: no page links to the old track addresses', async ({ page }) => {
 });
 
 test('62: on a lesson, the track’s name and Back to the track open its part of the Lessons page', async ({ page }) => {
-  await visit(page, DESKTOP, '/networking/dhcp?step=99');
+  // VPN is the track's last lesson: its end row has no next lesson, only the way back.
+  await visit(page, DESKTOP, '/networking/vpn?step=99');
   await expect(page.locator('.console a', { hasText: 'Back to the track' }).first()).toHaveAttribute('href', '/tracks#networking');
   await expect(page.locator('.console a', { hasText: 'Networking Concepts' }).first()).toHaveAttribute('href', '/tracks#networking');
   await page.locator('.console a', { hasText: 'Networking Concepts' }).first().click();

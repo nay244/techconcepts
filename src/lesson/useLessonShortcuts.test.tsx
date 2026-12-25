@@ -82,7 +82,7 @@ test('form controls, buttons and links keep their keys', () => {
   const { calls } = setup();
   fireEvent.keyDown(place('<input type="range" />'), { key: 'ArrowRight' });
   fireEvent.keyDown(place('<button type="button">Go</button>'), { key: ' ' });
-  fireEvent.keyDown(place('<a href="/networking">Track</a>'), { key: 'ArrowLeft' });
+  fireEvent.keyDown(place('<a href="/tracks#networking">Track</a>'), { key: 'ArrowLeft' });
   expect(calls).toEqual([]);
 });
 
