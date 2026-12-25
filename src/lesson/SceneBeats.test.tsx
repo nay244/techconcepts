@@ -90,8 +90,8 @@ test('the HTML fits the window whole, and always names both files', () => {
     const fit = fitOf(w, h);
     const lines = htmlFor(fit);
     expect(lines.join('')).toMatch(/^<link rel=stylesheet href=\/style\.css><img src=\/logo\.png>/);
-    // 12px type is 7.21px a character, set 0.4px closer in the narrowest phones.
-    const widest = Math.max(...lines.map((l) => l.length)) * (fit.room === 'narrow' ? 6.81 : 7.21);
+    // 12px type is 7.21px a character, set 0.6px closer in the narrowest phones.
+    const widest = Math.max(...lines.map((l) => l.length)) * (fit.room === 'narrow' ? 6.61 : 7.21);
     expect(widest, `${w}×${h}`).toBeLessThanOrEqual(fit.has - 14);
     expect(lines.length * (fit.close ? 14 : 17) + 19, `${w}×${h}`).toBeLessThanOrEqual(fit.side ? hasHeight(fit) : fit.band.height);
   }

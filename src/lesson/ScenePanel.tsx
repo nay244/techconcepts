@@ -174,7 +174,9 @@ export function ScenePanel({ unit, figure, figureData, derived, playback, reduce
     const left = Math.min(Math.max(fit.x + x * fit.scale - half, from), room - 2 * half - 6);
     const past = Math.max(0, (left - fit.x) / fit.scale - LAPTOP_END);
     const top = [pending.from, pending.to].includes('resolver') ? Math.min(LANE, Math.max(y + UNDER, LANE - past)) : LANE;
-    el.style.transform = `translate(${left.toFixed(1)}px, ${(fit.y + top * fit.scale).toFixed(1)}px)`;
+    // On the narrowest phones' map that level is in the band, whose words come first.
+    const down = Math.min(fit.y + top * fit.scale, fit.side ? Infinity : fit.band.top - el.offsetHeight);
+    el.style.transform = `translate(${left.toFixed(1)}px, ${down.toFixed(1)}px)`;
     el.style.visibility = 'visible';
   };
   const putTag = useRef(placeTag);

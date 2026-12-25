@@ -182,9 +182,9 @@
   .beats__facts { display: block; padding-top: 3px; white-space: nowrap; }
   .beats__facts dt { float: left; clear: left; margin-inline-end: 5px; }
   .beats__bar { letter-spacing: -.3px; }
-  .beats__html { letter-spacing: -.4px; }
+  .beats__html { letter-spacing: -.6px; }
   .beats__words i:last-child { display: none; }
-  .beats__who { flex-wrap: nowrap; gap: 6px; line-height: 14px; }
+  .beats__who { flex-wrap: nowrap; gap: 5px; line-height: 14px; white-space: nowrap; }
   .beats__kind { gap: 0; }
   .beats__kind span { display: none; }
   .beats__way { flex: none; order: 0; }

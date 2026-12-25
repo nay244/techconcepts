@@ -112,7 +112,7 @@ export function fitOf(w: number, h: number, least = h, bare = false): Fit {
   const width = Math.min(w - 24, 720);
   const height = Math.min(h - map.foot - 12, 92);
   const room = width < 340 ? 'narrow' : width < 500 ? 'phone' : 'wide';
-  const has = room === 'narrow' ? 156 : room === 'phone' ? Math.max(177, 0.44 * width) : Math.min(0.46 * width, 308);
+  const has = room === 'narrow' ? 148 : room === 'phone' ? Math.max(177, 0.44 * width) : Math.min(0.46 * width, 308);
   return { ...box, band: { left: (w - width) / 2, top: map.foot + 6, width, height }, has, room, close: height < 80 };
 }
 
