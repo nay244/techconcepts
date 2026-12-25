@@ -171,7 +171,7 @@ test.describe('desktop', () => {
       // The same exchange with the line sealed is the next lesson.
       const sealed = d.locator('.demo__sealed');
       await expect(sealed).toContainText('And HTTPS?');
-      await expect(sealed).toContainText('HTTPS is HTTP with one extra job before the asking: seal the line.');
+      await expect(sealed).toContainText('HTTPS is HTTP with one step added before the browser requests a page: it sets up encryption with the site.');
       await expect(sealed.getByRole('link')).toHaveText('Lesson 2: HTTPS');
       await expect(sealed.getByRole('link')).toHaveAttribute('href', '/how-the-internet-works/what-is-https');
       // The sources are the block D5 designed (the cases below, in "H1"); here, that the first is the lesson's first.
