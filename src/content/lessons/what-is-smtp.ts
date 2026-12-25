@@ -304,7 +304,7 @@ export default defineLesson({
           ],
           facts: [
             { label: 'Greeting', value: '220 smtp.example.net ready', backing: { traces: ['deep-codes', 'term-reply', 'fact-greeting'] } },
-            { label: 'Extended hello', value: 'EHLO [192.168.1.100]', backing: { traces: ['term-ehlo', 'fact-ehlo-name'] } },
+            { label: 'Starts with', value: 'EHLO [192.168.1.100]', backing: { traces: ['term-ehlo', 'fact-ehlo-name'] } },
             { label: 'Log in', value: 'AUTH PLAIN, then 235', backing: { traces: ['term-auth', 'fact-plain', 'deep-codes'] } },
             { label: 'Codes', value: '220 ready, 250 OK, 235 logged in', backing: { traces: ['deep-codes'] } },
           ],
@@ -914,7 +914,7 @@ export default defineLesson({
           facts: [
             { label: 'Sent together', value: 'MAIL FROM, RCPT TO, DATA', backing: { traces: ['fact-pipelining', 'term-envelope', 'term-data'] } },
             { label: 'Replies', value: '250, 250, 354', backing: { traces: ['deep-codes', 'fact-pipelining'] } },
-            { label: 'Result', value: '250: in Sam’s mailbox', backing: { traces: ['fact-250', 'why-3'] } },
+            { label: 'Result', value: '250: Sam’s server has it', backing: { traces: ['fact-250', 'why-3'] } },
             { label: 'Collected later by', value: 'POP3 or IMAP', backing: { traces: ['why-3'] } },
           ],
           events: [
@@ -997,10 +997,10 @@ export default defineLesson({
               src: IN,
               dst: OUT_RELAY,
               size: '—',
-              sum: 'Replies 250: delivered to Sam’s mailbox.',
-              info: '250 OK: delivered',
+              sum: 'Replies 250: message accepted.',
+              info: '250 OK: accepted',
               hold: { in: true },
-              rows: [{ key: 'leg2', cells: ['2', 'smtp.example.net', 'mx.example.org', '250 delivered'] }],
+              rows: [{ key: 'leg2', cells: ['2', 'smtp.example.net', 'mx.example.org', '250 accepted'] }],
             }),
           ],
           backing: {

@@ -424,7 +424,7 @@ test('each protocol’s table ends with the mockup’s rows', () => {
   expect(cells('smtp', 'trip')).toEqual([
     ['1', 'Your laptop', 'smtp.example.net', '250 queued'],
     ['Lookup', 'smtp.example.net', 'DNS resolver', 'MX: mx.example.org'],
-    ['2', 'smtp.example.net', 'mx.example.org', '250 delivered'],
+    ['2', 'smtp.example.net', 'mx.example.org', '250 accepted'],
   ]);
   // Deleted at QUIT: POP3 leaves the mailbox empty, and its letters on the laptop.
   expect(cells('pop3', 'mailbox')).toEqual([
