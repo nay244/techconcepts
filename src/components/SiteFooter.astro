@@ -1,96 +1,57 @@
 ---
-import { logoMark } from '../art/logo';
+// The site's footer (prototypes/d27-home.md): one line and the three places. It is the layout's, after main, so as a
+// child of body it is the page's contentinfo landmark already; the role is said outright all the same. Its tokens and
+// focus ring come with SiteHeader, which always renders alongside it.
+interface Props {
+  /** The chapter light the footer stands in (system.css section 2): a field of that colour behind it. */
+  light?: 'orange' | 'blue' | 'green' | 'brown' | 'violet' | 'teal' | 'rose' | 'gold';
+}
 
-// The brand rules (.brand) come with SiteHeader, which always renders alongside this.
-// The footer is the layout's, after main (BaseLayout), so as a child of body it is the page's contentinfo landmark
-// already; the role is said outright all the same, belt and braces.
+const { light } = Astro.props;
 ---
 
-<footer class="site-foot" role="contentinfo">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="brand" href="/" aria-label="TechConcepts home">
-          <Fragment set:html={logoMark()} />
-          <b>TechConcepts</b>
-        </a>
-        <p>Guided visual lessons on how technology works.</p>
-      </div>
-      <div>
-        <h3>Learn</h3>
-        <ul>
-          <li><a href="/how-the-internet-works">How the Internet Works</a></li>
-          <li><a href="/networking">Networking Concepts</a></li>
-          <li><a href="/tracks">All tracks</a></li>
-          <li><a href="/glossary">Glossary</a></li>
-          <li><a href="/#try">How a lesson works</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Site</h3>
-        <ul>
-          <li><a href="/about">About</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-base">Your progress is saved only in this browser.</div>
-  </div>
+<footer class="site-foot" role="contentinfo" data-light={light}>
+  <p>TechConcepts. Your progress is saved only in this browser.</p>
+  <a href="/tracks">Lessons</a>
+  <a href="/glossary">Glossary</a>
+  <a href="/about">About</a>
 </footer>
 
 <style is:global>
   .site-foot {
-    margin-top: 128px;
-    border-top: 1px solid var(--line);
-    background: var(--bg-soft);
+    display: flex;
+    flex-wrap: wrap;
+    flex: none;
+    align-items: center;
+    gap: 4px 28px;
+    padding: 26px var(--edge) 34px;
+    color: var(--quiet);
+    font: 400 0.9375rem/1.6 var(--sans);
   }
-  .foot-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
-    gap: 32px;
-    padding: 56px 0 40px;
+  /* On a field, the small words are the running text's colour. --field is system.css's, set by data-light. */
+  .site-foot[data-light] {
+    background: var(--field);
+    color: var(--text);
   }
-  .foot-grid p {
-    margin: 14px 0 0;
-    max-width: 24em;
-    color: var(--muted);
-    font-size: 15.5px;
+  .site-foot p {
+    margin: 0 auto 0 0;
   }
-  .foot-grid h3 {
-    margin: 4px 0 14px;
-    font: 600 17px/1.2 var(--display);
-    color: var(--ink-strong);
-  }
-  .foot-grid ul {
-    display: grid;
-    gap: 10px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: 15.5px;
-  }
-  .foot-grid ul a {
-    color: var(--muted);
+  .site-foot a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    color: var(--text);
     text-decoration: none;
   }
-  .foot-grid ul a:hover {
-    color: var(--ink-strong);
+  .site-foot a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
-  .foot-base {
-    border-top: 1px solid var(--line);
-    padding: 20px 0 28px;
-    font-size: 14px;
-    color: var(--muted);
-  }
-
   @media (max-width: 720px) {
-    .site-foot {
-      margin-top: 96px;
-    }
-    .foot-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-    .foot-grid > div:first-child {
-      grid-column: 1 / -1;
+    .site-foot p {
+      flex-basis: 100%;
     }
   }
 </style>

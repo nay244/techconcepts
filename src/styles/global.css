@@ -158,24 +158,6 @@ table.data {
   padding: 0 32px;
 }
 
-/* Hidden until focused, then the first thing a keyboard user sees. */
-.skip-link {
-  position: absolute;
-  top: var(--space-2);
-  left: var(--space-2);
-  z-index: 10;
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--card-2);
-  color: var(--ink-strong);
-  transform: translateY(-200%);
-}
-
-.skip-link:focus {
-  transform: none;
-}
-
 /* Transitions are off under reduced motion, not shortened: a transition of 0.01ms still paints its start value for one frame, so a
    reader saw every change a frame late. A duration of 0s makes none. Animations keep 0.01ms: their first frame is the one they draw. */
 @media (prefers-reduced-motion: reduce) {

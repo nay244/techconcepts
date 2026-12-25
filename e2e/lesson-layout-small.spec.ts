@@ -56,56 +56,13 @@ const SMALL = [[1099, 800], [1024, 768], [959, 700], [900, 600], [768, 1024], [3
 
 // ---------------------------------------------------------------- the header (cases 1, 3, 5, 51)
 
-test('1: the site’s header is at y 0, 69px tall with its rule, at 1024×768, 768×1024 and 375×812; no footer', async ({ page }) => {
+test('1: the site’s header is at y 0, 69px tall, at 1024×768, 768×1024 and 375×812; no footer', async ({ page }) => {
   for (const [w, h] of [[1024, 768], [768, 1024], [375, 812]] as const) {
     await at(page, w, h, DHCP);
     near(await box(page, '.site-head'), [0, 0, w, 69], `header at ${w}`, 1);
     await expect(page.getByRole('contentinfo')).toHaveCount(0);
   }
 });
-
-for (const colorScheme of ['dark', 'light'] as const) {
-  test(`3, 51 (${colorScheme}): the header’s menu lies over the lesson at 375×812, 768×1024 and 959×700: five links hit-test to themselves, an opaque panel, no page scroll, nothing moves; Escape, a second press and a link close it`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme });
-    for (const [w, h] of [[375, 812], [768, 1024], [959, 700]] as const) {
-      await at(page, w, h, DHCP, 2);
-      await expect(page.locator('.site-head .theme-toggle')).toBeVisible();
-      const menu = page.locator('#menu');
-      await expect(menu).toBeVisible();
-      const sceneBefore = await box(page, '.console__scene');
-      await menu.click();
-      const panel = page.locator('#menu-panel');
-      await expect(panel).toBeVisible();
-      await settledFrame(page);
-      await expect(panel.getByRole('link')).toHaveCount(5);
-      const panelBox = await box(page, '#menu-panel');
-      expect(panelBox[1], `the panel starts at the header's foot at ${w}`).toBeGreaterThanOrEqual(67.5);
-      expect(panelBox[1]).toBeLessThanOrEqual(69.5);
-      const covered = await panel.getByRole('link').evaluateAll((links) =>
-        links.map((a) => {
-          const r = a.getBoundingClientRect();
-          const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-          return hit === a || a.contains(hit);
-        }),
-      );
-      expect(covered, `${w}: every link is on top`).toEqual([true, true, true, true, true]);
-      expect(await panel.evaluate((el) => /rgba?\((\d+), (\d+), (\d+)(, ([\d.]+))?\)/.exec(getComputedStyle(el).backgroundColor)?.[5] ?? '1')).toBe('1');
-      expect(await pageOverflow(page), `${w}: the page does not scroll`).toEqual({ down: 0, sideways: 0 });
-      near(await box(page, '.console__scene'), sceneBefore, `${w}: nothing moved`);
-      await page.keyboard.press('Escape');
-      await expect(panel).toBeHidden();
-      await expect(menu).toBeFocused();
-      await menu.click();
-      await expect(panel).toBeVisible();
-      await menu.click();
-      await expect(panel).toBeHidden();
-      await menu.click();
-      await page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault(), true));
-      await panel.getByRole('link').first().click();
-      await expect(panel).toBeHidden();
-    }
-  });
-}
 
 for (const [w, h] of [[1024, 768], [375, 812]] as const) {
   test(`5 at ${w}×${h}: one main, one #main, one banner; Tab, Enter on the skip link, Tab lands in the scene’s Network button`, async ({ page }) => {
@@ -116,7 +73,7 @@ for (const [w, h] of [[1024, 768], [375, 812]] as const) {
     await expect(page.getByRole('banner')).toHaveCount(1);
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     await page.keyboard.press('Tab');
-    await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
+    await expect(page.getByRole('link', { name: 'Skip to the page' })).toBeFocused();
     await page.keyboard.press('Enter');
     expect(page.url()).toMatch(/#main$/);
     await page.keyboard.press('Tab');
@@ -128,7 +85,7 @@ for (const [w, h] of [[1024, 768], [375, 812]] as const) {
 
 // ---------------------------------------------------------------- the page (cases 6, 8)
 
-test('6: the page never scrolls at any place of DHCP, OSI Model, TCP, What is DHCP, Firewalls and Subnetting, at 1099×800 to 320×568, in both themes, with Go deeper open, the sheet open, the menu open', async ({ page }) => {
+test('6: the page never scrolls at any place of DHCP, OSI Model, TCP, What is DHCP, Firewalls and Subnetting, at 1099×800 to 320×568, in both themes, with Go deeper open, the sheet open', async ({ page }) => {
   test.setTimeout(1_200_000);
   const pages = [[DHCP, 8], [OSI, 13], [TCP_UDP, 8], [WHAT_DHCP, 9], [FIREWALLS, 9], [SUBNETTING, 9]] as const;
   for (const colorScheme of ['dark', 'light'] as const) {
@@ -142,7 +99,7 @@ test('6: the page never scrolls at any place of DHCP, OSI Model, TCP, What is DH
           expect(await pageOverflow(page), `${path} place ${i} at ${w}x${h} ${colorScheme}`).toEqual({ down: 0, sideways: 0 });
         }
       }
-      // Learn with Go deeper open; the sheet; the menu.
+      // Learn with Go deeper open; the sheet.
       await at(page, w, h, DHCP, 'learn');
       const deeper = page.locator('.explain__deeper summary').first();
       if ((await deeper.count()) > 0) {
@@ -152,11 +109,6 @@ test('6: the page never scrolls at any place of DHCP, OSI Model, TCP, What is DH
       await page.locator('.top__lessons').click();
       await expect(page.getByRole('dialog', { name: 'All 20 lessons' })).toBeVisible();
       expect(await pageOverflow(page), `the sheet at ${w}x${h} ${colorScheme}`).toEqual({ down: 0, sideways: 0 });
-      await page.keyboard.press('Escape');
-      if (w < 960) {
-        await page.locator('#menu').click();
-        expect(await pageOverflow(page), `the menu at ${w}x${h} ${colorScheme}`).toEqual({ down: 0, sideways: 0 });
-      }
     }
   }
 });
@@ -494,15 +446,13 @@ test.describe('without JavaScript', () => {
       for (const path of [DHCP, OSI]) {
         await page.goto(path);
         const buttons = await page.locator('button:visible').evaluateAll((els) => els.map((el) => el.id));
-        expect(buttons, `${path} at ${w}`).toEqual(w < 960 ? ['menu'] : []);
+        expect(buttons, `${path} at ${w}`).toEqual([]);
         await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
         await expect(page.locator('.console__log td[data-idle] noscript .log__nojs')).toHaveText('This lesson needs JavaScript to play.');
         await expect(page.locator('.console__explain .explain__title')).toBeVisible();
         await expect(page.locator('.console__stage svg[data-figure]')).toBeVisible();
-        if (w >= 960) {
-          const hrefs = await page.locator('.site-head nav a').evaluateAll((a) => a.map((l) => l.getAttribute('href')));
-          expect(hrefs.slice(0, 5)).toEqual(['/tracks', '/glossary', '/#try', '/#sources', '/about']);
-        }
+        const hrefs = await page.locator('.site-head nav a').evaluateAll((a) => a.map((l) => l.getAttribute('href')));
+        expect(hrefs).toEqual(['/tracks', '/glossary', '/about']);
         await expect(page.locator('.stamp')).toHaveCount(0);
         // The track's lessons are links at the foot of the stacked page: the part with this lesson open, the others details.
         expect(await page.locator('.console__track a:visible').count(), `${path}: the track’s links`).toBeGreaterThanOrEqual(2);
@@ -620,28 +570,6 @@ for (const [w, h, js] of [[1024, 768, false], [375, 812, false], [1024, 599, tru
 }
 
 // ---------------------------------------------------------------- B23 review 1 (E28 to E31)
-
-for (const [w, h] of [[375, 812], [768, 1024]] as const) {
-  test(`47 menu open at ${w}×${h} (B1, E28): Tab from About into the lesson closes the menu, and every focused element hit-tests to itself`, async ({ page }) => {
-    await at(page, w, h, DHCP, 4);
-    await page.locator('#menu').click();
-    const panel = page.locator('#menu-panel');
-    await expect(panel).toBeVisible();
-    await panel.getByRole('link', { name: 'About' }).focus();
-    for (let i = 0; i < 5; i += 1) {
-      await page.keyboard.press('Tab');
-      await expect(panel, `after Tab ${i + 1} the panel is closed`).toBeHidden();
-      const f = await describeFocus(page);
-      expect(f.hit, `Tab ${i + 1}: ${f.key} is covered`).toBe(true);
-      expect(f.region, `Tab ${i + 1}`).not.toBe('header');
-    }
-    // As on every page, Escape and a second press still close it.
-    await page.locator('#menu').click();
-    await expect(panel).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(panel).toBeHidden();
-  });
-}
 
 test('47 (F1): clippingContainers names the fixed panel that cuts a link, and not the boxes above it', async ({ page }) => {
   await at(page, 375, 812, DHCP, 6);

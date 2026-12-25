@@ -6,6 +6,8 @@
 // Nothing reads progress: a returning visitor sees the same page.
 // The look is the Card stack (prototypes/d17-home-card-stack.md): cards with a hard edge on Patch's ground. It is scoped to this
 // page, so the header, the footer and every other page keep Patch.
+import '../styles/global.css';
+import '../art/lumen.css';
 import { coverStill, type CoverId } from '../art/figures/covers';
 import { pageFigure } from '../art/figures/pages';
 import { cropViewBox } from '../art/ids';
@@ -42,7 +44,7 @@ const css = demoCss(demo);
 const addrParts = (text: string): string[] => text.split(/(?<= ·) /);
 ---
 
-<BaseLayout
+<BaseLayout tokens
   title="TechConcepts"
   description="Short visual lessons on how technology works. Watch a real exchange play one step at a time, read what happened in plain words, then try a few questions. Free, with no account."
 >
@@ -335,18 +337,11 @@ const addrParts = (text: string): string[] => text.split(/(?<= ·) /);
       scroll-behavior: auto;
     }
   }
-  /* The 68px sticky header must not hide what has keyboard focus: the root keeps 80px above anything scrolled into view
-     and 12px below it (the footer's rings), and while the header's menu is open (below 960px; from there up the menu is not
-     drawn) its height, 391px on Home at 320 to 959 wide, plus 12px. If the menu's links change, this number changes with them.
+  /* The root keeps 80px above anything scrolled into view and 12px below it (the footer's rings).
      Every scroll margin below is what a landing wanted less the 80px, so each lands where it always has. */
   :global(html) {
     scroll-padding-top: 80px;
     scroll-padding-bottom: 12px;
-  }
-  @media (max-width: 959px) {
-    :global(html:has(#menu-panel:not([hidden]))) {
-      scroll-padding-top: 403px;
-    }
   }
   :global(main) {
     --gap: clamp(56px, 7vw, 96px);

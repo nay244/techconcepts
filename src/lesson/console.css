@@ -28,7 +28,7 @@
     'track stage guide'
     'low low guide';
   gap: 12px;
-  /* The site's header (69px with its rule) stands over the page, so the console is the window less that. */
+  /* The site's header (69px here) stands over the page, so the console is the window less that. */
   height: calc(100vh - 69px);
   height: calc(100dvh - 69px);
   padding: 12px;
@@ -39,22 +39,14 @@
   font: 15px/1.5 var(--sans);
 }
 
-/* The site's header is sticky and 69px tall: a focused element scrolled into view on the stacked page (JavaScript off under
-   1100px, a phone on its side) is never left under it. Where the page does not scroll this changes nothing. */
+/* A focused element scrolled into view on the stacked page (JavaScript off under 1100px, a phone on its side) keeps the
+   header's height above it. Where the page does not scroll this changes nothing. */
 :root:has(.console) {
   scroll-padding-top: 69px;
 }
-/* The two rules the Lesson page adds to the header. The first lifts the focused skip link over the sticky header (z-index 20), the layer the
-   Card stack pages give it in card-stack.css; the Lesson page keeps Patch and does not load that sheet. */
-body:has(.console) .skip-link {
-  z-index: 21;
-}
-/* The second: its open menu (under 960px) lies over the lesson, so the one-screen page does not grow. */
-body:has(.console) .site-head .menu-panel {
-  position: absolute;
-  inset: 100% 0 auto;
-  background: var(--ground);
-  border-bottom: 1px solid var(--line-strong);
+/* The header here is 69px at every width, which every height below counts on (prototypes/d27-cases.md S3). */
+body:has(.console) .site-head {
+  --head-h: 69px;
 }
 
 :where(.console) button {
