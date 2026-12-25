@@ -11,7 +11,7 @@ import { cite } from '../sources';
  * The words are the approved mockup's (internet-v2.html, from FIGS/protocols.mjs), changed only where a source does
  * not state them. The addresses, the ports 50310 and 51034, the timings and the sizes are example data (RFC 5737 and
  * RFC 1918 addresses, ephemeral ports, made-up numbers): no source states them, and the scene's events carry them
- * beside the claims they trace to. The analogies (the counter, the line you check) cite nothing.
+ * beside the claims they trace to.
  */
 
 // ---------------------------------------------------------------- citations
@@ -81,11 +81,11 @@ const msgOf =
 export default defineLesson({
   slug: 'what-is-http',
   title: 'HTTP',
-  subtitle: 'Asking for web pages',
+  subtitle: 'Requesting web pages',
   level: 'beginner',
   certTags: [],
   summary:
-    'Web pages arrive the same basic way: your browser asks for one, and a web server sends it back. HTTP is the set of rules for that asking and answering, and in HTTP/1.1 it’s plain text, so you could read it yourself.',
+    'When you open a web page, your browser requests it from a web server and the server sends it back. HTTP is the set of rules for those requests and responses. In HTTP/1.1 they are plain text, so you could read them yourself.',
   figure: 'net-map',
   backing: { traces: ['lead-1', 'lead-2', 'why-2', 'fact-used'] },
   units: [
@@ -93,7 +93,7 @@ export default defineLesson({
       id: 'http',
       name: 'HTTP',
       fullName: 'Hypertext Transfer Protocol',
-      purpose: 'Asking for web pages',
+      purpose: 'Requesting web pages',
       group: 'app',
       // No standard puts HTTP at an OSI layer (X.200 never names HTTP; RFC 9110 calls it "application-level"), so the
       // badge rests on two vendors' own mappings.
@@ -115,11 +115,11 @@ export default defineLesson({
         backing: { traces: ['lead-2', 'term-client', 'term-path', 'term-status', 'fact-type', 'fact-dns', 'term-ip'] },
       },
       overview: {
-        hook: 'Web pages arrive the same basic way: your browser asks for one, and a web server sends it back. HTTP is the set of rules for that asking and answering, and in HTTP/1.1 it’s plain text, so you could read it yourself.',
+        hook: 'When you open a web page, your browser requests it from a web server and the server sends it back. HTTP is the set of rules for those requests and responses. In HTTP/1.1 they are plain text, so you could read them yourself.',
         hookBacking: { traces: ['lead-1', 'lead-2', 'why-2', 'fact-used'] },
         description:
-          'It works like ordering at a counter. You ask for one thing by name, you get it back with a short note saying how it went, then you ask for the next thing. A page with pictures and styles is a longer order, with several items.',
-        backing: { analogy: true },
+          'The browser requests the page first. If the page names other files, such as a stylesheet or images, the browser sends a separate request for each one it hasn’t already saved. Every response carries a status code that says how the request went, such as 200 OK. Because every web server follows the same rules, a browser can open a site it has never seen. Plain HTTP isn’t encrypted, so anyone on the way can read it. HTTPS fixes that.',
+        backing: { traces: ['lead-2', 'fact-files', 'fact-response', 'term-status', 'fact-status', 'why-1', 'why-3', 'why-4'] },
         facts: [
           { label: 'Used for', value: 'web pages, and apps that talk to servers', backing: { traces: ['fact-used'] } },
           { label: 'Port', value: 'TCP 80 (HTTPS uses 443)', backing: { traces: ['fact-port', 'fact-rides'] } },
@@ -135,7 +135,7 @@ export default defineLesson({
           title: 'Client Request',
           sub: 'You type http://example.net and press Enter',
           narrative:
-            'You type http://example.net and press Enter. Your browser is the **client**, the side that asks. It reads the **URL** you typed to work out three things: which protocol to use (http), which site (example.net) and which page (/, sent when the URL has no path). It has nothing saved for this site, and it doesn’t know the server’s number yet, so nothing has been sent.',
+            'You type http://example.net and press Enter. Your browser is the **client**, the program that sends the requests. It reads the **URL**, the web address you typed, to find three things: which protocol to use (http), which site (example.net) and which page (/, sent when the URL has no path). It has nothing saved for this site, and it doesn’t know the server’s IP address yet, so nothing has been sent.',
           deep: [
             {
               text: 'A URL has parts: the scheme (http), the host (example.net), an optional port (80 is assumed for http, 443 for https), the path (/), and sometimes a query (?q=…) and a fragment (#top). Before going to the network, the browser can look in its cache first; a fresh saved copy can mean no request at all.',
@@ -164,9 +164,9 @@ export default defineLesson({
         {
           id: 'dns-resolution',
           title: 'DNS Resolution',
-          sub: 'Where is example.net?',
+          sub: 'Find the IP address of example.net',
           narrative:
-            'To send anything, the browser needs the server’s number, its **IP address**. So the laptop asks its **DNS resolver**: “What’s the number for example.net?” Turning a name into a number this way is **DNS resolution**. The DNS lesson shows how the resolver finds it. Here the answer comes straight back.',
+            'To send anything, the browser needs the server’s **IP address**, the address its messages are sent to. So the laptop asks its **DNS resolver**, which turns names into IP addresses, for the address of example.net. This lookup is called **DNS resolution**. The DNS lesson shows how the resolver finds the address. Here the answer comes straight back.',
           deep: [
             {
               text: 'This is a DNS query for the A record of example.net, sent over UDP to port 53. If the laptop looked the name up recently, its own cache can answer, with no message sent.',
@@ -199,7 +199,7 @@ export default defineLesson({
               src: '192.168.1.100:51034',
               dst: '192.0.2.53:53',
               size: '—',
-              sum: 'What’s the number for example.net?',
+              sum: 'Asks for the IP address of example.net.',
               info: 'DNS query: A record for example.net',
               st: 'Looking up example.net',
             }),
@@ -217,7 +217,7 @@ export default defineLesson({
               src: '192.0.2.53:53',
               dst: '192.168.1.100:51034',
               size: '—',
-              sum: 'example.net is 203.0.113.80.',
+              sum: 'Answers that example.net is at 203.0.113.80.',
               info: 'DNS response: example.net is 203.0.113.80',
               st: 'Found 203.0.113.80',
               known: true,
@@ -228,9 +228,9 @@ export default defineLesson({
         {
           id: 'tcp-connection',
           title: 'TCP Connection',
-          sub: 'Check the line works both ways',
+          sub: 'Open a connection to the server',
           narrative:
-            'Next the laptop opens a line to the server, the way you check someone can hear you before you start talking. Three short messages: hello, hello back, and OK. That’s the **TCP handshake**, and the open line is a **connection**. HTTP sends this page’s messages over it. The TCP lesson looks at it closely.',
+            'HTTP/1.1 sends its messages over **TCP**, and TCP needs a **connection** first. The laptop and the server set one up with three short messages, SYN, SYN-ACK and ACK, known as the **TCP handshake**. The laptop connects to port 80, the standard port for plain HTTP. Once the connection is open, the browser can send its request, and later requests can use the same connection. The TCP lesson covers the handshake in detail.',
           deep: [
             {
               text: 'The laptop uses a temporary port of its own (here 50310) and connects to port 80, the standard port for plain HTTP. The three messages are SYN, SYN-ACK and ACK. Once it’s open, many requests can share the connection; HTTP/1.1 keeps it open by default.',
@@ -266,7 +266,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: WEB,
               size: '—',
-              sum: 'Hello, can we talk?',
+              sum: 'Asks to open a connection.',
               info: 'SYN: open a connection',
             }),
             ...msgOf(
@@ -284,7 +284,7 @@ export default defineLesson({
               src: WEB,
               dst: LAPTOP,
               size: '—',
-              sum: 'Hello. Yes, I hear you.',
+              sum: 'Accepts the connection.',
               info: 'SYN-ACK: accepted',
             }),
             ...msgOf(
@@ -302,21 +302,21 @@ export default defineLesson({
               src: LAPTOP,
               dst: WEB,
               size: '—',
-              sum: 'Good, the line is open.',
+              sum: 'Confirms. The connection is open.',
               info: 'ACK: connection open',
               st: 'Connected to example.net',
               known: true,
               conn: ['open', 'laptop>web'],
             }),
           ],
-          backing: { traces: ['term-tcp', 'fact-tcp', 'fact-rides', 'pattern'] },
+          backing: { traces: ['term-tcp', 'fact-tcp', 'fact-rides', 'fact-port', 'pattern'] },
         },
         {
           id: 'http-exchange',
           title: 'HTTP Exchange',
-          sub: 'GET /, then 200 OK',
+          sub: 'Request the page and receive it',
           narrative:
-            'Now the browser asks for the page. In HTTP/1.1 that is a few lines of plain text. The first line starts with **GET /**, which means “send me the page at /”: GET is the **method**, the kind of asking, and / is the **path**. The lines under it are **headers**, notes such as which site this is for. The server answers with a **status code** on top, **200 OK**, meaning it went fine, then the page itself, written in **HTML**. One request and its response make an HTTP exchange.',
+            'Now the browser requests the page. In HTTP/1.1 the request is a few lines of plain text. The first line starts with **GET /**. GET, the **method**, asks the server to send something, and /, the **path**, says which page. The lines under it are **headers**, which carry extra information, such as the name of the site. The first line of the server’s response has a **status code**, **200 OK**, which means the request succeeded. The page itself follows, written in **HTML**, the text that describes the page. One request and its response make an HTTP exchange.',
           deep: [
             {
               text: 'The request line is GET / HTTP/1.1, and in HTTP/1.1 the Host header (Host: example.net) is required, because one server can hold many sites. Other methods: POST sends data for the server to process, PUT and DELETE change things on the server, HEAD asks for headers only. Status codes come in five families: 1xx received, still going, 2xx success, 3xx more to do (301 look elsewhere, 304 use your saved copy), 4xx a problem with the request (403, 404), 5xx a problem on the server (500, 503).',
@@ -363,7 +363,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: WEB,
               size: '—',
-              sum: 'Please send the page at /.',
+              sum: 'Requests the page at /.',
               info: 'GET / HTTP/1.1, Host: example.net',
               st: 'Waiting for the page',
               known: true,
@@ -388,7 +388,7 @@ export default defineLesson({
               src: WEB,
               dst: LAPTOP,
               size: '18 KB',
-              sum: '200 OK. Here’s the page, as HTML.',
+              sum: 'Answers 200 OK and sends the page as HTML.',
               info: 'HTTP/1.1 200 OK, text/html',
               st: 'Reading the page',
               known: true,
@@ -402,7 +402,7 @@ export default defineLesson({
         {
           id: 'render-page',
           title: 'Render Page',
-          sub: 'Fetch the rest, and draw it',
+          sub: 'Get the other files and draw the page',
           narrative:
             'The browser reads the HTML. Turning HTML and its styles into what you see is **rendering**. On the way it finds two more files it needs: a **stylesheet** that says how the page looks, and an **image** for the logo. It fetches each with its own GET, here over the same connection. The page is drawn once the stylesheet arrives.',
           deep: [
@@ -444,7 +444,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: WEB,
               size: '—',
-              sum: 'Please send /style.css.',
+              sum: 'Requests the stylesheet, /style.css.',
               info: 'GET /style.css HTTP/1.1',
             }),
             ...msgOf(
@@ -469,7 +469,7 @@ export default defineLesson({
               src: WEB,
               dst: LAPTOP,
               size: '6 KB',
-              sum: '200 OK. Here’s the stylesheet.',
+              sum: 'Answers 200 OK and sends the stylesheet.',
               info: 'HTTP/1.1 200 OK, text/css',
               st: 'Drawing the page',
               page: 'text',
@@ -493,7 +493,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: WEB,
               size: '—',
-              sum: 'Please send /logo.png.',
+              sum: 'Requests the logo, /logo.png.',
               info: 'GET /logo.png HTTP/1.1',
             }),
             ...msgOf(
@@ -517,7 +517,7 @@ export default defineLesson({
               src: WEB,
               dst: LAPTOP,
               size: '9 KB',
-              sum: '200 OK. Here’s the logo.',
+              sum: 'Answers 200 OK and sends the logo.',
               info: 'HTTP/1.1 200 OK, image/png',
               st: 'Page loaded',
               done: true,
@@ -531,20 +531,20 @@ export default defineLesson({
       learn: {
         lead: [
           {
-            id: 'lead-1',
-            text: 'In HTTP/1.1, getting a web page is a conversation in plain text.',
-            cite: PLAIN_TEXT,
+            id: 'lead-2',
+            text: 'The browser requests a page or file from a web server, and the server sends back a response: a status code and, if that is 200 OK, the file.',
+            cite: [rfc('rfc-9110', '3.4', true), rfc('rfc-9110', '15.3.1', true)],
           },
           {
-            id: 'lead-2',
-            text: 'In HTTP, the browser asks for a page or file, and the server answers with a status and, if it’s 200 OK, the file.',
-            cite: [rfc('rfc-9110', '3.4', true), rfc('rfc-9110', '15.3.1', true)],
+            id: 'lead-1',
+            text: 'In HTTP/1.1, both are plain text.',
+            cite: PLAIN_TEXT,
           },
         ],
         terms: [
           {
             id: 'term-client',
-            idea: 'The side that asks: your browser',
+            idea: 'The program that sends requests, such as your browser',
             name: 'Client',
             cite: [rfc('rfc-9110', '3.3', true), rfc('rfc-9110', '3.5', true)],
           },
@@ -556,19 +556,19 @@ export default defineLesson({
           },
           {
             id: 'term-ip',
-            idea: 'Where to send it: the server’s number',
+            idea: 'The address a message is sent to',
             name: 'IP address',
             cite: [rfc('rfc-791', '2.3', true), rfc('rfc-9110', '4.3.2')],
           },
           {
             id: 'term-tcp',
-            idea: 'The open line both sides agreed on',
+            idea: 'An agreed two-way path for data between two computers',
             name: 'TCP connection',
-            cite: [rfc('rfc-9293', '3.5', true), rfc('rfc-9293', '4', true)],
+            cite: [rfc('rfc-9293', '2.2', true), rfc('rfc-9293', '3.5', true), rfc('rfc-9293', '4', true)],
           },
           {
             id: 'term-method',
-            idea: 'The kind of asking, like “send me this”',
+            idea: 'What the request asks for: GET asks the server to send something',
             name: 'Method (GET)',
             cite: [rfc('rfc-9110', '9.1', true), rfc('rfc-9110', '9.3.1', true)],
           },
@@ -580,13 +580,13 @@ export default defineLesson({
           },
           {
             id: 'term-headers',
-            idea: 'Notes on a request or a reply',
+            idea: 'Extra information sent with a request or a response',
             name: 'Headers',
             cite: [rfc('rfc-9110', '6.3', true)],
           },
           {
             id: 'term-status',
-            idea: 'The number that says how it went',
+            idea: 'A three-digit number in a response that says how the request went',
             name: 'Status code',
             cite: [rfc('rfc-9110', '15', true)],
           },
@@ -623,17 +623,17 @@ export default defineLesson({
         why: [
           {
             id: 'why-1',
-            text: 'HTTP gives every web server the same kind of interface, so a browser can open sites it has never seen.',
+            text: 'Every web server follows the same HTTP rules, so a browser can open a site it has never seen.',
             cite: [rfc('rfc-9110', '1.1', true)],
           },
           {
             id: 'why-2',
-            text: 'Because HTTP/1.1 is plain text it’s easy to read,',
+            text: 'Because HTTP/1.1 is plain text, you can read its messages yourself.',
             cite: PLAIN_TEXT,
           },
           {
             id: 'why-3',
-            text: 'and that’s the catch: plain HTTP isn’t encrypted, so anyone on the way can read it too.',
+            text: 'Plain HTTP isn’t encrypted, so anyone on the way can read it.',
             cite: [rfc('rfc-9110', '4.3.2'), rfc('rfc-9112', '11.4'), rfc('rfc-9110', '4.2.2')],
           },
           {
@@ -746,8 +746,8 @@ export default defineLesson({
           {
             id: 'fact-tcp',
             label: 'TCP connection',
-            value: 'opened by a handshake of three messages (SYN, SYN-ACK, ACK); HTTP/1.1 keeps it open for more requests by default',
-            cite: [rfc('rfc-9293', '3.5', true), rfc('rfc-9293', '3.5.1', true), CONNECTION_REUSE],
+            value: 'HTTP/1.1 sends its messages over TCP, which needs a connection first; a handshake of three messages (SYN, SYN-ACK, ACK) opens it, and HTTP/1.1 keeps it open for more requests by default',
+            cite: [rfc('rfc-9112', '9', true), rfc('rfc-9293', '2.2', true), rfc('rfc-9293', '3.5', true), rfc('rfc-9293', '3.5.1', true), CONNECTION_REUSE],
           },
           {
             id: 'fact-files',
