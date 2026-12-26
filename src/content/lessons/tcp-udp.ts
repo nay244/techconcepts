@@ -68,7 +68,7 @@ const G114_A3 = cite('itu-g114', 'Annex A.3', { url: `${G114}#page=13` });
 const LATE = [G114_A3, rfc('rfc-8836', '1'), rfc('rfc-8834', '6.1')];
 
 /** HTTP/3 is the exception to "pages ride on TCP", as What is TCP and What is HTTP teach. */
-const HTTP3 = [rfc('rfc-9114', '1', true), rfc('rfc-9000', '1')];
+const HTTP3 = [rfc('rfc-9114', '1', true), rfc('rfc-9000', '1', true), rfc('rfc-9110', '1.2')];
 
 // ---------------------------------------------------------------- events
 
@@ -409,7 +409,7 @@ export default defineLesson({
           facts: [
             { label: 'Piece 2', value: 'lost on the way', backing: { traces: ['fact-loss'] } },
             { label: 'Piece 3', value: 'arrived, waiting for piece 2', backing: { traces: ['fact-hold'] } },
-            { label: 'The ACK covers', value: 'everything up to the end of piece 1', backing: { traces: ['term-ack'] } },
+            { label: 'The ACK covers', value: 'everything up to the end of piece 1', backing: { traces: ['term-ack', 'fact-resend'] } },
           ],
           events: step2,
           backing: { traces: ['term-ack', 'fact-loss', 'fact-hold', 'fact-resend', 'fact-used', 'fact-ports', 'deep-messages', 'lead-1'] },
@@ -538,7 +538,7 @@ export default defineLesson({
           {
             id: 'why-1',
             text: 'Apps that need every byte, in order, such as a web page, an email or a file, usually use TCP. They pay with a round trip to set up, and a wait whenever a piece is lost.',
-            cite: [RFC768_INTRO, rfc('rfc-8085', '3.3'), rfc('rfc-7413', '1'), tcp('2.2'), tcp('3.10.7.4'), NIST_TCP_UDP, rfc('rfc-9112', '9', true), rfc('rfc-5321', '4.5.4.2', true), rfc('rfc-959', '8', true)],
+            cite: [RFC768_INTRO, rfc('rfc-8085', '3.3'), rfc('rfc-7413', '1'), tcp('3.5'), tcp('2.2'), tcp('3.10.7.4'), NIST_TCP_UDP, rfc('rfc-9112', '9', true), rfc('rfc-5321', '4.5.4.2', true), rfc('rfc-959', '8', true)],
           },
           {
             id: 'why-2',
@@ -550,7 +550,7 @@ export default defineLesson({
           {
             id: 'deep-quic',
             text: 'QUIC, which carries HTTP/3, runs over UDP and does its own acknowledgements and resending, so a lost packet holds up only the streams whose data it carried.',
-            cite: [rfc('rfc-9000', '1', true), rfc('rfc-9000', '13', true), rfc('rfc-9114', '1.2')],
+            cite: [rfc('rfc-9000', '1', true), rfc('rfc-9000', '13', true), rfc('rfc-9114', '1.2', true), rfc('rfc-9110', '1.2')],
           },
           {
             id: 'deep-dns',
