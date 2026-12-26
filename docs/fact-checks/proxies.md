@@ -1,7 +1,7 @@
 ```json fact-check
 {
   "slug": "proxies",
-  "hash": "952f9674b1f932d47a4537ed8fd67fec746fbd3dc2a18832f2064078d734b870",
+  "hash": "00e039f01c152097dcfc35d3cd1a80fc8a16c6b7aa49e7d02b4f218c8e91ea84",
   "checked": "2026-12-25",
   "checker": "claude-opus-5-6",
   "verdicts": {
@@ -60,13 +60,13 @@
     "units[0].steps[4].events[2] (event \"s5-ok\")": "✅",
     "units[0].steps[4].events[3] (event \"s5-page\")": "✅",
     "units[0].steps[0].deep[0] (step \"straight\", Go deeper)": "✅",
-    "units[0].steps[1].deep[0] (step \"set-to-use\", Go deeper)": "⚠️",
+    "units[0].steps[1].deep[0] (step \"set-to-use\", Go deeper)": "✅",
     "units[0].steps[2].deep[0] (step \"tunnel\", Go deeper)": "✅",
     "units[0].steps[3].deep[0] (step \"reverse-proxy\", Go deeper)": "✅",
     "units[0].steps[4].deep[0] (step \"passed-on\", Go deeper)": "✅",
-    "units[0].learn.lead[0] (\"lead-1\")": "⚠️",
+    "units[0].learn.lead[0] (\"lead-1\")": "✅",
     "units[0].learn.lead[1] (\"lead-2\")": "✅",
-    "units[0].learn.terms[0] (\"term-proxy\")": "⚠️",
+    "units[0].learn.terms[0] (\"term-proxy\")": "✅",
     "units[0].learn.terms[1] (\"term-forward\")": "✅",
     "units[0].learn.terms[2] (\"term-reverse\")": "✅",
     "units[0].learn.terms[3] (\"term-tunnel\")": "✅",
@@ -90,10 +90,10 @@
     "units[0].learn.facts[8] (\"fact-inside\")": "✅",
     "units[0].learn.facts[9] (\"fact-cache\")": "✅",
     "units[0].learn.facts[10] (\"fact-nat\")": "✅",
-    "units[0].learn.facts[11] (\"fact-setup\")": "⚠️",
+    "units[0].learn.facts[11] (\"fact-setup\")": "✅",
     "units[0].learn.facts[12] (\"fact-osi\")": "✅",
     "units[0].learn.facts[13] (\"fact-request\")": "✅",
-    "units[0].learn.facts[14] (\"fact-padlock\")": "⚠️",
+    "units[0].learn.facts[14] (\"fact-padlock\")": "✅",
     "units[0].practice[0].options[0] (question \"who-sees\")": "✅",
     "units[0].practice[0].options[1] (question \"who-sees\")": "✅",
     "units[0].practice[0].options[2] (question \"who-sees\")": "✅",
@@ -242,35 +242,35 @@
   "overrides": [],
   "quotes": {
     "checked": "2026-12-25",
-    "count": 246,
-    "digest": "cf1333c3b7e660389244ee5d9e46f57e257b38156417e0ad81bcaddb57e2912b",
+    "count": 184,
+    "digest": "acba2673271c47b5602ee103c9885d485f6e45953cd806a05f4427b553f116a8",
     "files": {
-      "google-lb-overview": "0d194380a9a2fbd928e33abdccf050c5c25494a4ff04cdf874d9698545f483a1",
+      "google-lb-overview": "26e6e1e2e7edeebfeb1b13905385b8e1474d69e87aef9ba1f11351e8a6799c45",
       "cloudflare-network-layers": "048e93c675a2e21e33c7a1f514a1a4f53ad46c4f794873f523afac3f9bb123ee",
       "cloudflare-gateway-proxy": "e92d18909def1a2aded07a24c079b67b0bb99f3f13f24e0bd0117cd6ffc47a0b",
       "microsoft-app-gateway": "4530c1b3270e7ccc7e10085f63be23791ee71d428cc3decac1a513c2c9bf4e6f",
       "microsoft-app-gateway-how": "507f551323ba25d016797f6dfecfd514faee553e93069f113ca8c3dd8e585165",
       "rfc-3022": "c57fe60c46eff630d4d82eece5bf624ba3ac80f16711e7acdb44a28e01331d86",
       "rfc-4787": "5db82ec5f0d6b9b0fc0a37ce7d5b40592e4e6f41562ba8fbc55f1daa52648405",
-      "microsoft-windows-proxy": "11d58ff653da6464fbc633490393788d21ccc5f83dd81c3310740309a614975c",
+      "microsoft-windows-proxy": "5d208e77aefc9f9078f2a711dd875b0f712f54a7cf8156bd35b4d008c43101d3",
       "rfc-9110": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
-      "google-swp-overview": "e00ba308f16b2bbc6c1d7fe004691cf3a828525f3811efcb426d1dd22a5416d6",
+      "google-swp-overview": "f2b95d34eb5c87a6579f9ca1d32bb02bee46f27f553442943eb96dd5d65634d0",
       "microsoft-what-is-proxy": "b82dc18c69bc11500e67d52c28615f6d53fb8a69f5aab15482e63b64f8b23417",
-      "paloalto-proxy-server": "53200cde2b4d44d2fef6a62cbeeada921e9e1a36464a269f5e99f57b457253d5",
+      "paloalto-proxy-server": "23b0e9bd6da12b4984b7ef73845b189741c9383bed41738a629e65cf47c9ad31",
       "rfc-7239": "f15c45c9e079684bc4284d041be63285923962448cb0d8540d54106c68c2a40d",
       "cloudflare-http-headers": "dbf0931b4d05cc3031a674ef602ef2e6091e92fce7607d1d82d76f4046688f67",
       "microsoft-app-gateway-tls": "95dac126535da2cbf3697e2237afa1aa97c5d7841bf985f6047e676b3034bc69",
       "cloudflare-how-works": "ff255b3561042438dfa34b7599954c6d7551809c8a8d96923833cc88c2a7ac5e",
-      "google-https-lb": "8bc1480c0cb7507280129d9ee0aeca7bf75bdd36b1ee80e4d1ccbd750ce1750a",
+      "google-https-lb": "150f2e521341cb8961cffbb2b7b80c5834314142cd81c167203cac28de8b8f26",
       "rfc-9111": "aeb52adb3279d5f23dae34f68af11bd5cef0a0aff7ffcd014c9ca93c5302cf3e",
-      "google-cdn-overview": "5cef16c4a09850dcf83b85c9620975e4431e7315baf30973ba0cd8277b0ba08a",
+      "google-cdn-overview": "bd82960cd3bc23c87761a295f16dd13fece7139d9bb7dc47c7242e8bef5526cd",
       "rfc-9293": "6d9ac8be4b0286f8c3d337addf442b2eb6a9b14e1366594ea7fbc273f93dc2d9",
-      "google-swp-tls": "7add66073f035f7bdf0bfc74a7cccc9cab7dc37a56e9d2eb40165328261a4ea3",
+      "google-swp-tls": "b931233cd614d97c90a5eab41a12b8f6112ccd5ce624bce307c3d240a0200877",
       "cloudflare-tls-decryption": "a78fe1cb795fa381e9bf70205ce801b4222e25fca18d17bbe1b90fd141f2f8af",
       "rfc-9846": "b1bee06a814f92ca4677c85b97519be53869b2bf8edc79ade955fb51c0402b17",
       "rfc-9112": "e4f426bac6206b67fdf9e0da826154f70588db2133a0a86b15cde4ff725d8937",
       "rfc-791": "6cfb387fcecfc1b72f2f69343c5b6951b5d263d708162e2b5c66ab8f394f6265",
-      "microsoft-edge-secure": "3106fcd74202759b88217f6283798c416d29c7ce2302367df1501dbb535304d5",
+      "microsoft-edge-secure": "00f2553c9ba1181a34f8dec3980b75f63a2c801ecb29de42ebbe98aa50437f0c",
       "cloudflare-mixed-content": "bca2ae950148bfc619603e7b161b48ea58c6f277ec178cc42519bf26bae7d744"
     }
   },
@@ -330,20 +330,20 @@
     "units[0].steps[4].events[2] (event \"s5-ok\")": "4f7d792217f6a44e22dc3abccd08f78373194ecbb0cf46427e2c6662c43b234c",
     "units[0].steps[4].events[3] (event \"s5-page\")": "650fb27cbfc252778e56919ba227c8028c9106016e907c4306a243d92fdcf8c2",
     "units[0].steps[0].deep[0] (step \"straight\", Go deeper)": "141c5cea2f15f3e17e70f0267dec81a498ebdfa84592ef9bf9c09ee08d8e7517",
-    "units[0].steps[1].deep[0] (step \"set-to-use\", Go deeper)": "5b114b7bac3ea9b290f335834255c31161d2cf22719d343955601d96717970db",
+    "units[0].steps[1].deep[0] (step \"set-to-use\", Go deeper)": "bfc980d7ab81afce9e4c5dea51b2e24752f3721291abd5807e1024c86f1df12c",
     "units[0].steps[2].deep[0] (step \"tunnel\", Go deeper)": "c51634640e7cac5890919d4fd70bade5bb0ccea36bb3d1103341ab62752a8303",
     "units[0].steps[3].deep[0] (step \"reverse-proxy\", Go deeper)": "1725d17dc21cb6be8d680191a352ee03e2f09f2fd0c700fd494b31fc4a28c651",
     "units[0].steps[4].deep[0] (step \"passed-on\", Go deeper)": "493a6c4684a915d3c39ea28ee182a69e5f8e4f769ffd8d4e98c9175558dcaaf1",
-    "units[0].learn.lead[0] (\"lead-1\")": "c46f482923e184c83b074e6a4bc6c499af7d17c86ae0216943dbf8204b79710c",
+    "units[0].learn.lead[0] (\"lead-1\")": "f81649fc8fc46dc490946d5ca05b0ee31a32979c7acd9eb4c2c83e3a8fed807c",
     "units[0].learn.lead[1] (\"lead-2\")": "5663d2c0e578c8ea884ee95803765166ee67bb08ba31b08e070d761142930adc",
-    "units[0].learn.terms[0] (\"term-proxy\")": "3423a302da62810632550b0e6aa43ab87457624c8a5fd3dad6fe340fa0e5f1d9",
+    "units[0].learn.terms[0] (\"term-proxy\")": "72c4fdc0bc85f868ac23c7451f185fd22b0eeca5306541df11b1cb90fcb368d2",
     "units[0].learn.terms[1] (\"term-forward\")": "c47087a99b8b9e091c77b00f516c74edb9105117629a4fbceddb903dd77c8538",
     "units[0].learn.terms[2] (\"term-reverse\")": "f59151538856ee85b5832001354444a41c28d25a07b8d96a5bec5059032a1936",
     "units[0].learn.terms[3] (\"term-tunnel\")": "cea0acbf9f722b09cf45a9905b112d85b3900723f19a389e0a5c7430e1fb7dd9",
     "units[0].learn.terms[4] (\"term-xff\")": "3680f42a566f6f4f574e670736bcc4815a09bd369b826d483733dcad6cf62eed",
     "units[0].learn.terms[5] (\"term-termination\")": "150f9ab3514cc175d29dcd5287e4f2c97eddbb98e29e1b30e42c9598efe27190",
     "units[0].learn.terms[6] (\"term-cache\")": "851faf5df2aa4af82be293af3661d0ede40d81f4d7f75f2cb77aaa1a583abec1",
-    "units[0].learn.pattern (\"pattern\")": "50aa84b5f853821adf4b9abe211f75851beace67e441acfd2604214ba1d5a0b0",
+    "units[0].learn.pattern (\"pattern\")": "ec2faa03f720b18916b5a52e1e3fa91b6f1ea0b9d3b0151d56e79f61f4e9bf5d",
     "units[0].learn.why[0] (\"why-1\")": "d70f2b5a550991edf5048888fe005d170953297a61b1cbbf30e5d130324ea331",
     "units[0].learn.why[1] (\"why-2\")": "e96fe27ae7b8ae1efc433d542611a6e816043c0f004779d48791c95f9722d244",
     "units[0].learn.deep[0] (\"deep-inspect\", Learn's Go deeper)": "97d32a24b7743de7320abb3124875f7ac3fa3f7b9794593e1828ef4737c9b23b",
@@ -360,10 +360,10 @@
     "units[0].learn.facts[8] (\"fact-inside\")": "fc17bd49c929f8578372c0138964a1e03b82df6c9f32a4766cd183e10cec84dd",
     "units[0].learn.facts[9] (\"fact-cache\")": "af55de999ec1bc0a52e22e0761e99d71ef75cb3307cf95a369f913841c4b972f",
     "units[0].learn.facts[10] (\"fact-nat\")": "881b03681d66a726bd1f00fa9b6831bf70f39dc077d38341e27e086021c1dc95",
-    "units[0].learn.facts[11] (\"fact-setup\")": "afba7bdf257b02850a81a12416fe3c42aa8a6216b927e339db9145a8a6883549",
+    "units[0].learn.facts[11] (\"fact-setup\")": "6ad0d97101aded13c0cc4f250818807ffb912eabd221070facc39541ef9d932c",
     "units[0].learn.facts[12] (\"fact-osi\")": "8ce6530cbfef01fc2d11a5eb870fd5a697fe5c98538afc469110a470fd03f503",
     "units[0].learn.facts[13] (\"fact-request\")": "ecdeef1d0fa76f2c0cb4a9afe005b2bf53aa6426d4f8e1b6c56be78d45ad57b5",
-    "units[0].learn.facts[14] (\"fact-padlock\")": "0acce424146ce2675155f123b41ec5432498578aa9c25127f3cb088dba435f76",
+    "units[0].learn.facts[14] (\"fact-padlock\")": "4ae9c0b62b4735a7bb001767f3d47295af758fcd77e0ccec08a1914f0c1e0c89",
     "units[0].practice[0].options[0] (question \"who-sees\")": "39be994189c6b3ef1b53192386192f89f2ff8c6e54cd3a6f6202a834c64c9dc7",
     "units[0].practice[0].options[1] (question \"who-sees\")": "c8b9bafa6edf8fed7b58a196da0b2bc73aa98c2c443e2d8396854c09e74c42ae",
     "units[0].practice[0].options[2] (question \"who-sees\")": "9b13a04795121e66457a1df7ecbf88ac7e0ba888b5d68a3c6f9b2e34b74a78a8",
@@ -378,20 +378,23 @@
 
 # Fact-check: proxies
 
-## The claims
+## Claims
 
 ### units[0].osi — ✅
 
-Claim: Layers 4 and 7
+Text: layers: [4, 7]
 
 - `google-lb-overview` §Application Load Balancers
-  > Application Load Balancers are proxy-based Layer 7 load balancers
+  > Application Load Balancers are proxy-based Layer 7 load balancers that enable you to run and scale
+  > your services behind an anycast IP address.
 - `google-lb-overview` §Proxy Network Load Balancers
-  > Proxy Network Load Balancers are Layer 4 reverse proxy load balancers that distribute TCP traffic
+  > Proxy Network Load Balancers are Layer 4 reverse proxy load balancers that distribute TCP traffic to
+  > virtual machine (VM) instances
 - `cloudflare-network-layers` §Network Layers
-  > 7 Application layer … Cloudflare Gateway (outbound only)
+  > Authoritative DNS, Bot Management, CDN, Cloudflare Access, Cloudflare Gateway (outbound only),
+  > Cloudflare Tunnel, Load Balancing, Stream, WAF
 - `cloudflare-network-layers` §Network Layers
-  > 4 Transport layer … Cloudflare Gateway (outbound only)
+  > Argo Smart Routing, Cloudflare Gateway (outbound only), Load Balancing, Spectrum
 - `cloudflare-gateway-proxy` §Proxy
   > When a user connects to the Gateway proxy, Gateway will accept the connection and establish a new,
   > separate connection to the origin server.
@@ -400,71 +403,56 @@ Claim: Layers 4 and 7
 - `microsoft-app-gateway-how` §Modifications to the request
   > Application gateway inserts six additional headers to all requests before it forwards the requests
   > to the backend. These headers are x-forwarded-for,
-- `microsoft-app-gateway-how` §Modifications to the request
-  > all incoming requests are proxied to the backend.
-- Note: Google and Microsoft each put a proxy that reads web requests at layer 7. Google puts its TCP proxies at layer 4, and Cloudflare lists its proxying Gateway at both 7 and 4, so each layer has two independent publishers.
-- Note: The two Cloudflare pages and the second Microsoft page only show that these products are proxies.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: Google puts one kind of proxy at layer 7 and another at layer 4; Cloudflare lists its outbound Gateway proxy at both; Microsoft puts its web proxy at 7. The badge names both layers, and each is confirmed by two publishers.
+- Note: Every page is live and describes a current product.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].steps[0].deep[0] (step "straight", Go deeper) — ✅
 
-Claim: Every device at home goes out through your router’s one public address.
+Text: text: Every device at home goes out through your router’s one public address.
 
 - `rfc-3022` §2.2
-  > nodes on the private network could be allowed simultaneous access to the external network, using the
-  > single registered IP address with the aid of NAPT.
-- `rfc-3022` §2.2
-  > This model fits the requirements of most Small Office Home Office (SOHO) groups
+  > In such a case, nodes on the private network could be allowed simultaneous access to the external
+  > network, using the single registered IP address with the aid of NAPT.
 - `rfc-4787` §3
-  > NAPT allows multiple internal hosts to share a single public IP address simultaneously.
-- `rfc-4787` §3
-  > NAPT is by far the most commonly deployed NAT device.
-- Note: Leaves out IPv6, where devices can have public addresses of their own, and homes behind a provider's shared address. True for the ordinary IPv4 home.
-- Note: RFC 3022 is not obsoleted or updated. RFC 4787 is updated by RFC 6888 and RFC 7857, which change requirements for NAT devices and not this fact.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+  > NAPT is by far the most commonly deployed NAT device. NAPT allows multiple internal hosts to share a
+  > single public IP address simultaneously.
+- Note: IPv4 is what is meant, and the lesson's addresses are IPv4. Left out: IPv6, where a device usually has a public address of its own, and providers that share one address among many customers. Neither document is obsoleted; the two updates to RFC 4787 (RFC 6888 and RFC 7857) refine NAT behaviour and leave this as it is.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
-### units[0].steps[1].deep[0] (step "set-to-use", Go deeper) — ⚠️
+### units[0].steps[1].deep[0] (step "set-to-use", Go deeper) — ✅
 
-Claim: Your laptop knows to use the proxy because it’s set up with the proxy’s address. Organisations often set their devices up this way, to check and log their web traffic.
+Text: text: Your laptop knows to use the proxy because it’s set up with the proxy’s address. Organisations often set their devices up this way, to check and log their web traffic.
 
 - `microsoft-windows-proxy` §Summary
   > When you’re connected to the internet and using a proxy server while browsing the web, that traffic
   > goes through the proxy server instead of coming directly from your Windows PC.
-- `microsoft-windows-proxy` §Summary
-  > In some cases, your company or organization might require a proxy server.
 - `microsoft-windows-proxy` §To set up a proxy server connection manually
-  > enter the proxy server name or IP address and port (optional) in the respective boxes.
+  > In the Proxy IP address and Port boxes, enter the proxy server name or IP address and port
+  > (optional) in the respective boxes.
 - `rfc-9110` §3.7
   > A "proxy" is a message-forwarding agent that is chosen by the client, usually via local
   > configuration rules, to receive requests for some type(s) of absolute URI and attempt to satisfy
-  > those requests
-- `rfc-9110` §3.7
-  > Proxies are often used to group an organization's HTTP requests through a common intermediary for
-  > the sake of security services, annotation services, or shared caching.
+  > those requests via translation through the HTTP interface. … Proxies are often used to group an
+  > organization's HTTP requests through a common intermediary for the sake of security services,
+  > annotation services, or shared caching.
 - `google-swp-overview` §How Secure Web Proxy works
-  > your workloads, such as virtual machines (VMs) and containers, are configured to send all outbound
-  > web requests to the central Secure Web Proxy instance.
-- `google-swp-overview` §How Secure Web Proxy works
-  > the proxy inspects the request and applies your security policies to determine whether to allow or
-  > deny the connection.
+  > Centralized gateway: your workloads, such as virtual machines (VMs) and containers, are configured
+  > to send all outbound web requests to the central Secure Web Proxy instance. … the proxy inspects the
+  > request and applies your security policies to determine whether to allow or deny the connection.
 - `microsoft-what-is-proxy` §Forward proxy
-  > Log outgoing traffic for monitoring.
-- `microsoft-what-is-proxy` §Forward proxy
-  > Control access to external resources.
-- `paloalto-proxy-server` §Forward proxy
-  > A forward proxy acts on behalf of the client. It sits between internal users and external services,
-  > forwarding client requests to the internet.
+  > Forward proxies are commonly used to: Control access to external resources. Anonymize client
+  > traffic. Log outgoing traffic for monitoring.
 - `paloalto-proxy-server` §Forward proxy
   > This is the most common type of proxy in enterprise networks, where it's used for traffic filtering,
   > TLS decryption, policy enforcement, and user activity logging.
-- Note: What is wrong: this part also cites `google-swp-overview` for a section called Deployment modes. The live page (last updated 2026-12-10), read by command line and in a browser today, no longer has that section or its anchor; the words survive only as a menu heading. That citation supports nothing now, so it must be removed or replaced. The other citations do confirm both sentences.
-- Note: "Often" is looser than the sources, which also say many company proxies need no setup on the device.
-- Note: Defining: RFC 9110 is the current document that defines HTTP semantics: here, a proxy as something the client is configured to use.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: RFC 9110 is the current Internet Standard for HTTP, and its section 3.7 defines proxy, gateway (reverse proxy) and tunnel.
+- Note: Left out: a device can also find the proxy by itself or through a setup script, and some company proxies need no setup at all, which the lesson says elsewhere.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].steps[2].deep[0] (step "tunnel", Go deeper) — ✅
 
-Claim: Over plain HTTP there’s no encryption. Your browser hands the proxy the whole request, so the proxy can read it, and it can add your address in a header before passing it on.
+Text: text: Over plain HTTP there’s no encryption. Your browser hands the proxy the whole request, so the proxy can read it, and it can add your address in a header before passing it on.
 
 - `paloalto-proxy-server` §HTTP/HTTPS proxy
   > HTTP proxies can inspect unencrypted traffic, while HTTPS proxies can decrypt and inspect
@@ -472,24 +460,24 @@ Claim: Over plain HTTP there’s no encryption. Your browser hands the proxy the
 - `rfc-9110` §3.7
   > A "proxy" is a message-forwarding agent that is chosen by the client, usually via local
   > configuration rules, to receive requests for some type(s) of absolute URI and attempt to satisfy
-  > those requests
+  > those requests via translation through the HTTP interface.
 - `rfc-7239` §4
-  > Information passed in this header field can be, for example, the source IP address of the request
-- `rfc-7239` §4
-  > This applies to forwarding proxies, as well as reverse proxies.
+  > Information passed in this header field can be, for example, the source IP address of the request,
+  > the IP address of the incoming interface on the proxy, or whether HTTP or HTTPS was used.
 - `cloudflare-http-headers` §X-Forwarded-For
-  > X-Forwarded-For maintains proxy server and original visitor IP addresses.
-- `cloudflare-http-headers` §X-Forwarded-For
-  > Cloudflare will send X-Forwarded-For: 203.0.113.1 to the origin.
-- Note: Defining: RFC 9110 is the current document that defines HTTP semantics: here, the proxy that receives the client's requests. RFC 7239 defines the Forwarded header, which carries the client's address.
-- Note: RFC 7239 is not obsoleted or updated.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+  > For example, if the original visitor IP address is 203.0.113.1 and the request sent to Cloudflare
+  > does not contain an X-Forwarded-For header, then Cloudflare will send X-Forwarded-For: 203.0.113.1
+  > to the origin.
+- Note: RFC 9110 is the current Internet Standard for HTTP, and its section 3.7 defines proxy, gateway (reverse proxy) and tunnel.
+- Note: RFC 7239 is the current definition of the Forwarded header, which carries the address the request came from; the Cloudflare page confirms the same use of X-Forwarded-For.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].steps[3].deep[0] (step "reverse-proxy", Go deeper) — ✅
 
-Claim: Ending HTTPS at the reverse proxy saves the servers behind it that work, and lets the reverse proxy read each request to choose where it goes.
+Text: text: Ending HTTPS at the reverse proxy saves the servers behind it that work, and lets the reverse proxy read each request to choose where it goes.
 
 - `microsoft-app-gateway-tls` §TLS termination
+  > SSL/TLS processing is very CPU intensive, and is becoming more intensive as key sizes increase.
   > Removing this work from the backend servers allows them to focus on what they are most efficient at,
   > delivering content.
 - `microsoft-app-gateway-tls` §TLS termination
@@ -501,18 +489,18 @@ Claim: Ending HTTPS at the reverse proxy saves the servers behind it that work, 
 - `google-https-lb` §Architecture
   > The HTTP(S) proxy uses a URL map to make a routing determination based on HTTP attributes (such as
   > the request path, cookies, or headers).
-- Note: Microsoft and Cloudflare each state the saved work; Microsoft and Google each state routing by what the request says.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: Microsoft and Cloudflare both give the saved work; Microsoft and Google both give choosing a server from what was read. Left out: a site that encrypts again to its servers saves less.
+- Note: Every page is live and describes a current product.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].steps[4].deep[0] (step "passed-on", Go deeper) — ✅
 
-Claim: A reverse proxy can keep a copy of the page and give it to the next reader without asking the server, but only if the site’s response allows it. A response marked no-store or private isn’t kept for others.
+Text: text: A reverse proxy can keep a copy of the page and give it to the next reader without asking the server, but only if the site’s response allows it. A response marked no-store or private isn’t kept for others.
 
 - `rfc-9111` §3
-  > the no-store cache directive is not present in the response
-- `rfc-9111` §3
-  > if the cache is shared: the private response directive is either not present or allows a shared
-  > cache to store a modified response
+  > A cache MUST NOT store a response to a request unless: … the no-store cache directive is not present
+  > in the response (see Section 5.2.2.5); … if the cache is shared: the private response directive is
+  > either not present or allows a shared cache to store a modified response;
 - `rfc-9111` §5.2.2.5
   > The no-store response directive indicates that a cache MUST NOT store any part of either the
   > immediate request or the response and MUST NOT use the response to satisfy any other request.
@@ -520,36 +508,28 @@ Claim: A reverse proxy can keep a copy of the page and give it to the next reade
   > The unqualified private response directive indicates that a shared cache MUST NOT store the response
   > (i.e., the response is intended for a single user).
 - `rfc-9111` §1
-  > A cache stores cacheable responses to reduce the response time and network bandwidth consumption on
-  > future equivalent requests.
-- `rfc-9111` §1
   > A "shared cache" is a cache that stores responses for reuse by more than one user; shared caches are
   > usually (but not always) deployed as a part of an intermediary.
 - `google-cdn-overview` §Serve content from a cache
-  > Your origin server uses HTTP headers to indicate which responses are cached.
-- `google-cdn-overview` §Serve content from a cache
-  > popular requests for cacheable content are served from a cache most of the time
-- Note: Defining: RFC 9111 is the current document that defines HTTP caching: what a shared cache may store, and the no-store and private directives.
-- Note: Leaves out the check a cache makes when its copy is no longer fresh, and the rare directives that override no-store.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+  > After you enable Cloud CDN, caching happens automatically for all cacheable content. Your origin
+  > server uses HTTP headers to indicate which responses are cached.
+- Note: RFC 9111 is the current Internet Standard for HTTP caching and defines when a cache may store a response, and the no-store and private directives.
+- Note: Left out: a kept copy may have to be checked with the server once it is stale, and a response with no caching headers can still count as storable by its status code.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
-### units[0].learn.lead[0] ("lead-1") — ⚠️
+### units[0].learn.lead[0] ("lead-1") — ✅
 
-Claim: A **proxy** is a server that stands between you and a site. Your request goes to the proxy, and the proxy opens a connection of its own to the site and passes the request on. So the site sees the proxy’s address, not yours. A connection is an agreed two-way path for data between two computers.
+Text: text: A **proxy** is a server that stands between you and a site. Your request goes to the proxy, and the proxy opens a connection of its own to the site and passes the request on. So the site sees the proxy’s address, not yours. A connection is an agreed two-way path for data between two computers.
 
 - `rfc-9110` §3.7
   > A "proxy" is a message-forwarding agent that is chosen by the client, usually via local
   > configuration rules, to receive requests for some type(s) of absolute URI and attempt to satisfy
-  > those requests
-- `rfc-9110` §3.7
-  > HTTP enables the use of intermediaries to satisfy requests through a chain of connections.
+  > those requests via translation through the HTTP interface.
 - `microsoft-what-is-proxy` §What is a proxy?
   > A proxy is an intermediary server that sits between a client (such as your application) and a
   > destination server (such as a back-end API). When your application sends a request, the proxy
-  > receives it first.
-- `microsoft-what-is-proxy` §What is a proxy?
-  > The proxy can then forward the request to the target server, modify it, block it, or return a
-  > response directly.
+  > receives it first. The proxy can then forward the request to the target server, modify it, block it,
+  > or return a response directly.
 - `paloalto-proxy-server` §How do proxy servers work?
   > The proxy responds to the request back to the client to keep the session open, and opens a second
   > connection to the destination.
@@ -557,42 +537,42 @@ Claim: A **proxy** is a server that stands between you and a site. Your request 
   > When a user connects to the Gateway proxy, Gateway will accept the connection and establish a new,
   > separate connection to the origin server.
 - `rfc-7239` §1
-  > these proxies make the requests appear as if they originated from the proxy's IP address
+  > However, these proxies make the requests appear as if they originated from the proxy's IP address,
+  > and they may change other information in the original request.
 - `paloalto-proxy-server` §How do proxy servers hide IP addresses?
-  > Thus, the destination server sees the proxy's IP address, not the user's
+  > Thus, the destination server sees the proxy's IP address, not the user's, effectively masking the
+  > original IP address.
 - `rfc-9293` §2.2
-  > TCP uses port numbers to identify application services and to multiplex distinct flows between
-  > hosts.
-- `rfc-9293` §2.2
-  > Data flow is supported bidirectionally over TCP connections
+  > Data flow is supported bidirectionally over TCP connections,
 - `rfc-9293` §3.5
-  > The "three-way handshake" is the procedure used to establish a connection.
+  > The "three-way handshake" is the procedure used to establish a connection. This procedure normally
+  > is initiated by one TCP peer and responded to by another TCP peer.
 - `rfc-9293` §4
   > A logical communication path identified by a pair of sockets.
-- Note: What is wrong: this part also cites `google-swp-overview` for a section called Deployment modes. The live page (last updated 2026-12-10), read by command line and in a browser today, no longer has that section or its anchor; the words survive only as a menu heading. That citation supports nothing now, so it must be removed or replaced. Every sentence is confirmed by the other citations.
-- Note: Defining: RFC 9110 is the current document that defines HTTP semantics: here, the proxy. RFC 9293 is the current definition of TCP, including the connection.
-- Note: Leaves out answers served from the proxy's own cache and proxies that add your address in a header, which the lesson teaches elsewhere.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: RFC 9110 is the current Internet Standard for HTTP, and its section 3.7 defines proxy, gateway (reverse proxy) and tunnel.
+- Note: RFC 9293 is the current Internet Standard for TCP and defines a connection and the handshake that sets one up.
+- Note: Left out: a proxy that answers from a cache or blocks a request does not pass it on, and a proxy can add your address in a header, which the lesson says elsewhere.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.lead[1] ("lead-2") — ✅
 
-Claim: A **forward proxy** works for the people whose devices are set to use it. A **reverse proxy** works for a site: it stands in front of the site’s servers.
+Text: text: A **forward proxy** works for the people whose devices are set to use it. A **reverse proxy** works for a site: it stands in front of the site’s servers.
 
 - `rfc-9110` §3.7
   > A "proxy" is a message-forwarding agent that is chosen by the client, usually via local
   > configuration rules, to receive requests for some type(s) of absolute URI and attempt to satisfy
-  > those requests
-- `rfc-9110` §3.7
-  > A "gateway" (a.k.a. "reverse proxy") is an intermediary that acts as an origin server for the
-  > outbound connection but translates received requests and forwards them inbound to another server or
-  > servers.
+  > those requests via translation through the HTTP interface. … A "gateway" (a.k.a. "reverse proxy") is
+  > an intermediary that acts as an origin server for the outbound connection but translates received
+  > requests and forwards them inbound to another server or servers.
 - `microsoft-what-is-proxy` §What is a proxy?
-  > a proxy acts on behalf of either the client or the server to mediate communication.
+  > In short, a proxy acts on behalf of either the client or the server to mediate communication.
 - `microsoft-what-is-proxy` §Forward proxy
-  > A forward proxy sits in front of the client. When your application makes a request, it goes through
-  > the proxy, which decides whether and how to forward it.
+  > Forward proxies are commonly used to: Control access to external resources. Anonymize client
+  > traffic. Log outgoing traffic for monitoring.
 - `microsoft-what-is-proxy` §Reverse proxy
-  > A reverse proxy sits in front of the server.
+  > A reverse proxy sits in front of the server. Clients are unaware of the underlying back-end
+  > infrastructure. The reverse proxy receives incoming requests and forwards them to one of several
+  > back-end servers.
 - `paloalto-proxy-server` §Forward proxy
   > A forward proxy acts on behalf of the client. It sits between internal users and external services,
   > forwarding client requests to the internet.
@@ -602,27 +582,22 @@ Claim: A **forward proxy** works for the people whose devices are set to use it.
 - `cloudflare-how-works` §Cloudflare as a reverse proxy
   > A reverse proxy is a network of servers that sits in front of web servers and either forwards
   > requests to those web servers, or handles requests on behalf of the web servers.
-- Note: Defining: RFC 9110 is the current document that defines HTTP semantics: both the proxy and the reverse proxy, which it also calls a gateway.
-- Note: Leaves out transparent proxies, which the lesson covers in its own paragraph.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: RFC 9110 is the current Internet Standard for HTTP, and its section 3.7 defines proxy, gateway (reverse proxy) and tunnel.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
-### units[0].learn.terms[0] ("term-proxy") — ⚠️
+### units[0].learn.terms[0] ("term-proxy") — ✅
 
-Claim: Proxy (proxy server): A server that takes your request and passes it on over a connection of its own
+Text: idea: A server that takes your request and passes it on over a connection of its own | name: Proxy (proxy server)
 
 - `rfc-9110` §3.7
   > A "proxy" is a message-forwarding agent that is chosen by the client, usually via local
   > configuration rules, to receive requests for some type(s) of absolute URI and attempt to satisfy
-  > those requests
-- `rfc-9110` §3.7
-  > HTTP enables the use of intermediaries to satisfy requests through a chain of connections.
+  > those requests via translation through the HTTP interface.
 - `microsoft-what-is-proxy` §What is a proxy?
   > A proxy is an intermediary server that sits between a client (such as your application) and a
   > destination server (such as a back-end API). When your application sends a request, the proxy
-  > receives it first.
-- `microsoft-what-is-proxy` §What is a proxy?
-  > The proxy can then forward the request to the target server, modify it, block it, or return a
-  > response directly.
+  > receives it first. The proxy can then forward the request to the target server, modify it, block it,
+  > or return a response directly.
 - `paloalto-proxy-server` §How do proxy servers work?
   > The proxy responds to the request back to the client to keep the session open, and opens a second
   > connection to the destination.
@@ -632,21 +607,21 @@ Claim: Proxy (proxy server): A server that takes your request and passes it on o
 - `microsoft-windows-proxy` §Summary
   > When you’re connected to the internet and using a proxy server while browsing the web, that traffic
   > goes through the proxy server instead of coming directly from your Windows PC.
-- Note: What is wrong: this part also cites `google-swp-overview` for a section called Deployment modes. The live page (last updated 2026-12-10), read by command line and in a browser today, no longer has that section or its anchor; the words survive only as a menu heading. That citation supports nothing now, so it must be removed or replaced. The definition itself is confirmed by the other citations.
-- Note: Defining: RFC 9110 is the current document that defines HTTP semantics: here, the proxy.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: RFC 9110 is the current Internet Standard for HTTP, and its section 3.7 defines proxy, gateway (reverse proxy) and tunnel.
+- Note: Left out: a cached or blocked request goes no further.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.terms[1] ("term-forward") — ✅
 
-Claim: Forward proxy: A proxy that devices are set to use, working for them on the way out
+Text: idea: A proxy that devices are set to use, working for them on the way out | name: Forward proxy
 
 - `rfc-9110` §3.7
   > A "proxy" is a message-forwarding agent that is chosen by the client, usually via local
   > configuration rules, to receive requests for some type(s) of absolute URI and attempt to satisfy
-  > those requests
+  > those requests via translation through the HTTP interface.
 - `microsoft-what-is-proxy` §Forward proxy
-  > A forward proxy sits in front of the client. When your application makes a request, it goes through
-  > the proxy, which decides whether and how to forward it.
+  > Forward proxies are commonly used to: Control access to external resources. Anonymize client
+  > traffic. Log outgoing traffic for monitoring.
 - `paloalto-proxy-server` §Forward proxy
   > A forward proxy acts on behalf of the client. It sits between internal users and external services,
   > forwarding client requests to the internet.
@@ -654,34 +629,36 @@ Claim: Forward proxy: A proxy that devices are set to use, working for them on t
   > An explicit proxy requires the client device or application to be configured with the proxy's
   > address.
 - `microsoft-windows-proxy` §To set up a proxy server connection manually
-  > enter the proxy server name or IP address and port (optional) in the respective boxes.
-- Note: Defining: RFC 9110 is the current document that defines HTTP semantics: it calls this kind simply a proxy, chosen by the client. The two vendors give the name.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+  > In the Proxy IP address and Port boxes, enter the proxy server name or IP address and port
+  > (optional) in the respective boxes.
+- Note: RFC 9110 is the current Internet Standard for HTTP, and its section 3.7 defines proxy, gateway (reverse proxy) and tunnel.
+- Note: The transparent kind, which needs no setup, is taught in a part of its own.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.terms[2] ("term-reverse") — ✅
 
-Claim: Reverse proxy: A proxy in front of a site’s servers, working for the site: requests for the site reach it first
+Text: idea: A proxy in front of a site’s servers, working for the site: requests for the site reach it first | name: Reverse proxy
 
 - `rfc-9110` §3.7
   > A "gateway" (a.k.a. "reverse proxy") is an intermediary that acts as an origin server for the
   > outbound connection but translates received requests and forwards them inbound to another server or
   > servers.
 - `microsoft-what-is-proxy` §Reverse proxy
-  > A reverse proxy sits in front of the server.
-- `microsoft-what-is-proxy` §Reverse proxy
-  > The reverse proxy receives incoming requests and forwards them to one of several back-end servers.
+  > A reverse proxy sits in front of the server. Clients are unaware of the underlying back-end
+  > infrastructure. The reverse proxy receives incoming requests and forwards them to one of several
+  > back-end servers.
 - `paloalto-proxy-server` §Reverse proxy
   > A reverse proxy acts on behalf of a server or service. It receives incoming requests from external
   > clients and routes them to backend systems.
 - `cloudflare-how-works` §Cloudflare as a reverse proxy
   > A reverse proxy is a network of servers that sits in front of web servers and either forwards
   > requests to those web servers, or handles requests on behalf of the web servers.
-- Note: Defining: RFC 9110 is the current document that defines HTTP semantics: the reverse proxy, or gateway.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: RFC 9110 is the current Internet Standard for HTTP, and its section 3.7 defines proxy, gateway (reverse proxy) and tunnel.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.terms[3] ("term-tunnel") — ✅
 
-Claim: Tunnel: A connection a proxy only relays, both ways, without reading or changing it. A CONNECT request asks for one
+Text: idea: A connection a proxy only relays, both ways, without reading or changing it. A CONNECT request asks for one | name: Tunnel
 
 - `rfc-9110` §3.7
   > A "tunnel" acts as a blind relay between two connections without changing the messages.
@@ -689,25 +666,24 @@ Claim: Tunnel: A connection a proxy only relays, both ways, without reading or c
   > The CONNECT method requests that the recipient establish a tunnel to the destination origin server
   > identified by the request target and, if successful, thereafter restrict its behavior to blind
   > forwarding of data, in both directions, until the tunnel is closed.
-- Note: Defining: RFC 9110 is the current document that defines HTTP semantics: both the tunnel and the CONNECT method.
-- Note: RFC 9110 is not obsoleted or updated.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: RFC 9110 is the current Internet Standard for HTTP, and its section 3.7 defines proxy, gateway (reverse proxy) and tunnel. Its section 9.3.6 defines the CONNECT method.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.terms[4] ("term-xff") — ✅
 
-Claim: X-Forwarded-For: A header in which a proxy writes the address a request came from. The standard form is called Forwarded
+Text: idea: A header in which a proxy writes the address a request came from. The standard form is called Forwarded | name: X-Forwarded-For
 
 - `rfc-7239` §4
-  > Information passed in this header field can be, for example, the source IP address of the request
+  > Information passed in this header field can be, for example, the source IP address of the request,
+  > the IP address of the incoming interface on the proxy, or whether HTTP or HTTPS was used.
 - `rfc-7239` §1
   > A common way to disclose this information is by using the non-standard header fields such as
-  > X-Forwarded-For, X-Forwarded-By, and X-Forwarded-Proto.
-- `rfc-7239` §1
-  > This document standardizes a header field called "Forwarded"
+  > X-Forwarded-For, X-Forwarded-By, and X-Forwarded-Proto. … This document standardizes a header field
+  > called "Forwarded" and provides the syntax and semantics for disclosing such information.
 - `cloudflare-http-headers` §X-Forwarded-For
-  > X-Forwarded-For maintains proxy server and original visitor IP addresses.
-- `cloudflare-http-headers` §X-Forwarded-For
-  > Cloudflare will send X-Forwarded-For: 203.0.113.1 to the origin.
+  > For example, if the original visitor IP address is 203.0.113.1 and the request sent to Cloudflare
+  > does not contain an X-Forwarded-For header, then Cloudflare will send X-Forwarded-For: 203.0.113.1
+  > to the origin.
 - `microsoft-what-is-proxy` §Common headers and proxy considerations
   > X-Forwarded-For: Indicates the original IP address of the client.
 - `microsoft-app-gateway-how` §Modifications to the request
@@ -716,268 +692,259 @@ Claim: X-Forwarded-For: A header in which a proxy writes the address a request c
 - `google-https-lb` §X-Forwarded-For header
   > The load balancer appends two IP addresses to the X-Forwarded-For header, separated by a single
   > comma, in the following order: The IP address of the client that connects to the load balancer
-- Note: RFC 7239 is the document that defines Forwarded, the standard header. X-Forwarded-For itself is confirmed by Cloudflare, Microsoft and Google.
-- Note: Leaves out that the header can hold a list, when there are several proxies.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: RFC 7239 is the current definition of the Forwarded header; it is a Proposed Standard, neither updated nor obsoleted. X-Forwarded-For itself rests on the vendors' pages, which agree.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.terms[5] ("term-termination") — ✅
 
-Claim: TLS termination: Ending HTTPS at the reverse proxy: it holds the site’s certificate, decrypts what you send and encrypts what it sends back, so it can read the request
+Text: idea: Ending HTTPS at the reverse proxy: it holds the site’s certificate, decrypts what you send and encrypts what it sends back, so it can read the request | name: TLS termination
 
 - `microsoft-app-gateway-tls` §TLS termination
   > To configure TLS termination, a TLS/SSL certificate must be added to the listener. This allows the
   > Application Gateway to decrypt incoming traffic and encrypt response traffic to the client.
-- `microsoft-app-gateway-tls` §TLS termination
-  > By decrypting the traffic, the application gateway has access to the request content, such as
-  > headers, URI, and so on, and can use this data to route requests.
 - `google-https-lb` §Architecture
   > For HTTPS load balancing, the target HTTPS proxy uses SSL certificates to prove its identity to
   > clients.
-- `google-https-lb` §Architecture
-  > The HTTP(S) proxy uses a URL map to make a routing determination based on HTTP attributes (such as
-  > the request path, cookies, or headers).
 - `paloalto-proxy-server` §Reverse proxy
   > Reverse proxies are typically used for load balancing, TLS termination, traffic steering, and web
   > application protection.
 - `microsoft-what-is-proxy` §Reverse proxy
-  > Terminate TLS/SSL connections.
+  > Reverse proxies are commonly used to: Load balance traffic across multiple services. Serve cached
+  > responses to reduce back-end load. Terminate TLS/SSL connections.
 - `cloudflare-how-works` §Cloudflare as a reverse proxy
   > A reverse proxy can be configured to decrypt all incoming requests and encrypt all outgoing
   > responses, freeing up valuable resources on the origin server.
-- Note: All five pages are live and describe current products or practice.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: Every page is live and describes a current product.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.terms[6] ("term-cache") — ✅
 
-Claim: Cache: Copies of answers kept to answer the next request, when the response allows it
+Text: idea: Copies of answers kept to answer the next request, when the response allows it | name: Cache
 
 - `rfc-9111` §1
   > A cache stores cacheable responses to reduce the response time and network bandwidth consumption on
   > future equivalent requests.
 - `rfc-9111` §3
-  > the no-store cache directive is not present in the response
-- `rfc-9111` §3
-  > if the cache is shared: the private response directive is either not present or allows a shared
-  > cache to store a modified response
+  > A cache MUST NOT store a response to a request unless: … the no-store cache directive is not present
+  > in the response (see Section 5.2.2.5); … if the cache is shared: the private response directive is
+  > either not present or allows a shared cache to store a modified response;
 - `google-cdn-overview` §Serve content from a cache
-  > Your origin server uses HTTP headers to indicate which responses are cached.
-- `google-cdn-overview` §Serve content from a cache
-  > popular requests for cacheable content are served from a cache most of the time
-- Note: Defining: RFC 9111 is the current document that defines HTTP caching: the cache itself.
-- Note: Leaves out that a cached answer also has to be fresh or rechecked.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+  > After you enable Cloud CDN, caching happens automatically for all cacheable content. Your origin
+  > server uses HTTP headers to indicate which responses are cached.
+- Note: RFC 9111 is the current Internet Standard that defines the HTTP cache.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.pattern ("pattern") — ⚠️
 
-Claim: Take the request; Allow or block it; Open its own connection; Pass the answer back. What a proxy does with a request, forward or reverse. Its own connection is a new TCP connection to the server. Through a tunnel it can’t read the request, so it only connects and passes the encrypted bytes both ways.
+Text: names: ["Take the request", "Allow or block it", "Open its own connection", "Pass the answer back"] | note: What a proxy does with a request, forward or reverse. Its own connection is a new TCP connection to the server. Through a tunnel it can’t read the request, so it only connects and passes the encrypted bytes both ways.
 
 - `rfc-9110` §3.7
-  > HTTP enables the use of intermediaries to satisfy requests through a chain of connections.
-- `rfc-9110` §3.7
-  > A "proxy" is a message-forwarding agent that is chosen by the client, usually via local
-  > configuration rules, to receive requests for some type(s) of absolute URI and attempt to satisfy
-  > those requests
+  > A "tunnel" acts as a blind relay between two connections without changing the messages.
 - `rfc-9110` §9.3.6
   > The CONNECT method requests that the recipient establish a tunnel to the destination origin server
   > identified by the request target and, if successful, thereafter restrict its behavior to blind
-  > forwarding of data, in both directions, until the tunnel is closed.
+  > forwarding of data, in both directions, until the tunnel is closed. … Proxies that support CONNECT
+  > SHOULD restrict its use to a limited set of known ports or a configurable list of safe request
+  > targets.
 - `microsoft-what-is-proxy` §What is a proxy?
-  > The proxy can then forward the request to the target server, modify it, block it, or return a
-  > response directly.
+  > A proxy is an intermediary server that sits between a client (such as your application) and a
+  > destination server (such as a back-end API). When your application sends a request, the proxy
+  > receives it first. The proxy can then forward the request to the target server, modify it, block it,
+  > or return a response directly.
 - `microsoft-what-is-proxy` §How a proxy works
-  > Forwarding the request to the target server and then relaying the response back to the client.
-- `microsoft-what-is-proxy` §How a proxy works
+  > Forwarding the request to the target server and then relaying the response back to the client. …
   > Rejecting the request based on rules or access policies.
 - `google-swp-overview` §How Secure Web Proxy works
-  > the proxy inspects the request and applies your security policies to determine whether to allow or
-  > deny the connection.
+  > Centralized gateway: your workloads, such as virtual machines (VMs) and containers, are configured
+  > to send all outbound web requests to the central Secure Web Proxy instance. … the proxy inspects the
+  > request and applies your security policies to determine whether to allow or deny the connection.
+- `microsoft-app-gateway-how` §How an application gateway routes a request
+  > After the application gateway determines the backend server, it opens a new TCP session with the
+  > backend server based on HTTP settings.
 - `cloudflare-gateway-proxy` §Proxy
   > When a user connects to the Gateway proxy, Gateway will accept the connection and establish a new,
   > separate connection to the origin server.
 - `cloudflare-gateway-proxy` §Proxy algorithm
-  > Gateway establishes separate TCP connections between the user and Gateway and between Gateway and
-  > the origin server.
+  > If the origin server sends a SYN-ACK segment back, Gateway establishes separate TCP connections
+  > between the user and Gateway and between Gateway and the origin server. Gateway inspects and filters
+  > traffic received from the user. If the traffic passes inspection, Gateway proxies traffic
+  > bidirectionally between the user and the origin server.
 - `cloudflare-how-works` §Cloudflare as a reverse proxy
   > A reverse proxy is a network of servers that sits in front of web servers and either forwards
   > requests to those web servers, or handles requests on behalf of the web servers.
 - `paloalto-proxy-server` §How do proxy servers work?
   > The proxy responds to the request back to the client to keep the session open, and opens a second
   > connection to the destination.
-- Note: What is wrong: this part also cites `google-swp-overview` for a section called Deployment modes. The live page (last updated 2026-12-10), read by command line and in a browser today, no longer has that section or its anchor; the words survive only as a menu heading. That citation supports nothing now, so it must be removed or replaced. The four steps and the tunnel sentence are confirmed by the other citations.
-- Note: Also wrong: that the proxy's own connection is specifically a TCP one is stated outright only by Cloudflare among the sections cited here. The others say only that it is a separate connection. A second publisher is needed for that word, or it can go.
-- Note: Defining: RFC 9110 is the current document that defines HTTP semantics: intermediaries, tunnels and CONNECT.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: Wrong, first: the last sentence says that through a tunnel the proxy only connects and passes bytes. Set beside the four steps, that drops "Allow or block it", so a beginner would believe a proxy cannot block an HTTPS site. It can and commonly does: it reads the site's name and port in the CONNECT request and may refuse it, and the cited RFC 9110 section 9.3.6 tells proxies to limit which targets they accept. The lesson itself teaches that organisations use a forward proxy to control web traffic.
+- Note: Wrong, second: the cited Cloudflare "Proxy algorithm" section gives the other order, with the connection to the server opened before the traffic is checked. Google and Microsoft support the order as the lesson lists it, so that citation contradicts the list it is under.
+- Note: The rest holds: taking the request, a new TCP connection of the proxy's own, passing the answer back, and not being able to read what is inside a tunnel. RFC 9110 is the current Internet Standard for HTTP, and its section 3.7 defines proxy, gateway (reverse proxy) and tunnel.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.why[0] ("why-1") — ✅
 
-Claim: Organisations use a forward proxy to control and log their people’s web traffic, and to share one cache.
+Text: text: Organisations use a forward proxy to control and log their people’s web traffic, and to share one cache.
 
 - `rfc-9110` §3.7
   > Proxies are often used to group an organization's HTTP requests through a common intermediary for
   > the sake of security services, annotation services, or shared caching.
 - `microsoft-what-is-proxy` §Forward proxy
-  > Control access to external resources.
-- `microsoft-what-is-proxy` §Forward proxy
-  > Log outgoing traffic for monitoring.
+  > Forward proxies are commonly used to: Control access to external resources. Anonymize client
+  > traffic. Log outgoing traffic for monitoring.
 - `google-swp-overview` §How Secure Web Proxy works
-  > the proxy inspects the request and applies your security policies to determine whether to allow or
-  > deny the connection.
+  > Centralized gateway: your workloads, such as virtual machines (VMs) and containers, are configured
+  > to send all outbound web requests to the central Secure Web Proxy instance. … the proxy inspects the
+  > request and applies your security policies to determine whether to allow or deny the connection.
 - `paloalto-proxy-server` §Forward proxy
   > This is the most common type of proxy in enterprise networks, where it's used for traffic filtering,
   > TLS decryption, policy enforcement, and user activity logging.
-- Note: Defining: RFC 9110 is the current document that defines HTTP semantics: the proxy, and here its usual purposes, the shared cache among them. Control and logging have Microsoft and Palo Alto Networks as well.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: RFC 9110 is the current Internet Standard for HTTP, and its section 3.7 defines proxy, gateway (reverse proxy) and tunnel.
+- Note: Sharing a cache rests on RFC 9110. Left out: a proxy cannot cache what passes through a tunnel, so a shared cache helps only with traffic the proxy can read.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.why[1] ("why-2") — ✅
 
-Claim: Sites use a reverse proxy to spread requests over several servers, to answer from copies, to handle HTTPS for their servers, and so readers never need the servers’ own addresses.
+Text: text: Sites use a reverse proxy to spread requests over several servers, to answer from copies, to handle HTTPS for their servers, and so readers never need the servers’ own addresses.
 
 - `rfc-9110` §3.7
   > Gateways are often used to encapsulate legacy or untrusted information services, to improve server
   > performance through "accelerator" caching, and to enable partitioning or load balancing of HTTP
   > services across multiple machines.
 - `microsoft-what-is-proxy` §Reverse proxy
-  > Load balance traffic across multiple services.
-- `microsoft-what-is-proxy` §Reverse proxy
-  > Serve cached responses to reduce back-end load.
-- `microsoft-what-is-proxy` §Reverse proxy
-  > Terminate TLS/SSL connections.
-- `microsoft-what-is-proxy` §Reverse proxy
-  > Hide internal service details from the public internet.
+  > Load balance traffic across multiple services. Serve cached responses to reduce back-end load.
+  > Terminate TLS/SSL connections. Hide internal service details from the public internet.
 - `cloudflare-how-works` §Cloudflare as a reverse proxy
-  > distributes incoming traffic evenly among different servers
-- `cloudflare-how-works` §Cloudflare as a reverse proxy
-  > Subsequent Parisian users who browse the site will then get the locally cached version from the
-  > Parisian reverse proxy server
-- `cloudflare-how-works` §Cloudflare as a reverse proxy
-  > A reverse proxy can be configured to decrypt all incoming requests and encrypt all outgoing
-  > responses, freeing up valuable resources on the origin server.
-- `cloudflare-how-works` §Cloudflare as a reverse proxy
-  > a web site or service never needs to reveal the IP address of their origin servers
+  > A reverse proxy can provide a load balancing solution which distributes incoming traffic evenly
+  > among different servers … With a reverse proxy in place, a web site or service never needs to reveal
+  > the IP address of their origin servers, … A reverse proxy can also cache content, resulting in
+  > faster performance. … A reverse proxy can be configured to decrypt all incoming requests and encrypt
+  > all outgoing responses, freeing up valuable resources on the origin server.
 - `paloalto-proxy-server` §Reverse proxy
   > Reverse proxies are typically used for load balancing, TLS termination, traffic steering, and web
   > application protection.
-- Note: Defining: RFC 9110 is the current document that defines HTTP semantics: the reverse proxy, with load balancing and caching among its uses.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: RFC 9110 is the current Internet Standard for HTTP, and its section 3.7 defines proxy, gateway (reverse proxy) and tunnel.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.deep[0] ("deep-inspect", Learn's Go deeper) — ✅
 
-Claim: Some organisations have their proxy decrypt HTTPS to check it. The proxy then shows your browser a certificate of its own for each site, which works only on devices set up to trust the organisation.
+Text: text: Some organisations have their proxy decrypt HTTPS to check it. The proxy then shows your browser a certificate of its own for each site, which works only on devices set up to trust the organisation.
 
 - `google-swp-tls` §How it works
-  > Secure Web Proxy generates a temporary certificate for www.example.com in real time.
-- `google-swp-tls` §How it works
-  > traffic is decrypted within the Secure Web Proxy instance.
+  > Certificate generation: Secure Web Proxy generates a temporary certificate for www.example.com in
+  > real time. … the client then receives that temporary certificate. … traffic is decrypted within the
+  > Secure Web Proxy instance.
 - `google-swp-tls` §Client trust requirements
-  > clients trust the connection only if your private root CA is pre-installed.
+  > because Secure Web Proxy presents certificates that are signed by your internal CA rather than a
+  > public CA, clients trust the connection only if your private root CA is pre-installed.
 - `cloudflare-tls-decryption` §TLS decryption
   > When you turn on TLS decryption, Gateway will decrypt all traffic sent over HTTPS, apply your HTTP
   > policies, and then re-encrypt the request with a user-side certificate.
-- `cloudflare-tls-decryption` §TLS decryption
-  > Without it, information contained within HTTPS encryption, such as the full URL, headers, and
-  > request body, will not be visible to Gateway.
 - `cloudflare-tls-decryption` §Turn on TLS decryption
-  > ensure you have installed either a Cloudflare-generated certificate or custom certificate on your
-  > users' devices.
+  > Before you turn on TLS decryption, ensure you have installed either a Cloudflare-generated
+  > certificate or custom certificate on your users' devices.
 - `paloalto-proxy-server` §HTTP/HTTPS proxy
   > HTTP proxies can inspect unencrypted traffic, while HTTPS proxies can decrypt and inspect
   > TLS-encrypted traffic if configured with the appropriate certificates.
-- Note: Google and Cloudflare each state all of it. "Works only on" is the ordinary case: elsewhere the browser shows a warning.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: Google and Cloudflare each state both halves. Left out: applications that pin a certificate refuse the proxy's even on a managed device.
+- Note: Every page is live and describes a current product.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.deep[1] ("deep-cdn", Learn's Go deeper) — ✅
 
-Claim: A content delivery network (CDN) is the same idea on a large scale: reverse proxies in many places, each keeping copies of a site’s pages near the readers there.
+Text: text: A content delivery network (CDN) is the same idea on a large scale: reverse proxies in many places, each keeping copies of a site’s pages near the readers there.
 
 - `rfc-9110` §3.8
   > content delivery networks that use gateway caching to optimize regional and global distribution of
-  > popular sites
+  > popular sites,
 - `cloudflare-how-works` §Cloudflare as a reverse proxy
-  > A reverse proxy is a network of servers that sits in front of web servers and either forwards
-  > requests to those web servers, or handles requests on behalf of the web servers.
-- `cloudflare-how-works` §Cloudflare as a reverse proxy
-  > Subsequent Parisian users who browse the site will then get the locally cached version from the
-  > Parisian reverse proxy server
+  > For example, if a user in Paris visits a reverse-proxied website with web servers in Los Angeles,
+  > the user might actually connect to a local reverse proxy server in Paris, … Subsequent Parisian
+  > users who browse the site will then get the locally cached version from the Parisian reverse proxy
+  > server,
 - `google-cdn-overview` §Cloud CDN overview
   > Cloud CDN (Content Delivery Network) uses Google's global edge network to serve content closer to
-  > users
-- Note: Leaves out that a cache fills only as readers ask, so not every place holds every page.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+  > users, which accelerates your websites and applications.
+- Note: Said loosely: a location keeps a copy only of what may be cached and has been asked for there.
+- Note: RFC 9110 is an Internet Standard and is not obsoleted.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.deep[2] ("deep-transparent", Learn's Go deeper) — ✅
 
-Claim: Some networks put a proxy in the way without your device being set to use one. It’s called a transparent, or interception, proxy.
+Text: text: Some networks put a proxy in the way without your device being set to use one. It’s called a transparent, or interception, proxy.
 
 - `rfc-9110` §3.7
-  > an "interception proxy" [RFC3040] (also commonly known as a "transparent proxy" [RFC1919]) differs
-  > from an HTTP proxy because it is not chosen by the client.
-- `rfc-9110` §3.7
-  > Interception proxies are commonly found on public network access points
+  > For example, an "interception proxy" [RFC3040] (also commonly known as a "transparent proxy"
+  > [RFC1919]) differs from an HTTP proxy because it is not chosen by the client.
 - `microsoft-what-is-proxy` §Transparent proxy
   > A transparent proxy intercepts traffic without the client being explicitly configured to use it.
+  > This type is used in corporate or internet service provider environments to enforce policies or
+  > monitor usage.
 - `paloalto-proxy-server` §Transparent proxy
   > Transparent proxies intercept traffic without requiring users to manually configure proxy settings.
-- Note: Defining: RFC 9110 is the current document that defines HTTP semantics: here it names the interception, or transparent, proxy.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: RFC 9110 is the current Internet Standard for HTTP, and its section 3.7 defines proxy, gateway (reverse proxy) and tunnel. The same section names and describes the interception, or transparent, proxy.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.facts[0] ("fact-sees") — ✅
 
-Claim: The site sees: the proxy’s address, not yours: the connection is the proxy’s
+Text: label: The site sees | value: the proxy’s address, not yours: the connection is the proxy’s
 
 - `rfc-7239` §1
-  > these proxies make the requests appear as if they originated from the proxy's IP address
+  > However, these proxies make the requests appear as if they originated from the proxy's IP address,
+  > and they may change other information in the original request.
 - `paloalto-proxy-server` §How do proxy servers hide IP addresses?
-  > Thus, the destination server sees the proxy's IP address, not the user's
+  > Thus, the destination server sees the proxy's IP address, not the user's, effectively masking the
+  > original IP address.
 - `paloalto-proxy-server` §How do proxy servers work?
   > The proxy replaces the user's IP address with its own and forwards the request to the destination
   > site.
 - `rfc-9110` §3.7
-  > A request or response message that travels the whole chain will pass through four separate
-  > connections.
-- Note: Defining: RFC 9110 is the current document that defines HTTP semantics: here, that each side of an intermediary is a separate connection.
-- Note: Leaves out the header that can still carry your address, which the lesson's next facts teach.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+  > A "proxy" is a message-forwarding agent that is chosen by the client, usually via local
+  > configuration rules, to receive requests for some type(s) of absolute URI and attempt to satisfy
+  > those requests via translation through the HTTP interface.
+- Note: RFC 9110 is the current Internet Standard for HTTP, and its section 3.7 defines proxy, gateway (reverse proxy) and tunnel.
+- Note: This is the address the connection comes from; a header can still carry yours, which "fact-passes-on" says.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.facts[1] ("fact-knows") — ✅
 
-Claim: The proxy sees: your address, and the name and port of each site you ask for, and it can log them
+Text: label: The proxy sees | value: your address, and the name and port of each site you ask for, and it can log them
 
 - `rfc-9110` §9.3.6
-  > consisting of only the host and port number of the tunnel destination, separated by a colon.
+  > CONNECT uses a special form of request target, unique to this method, consisting of only the host
+  > and port number of the tunnel destination, separated by a colon.
 - `microsoft-what-is-proxy` §Forward proxy
-  > Log outgoing traffic for monitoring.
+  > Forward proxies are commonly used to: Control access to external resources. Anonymize client
+  > traffic. Log outgoing traffic for monitoring.
 - `paloalto-proxy-server` §Can my IP be tracked if I use a proxy?
   > If the proxy logs your activity or leaks your IP, it can be traced.
 - `paloalto-proxy-server` §Forward proxy
   > This is the most common type of proxy in enterprise networks, where it's used for traffic filtering,
   > TLS decryption, policy enforcement, and user activity logging.
-- Note: Defining: RFC 9110 is the current document that defines HTTP semantics: the CONNECT request, which names the site and port. That the proxy sees your address follows from your connection being made to it, and Palo Alto Networks says a proxy can give it away.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: RFC 9110 section 9.3.6 defines the CONNECT request and what it names. Your address follows from the proxy being the server your device connects to: Microsoft has it hide the client from others, and Palo Alto Networks has it able to log or leak your address.
+- Note: From a home, the address it sees is the home's public one.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.facts[2] ("fact-passes-on") — ✅
 
-Claim: Your address: still reaches the site if a proxy that reads the request writes it in a header, a named piece of information sent with the request
+Text: label: Your address | value: still reaches the site if a proxy that reads the request writes it in a header, a named piece of information sent with the request
 
 - `rfc-7239` §4
-  > Information passed in this header field can be, for example, the source IP address of the request
+  > Information passed in this header field can be, for example, the source IP address of the request,
+  > the IP address of the incoming interface on the proxy, or whether HTTP or HTTPS was used.
 - `cloudflare-http-headers` §X-Forwarded-For
-  > X-Forwarded-For maintains proxy server and original visitor IP addresses.
-- `cloudflare-http-headers` §X-Forwarded-For
-  > Cloudflare will send X-Forwarded-For: 203.0.113.1 to the origin.
-- `microsoft-what-is-proxy` §Common headers and proxy considerations
-  > When a request passes through a proxy, certain headers are added or modified to preserve important
-  > metadata.
+  > For example, if the original visitor IP address is 203.0.113.1 and the request sent to Cloudflare
+  > does not contain an X-Forwarded-For header, then Cloudflare will send X-Forwarded-For: 203.0.113.1
+  > to the origin.
 - `microsoft-what-is-proxy` §Common headers and proxy considerations
   > X-Forwarded-For: Indicates the original IP address of the client.
 - `rfc-9110` §6.3
   > Fields (Section 5) that are sent or received before the content are referred to as "header fields"
   > (or just "headers", colloquially).
-- Note: RFC 7239 defines the Forwarded header; RFC 9110 defines header fields.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: RFC 7239 defines the Forwarded header; RFC 9110 section 6.3 defines header fields. Both are current.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.facts[3] ("fact-not-sealed") — ✅
 
-Claim: Does a proxy encrypt?: not by itself; over HTTPS the encryption is your browser’s and the site’s
+Text: label: Does a proxy encrypt? | value: not by itself; over HTTPS the encryption is your browser’s and the site’s
 
 - `paloalto-proxy-server` §What does a proxy server do?
   > Proxies are used for privacy, access control, and performance optimization—but do not encrypt
@@ -986,76 +953,67 @@ Claim: Does a proxy encrypt?: not by itself; over HTTPS the encryption is your b
   > Basic proxies don't encrypt traffic, exposing data on public or untrusted networks.
 - `rfc-9110` §9.3.6
   > Tunnels are commonly used to create an end-to-end virtual connection, through one or more proxies,
-  > which can then be secured using TLS
+  > which can then be secured using TLS (Transport Layer Security, [TLS13]).
 - `rfc-9846` §1
   > Confidentiality: Data sent over the channel after establishment is only visible to the endpoints.
-- Note: RFC 9110 defines CONNECT and RFC 9846 defines TLS 1.3, whose protection runs between its two endpoints.
-- Note: Leaves out proxies that offer an encrypted link to themselves, which "not by itself" allows for.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: RFC 9110 defines CONNECT, and RFC 9846 is the current definition of TLS 1.3 (July 2026; it replaced RFC 8446).
+- Note: Left out: some proxies can be reached over an encrypted connection of their own, which "by itself" allows for.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.facts[4] ("fact-connect") — ✅
 
-Claim: HTTPS through a forward proxy: an HTTP CONNECT request for the site’s name and port; a 2xx answer, such as 200 OK; then a tunnel, encrypted end to end by HTTPS, that the proxy only relays
+Text: label: HTTPS through a forward proxy | value: an HTTP CONNECT request for the site’s name and port; a 2xx answer, such as 200 OK; then a tunnel, encrypted end to end by HTTPS, that the proxy only relays
 
 - `rfc-9110` §9.3.6
-  > The CONNECT method requests that the recipient establish a tunnel to the destination origin server
-  > identified by the request target and, if successful, thereafter restrict its behavior to blind
-  > forwarding of data, in both directions, until the tunnel is closed.
-- `rfc-9110` §9.3.6
-  > consisting of only the host and port number of the tunnel destination, separated by a colon.
-- `rfc-9110` §9.3.6
-  > Any 2xx (Successful) response indicates that the sender (and all inbound proxies) will switch to
-  > tunnel mode immediately after the response header section
-- `rfc-9110` §9.3.6
-  > Tunnels are commonly used to create an end-to-end virtual connection, through one or more proxies,
-  > which can then be secured using TLS
+  > CONNECT uses a special form of request target, unique to this method, consisting of only the host
+  > and port number of the tunnel destination, separated by a colon. … Any 2xx (Successful) response
+  > indicates that the sender (and all inbound proxies) will switch to tunnel mode immediately after the
+  > response header section;
 - `rfc-9110` §3.7
-  > A "tunnel" acts as a blind relay between two connections without changing the messages.
-- Note: Defining: RFC 9110 is the current document that defines HTTP semantics: CONNECT, its answer and the tunnel.
-- Note: RFC 9931 updates RFC 9112 on when a client may send data after CONNECT; it changes nothing here.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+  > A "tunnel" acts as a blind relay between two connections without changing the messages. … Tunnels
+  > are used to extend a virtual connection through an intermediary, such as when Transport Layer
+  > Security (TLS, [TLS13]) is used to establish confidential communication through a shared firewall
+  > proxy.
+- Note: RFC 9110 defines the CONNECT method, its target and what a 2xx answer means, and the tunnel.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.facts[5] ("fact-https") — ✅
 
-Claim: HTTPS: sends every HTTP message encrypted, as TLS application data, so only its two ends, your browser and the site, can read what’s inside
+Text: label: HTTPS | value: sends every HTTP message encrypted, as TLS application data, so only its two ends, your browser and the site, can read what’s inside
 
 - `rfc-9112` §9.7
-  > All HTTP data MUST be sent as TLS "application data"
+  > All HTTP data MUST be sent as TLS "application data" but is otherwise treated like a normal
+  > connection for HTTP
 - `rfc-9846` §1
   > Confidentiality: Data sent over the channel after establishment is only visible to the endpoints.
 - `rfc-9110` §4.2.2
-  > A client MUST ensure that its HTTP requests for an "https" resource are secured, prior to being
-  > communicated, and that it only accepts secured responses to those requests.
+  > all HTTP communication with that server has confidentiality and integrity protection that is
+  > acceptable to both client and server.
 - `cloudflare-tls-decryption` §TLS decryption
   > Without it, information contained within HTTPS encryption, such as the full URL, headers, and
   > request body, will not be visible to Gateway.
-- Note: RFC 9112 defines how HTTP/1.1 is carried in TLS, RFC 9846 defines TLS 1.3, and RFC 9110 defines the https scheme.
-- Note: When a reverse proxy or an inspecting proxy ends the encryption, it is one of the two ends; the lesson says so elsewhere.
-- Note: RFC 9846 is current and not obsoleted. RFC 9112 is updated by RFC 9931, which does not touch this.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: RFC 9112 defines how HTTP/1.1 is sent over TLS, RFC 9846 defines TLS 1.3 and RFC 9110 the https scheme. RFC 9931 updates RFC 9112 only for changes of protocol, not section 9.7.
+- Note: The ordinary case is meant. "The site" includes a reverse proxy it runs. Where an organisation's proxy decrypts HTTPS, that proxy becomes the end your browser encrypts to, and the lesson explains this in a part of its own.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.facts[6] ("fact-here") — ✅
 
-Claim: The site here: techconcepts.app, over HTTPS: messages go to its IP address, the address a message is sent to, and to port 443, the number that says which program a message is for
+Text: label: The site here | value: techconcepts.app, over HTTPS: messages go to its IP address, the address a message is sent to, and to port 443, the number that says which program a message is for
 
 - `rfc-9110` §4.2.2
   > If the port subcomponent is empty or not given, TCP port 443 (the reserved port for HTTP over TLS)
   > is the default.
 - `rfc-791` §2.3
-  > An address indicates where it is.
-- `rfc-791` §2.3
-  > The datagrams are routed from one internet module to another through individual networks based on
-  > the interpretation of an internet address.
+  > A name indicates what we seek. An address indicates where it is.
 - `rfc-9293` §2.2
   > TCP uses port numbers to identify application services and to multiplex distinct flows between
   > hosts.
-- Note: RFC 9110 defines the https scheme and its default port, RFC 791 defines IP and its addresses, and RFC 9293 defines TCP and its port numbers.
-- Note: RFC 791 is updated by RFCs 1349, 2474 and 6864, on other header fields. "Program" is the everyday word for the standard's application service.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: RFC 9110 defines the https scheme and its default port, RFC 791 the Internet address and RFC 9293 the port number. All are current; the updates to RFC 791 concern other header fields.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.facts[7] ("fact-termination") — ✅
 
-Claim: A reverse proxy: can hold the site’s certificate, which a server uses to prove who it is, and decrypt HTTPS itself, then use what it reads to choose which server gets the request
+Text: label: A reverse proxy | value: can hold the site’s certificate, which a server uses to prove who it is, and decrypt HTTPS itself, then use what it reads to choose which server gets the request
 
 - `microsoft-app-gateway-tls` §TLS termination
   > To configure TLS termination, a TLS/SSL certificate must be added to the listener. This allows the
@@ -1065,10 +1023,8 @@ Claim: A reverse proxy: can hold the site’s certificate, which a server uses t
   > headers, URI, and so on, and can use this data to route requests.
 - `google-https-lb` §Architecture
   > For HTTPS load balancing, the target HTTPS proxy uses SSL certificates to prove its identity to
-  > clients.
-- `google-https-lb` §Architecture
-  > The HTTP(S) proxy uses a URL map to make a routing determination based on HTTP attributes (such as
-  > the request path, cookies, or headers).
+  > clients. … The HTTP(S) proxy uses a URL map to make a routing determination based on HTTP attributes
+  > (such as the request path, cookies, or headers).
 - `cloudflare-how-works` §Cloudflare as a reverse proxy
   > A reverse proxy can be configured to decrypt all incoming requests and encrypt all outgoing
   > responses, freeing up valuable resources on the origin server.
@@ -1076,38 +1032,39 @@ Claim: A reverse proxy: can hold the site’s certificate, which a server uses t
   > Reverse proxies are typically used for load balancing, TLS termination, traffic steering, and web
   > application protection.
 - `rfc-9110` §4.3.3
-  > The connection establishment and certificate verification are used as proof of authority.
-- Note: Defining: RFC 9110 is the current document that defines HTTP semantics: here, how a certificate shows that a server speaks for the site.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+  > The "https" scheme (Section 4.2.2) associates authority based on the ability of a server to use the
+  > private key corresponding to a certificate that the client considers to be trustworthy for the
+  > identified origin server.
+- Note: RFC 9110 section 4.3.3 defines how a server proves it speaks for an https site with its certificate.
+- Note: Every vendor page is live and describes a current product.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.facts[8] ("fact-inside") — ✅
 
-Claim: Behind a reverse proxy: plain, unencrypted HTTP to port 80, or encrypted again: the site chooses
+Text: label: Behind a reverse proxy | value: plain, unencrypted HTTP to port 80, or encrypted again: the site chooses
 
 - `microsoft-app-gateway-tls` §TLS termination
   > Application Gateway supports TLS termination at the gateway, after which traffic typically flows
   > unencrypted to the backend servers.
 - `microsoft-app-gateway-tls` §End-to-end TLS encryption
-  > Application Gateway then initiates a new TLS connection to the backend server and re-encrypts data
+  > You may not want unencrypted communication to the backend servers. … Azure Application Gateway has
+  > end-to-end TLS encryption to support these requirements.
 - `google-https-lb` §Protocol to the backends
-  > HTTP, which uses HTTP/1.1 and no TLS
-- `google-https-lb` §Protocol to the backends
-  > HTTPS, which uses HTTP/1.1 and TLS
+  > HTTP, which uses HTTP/1.1 and no TLS HTTPS, which uses HTTP/1.1 and TLS
 - `rfc-9110` §4.2.1
   > If the port subcomponent is empty or not given, TCP port 80 (the reserved port for WWW services) is
   > the default.
-- Note: Defining: RFC 9110 is the current document that defines HTTP semantics: the http scheme and its default port, 80. Leaves out that a site can pick another port.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: RFC 9110 section 4.2.1 defines port 80 as the default for http. Left out: a site may use another port.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.facts[9] ("fact-cache") — ✅
 
-Claim: Copies: only when the response lets it be kept: one marked no-store or private isn’t kept for others
+Text: label: Copies | value: only when the response lets it be kept: one marked no-store or private isn’t kept for others
 
 - `rfc-9111` §3
-  > the no-store cache directive is not present in the response
-- `rfc-9111` §3
-  > if the cache is shared: the private response directive is either not present or allows a shared
-  > cache to store a modified response
+  > A cache MUST NOT store a response to a request unless: … the no-store cache directive is not present
+  > in the response (see Section 5.2.2.5); … if the cache is shared: the private response directive is
+  > either not present or allows a shared cache to store a modified response;
 - `rfc-9111` §5.2.2.5
   > The no-store response directive indicates that a cache MUST NOT store any part of either the
   > immediate request or the response and MUST NOT use the response to satisfy any other request.
@@ -1115,62 +1072,61 @@ Claim: Copies: only when the response lets it be kept: one marked no-store or pr
   > The unqualified private response directive indicates that a shared cache MUST NOT store the response
   > (i.e., the response is intended for a single user).
 - `google-cdn-overview` §Serve content from a cache
-  > Your origin server uses HTTP headers to indicate which responses are cached.
-- `google-cdn-overview` §Serve content from a cache
-  > popular requests for cacheable content are served from a cache most of the time
-- Note: Defining: RFC 9111 is the current document that defines HTTP caching: what may be stored, no-store and private.
-- Note: Leaves out the other storage conditions and the rare overrides.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+  > After you enable Cloud CDN, caching happens automatically for all cacheable content. Your origin
+  > server uses HTTP headers to indicate which responses are cached.
+- Note: RFC 9111 defines when a response may be stored, and the no-store and private directives.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.facts[10] ("fact-nat") — ✅
 
-Claim: Your home router: swaps your laptop’s private address for your home’s public one, the address seen outside
+Text: label: Your home router | value: swaps your laptop’s private address for your home’s public one, the address seen outside
 
 - `rfc-3022` §2.2
-  > nodes on the private network could be allowed simultaneous access to the external network, using the
-  > single registered IP address with the aid of NAPT.
-- `rfc-3022` §2.2
-  > This model fits the requirements of most Small Office Home Office (SOHO) groups
+  > However, NAPT translates the tuple of source address 10.0.0.10 and source TCP port 3017 in the IP
+  > and TCP headers into the globally unique 138.76.28.4 and a uniquely assigned TCP port, say 1024,
+  > before the packet is forwarded.
 - `rfc-4787` §3
-  > NAPT allows multiple internal hosts to share a single public IP address simultaneously.
-- `rfc-4787` §3
-  > NAPT is by far the most commonly deployed NAT device.
-- Note: Leaves out that the port is translated too, and homes behind a provider's shared address.
-- Note: RFC 4787's updates, RFC 6888 and RFC 7857, do not change this.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+  > The effect is that the NAPT establishes a NAT session to translate the (private IP address, private
+  > port number) tuple to a (public IP address, public port number) tuple,
+- Note: IPv4 is what is meant, and the lesson's addresses are IPv4. Left out: IPv6, where a device usually has a public address of its own, and providers that share one address among many customers. Neither document is obsoleted; the two updates to RFC 4787 (RFC 6888 and RFC 7857) refine NAT behaviour and leave this as it is.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
-### units[0].learn.facts[11] ("fact-setup") — ⚠️
+### units[0].learn.facts[11] ("fact-setup") — ✅
 
-Claim: A forward proxy is used by: devices set up with its address
+Text: label: A forward proxy is used by | value: devices set up with its address
 
 - `rfc-9110` §3.7
   > A "proxy" is a message-forwarding agent that is chosen by the client, usually via local
   > configuration rules, to receive requests for some type(s) of absolute URI and attempt to satisfy
-  > those requests
+  > those requests via translation through the HTTP interface.
 - `microsoft-windows-proxy` §Summary
   > When you’re connected to the internet and using a proxy server while browsing the web, that traffic
   > goes through the proxy server instead of coming directly from your Windows PC.
 - `microsoft-windows-proxy` §To set up a proxy server connection manually
-  > enter the proxy server name or IP address and port (optional) in the respective boxes.
+  > In the Proxy IP address and Port boxes, enter the proxy server name or IP address and port
+  > (optional) in the respective boxes.
 - `paloalto-proxy-server` §Explicit proxy
   > An explicit proxy requires the client device or application to be configured with the proxy's
   > address.
-- Note: What is wrong: this part also cites `google-swp-overview` for a section called Deployment modes. The live page (last updated 2026-12-10), read by command line and in a browser today, no longer has that section or its anchor; the words survive only as a menu heading. That citation supports nothing now, so it must be removed or replaced. The fact itself is confirmed by the other citations.
-- Note: Defining: RFC 9110 is the current document that defines HTTP semantics: the proxy as the client's own configured choice. Automatic discovery and transparent proxies are left out.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: RFC 9110 is the current Internet Standard for HTTP, and its section 3.7 defines proxy, gateway (reverse proxy) and tunnel.
+- Note: Left out: a device can also find the address by itself or through a setup script.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.facts[12] ("fact-osi") — ✅
 
-Claim: OSI layer: 7 when it reads web requests; some work at 4
+Text: label: OSI layer | value: 7 when it reads web requests; some work at 4
 
 - `google-lb-overview` §Application Load Balancers
-  > Application Load Balancers are proxy-based Layer 7 load balancers
+  > Application Load Balancers are proxy-based Layer 7 load balancers that enable you to run and scale
+  > your services behind an anycast IP address.
 - `google-lb-overview` §Proxy Network Load Balancers
-  > Proxy Network Load Balancers are Layer 4 reverse proxy load balancers that distribute TCP traffic
+  > Proxy Network Load Balancers are Layer 4 reverse proxy load balancers that distribute TCP traffic to
+  > virtual machine (VM) instances
 - `cloudflare-network-layers` §Network Layers
-  > 7 Application layer … Cloudflare Gateway (outbound only)
+  > Authoritative DNS, Bot Management, CDN, Cloudflare Access, Cloudflare Gateway (outbound only),
+  > Cloudflare Tunnel, Load Balancing, Stream, WAF
 - `cloudflare-network-layers` §Network Layers
-  > 4 Transport layer … Cloudflare Gateway (outbound only)
+  > Argo Smart Routing, Cloudflare Gateway (outbound only), Load Balancing, Spectrum
 - `cloudflare-gateway-proxy` §Proxy
   > When a user connects to the Gateway proxy, Gateway will accept the connection and establish a new,
   > separate connection to the origin server.
@@ -1179,66 +1135,65 @@ Claim: OSI layer: 7 when it reads web requests; some work at 4
 - `microsoft-app-gateway-how` §Modifications to the request
   > Application gateway inserts six additional headers to all requests before it forwards the requests
   > to the backend. These headers are x-forwarded-for,
-- `microsoft-app-gateway-how` §Modifications to the request
-  > all incoming requests are proxied to the backend.
-- Note: Google and Microsoft each put a proxy that reads web requests at layer 7. Google puts its TCP proxies at layer 4, and Cloudflare lists its proxying Gateway at both 7 and 4, so each layer has two independent publishers.
-- Note: The two Cloudflare pages and the second Microsoft page only show that these products are proxies.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: Google puts one kind of proxy at layer 7 and another at layer 4; Cloudflare lists its Gateway proxy at both; Microsoft puts its web proxy at 7.
+- Note: Every page is live and describes a current product.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].learn.facts[13] ("fact-request") — ✅
 
-Claim: An HTTP page request: GET asks for a page, and GET / for the page at the site’s bare address; the answer 200 OK sends it back
+Text: label: An HTTP page request | value: GET asks for a page, and GET / for the page at the site’s bare address; the answer 200 OK sends it back
 
 - `rfc-9110` §9.3.1
   > The GET method requests transfer of a current selected representation for the target resource.
 - `rfc-9110` §15.3.1
-  > The 200 (OK) status code indicates that the request has succeeded.
+  > The 200 (OK) status code indicates that the request has succeeded. The content sent in a 200
+  > response depends on the request method.
 - `rfc-9112` §3.2.1
   > If the target URI's path component is empty, the client MUST send "/" as the path within the
   > origin-form of request-target.
-- Note: RFC 9110 defines GET and 200 (OK); RFC 9112 defines the form of the request line, with a lone slash for an empty path.
-- Note: RFC 9112's update, RFC 9931, does not touch this.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: RFC 9110 defines GET and 200 (OK); RFC 9112 defines the "/" sent for a bare address. Both are current Internet Standards, and the update to RFC 9112 (RFC 9931) does not touch section 3.2.1.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
-### units[0].learn.facts[14] ("fact-padlock") — ⚠️
+### units[0].learn.facts[14] ("fact-padlock") — ✅
 
-Claim: The padlock: your browser shows it when the page came over HTTPS from a site with a valid certificate
+Text: label: The padlock | value: some browsers, such as Edge, show it when the page came over HTTPS from a site with a valid certificate
 
 - `microsoft-edge-secure` §Verify the connection icon in the address bar
-  > The website you’re visiting has a valid certificate issued by a trusted authority.
+  > The website you’re visiting has a valid certificate issued by a trusted authority. The information
+  > sent to and from the site is secure and can't be intercepted by an attacker.
 - `cloudflare-mixed-content` §Mixed content errors
   > Normally, if your website loads all resources securely over HTTPS, visitors observe a lock icon in
-  > the address bar of their browser.
-- Note: What is wrong: it says the reader's browser shows a padlock, but Chrome, one of the most widely used browsers, no longer does. Google announced that Chrome 117 would replace the lock with a settings-style icon (Chromium Blog, 2 May 2023), and Chrome's help page today lists the secure state as a plain default icon. A Chrome reader would look for a padlock, find none, and could think a secure page is not secure. It needs a limit such as "some browsers, such as Edge".
-- Note: The two cited pages do state it for the browsers they describe: Edge's picture for the secure state is a padlock, and Cloudflare speaks of browsers in general. The Chrome pages are not cited by the lesson and were read only to judge whether the claim is current.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+  > the address bar of their browser. This indicates your site has a working SSL certificate and all
+  > resources loaded by the site are loaded over HTTPS.
+- Note: Microsoft's page shows the icon as a picture beside this passage. I opened the picture: it is a closed padlock before an https address. Cloudflare's page gives the lock icon for browsers in general.
+- Note: Both pages are live. "Some browsers" allows for those that no longer show a padlock.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].practice[0].options[0] (question "who-sees") — ✅
 
-Claim: The site sees the proxy’s address. The proxy sees the site’s name, but can’t read your request. Feedback: Right. The proxy opens its own connection, so the site sees the proxy. It learns the site’s name from your CONNECT, but your request is encrypted by HTTPS. (right: true)
+Text: text: The site sees the proxy’s address. The proxy sees the site’s name, but can’t read your request. | feedback: Right. The proxy opens its own connection, so the site sees the proxy. It learns the site’s name from your CONNECT, but your request is encrypted by HTTPS. | right: true
 
 - `rfc-9110` §9.3.6
   > The CONNECT method requests that the recipient establish a tunnel to the destination origin server
   > identified by the request target and, if successful, thereafter restrict its behavior to blind
-  > forwarding of data, in both directions, until the tunnel is closed.
-- `rfc-9110` §9.3.6
-  > consisting of only the host and port number of the tunnel destination, separated by a colon.
-- `rfc-9110` §9.3.6
-  > Tunnels are commonly used to create an end-to-end virtual connection, through one or more proxies,
-  > which can then be secured using TLS
+  > forwarding of data, in both directions, until the tunnel is closed. … CONNECT uses a special form of
+  > request target, unique to this method, consisting of only the host and port number of the tunnel
+  > destination, separated by a colon.
 - `rfc-7239` §1
-  > these proxies make the requests appear as if they originated from the proxy's IP address
+  > However, these proxies make the requests appear as if they originated from the proxy's IP address,
+  > and they may change other information in the original request.
 - `paloalto-proxy-server` §How do proxy servers hide IP addresses?
-  > Thus, the destination server sees the proxy's IP address, not the user's
+  > Thus, the destination server sees the proxy's IP address, not the user's, effectively masking the
+  > original IP address.
 - `rfc-9846` §1
   > Confidentiality: Data sent over the channel after establishment is only visible to the endpoints.
-- Note: Defining: RFC 9110 is the current document that defines HTTP semantics: CONNECT and its tunnel. RFC 9846 defines TLS 1.3.
-- Note: Leaves out organisations that decrypt HTTPS at the proxy, which the lesson teaches as a special case.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: RFC 9110 defines CONNECT and RFC 9846 defines TLS 1.3. Both are current.
+- Note: The ordinary case, a proxy that relays a tunnel. An organisation's proxy that decrypts HTTPS is taught in a part of its own.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].practice[0].options[1] (question "who-sees") — ✅
 
-Claim: The proxy encrypts your request, so no one can tell which site you visit. Feedback: Not quite. A proxy doesn’t encrypt by itself: the encryption is HTTPS’s. And the proxy itself sees which site you asked for. (right: false)
+Text: text: The proxy encrypts your request, so no one can tell which site you visit. | feedback: Not quite. A proxy doesn’t encrypt by itself: the encryption is HTTPS’s. And the proxy itself sees which site you asked for. | right: false
 
 - `paloalto-proxy-server` §What does a proxy server do?
   > Proxies are used for privacy, access control, and performance optimization—but do not encrypt
@@ -1246,187 +1201,186 @@ Claim: The proxy encrypts your request, so no one can tell which site you visit.
 - `paloalto-proxy-server` §What are the limitations of proxy servers?
   > Basic proxies don't encrypt traffic, exposing data on public or untrusted networks.
 - `rfc-9110` §9.3.6
-  > consisting of only the host and port number of the tunnel destination, separated by a colon.
-- `rfc-9110` §9.3.6
   > Tunnels are commonly used to create an end-to-end virtual connection, through one or more proxies,
-  > which can then be secured using TLS
+  > which can then be secured using TLS (Transport Layer Security, [TLS13]). … CONNECT uses a special
+  > form of request target, unique to this method, consisting of only the host and port number of the
+  > tunnel destination, separated by a colon.
 - `rfc-9846` §1
   > Confidentiality: Data sent over the channel after establishment is only visible to the endpoints.
-- Note: Correctly marked as not the answer.
-- Note: Defining: RFC 9110 is the current document that defines HTTP semantics: the CONNECT request, which names the site to the proxy. RFC 9846 defines TLS 1.3.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+- Note: The option is false and its feedback corrects it. RFC 9110 defines CONNECT and RFC 9846 defines TLS 1.3. Both are current.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].practice[0].options[2] (question "who-sees") — ✅
 
-Claim: The site still sees your home’s address. Feedback: Not quite. The site’s connection comes from the proxy, so it sees the proxy’s address. Yours only reaches it if a proxy writes it in a header, and a tunnel can’t. (right: false)
+Text: text: The site still sees your home’s address. | feedback: Not quite. The site’s connection comes from the proxy, so it sees the proxy’s address. Yours only reaches it if a proxy writes it in a header, and a tunnel can’t. | right: false
 
 - `rfc-7239` §1
-  > these proxies make the requests appear as if they originated from the proxy's IP address
+  > However, these proxies make the requests appear as if they originated from the proxy's IP address,
+  > and they may change other information in the original request.
 - `paloalto-proxy-server` §How do proxy servers hide IP addresses?
-  > Thus, the destination server sees the proxy's IP address, not the user's
+  > Thus, the destination server sees the proxy's IP address, not the user's, effectively masking the
+  > original IP address.
 - `rfc-7239` §4
-  > Information passed in this header field can be, for example, the source IP address of the request
+  > Information passed in this header field can be, for example, the source IP address of the request,
+  > the IP address of the incoming interface on the proxy, or whether HTTP or HTTPS was used.
 - `rfc-9110` §3.7
   > A "tunnel" acts as a blind relay between two connections without changing the messages.
 - `cloudflare-http-headers` §X-Forwarded-For
-  > X-Forwarded-For maintains proxy server and original visitor IP addresses.
-- `cloudflare-http-headers` §X-Forwarded-For
-  > Cloudflare will send X-Forwarded-For: 203.0.113.1 to the origin.
-- Note: Correctly marked as not the answer.
-- Note: RFC 7239 defines the Forwarded header; RFC 9110 defines the tunnel, which leaves messages unchanged.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+  > For example, if the original visitor IP address is 203.0.113.1 and the request sent to Cloudflare
+  > does not contain an X-Forwarded-For header, then Cloudflare will send X-Forwarded-For: 203.0.113.1
+  > to the origin.
+- Note: The option is false and its feedback corrects it. RFC 9110 is the current Internet Standard for HTTP, and its section 3.7 defines proxy, gateway (reverse proxy) and tunnel. RFC 7239 defines the Forwarded header.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].practice[1].options[0] (question "reverse") — ✅
 
-Claim: The site. It takes readers’ requests and passes each to a server behind it. Feedback: Right. A reverse proxy works for the site. It can also end HTTPS, spread requests over several servers, and answer from copies the site allows. (right: true)
+Text: text: The site. It takes readers’ requests and passes each to a server behind it. | feedback: Right. A reverse proxy works for the site. It can also end HTTPS, spread requests over several servers, and answer from copies the site allows. | right: true
 
 - `rfc-9110` §3.7
   > A "gateway" (a.k.a. "reverse proxy") is an intermediary that acts as an origin server for the
   > outbound connection but translates received requests and forwards them inbound to another server or
-  > servers.
-- `rfc-9110` §3.7
-  > Gateways are often used to encapsulate legacy or untrusted information services, to improve server
-  > performance through "accelerator" caching, and to enable partitioning or load balancing of HTTP
-  > services across multiple machines.
+  > servers. … Gateways are often used to encapsulate legacy or untrusted information services, to
+  > improve server performance through "accelerator" caching, and to enable partitioning or load
+  > balancing of HTTP services across multiple machines.
 - `microsoft-what-is-proxy` §Reverse proxy
-  > The reverse proxy receives incoming requests and forwards them to one of several back-end servers.
-- `microsoft-what-is-proxy` §Reverse proxy
-  > Load balance traffic across multiple services.
-- `microsoft-what-is-proxy` §Reverse proxy
-  > Serve cached responses to reduce back-end load.
-- `microsoft-what-is-proxy` §Reverse proxy
-  > Terminate TLS/SSL connections.
+  > A reverse proxy sits in front of the server. Clients are unaware of the underlying back-end
+  > infrastructure. The reverse proxy receives incoming requests and forwards them to one of several
+  > back-end servers.
 - `paloalto-proxy-server` §Reverse proxy
   > A reverse proxy acts on behalf of a server or service. It receives incoming requests from external
   > clients and routes them to backend systems.
+- `cloudflare-how-works` §Cloudflare as a reverse proxy
+  > A reverse proxy is a network of servers that sits in front of web servers and either forwards
+  > requests to those web servers, or handles requests on behalf of the web servers. … A reverse proxy
+  > can provide a load balancing solution which distributes incoming traffic evenly among different
+  > servers … A reverse proxy can also cache content, resulting in faster performance. … A reverse proxy
+  > can be configured to decrypt all incoming requests and encrypt all outgoing responses, freeing up
+  > valuable resources on the origin server.
 - `paloalto-proxy-server` §Reverse proxy
   > Reverse proxies are typically used for load balancing, TLS termination, traffic steering, and web
   > application protection.
-- `cloudflare-how-works` §Cloudflare as a reverse proxy
-  > A reverse proxy is a network of servers that sits in front of web servers and either forwards
-  > requests to those web servers, or handles requests on behalf of the web servers.
 - `rfc-9111` §3
-  > the no-store cache directive is not present in the response
-- `rfc-9111` §3
-  > if the cache is shared: the private response directive is either not present or allows a shared
-  > cache to store a modified response
-- Note: Defining: RFC 9110 is the current document that defines HTTP semantics: the reverse proxy. RFC 9111 defines which responses a cache may keep.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+  > A cache MUST NOT store a response to a request unless: … the no-store cache directive is not present
+  > in the response (see Section 5.2.2.5); … if the cache is shared: the private response directive is
+  > either not present or allows a shared cache to store a modified response;
+- Note: RFC 9110 is the current Internet Standard for HTTP, and its section 3.7 defines proxy, gateway (reverse proxy) and tunnel. RFC 9111 defines when a response may be stored.
+- Note: "Passes each" is the ordinary case; the feedback itself adds that some are answered from copies.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
 ### units[0].practice[1].options[1] (question "reverse") — ✅
 
-Claim: The readers. It hides their addresses from the site. Feedback: Not quite. It works for the site, and it can pass each reader’s address on to the server in a header such as X-Forwarded-For. (right: false)
+Text: text: The readers. It hides their addresses from the site. | feedback: Not quite. It works for the site, and it can pass each reader’s address on to the server in a header such as X-Forwarded-For. | right: false
 
 - `rfc-7239` §4
-  > Information passed in this header field can be, for example, the source IP address of the request
-- `rfc-7239` §4
-  > This applies to forwarding proxies, as well as reverse proxies.
+  > Information passed in this header field can be, for example, the source IP address of the request,
+  > the IP address of the incoming interface on the proxy, or whether HTTP or HTTPS was used.
 - `microsoft-app-gateway-how` §Modifications to the request
   > Application gateway inserts six additional headers to all requests before it forwards the requests
   > to the backend. These headers are x-forwarded-for,
 - `cloudflare-http-headers` §X-Forwarded-For
-  > X-Forwarded-For maintains proxy server and original visitor IP addresses.
-- `cloudflare-http-headers` §X-Forwarded-For
-  > Cloudflare will send X-Forwarded-For: 203.0.113.1 to the origin.
+  > For example, if the original visitor IP address is 203.0.113.1 and the request sent to Cloudflare
+  > does not contain an X-Forwarded-For header, then Cloudflare will send X-Forwarded-For: 203.0.113.1
+  > to the origin.
 - `google-https-lb` §X-Forwarded-For header
   > The load balancer appends two IP addresses to the X-Forwarded-For header, separated by a single
   > comma, in the following order: The IP address of the client that connects to the load balancer
 - `microsoft-what-is-proxy` §Reverse proxy
-  > A reverse proxy sits in front of the server.
-- Note: Correctly marked as not the answer.
-- Note: RFC 7239 defines the Forwarded header, which covers reverse proxies too.
-- Note: Currency: every source cited here was checked on 2026-12-25 (see The sources).
+  > A reverse proxy sits in front of the server. Clients are unaware of the underlying back-end
+  > infrastructure. The reverse proxy receives incoming requests and forwards them to one of several
+  > back-end servers.
+- Note: The option is false and its feedback corrects it. RFC 7239 defines the Forwarded header, for forwarding and reverse proxies alike.
+- Note: sources checked 2026-12-25; none is obsoleted, superseded or withdrawn.
 
-## The traced, example and unbacked items
+## Traced, example and unbacked parts
 
-The lesson has no analogy.
+- title (unbacked): ✅
+- units[0].name (unbacked): ✅
+- backing (the lesson's subtitle and summary) (traced): ✅
+- units[0].backing (the unit's full name and purpose) (traced): ✅
+- units[0].scene.backing (the scene) (traced): ✅
+- units[0].overview.hookBacking (the Overview hook) (traced): ✅
+- units[0].overview.backing (the Overview description) (traced): ✅
+- units[0].overview.facts[0] (Overview fact "Does") (traced): ✅
+- units[0].overview.facts[1] (Overview fact "Forward proxy") (traced): ✅
+- units[0].overview.facts[2] (Overview fact "Reverse proxy") (traced): ✅
+- units[0].overview.facts[3] (Overview fact "The site sees") (traced): ✅
+- units[0].overview.facts[4] (Overview fact "OSI layer") (traced): ✅
+- units[0].steps[0] (step "straight") (traced): ✅
+- units[0].steps[0].facts[0] (step "straight", fact "Your laptop") (example): ✅
+- units[0].steps[0].facts[1] (step "straight", fact "The site sees") (traced): ✅
+- units[0].steps[0].facts[2] (step "straight", fact "Can read the request") (traced): ✅
+- units[0].steps[0].facts[3] (step "straight", fact "Going to") (traced): ✅
+- units[0].steps[0].events[0] (event "s1-get") (traced): ✅
+- units[0].steps[0].events[1] (event "s1-row") (traced): ✅
+- units[0].steps[0].events[2] (event "s1-page") (traced): ✅
+- units[0].steps[1] (step "set-to-use") (traced): ✅
+- units[0].steps[1].facts[0] (step "set-to-use", fact "The proxy") (example): ✅
+- units[0].steps[1].facts[1] (step "set-to-use", fact "Your browser asks") (traced): ✅
+- units[0].steps[1].facts[2] (step "set-to-use", fact "The proxy") (traced): ✅
+- units[0].steps[1].facts[3] (step "set-to-use", fact "The answer") (traced): ✅
+- units[0].steps[1].events[0] (event "s2-connect") (traced): ✅
+- units[0].steps[1].events[1] (event "s2-tcp") (traced): ✅
+- units[0].steps[1].events[2] (event "s2-ok") (traced): ✅
+- units[0].steps[2] (step "tunnel") (traced): ✅
+- units[0].steps[2].facts[0] (step "tunnel", fact "The site sees") (traced): ✅
+- units[0].steps[2].facts[1] (step "tunnel", fact "The proxy reads") (traced): ✅
+- units[0].steps[2].facts[2] (step "tunnel", fact "The proxy knows") (traced): ✅
+- units[0].steps[2].facts[3] (step "tunnel", fact "A proxy") (traced): ✅
+- units[0].steps[2].events[0] (event "s3-in") (traced): ✅
+- units[0].steps[2].events[1] (event "s3-out") (traced): ✅
+- units[0].steps[2].events[2] (event "s3-row") (traced): ✅
+- units[0].steps[2].events[3] (event "s3-back") (traced): ✅
+- units[0].steps[2].events[4] (event "s3-page") (traced): ✅
+- units[0].steps[3] (step "reverse-proxy") (traced): ✅
+- units[0].steps[3].facts[0] (step "reverse-proxy", fact "techconcepts.app’s address") (traced): ✅
+- units[0].steps[3].facts[1] (step "reverse-proxy", fact "Your encrypted connection") (traced): ✅
+- units[0].steps[3].facts[2] (step "reverse-proxy", fact "The web server") (traced): ✅
+- units[0].steps[3].events[0] (event "s4-get") (traced): ✅
+- units[0].steps[3].events[1] (event "s4-note") (traced): ✅
+- units[0].steps[4] (step "passed-on") (traced): ✅
+- units[0].steps[4].facts[0] (step "passed-on", fact "The server sees") (traced): ✅
+- units[0].steps[4].facts[1] (step "passed-on", fact "Your address") (traced): ✅
+- units[0].steps[4].facts[2] (step "passed-on", fact "Inside the site") (traced): ✅
+- units[0].steps[4].facts[3] (step "passed-on", fact "A reverse proxy can also") (traced): ✅
+- units[0].steps[4].events[0] (event "s5-get") (traced): ✅
+- units[0].steps[4].events[1] (event "s5-row") (traced): ✅
+- units[0].steps[4].events[2] (event "s5-ok") (traced): ✅
+- units[0].steps[4].events[3] (event "s5-page") (traced): ✅
+- units[0].practice[0].prompt (question "who-sees") (unbacked): ✅
+- units[0].practice[1].prompt (question "reverse") (unbacked): ✅
 
-- `title` (unbacked): ✅
-- `units[0].name` (unbacked): ✅
-- `backing (the lesson's subtitle and summary)` (traced): ✅
-- `units[0].backing (the unit's full name and purpose)` (traced): ✅
-- `units[0].scene.backing (the scene)` (traced): ✅
-- `units[0].overview.hookBacking (the Overview hook)` (traced): ✅
-- `units[0].overview.backing (the Overview description)` (traced): ✅
-- `units[0].overview.facts[0] (Overview fact "Does")` (traced): ✅
-- `units[0].overview.facts[1] (Overview fact "Forward proxy")` (traced): ✅
-- `units[0].overview.facts[2] (Overview fact "Reverse proxy")` (traced): ✅
-- `units[0].overview.facts[3] (Overview fact "The site sees")` (traced): ✅
-- `units[0].overview.facts[4] (Overview fact "OSI layer")` (traced): ✅
-- `units[0].steps[0] (step "straight")` (traced): ✅
-- `units[0].steps[0].facts[0] (step "straight", fact "Your laptop")` (example): ✅
-- `units[0].steps[0].facts[1] (step "straight", fact "The site sees")` (traced): ✅
-- `units[0].steps[0].facts[2] (step "straight", fact "Can read the request")` (traced): ✅
-- `units[0].steps[0].facts[3] (step "straight", fact "Going to")` (traced): ✅
-- `units[0].steps[0].events[0] (event "s1-get")` (traced): ✅
-- `units[0].steps[0].events[1] (event "s1-row")` (traced): ✅
-- `units[0].steps[0].events[2] (event "s1-page")` (traced): ✅
-- `units[0].steps[1] (step "set-to-use")` (traced): ✅
-- `units[0].steps[1].facts[0] (step "set-to-use", fact "The proxy")` (example): ✅
-- `units[0].steps[1].facts[1] (step "set-to-use", fact "Your browser asks")` (traced): ✅
-- `units[0].steps[1].facts[2] (step "set-to-use", fact "The proxy")` (traced): ✅
-- `units[0].steps[1].facts[3] (step "set-to-use", fact "The answer")` (traced): ✅
-- `units[0].steps[1].events[0] (event "s2-connect")` (traced): ✅
-- `units[0].steps[1].events[1] (event "s2-tcp")` (traced): ✅
-- `units[0].steps[1].events[2] (event "s2-ok")` (traced): ✅
-- `units[0].steps[2] (step "tunnel")` (traced): ✅
-- `units[0].steps[2].facts[0] (step "tunnel", fact "The site sees")` (traced): ✅
-- `units[0].steps[2].facts[1] (step "tunnel", fact "The proxy reads")` (traced): ✅
-- `units[0].steps[2].facts[2] (step "tunnel", fact "The proxy knows")` (traced): ✅
-- `units[0].steps[2].facts[3] (step "tunnel", fact "A proxy")` (traced): ✅
-- `units[0].steps[2].events[0] (event "s3-in")` (traced): ✅
-- `units[0].steps[2].events[1] (event "s3-out")` (traced): ✅
-- `units[0].steps[2].events[2] (event "s3-row")` (traced): ✅
-- `units[0].steps[2].events[3] (event "s3-back")` (traced): ✅
-- `units[0].steps[2].events[4] (event "s3-page")` (traced): ✅
-- `units[0].steps[3] (step "reverse-proxy")` (traced): ✅
-- `units[0].steps[3].facts[0] (step "reverse-proxy", fact "techconcepts.app’s address")` (traced): ✅
-- `units[0].steps[3].facts[1] (step "reverse-proxy", fact "Your encrypted connection")` (traced): ✅
-- `units[0].steps[3].facts[2] (step "reverse-proxy", fact "The web server")` (traced): ✅
-- `units[0].steps[3].events[0] (event "s4-get")` (traced): ✅
-- `units[0].steps[3].events[1] (event "s4-note")` (traced): ✅
-- `units[0].steps[4] (step "passed-on")` (traced): ✅
-- `units[0].steps[4].facts[0] (step "passed-on", fact "The server sees")` (traced): ✅
-- `units[0].steps[4].facts[1] (step "passed-on", fact "Your address")` (traced): ✅
-- `units[0].steps[4].facts[2] (step "passed-on", fact "Inside the site")` (traced): ✅
-- `units[0].steps[4].facts[3] (step "passed-on", fact "A reverse proxy can also")` (traced): ✅
-- `units[0].steps[4].events[0] (event "s5-get")` (traced): ✅
-- `units[0].steps[4].events[1] (event "s5-row")` (traced): ✅
-- `units[0].steps[4].events[2] (event "s5-ok")` (traced): ✅
-- `units[0].steps[4].events[3] (event "s5-page")` (traced): ✅
-- `units[0].practice[0].prompt (question "who-sees")` (unbacked): ✅
-- `units[0].practice[1].prompt (question "reverse")` (unbacked): ✅
+In the traced parts, the addresses and the ports on your side of a connection are example data: every address is from the documentation or the private ranges. No statement in them goes beyond the Learn parts they name.
 
-## The sources
+## Sources
 
-- `cloudflare-gateway-proxy`: the page is live and describes a current product or current practice. Checked 2026-12-25.
-- `cloudflare-how-works`: the page is live and describes a current product or current practice. Checked 2026-12-25.
-- `cloudflare-http-headers`: the page is live and describes a current product or current practice. Checked 2026-12-25.
-- `cloudflare-mixed-content`: the page is live and describes a current product or current practice. Checked 2026-12-25.
-- `cloudflare-network-layers`: the page is live and describes a current product or current practice. Checked 2026-12-25.
-- `cloudflare-tls-decryption`: the page is live and describes a current product or current practice. Checked 2026-12-25.
-- `google-cdn-overview`: the page is live and describes a current product or current practice. Checked 2026-12-25.
-- `google-https-lb`: the page is live and describes a current product or current practice. Checked 2026-12-25.
-- `google-lb-overview`: the page is live and describes a current product or current practice. Checked 2026-12-25.
-- `google-swp-overview`: the page is live and was last updated on 2026-12-10, but its Deployment modes section, cited five times, is gone. Checked 2026-12-25.
-- `google-swp-tls`: the page is live and describes a current product or current practice. Checked 2026-12-25.
-- `microsoft-app-gateway`: the page is live and describes a current product or current practice. Checked 2026-12-25.
-- `microsoft-app-gateway-how`: the page is live and describes a current product or current practice. Checked 2026-12-25.
-- `microsoft-app-gateway-tls`: the page is live and describes a current product or current practice. Checked 2026-12-25.
-- `microsoft-edge-secure`: the page is live and describes the current browser; its picture for a secure connection is a padlock. Checked 2026-12-25.
-- `microsoft-what-is-proxy`: the page is live and describes a current product or current practice. Checked 2026-12-25.
-- `microsoft-windows-proxy`: the page is live and describes a current product or current practice. Checked 2026-12-25.
-- `paloalto-proxy-server`: the page is live, an explainer of current practice. Checked 2026-12-25.
-- `rfc-3022`: Informational; the RFC Editor lists nothing that obsoletes or updates it. Checked 2026-12-25.
-- `rfc-4787`: Best Current Practice; not obsoleted. Updated by RFC 6888 and RFC 7857, neither of which changes the cited section's facts. Checked 2026-12-25.
-- `rfc-7239`: Proposed Standard; not obsoleted or updated. Checked 2026-12-25.
-- `rfc-791`: Internet Standard; not obsoleted. Updated by RFC 1349, RFC 2474 and RFC 6864, on other header fields. Checked 2026-12-25.
-- `rfc-9110`: Internet Standard; not obsoleted or updated. Checked 2026-12-25.
-- `rfc-9111`: Internet Standard; not obsoleted or updated. Checked 2026-12-25.
-- `rfc-9112`: Internet Standard; not obsoleted. Updated by RFC 9931, whose rules on CONNECT were read and change no claim here. Checked 2026-12-25.
-- `rfc-9293`: Internet Standard; not obsoleted or updated. Checked 2026-12-25.
-- `rfc-9846`: Proposed Standard, July 2026; the current TLS 1.3 document, not obsoleted or updated. Checked 2026-12-25.
+- `cloudflare-gateway-proxy`: current. Read from the publisher's own site; the page is live, is not marked retired, and describes a current product or practice. Checked 2026-12-25.
+- `cloudflare-how-works`: current. Read from the publisher's own site; the page is live, is not marked retired, and describes a current product or practice. Checked 2026-12-25.
+- `cloudflare-http-headers`: current. Read from the publisher's own site; the page is live, is not marked retired, and describes a current product or practice. Checked 2026-12-25.
+- `cloudflare-mixed-content`: current. Read from the publisher's own site; the page is live, is not marked retired, and describes a current product or practice. Checked 2026-12-25.
+- `cloudflare-network-layers`: current. Read from the publisher's own site; the page is live, is not marked retired, and describes a current product or practice. Checked 2026-12-25.
+- `cloudflare-tls-decryption`: current. Read from the publisher's own site; the page is live, is not marked retired, and describes a current product or practice. Checked 2026-12-25.
+- `google-cdn-overview`: current. Read from the publisher's own site; the page is live, is not marked retired, and describes a current product or practice. Checked 2026-12-25.
+- `google-https-lb`: current. Read from the publisher's own site; the page is live, is not marked retired, and describes a current product or practice. Checked 2026-12-25.
+- `google-lb-overview`: current. Read from the publisher's own site; the page is live, is not marked retired, and describes a current product or practice. Checked 2026-12-25.
+- `google-swp-overview`: current. Read from the publisher's own site; the page is live, is not marked retired, and describes a current product or practice. Checked 2026-12-25.
+- `google-swp-tls`: current. Read from the publisher's own site; the page is live, is not marked retired, and describes a current product or practice. Checked 2026-12-25.
+- `microsoft-app-gateway`: current. Read from the publisher's own site; the page is live, is not marked retired, and describes a current product or practice. Checked 2026-12-25.
+- `microsoft-app-gateway-how`: current. Read from the publisher's own site; the page is live, is not marked retired, and describes a current product or practice. Checked 2026-12-25.
+- `microsoft-app-gateway-tls`: current. Read from the publisher's own site; the page is live, is not marked retired, and describes a current product or practice. Checked 2026-12-25.
+- `microsoft-edge-secure`: current. Read from the publisher's own site; the page is live, is not marked retired, and describes a current product or practice. Checked 2026-12-25.
+- `microsoft-what-is-proxy`: current. Read from the publisher's own site; the page is live, is not marked retired, and describes a current product or practice. Checked 2026-12-25.
+- `microsoft-windows-proxy`: current. Read from the publisher's own site; the page is live, is not marked retired, and describes a current product or practice. Checked 2026-12-25.
+- `paloalto-proxy-server`: current. Read from the publisher's own site; the page is live, is not marked retired, and describes a current product or practice. Checked 2026-12-25.
+- `rfc-3022`: current. Informational; its RFC Editor page lists no update and no replacement. Checked 2026-12-25.
+- `rfc-4787`: current. Best Current Practice; updated by RFC 6888 and RFC 7857, read, and neither changes what is cited. Checked 2026-12-25.
+- `rfc-7239`: current. Proposed Standard; no update and no replacement listed. Checked 2026-12-25.
+- `rfc-791`: current. updated by RFC 1349, RFC 2474 and RFC 6864, whose titles concern the type of service and identification fields, not addressing; not obsoleted. Checked 2026-12-25.
+- `rfc-9110`: current. Internet Standard; no update and no replacement listed. Checked 2026-12-25.
+- `rfc-9111`: current. Internet Standard; no update and no replacement listed. Checked 2026-12-25.
+- `rfc-9112`: current. Internet Standard; updated by RFC 9931 (March 2026), read, and it does not change what is cited. Checked 2026-12-25.
+- `rfc-9293`: current. Internet Standard; no update and no replacement listed. Checked 2026-12-25.
+- `rfc-9846`: current. Proposed Standard of July 2026, which replaced RFC 8446; no update and no replacement listed. Checked 2026-12-25.
 
-## The limit overrides
+## Limit overrides
 
 None.
