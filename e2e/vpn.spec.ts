@@ -12,7 +12,7 @@ import { collectErrors, kicker, lessonCard, open, pageOverflow, playButton, step
  * Each test sets its own window or theme, so these run once, in d1440-dark only.
  */
 const PATH = '/networking/vpn';
-const CARD_SUB = 'A sealed tunnel, as far as the VPN server';
+const CARD_SUB = 'An encrypted tunnel to a VPN server';
 const ariaOf = (kind: Parameters<typeof spot>[0]): string => spot(kind).match(/aria-label="([^"]*)"/)![1]!;
 
 onlyInDesktopDark(PATH);

@@ -334,6 +334,8 @@ describe('the OSI Model lesson’s sources', () => {
       // The voice rewrite of What is DHCP: its OSI badge.
       'splunk-osi-model', 'prosec-dhcp',
       'rfc-5465', 'rfc-1733', 'aws-osi-model', 'jumpcloud-layer-7', 'freecodecamp-osi-model',
+      // The glossary group `filtering`, in the voice rewrite's batch 6.
+      'microsoft-azure-public-ip',
     ]);
     expect(SOURCES['microsoft-osi']!.publisher).not.toBe(SOURCES['cisco-ipip-decap']!.publisher);
   });

@@ -71,7 +71,7 @@ test('the lesson’s own words: title, subtitle, cert tags, summary, unit and ba
     summary: 'Watch a firewall check each connection against its list of rules, from the top down, and see why the order of the rules matters.',
     figure: 'firewall',
   });
-  expect(unit).toMatchObject({ id: 'firewalls', name: 'Firewall', fullName: 'Network firewall', purpose: 'A guard for your network', osi: { layers: [3, 4] } });
+  expect(unit).toMatchObject({ id: 'firewalls', name: 'Firewall', fullName: 'Network firewall', purpose: 'Deciding which connections get in', osi: { layers: [3, 4] } });
   expect(unit.osi === 'spans' ? [] : unit.osi.cite.map((c) => c.source)).toEqual(['paloalto-firewall-types', 'microsoft-azure-firewall-rule-sets', 'cloudflare-firewall']);
   // A cited lesson writes no references; its list is built from its citations.
   expect(unit.references.map((r) => r.source)).toContain('nist-sp800-41r1');
@@ -229,7 +229,7 @@ test('the panel holds the rule list and the connections it remembers, as the moc
     keyColumn: 'key',
     hiddenKey: true,
     initialRows: [],
-    empty: 'None yet. Each allowed visit is remembered here.',
+    empty: 'None yet. Each allowed connection is remembered here.',
   });
   expect(panel.conns.columns.map((c) => c.label)).toEqual(['Who', 'Port', 'Let in by', 'From', 'To']);
 });
@@ -246,7 +246,7 @@ test('the log is the firewall’s, with the mockup’s columns at the widths it 
     ['plain', 'In plain words', null, true, false],
   ]);
   expect(log.legend).toEqual([
-    { kind: 'request', label: 'Visit' },
+    { kind: 'request', label: 'New connection' },
     { kind: 'response', label: 'Reply' },
     { kind: 'blocked', label: 'Blocked' },
     { kind: 'change', label: 'Rule change' },

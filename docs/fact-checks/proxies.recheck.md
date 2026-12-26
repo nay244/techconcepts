@@ -1,162 +1,144 @@
 ```json fact-check
 {
   "slug": "proxies",
-  "base": "4247ed6a908dc6be79da665546d0df7ee26d44693fec54432ef79f66d3b803cf",
-  "hash": "f4aff599fc2ed839913e42882f08ce1eea8a82026aa82c4b780dad7c037d5c28",
-  "checked": "2026-11-16",
-  "checker": "claude-opus-5-5",
+  "base": "00e039f01c152097dcfc35d3cd1a80fc8a16c6b7aa49e7d02b4f218c8e91ea84",
+  "hash": "8c78cacec5445f2aec5fd4bfecf8d30a2910a858c2d466ef6c87e94c1a7f6d19",
+  "checked": "2026-12-25",
+  "checker": "claude-opus-5-6",
   "verdicts": {
     "title": "✅",
     "units[0].name": "✅",
-    "units[0].steps[2] (step \"tunnel\")": "✅",
-    "units[0].steps[2].facts[3] (step \"tunnel\", fact \"A proxy\")": "✅",
-    "units[0].learn.facts[3] (\"fact-not-sealed\")": "✅",
-    "units[0].practice[0].options[0] (question \"who-sees\")": "✅",
-    "units[0].practice[0].options[1] (question \"who-sees\")": "✅",
-    "units[0].practice[0].options[2] (question \"who-sees\")": "✅",
+    "units[0].steps[1] (step \"set-to-use\")": "✅",
+    "units[0].steps[1].facts[2] (step \"set-to-use\", fact \"The proxy\")": "✅",
+    "units[0].steps[1].events[1] (event \"s2-tcp\")": "✅",
+    "units[0].steps[4] (step \"passed-on\")": "✅",
+    "units[0].steps[4].events[0] (event \"s5-get\")": "✅",
+    "units[0].steps[4].events[2] (event \"s5-ok\")": "✅",
+    "units[0].steps[4].events[3] (event \"s5-page\")": "✅",
+    "units[0].learn.pattern (\"pattern\")": "✅",
     "units[0].practice[0].prompt (question \"who-sees\")": "✅",
     "units[0].practice[1].prompt (question \"reverse\")": "✅"
   },
   "sources": [
-    { "id": "cloudflare-http-headers", "current": true, "checked": "2026-11-16" },
-    { "id": "paloalto-proxy-server", "current": true, "checked": "2026-11-16" },
-    { "id": "rfc-7239", "current": true, "checked": "2026-11-16" },
-    { "id": "rfc-9110", "current": true, "checked": "2026-11-16" },
-    { "id": "rfc-9846", "current": true, "checked": "2026-11-16" }
+    { "id": "cloudflare-gateway-proxy", "current": true, "checked": "2026-12-25" },
+    { "id": "cloudflare-how-works", "current": true, "checked": "2026-12-25" },
+    { "id": "google-lb-overview", "current": true, "checked": "2026-12-25" },
+    { "id": "google-swp-overview", "current": true, "checked": "2026-12-25" },
+    { "id": "microsoft-app-gateway-how", "current": true, "checked": "2026-12-25" },
+    { "id": "microsoft-what-is-proxy", "current": true, "checked": "2026-12-25" },
+    { "id": "paloalto-proxy-server", "current": true, "checked": "2026-12-25" },
+    { "id": "rfc-9110", "current": true, "checked": "2026-12-25" }
   ],
   "quotes": {
-    "checked": "2026-11-16",
-    "count": 17,
-    "digest": "4060bfd945da60035216f49e2c85c801fc0d2ce41eb115ed137a6ad67e3f74bd",
+    "checked": "2026-12-25",
+    "count": 10,
+    "digest": "820dbebc735625005c439b97dfb022afb15243fbbef5c9bdcd1e3adb26e2a68b",
     "files": {
-      "paloalto-proxy-server": "b2b7bbe427cbc375877a366204b858c7654e03db7aa2708fb5dd85d54a750744",
       "rfc-9110": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
-      "rfc-9846": "b1bee06a814f92ca4677c85b97519be53869b2bf8edc79ade955fb51c0402b17",
-      "rfc-7239": "f15c45c9e079684bc4284d041be63285923962448cb0d8540d54106c68c2a40d",
-      "cloudflare-http-headers": "ecff2daf246839988c95c390e8645c2ef7bb046643e20fd45ea4b02601999859"
+      "microsoft-what-is-proxy": "b82dc18c69bc11500e67d52c28615f6d53fb8a69f5aab15482e63b64f8b23417",
+      "google-swp-overview": "d72d338ff01e3a6fe312f4c13160702f80ffd4d2a77414f4f2cf95619ee43276",
+      "microsoft-app-gateway-how": "507f551323ba25d016797f6dfecfd514faee553e93069f113ca8c3dd8e585165",
+      "google-lb-overview": "681802130fc991fdd90c58a81fd2263704a982af477e06336fbfbcbef0eb5fe1",
+      "cloudflare-gateway-proxy": "e92d18909def1a2aded07a24c079b67b0bb99f3f13f24e0bd0117cd6ffc47a0b",
+      "cloudflare-how-works": "ff255b3561042438dfa34b7599954c6d7551809c8a8d96923833cc88c2a7ac5e",
+      "paloalto-proxy-server": "ea974f2d9b01e9302fbca5466dd2655327ed7df1e11900df43407f6fab3887d3"
     }
   }
 }
 ```
 
-# Fact-check re-check: Proxies
+# Re-check: proxies
 
-Targeted re-check of the 10 items the re-check sheet lists. Context parts were read, not judged.
+## The claim
 
-## Claims
+### units[0].learn.pattern ("pattern") — ✅
 
-### units[0].learn.facts[3] ("fact-not-sealed") — ✅
+Text: "Take the request", "Allow or block it", "Open its own connection", "Pass the answer back". "What a proxy does with a request, forward or reverse. Its own connection is a new TCP connection to the server. For a tunnel, it can allow or block the site and port your browser asks for. Once the tunnel is open, it only passes the encrypted bytes both ways, without reading them."
 
-"Does a proxy encrypt? not by itself; over HTTPS the seal is your browser's and the site's"
-
-- `paloalto-proxy-server` §What does a proxy server do?
-  > Proxies are used for privacy, access control, and performance optimization—but do not encrypt traffic by default.
-- `paloalto-proxy-server` §What are the limitations of proxy servers?
-  > Basic proxies don't encrypt traffic, exposing data on public or untrusted networks.
-- `rfc-9110` §9.3.6
-  > Tunnels are
-  > commonly used to create an end-to-end virtual connection, through one
-  > or more proxies, which can then be secured using TLS
-- Note: RFC 9110 §9.3.6 defines the CONNECT method and the tunnel it opens; it places the TLS protection on the end-to-end connection through the proxy, not in the proxy.
-- `rfc-9846` §1
-  > Confidentiality: Data sent over the channel after establishment is
-  > only visible to the endpoints.
-- Note: RFC 9846 defines TLS 1.3; its §1 states that the secure channel is between the two endpoints.
-- Note: "not by itself" now matches the vendor's "by default" and leaves room for proxies reached over TLS and for a reverse proxy that holds the site's certificate (which the lesson teaches separately, acting as the site's end). Confirmed by the vendor page and RFC 9110, independent.
-- Note: RFC 9110 (Internet Standard) and RFC 9846 are not obsoleted or updated; the Palo Alto page is live, checked 2026-11-16.
-
-### units[0].practice[0].options[0] (question "who-sees") — ✅
-
-"The site sees the proxy's address. The proxy sees the site's name, but can't read your request." (right; feedback agrees)
-
-- `rfc-9110` §9.3.6
-  > CONNECT uses a special form of request target, unique to this method,
-  > consisting of only the host and port number of the tunnel
-  > destination
-- Note: RFC 9110 defines CONNECT: the proxy is given the site's name and port, and then forwards blindly.
-- `rfc-7239` §1
-  > these proxies make the requests appear as if
-  > they originated from the proxy's IP address
-- `paloalto-proxy-server` §How do proxy servers hide IP addresses?
-  > Thus, the destination server sees the proxy's IP address, not the user's, effectively masking the original IP address.
-- `rfc-9846` §1
-  > Confidentiality: Data sent over the channel after establishment is
-  > only visible to the endpoints.
-- Note: The site seeing the proxy's address is confirmed by RFC 7239 and the Palo Alto page; the name in the CONNECT by RFC 9110 (defining); the sealed request by RFC 9846 (defining). Leaves out proxies set up to open HTTPS, which the lesson's Go deeper covers.
-- Note: All four sources current, checked 2026-11-16.
-
-### units[0].practice[0].options[1] (question "who-sees") — ✅
-
-"The proxy encrypts your request, so no one can tell which site you visit." (wrong; feedback: a proxy doesn't encrypt by itself, the seal is HTTPS's, and the proxy sees which site you asked for)
-
-- `paloalto-proxy-server` §What does a proxy server do?
-  > Proxies are used for privacy, access control, and performance optimization—but do not encrypt traffic by default.
-- `paloalto-proxy-server` §What are the limitations of proxy servers?
-  > Basic proxies don't encrypt traffic, exposing data on public or untrusted networks.
-- `rfc-9110` §9.3.6
-  > The CONNECT method requests that the recipient establish a tunnel to
-  > the destination origin server identified by the request target
-- Note: RFC 9110 defines CONNECT, whose request target names the destination, so the proxy knows the site.
-- `rfc-9846` §1
-  > The primary goal of TLS is to provide a secure channel between two
-  > communicating peers
-- Note: RFC 9846 defines TLS; the seal is between the two peers. The option is correctly marked wrong.
-- Note: All sources current, checked 2026-11-16.
-
-### units[0].practice[0].options[2] (question "who-sees") — ✅
-
-"The site still sees your home's address." (wrong; feedback: the site's connection comes from the proxy; yours only reaches it if a proxy writes it in a header, and a tunnel can't)
-
-- `rfc-7239` §1
-  > Thus, to restore the desired functionality when a proxy is in
-  > use, a way of disclosing the original information at the HTTP level
-  > is needed.
-- `paloalto-proxy-server` §How do proxy servers hide IP addresses?
-  > Thus, the destination server sees the proxy's IP address, not the user's
-- `rfc-7239` §4
-  > Information
-  > passed in this header field can be, for example, the source IP
-  > address of the request
-- Note: RFC 7239 defines the Forwarded header field, the standard header for passing the client's address.
 - `rfc-9110` §3.7
-  > A "tunnel" acts as a blind relay between two connections without
-  > changing the messages.
-- Note: RFC 9110 defines HTTP intermediaries, tunnel included: a tunnel does not change messages, so it adds no header.
-- `cloudflare-http-headers` §X-Forwarded-For
-  > X-Forwarded-For maintains proxy server and original visitor IP addresses.
-- Note: The "only" leaves out rarer leaks (a misconfigured proxy, or the browser revealing the address itself); in the ordinary case a header is the way the address passes on.
-- Note: All sources current, checked 2026-11-16.
+  > A "tunnel" acts as a blind relay between two connections without changing the messages.
+- `rfc-9110` §9.3.6
+  > thereafter restrict its behavior to blind forwarding of data, in both directions, until the tunnel is closed.
+  > … Proxies that support CONNECT SHOULD restrict its use to a limited set of known ports or a configurable list of safe request targets.
+- `microsoft-what-is-proxy` §What is a proxy?
+  > The proxy can then forward the request to the target server, modify it, block it, or return a response directly.
+- `microsoft-what-is-proxy` §How a proxy works
+  > Forwarding the request to the target server and then relaying the response back to the client.
+- `google-swp-overview` §How Secure Web Proxy works
+  > the proxy inspects the request and applies your security policies to determine whether to allow or deny the connection.
+- `microsoft-app-gateway-how` §How an application gateway routes a request
+  > If a request is valid and not blocked by WAF, the application gateway evaluates the request routing rule
+  > … it opens a new TCP session with the backend server based on HTTP settings.
+- `google-lb-overview` §Proxy Network Load Balancers
+  > Traffic is terminated at the load balancing layer and then forwarded to the closest available backend by using TCP.
+- `cloudflare-gateway-proxy` §Proxy
+  > Gateway will accept the connection and establish a new, separate connection to the origin server.
+- `cloudflare-how-works` §Cloudflare as a reverse proxy
+  > either forwards requests to those web servers, or handles requests on behalf of the web servers.
+- `paloalto-proxy-server` §How do proxy servers work?
+  > opens a second connection to the destination.
+- Note: RFC 9110 is the current definition of HTTP's intermediaries (proxy, gateway or reverse proxy, and tunnel) in §3.7, and of the CONNECT method, its target of a host and a port, and the proxy's behaviour once the tunnel is up in §9.3.6. Both markers are right.
+- Note: Allowing or blocking is confirmed for a forward proxy by Google and Microsoft, and for a reverse proxy by the Application Gateway page. The new TCP connection is confirmed by Microsoft for a reverse proxy and by Cloudflare for a forward one, with Google and Palo Alto agreeing.
+- Note: Allowing or blocking by site and port rests on the RFC's advice that proxies limit CONNECT to known ports or a list of safe targets.
+- Note: Simplified. A proxy can answer from its own copy, or refuse, and then opens no connection. It can reuse an open connection, or send CONNECT on to another proxy. Not every proxy filters. Cloudflare's product page describes opening its server connection before it filters; the lesson's order is the one the Google and Application Gateway pages give.
+- Note: The last sentence is about a tunnel only, and the RFC gives the same limit. A proxy that decrypts HTTPS, which the lesson covers separately, isn't acting as a blind tunnel, so the two agree. The bytes are encrypted because the browser uses HTTPS through the tunnel, not because of the tunnel.
+- Note: Every source is current; see the sources below.
 
-## Traced, example, analogy and unbacked parts
-
-### units[0].steps[2] (step "tunnel") — ✅
-
-- Note: Traces term-tunnel, fact-connect, fact-https, fact-sees, fact-knows, fact-not-sealed and lead-1; the address 203.0.113.30 is RFC 5737 example data set up in the step before. Says nothing beyond them, and follows the CONNECT step in order.
-
-### units[0].steps[2].facts[3] (step "tunnel", fact "A proxy") — ✅
-
-- Note: Repeats fact-not-sealed; the step is about an HTTPS tunnel, so dropping "over HTTPS" adds nothing.
+## The traced and unbacked items
 
 ### title — ✅
 
-- Note: "Proxies" names the lesson's topic; no claim.
+- Note: It names the subject and claims nothing.
 
 ### units[0].name — ✅
 
-- Note: "Proxy" names the unit's topic; no claim.
+- Note: It names the subject and claims nothing.
+
+### units[0].steps[1] (step "set-to-use") — ✅
+
+- Note: Each statement is in the Learn parts it traces to: the device set to use the proxy, the CONNECT for the name and port, the proxy's own connection, the 200 OK, and the relay that neither reads nor changes. It leaves out that the proxy may refuse. The address is example data.
+
+### units[0].steps[1].facts[2] (step "set-to-use", fact "The proxy") — ✅
+
+- Note: The pattern and the first lead both say it, and it sits in order between the request and the answer.
+
+### units[0].steps[1].events[1] (event "s2-tcp") — ✅
+
+- Note: The pattern gives the new TCP connection, and port 443 is in "fact-here". The addresses and the sending port are example data. Its place, after the CONNECT and before the 200 OK, is right.
+
+### units[0].steps[4] (step "passed-on") — ✅
+
+- Note: The proxy's own connection, plain HTTP, the address the server sees, the header and the encrypted return are all in the parts it traces to. The addresses are example data.
+
+### units[0].steps[4].events[0] (event "s5-get") — ✅
+
+- Note: GET /, port 80 and the header are in the parts it traces to. The rest is example data.
+
+### units[0].steps[4].events[2] (event "s5-ok") — ✅
+
+- Note: The 200 OK with the page, over plain HTTP from port 80, is in the parts it traces to.
+
+### units[0].steps[4].events[3] (event "s5-page") — ✅
+
+- Note: The encrypted return, TLS application data, port 443 and the padlock are in the parts it traces to. The log shows the laptop's own private address, as the laptop sees it, and leaves out the home router's swap.
 
 ### units[0].practice[0].prompt (question "who-sees") — ✅
 
-- Note: No false premise; forward proxy and HTTPS are taught in Learn.
+- Note: Opening an HTTPS site through a forward proxy is what the Learn parts describe. No false premise.
 
 ### units[0].practice[1].prompt (question "reverse") — ✅
 
-- Note: A reverse proxy in front of a site's server is taught in lead-2 and term-reverse; no false premise.
+- Note: A reverse proxy in front of the site's web server is what the Learn parts describe. No false premise.
 
-## Sources
+## The sources
 
-- `cloudflare-http-headers`: vendor documentation, live, describes the current product; checked 2026-11-16.
-- `paloalto-proxy-server`: vendor explainer page (Cyberpedia), live, describes current practice; checked 2026-11-16.
-- `rfc-7239`: Proposed Standard, not obsoleted or updated per the RFC Editor's metadata; checked 2026-11-16.
-- `rfc-9110`: Internet Standard, not obsoleted or updated; checked 2026-11-16.
-- `rfc-9846`: TLS 1.3, Proposed Standard (July 2026, obsoletes RFC 8446), not obsoleted or updated; checked 2026-11-16.
+All checked on 2026-12-25.
+
+- `rfc-9110`: the RFC Editor lists it as an Internet Standard, with nothing that obsoletes or updates it.
+- `microsoft-what-is-proxy`: live on Microsoft Learn, last updated 2026-10-05.
+- `microsoft-app-gateway-how`: live on Microsoft Learn, last updated 2026-09-09; a current product.
+- `google-swp-overview`: live in Google Cloud's documentation; a current product.
+- `google-lb-overview`: live in Google Cloud's documentation; a current product.
+- `cloudflare-gateway-proxy`: live in Cloudflare's documentation, last updated 2026-12-07; a current product.
+- `cloudflare-how-works`: live in Cloudflare's documentation, last updated 2026-04-20.
+- `paloalto-proxy-server`: live on Palo Alto Networks' own site, an explainer page that describes current practice.

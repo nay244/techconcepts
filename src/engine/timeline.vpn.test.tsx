@@ -23,18 +23,18 @@ test('23: at Learn the log has 14 rows, the infos in the spec’s order, the pro
   expect(log.map((r) => r.cells.info)).toEqual([
     'Plain HTTP: anyone on the way could read it',
     'The page, in plain HTTP',
-    'Let’s agree on keys',
-    'Keys agreed; there’s a NAT in the way, so carry on at port 4500',
-    'Encrypted: who I am, and may I have an address?',
-    'Encrypted: who I am; your address is 203.0.113.41',
-    'Outside: to the VPN server. Inside, sealed: GET / to example.net',
+    'Starts the key exchange',
+    'Finishes the key exchange; there’s a NAT in the way, so carry on at port 4500',
+    'Encrypted: its identity',
+    'Encrypted: its identity, and the address 203.0.113.41',
+    'Outside: to the VPN server. Inside, encrypted: GET / to example.net',
     'Unwrapped: plain HTTP again, from the VPN’s address',
     'The page, to the VPN’s address',
-    'Outside: from the VPN server. Inside, sealed: the page',
-    'Outside: to the VPN server. Inside, sealed twice: an HTTPS request',
-    'Still sealed by HTTPS: the VPN server can’t read it',
-    'The page, sealed by HTTPS',
-    'Outside: from the VPN server. Inside, sealed twice: the page',
+    'Outside: from the VPN server. Inside, encrypted: the page',
+    'Outside: to the VPN server. Inside, encrypted twice: an HTTPS request',
+    'Still encrypted by HTTPS: the VPN server can’t read it',
+    'The page, encrypted by HTTPS',
+    'Outside: from the VPN server. Inside, encrypted twice: the page',
   ]);
   expect(log.map((r) => r.cells.protocol)).toEqual(['HTTP', 'HTTP', 'IKE', 'IKE', 'IKE', 'IKE', 'ESP', 'HTTP', 'HTTP', 'ESP', 'ESP', 'HTTPS', 'HTTPS', 'ESP']);
   for (const r of log) expect([r.cells.time, r.cells.size], r.eventId).toEqual(['—', '—']);
@@ -48,16 +48,16 @@ test('24: the table has three rows, each "—", at 1.0', () => {
 test('24: each update sets its row and its mark as the spec’s table gives them', () => {
   expect(rowOf(1, 2, CAFE)).toEqual({ who: CAFE, to: 'example.net', read: 'Yes: the request and the page' });
   expect(at(1, 2).missed).toEqual([CAFE]);
-  expect(rowOf(3, 2, CAFE)).toEqual({ who: CAFE, to: '203.0.113.40, the VPN server', read: 'No: sealed' });
+  expect(rowOf(3, 2, CAFE)).toEqual({ who: CAFE, to: '203.0.113.40, the VPN server', read: 'No: encrypted' });
   expect(at(3, 2).missed).toEqual([]);
   expect(at(4, 1).missed).toEqual([SERVER]);
   expect(rowOf(4, 1, SERVER).read).toBe('Yes, once it unwraps it');
   expect(at(4, 3).missed).toEqual([SERVER, AFTER]);
   expect(rowOf(4, 3, AFTER).read).toBe('Yes: plain HTTP again');
   expect(at(5, 2).missed).toEqual([AFTER]);
-  expect(rowOf(5, 2, SERVER).read).toBe('No: sealed by HTTPS');
+  expect(rowOf(5, 2, SERVER).read).toBe('No: encrypted by HTTPS');
   expect(at(5, 4).missed).toEqual([]);
-  expect(rowOf(5, 4, AFTER).read).toBe('No: sealed by HTTPS');
+  expect(rowOf(5, 4, AFTER).read).toBe('No: encrypted by HTTPS');
 });
 
 test('24: a row’s mark clears whether the update says `miss: false` or leaves `miss` out', () => {

@@ -52,8 +52,8 @@ const add = (id: string, way: string, from: string, address: string, readers: st
 const reverseNote: NoteEvent = {
   type: 'note',
   id: 's4-note',
-  log: { time: '—', source: '—', destination: '—', protocol: '—', info: 'The reverse proxy opens the seal: GET / for techconcepts.app', size: '—' },
-  plain: 'The reverse proxy opens the seal and reads the request: GET / for techconcepts.app.',
+  log: { time: '—', source: '—', destination: '—', protocol: '—', info: 'The reverse proxy decrypts it: GET / for techconcepts.app', size: '—' },
+  plain: 'The reverse proxy decrypts and reads the request.',
 };
 
 const PAGE: Cue[] = [{ cue: 'page', arg: 'text' }, { cue: 'lock' }];
@@ -80,10 +80,10 @@ export const proxiesSteps: { start?: Cue[]; events: SceneEvent[] }[] = [
     start: [{ cue: 'conn', arg: 'seal laptop>proxy>origin' }],
     events: [
       msg('s3-in', 'laptop', 'proxy', 'ENCRYPTED', 'request', { proto: 'TLS', source: `${LAPTOP}:50900`, destination: PROXY, info: 'TLS application data (GET / inside), into the tunnel' }),
-      msg('s3-out', 'proxy', 'origin', 'ENCRYPTED', 'request', { proto: 'TLS', source: `${PROXY}:41500`, destination: `${SITE}:443`, info: 'The same sealed bytes, passed on unread' }),
+      msg('s3-out', 'proxy', 'origin', 'ENCRYPTED', 'request', { proto: 'TLS', source: `${PROXY}:41500`, destination: `${SITE}:443`, info: 'The same encrypted bytes, passed on unread' }),
       add('s3-row', 'Forward proxy', '203.0.113.30, the proxy', 'Not sent; the proxy knows it', 'Your browser and the site; the proxy sees only the site’s name'),
-      msg('s3-back', 'origin', 'proxy', 'ENCRYPTED', 'response', { proto: 'TLS', source: `${SITE}:443`, destination: `${PROXY}:41500`, info: 'TLS application data (200 OK, the page inside)', plain: 'The sealed page comes back to the proxy.', fast: true }),
-      msg('s3-page', 'proxy', 'laptop', 'ENCRYPTED', 'response', { proto: 'TLS', source: PROXY, destination: `${LAPTOP}:50900`, info: 'The sealed page, passed back unread', cues: PAGE }),
+      msg('s3-back', 'origin', 'proxy', 'ENCRYPTED', 'response', { proto: 'TLS', source: `${SITE}:443`, destination: `${PROXY}:41500`, info: 'TLS application data (200 OK, the page inside)', plain: 'Answers 200 OK and sends the page, encrypted.', fast: true }),
+      msg('s3-page', 'proxy', 'laptop', 'ENCRYPTED', 'response', { proto: 'TLS', source: PROXY, destination: `${LAPTOP}:50900`, info: 'The encrypted page, passed back unread', cues: PAGE }),
     ],
   },
   {
@@ -97,7 +97,7 @@ export const proxiesSteps: { start?: Cue[]; events: SceneEvent[] }[] = [
     events: [
       msg('s5-get', 'reverse', 'origin', 'GET /', 'request', { proto: 'HTTP', source: '10.0.0.2:40100', destination: '10.0.0.20:80', info: 'GET / with X-Forwarded-For: 198.51.100.23' }),
       add('s5-row', 'Reverse proxy', '10.0.0.2, the reverse proxy', 'In X-Forwarded-For: 198.51.100.23', 'Your browser, the reverse proxy and the server'),
-      msg('s5-ok', 'origin', 'reverse', '200 OK', 'response', { proto: 'HTTP', source: '10.0.0.20:80', destination: '10.0.0.2:40100', info: '200 OK, and the page', plain: 'The web server answers the reverse proxy: 200 OK, and the page.', fast: true }),
+      msg('s5-ok', 'origin', 'reverse', '200 OK', 'response', { proto: 'HTTP', source: '10.0.0.20:80', destination: '10.0.0.2:40100', info: '200 OK, and the page', plain: 'Answers 200 OK and sends the page.', fast: true }),
       msg('s5-page', 'reverse', 'laptop', 'ENCRYPTED', 'response', { proto: 'TLS', source: `${SITE}:443`, destination: `${LAPTOP}:50950`, info: 'TLS application data (200 OK, the page inside)', cues: PAGE }),
     ],
   },

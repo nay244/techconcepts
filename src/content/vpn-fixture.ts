@@ -63,48 +63,48 @@ const status = (arg: string): Cue => ({ cue: 'status', arg });
 export const vpnSteps: { events: SceneEvent[] }[] = [
   {
     events: [
-      msg('s1-get', 'laptop', 'web', 'GET /', 'request', { proto: 'HTTP', source: `${LAPTOP}:50422`, destination: `${WEB}:80`, info: 'Plain HTTP: anyone on the way could read it', plain: 'Your laptop asks example.net for its page, in plain HTTP.', cues: [{ cue: 'listener', arg: 'reads' }, status('Readable on the café’s Wi-Fi')] }),
+      msg('s1-get', 'laptop', 'web', 'GET /', 'request', { proto: 'HTTP', source: `${LAPTOP}:50422`, destination: `${WEB}:80`, info: 'Plain HTTP: anyone on the way could read it', plain: 'Asks for the page, not encrypted.', cues: [{ cue: 'listener', arg: 'reads' }, status('Readable on the café’s Wi-Fi')] }),
       update('s1-row', CAFE, 'example.net', 'Yes: the request and the page', true, 'Someone on the café’s Wi-Fi can read your request.'),
-      msg('s1-page', 'web', 'laptop', 'PAGE', 'response', { proto: 'HTTP', source: `${WEB}:80`, destination: `${LAPTOP}:50422`, info: 'The page, in plain HTTP', plain: 'The page comes back, in plain HTTP.', cues: [{ cue: 'page', arg: 'text' }] }),
+      msg('s1-page', 'web', 'laptop', 'PAGE', 'response', { proto: 'HTTP', source: `${WEB}:80`, destination: `${LAPTOP}:50422`, info: 'The page, in plain HTTP', plain: 'Answers with the page, not encrypted.', cues: [{ cue: 'page', arg: 'text' }] }),
     ],
   },
   {
     events: [
-      msg('s2-init', 'laptop', 'vpn', 'IKE_SA_INIT', 'request', { proto: 'IKE', source: `${LAPTOP}:500`, destination: `${VPN}:500`, info: 'Let’s agree on keys', plain: 'Your laptop asks the VPN server to agree on keys.', cues: [{ cue: 'conn', arg: 'open laptop>vpn tunnel' }, status('Setting up the tunnel')] }),
-      msg('s2-init-back', 'vpn', 'laptop', 'IKE_SA_INIT', 'response', { proto: 'IKE', source: `${VPN}:500`, destination: `${LAPTOP}:500`, info: 'Keys agreed; there’s a NAT in the way, so carry on at port 4500', plain: 'The server agrees, and both see the café’s router in the way.' }),
-      msg('s2-auth', 'laptop', 'vpn', 'IKE_AUTH', 'request', { proto: 'IKE', source: `${LAPTOP}:4500`, destination: `${VPN}:4500`, info: 'Encrypted: who I am, and may I have an address?', plain: 'Your laptop proves who it is, encrypted, and asks for an address.' }),
-      msg('s2-auth-back', 'vpn', 'laptop', 'IKE_AUTH', 'response', { proto: 'IKE', source: `${VPN}:4500`, destination: `${LAPTOP}:4500`, info: 'Encrypted: who I am; your address is 203.0.113.41', plain: 'The server proves who it is and gives your laptop 203.0.113.41.', cues: [{ cue: 'conn', arg: 'seal laptop>vpn tunnel' }, status('Tunnel ready')] }),
+      msg('s2-init', 'laptop', 'vpn', 'IKE_SA_INIT', 'request', { proto: 'IKE', source: `${LAPTOP}:500`, destination: `${VPN}:500`, info: 'Starts the key exchange', plain: 'Asks the VPN server to agree on keys.', cues: [{ cue: 'conn', arg: 'open laptop>vpn tunnel' }, status('Setting up the tunnel')] }),
+      msg('s2-init-back', 'vpn', 'laptop', 'IKE_SA_INIT', 'response', { proto: 'IKE', source: `${VPN}:500`, destination: `${LAPTOP}:500`, info: 'Finishes the key exchange; there’s a NAT in the way, so carry on at port 4500', plain: 'The server agrees, and both see the café’s router in the way.' }),
+      msg('s2-auth', 'laptop', 'vpn', 'IKE_AUTH', 'request', { proto: 'IKE', source: `${LAPTOP}:4500`, destination: `${VPN}:4500`, info: 'Encrypted: its identity', plain: 'Proves who it is, encrypted.' }),
+      msg('s2-auth-back', 'vpn', 'laptop', 'IKE_AUTH', 'response', { proto: 'IKE', source: `${VPN}:4500`, destination: `${LAPTOP}:4500`, info: 'Encrypted: its identity, and the address 203.0.113.41', plain: 'Proves who it is, and gives 203.0.113.41.', cues: [{ cue: 'conn', arg: 'seal laptop>vpn tunnel' }, status('Tunnel ready')] }),
     ],
   },
   {
     events: [
-      msg('s3-esp', 'laptop', 'vpn', 'ESP', 'request', { proto: 'ESP', source: `${LAPTOP}:4500`, destination: `${VPN}:4500`, info: 'Outside: to the VPN server. Inside, sealed: GET / to example.net', plain: 'Your request, sealed inside a packet addressed to the VPN server.', cues: [{ cue: 'listener', arg: 'outside' }, status('Sealed in the tunnel')] }),
-      update('s3-row', CAFE, `${VPN}, the VPN server`, 'No: sealed', false, 'Someone on the café’s Wi-Fi now sees only that you’re talking to the VPN server.'),
+      msg('s3-esp', 'laptop', 'vpn', 'ESP', 'request', { proto: 'ESP', source: `${LAPTOP}:4500`, destination: `${VPN}:4500`, info: 'Outside: to the VPN server. Inside, encrypted: GET / to example.net', plain: 'Sends the request, encrypted, to the VPN server.', cues: [{ cue: 'listener', arg: 'outside' }, status('Encrypted in the tunnel')] }),
+      update('s3-row', CAFE, `${VPN}, the VPN server`, 'No: encrypted', false, 'Someone on the café’s Wi-Fi now sees only that you’re talking to the VPN server.'),
     ],
   },
   {
     events: [
-      update('s4-server', SERVER, 'example.net', 'Yes, once it unwraps it', true, 'The VPN server unwraps your request and can read it.'),
-      msg('s4-get', 'vpn-out', 'web', 'GET /', 'request', { proto: 'HTTP', source: `${VPN_OUT}:50423`, destination: `${WEB}:80`, info: 'Unwrapped: plain HTTP again, from the VPN’s address', plain: 'The VPN server sends your request on to example.net.', cues: [status('Plain again past the VPN server')] }),
+      update('s4-server', SERVER, 'example.net', 'Yes, once it unwraps it', true, 'The VPN server decrypts your request and can read it.'),
+      msg('s4-get', 'vpn-out', 'web', 'GET /', 'request', { proto: 'HTTP', source: `${VPN_OUT}:50423`, destination: `${WEB}:80`, info: 'Unwrapped: plain HTTP again, from the VPN’s address', plain: 'Decrypts the request and sends it to example.net.', cues: [status('Not encrypted past the server')] }),
       update('s4-after', AFTER, 'example.net', 'Yes: plain HTTP again', true, 'After the VPN server, anyone on the way could read it.'),
-      msg('s4-page', 'web', 'vpn-out', 'PAGE', 'response', { proto: 'HTTP', source: `${WEB}:80`, destination: `${VPN_OUT}:50423`, info: 'The page, to the VPN’s address', plain: 'example.net replies to 203.0.113.41, so the page goes to the VPN server.' }),
-      msg('s4-esp', 'vpn', 'laptop', 'ESP', 'response', { proto: 'ESP', source: `${VPN}:4500`, destination: `${LAPTOP}:4500`, info: 'Outside: from the VPN server. Inside, sealed: the page', plain: 'The server seals the page and sends it back through the tunnel.', cues: [{ cue: 'page', arg: 'text' }] }),
+      msg('s4-page', 'web', 'vpn-out', 'PAGE', 'response', { proto: 'HTTP', source: `${WEB}:80`, destination: `${VPN_OUT}:50423`, info: 'The page, to the VPN’s address', plain: 'Answers with the page, to 203.0.113.41.' }),
+      msg('s4-esp', 'vpn', 'laptop', 'ESP', 'response', { proto: 'ESP', source: `${VPN}:4500`, destination: `${LAPTOP}:4500`, info: 'Outside: from the VPN server. Inside, encrypted: the page', plain: 'Encrypts the page and sends it down the tunnel.', cues: [{ cue: 'page', arg: 'text' }] }),
     ],
   },
   {
     events: [
-      msg('s5-esp', 'laptop', 'vpn', 'ESP', 'request', { proto: 'ESP', source: `${LAPTOP}:4500`, destination: `${VPN}:4500`, info: 'Outside: to the VPN server. Inside, sealed twice: an HTTPS request', plain: 'Your HTTPS request, sealed again inside a packet to the VPN server.', cues: [{ cue: 'url', arg: 'https://example.net' }, status('Sealed all the way to the site')] }),
-      update('s5-server', SERVER, 'example.net', 'No: sealed by HTTPS', false, 'The VPN server unwraps it, and finds it still sealed by HTTPS.'),
-      msg('s5-https', 'vpn-out', 'web', 'HTTPS', 'request', { proto: 'HTTPS', source: `${VPN_OUT}:50424`, destination: `${WEB}:443`, info: 'Still sealed by HTTPS: the VPN server can’t read it', plain: 'The VPN server sends it on, still sealed by HTTPS.' }),
-      update('s5-after', AFTER, 'example.net', 'No: sealed by HTTPS', false, 'After the VPN server, it stays sealed by HTTPS.'),
-      msg('s5-https-back', 'web', 'vpn-out', 'HTTPS', 'response', { proto: 'HTTPS', source: `${WEB}:443`, destination: `${VPN_OUT}:50424`, info: 'The page, sealed by HTTPS', plain: 'example.net sends the page back, sealed by HTTPS.' }),
-      msg('s5-esp-back', 'vpn', 'laptop', 'ESP', 'response', { proto: 'ESP', source: `${VPN}:4500`, destination: `${LAPTOP}:4500`, info: 'Outside: from the VPN server. Inside, sealed twice: the page', plain: 'The page comes back through the tunnel, still sealed by HTTPS inside.', cues: [{ cue: 'lock' }, { cue: 'page', arg: 'text' }] }),
+      msg('s5-esp', 'laptop', 'vpn', 'ESP', 'request', { proto: 'ESP', source: `${LAPTOP}:4500`, destination: `${VPN}:4500`, info: 'Outside: to the VPN server. Inside, encrypted twice: an HTTPS request', plain: 'Sends an HTTPS request through the tunnel.', cues: [{ cue: 'url', arg: 'https://example.net' }, status('Encrypted all the way')] }),
+      update('s5-server', SERVER, 'example.net', 'No: encrypted by HTTPS', false, 'The VPN server decrypts it, and finds it still encrypted by HTTPS.'),
+      msg('s5-https', 'vpn-out', 'web', 'HTTPS', 'request', { proto: 'HTTPS', source: `${VPN_OUT}:50424`, destination: `${WEB}:443`, info: 'Still encrypted by HTTPS: the VPN server can’t read it', plain: 'Sends it on, still encrypted by HTTPS.' }),
+      update('s5-after', AFTER, 'example.net', 'No: encrypted by HTTPS', false, 'After the VPN server, it stays encrypted by HTTPS.'),
+      msg('s5-https-back', 'web', 'vpn-out', 'HTTPS', 'response', { proto: 'HTTPS', source: `${WEB}:443`, destination: `${VPN_OUT}:50424`, info: 'The page, encrypted by HTTPS', plain: 'Answers with the page, encrypted by HTTPS.' }),
+      msg('s5-esp-back', 'vpn', 'laptop', 'ESP', 'response', { proto: 'ESP', source: `${VPN}:4500`, destination: `${LAPTOP}:4500`, info: 'Outside: from the VPN server. Inside, encrypted twice: the page', plain: 'Sends it back through the tunnel.', cues: [{ cue: 'lock' }, { cue: 'page', arg: 'text' }] }),
     ],
   },
 ];
 
 const scene = (): Unit['scene'] => ({
-  title: 'Sealed from your laptop to the VPN server',
+  title: 'Encrypted from your laptop to the VPN server',
   views: ['network'],
   layers: ['vpn:vpn', 'vpn:web'],
   labels: { laptop: CAFE, url: 'example.net' },
