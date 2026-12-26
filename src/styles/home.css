@@ -50,11 +50,11 @@
 .js .is-playing .enter__key { width: clamp(92px, 9.4vw, 140px); --lip: 9px; --kh: calc(var(--bar-h) + 10px); }
 .js .is-playing .enter__top { font-size: 1.15rem; }
 .js .is-playing .caret { display: none; }
-/* --enter and --ctl are the bar's and the controls' heights (home-scene.ts): the caption keeps clear of both at any size of text. */
-.js .steps { position: absolute; left: var(--edge); top: calc(var(--head-h) + max(74px, var(--enter, 0px)) - 10px + 6.6vh); display: block; width: clamp(330px, 30vw, 480px); padding: 0; }
+/* --ctl is the controls' height (home-scene.ts): the caption keeps clear of them at any size of text. */
+.js .steps { position: absolute; left: var(--edge); top: calc(var(--head-h) + 64px + 6.6vh); display: block; width: clamp(330px, 30vw, 480px); padding: 0; }
 .js .step { display: none; position: relative; }
 .js .said { position: absolute; top: 0; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.js .is-playing .steps { max-height: calc(100% - var(--head-h) - max(74px, var(--enter, 0px)) + 10px - 6.6vh - max(116px, var(--ctl, 0px) + 40px)); overflow-y: auto; scrollbar-width: thin; }
+.js .is-playing .steps { max-height: calc(100% - var(--head-h) - 64px - 6.6vh - max(116px, var(--ctl, 0px) + 40px)); overflow-y: auto; scrollbar-width: thin; }
 .js .is-playing .step.is-on { display: block; }
 .js .is-playing .step.is-on > * { animation: say 420ms var(--ease) backwards; }
 .js .is-playing .step.is-on > :nth-child(2) { animation-delay: 160ms; }
@@ -105,7 +105,7 @@
 
 /* ---------- What a lesson is: the real page, with leaders into it ---------- */
 .lesson .pool { display: none; }
-@container lesson (min-width: 1000px) and (min-width: 50.01em) { .lesson .pool { display: block; inset: 44% 8% 2% -12%; opacity: .5; } }
+@media (min-width: 1000px) { .lesson .pool { display: block; inset: 44% 8% 2% -12%; opacity: .5; } }
 .lesson { --lead: var(--key-side); }
 [data-theme='dark'] .lesson { --lead: var(--key-lo); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) .lesson { --lead: var(--key-lo); } }
@@ -120,7 +120,7 @@
 }
 .note h3 { font-size: clamp(1.45rem, 1.9vw, 1.75rem); letter-spacing: -.03em; line-height: 1.1; }
 .note p { margin-top: 8px; }
-@container lesson (min-width: 1000px) and (min-width: 50.01em) {
+@media (min-width: 1000px) {
   .lesson__board { position: relative; left: 50%; width: calc(1440 * var(--u)); height: calc(1290 * var(--u)); margin-left: calc(-720 * var(--u)); }
   .lesson .t-huge { position: absolute; left: calc(64 * var(--u)); top: 0; width: 9.4em; }
   .cut, .note { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); }
@@ -129,7 +129,7 @@
   .leads path { fill: none; stroke: var(--lead); stroke-width: 2; vector-effect: non-scaling-stroke; } .leads circle { fill: var(--lead); }
   .cut.phone { display: none; }
 }
-@container lesson (max-width: 999.98px) or (max-width: 50em) {
+@media (max-width: 999px) {
   .lesson__board { display: grid; }
   .lesson .t-huge { padding-inline: var(--edge); margin-bottom: 28px; max-width: 10em; }
   .leads, .cut.desk { display: none; }
@@ -141,6 +141,15 @@
   .note { position: relative; margin: 0 var(--edge) 32px; padding: 38px 0 0; max-width: 34em; }
   .note::before { content: ''; position: absolute; left: 24px; top: 0; width: 2px; height: 34px; background: var(--lead); } .note::after { content: ''; position: absolute; left: 20px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--lead); }
   .cut.a { order: 1; } .note.a { order: 2; } .cut.b { order: 3; } .note.b { order: 4; } .cut.c { order: 5; } .note.c { order: 6; } .cut.d { order: 7; } .note.d { order: 8; }
+}
+/* Enlarged text on a wide page: the board's placed notes would run into each other, so the board becomes two plain columns. */
+@container lesson (max-width: 50em) {
+  @media (min-width: 1000px) {
+    .lesson__board { left: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px var(--edge); width: auto; height: auto; margin: 0; padding-inline: var(--edge); align-items: center; }
+    .lesson .t-huge, .cut, .note { position: static; width: auto; }
+    .lesson .t-huge, .cut.desk:first-of-type { grid-column: 1 / -1; }
+    .leads { display: none; }
+  }
 }
 
 /* ---------- The two places ---------- */

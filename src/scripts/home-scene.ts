@@ -124,7 +124,6 @@ function scene(): void {
     frameOf.roof = head + 6 + Math.min(Math.max(W * 0.042, 48), 64) + 10 + 14;
     frameOf.capRight = wide ? caption.offsetLeft + caption.offsetWidth + 22 : 12;
     stage.style.setProperty('--lift', `${-open + 6}px`);
-    stage.style.setProperty('--enter', `${enter.offsetHeight}px`);
     stage.style.setProperty('--ctl', `${ctl.offsetHeight}px`);
     frameOf.barFoot = head + open + enter.offsetHeight;
     picture.repaint();
