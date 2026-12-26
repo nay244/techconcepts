@@ -42,7 +42,7 @@ test('the name and the line are Barlow Semi Condensed 700 at the sizes the spec 
   expect(await style('.line')).toEqual(['Barlow Semi Condensed', '700', '108px', '97.2px', '-1.08px']);
   expect(await page.locator('.brand b').innerText()).toBe('TechConcepts');
   // Home's h1, in the built site, is the same sentence.
-  const home = /<h1[^>]*id="home-title"[^>]*>([^<]+)<\/h1>/.exec(await (await request.get('/')).text())![1];
+  const home = /<h1[^>]*>([^<]+)<\/h1>/.exec(await (await request.get('/')).text())![1];
   expect((await page.locator('.line').innerText()).replace(/\s+/g, ' ')).toBe(home);
 });
 

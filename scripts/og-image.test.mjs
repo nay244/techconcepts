@@ -35,7 +35,7 @@ test('the words reach 4.5 to 1 against the ground', () => {
 });
 
 // 10. The repo's drawings.
-test("the card's HTML holds the logo's three paths and the figure Home draws", async () => {
+test("the card's HTML holds the logo's three paths and the router's figure", async () => {
   const html = await cardPage();
   for (const s of LOGO_SHAPES) expect(html).toContain(`<path d="${s.d}"`);
   expect(html).toContain(PAGE_FIGURES.inside());
@@ -49,7 +49,7 @@ test('every page\'s og:image still names /og-default.png', () => {
 });
 
 // 12. The image has a description for a reader who cannot see it.
-const ALT = 'TechConcepts. See how technology really works. A home router with its lid lifted, one message lit on the board inside.';
+const ALT = 'TechConcepts. You press Enter. Then what? A home router with its lid lifted, one message lit on the board inside.';
 
 test("BaseLayout gives og:image:alt right after og:image, only for the default image or a page's own imageAlt", () => {
   const layout = read('../src/layouts/BaseLayout.astro');

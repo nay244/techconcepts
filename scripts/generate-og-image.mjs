@@ -52,7 +52,7 @@ ${lumenDefs()}
 <div class="card" id="card">
   <div class="art">${PAGE_FIGURES.inside()}</div>
   <div class="brand">${mark()}<b>TechConcepts</b></div>
-  <p class="line">See how<br>technology<br>really works.</p>
+  <p class="line">You press<br>Enter.<br>Then what?</p>
 </div>`;
 }
 

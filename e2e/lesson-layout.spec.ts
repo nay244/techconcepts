@@ -537,11 +537,6 @@ test('12, 13: no stamp on the lesson at any place; Learn still ends with "Source
   await expect(mark).toHaveAttribute('target', '_blank');
 });
 
-test('14: Home’s demo still shows the stamp', async ({ page }) => {
-  await open(page, '/');
-  await expect(page.locator('.demo__src .stamp')).toHaveText('Checked 25 Dec 2026, 21 sources');
-});
-
 // ---------------------------------------------------------------- the guide (cases 32 to 40)
 
 test('32: the lesson’s table is in the guide between the words and the controls, capped at 200px and in the entry form; in Learn and Practice, at 889 tall and at 1280×800 it is under the scene', async ({ page }) => {

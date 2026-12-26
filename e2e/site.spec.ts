@@ -63,7 +63,7 @@ test.describe('desktop', () => {
   requireLessons(LESSONS);
 
   test('the share image has its description: og:image:alt once, straight after og:image, on a page of every template', async ({ page }) => {
-    const words = 'TechConcepts. See how technology really works. A home router with its lid lifted, one message lit on the board inside.';
+    const words = 'TechConcepts. You press Enter. Then what? A home router with its lid lifted, one message lit on the board inside.';
     // Home, Lessons, About, a lesson, and the 404 page.
     for (const path of ['/', '/tracks', '/about', '/networking/dhcp', '/this-page-does-not-exist']) {
       await page.goto(path);
