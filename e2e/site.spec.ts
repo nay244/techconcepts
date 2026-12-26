@@ -42,7 +42,6 @@ const trackCards = (page: Page) => page.locator('main .cable > li.leg');
 const demo = (page: Page) => page.locator('main .demo');
 
 /** The lesson Home shows from the inside, and links into at each of its parts. */
-const OSI_PATH = '/networking/osi-model';
 /** The Lessons page's two tracks, and a track's count in the bar between them. */
 const trackSection = (page: Page, id: string) => page.locator(`main section.track#${id}`);
 const trackCount = (page: Page, id: string) => page.locator(`main .jump[data-track="${id}"] .jump__sum`);
