@@ -146,6 +146,8 @@ const CLASSES = [
   [/[,.:;’j]/, 25], [/[il \u00a0]/, 29], [/[frt-]/, 37], [/[1I/“”]/, 43], [/[csvyzkx7?*()]/, 52], [/[abdeghnopqu2EFT~]/, 58],
   [/[034568+9$ABCKLPRSX]/, 65], [/[wDGHNOUQVYZJ…]/, 73], [/[mMW@]/, 87],
 ] as const;
+/** And a character of the page's mono type (Atkinson Hyperlegible Mono), each as wide as the next. */
+const MONO = 0.632;
 export const widthOf = (text: string, size: number): number => [...text].reduce((sum, c) => sum + (CLASSES.find(([of]) => of.test(c))?.[1] ?? 87), 0) * (size / 100);
 export function linesOf(text: string, size: number, column: number): number {
   let lines = 1;
@@ -235,7 +237,7 @@ function bandOf(w: number, h: number, kind: Kind) {
     const { scale } = over(w, h, kind, least);
     for (const line of ['full', 'short'] as const) if (over(w, h, kind, need(line)).scale > scale - 0.001) return { width, room, has, window, high: high(line), need: need(line), line };
   }
-  const line = room === 'wide' ? 'short' : 'full';
+  const line: Fit['line'] = room === 'wide' ? 'short' : 'full';
   return { width, room, has, window, high: high(line), need: need(line), line };
 }
 
@@ -259,8 +261,8 @@ function withoutWindow(w: number, h: number, bare: boolean, kind: Kind): Fit {
   const wide = PLATES.to - PLATES.from;
   // The laptop's name ends 160 units along the map; a server's is over it, and of SMTP's two one begins over its server and the other beside it.
   const [before, after] = [Math.max(0, ALONE.name.left - 235 * tall), Math.max(0, deep ? ALONE.name.deep - 28 * tall : ALONE.name.right - 53 * tall)];
-  // The message's own words stand by the mark, in the bold type of the column, 7.81px a character.
-  const inRow = (m: Said, way: boolean) => MARK + 7.81 * m.tag.length + 8 + widthOf(m.count, 12) + (way ? 8 + widthOf(m.way, 12) : 0);
+  // The message's own words stand by the mark, in 13px mono.
+  const inRow = (m: Said, way: boolean) => MARK + 13 * MONO * m.tag.length + 8 + widthOf(m.count, 12) + (way ? 8 + widthOf(m.way, 12) : 0);
   const high = (set: (typeof ALONE_LINES)[number], column: number) => set.who + set.high * most(says, (m) => linesOf(m.plain, set.size, column));
   // The narrowest column that holds the lesson's longest sentence, at the largest type: smaller type only where the map is a quarter larger for it.
   const sides = (three ? ALONE_LINES : ALONE_LINES.slice(0, 1)).map((set) => {
@@ -442,12 +444,10 @@ export function backOf(unit: Unit, derived: DerivedState): string {
 /** The page the server sends, as the browser gets it: it names the two files the last step fetches. */
 const LINK = ['<link rel=stylesheet', ' href=/style.css>'];
 const REST = ['<img src=/logo.png>', '<h1>example.net</h1>'];
-/** A character of the window's 12px type, and what stands round its text. */
-const CH = 7.21;
 
 /** The HTML as lines that fit the window whole: the link's tag on one line or on two, and the heading where there is height for it. */
 export function htmlFor(fit: Fit): string[] {
-  const link = fit.has - 26 >= CH * LINK.join('').length ? [LINK.join('')] : LINK;
+  const link = fit.has - 18 >= 12 * MONO * LINK.join('').length ? [LINK.join('')] : LINK;
   const lines = [...link, ...REST];
   // The bar and the edges take 23px, or 19px where the lines are close.
   return (fit.close ? 19 + 14 * lines.length : 23 + 17 * lines.length) > hasHeight(fit) ? lines.slice(0, -1) : lines;
@@ -483,7 +483,7 @@ export function wordsOf(row: Row, rows: readonly Row[], fit: Fit): { text: strin
   const [edges, gap] = room === 'narrow' ? [12, 5] : room === 'phone' ? [16, 6] : [18, close ? 10 : 12];
   const labels = room === 'narrow' ? [row] : rows;
   const free = has - edges - gap - Math.max(...labels.map((r) => widthOf(labelOf(r, fit), size)));
-  const wide = (text: string) => (value.tone === 'is' && room !== 'narrow' ? text.length * 0.601 * size : widthOf(text, size) * (value.tone === 'is' ? 1.05 : 1));
+  const wide = (text: string) => (value.tone === 'is' && room !== 'narrow' ? text.length * MONO * size : widthOf(text, size) * (value.tone === 'is' ? 1.05 : 1));
   const text = has >= 240 && wide(value.text) <= free ? value.text : (value.short ?? value.text);
   return { text, then: value.then !== undefined && wide(text) + widthOf(value.then, size) <= free ? value.then : '' };
 }

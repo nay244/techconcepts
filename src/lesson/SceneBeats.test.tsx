@@ -98,9 +98,9 @@ test('the HTML fits the window whole, and always names both files', () => {
     const fit = fitOf(w, h);
     const lines = htmlFor(fit);
     expect(lines.join('')).toMatch(/^<link rel=stylesheet href=\/style\.css><img src=\/logo\.png>/);
-    // 12px type is 7.21px a character, set 0.6px closer in the narrowest phones.
-    const widest = Math.max(...lines.map((l) => l.length)) * (fit.room === 'narrow' ? 6.61 : 7.21);
-    expect(widest, `${w}×${h}`).toBeLessThanOrEqual(fit.has - 14);
+    // Measured in Chromium: 12px type is 7.584px a character, set 0.6px closer in the narrowest phones, where it may take the room at its right.
+    const widest = Math.max(...lines.map((l) => l.length)) * (fit.room === 'narrow' ? 6.984 : 7.584);
+    expect(widest, `${w}×${h}`).toBeLessThanOrEqual(fit.has - (fit.room === 'narrow' ? 7 : 16));
     expect(lines.length * (fit.close ? 14 : 17) + 19, `${w}×${h}`).toBeLessThanOrEqual(fit.side ? hasHeight(fit) : fit.band.height);
   }
 });
@@ -354,6 +354,10 @@ test('SMTP: to and from Sam’s server the words keep off the internet’s name,
   }
 });
 
+/** What the window's names and words take at 12px, in px, as Chromium measured them: in the page's type, and in its bold. A mono character is 0.632 of its size. */
+const SANS: Record<string, number> = { IP: 12.8, 'IP address': 56.7, 'not known yet': 73.1, Connection: 60.2, 'not open yet': 65.7, Request: 43.1, 'not sent yet': 61.7, Page: 26.6, 'nothing yet': 58.8, 'asked for': 48.2, 'sent, 120 bytes': 78.9, closing: 37.6, 'both closing': 64.7, 'Watcher sees': 71.1, 'open, not encrypted': 105, 'not encrypted': 72.6, 'setting up encryption': 111.8, 'setting up': 52.9, Certificate: 54.9, received: 44.3, 'Shared keys': 63.7, 'not made yet': 68.9, Server: 34.1, 'not checked yet': 83.3, 'public half sent': 81.1, 'certificate checked': 100.2, 'cert. checked': 70.5, Login: 29.3, 'not yet': 35.9, 'methods agreed': 86.2, 'making keys': 65, 'host key matches': 91.7, 'key matches': 65.7, 'asked, as alex': 73.4, 'key allowed': 61.1, 'signature sent': 74.8, Session: 41.1, 'shell asked for': 76.5, Message: 47.1, 'password sent': 75.4, From: 27.4, To: 12.3, 'on its way': 52.2, 'Next stop': 50.6, 'being looked up': 84.8, 'encryption asked for': 107.1, 'TLS asked for': 71.8, 'On the server': 71.4, 'not checked': 64.3, 'name sent': 55.2, 'On this laptop': 74.5, 'none yet': 45.2, 'not opened yet': 79, 'not opened': 60, 'On screen': 53.5, ', waiting': 43.5 };
+const BOLD: Record<string, number> = { '203.0.113.80': 72.6, open: 27.7, 'all arrived': 57.5, complete: 52.1, closed: 36.9, 'the name': 52.7, '198.51.100.7': 68.9, 'name and address': 103.1, 'name, IP': 50.4, 'both addresses': 86.2, addresses: 57, checked: 46.5, encrypted: 56, 'which site, not the page': 135.4, 'which site': 57, received: 47.4, made: 31, 'alex, with a key': 87.7, alex: 23.5, 'on your laptop': 81.6, accepted: 50.5, 'alex@example.net': 102.2, 'sam@example.org': 102.2, 'on your server': 80.4, 'mx.example.org': 89.7, 'on Sam’s server': 89.1, '2 messages': 66.8, empty: 35.2, 'the list': 39.6, 'message 2': 60.7, 'new mail': 50.6 };
+
 test('the window’s words fit it, at every size', () => {
   const own = imap.units[0]!;
   const window = windowOf(own);
@@ -365,7 +369,8 @@ test('the window’s words fit it, at every size', () => {
   expect([shows(769, 498), shows(543, 230), shows(375, 235)]).toEqual(['encrypted, waiting', 'encrypted, waiting', 'encrypted']);
   for (const l of others.values()) {
     const unit = l.units[0]!;
-    for (const [w, h, least] of PANES) {
+    // And a column beside the map of every width, from 224px to 300px.
+    for (const [w, h, least] of [...PANES, ...Array.from({ length: 60 }, (_, i) => [650, 252, 150 + i] as const)]) {
       const fit = fitOf(w, h, least, false, kindOf(unit));
       if (fit.alone) continue;
       const keys = unit.steps.flatMap((s) => s.events.flatMap((e) => (e.type === 'message' ? [`${e.id} ${e.tag}`] : [])));
@@ -375,10 +380,14 @@ test('the window’s words fit it, at every size', () => {
         for (const row of rows) {
           const words = wordsOf(row, rows, fit);
           if (words === null || Array.isArray(row.value)) continue;
-          const mono = row.value.tone === 'is' && fit.room !== 'narrow';
+          const narrow = fit.room === 'narrow';
           const size = fit.room === 'wide' && !fit.close ? 13 : 12;
-          const wide = (mono ? words.text.length * 0.6 * size : widthOf(words.text, size) * 0.9) + widthOf(words.then, size) * 0.9;
-          expect(wide + widthOf(row.label, size) * 0.9 + 14, `${unit.id} ${key} ${w}×${h}: ${row.label} ${words.text}`).toBeLessThanOrEqual(fit.has);
+          const type = (text: string, table: Record<string, number> = SANS) => (table[text]! / 12) * size;
+          const wide = (row.value.tone !== 'is' ? type(words.text) : narrow ? type(words.text, BOLD) : words.text.length * 0.632 * size) + (words.then === '' ? 0 : type(words.then));
+          // Every name stands in one column, but in the narrowest phones; then the gap, and the window's edges (beats.css).
+          const names = Math.max(...(narrow ? [row] : rows).map((r) => type(r.label === 'IP address' && narrow ? 'IP' : r.label)));
+          const round = narrow ? 5 + 12 : fit.room === 'phone' ? 6 + 16 : (fit.close ? 10 : 12) + 18;
+          expect(wide + names + round, `${unit.id} ${key} ${w}×${h}: ${row.label} ${words.text}`).toBeLessThanOrEqual(fit.has);
         }
       });
     }
