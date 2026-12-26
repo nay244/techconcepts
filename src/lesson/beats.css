@@ -34,6 +34,9 @@
 .stage__figure[data-low][data-room='narrow'] [data-layer='smtp:out'] .nm-name { text-anchor: start; transform: translate(0px, 70px); }
 .stage__figure[data-low][data-room='narrow'] [data-layer='smtp:in'] .nm-name { text-anchor: start; transform: translate(150px, 20px); }
 
+/* In a phone's width the seven lessons' laptop has its name over it, whole, where the internet has given up its own. */
+.stage__figure[data-low][data-room='phone']:not([data-side]):has(.beats[data-three]) .nm-call:has(#nm-lapAddr) .nm-name { transform: translate(60px, 0); }
+
 /* What is not part of this step steps back: its drawing fades, and its words stay readable. */
 .stage__figure[data-beats] :is([data-base='resolver'], [data-layer]):not(:has(.nm-call)) { transition: opacity 300ms ease; }
 .stage__figure[data-back~='resolver'] [data-base='resolver']:not(:has(.nm-call)),
@@ -224,9 +227,8 @@
 .stage__figure[data-room='narrow'] .beats[data-three] .beats__facts dd { font-family: var(--sans); }
 .stage__figure[data-room='narrow'] .beats[data-three] {
   .beats__facts { padding-top: 1px; :is(dt, dd) { line-height: 14px; } }
-  .beats__say { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+  .beats__say { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines); }
   [data-long='way'] .beats__way { flex: 1; white-space: normal; }
-  [data-long='way'] .beats__say { -webkit-line-clamp: 3; }
 }
 /* There a piece's look says what its word would: the sentence beside it has the word. */
 .stage__figure:not([data-side]):is([data-room='phone'], [data-room='narrow']) .beats__chips i { display: none; }

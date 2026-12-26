@@ -45,7 +45,7 @@ IMAP step 5 is the one over 20 s: its eight sentences need that long to be read.
 - **The map and the window keep one size through all the steps of a lesson.** They are set for the lowest the pane gets in any step, and stand in the middle of what a step has. They cannot keep one *place*: the table under the pane takes height as it fills, so between steps the drawing moves up by up to half of what the table took. Within a step nothing moves. The Overview has no window, so its map is larger.
 - **8px of clear space** over the resolver's name, in these seven. HTTP keeps the 2px it was approved with.
 - **Beside the map** the column is 224 to 300px: the line over a window 70px high. Text 14px, or 13 in a pane too low for three lines of that.
-- **A phone:** the window is 198px at 375 and 162 at 320, with three rows at 12px; at 320 the values are in the page's own type. A long sentence, or a long "who to whom", is set at 12px with the count after it.
+- **A phone:** each lesson's window is as wide as its widest row (177 to 200px at 375, 146 to 166 at 320), and the band under the map as high as its longest sentence (four lines, or five in HTTPS, SMTP and IMAP), so no sentence is cut from 360px up. Three rows at 12px; at 320 the values are in the page's own type. A long sentence, or a long "who to whom", is set at 12px with the count after it.
 - **At 320 wide, and 360×640,** SMTP's map names only the places its step touches: five names do not fit.
 - The map's callout under the DNS resolver now reads "turns names into IP addresses", everywhere the map is drawn with its second lines, Home's demo included.
 

@@ -44,6 +44,9 @@ interface Window {
   /** What stands by the name, or alone where there is no room for both (`alone` says which of the two stays). */
   address: string;
   alone: 'name' | 'address';
+  /** In a phone's width: what the widest row needs, in px, in a phone's and in the narrowest's, and the lines the longest sentence then
+   * takes, with its count. Without it the window is as wide as HTTP's. */
+  phone?: { has: number; narrow: number; lines: number };
   rows: Record<string, Row['value']>;
   changes: Record<string, Change>;
   /** What a message is asking for, or bringing: marked from its request until its reply is taken in. */
@@ -77,6 +80,7 @@ export const WINDOWS: Record<string, Window> = {
     name: 'Your browser',
     address: 'example.net',
     alone: 'address',
+    phone: { has: 177, narrow: 146, lines: 4 },
     rows: { Connection: not('not open yet'), Request: not('not sent yet'), Page: not('nothing yet') },
     changes: {
       'm1 SYN': OPENING.syn,
@@ -98,6 +102,7 @@ export const WINDOWS: Record<string, Window> = {
     name: 'Your browser',
     address: 'techconcepts.app',
     alone: 'address',
+    phone: { has: 190, narrow: 154, lines: 5 },
     rows: { 'IP address': not('not known yet'), Connection: not('not open yet'), [WATCHER]: not('nothing yet') },
     changes: {
       'm1 LOOKUP': row(WATCHER, is('the name')),
@@ -117,6 +122,7 @@ export const WINDOWS: Record<string, Window> = {
     name: 'Your browser',
     address: 'techconcepts.app',
     alone: 'address',
+    phone: { has: 177, narrow: 164, lines: 4 },
     rows: { Connection: OPENING.plain, 'Shared keys': not('not made yet'), Server: not('not checked yet') },
     changes: {
       'm1 CLIENT HELLO': row('Connection', OPENING.tls, { 'Shared keys': way('public half sent') }),
@@ -134,6 +140,7 @@ export const WINDOWS: Record<string, Window> = {
     name: 'Your terminal',
     address: 'srv.example.net',
     alone: 'address',
+    phone: { has: 177, narrow: 166, lines: 4 },
     rows: { Connection: not('not open yet'), Server: not('not checked yet'), Login: not('not yet') },
     changes: {
       'm1 SYN': OPENING.syn,
@@ -161,6 +168,7 @@ export const WINDOWS: Record<string, Window> = {
     name: 'Your message',
     address: '“Saturday?”',
     alone: 'name',
+    phone: { has: 200, narrow: 162, lines: 5 },
     rows: { Message: is('on your laptop'), Connection: not('not open yet'), Login: not('not yet') },
     changes: {
       'm1 SYN': OPENING.syn,
@@ -190,6 +198,7 @@ export const WINDOWS: Record<string, Window> = {
     name: 'Your mail app',
     address: 'mail.example.net',
     alone: 'name',
+    phone: { has: 177, narrow: 158, lines: 4 },
     rows: { Connection: not('not open yet'), Login: not('not yet'), 'On the server': not('not checked yet', 'not yet') },
     changes: {
       'm1 SYN': OPENING.syn,
@@ -214,6 +223,7 @@ export const WINDOWS: Record<string, Window> = {
     name: 'Your mail app',
     address: 'mail.example.net',
     alone: 'name',
+    phone: { has: 177, narrow: 158, lines: 5 },
     rows: { Connection: not('not open yet'), Login: not('not yet'), 'On the server': not('not opened yet', 'not yet') },
     changes: {
       'm1 SYN': OPENING.syn,

@@ -58,9 +58,9 @@ const HEAD = { two: 11, three: 17 };
 const LARGEST = 440 / FRAME.h;
 /** In a lower pane, or on a smaller map, the callouts' second lines cannot reach 12px without running into it. */
 const NAMES_UNDER = { h: 360, scale: 0.9 };
-/** What the additions take under the map, with 6px over them and 6px under them, and never more than this much of the pane. A phone needs
- * a little more (`phone`) where the lesson's sentences are longer than HTTP's. */
-const BAND = { px: 78, phone: 84, share: 0.5 };
+/** What the additions take under the map, with 6px over them and 6px under them, and never more than this much of the pane. In a phone's width
+ * a lesson with longer sentences than HTTP's says how many lines it needs (`phone`). */
+const BAND = { px: 78, share: 0.5 };
 /** The column beside the map: its least and most width, the space round it, and between it and the map. */
 const SIDE = { least: 176, most: 300, edge: 10, gap: 12 };
 
@@ -76,19 +76,20 @@ const LANE_FITS = { two: 0.535, three: 0.51 };
 export interface Kind {
   deep: boolean;
   three: boolean;
+  phone?: { has: number; narrow: number; lines: number };
 }
 const PLAIN: Kind = { deep: false, three: false };
-export const kindOf = (unit: Unit): Kind => ({ deep: unit.scene.layers.includes('smtp:in'), three: Object.keys(windowOf(unit).rows).length > 2 });
+export const kindOf = (unit: Unit): Kind => ({ deep: unit.scene.layers.includes('smtp:in'), three: Object.keys(windowOf(unit).rows).length > 2, phone: windowOf(unit).phone });
 /** In the column: a window of three rows at 15px, the least width it needs, and the room for a sentence of four lines over it. */
 export const THREE = { has: 70, least: 224, column: 184 };
 
 type Map = Pick<Fit, 'scale' | 'x' | 'y' | 'names' | 'low'> & { foot: number };
 
 /** The map with its additions under it: where it always stood if they fit there; in a lower pane it gives up its empty edges first, then a little size. */
-function over(w: number, h: number, { deep, three }: Kind): Map {
+function over(w: number, h: number, { deep, three, phone }: Kind): Map {
   const most = Math.min(w / FRAME.w, h / FRAME.h, LARGEST);
   const head = HEAD[three ? 'three' : 'two'];
-  const need = Math.min(three && w < 524 ? BAND.phone : BAND.px, BAND.share * h);
+  const need = Math.min(phone && w < 524 ? 28 + 14 * phone.lines : BAND.px, BAND.share * h);
   const names = h < NAMES_UNDER.h || most < NAMES_UNDER.scale;
   const last = (deep ? DEEP : LAST)[names ? 'names' : 'full'];
   const x = (scale: number) => (w - FRAME.w * scale) / 2 - FRAME.x * scale;
@@ -123,7 +124,7 @@ function beside(w: number, h: number, bare: boolean, { deep, three }: Kind): Map
  * window's too: they are the same in every step, in the middle of what the step has. `bare` is the Overview, whose map has nothing beside it.
  */
 export function fitOf(w: number, h: number, least = h, bare = false, kind = PLAIN): Fit {
-  const { deep, three } = kind;
+  const { deep, three, phone } = kind;
   const side = beside(w, least, false, kind).scale > over(w, least, kind).scale;
   const set = three && !bare ? Math.min(least, h) : h;
   const map = side ? beside(w, set, bare, kind) : over(w, set, kind);
@@ -139,7 +140,7 @@ export function fitOf(w: number, h: number, least = h, bare = false, kind = PLAI
   const width = Math.min(w - 24, 720);
   const height = Math.min(set - map.foot - 12, 92);
   const room = width < 340 ? 'narrow' : width < 500 ? 'phone' : 'wide';
-  const has = room === 'narrow' ? (three ? 162 : 148) : room === 'phone' ? Math.max(three ? 198 : 177, 0.44 * width) : Math.min(0.46 * width, 308);
+  const has = room === 'narrow' ? (phone?.narrow ?? 148) : room === 'phone' ? Math.max(phone?.has ?? 177, 0.44 * width) : Math.min(0.46 * width, 308);
   return { ...box, band: { left: (w - width) / 2, top: map.foot + down + 6, width, height }, has, room, close: height < 80 };
 }
 
@@ -337,8 +338,9 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
   // From the laptop's near corner on the map, straight to what the browser has: down, or across to the column beside it.
   const lead = { x: fit.x - 58.5 * fit.scale, y: fit.y + 131 * fit.scale };
 
-  const both = fit.has >= 240;
   const { three } = kindOf(unit);
+  const long = !three ? undefined : way.length > LONG.way ? 'way' : (plain ?? '').length > LONG.say ? '' : undefined;
+  const both = fit.has >= 240;
 
   return (
     <div className="beats" data-three={three ? '' : undefined} style={{ '--beat': 1 / speed } as CSSProperties}>
@@ -348,7 +350,7 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
           <circle cx={lead.x} cy={lead.y} r={2} />
         </svg>
       ) : null}
-      <div className="beats__band" style={{ left: band.left, top: band.top, width: band.width, height: band.height }}>
+      <div className="beats__band" style={{ left: band.left, top: band.top, width: band.width, height: band.height, '--lines': Math.floor(band.height / 14) - (long === 'way' ? 2 : 1) } as CSSProperties}>
         <div className="beats__has" role="img" style={{ width: fit.has, height: fit.hasHeight }} aria-label={`${window.name}, at ${window.address}: ${describe(look)}.`} data-new={fresh ? '' : undefined}>
           <p className="beats__bar">
             {both || window.alone === 'name' ? <b>{window.name}</b> : null}
@@ -393,7 +395,7 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
             </dl>
           )}
         </div>
-        <div className="beats__line" aria-hidden="true" data-long={!three ? undefined : way.length > LONG.way ? 'way' : (plain ?? '').length > LONG.say ? '' : undefined}>
+        <div className="beats__line" aria-hidden="true" data-long={long}>
           {now === null ? (
             <p className="beats__say">{step.idle}</p>
           ) : (
