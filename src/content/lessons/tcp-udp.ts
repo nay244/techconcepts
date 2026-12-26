@@ -419,7 +419,7 @@ export default defineLesson({
           title: 'TCP: Retransmission',
           sub: 'The server sends the lost piece again',
           narrative:
-            'The ACK told the server that piece 2 never arrived, so it sends piece 2 again: a **retransmission**. This time it arrives. The gap is filled, and the laptop hands all three pieces to the browser, in order, and its ACK now covers all three. The cost was the wait: piece 3 sat at the laptop until piece 2 came back.',
+            'The ACK told the server that piece 2 never arrived, so it sends piece 2 again: a **retransmission**. This time it arrives. The gap is filled, so the laptop hands pieces 2 and 3 to the browser, in order, and its ACK now covers all three. The cost was the wait: piece 3 sat at the laptop until piece 2 came back.',
           deep: [
             {
               text: 'If no ACK came back at all, the server’s timer would run out and it would send the piece again anyway. And if the other end never answered, TCP would give up after a while and tell the app the connection failed.',
