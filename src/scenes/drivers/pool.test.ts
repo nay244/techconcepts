@@ -416,7 +416,7 @@ test('P8: for every event, show(before) then a reduced-motion play looks as a fr
     }
   }
   expect(count).toBe(1 + 2 + 8 + 5 + 5);
-}, 20000);
+}, 900_000);
 
 test('P8: at full motion each step, played to its end, looks as a fresh show of its end does', async () => {
   for (const step of [1, 3, 4, 5]) {

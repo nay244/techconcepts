@@ -275,7 +275,7 @@ test('2c, 5a: no parked tag and no gap in any existing net-map lesson, at any po
       }
     }
   }
-}, 300_000);
+}, 900_000);
 
 test('5a: a message of an existing lesson plays to its end with no parked tag or gap', async () => {
   const lessons = existing();

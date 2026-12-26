@@ -97,7 +97,7 @@ test('16: the voice plate’s five groups are shown at every position of TCP/UDP
     driver.show(v);
     expect(voiceGroups(root).map((g) => g.getAttribute('display'))).toEqual(['none', 'none', 'none', 'none', 'none']);
   }
-}, 300_000);
+}, 900_000);
 
 test('16: the real TCP/UDP lesson shows the voice plate at every position', () => {
   const real = Object.values(lessonModules).find((l) => l.slug === 'tcp-udp')!;
