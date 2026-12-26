@@ -37,11 +37,11 @@ test('How the Internet Works: six parts, every lesson ready, numbered 01 to 14',
   const parts = trackParts(internetTrack, getEntries('how-the-internet-works'), lessonOf, lessonStamp);
   expect(parts.map((p) => [p.n, p.title, p.ready, p.lessons.length])).toEqual([
     [1, 'Loading a web page', 2, 2],
-    [2, 'Getting the data there', 3, 3],
-    [3, 'Behind the scenes', 3, 3],
+    [2, 'Moving the data', 3, 3],
+    [3, 'Names, addresses and errors', 3, 3],
     [4, 'Email', 3, 3],
     [5, 'Files and remote control', 2, 2],
-    [6, 'The seal', 1, 1],
+    [6, 'Encryption', 1, 1],
   ]);
   const all = parts.flatMap((p) => p.lessons);
   expect(all.map((l) => l.n)).toEqual(Array.from({ length: 14 }, (_, i) => String(i + 1).padStart(2, '0')));

@@ -36,7 +36,7 @@ const HERO_START = 'Start with lesson 1: HTTP';
 /** Where every Start button leads: the first lesson of the first track. */
 const START_PATH = '/how-the-internet-works/what-is-http';
 const INTERNET_TRACK = '/how-the-internet-works';
-const INTERNET_PARTS = ['Loading a web page', 'Getting the data there', 'Behind the scenes', 'Email', 'Files and remote control', 'The seal'];
+const INTERNET_PARTS = ['Loading a web page', 'Moving the data', 'Names, addresses and errors', 'Email', 'Files and remote control', 'Encryption'];
 /** Home's track cards: one link each, to the track's panel on Tracks. */
 /** Home's tracks to begin with, in order along the cable. */
 const trackCards = (page: Page) => page.locator('main .cable > li.leg');
