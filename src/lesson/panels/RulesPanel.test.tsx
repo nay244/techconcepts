@@ -98,7 +98,7 @@ test('the connections it remembers: none, then one chip per visit it let in, the
   const { container, rerender } = render(panelAt(1, { played: 0 }));
   const remembered = () => container.querySelector<HTMLElement>('.rpanel__conns')!;
   expect(within(remembered()).getByText('Connections it remembers')).toBeInTheDocument();
-  expect(within(remembered()).getByText('None yet. Each allowed visit is remembered here.')).toBeInTheDocument();
+  expect(within(remembered()).getByText('None yet. Each allowed connection is remembered here.')).toBeInTheDocument();
 
   rerender(panelAt(1));
   const chips = () => [...remembered().querySelectorAll<HTMLElement>('.rpanel__chip')];
@@ -134,7 +134,7 @@ test('after the change the rows come in once in their new order, and no connecti
   expect(ruleRows(container).map((tr) => tr.querySelector('td:nth-child(2)')!.textContent)).toEqual(['DENY', 'ALLOW', 'ALLOW']);
   expect(container.querySelector('tbody')).toHaveAttribute('data-moved');
   expect(container.querySelector('.rpanel__chip')).toBeNull();
-  expect(screen.getByText('None yet. Each allowed visit is remembered here.')).toBeInTheDocument();
+  expect(screen.getByText('None yet. Each allowed connection is remembered here.')).toBeInTheDocument();
   // Moved is how the panel came in: the rows came in once, and a later render does not bring them in again.
   const firstRow = ruleRows(container)[0];
   rerender(panelAt(6, { played: 3, moved: false }));

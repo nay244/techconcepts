@@ -19,7 +19,7 @@ test('VPN validates on the net-map figure, with 5 steps and 2 questions', () => 
   expect(checkStructure(vpn)).toEqual([]);
   expect(vpn.figure).toBe('net-map');
   expect(unit.osi).toBe('spans');
-  expect(unit.steps.map((s) => s.title)).toEqual(['Plain HTTP on Café Wi-Fi', 'IKE: Setting Up the Tunnel', 'ESP: Wrapped and Sealed', 'Out of the Tunnel', 'HTTPS Still Matters']);
+  expect(unit.steps.map((s) => s.title)).toEqual(['Plain HTTP on Café Wi-Fi', 'IKE: Setting Up the Tunnel', 'ESP: Wrapped and Encrypted', 'Out of the Tunnel', 'HTTPS Still Matters']);
   expect(unit.practice.map((q) => q.options.length)).toEqual([3, 3]);
 });
 
@@ -27,7 +27,7 @@ test('the events are the built fixture’s, each step’s in order, with backing
   // One plain line is the author's: the fixture's placeholder names the café's router, which no Learn part states.
   const fixture = structuredClone(vpnSteps.map((s) => s.events));
   const nat = fixture[1]!.find((e) => e.id === 's2-init-back') as MessageEvent;
-  nat.plain = 'The server agrees, and both find a NAT in the way.';
+  nat.plain = 'Agrees. Both find a NAT in the way.';
   expect(unit.steps.map((s) => s.events.map(bare))).toEqual(fixture);
   expect(messages.length).toBe(14);
   expect(tables.length).toBe(6);
@@ -35,7 +35,7 @@ test('the events are the built fixture’s, each step’s in order, with backing
 
 test('the scene is the fixture’s: the café, the VPN server, example.net and the who-reads table', () => {
   const scene = unit.scene;
-  expect(scene.title).toBe('Sealed from your laptop to the VPN server');
+  expect(scene.title).toBe('Encrypted from your laptop to the VPN server');
   expect(scene.views).toEqual(['network']);
   expect(scene.layers).toEqual(['vpn:vpn', 'vpn:web']);
   expect(scene.labels).toEqual({ laptop: 'On the café’s Wi-Fi', url: 'example.net' });

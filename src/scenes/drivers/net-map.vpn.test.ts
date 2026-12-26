@@ -151,9 +151,9 @@ test('14: each status lands on its event and holds across the step boundary unti
     if (before(s, n, [2, 1])) return 'Readable on the café’s Wi-Fi';
     if (before(s, n, [2, 4])) return 'Setting up the tunnel';
     if (before(s, n, [3, 1])) return 'Tunnel ready';
-    if (before(s, n, [4, 2])) return 'Sealed in the tunnel';
-    if (before(s, n, [5, 1])) return 'Plain again past the VPN server';
-    return 'Sealed all the way to the site';
+    if (before(s, n, [4, 2])) return 'Encrypted in the tunnel';
+    if (before(s, n, [5, 1])) return 'Not encrypted past the server';
+    return 'Encrypted all the way';
   };
   for (const [s, n] of STATES) {
     driver.show(viewAt(s, n));
