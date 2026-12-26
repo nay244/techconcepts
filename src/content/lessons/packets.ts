@@ -48,6 +48,7 @@ const NIST41 = 'https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublicati
 const NIST_IP_LAYER = cite('nist-sp800-41r1', '2', { url: `${NIST41}#page=11` });
 const NIST_ADDRESSES = cite('nist-sp800-41r1', '2.1.1', { url: `${NIST41}#page=12` });
 const NIST_FOOTNOTE_6 = cite('nist-sp800-77r1', '2.1, footnote 6', { url: 'https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-77r1.pdf#page=20' });
+const NIST_MTU = cite('nist-sp800-77r1', '9.1.2', { url: 'https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-77r1.pdf#page=114' });
 
 /** Vendor pages: the section ids are on the pages. None is the defining standard. */
 const AZ = 'https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-tcpip-performance-tuning';
@@ -455,7 +456,7 @@ export default defineLesson({
           {
             id: 'why-1',
             text: 'A link carries packets only up to its MTU, 1,500 bytes on Ethernet and on most networks, so anything bigger goes in pieces. TCP sizes its pieces to fit.',
-            cite: [rfc('rfc-8900', '2.1'), RFC894_MAX, AZURE_MTU, tcp('3.7'), rfc('rfc-1191', '1')],
+            cite: [rfc('rfc-8900', '2.1'), RFC894_MAX, AZURE_MTU, NIST_MTU, tcp('3.7'), rfc('rfc-1191', '1')],
           },
           {
             id: 'why-2',
@@ -475,7 +476,7 @@ export default defineLesson({
             id: 'fact-mtu',
             label: 'Largest packet (MTU)',
             value: '1,500 bytes on Ethernet and on most networks',
-            cite: [RFC894_MAX, AZURE_MTU, RFC1122_PATH_MTU],
+            cite: [RFC894_MAX, AZURE_MTU, NIST_MTU, RFC1122_PATH_MTU],
           },
           {
             id: 'fact-piece-size',
