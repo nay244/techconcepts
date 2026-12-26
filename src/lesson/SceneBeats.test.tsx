@@ -184,7 +184,7 @@ test('a lost message says so only once it is lost, and the laptop’s window doe
 });
 
 test('of SMTP’s two servers, the one a step does not touch steps back', () => {
-  expect([1, 4, 5].map((p) => backOf(smtp.units[0]!, deriveState(smtp, p, 0)))).toEqual(['resolver in', 'in', 'resolver']);
+  expect([1, 4, 5].map((p) => backOf(smtp.units[0]!, deriveState(smtp, p, 0)))).toEqual(['resolver in', 'in laptop', 'resolver laptop']);
 });
 
 test('with three rows the map’s size and the window’s are the same however much of the pane a step’s table leaves, with 8px over the first name', () => {

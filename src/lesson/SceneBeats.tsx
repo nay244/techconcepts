@@ -237,18 +237,18 @@ export function useFit(box: RefObject<HTMLElement | null>, on: boolean, unit: Un
   return fitOf(size.w, size.h < h - 2 ? size.h : h, lowest(Math.max(...most)), step === null, windowOf(unit) === undefined ? PLAIN : kindOf(unit));
 }
 
-/** The places the step's messages do not touch, which step back: `resolver`, and `site` for the unit's servers, or the one's own name. */
+/** The places the step's messages do not touch, which step back: `resolver`, `laptop`, and `site` for the unit's servers, or the one's own name. */
 export function backOf(unit: Unit, derived: DerivedState): string {
   if (derived.slot.kind !== 'step') return '';
   const touched = new Set(derived.events.flatMap((e) => (e.type === 'message' ? [e.from, e.to] : [])));
   const servers = unit.scene.parties.map((p) => p.place).filter((p) => p !== 'laptop' && p !== 'resolver');
   // Of several servers (SMTP's two), each steps back on its own.
   const still = servers.filter((p) => !touched.has(p));
-  return [...(touched.has('resolver') ? [] : ['resolver']), ...(still.length === servers.length ? ['site'] : still)].join(' ');
+  return [...(touched.has('resolver') ? [] : ['resolver']), ...(still.length === servers.length ? ['site'] : still), ...(touched.has('laptop') || touched.size === 0 ? [] : ['laptop'])].join(' ');
 }
 
-/** A sentence longer than this, or half of it for who sent it to whom, is set closer in a phone's width. */
-const LONG = 60;
+/** A sentence longer than this, or who sent it to whom, is set closer in a phone's width, where the window has three rows. */
+const LONG = { say: 60, way: 24 };
 
 /** The page the server sends, as the browser gets it: it names the two files the last step fetches. */
 const LINK = ['<link rel=stylesheet', ' href=/style.css>'];
@@ -338,9 +338,10 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
   const lead = { x: fit.x - 58.5 * fit.scale, y: fit.y + 131 * fit.scale };
 
   const both = fit.has >= 240;
+  const { three } = kindOf(unit);
 
   return (
-    <div className="beats" data-three={Object.keys(window.rows).length > 2 ? '' : undefined} style={{ '--beat': 1 / speed } as CSSProperties}>
+    <div className="beats" data-three={three ? '' : undefined} style={{ '--beat': 1 / speed } as CSSProperties}>
       {look.here ? (
         <svg className="beats__lead" aria-hidden="true" focusable="false">
           <path d={`M${lead.x} ${lead.y}${fit.side ? `H${band.left + band.width}` : `V${band.top}`}`} />
@@ -392,7 +393,7 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
             </dl>
           )}
         </div>
-        <div className="beats__line" aria-hidden="true" data-long={(plain ?? '').length > LONG || way.length > LONG / 2 ? '' : undefined}>
+        <div className="beats__line" aria-hidden="true" data-long={!three ? undefined : way.length > LONG.way ? 'way' : (plain ?? '').length > LONG.say ? '' : undefined}>
           {now === null ? (
             <p className="beats__say">{step.idle}</p>
           ) : (

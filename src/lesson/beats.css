@@ -26,6 +26,14 @@
 /* And on the smallest the internet has the name on its plate alone. */
 .stage__figure[data-low] .nm-call:not(:has(#nm-lapAddr), [data-base] *, [data-layer] *) { display: none; }
 
+/* SMTP's five names do not fit the narrowest phone's map: there it names the places its step touches. */
+.stage__figure[data-low][data-room='narrow']:is([data-back~='in'], [data-back~='out'], [data-back~='laptop'])[data-back~='resolver'] [data-base='resolver'] .nm-call,
+.stage__figure[data-low][data-room='narrow'][data-back~='in'] [data-layer='smtp:in'] .nm-call,
+.stage__figure[data-low][data-room='narrow'][data-back~='laptop'] .nm-call:has(#nm-lapAddr) { display: none; }
+/* And its servers' names begin over them, for the room is to the right. */
+.stage__figure[data-low][data-room='narrow'] [data-layer='smtp:out'] .nm-name { text-anchor: start; transform: translate(0px, 70px); }
+.stage__figure[data-low][data-room='narrow'] [data-layer='smtp:in'] .nm-name { text-anchor: start; transform: translate(150px, 20px); }
+
 /* What is not part of this step steps back: its drawing fades, and its words stay readable. */
 .stage__figure[data-beats] :is([data-base='resolver'], [data-layer]):not(:has(.nm-call)) { transition: opacity 300ms ease; }
 .stage__figure[data-back~='resolver'] [data-base='resolver']:not(:has(.nm-call)),
@@ -214,7 +222,12 @@
 /* Three rows in a phone's width: closer to their names and a size smaller, and in the narrowest the values are in the page's own type, so each fits whole. */
 .stage__figure:is([data-room='phone'], [data-room='narrow']) .beats[data-three] .beats__facts { column-gap: 6px; :is(dt, dd) { font-size: 12px; } }
 .stage__figure[data-room='narrow'] .beats[data-three] .beats__facts dd { font-family: var(--sans); }
-.stage__figure[data-room='narrow'] .beats[data-three] .beats__say { -webkit-line-clamp: 4; }
+.stage__figure[data-room='narrow'] .beats[data-three] {
+  .beats__facts { padding-top: 1px; :is(dt, dd) { line-height: 14px; } }
+  .beats__say { -webkit-line-clamp: 4; }
+  [data-long='way'] .beats__way { flex: 1; white-space: normal; }
+  [data-long='way'] .beats__say { -webkit-line-clamp: 3; }
+}
 /* There a piece's look says what its word would: the sentence beside it has the word. */
 .stage__figure:not([data-side]):is([data-room='phone'], [data-room='narrow']) .beats__chips i { display: none; }
 /* A long sentence in a phone's width: the mark alone says request or reply, and the count follows the sentence. */
