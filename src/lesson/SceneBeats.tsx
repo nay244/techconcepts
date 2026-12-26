@@ -2,7 +2,7 @@ import { Fragment, useLayoutEffect, useMemo, useState, type CSSProperties, type 
 import type { MessageEvent, SceneEvent, Step, Unit } from '../content/schema';
 import { applyTableEvent, initialTables, tablesOf } from '../engine/tables';
 import type { DerivedState } from '../engine/timeline';
-import { keysOf, lookOf, SHORT_LABELS, windowOf, type Look, type Row } from './beats-windows';
+import { keysOf, lookOf, windowOf, type Look, type Row } from './beats-windows';
 import { Glyph } from './LogPanel';
 import './beats.css';
 
@@ -52,6 +52,8 @@ const FIRST = -30;
 const LAST = { full: 250, names: 232 };
 /** The same where a second server stands in front of the internet (SMTP's, `smtp:in`): its plate, and its name under that. */
 const DEEP = { full: 300, names: 300 };
+/** Over the first callout's baseline: its letters and 2px, as HTTP has it, or 8px of clear space. */
+const HEAD = { two: 11, three: 17 };
 /** The figure stops growing here (console.css, `.stage__figure > svg`). */
 const LARGEST = 440 / FRAME.h;
 /** In a lower pane, or on a smaller map, the callouts' second lines cannot reach 12px without running into it. */
@@ -85,6 +87,7 @@ type Map = Pick<Fit, 'scale' | 'x' | 'y' | 'names' | 'low'> & { foot: number };
 /** The map with its additions under it: where it always stood if they fit there; in a lower pane it gives up its empty edges first, then a little size. */
 function over(w: number, h: number, { deep, three }: Kind): Map {
   const most = Math.min(w / FRAME.w, h / FRAME.h, LARGEST);
+  const head = HEAD[three ? 'three' : 'two'];
   const need = Math.min(three && w < 524 ? BAND.phone : BAND.px, BAND.share * h);
   const names = h < NAMES_UNDER.h || most < NAMES_UNDER.scale;
   const last = (deep ? DEEP : LAST)[names ? 'names' : 'full'];
@@ -92,47 +95,52 @@ function over(w: number, h: number, { deep, three }: Kind): Map {
   const top = (h - FRAME.h * most) / 2;
   const foot = top + (last - FRAME.y) * most + 4;
   if (h - foot >= need) return { scale: most, x: x(most), y: top - FRAME.y * most, names, low: false, foot };
-  // The callouts' first line needs 11px over its baseline, and the last one 4px under it.
-  let scale = Math.min(most, (h - need - 15) / (last - FIRST));
+  // The callouts' first line needs its own room over its baseline, and the last one 4px under it.
+  let scale = Math.min(most, (h - need - head - 4) / (last - FIRST));
   const low = names && (deep || scale < LANE_FITS[three ? 'three' : 'two']);
   // No name under it: the moving words (21px) are the last thing, or the plates where even that is too much.
-  if (low && !deep) scale = Math.min(most, Math.max((h - need - 34) / (LANE - FIRST), (h - need - 15) / (PLATES.bottom - FIRST)));
-  return { scale, x: x(scale), y: 11 - FIRST * scale, names, low, foot: low && !deep ? h - need : 15 + (last - FIRST) * scale };
+  if (low && !deep) scale = Math.min(most, Math.max((h - need - head - 23) / (LANE - FIRST), (h - need - head - 4) / (PLATES.bottom - FIRST)));
+  return { scale, x: x(scale), y: head - FIRST * scale, names, low, foot: low && !deep ? h - need : head + 4 + (last - FIRST) * scale };
 }
 
 /** The map with its additions in a column on its left, by the laptop: as tall as the pane, or as wide as the column leaves it. */
 function beside(w: number, h: number, bare: boolean, { deep, three }: Kind): Map & { column: number; left: number } {
   const wide = PLATES.to - PLATES.from;
+  const head = HEAD[three ? 'three' : 'two'];
   const last = (deep ? DEEP : LAST).names;
-  const tall = Math.min((h - 15) / (last - FIRST), LARGEST);
+  const tall = Math.min((h - head - 4) / (last - FIRST), LARGEST);
   const room = w - 2 * SIDE.edge - (bare ? 0 : SIDE.gap);
   const column = bare ? 0 : Math.min(Math.max(room - wide * tall, three ? THREE.least : SIDE.least), SIDE.most);
   const scale = Math.min(tall, (room - column) / wide);
   const left = SIDE.edge + (room - column - wide * scale) / 2;
-  const top = (h - 15 - (last - FIRST) * scale) / 2;
-  return { scale, x: left + column + (bare ? 0 : SIDE.gap) - PLATES.from * scale, y: top + 11 - FIRST * scale, names: true, low: deep, foot: h, column, left };
+  const top = (h - head - 4 - (last - FIRST) * scale) / 2;
+  return { scale, x: left + column + (bare ? 0 : SIDE.gap) - PLATES.from * scale, y: top + head - FIRST * scale, names: true, low: deep, foot: h, column, left };
 }
 
 /**
  * Where everything stands in a pane `w` by `h`. `least` is the lowest the pane gets in the whole lesson: it alone picks between
- * under and beside, so the additions never change sides. `bare` is the Overview, whose map has nothing beside it.
+ * under and beside, so the additions never change sides, and with a window of three rows it sets the map's size and the
+ * window's too: they are the same in every step, in the middle of what the step has. `bare` is the Overview, whose map has nothing beside it.
  */
 export function fitOf(w: number, h: number, least = h, bare = false, kind = PLAIN): Fit {
   const { deep, three } = kind;
   const side = beside(w, least, false, kind).scale > over(w, least, kind).scale;
-  const map = side ? beside(w, h, bare, kind) : over(w, h, kind);
-  const { scale, x, y, names, low } = map;
+  const set = three && !bare ? Math.min(least, h) : h;
+  const map = side ? beside(w, set, bare, kind) : over(w, set, kind);
+  const down = (h - set) / 2;
+  const { scale, x, names, low } = map;
+  const y = map.y + down;
   const box = { scale, x, y, top: y + FRAME.y * scale, height: FRAME.h * scale, shift: x + (FRAME.x + FRAME.w / 2) * scale - w / 2, side, names, low, deep };
   if ('column' in map) {
     const { column, left } = map as ReturnType<typeof beside>;
-    const height = Math.min(h - 12, three ? THREE.column : 176);
+    const height = Math.min(set - 12, three ? THREE.column : 176);
     return { ...box, band: { left, top: (h - height) / 2, width: column, height }, has: column, hasHeight: three ? THREE.has : Math.min(height - 75, 88), room: 'phone', close: true };
   }
   const width = Math.min(w - 24, 720);
-  const height = Math.min(h - map.foot - 12, 92);
+  const height = Math.min(set - map.foot - 12, 92);
   const room = width < 340 ? 'narrow' : width < 500 ? 'phone' : 'wide';
-  const has = room === 'narrow' ? 148 : room === 'phone' ? Math.max(three ? 186 : 177, 0.44 * width) : Math.min(0.46 * width, 308);
-  return { ...box, band: { left: (w - width) / 2, top: map.foot + 6, width, height }, has, room, close: height < 80 };
+  const has = room === 'narrow' ? (three ? 162 : 148) : room === 'phone' ? Math.max(three ? 198 : 177, 0.44 * width) : Math.min(0.46 * width, 308);
+  return { ...box, band: { left: (w - width) / 2, top: map.foot + down + 6, width, height }, has, room, close: height < 80 };
 }
 
 /** Where the laptop ends on the map, and how far under a message's own place its words clear it and the resolver, in the figure's units. */
@@ -332,7 +340,7 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
   const both = fit.has >= 240;
 
   return (
-    <div className="beats" style={{ '--beat': 1 / speed } as CSSProperties}>
+    <div className="beats" data-three={Object.keys(window.rows).length > 2 ? '' : undefined} style={{ '--beat': 1 / speed } as CSSProperties}>
       {look.here ? (
         <svg className="beats__lead" aria-hidden="true" focusable="false">
           <path d={`M${lead.x} ${lead.y}${fit.side ? `H${band.left + band.width}` : `V${band.top}`}`} />
@@ -377,7 +385,7 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
             <dl className="beats__facts" data-rows={look.rows.length}>
               {look.rows.map((r) => (
                 <Fragment key={r.label}>
-                  <dt>{fit.room === 'narrow' || (!both && r.label !== 'IP address') ? (SHORT_LABELS[r.label] ?? r.label) : r.label}</dt>
+                  <dt>{fit.room === 'narrow' && r.label === 'IP address' ? 'IP' : r.label}</dt>
                   <Has row={r} asked={asked} short={!both} fresh={fresh && !before.rows.some((b) => said(b) === said(r))} />
                 </Fragment>
               ))}

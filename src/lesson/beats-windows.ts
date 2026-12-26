@@ -50,15 +50,13 @@ interface Window {
   asks?: Record<string, string>;
 }
 
-const not = (text: string): Words => ({ tone: 'not', text });
+const not = (text: string, short?: string): Words => ({ tone: 'not', text, ...(short === undefined ? {} : { short }) });
 const way = (text: string, short?: string): Words => ({ tone: 'way', text, ...(short === undefined ? {} : { short }) });
 const is = (text: string, short?: string): Words => ({ tone: 'is', text, ...(short === undefined ? {} : { short }) });
 const row = (label: string, value: Row['value'] | null, more: Record<string, Row['value'] | null> = {}): Change => ({ rows: { [label]: value, ...more } });
 
 const OPENING = { syn: row('Connection', way('asked for')), synAck: row('Connection', way('accepted')), plain: way('open, not encrypted', 'not encrypted'), tls: way('setting up encryption', 'encrypting') };
-/** What a row is called where there is no room for its name. */
-export const SHORT_LABELS: Record<string, string> = { 'IP address': 'IP', 'Someone watching sees': 'Watcher', 'Next server': 'Next', 'On your screen': 'Screen' };
-const WATCHER = 'Someone watching sees';
+const WATCHER = 'Watcher sees';
 
 export const WINDOWS: Record<string, Window> = {
   http: {
@@ -104,12 +102,12 @@ export const WINDOWS: Record<string, Window> = {
     changes: {
       'm1 LOOKUP': row(WATCHER, is('the name')),
       'm2 ANSWER': row('IP address', is('198.51.100.7')),
-      'm3 SYN': row('Connection', way('asked for'), { [WATCHER]: is('both addresses') }),
+      'm3 SYN': row('Connection', way('asked for'), { [WATCHER]: is('both addresses', 'addresses') }),
       'm4 SYN-ACK': OPENING.synAck,
       'm5 ACK': row('Connection', OPENING.plain),
       'm6 CLIENT HELLO': row('Connection', OPENING.tls, { [WATCHER]: is('the name') }),
       'm7 SERVER HELLO': { rows: { 'IP address': null, Certificate: way('received') } },
-      'm8 FINISHED': { rows: { Certificate: is('checked'), Connection: is('encrypted'), [WATCHER]: is('encrypted data') } },
+      'm8 FINISHED': { rows: { Certificate: is('checked'), Connection: is('encrypted'), [WATCHER]: is('encrypted data', 'encrypted') } },
       'm9 ENCRYPTED': { rows: { Certificate: null, Page: way('asked for') } },
       'm10 ENCRYPTED': row('Page', is('received')),
       'm12 ENCRYPTED': { rows: { Page: null, Connection: null }, screen: { page: 'plain' }, lock: true },
@@ -149,7 +147,7 @@ export const WINDOWS: Record<string, Window> = {
       'm12 USERAUTH': row('Login', way('asked, as alex')),
       'm13 PK OK': row('Login', way('key allowed')),
       'm14 SIGNATURE': row('Login', way('signature sent')),
-      'm15 SUCCESS': row('Login', is('alex, with a key')),
+      'm15 SUCCESS': row('Login', is('alex, with a key', 'alex')),
       'm16 CHANNEL OPEN': { rows: { Server: null, Session: way('asked for') } },
       'm17 CONFIRM': row('Session', is('open')),
       'm18 SHELL': row('Session', way('shell asked for')),
@@ -174,25 +172,25 @@ export const WINDOWS: Record<string, Window> = {
       'm10 235': row('Login', is('accepted')),
       'm11 MAIL FROM': { rows: { Connection: null, From: is('alex@example.net') } },
       'm13 RCPT TO': { rows: { Login: null, To: is('sam@example.org') } },
-      'm17 MESSAGE': { rows: { Message: way('sent') }, here: false },
-      'm18 250 QUEUED': row('Message', is('on your mail server', 'your server')),
-      'm19 MX QUERY': { rows: { From: null, 'Next server': way('asked for') } },
-      'm20 MX ANSWER': row('Next server', is('mx.example.org')),
+      'm17 MESSAGE': { rows: { Message: way('on its way') }, here: false },
+      'm18 250 QUEUED': row('Message', is('on your server')),
+      'm19 MX QUERY': { rows: { From: null, 'Next stop': way('being looked up') } },
+      'm20 MX ANSWER': row('Next stop', is('mx.example.org')),
       'm21 SYN': { rows: { To: null, Connection: way('asked for') } },
       'm22 SYN-ACK': OPENING.synAck,
       'm23 ACK': row('Connection', OPENING.plain),
       'm27 STARTTLS': row('Connection', way('encryption asked for', 'TLS asked for')),
       'm29 TLS HELLO': row('Connection', OPENING.tls),
       'm30 TLS HELLO': row('Connection', is('encrypted')),
-      'm33 MESSAGE': row('Message', way('sent')),
-      'm34 250': row('Message', is('on Sam’s mail server', 'Sam’s server')),
+      'm33 MESSAGE': row('Message', way('on its way')),
+      'm34 250': row('Message', is('on Sam’s server')),
     },
   },
   pop3: {
     name: 'Your mail app',
     address: 'mail.example.net',
     alone: 'name',
-    rows: { Connection: not('not open yet'), Login: not('not yet'), 'On the server': not('not checked yet') },
+    rows: { Connection: not('not open yet'), Login: not('not yet'), 'On the server': not('not checked yet', 'not yet') },
     changes: {
       'm1 SYN': OPENING.syn,
       'm2 SYN-ACK': OPENING.synAck,
@@ -216,7 +214,7 @@ export const WINDOWS: Record<string, Window> = {
     name: 'Your mail app',
     address: 'mail.example.net',
     alone: 'name',
-    rows: { Connection: not('not open yet'), Login: not('not yet'), 'On the server': not('not opened yet') },
+    rows: { Connection: not('not open yet'), Login: not('not yet'), 'On the server': not('not opened yet', 'not yet') },
     changes: {
       'm1 SYN': OPENING.syn,
       'm2 SYN-ACK': OPENING.synAck,
@@ -226,14 +224,14 @@ export const WINDOWS: Record<string, Window> = {
       'm7 LOGIN': row('Login', way('password sent')),
       'm8 a1 OK': row('Login', is('accepted')),
       'm10 2 EXISTS': row('On the server', is('2 messages')),
-      'm12 HEADERS': { rows: { Login: null, 'On the server': [{ n: '1' }, { n: '2', word: 'unread' }], 'On your screen': is('the list') } },
-      'm14 MESSAGE': row('On your screen', is('message 2')),
+      'm12 HEADERS': { rows: { Login: null, 'On the server': [{ n: '1' }, { n: '2', word: 'unread' }], 'On screen': is('the list') } },
+      'm14 MESSAGE': row('On screen', is('message 2')),
       'm16 a5 OK': row('On the server', [{ n: '1' }, { n: '2' }]),
       'm18 + IDLING': row('Connection', way('waiting for new mail', 'waiting')),
       'm19 SMTP': row('On the server', [{ n: '1' }, { n: '2' }, { n: '3', word: 'unread' }]),
-      'm20 3 EXISTS': row('On your screen', is('new mail')),
+      'm20 3 EXISTS': row('On screen', is('new mail')),
       'm22 a6 OK': row('Connection', is('encrypted')),
-      'm24 HEADERS': row('On your screen', is('the list')),
+      'm24 HEADERS': row('On screen', is('the list')),
     },
     asks: { 'm13 FETCH 2': 'On the server 2', 'm14 MESSAGE': 'On the server 2', 'm23 FETCH 3': 'On the server 3', 'm24 HEADERS': 'On the server 3' },
   },

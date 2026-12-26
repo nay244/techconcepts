@@ -52,7 +52,7 @@ test('TCP: the connection opens, the pieces arrive with a gap, the gap is filled
 
 test('HTTPS: what someone watching sees stops at encrypted data', () => {
   const sees = (n: number) => after('https', n).at(-1);
-  expect([0, 1, 3, 6, 8, 13].map(sees)).toEqual(['nothing yet', 'the name', 'both addresses', 'the name', 'encrypted data', 'encrypted data'].map((s) => `Someone watching sees: ${s}`));
+  expect([0, 1, 3, 6, 8, 13].map(sees)).toEqual(['nothing yet', 'the name', 'both addresses', 'the name', 'encrypted data', 'encrypted data'].map((s) => `Watcher sees: ${s}`));
   expect(after('https', 13)[0]).toBe('{"page":"plain"}');
 });
 
@@ -66,7 +66,26 @@ test('SSH: a letter shows when the server sends it back, not when it is typed', 
 });
 
 test('mail: SMTP moves the message, POP3 empties the server, IMAP leaves it there', () => {
-  expect([0, 18, 34].map((n) => after('smtp', n)[0])).toEqual(['on your laptop', 'on your mail server', 'on Sam’s mail server'].map((s) => `Message: ${s}`));
+  expect([0, 18, 34].map((n) => after('smtp', n)[0])).toEqual(['on your laptop', 'on your server', 'on Sam’s server'].map((s) => `Message: ${s}`));
   expect(after('pop3', 24)).toEqual(['Connection: closed', 'On this laptop: 1, 2', 'On the server: empty']);
-  expect(after('imap', 24)).toEqual(['Connection: encrypted', 'On your screen: the list', 'On the server: 1, 2, 3 unread']);
+  expect(after('imap', 24)).toEqual(['Connection: encrypted', 'On screen: the list', 'On the server: 1, 2, 3 unread']);
+});
+
+test('the window says "encrypted" as the lesson’s own connection is sealed, never before', () => {
+  for (const [id, w] of Object.entries(WINDOWS)) {
+    const now = keys(id).map((_, i) => lookOf(w, keys(id).slice(0, i + 1)).rows.some((r) => r.label === 'Connection' && !Array.isArray(r.value) && r.value.text === 'encrypted'));
+    messages(id).forEach((m, i) => {
+      if (!now[i] || (i > 0 && now[i - 1])) return;
+      // IMAP's goes back to "encrypted" when it stops waiting: the connection was sealed long before.
+      const sealed = messages(id).slice(0, i + 1).filter((e) => JSON.stringify(e).includes('"seal'));
+      expect(sealed.length, `${id} ${m.id}`).toBeGreaterThan(0);
+      if (sealed.length === 1 && !(id === 'imap' && m.id === 'm22')) expect(sealed[0]!.id, `${id} ${m.id}`).toBe(m.id);
+    });
+  }
+});
+
+test('SMTP: where the message is, in one form every time', () => {
+  const where = [0, 16, 17, 18, 32, 33, 34].map((n) => after('smtp', n)[0]);
+  expect(where).toEqual(['on your laptop', 'on your laptop', 'on its way', 'on your server', 'on your server', 'on its way', 'on Sam’s server'].map((s) => `Message: ${s}`));
+  expect(after('smtp', 19)[1]).toBe('Next stop: being looked up');
 });

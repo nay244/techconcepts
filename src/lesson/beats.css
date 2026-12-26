@@ -211,6 +211,10 @@
   .beats__way { flex: 1 0 100%; order: 2; }
   .beats__say { font-size: 13px; line-height: 15px; }
 }
+/* Three rows in a phone's width: closer to their names and a size smaller, and in the narrowest the values are in the page's own type, so each fits whole. */
+.stage__figure:is([data-room='phone'], [data-room='narrow']) .beats[data-three] .beats__facts { column-gap: 6px; :is(dt, dd) { font-size: 12px; } }
+.stage__figure[data-room='narrow'] .beats[data-three] .beats__facts dd { font-family: var(--sans); }
+.stage__figure[data-room='narrow'] .beats[data-three] .beats__say { -webkit-line-clamp: 4; }
 /* There a piece's look says what its word would: the sentence beside it has the word. */
 .stage__figure:not([data-side]):is([data-room='phone'], [data-room='narrow']) .beats__chips i { display: none; }
 /* A long sentence in a phone's width: the mark alone says request or reply, and the count follows the sentence. */

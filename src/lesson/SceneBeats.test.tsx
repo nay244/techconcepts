@@ -186,3 +186,17 @@ test('a lost message says so only once it is lost, and the laptop’s window doe
 test('of SMTP’s two servers, the one a step does not touch steps back', () => {
   expect([1, 4, 5].map((p) => backOf(smtp.units[0]!, deriveState(smtp, p, 0)))).toEqual(['resolver in', 'in', 'resolver']);
 });
+
+test('with three rows the map’s size and the window’s are the same however much of the pane a step’s table leaves, with 8px over the first name', () => {
+  for (const kind of [THREE_ROWS, SMTP])
+    for (const [w, most, least] of [[650, 252, 171], [769, 498, 416], [602, 216, 151]] as const) {
+      const at = (h: number) => fitOf(w, h, least, false, kind);
+      for (const h of [least, (least + most) / 2, most]) {
+        const { scale, has, y } = at(h);
+        expect([scale, has, hasHeight(at(h))], `${w}×${h}`).toEqual([at(least).scale, at(least).has, hasHeight(at(least))]);
+        expect(y - at(least).y).toBeCloseTo((h - least) / 2);
+        // The letters of a 12px name are 9px high.
+        expect(y - 30 * scale - 9, `${w}×${h}`).toBeGreaterThanOrEqual(7.5);
+      }
+    }
+});
