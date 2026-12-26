@@ -856,6 +856,63 @@ test.describe('the Glossary page', () => {
     expect(await page.locator('#wire path').evaluate((e) => [getComputedStyle(e).animationName, getComputedStyle(e).strokeDashoffset])).toEqual(['none', '0px']);
   });
 
+  test('a letter’s link goes to its letter with a term open, by mouse and by Enter, and Back returns', async ({ page }) => {
+    const errors = collectErrors(page);
+    for (const [size, hash] of [[DESKTOP, ''], [PHONE, '#arp']] as const) {
+      for (const letter of ['c', 't']) {
+        for (const by of ['mouse', 'Enter']) {
+          const at = `${size.width} ${letter} by ${by}`;
+          await visit(page, size, hash);
+          const link = page.locator(`nav.az a[href="#letter-${letter}"]`);
+          if (by === 'mouse') await link.click();
+          else {
+            await link.focus();
+            await page.keyboard.press('Enter');
+          }
+          await settledFrame(page);
+          await settledFrame(page);
+          await expect(page).toHaveURL(new RegExp(`#letter-${letter}$`));
+          await expect
+            .poll(
+              () =>
+                page.locator(`#letter-${letter}-h`).evaluate((h) => {
+                  const r = h.getBoundingClientRect();
+                  const field = document.querySelector('.find__bar')!.getBoundingClientRect().bottom;
+                  return r.top >= Math.max(0, field) - 1 && r.bottom <= innerHeight ? 'in view' : `${Math.round(r.top)} under ${Math.round(field)}, window ${innerHeight}`;
+                }),
+              { message: at },
+            )
+            .toBe('in view');
+          expect(await state(page), at).toMatchObject({ open: 1, name: 'ARP' });
+          await go(page, 'goBack');
+          await expect(page, at).toHaveURL(new RegExp(`/glossary${hash}$`));
+          expect(await state(page), at).toMatchObject({ open: 1, name: 'ARP' });
+        }
+      }
+    }
+    expect(errors).toEqual([]);
+  });
+
+  test('G39 and G41: a definition scrolled past its name takes the wire with it, not across the header', async ({ page }) => {
+    await visit(page, { width: 1000, height: 700 });
+    await page.locator('#ack a').click();
+    const def = page.locator('.pane .def');
+    await def.evaluate((e) => e.querySelectorAll('details').forEach((d) => (d.open = true)));
+    await def.evaluate((e) => e.scrollTo({ top: e.scrollHeight, behavior: 'instant' }));
+    await settledFrame(page);
+    expect(await def.evaluate((e) => e.querySelector('.def__name')!.getBoundingClientRect().bottom < e.getBoundingClientRect().top)).toBe(true);
+    // Hidden, or else its far end stays inside the definition's box.
+    const above = await page.evaluate(() => {
+      const wire = document.querySelector<SVGElement>('#wire')!;
+      if (getComputedStyle(wire).display === 'none') return 0;
+      const top = document.querySelector('.pane .def')!.getBoundingClientRect().top;
+      return Math.max(0, Math.round(top - wire.querySelector('path')!.getBoundingClientRect().top));
+    });
+    expect(above).toBe(0);
+    await def.evaluate((e) => e.scrollTo({ top: 0, behavior: 'instant' }));
+    await expect(page.locator('#wire')).toBeVisible();
+  });
+
   for (const scheme of ['light', 'dark'] as const) {
     test(`G42: in ${scheme}, a definition over its pool and the underlined word keep their contrast`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });

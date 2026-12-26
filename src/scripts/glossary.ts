@@ -181,6 +181,8 @@ function draw(fresh = false): void {
   const y2 = n.top + parseFloat(getComputedStyle(name).fontSize) * 0.5;
   // Gone while its word is off screen, or under the field.
   if (y1 < form.getBoundingClientRect().bottom - 8 || y1 > innerHeight + 40) return;
+  // Gone, too, while the definition has scrolled its name out of its own box: the wire would run up past it.
+  if (y2 < on.def.getBoundingClientRect().top) return;
   wire.style.display = '';
   const gutter = left.right + 6;
   const bend = (x2 - gutter) * 0.62;
@@ -435,10 +437,11 @@ addEventListener('popstate', () => {
   const held = document.activeElement;
   const was = on;
   arrive();
-  // After the browser's own restored scroll.
+  // After the browser's own restored scroll. A letter's link fires this too: there, place and focus are the
+  // browser's, as for any link inside a page.
   requestAnimationFrame(() => {
     showTerm();
-    refocus(held, was);
+    if (!location.hash || termAt(fragment())) refocus(held, was);
   });
 });
 WIDE.addEventListener('change', () => {
