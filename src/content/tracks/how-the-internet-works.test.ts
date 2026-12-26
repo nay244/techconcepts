@@ -1002,9 +1002,15 @@ test('ICMP: each probe that stops on a router lights that router as it lands, an
         const before = viewAt(p, n);
         driver.show(before);
         expect(lit(), at).toEqual([]);
-        // Under reduced motion the tag lands at once, then rests there as long as the mockup rests.
-        const played = driver.play(event, before, { speed: 1, reducedMotion: true, signal: new AbortController().signal });
+        // Under reduced motion the tag does not travel: it stands at the laptop, and then at the router.
+        const seats: unknown[] = [];
+        const played = driver.play(event, before, { speed: 1, reducedMotion: true, signal: new AbortController().signal, onSeat: (x, y) => seats.push([x, y]) });
         await vi.advanceTimersByTimeAsync(0);
+        expect([seats.length, lit()], at).toEqual([1, []]);
+        for (let ms = 0; ms < 10_000 && seats.length < 2; ms += 20) {
+          expect(lit(), at).toEqual([]);
+          await vi.advanceTimersByTimeAsync(20);
+        }
         expect(lit(), at).toEqual([event.to]);
         await vi.runAllTimersAsync();
         await played;
@@ -1028,19 +1034,25 @@ test('ICMP in motion: a probe’s router lights when the probe lands there, not 
     const probe = stepEvents(internet, p)[n] as MessageEvent;
     expect(`${probe.tag} > ${probe.to}`).toBe('TTL 3 > b');
     const lit = () => root.querySelector(`#nm-busy-${probe.to}`)!.classList.contains('on');
-    const total = netMapDriver.duration(probe, data);
+    const total = netMapDriver.duration(probe, data, stepEvents(internet, p));
     const before = viewAt(p, n);
     driver.show(before);
-    const played = driver.play(probe, before, { speed: 1, reducedMotion: false, signal: new AbortController().signal });
-    expect(lit()).toBe(false);
-    // Halfway through its time the probe is still on the cables: its rest at the far end is under half of it.
-    await vi.advanceTimersByTimeAsync(total / 2);
-    expect(lit()).toBe(false);
-    // By the end of its time it has landed, and its router is lit for the rest.
-    await vi.advanceTimersByTimeAsync(total / 2 - 1);
+    const seats: [number, number][] = [];
+    const played = driver.play(probe, before, { speed: 1, reducedMotion: false, signal: new AbortController().signal, onSeat: (x, y) => seats.push([x, y]) });
+    const dark: number[] = [];
+    // Frame by frame, to where its light comes on.
+    for (let ms = 0; ms < total && !lit(); ms += 16) {
+      dark.push(seats.length);
+      await vi.advanceTimersByTimeAsync(16);
+    }
     expect(lit()).toBe(true);
-    // Then the rest is over, a frame or so later, and the map lets go.
-    await vi.advanceTimersByTimeAsync(20);
+    // It was seen on many places of its way in the dark, and lights where it stays.
+    expect(dark.at(-1)).toBeGreaterThan(20);
+    const at = seats.at(-1);
+    await vi.advanceTimersByTimeAsync(100);
+    expect([lit(), seats.at(-1)]).toEqual([true, at]);
+    // Then its time is over, a frame or so later, and the map has let go.
+    await vi.advanceTimersByTimeAsync(total);
     await played;
     expect(lit()).toBe(false);
   } finally {

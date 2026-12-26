@@ -3,7 +3,7 @@ import { NET_MAP_BASE_PLACES, NET_MAP_LAYERS } from '../art/scenes/net-map-layer
 import type { MessageEvent, SceneEvent, Step, Unit } from '../content/schema';
 import { applyTableEvent, initialTables, tablesOf } from '../engine/tables';
 import type { DerivedState } from '../engine/timeline';
-import { keysOf, lookOf, windowOf, type Look, type Row } from './beats-windows';
+import { keysOf, lookOf, SHORT_NAMES, windowOf, type Look, type Row } from './beats-windows';
 import { Glyph } from './LogPanel';
 import './beats.css';
 
@@ -557,7 +557,7 @@ const Padlock = () => (
 );
 
 /** A row's name, as it is shown: the narrowest phone's is shorter. */
-const labelOf = ({ label }: Row, { room }: Fit): string => (room === 'narrow' && label === 'IP address' ? 'IP' : label);
+const labelOf = ({ label }: Row, { room }: Fit): string => (room === 'narrow' ? (SHORT_NAMES[label] ?? label) : label);
 /** A row's words as they fit the window (beats.css): whole, or their short form; and what follows them, where there is room. */
 export function wordsOf(row: Row, rows: readonly Row[], fit: Fit): { text: string; then: string } | null {
   const { value } = row;

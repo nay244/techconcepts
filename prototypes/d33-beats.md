@@ -117,7 +117,10 @@ D32's rules, unchanged. Seconds a step, now (before):
 ## Sizes
 
 - D32's rules hold: the window is whole with every sentence whole, or it is not there.
-- Each window's width on a phone: UDP 184 (170 on the narrowest), IP 204 (184), DNS 206 (180), DHCP 177 (162), ICMP 190 (178), FTP 200 (174).
+- Each window's width on a phone: UDP 184 (170 on the narrowest), IP 204 (184), DNS 206 (148), DHCP 177 (162), ICMP 190 (178), FTP 200 (174).
+- **On the narrowest phones "techconcepts.app" is "The site"** in DNS's window, as "IP address" is "IP" in others (`SHORT_NAMES`): the window took so much width for its label that "ns1.techconcepts.app" beside it was cut at 320×800.
+- **IP's and DNS's maps are smaller at 1280×800** than they were (451 and 455 wide, from 503 and 495), for D32's reason: the window stands beside them. The other four are larger, and all six are at 1440×900. IP and DNS have floors of their own in `figure-floor.spec.ts`.
+- Every text of the pane was looked at at 140 sizes, 320 to 1920 wide, in the Overview and three moments of each step: 14,700 views of the six. The one fault was DNS's, above. The eight finished lessons were compared box by box with the code before, at 19 sizes in every step: none moved.
 - A phone's short forms are in brackets in the list below. On a phone a box has no word in it, so a lost packet's row says "lost".
 
 ## Strings written here, for a fact-check
@@ -140,7 +143,8 @@ Short forms are in brackets. Each is followed by what it rests on in the lesson.
   - TTL "starts fresh": the reply is a new packet, and the lesson's facts say the TTL is "set by the sender".
 - **DNS**
   - "DNS resolver", 192.0.2.53: the scene's parties.
-  - ".app" and "techconcepts.app" "not known yet" ("not known"): step 1, "It finds nothing for this name".
+  - ".app" and "techconcepts.app" "not known yet": step 1, "It finds nothing for this name".
+  - "The site" for techconcepts.app on the narrowest phones: step 4, "The site's name server gives the address".
   - "ask 192.0.2.20", "ask ns1, 198.51.100.40" ("ask ns1"), 198.51.100.7: the lesson's table.
   - Your laptop "hasn't asked yet" ("not asked"), "waiting for the address" ("waiting"), "has the address" ("has it"): steps 1 and 5.
 - **DHCP**

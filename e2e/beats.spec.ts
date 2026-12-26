@@ -80,9 +80,11 @@ const LESSONS = { http: 5, tcp: 6, https: 6, tls: 6, ssh: 6, smtp: 6, pop3: 5, i
 const LAST_SIX = ['udp', 'ip', 'dns', 'dhcp', 'icmp', 'ftp'];
 for (const [lesson, steps] of Object.entries(LESSONS)) {
   const turn = LAST_SIX.indexOf(lesson);
-  const sizes = turn < 0 ? ALL : [...SIZES, ...ONCE.filter((_, i) => i % 2 === turn % 2)];
+  const sizes = turn < 0 ? ALL : [...SIZES, ...ONCE.filter((_, i) => i % 2 !== turn % 2)];
   for (const half of [0, 1])
     test(`${lesson}: every text of the pane is whole and clear of every other, at ${sizes.length} sizes, ${half === 0 ? 'on the Overview and in the first steps' : 'in the last steps'}`, async ({ page }) => {
+      // About a minute on a machine with nothing else to do.
+      test.setTimeout(600_000);
       await stopClock(page);
       const found: string[] = [];
       // The step stands where the clock is, and the window goes through its sizes.

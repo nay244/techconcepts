@@ -129,8 +129,6 @@ export function routerFixture(): Lesson {
   const unit = lesson.units[0]!;
   const template = unit.steps[0]!;
   lesson.slug = 'router-fixture';
-  // An id of its own: What is IP's is one of those that play in beats (src/scenes/beats.ts).
-  unit.id = 'router';
   unit.scene = scene();
   unit.steps = stepEvents.map((events, i) => ({
     ...structuredClone(template),

@@ -296,8 +296,8 @@ export const WINDOWS: Record<string, Window> = {
     address: '192.0.2.53',
     alone: 'name',
     here: false,
-    phone: { has: 206, narrow: 180 },
-    rows: { '.app': not('not known yet'), 'techconcepts.app': not('not known yet', 'not known'), 'Your laptop': not('hasn’t asked yet', 'not asked') },
+    phone: { has: 206, narrow: 148 },
+    rows: { '.app': not('not known yet'), 'techconcepts.app': not('not known yet'), 'Your laptop': not('hasn’t asked yet', 'not asked') },
     changes: {
       'm1 QUERY': row('Your laptop', way('waiting for the address', 'waiting')),
       'm3 REFERRAL': row('.app', way('ask 192.0.2.20')),
@@ -391,4 +391,7 @@ export function lookOf(window: Window, keys: readonly string[], leaving?: string
 
 /** The messages that have been taken in, as the changes name them. */
 export const keysOf = (derived: DerivedState): string[] => derived.log.map((r) => `${r.eventId} ${r.tag}`);
+/** A row's name on the narrowest phones, where it takes width that the line beside the window needs. */
+export const SHORT_NAMES: Record<string, string> = { 'IP address': 'IP', 'techconcepts.app': 'The site' };
+
 export const windowOf = (unit: Unit): Window => WINDOWS[unit.id]!;
