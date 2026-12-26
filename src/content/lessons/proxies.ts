@@ -90,6 +90,7 @@ const MS_TLS_PERF = at('microsoft-app-gateway-tls', 'TLS termination', `${MS_TLS
 const MS_TLS_ROUTING = at('microsoft-app-gateway-tls', 'TLS termination', `${MS_TLS}#:~:text=Intelligent%20routing`);
 const MS_TLS_E2E = at('microsoft-app-gateway-tls', 'End-to-end TLS encryption', `${MS_TLS}#end-to-end-tls-encryption`);
 const MS_AGW_L7 = at('microsoft-app-gateway', 'What is Azure Application Gateway?', `${MS_AGW}#:~:text=Application%20Gateway%20operates%20at%20the%20application%20layer`);
+const MS_AGW_ROUTES = at('microsoft-app-gateway-how', 'How an application gateway routes a request', `${MS_AGW_HOW}#how-an-application-gateway-routes-a-request`);
 const MS_AGW_HEADERS = at('microsoft-app-gateway-how', 'Modifications to the request', `${MS_AGW_HOW}#modifications-to-the-request`);
 // Palo Alto Networks
 const PA_HOW = at('paloalto-proxy-server', 'How do proxy servers work?', `${PA}#:~:text=opens%20a%20second%20connection%20to%20the%20destination`);
@@ -117,7 +118,6 @@ const CF_LAYER_7 = at('cloudflare-network-layers', 'Network Layers', `${CF_LAYER
 const CF_LAYER_4 = at('cloudflare-network-layers', 'Network Layers', `${CF_LAYERS}#:~:text=4%20Transport%20layer`);
 // Google
 const G_SWP_HOW = at('google-swp-overview', 'How Secure Web Proxy works', `${G_SWP}#how-swp-works`);
-const G_SWP_MODES = at('google-swp-overview', 'Deployment modes', `${G_SWP}#deployment-modes`);
 const G_TLS_HOW = at('google-swp-tls', 'How it works', `${G_SWP_TLS}#how_it_works`);
 const G_TLS_TRUST = at('google-swp-tls', 'Client trust requirements', `${G_SWP_TLS}#client_trust_requirements`);
 const G_HTTPS_PROXY = at('google-https-lb', 'Architecture', `${G_HTTPS}#component`);
@@ -446,7 +446,7 @@ export default defineLesson({
           deep: [
             {
               text: 'Your laptop knows to use the proxy because it’s set up with the proxy’s address. Organisations often set their devices up this way, to check and log their web traffic.',
-              cite: [MS_WIN_SUMMARY, MS_WIN_MANUAL, RFC_INTERMEDIARY, G_SWP_HOW, G_SWP_MODES, MS_FORWARD, PA_LOGGING],
+              cite: [MS_WIN_SUMMARY, MS_WIN_MANUAL, RFC_INTERMEDIARY, G_SWP_HOW, MS_FORWARD, PA_LOGGING],
             },
           ],
           facts: [
@@ -536,7 +536,7 @@ export default defineLesson({
           {
             id: 'lead-1',
             text: 'A **proxy** is a server that stands between you and a site. Your request goes to the proxy, and the proxy opens a connection of its own to the site and passes the request on. So the site sees the proxy’s address, not yours. A connection is an agreed two-way path for data between two computers.',
-            cite: [RFC_INTERMEDIARY, MS_WHAT, PA_HOW, G_SWP_MODES, CF_GW_PROXY, RFC_FWD_WHY, PA_SEES, RFC_TCP_CONCEPTS, RFC_TCP_OPEN, RFC_TCP_GLOSSARY],
+            cite: [RFC_INTERMEDIARY, MS_WHAT, PA_HOW, CF_GW_PROXY, RFC_FWD_WHY, PA_SEES, RFC_TCP_CONCEPTS, RFC_TCP_OPEN, RFC_TCP_GLOSSARY],
           },
           {
             id: 'lead-2',
@@ -549,7 +549,7 @@ export default defineLesson({
             id: 'term-proxy',
             idea: 'A server that takes your request and passes it on over a connection of its own',
             name: 'Proxy (proxy server)',
-            cite: [RFC_INTERMEDIARY, MS_WHAT, PA_HOW, G_SWP_MODES, CF_GW_PROXY, MS_WIN_SUMMARY],
+            cite: [RFC_INTERMEDIARY, MS_WHAT, PA_HOW, CF_GW_PROXY, MS_WIN_SUMMARY],
           },
           {
             id: 'term-forward',
@@ -592,7 +592,7 @@ export default defineLesson({
           id: 'pattern',
           names: ['Take the request', 'Allow or block it', 'Open its own connection', 'Pass the answer back'],
           note: 'What a proxy does with a request, forward or reverse. Its own connection is a new TCP connection to the server. Through a tunnel it can’t read the request, so it only connects and passes the encrypted bytes both ways.',
-          cite: [RFC_INTERMEDIARY, RFC_CONNECT, MS_WHAT, MS_HOW, G_SWP_HOW, G_SWP_MODES, CF_GW_PROXY, CF_GW_TCP, CF_REVERSE, PA_HOW],
+          cite: [RFC_INTERMEDIARY, RFC_CONNECT, MS_WHAT, MS_HOW, G_SWP_HOW, MS_AGW_ROUTES, CF_GW_PROXY, CF_GW_TCP, CF_REVERSE, PA_HOW],
         },
         why: [
           {
@@ -694,7 +694,7 @@ export default defineLesson({
             id: 'fact-setup',
             label: 'A forward proxy is used by',
             value: 'devices set up with its address',
-            cite: [RFC_INTERMEDIARY, MS_WIN_SUMMARY, MS_WIN_MANUAL, G_SWP_MODES, PA_EXPLICIT],
+            cite: [RFC_INTERMEDIARY, MS_WIN_SUMMARY, MS_WIN_MANUAL, PA_EXPLICIT],
           },
           {
             id: 'fact-osi',
@@ -711,7 +711,7 @@ export default defineLesson({
           {
             id: 'fact-padlock',
             label: 'The padlock',
-            value: 'your browser shows it when the page came over HTTPS from a site with a valid certificate',
+            value: 'some browsers, such as Edge, show it when the page came over HTTPS from a site with a valid certificate',
             cite: [EDGE_ICON, CF_MIXED],
           },
         ],
