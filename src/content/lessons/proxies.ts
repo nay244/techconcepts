@@ -7,7 +7,7 @@ import { cite } from '../sources';
  * Proxies, Networking Concepts stop 18. One request for https://techconcepts.app, told three ways in turn: straight to
  * the site (the site sees your home's address); through a forward proxy your laptop is set to use (a CONNECT tunnel the
  * proxy only relays, so it cannot read the request, while the site sees the proxy's address); and through the site's own
- * reverse proxy (it holds the site's certificate, opens the seal and passes the request to the web server behind it, with
+ * reverse proxy (it holds the site's certificate, decrypts the request and passes it to the web server behind it, with
  * your address in X-Forwarded-For). One table, "What the server sees", gains a row for each way.
  *
  * RFC 9110 defines proxy, gateway (a reverse proxy), tunnel and CONNECT, RFC 9111 what a cache may keep and RFC 7239 the
@@ -67,6 +67,12 @@ const RFC_TARGET = cite('rfc-9112', '3.2.1', { defining: true });
 const RFC_FRESH = cite('rfc-9111', '1', { defining: true });
 const RFC_GET = cite('rfc-9110', '9.3.1', { defining: true });
 const RFC_OK = cite('rfc-9110', '15.3.1', { defining: true });
+const RFC_CERTIFICATE = cite('rfc-9110', '4.3.3', { defining: true });
+const RFC_FIELDS = cite('rfc-9110', '6.3', { defining: true });
+const RFC_ADDRESS = cite('rfc-791', '2.3', { defining: true });
+const RFC_TCP_CONCEPTS = cite('rfc-9293', '2.2', { defining: true });
+const RFC_TCP_OPEN = cite('rfc-9293', '3.5', { defining: true });
+const RFC_TCP_GLOSSARY = cite('rfc-9293', '4', { defining: true });
 const RFC_NAPT = cite('rfc-3022', '2.2');
 const RFC_NAT_SHARE = cite('rfc-4787', '3');
 // Microsoft
@@ -167,8 +173,8 @@ const add = (id: string, way: string, from: string, address: string, readers: st
 const reverseNote: NoteEvent = {
   type: 'note',
   id: 's4-note',
-  log: { time: DASH, source: DASH, destination: DASH, protocol: DASH, info: 'The reverse proxy opens the seal: GET / for techconcepts.app', size: DASH },
-  plain: 'The reverse proxy opens the seal and reads the request: GET / for techconcepts.app.',
+  log: { time: DASH, source: DASH, destination: DASH, protocol: DASH, info: 'The reverse proxy decrypts it: GET / for techconcepts.app', size: DASH },
+  plain: 'The reverse proxy decrypts and reads the request.',
   backing: traced('term-termination', 'fact-termination', 'term-reverse', 'fact-request'),
 };
 
@@ -194,7 +200,7 @@ const step1: SceneEvent[] = [
     source: `${LAPTOP}:50812`,
     destination: `${SITE}:443`,
     info: 'TLS application data (GET / inside)',
-    plain: 'Your browser sends its sealed request straight to techconcepts.app.',
+    plain: 'Requests the page at /, encrypted.',
     backing: traced('fact-https', 'fact-here', 'fact-request'),
   }),
   add(
@@ -211,7 +217,7 @@ const step1: SceneEvent[] = [
     source: `${SITE}:443`,
     destination: `${LAPTOP}:50812`,
     info: 'TLS application data (200 OK, the page inside)',
-    plain: 'The page comes back, sealed.',
+    plain: 'Answers 200 OK and sends the page, encrypted.',
     cues: PAGE,
     backing: traced('fact-https', 'fact-here', 'fact-request', 'fact-padlock'),
   }),
@@ -223,7 +229,7 @@ const step2: SceneEvent[] = [
     source: `${LAPTOP}:50900`,
     destination: PROXY,
     info: 'CONNECT techconcepts.app:443',
-    plain: 'Your browser asks the proxy to connect it to techconcepts.app, port 443.',
+    plain: 'Asks the proxy to connect it to the site.',
     backing: traced('fact-connect', 'fact-here', 'term-forward'),
   }),
   msg('s2-tcp', 'proxy', 'origin', 'TCP', 'request', {
@@ -231,7 +237,7 @@ const step2: SceneEvent[] = [
     source: `${PROXY}:41500`,
     destination: `${SITE}:443`,
     info: 'The proxy’s own TCP connection to the site',
-    plain: 'The proxy opens a connection of its own to techconcepts.app.',
+    plain: 'Opens its own connection to the site.',
     backing: traced('pattern', 'lead-1', 'fact-here'),
   }),
   msg('s2-ok', 'proxy', 'laptop', '200 OK', 'response', {
@@ -239,7 +245,7 @@ const step2: SceneEvent[] = [
     source: PROXY,
     destination: `${LAPTOP}:50900`,
     info: '200 OK: the tunnel is open',
-    plain: 'The proxy answers 200 OK: the tunnel is open.',
+    plain: 'Answers 200 OK: the tunnel is open.',
     cues: [{ cue: 'conn', arg: 'open laptop>proxy>origin' }],
     backing: traced('fact-connect', 'term-tunnel'),
   }),
@@ -251,15 +257,15 @@ const step3: SceneEvent[] = [
     source: `${LAPTOP}:50900`,
     destination: PROXY,
     info: 'TLS application data (GET / inside), into the tunnel',
-    plain: 'Your browser sends its sealed request into the tunnel.',
+    plain: 'Sends its encrypted request into the tunnel.',
     backing: traced('fact-https', 'fact-connect', 'term-tunnel', 'fact-request'),
   }),
   msg('s3-out', 'proxy', 'origin', 'ENCRYPTED', 'request', {
     proto: 'TLS',
     source: `${PROXY}:41500`,
     destination: `${SITE}:443`,
-    info: 'The same sealed bytes, passed on unread',
-    plain: 'The proxy passes the sealed request on to techconcepts.app without reading it.',
+    info: 'The same encrypted bytes, passed on unread',
+    plain: 'Passes the request on without reading it.',
     backing: traced('fact-https', 'term-tunnel', 'fact-connect', 'fact-here'),
   }),
   add(
@@ -276,7 +282,7 @@ const step3: SceneEvent[] = [
     source: `${SITE}:443`,
     destination: `${PROXY}:41500`,
     info: 'TLS application data (200 OK, the page inside)',
-    plain: 'The sealed page comes back to the proxy.',
+    plain: 'Answers 200 OK and sends the page, encrypted.',
     fast: true,
     backing: traced('term-tunnel', 'fact-https', 'fact-here', 'fact-request'),
   }),
@@ -284,8 +290,8 @@ const step3: SceneEvent[] = [
     proto: 'TLS',
     source: PROXY,
     destination: `${LAPTOP}:50900`,
-    info: 'The sealed page, passed back unread',
-    plain: 'The page comes back through the tunnel, still sealed.',
+    info: 'The encrypted page, passed back unread',
+    plain: 'Passes the page back, still encrypted.',
     cues: PAGE,
     backing: traced('term-tunnel', 'fact-https', 'fact-connect', 'fact-padlock'),
   }),
@@ -297,7 +303,7 @@ const step4: SceneEvent[] = [
     source: `${LAPTOP}:50950`,
     destination: `${SITE}:443`,
     info: 'TLS application data (GET / inside)',
-    plain: 'Your browser sends its sealed request to techconcepts.app: now its reverse proxy.',
+    plain: 'Sends its encrypted request to the reverse proxy.',
     backing: traced('fact-https', 'fact-here', 'term-reverse', 'lead-2', 'fact-request'),
   }),
   reverseNote,
@@ -309,7 +315,7 @@ const step5: SceneEvent[] = [
     source: '10.0.0.2:40100',
     destination: '10.0.0.20:80',
     info: 'GET / with X-Forwarded-For: 198.51.100.23',
-    plain: 'The reverse proxy passes your request to the web server, with your address in a header.',
+    plain: 'Passes the request on, your address in a header.',
     backing: traced('pattern', 'lead-1', 'fact-inside', 'term-xff', 'fact-passes-on', 'fact-request'),
   }),
   add(
@@ -326,7 +332,7 @@ const step5: SceneEvent[] = [
     source: '10.0.0.20:80',
     destination: '10.0.0.2:40100',
     info: '200 OK, and the page',
-    plain: 'The web server answers the reverse proxy: 200 OK, and the page.',
+    plain: 'Answers 200 OK and sends the page.',
     fast: true,
     backing: traced('pattern', 'fact-inside', 'fact-request'),
   }),
@@ -335,7 +341,7 @@ const step5: SceneEvent[] = [
     source: `${SITE}:443`,
     destination: `${LAPTOP}:50950`,
     info: 'TLS application data (200 OK, the page inside)',
-    plain: 'The reverse proxy seals the page and sends it to you.',
+    plain: 'Encrypts the page and sends it to you.',
     cues: PAGE,
     backing: traced('pattern', 'term-termination', 'fact-https', 'fact-here', 'fact-request', 'fact-padlock'),
   }),
@@ -346,11 +352,11 @@ const step5: SceneEvent[] = [
 export default defineLesson({
   slug: 'proxies',
   title: 'Proxies',
-  subtitle: 'A go-between for your requests',
+  subtitle: 'A server that makes requests for you',
   level: 'beginner',
   certTags: [],
   summary:
-    'A proxy takes your request and passes it on as its own. Watch one request go straight to a site, then through a forward proxy, then through the site’s reverse proxy, and see what the server sees each time.',
+    'A proxy takes a request and passes it on over a connection of its own. Watch one request go straight to a site, then through a forward proxy, then through the site’s reverse proxy, and see what the server sees each time.',
   figure: 'net-map',
   backing: { traces: ['term-proxy', 'lead-1', 'lead-2', 'fact-sees'] },
   units: [
@@ -395,13 +401,13 @@ export default defineLesson({
         },
       },
       overview: {
-        hook: 'When your browser asks a site for a page, the site sees where the request came from. Put a proxy in between and that changes: the site sees the proxy instead. A forward proxy works for you, a reverse proxy for the site. Watch one request go three ways, and see who can read it each time.',
-        hookBacking: { traces: ['lead-1', 'lead-2', 'fact-sees', 'fact-nat', 'fact-https', 'term-tunnel', 'term-termination'] },
+        hook: 'A proxy is a server that takes a request and passes it on, so the other side sees the proxy’s address instead of yours. A forward proxy works for the people whose devices use it: organisations use one to control and log their web traffic. A reverse proxy works for a site, in front of its servers. Watch one request go straight to a site, then through each kind.',
+        hookBacking: { traces: ['term-proxy', 'lead-1', 'lead-2', 'fact-sees', 'why-1'] },
         description:
-          'Think of an office’s post room. Staff hand it their letters, and it sends them on under the office’s own address. A sealed envelope, it can only pass along unopened.',
-        backing: { analogy: true },
+          'A proxy changes who can see what. Over HTTPS, a forward proxy that only passes the data on can’t read it, but it still knows which site you asked for. A reverse proxy can hold the site’s certificate, so it decrypts your request, reads it, and can choose which of the site’s servers answers.',
+        backing: { traces: ['term-tunnel', 'fact-connect', 'fact-https', 'fact-knows', 'fact-termination', 'term-termination', 'fact-sees'] },
         facts: [
-          { label: 'Does', value: 'takes a request and passes it on, on a connection of its own', backing: { traces: ['term-proxy', 'lead-1'] } },
+          { label: 'Does', value: 'takes a request and passes it on over a connection of its own', backing: { traces: ['term-proxy', 'lead-1'] } },
           { label: 'Forward proxy', value: 'works for the devices set to use it', backing: { traces: ['term-forward', 'lead-2'] } },
           { label: 'Reverse proxy', value: 'works for a site, in front of its servers', backing: { traces: ['term-reverse', 'lead-2'] } },
           { label: 'The site sees', value: 'the proxy’s address, not yours', backing: { traces: ['fact-sees'] } },
@@ -414,7 +420,7 @@ export default defineLesson({
           title: 'Straight to the Site',
           sub: 'The site sees your home’s address',
           narrative:
-            'Your browser opens **https://techconcepts.app** on a sealed line, straight to the site at 198.51.100.7, port 443. On the way out, your home router swaps your laptop’s address for your home’s public one, 198.51.100.23. So that’s the address the site sees. Only your browser and the site can read what’s inside the seal.',
+            'With no proxy, your browser opens **https://techconcepts.app** on a connection straight to the site. A connection is an agreed two-way path for data between two computers. It goes to the site’s **IP address**, 198.51.100.7, the address a message is sent to, and to **port** 443, the number that says which program a message is for. The connection is **encrypted**: readable only by the two ends. On the way out, your home router swaps your laptop’s address for your home’s public one, 198.51.100.23, so that’s the address the site sees.',
           deep: [
             {
               text: 'Every device at home goes out through your router’s one public address.',
@@ -428,15 +434,15 @@ export default defineLesson({
             { label: 'Going to', value: 'techconcepts.app, port 443', backing: { traces: ['fact-here'] } },
           ],
           events: step1,
-          backing: { traces: ['fact-here', 'fact-nat', 'fact-https'] },
+          backing: { traces: ['fact-here', 'fact-nat', 'fact-https', 'lead-1'] },
           start: [{ cue: 'conn', arg: 'open laptop>origin' }, { cue: 'conn', arg: 'seal laptop>origin' }],
         },
         {
           id: 'set-to-use',
           title: 'Set to Use a Proxy',
-          sub: 'CONNECT asks for a tunnel',
+          sub: 'The browser asks the proxy for a tunnel to the site',
           narrative:
-            'Now your laptop is set to use a **forward proxy**, at 203.0.113.30. Your browser no longer connects to the site itself. It asks the proxy to **CONNECT** to techconcepts.app, port 443. The proxy opens a connection of its own to the site, then answers 200 OK: the **tunnel** is open. From now on, it just passes bytes along, both ways.',
+            'Now your laptop is set to use a **forward proxy**, a server at 203.0.113.30 that takes your browser’s requests and passes them on. So your browser no longer connects to the site itself. It asks the proxy to **CONNECT** it to techconcepts.app, port 443. The proxy opens a connection of its own to the site, then answers 200 OK: the **tunnel** is open. A tunnel is a connection the proxy only relays, passing bytes along both ways without reading or changing them.',
           deep: [
             {
               text: 'Your laptop knows to use the proxy because it’s set up with the proxy’s address. Organisations often set their devices up this way, to check and log their web traffic.',
@@ -450,7 +456,7 @@ export default defineLesson({
             { label: 'The answer', value: '200 OK: the tunnel is open', backing: { traces: ['fact-connect', 'term-tunnel'] } },
           ],
           events: step2,
-          backing: { traces: ['term-forward', 'fact-setup', 'fact-connect', 'term-tunnel', 'pattern', 'lead-1', 'fact-here'] },
+          backing: { traces: ['term-proxy', 'term-forward', 'fact-setup', 'fact-connect', 'term-tunnel', 'pattern', 'lead-1', 'fact-here'] },
           start: [{ cue: 'fresh' }, { cue: 'show', arg: 'proxy' }],
         },
         {
@@ -458,18 +464,18 @@ export default defineLesson({
           title: 'A Tunnel It Can’t Read',
           sub: 'The site sees the proxy’s address',
           narrative:
-            'Through the tunnel, your browser seals the line with techconcepts.app itself, then sends its request. The proxy passes the sealed bytes on without reading them. The site sees a connection from 203.0.113.30, the proxy, not from your home. But the proxy knows your address, and the site’s name: it was in your CONNECT.',
+            'Through the tunnel, your browser sets up encryption with techconcepts.app itself, then sends its request. The proxy passes the encrypted bytes on without reading them. The site sees a connection from 203.0.113.30, the proxy, not from your home. But the proxy knows your address, and the site’s name: it was in your CONNECT.',
           deep: [
             {
-              text: 'Over plain HTTP there’s no seal. Your browser hands the proxy the whole request, so the proxy can read it, and it can add your address in a header before passing it on.',
+              text: 'Over plain HTTP there’s no encryption. Your browser hands the proxy the whole request, so the proxy can read it, and it can add your address in a header before passing it on.',
               cite: [PA_HTTP_PROXY, RFC_INTERMEDIARY, RFC_FWD_HEADER, CF_XFF],
             },
           ],
           facts: [
             { label: 'The site sees', value: '203.0.113.30, the proxy', backing: { traces: ['fact-sees'] } },
-            { label: 'The proxy reads', value: 'nothing inside the seal', backing: { traces: ['term-tunnel', 'fact-https'] } },
+            { label: 'The proxy reads', value: 'nothing that’s encrypted', backing: { traces: ['term-tunnel', 'fact-https'] } },
             { label: 'The proxy knows', value: 'your address and the site’s name', backing: { traces: ['fact-knows'] } },
-            { label: 'A proxy', value: 'doesn’t encrypt by itself: the seal is your browser’s and the site’s', backing: { traces: ['fact-not-sealed'] } },
+            { label: 'A proxy', value: 'doesn’t encrypt by itself: the encryption is your browser’s and the site’s', backing: { traces: ['fact-not-sealed'] } },
           ],
           events: step3,
           backing: { traces: ['term-tunnel', 'fact-connect', 'fact-https', 'fact-sees', 'fact-knows', 'fact-not-sealed', 'lead-1'] },
@@ -478,9 +484,9 @@ export default defineLesson({
         {
           id: 'reverse-proxy',
           title: 'A Proxy for the Site',
-          sub: 'The reverse proxy opens the seal',
+          sub: 'The reverse proxy decrypts the request',
           narrative:
-            'Now there’s no proxy on your side, but techconcepts.app has a **reverse proxy** in front of its server. The site’s address, 198.51.100.7, now leads to the reverse proxy, and the web server sits behind it. The reverse proxy holds the site’s certificate, so your sealed line ends there. It opens the seal and reads your request.',
+            'Now there’s no proxy on your side, but techconcepts.app has a **reverse proxy**, a proxy that works for the site, in front of its server. The site’s address, 198.51.100.7, now leads to the reverse proxy, and the web server sits behind it. The reverse proxy holds the site’s **certificate**, which a server uses to prove who it is, so your encrypted connection ends there. It decrypts your request and reads it.',
           deep: [
             {
               text: 'Ending HTTPS at the reverse proxy saves the servers behind it that work, and lets the reverse proxy read each request to choose where it goes.',
@@ -489,11 +495,11 @@ export default defineLesson({
           ],
           facts: [
             { label: 'techconcepts.app’s address', value: '198.51.100.7, now the reverse proxy’s', backing: { traces: ['term-reverse', 'lead-2'] } },
-            { label: 'Your sealed line', value: 'ends at the reverse proxy', backing: { traces: ['term-termination', 'fact-termination'] } },
+            { label: 'Your encrypted connection', value: 'ends at the reverse proxy', backing: { traces: ['term-termination', 'fact-termination'] } },
             { label: 'The web server', value: 'behind it, at 10.0.0.20', backing: { traces: ['why-2', 'term-reverse'] } },
           ],
           events: step4,
-          backing: { traces: ['term-reverse', 'lead-2', 'why-2', 'term-termination', 'fact-termination'] },
+          backing: { traces: ['term-reverse', 'lead-2', 'why-2', 'term-termination', 'fact-termination', 'fact-https'] },
           start: [
             { cue: 'fresh' },
             { cue: 'hide', arg: 'proxy' },
@@ -508,7 +514,7 @@ export default defineLesson({
           title: 'Passed to the Server',
           sub: 'Your address goes along in a header',
           narrative:
-            'The reverse proxy passes your request to the web server on a connection of its own, as plain HTTP. So the server sees the reverse proxy’s address, 10.0.0.2. Your address goes along in a header, **X-Forwarded-For**: 198.51.100.23. The page comes back the same way, and the reverse proxy seals it for you.',
+            'The reverse proxy passes your request to the web server on a connection of its own, as plain HTTP, which isn’t encrypted. So the server sees the reverse proxy’s address, 10.0.0.2. Your address goes along in a **header**, a named piece of information sent with a request. This one is **X-Forwarded-For**: 198.51.100.23. The page comes back the same way, and the reverse proxy encrypts it for you.',
           deep: [
             {
               text: 'A reverse proxy can keep a copy of the page and give it to the next reader without asking the server, but only if the site’s response allows it. A response marked no-store or private isn’t kept for others.',
@@ -529,24 +535,19 @@ export default defineLesson({
         lead: [
           {
             id: 'lead-1',
-            text: 'A **proxy** is a go-between. Your request goes to the proxy, and the proxy opens a connection of its own to the site and passes the request on. So the site sees the proxy’s address, not yours.',
-            cite: [RFC_INTERMEDIARY, MS_WHAT, PA_HOW, G_SWP_MODES, CF_GW_PROXY, RFC_FWD_WHY, PA_SEES],
+            text: 'A **proxy** is a server that stands between you and a site. Your request goes to the proxy, and the proxy opens a connection of its own to the site and passes the request on. So the site sees the proxy’s address, not yours. A connection is an agreed two-way path for data between two computers.',
+            cite: [RFC_INTERMEDIARY, MS_WHAT, PA_HOW, G_SWP_MODES, CF_GW_PROXY, RFC_FWD_WHY, PA_SEES, RFC_TCP_CONCEPTS, RFC_TCP_OPEN, RFC_TCP_GLOSSARY],
           },
           {
             id: 'lead-2',
             text: 'A **forward proxy** works for the people whose devices are set to use it. A **reverse proxy** works for a site: it stands in front of the site’s servers.',
             cite: [RFC_INTERMEDIARY, MS_ON_BEHALF, MS_FORWARD, MS_REVERSE, PA_FORWARD, PA_REVERSE, CF_REVERSE],
           },
-          {
-            id: 'lead-3',
-            text: 'Think of an office’s post room. Staff hand it their letters, and it sends them on under the office’s own address. A sealed envelope, it can only pass along unopened.',
-            analogy: true,
-          },
         ],
         terms: [
           {
             id: 'term-proxy',
-            idea: 'A go-between that takes your request and passes it on, on a connection of its own',
+            idea: 'A server that takes your request and passes it on over a connection of its own',
             name: 'Proxy (proxy server)',
             cite: [RFC_INTERMEDIARY, MS_WHAT, PA_HOW, G_SWP_MODES, CF_GW_PROXY, MS_WIN_SUMMARY],
           },
@@ -576,7 +577,7 @@ export default defineLesson({
           },
           {
             id: 'term-termination',
-            idea: 'A reverse proxy that holds the site’s certificate ends your HTTPS connection itself: it opens what you send and seals what it sends back, so it can read the request',
+            idea: 'Ending HTTPS at the reverse proxy: it holds the site’s certificate, decrypts what you send and encrypts what it sends back, so it can read the request',
             name: 'TLS termination',
             cite: [MS_TLS_TERM, G_HTTPS_PROXY, PA_REVERSE_USES, MS_REVERSE, CF_REVERSE],
           },
@@ -590,7 +591,7 @@ export default defineLesson({
         pattern: {
           id: 'pattern',
           names: ['Take the request', 'Allow or block it', 'Open its own connection', 'Pass the answer back'],
-          note: 'What a proxy does with a request, forward or reverse. Its own connection is a new TCP connection to the server. Through a tunnel it can’t read the request, so it only connects and passes the sealed bytes both ways.',
+          note: 'What a proxy does with a request, forward or reverse. Its own connection is a new TCP connection to the server. Through a tunnel it can’t read the request, so it only connects and passes the encrypted bytes both ways.',
           cite: [RFC_INTERMEDIARY, RFC_CONNECT, MS_WHAT, MS_HOW, G_SWP_HOW, G_SWP_MODES, CF_GW_PROXY, CF_GW_TCP, CF_REVERSE, PA_HOW],
         },
         why: [
@@ -608,7 +609,7 @@ export default defineLesson({
         deep: [
           {
             id: 'deep-inspect',
-            text: 'Some organisations have their proxy open HTTPS to check it. The proxy then shows your browser a certificate of its own for each site, which works only on devices set up to trust the organisation.',
+            text: 'Some organisations have their proxy decrypt HTTPS to check it. The proxy then shows your browser a certificate of its own for each site, which works only on devices set up to trust the organisation.',
             cite: [G_TLS_HOW, G_TLS_TRUST, CF_TLS_REENCRYPT, CF_TLS_TRUST, PA_HTTP_PROXY],
           },
           {
@@ -638,19 +639,19 @@ export default defineLesson({
           {
             id: 'fact-passes-on',
             label: 'Your address',
-            value: 'still reaches the site if a proxy that reads the request writes it in a header',
-            cite: [RFC_FWD_HEADER, CF_XFF, MS_HEADERS],
+            value: 'still reaches the site if a proxy that reads the request writes it in a header, a named piece of information sent with the request',
+            cite: [RFC_FWD_HEADER, CF_XFF, MS_HEADERS, RFC_FIELDS],
           },
           {
             id: 'fact-not-sealed',
             label: 'Does a proxy encrypt?',
-            value: 'not by itself; over HTTPS the seal is your browser’s and the site’s',
+            value: 'not by itself; over HTTPS the encryption is your browser’s and the site’s',
             cite: [PA_NO_ENCRYPT, PA_BASIC, RFC_CONNECT, RFC_TLS_CONF],
           },
           {
             id: 'fact-connect',
             label: 'HTTPS through a forward proxy',
-            value: 'an HTTP CONNECT request for the site’s name and port; a 2xx answer, such as 200 OK; then a tunnel, sealed end to end by HTTPS, that the proxy only relays',
+            value: 'an HTTP CONNECT request for the site’s name and port; a 2xx answer, such as 200 OK; then a tunnel, encrypted end to end by HTTPS, that the proxy only relays',
             cite: [RFC_CONNECT, RFC_INTERMEDIARY],
           },
           {
@@ -662,19 +663,19 @@ export default defineLesson({
           {
             id: 'fact-here',
             label: 'The site here',
-            value: 'techconcepts.app, over HTTPS to port 443',
-            cite: [RFC_HTTPS_443],
+            value: 'techconcepts.app, over HTTPS: messages go to its IP address, the address a message is sent to, and to port 443, the number that says which program a message is for',
+            cite: [RFC_HTTPS_443, RFC_ADDRESS, RFC_TCP_CONCEPTS],
           },
           {
             id: 'fact-termination',
             label: 'A reverse proxy',
-            value: 'can hold the site’s certificate and open HTTPS itself',
-            cite: [MS_TLS_TERM, G_HTTPS_PROXY, CF_REVERSE, PA_REVERSE_USES],
+            value: 'can hold the site’s certificate, which a server uses to prove who it is, and decrypt HTTPS itself, then use what it reads to choose which server gets the request',
+            cite: [MS_TLS_TERM, MS_TLS_ROUTING, G_HTTPS_PROXY, CF_REVERSE, PA_REVERSE_USES, RFC_CERTIFICATE],
           },
           {
             id: 'fact-inside',
             label: 'Behind a reverse proxy',
-            value: 'plain HTTP to port 80, or sealed again: the site chooses',
+            value: 'plain, unencrypted HTTP to port 80, or encrypted again: the site chooses',
             cite: [MS_TLS_TERM, MS_TLS_E2E, G_BACKENDS, RFC_HTTP_80],
           },
           {
@@ -722,12 +723,12 @@ export default defineLesson({
           options: [
             {
               text: 'The site sees the proxy’s address. The proxy sees the site’s name, but can’t read your request.',
-              feedback: 'Right. The proxy opens its own connection, so the site sees the proxy. It learns the site’s name from your CONNECT, but your request is sealed by HTTPS.',
+              feedback: 'Right. The proxy opens its own connection, so the site sees the proxy. It learns the site’s name from your CONNECT, but your request is encrypted by HTTPS.',
               cite: [RFC_CONNECT, RFC_FWD_WHY, PA_SEES, RFC_TLS_CONF],
             },
             {
               text: 'The proxy encrypts your request, so no one can tell which site you visit.',
-              feedback: 'Not quite. A proxy doesn’t encrypt by itself: the seal is HTTPS’s. And the proxy itself sees which site you asked for.',
+              feedback: 'Not quite. A proxy doesn’t encrypt by itself: the encryption is HTTPS’s. And the proxy itself sees which site you asked for.',
               cite: [PA_NO_ENCRYPT, PA_BASIC, RFC_CONNECT, RFC_TLS_CONF],
             },
             {
