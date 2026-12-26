@@ -282,7 +282,7 @@ export default defineLesson({
           title: 'One Address, Three Servers',
           sub: 'You reach the balancer, not a server',
           narrative:
-            'You ask example.net for its page. Its address, 203.0.113.80, belongs to a **load balancer**, not to a server. Behind it are three servers, A, B and C: its **pool**. They have private addresses, so readers only ever use the balancer’s. The balancer passes your request on to server A, and A sends you the page.',
+            'You ask example.net for its page. Its address, 203.0.113.80, belongs to a **load balancer**, not to a server. Behind it are three servers, A, B and C: its **pool**. Readers use the balancer’s address, so the servers can have private ones. The balancer passes your request on to server A, and A sends you the page.',
           deep: [
             {
               text: 'The balancer’s address is called its frontend. The servers behind it don’t need public addresses of their own, because readers use the frontend’s.',
