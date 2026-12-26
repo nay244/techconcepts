@@ -46,8 +46,10 @@ const faults = (page: Page): Promise<string[]> =>
   });
 
 const SIZES = [[720, 450], [640, 360], [844, 390], [1280, 720]] as const;
+// SMTP names the most places, so it has the phones too.
+const PHONES = [[375, 812], [375, 667]] as const;
 for (const [lesson, steps] of [['http', 5], ['tcp', 6], ['smtp', 6]] as const)
-  for (const size of SIZES)
+  for (const size of lesson === 'smtp' ? [...SIZES, ...PHONES] : SIZES)
     test(`${lesson} at ${size.join('×')}: at every moment nothing in the pane overlaps, and nothing is cut`, async ({ page }) => {
       test.setTimeout(300_000);
       await page.clock.install({ time: 0 });
@@ -137,7 +139,9 @@ test('with the keyboard alone a step is reached, played again and left, and the 
   await page.keyboard.press('Enter');
   await page.clock.runFor(300);
   await expect(page.locator('.beats__tag')).toHaveText('BYTES 1–120');
-  await page.keyboard.press('ArrowLeft');
+  // On a button an arrow key is the button's own, so back is by its own button, two before Replay.
+  for (let i = 0; i < 5 && !(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')?.startsWith('Previous') ?? false)); i += 1) await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Enter');
   await page.clock.runFor(300);
   await expect(page.locator('.beats__tag')).toHaveText('SYN');
 });
