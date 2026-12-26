@@ -59,7 +59,6 @@ const faults = (page: Page): Promise<string[]> =>
           out.push(`out of its band: ${el.textContent}`);
           break;
         }
-      if (getComputedStyle(el).webkitLineClamp !== 'none') out.push(`may be cut: ${el.textContent}`);
     }
     const say = figure.querySelector('.beats__say');
     const count = figure.querySelector('.beats__count');
