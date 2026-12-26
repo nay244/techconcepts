@@ -783,8 +783,8 @@ const subnetting = defineLesson({
         deep: [
           {
             id: 'deep-block',
-            text: 'From /24 on, each prefix has a block size: 256 minus the mask’s last number below 255. Subnets start at multiples of it. To find which subnet an address is in, round its last number down to a multiple of the block size: at /26, .70 rounds down to .64. The broadcast address is the next subnet’s start, minus 1.',
-            cite: [rfc('rfc-4632', '3.1', true), ms('Subnetting', 'subnetting')],
+            text: 'From /24 to /30, each prefix has a block size: 256 minus the mask’s last number below 255. Subnets start at multiples of it. To find which subnet an address is in, round its last number down to a multiple of the block size: at /26, .70 rounds down to .64. The broadcast address is the next subnet’s start, minus 1.',
+            cite: [rfc('rfc-4632', '3.1', true), ms('Subnetting', 'subnetting'), rfc('rfc-1812', '5.3.5'), CISCO_EXAMPLE],
           },
         ],
         facts: [
@@ -792,7 +792,7 @@ const subnetting = defineLesson({
             id: `fact-${p}`,
             label: `/${p}`,
             value: `${mask(p)}: ${total(p)} addresses, ${usable(p)} usable`,
-            cite: [rfc('rfc-4632', '3.1', true), CISCO_TABLE],
+            cite: [rfc('rfc-4632', '3.1', true), CISCO_TABLE, rfc('rfc-1812', '4.2.2.11')],
           })),
           {
             id: 'fact-defined',
@@ -1178,8 +1178,8 @@ export const STATED: Stated[] = [
   { at: 'learn.why', text: 'needs 2 addresses, not 254.', value: () => `needs ${link.usableHosts} addresses, not ${floor.usableHosts}.` },
   {
     at: 'learn.deep',
-    text: 'From /24 on, each prefix has a block size: 256 minus the mask’s last number below 255',
-    value: () => `From /${FLOOR} on, each prefix has a block size: ${OCTET_MAX + 1} minus the mask’s last number below ${OCTET_MAX}`,
+    text: 'From /24 to /30, each prefix has a block size: 256 minus the mask’s last number below 255',
+    value: () => `From /${FLOOR} to /${LINK}, each prefix has a block size: ${OCTET_MAX + 1} minus the mask’s last number below ${OCTET_MAX}`,
   },
   {
     at: 'learn.deep',
