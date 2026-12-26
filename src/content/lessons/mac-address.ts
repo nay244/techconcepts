@@ -40,7 +40,6 @@ const EUI_ALL = eui('Unassigned and NULL EUI values', 11);
 const FAQ = 'ieee-ra-faq';
 const FAQ_OUI = vendor(FAQ, 'What is an Organizationally Unique Identifier (OUI)?', 'An OUI is a 24-bit');
 const FAQ_MAC = vendor(FAQ, 'What is an Organizationally Unique Identifier (OUI)?', 'the Ethernet MAC Address is an EUI-48');
-const FAQ_BLOCKS = vendor(FAQ, 'How can I obtain a universally unique MAC/Ethernet address?', 'Blocks of universally unique MAC addresses');
 const FAQ_SINGLE = vendor(FAQ, 'How can I obtain a universally unique MAC/Ethernet address?', 'Individual (i.e., single) addresses');
 const FAQ_STD = vendor(FAQ, 'What standards are involved with EUI-48, EUI-64, OUI and CID assignments?', 'provides general descriptions on use of EUI-48');
 const FAQ_COLON = vendor(FAQ, 'What is an Individual Address Block (IAB)?', 'the OUI value 00:50:C2');
@@ -255,7 +254,7 @@ export default defineLesson({
           title: 'Everyone hears it',
           sub: 'A frame for the router',
           narrative:
-            'Your laptop has a packet for example.net. That’s beyond your home network, so it goes to your router first, in a **frame**. On the front of the frame are two **MAC addresses**: the router’s, 00:00:5E:00:53:01, where it’s going, and the laptop’s own, 00:00:5E:00:53:10, where it’s from. The laptop sends it over the Wi-Fi. Wi-Fi is radio, so every device in range hears the frame: the router, the phone and the TV.',
+            'Your laptop has a packet for example.net. That’s beyond your home network, so it goes to your router first, in a **frame**. On the front of the frame are two **MAC addresses**: the router’s, 00:00:5E:00:53:01, where it’s going, and the laptop’s own, 00:00:5E:00:53:10, where it’s from. The laptop sends it over the Wi-Fi. Every device in range hears the frame: the router, the phone and the TV.',
           deep: [
             {
               text: 'Anybody in radio range can see a Wi-Fi device’s MAC address, and some places might use it to track movement.',
@@ -275,7 +274,7 @@ export default defineLesson({
           title: 'Only the match keeps it',
           sub: 'Each device compares addresses',
           narrative:
-            'Each device reads the frame’s destination and compares it with its own MAC address. The router’s matches, so the router keeps the frame and reads the packet inside. The phone’s and the TV’s don’t match, so they ignore it. A frame sent to one device’s address is kept by that device alone.',
+            'Each device reads the frame’s destination and compares it with its own MAC address. The router’s matches, so the router keeps the frame. The phone’s and the TV’s don’t match, so they ignore it. A frame sent to one device’s address is kept by that device alone.',
           deep: [
             {
               text: 'A card can be set to keep every frame it hears, not just those for it.',
@@ -386,9 +385,9 @@ export default defineLesson({
           },
           {
             id: 'term-ra',
-            idea: 'Who hands out the first halves, in blocks',
+            idea: 'The body that gives each organization its own first half',
             name: 'IEEE Registration Authority',
-            cite: [rfc('rfc-9542', '1.2'), FAQ_BLOCKS],
+            cite: [rfc('rfc-9542', '1.2'), rfc('rfc-9542', '2.1'), FAQ_OUI, EUI_OUI],
           },
           {
             id: 'term-random',
