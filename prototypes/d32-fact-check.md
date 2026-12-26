@@ -203,3 +203,89 @@ The rule is the project's: true in the ordinary case passes; what would leave a 
 | ✅ | DNS resolver: turns names into IP addresses | every map that shows its second lines | RFC 1034 §5.2.1; RFC 9499 §6 | Its ordinary job for a browser. It gives other answers too, such as the MX record in SMTP step 4, whose reply here also carries the address. |
 
 Not listed, because they state nothing about the network: the windows' names, and the addresses in their bars, which match each lesson's own example names.
+
+## Re-check, 2026-12-26
+
+Checked by `claude-opus-5-6`, on branch `redesign-beats` at `1db0a90`: the words that changed since `7512c75`. **5 of 5 ✅, no failure.** Both failures above are closed, and so are remarks 2, 3 and 4.
+
+The changes were played through again in order with the lessons' own events, by the same rule. Every section quoted was opened at the RFC Editor in this run, and each RFC's standing read from its index: none of them is obsoleted. RFC 5321 is updated by RFC 7504, RFC 3207 by RFC 7817 and RFC 8314 by RFC 8997; none of the three touches what is said here.
+
+### 1. HTTPS, "Watcher sees: which site, not the page" / "which site" — ✅
+
+From m8 FINISHED (laptop) to the end, beside "Connection: encrypted" and, from m12, alone under the page with its padlock.
+
+- RFC 9849 §1, the name:
+  > The plaintext Server Name Indication (SNI) extension in ClientHello messages, which leaks the target domain for a given connection
+- RFC 9076 §5.1, the lookup before it:
+  > the HTTP traffic will be encrypted, but the DNS exchange prior to it will not be
+- RFC 8404 §3.1.1, the addresses and ports, which show for as long as the connection lasts:
+  > Session encryption at the application level, for example, TLS, currently allows access to the 5-tuple.
+- RFC 9846 §2, the page:
+  > Once the handshake is complete, the peers use the established keys to protect the application-layer traffic.
+
+It says what the lesson says ("Someone watching can still see which site you visit, but not what you read or type"), and the short form claims less, not something else. Left out: the sizes and timing still show, and can sometimes give a page away (RFC 9846 F.3), and Encrypted Client Hello with an encrypted lookup can hide the name. The lesson's Go deeper has the sizes and timing, and ECH. The table's "encrypted data, about 440 bytes" is about one message, and does not disagree.
+
+### 2. "setting up", the phone's form of "setting up encryption" — ✅
+
+HTTPS m6 to m8, TLS m1 to m6, SMTP m4 to m5 and m29 to m30, POP3 m4 to m5, IMAP m4 to m5. SSH, TCP and HTTP do not show it.
+
+- RFC 9846 §2, what is being set up:
+  > The handshake protocol allows peers to negotiate a protocol version, select cryptographic algorithms, authenticate each other (with client authentication being optional), and establish shared secret keying material.
+- RFC 8314 §3.2, that it starts as soon as TCP is open (§3.1 says the same for POP3, §3.3 for sending):
+  > a TLS handshake begins immediately
+- RFC 3207 §4, SMTP's second connection:
+  > After receiving a 220 response to a STARTTLS command, the client MUST start the TLS negotiation before giving any other SMTP commands.
+
+Read alone, "Connection: setting up" does not say what is being set up. It always comes between "not encrypted" (in SMTP's second connection "TLS asked for") and "encrypted", with a sentence that asks for an encrypted connection, so it is not taken for the TCP connection, which was open before. In TLS it stands beside "Shared keys: made" from m2 to m6, which is right: the handshake is not complete.
+
+### 3. IMAP, "Connection: encrypted, waiting" / "encrypted" — ✅
+
+From m18 + IDLING to m22 a6 OK; "encrypted" before and after it. A phone shows ", waiting" too if it has room for it; a screen reader always says it.
+
+- RFC 8314 §3.2, encrypted all along:
+  > protocol messages are exchanged as TLS application data for the remainder of the TCP connection
+- RFC 2177 §3, waiting:
+  > The IDLE command remains active until the client responds to the continuation
+- RFC 2177 §3, its end:
+  > The IDLE command is terminated by the receipt of a "DONE" continuation from the client
+
+Loose by one message: DONE (m21) ends IDLE at the server, and the word stays until the app has the server's a6 OK, which is where the lesson says that IDLE has ended. The phone's "encrypted" leaves the waiting out and is true throughout.
+
+### 4. SMTP, "Next stop: mx.example.org", gone at m34 — ✅
+
+"being looked up" from m19, the name from m20 to m34.
+
+- RFC 5321 §5.1, right from m20:
+  > gives the IP address of the SMTP server to which the message should be directed
+- RFC 5321 §4.1.1.4, and right until m34, m33 "Message: on its way" included:
+  > In sending a positive "250 OK" completion reply to the end of data indication, the receiver takes full responsibility for the message
+- RFC 5321 §6.1, what the 250 means:
+  > it is accepting responsibility for delivering or relaying the message
+
+What is left from m34 is "Message: on Sam’s server" and "Connection: encrypted". They agree with each other, with the lesson's "The final 250 means Sam’s server has accepted the message", and with the table's "250 accepted". The connection is still open there: the lesson ends before a QUIT.
+
+### 5. SMTP's name for a screen reader — ✅
+
+"Your message, “Saturday?”: Message on your laptop, connection not open yet, login not yet." This is what the code builds at the start, word for word, and `SceneBeats.test.tsx` expects it. “Saturday?” is the subject in the lesson's own message.
+
+- RFC 5321 §3.3, the message is still on the laptop, because it is sent last:
+  > Then, a DATA command initiates transfer of the mail data
+- RFC 9293 §3.5, no connection before the SYN and its answer. Figure 6 has both sides start from CLOSED and LISTEN, and the client reach ESTABLISHED on the SYN-ACK:
+  > <SEQ=300><ACK=101><CTL=SYN,ACK>
+- RFC 4954 §4, no login before AUTH:
+  > The AUTH command initiates a [SASL] authentication exchange between the client and the server.
+
+The later names are built the same way from the rows above, and end with "Message on Sam’s server, connection encrypted."
+
+### Any other string that changed
+
+None. The rest of the diff of `beats-windows.ts` and `SceneBeats.tsx` is sizes, places and which of a string's two forms is shown. A wide window can now show the short form where the long one does not fit; both forms were checked. "IP" for "IP address" in the narrowest phones was there before. Who sent a message to whom is left out in some panes without the window; nothing false is said.
+
+### Against the lessons reworded after `7512c75`
+
+Those are Firewalls, VPN, Proxies and TCP/UDP. The eight lessons that have the window did not change. **No contradiction.** What comes closest:
+
+- **HTTPS's "which site, not the page"** agrees with VPN (past the VPN server, HTTPS hides the page and not the address you reach) and with Proxies (a forward proxy knows which site you asked for, and cannot read what is encrypted).
+- **TCP's "3 held"** is TCP/UDP's "arrived, waiting for piece 2", and "1, 2, 3" comes at the same moment, when piece 2 arrives again.
+- **"Connection: open" at the SYN-ACK** is one message before TCP/UDP says "Now the connection is open", after the ACK. The window is the laptop's own side, which is open at the SYN-ACK (RFC 9293 §3.5, figure 6); the lesson speaks of both. The TCP lesson's own sentence at its ACK is the same, and it passed above.
+- **HTTPS's padlock:** Proxies says some browsers show it, HTTPS says many do. The window draws one browser, and neither lesson is contradicted.
