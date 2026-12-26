@@ -2,26 +2,39 @@
 {
   "slug": "glossary/pilot",
   "base": "9a981466631b00566aaae3a58118a77465b8a970e7538f78d95dd73127077a37",
-  "hash": "b4ab3ceda28097c8b7e156c9db42c7bb6d4fa4367c1b826c6fc50773a9b670fc",
+  "hash": "c31c0ff225841bb78be3d43fa41d5d7ff3c375d15764ebcc43cb11ff33f25590",
   "checked": "2026-12-25",
   "checker": "claude-opus-5-6",
   "verdicts": {
     "entry \"destination-unreachable\": names": "✅",
     "entry \"destination-unreachable\": statement \"destination-unreachable-1\"": "✅",
     "entry \"destination-unreachable\": statement \"destination-unreachable-2\"": "✅",
-    "entry \"destination-unreachable\": lessons": "✅"
+    "entry \"destination-unreachable\": lessons": "✅",
+    "entry \"ip-address\": names": "✅",
+    "entry \"ip-address\": statement \"ip-address-1\"": "✅",
+    "entry \"ip-address\": statement \"ip-address-2\"": "✅",
+    "entry \"ip-address\": statement \"ip-address-3\"": "✅",
+    "entry \"ip-address\": lessons": "✅"
   },
   "sources": [
+    { "id": "microsoft-tcpip-subnetting", "current": true, "checked": "2026-12-25" },
     { "id": "rfc-1812", "current": true, "checked": "2026-12-25" },
-    { "id": "rfc-792", "current": true, "checked": "2026-12-25" }
+    { "id": "rfc-1918", "current": true, "checked": "2026-12-25" },
+    { "id": "rfc-791", "current": true, "checked": "2026-12-25" },
+    { "id": "rfc-792", "current": true, "checked": "2026-12-25" },
+    { "id": "rfc-8200", "current": true, "checked": "2026-12-25" }
   ],
   "quotes": {
     "checked": "2026-12-25",
-    "count": 5,
-    "digest": "42a4cd081bf1208c6c8008bccc3201790673d1137a6b6630705d588ff37c5f50",
+    "count": 12,
+    "digest": "0cc15e90597266fb22943f43eabda8b81281f7731c0e0a362b172aa225c88346",
     "files": {
       "rfc-1812": "72c2c27fecd3eef085f978a8c0ee5f364877708bfc0251af1c8437b56ad2f56d",
-      "rfc-792": "58714393ded142bacf188d7e8977eef98f4110c4c87ac94595f750df5664c2c6"
+      "rfc-792": "58714393ded142bacf188d7e8977eef98f4110c4c87ac94595f750df5664c2c6",
+      "rfc-791": "6cfb387fcecfc1b72f2f69343c5b6951b5d263d708162e2b5c66ab8f394f6265",
+      "microsoft-tcpip-subnetting": "5e1698ee44b04d507ec13a5926e35486aadf7c274d2273e8d7e6647169ba2f6e",
+      "rfc-8200": "371ae3f133d562db5d6385e6def4ca9914c4f831be228ea7779fd28799c2f490",
+      "rfc-1918": "56c43465298772bc4d899923f1785b7b7bf8dd2c9f2f9a53422800ddc5cf9337"
     }
   }
 }
@@ -33,7 +46,9 @@
 
 ### entry "destination-unreachable": names — ✅
 
-- Note: The one name shown is the term itself. The entry's first statement uses it for the message, and both cited RFCs give the message that name.
+Name: "Destination unreachable".
+
+- Note: both cited RFCs use this as the message's name, and statement 1 gives it to the message.
 
 ### entry "destination-unreachable": statement "destination-unreachable-1" — ✅
 
@@ -45,24 +60,31 @@ Destination unreachable is the ICMP message sent back to a packet’s sender whe
   > (or next hop) is unreachable or a service is unavailable.
 - `rfc-792` §Destination Unreachable Message, page 5
   > If, in the destination host, the IP module cannot deliver the
-  > datagram because the indicated protocol module or process port is
+  > datagram  because the indicated protocol module or process port is
   > not active, the destination host may send a destination
   > unreachable message to the source host.
-- Note: RFC 792 defines this ICMP message: its format, its type and its first codes. RFC 1812 defines when an IPv4 router generates it, and adds further codes. Both markers are right.
-- Note: The statement is looser than the sources. Sending is not guaranteed, and a packet dropped for another reason, such as an expired time to live, gets a different ICMP message. It does not say otherwise, so a beginner is not misled.
-- Note: Neither RFC is obsoleted. RFC 4884, which updates RFC 792, adds a length field to this message and leaves its meaning alone; the other updates do not touch it.
+- Note: RFC 792 defines the message, its type and its first codes; RFC 1812 defines when a router generates it and adds codes. Both markers are right.
+- Note: the sentence leaves out that sending is not guaranteed, and that a packet dropped because its time to live ran out gets a different ICMP message. Neither makes the ordinary case false.
+- Note: neither RFC is obsoleted. RFC 4884, which updates RFC 792, adds a length field to this message and leaves its meaning alone; the other updates do not touch it.
 
 ### entry "destination-unreachable": statement "destination-unreachable-2" — ✅
 
 A router sends it when it has no route to the destination; the destination itself can send it when nothing there is using the packet’s protocol, or the UDP port it was for.
 
 - `rfc-792` §Destination Unreachable Message, page 4
+  > 0 = net unreachable;
+  > 1 = host unreachable;
   > 2 = protocol unreachable;
-  > 
   > 3 = port unreachable;
 - `rfc-792` §Destination Unreachable Message, page 5
+  > If, according to the information in the gateway's routing tables,
+  > the network specified in the internet destination field of a
+  > datagram is unreachable, e.g., the distance to the network is
+  > infinity, the gateway may send a destination unreachable message
+  > to the internet source host of the datagram.
+  > …
   > If, in the destination host, the IP module cannot deliver the
-  > datagram because the indicated protocol module or process port is
+  > datagram  because the indicated protocol module or process port is
   > not active, the destination host may send a destination
   > unreachable message to the source host.
 - `rfc-1812` §5.2.7.1
@@ -73,16 +95,83 @@ A router sends it when it has no route to the destination; the destination itsel
   > (e.g., UDP) is unable to demultiplex the datagram in the
   > transport layer of the final destination but has no protocol
   > mechanism to inform the sender;
-- Note: RFC 792 defines the message's codes and who sends each one. RFC 1812 defines the conditions for each code, the router's no-route case included. Both markers are right.
-- Note: Naming UDP for the port case agrees with RFC 1812, which keeps that code for a transport protocol that cannot tell the sender itself and gives UDP as its example.
-- Note: It leaves out the rarer causes, such as a needed fragmentation that is not allowed, a filter, or a last-hop host that does not answer. It rules none of them out.
-- Note: Neither RFC is obsoleted, and no update changes these conditions.
+- Note: RFC 792 defines the message and codes 0 to 5; RFC 1812 defines the codes and a router's duty to generate it. Both markers are right.
+- Note: the sentence names the common causes and leaves out the others, such as a host that does not answer on its own network, a packet too big to pass unsplit, and filtering. It also says plainly that a router sends it, where the RFCs allow it to stay silent.
+- Note: neither RFC is obsoleted, and no update changes these codes.
 
 ### entry "destination-unreachable": lessons — ✅
 
-- Note: The lesson term names the same ICMP message, in the same sense. Its idea line is plainer than the definition and agrees with it.
+- Note: the ICMP lesson's term is the same ICMP message, and its idea line says the same thing as statement 1 in fewer words.
+
+### entry "ip-address": names — ✅
+
+Name: "IP address".
+
+- Note: statement 1 names the thing this way, and the Microsoft page it cites uses the same name for it.
+
+### entry "ip-address": statement "ip-address-1" — ✅
+
+An IP address is the number the Internet Protocol uses to say where a device is on a network, so packets can be delivered to it.
+
+- `rfc-791` §2.3
+  > An address indicates where it is.
+  > …
+  > The internet protocol deals
+  > primarily with addresses.
+  > …
+  > Addresses are fixed length of four octets (32 bits).
+- `rfc-791` §1.4
+  > The internet modules use the addresses carried in the internet header
+  > to transmit internet datagrams toward their destinations.
+- `microsoft-tcpip-subnetting` §IP addresses: Networks and hosts
+  > An IP address is a 32-bit number. It uniquely identifies a host (computer or other device, such as a printer or router) on a TCP/IP network.
+- Note: RFC 791 defines the Internet Protocol and its version 4 addresses, so the marker is right. The Microsoft page is a second, independent source.
+- Note: the sentence leaves out the address's size, which differs between versions 4 and 6, and addresses that stand for a group of devices.
+- Note: RFC 791 is an Internet Standard and not obsoleted; its updates concern the service byte and the identification field, not addresses.
+
+### entry "ip-address": statement "ip-address-2" — ✅
+
+It is given to a network connection, so a device with several connections has several addresses.
+
+- `rfc-8200` §2
+  > interface    a node's attachment to a link.
+  > address      an IPv6-layer identifier for an interface or a set of
+  > interfaces.
+- `rfc-791` §2.3
+  > Some hosts will also have several physical
+  > interfaces (multi-homing).
+  > That is, provision must be made for a host to have several physical
+  > interfaces to the network with each having several logical internet
+  > addresses.
+- Note: RFC 8200 defines IPv6 and says what its addresses identify; RFC 791 defines IPv4 and how its addresses map to interfaces. Both markers are right.
+- Note: "network connection" is the everyday word for an interface. The sentence leaves out that one connection can hold several addresses, and that a connection may have none.
+- Note: RFC 8200 is an Internet Standard and not obsoleted; its one update, RFC 9673, concerns hop-by-hop options only.
+
+### entry "ip-address": statement "ip-address-3" — ✅
+
+It is unique within its own network; private addresses are reused on other networks.
+
+- `microsoft-tcpip-subnetting` §IP addresses: Networks and hosts
+  > It uniquely identifies a host (computer or other device, such as a printer or router) on a TCP/IP network.
+- `rfc-1918` §3
+  > The address space can thus be used
+  > by many enterprises. Addresses within this private address space will
+  > only be unique within the enterprise, or the set of enterprises which
+  > choose to cooperate over this space so they may communicate with each
+  > other in their own private internet.
+- Note: RFC 1918 defines the private address blocks and who may use them, so the marker is right. Uniqueness within a network is stated by both sources, which are independent.
+- Note: the sentence leaves out that public addresses are unique across the whole internet; naming only private ones as reused does not deny it. It also leaves out addresses shared by several devices on purpose.
+- Note: RFC 1918 is a Best Current Practice and not obsoleted; its update, RFC 6761, concerns domain names only. Its one erratum rewords a phrase and changes nothing here.
+
+### entry "ip-address": lessons — ✅
+
+- Note: all four lesson terms name the same thing in the same sense. The two DHCP lines describe one laptop's address, the HTTP line is thinner, and the IP line matches statement 1. None contradicts the definition.
 
 ## Sources
 
-- `rfc-1812`: read from the RFC Editor on 2026-12-25. Its RFC Editor record shows a Proposed Standard, not obsoleted, updated by RFC 2644 (directed broadcasts) and RFC 6633 (Source Quench). Neither changes this message.
-- `rfc-792`: read from the RFC Editor on 2026-12-25. Its RFC Editor record shows an Internet Standard, not obsoleted, updated by RFC 950, RFC 4884, RFC 6633 and RFC 6918. All four were searched for this message; only RFC 4884 touches it, and it keeps the meaning of the existing fields.
+- microsoft-tcpip-subnetting: live, not archived, applies to supported Windows versions, last updated February 2026. Checked 2026-12-25.
+- rfc-1812: Proposed Standard, not obsoleted; updated by RFC 2644 and RFC 6633, neither of which changes the cited section. Checked 2026-12-25.
+- rfc-1918: Best Current Practice, not obsoleted; updated by RFC 6761. Checked 2026-12-25.
+- rfc-791: Internet Standard, not obsoleted; updated by RFC 1349, RFC 2474 and RFC 6864. Checked 2026-12-25.
+- rfc-792: Internet Standard, not obsoleted; updated by RFC 950, RFC 4884, RFC 6633 and RFC 6918. Checked 2026-12-25.
+- rfc-8200: Internet Standard, not obsoleted; updated by RFC 9673. Checked 2026-12-25.
