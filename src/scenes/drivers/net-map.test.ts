@@ -13,7 +13,7 @@ import { deriveState, slotsFor, stepEvents, type AppliedCue } from '../../engine
 import { showSweep } from '../../test/show-sweep';
 import { sha256 } from '../../test/figure-hash';
 import { sceneViewOf, type PlayOptions, type SceneDriver, type SceneView } from '../driver';
-import { withoutD11, withoutVpn } from '../../test/svg-groups';
+import { oldCallout, withoutD11, withoutVpn } from '../../test/svg-groups';
 import { DRIVERS } from './index';
 import { netMapDriver, parseConn } from './net-map';
 
@@ -941,7 +941,7 @@ test('the figure drawn for Router’s lesson is the approved prototype’s, tag 
   const theirs = /<svg data-figure="net-map"[\s\S]*?<\/svg>(?=<\/div>)/.exec(proto)![0];
   const lines = (svg: string): string[] => svg.split('><');
   // D11's phone is drawn hidden on every map; the prototype was drawn before it, so its groups come out whole first.
-  expect(lines(withoutD11(withoutVpn(drawNetMap(['ip:web']).svg)))).toEqual(lines(theirs));
+  expect(lines(withoutD11(withoutVpn(oldCallout(drawNetMap(['ip:web']).svg))))).toEqual(lines(theirs));
 });
 
 // ---------------------------------------------------------------- D11 / B13: the phone, the stranger, Ports' server, ARP's row that leaves

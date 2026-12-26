@@ -1,0 +1,326 @@
+/* The Network pane one beat at a time (SceneBeats.tsx; prototypes/d31-network-pane.md): the map stands where SceneBeats'
+   fit puts it, and the additions take the callouts' type and the log's marks. Every word is 12px or more as shown. */
+
+.stage__figure[data-beats] > svg,
+.stage__figure[data-beats] > astro-slot > svg {
+  inset: var(--fig-top) calc(-1 * var(--fig-shift)) auto var(--fig-shift);
+  height: var(--fig-height);
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  overflow: visible;
+}
+/* The callouts keep their size where that is 12px or more, and are 12px where the map is smaller. */
+.stage__figure[data-beats] .nm-call .nm-name { font-size: max(11.5px, 12px * var(--per-px)); }
+.stage__figure[data-beats] .nm-call .nm-addr { font-size: max(12.5px, 12px * var(--per-px)); }
+.stage__figure[data-beats='names'] .nm-call .nm-name { letter-spacing: .04em; }
+.stage__figure[data-beats='names'] .nm-call :is(.nm-sub, .nm-addr, .nm-state) { display: none; }
+/* The window says what the laptop's own status line would. */
+.stage__figure[data-beats]:has(.beats) #nm-lapState { display: none; }
+/* On a small map the web server's name stands over it, as the laptop's and the resolver's do, and leaves the moving words their lane. */
+.stage__figure[data-beats='names'] [data-layer] .nm-name { text-anchor: middle; transform: translate(47px, -192px); }
+/* "Your mailbox" is longer: it ends where its plate does, so it stays in the pane. */
+.stage__figure[data-beats='names'] [data-layer$=':mail'] .nm-name { text-anchor: end; transform: translate(127px, -192px); }
+/* SMTP's two servers: your own has its name over it too, and Sam's, which stands lower, has it under it. */
+.stage__figure[data-beats='names'] [data-layer='smtp:out'] .nm-name { text-anchor: end; transform: translate(146px, 70px); }
+.stage__figure[data-beats='names'] [data-layer='smtp:in'] .nm-name { text-anchor: end; transform: translate(303px, 20px); }
+.stage__figure[data-beats='names'] [data-layer] .nm-call :is(.nm-lead, .nm-lead-dot) { display: none; }
+/* And on the smallest the internet has the name on its plate alone. */
+.stage__figure[data-low] .nm-call:not(:has(#nm-lapAddr), [data-base] *, [data-layer] *) { display: none; }
+
+/* SMTP's five names do not fit the narrowest phone's map, nor a small one (TIGHT): there it names the places its step touches. */
+.stage__figure:is([data-low][data-room='narrow'], [data-tight]):is([data-back~='in'], [data-back~='out'], [data-back~='laptop'])[data-back~='resolver'] [data-base='resolver'] .nm-call,
+.stage__figure:is([data-low][data-room='narrow'], [data-tight])[data-back~='in'] [data-layer='smtp:in'] .nm-call,
+.stage__figure:is([data-low][data-room='narrow'], [data-tight])[data-back~='laptop'] .nm-call:has(#nm-lapAddr) { display: none; }
+/* And there your mail server's name stands over the middle of its plate, for the map is narrower than the laptop's name and it. */
+.stage__figure[data-low][data-room='narrow'] [data-layer='smtp:out'] .nm-name { text-anchor: middle; transform: translate(73px, 70px); }
+
+/* Where the internet has given up its own name, the laptop has its name over it: further left it would leave a phone's pane. */
+.stage__figure[data-low][data-room]:not([data-side]) .nm-call:has(#nm-lapAddr) .nm-name { transform: translate(60px, 0); }
+
+/* On SMTP's small map it ends 6px before your mail server's name (`NAME` in SceneBeats.tsx), over the laptop. */
+.stage__figure[data-tight][data-low][data-room='phone']:not([data-side]):has(.beats[data-three]) .nm-call:has(#nm-lapAddr) .nm-name { text-anchor: end; transform: translate(calc(590px - 136px * var(--per-px)), 0); }
+/* Sam's name stands beside his server, and its lead would run through it. */
+.stage__figure[data-beats] [data-layer='smtp:in'] :is(.nm-lead, .nm-lead-dot) { display: none; }
+
+/* What is not part of this step steps back: its drawing fades, and its words stay readable. */
+.stage__figure[data-beats] :is([data-base='resolver'], [data-layer]):not(:has(.nm-call)) { transition: opacity 300ms ease; }
+.stage__figure[data-back~='resolver'] [data-base='resolver']:not(:has(.nm-call)),
+.stage__figure[data-back~='site'] [data-layer]:not(:has(.nm-call)),
+.stage__figure[data-back~='out'] [data-layer='smtp:out']:not(:has(.nm-call)),
+.stage__figure[data-back~='in'] [data-layer='smtp:in']:not(:has(.nm-call)) { opacity: .38; }
+.stage__figure[data-back~='resolver'] [data-base='resolver'] :is(.nm-name, .nm-addr),
+.stage__figure[data-back~='site'] [data-layer] :is(.nm-name, .nm-addr),
+.stage__figure[data-back~='out'] [data-layer='smtp:out'] :is(.nm-name, .nm-addr),
+.stage__figure[data-back~='in'] [data-layer='smtp:in'] :is(.nm-name, .nm-addr) { fill: var(--muted); font-weight: 400; }
+
+.beats {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.beats__lead {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.beats__lead path { fill: none; stroke: var(--line-strong); }
+.beats__lead circle { fill: var(--muted); }
+.beats__band {
+  position: absolute;
+  display: flex;
+  gap: 16px;
+}
+
+/* ---- what the browser has */
+.beats__has {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--card);
+}
+.beats__bar {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  margin: 0;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--card-2);
+  color: var(--ink);
+  font: 500 12px/21px var(--mono);
+  white-space: nowrap;
+}
+.beats__bar b { color: var(--ink-strong); font: 700 13px/21px var(--sans); }
+.beats__facts {
+  display: grid;
+  flex: 1;
+  grid-template-columns: auto 1fr;
+  align-content: center;
+  gap: 3px 12px;
+  margin: 0;
+  padding: 0 8px;
+  color: var(--muted);
+  font: 400 13px/18px var(--sans);
+}
+.beats__facts dd { margin: 0; }
+.beats__facts dd[data-known] { color: var(--ink-strong); font: 700 13px/18px var(--mono); }
+.beats__facts dd[data-known] i { color: var(--ink); font: 400 13px/18px var(--sans); }
+.beats__facts[data-rows='3'] { gap: 1px 12px; }
+.beats__facts dd[data-way] { color: var(--ink); }
+/* The row that has just changed, of three: a tint that rests with the window's edge. */
+.beats__facts[data-rows='3'] dd[data-fresh] { animation: beats-row calc(900ms * var(--beat)) ease-out; }
+@keyframes beats-row { 0%, 60% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--here) 32%, var(--card)); background: color-mix(in srgb, var(--here) 32%, var(--card)); } }
+/* Numbered pieces: here (solid), held or missing (its word, and an outline or a dashed one), unread (filled), marked for deletion
+   (struck out), asked for (the request's colour). */
+.beats__facts dt { white-space: nowrap; }
+.beats__chips { display: flex; gap: 3px; }
+.beats__chips span { flex: none; padding: 0 4px; border: 1px solid var(--line-strong); border-radius: 3px; background: var(--tile); color: var(--ink-strong); font: 700 12px/13px var(--mono); }
+.beats__chips i { margin-inline-start: 4px; font: 500 12px/13px var(--sans); }
+.beats__chips [data-state='missing'] { border-color: var(--ink); border-style: dashed; background: none; }
+.beats__chips :is([data-state='held'], [data-state='marked']) { background: none; }
+.beats__chips [data-state='unread'] { border-color: var(--ink-strong); background: var(--ink-strong); color: var(--card); }
+.beats__chips [data-state='marked'] { text-decoration: line-through; text-decoration-thickness: 2px; }
+.beats__chips [data-state='marked'] i { display: none; }
+.beats__chips [data-asked] { border-color: var(--request); box-shadow: 0 0 0 1px var(--request); }
+/* A terminal: what the server has sent back, and the cursor. */
+.beats__term { flex: 1; margin: 0; padding: 4px 8px; color: var(--ink-strong); font: 500 13px/18px var(--mono); white-space: pre-wrap; }
+.beats__term i { display: inline-block; width: 7px; height: 13px; background: var(--ink); vertical-align: -2px; }
+.beats__lock { width: 9px; height: 11px; margin-inline-end: 5px; vertical-align: -1px; }
+.beats__lock rect { fill: var(--here); }
+.beats__lock path { fill: none; stroke: var(--here); stroke-width: 1.4; }
+/* Under a page, one row. */
+.beats__page + .beats__facts { flex: none; padding-bottom: 3px; }
+.beats__page:has(+ .beats__facts) .beats__words { gap: 5px; }
+.beats__page:has(+ .beats__facts) i:last-child { display: none; }
+.beats__html {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: 0 8px;
+  color: var(--ink);
+  font: 500 12px/17px var(--mono);
+  white-space: pre;
+}
+.beats__html mark { background: none; color: var(--request); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.beats__page { display: flex; flex: 1; align-items: center; gap: 12px; padding: 0 10px; }
+.beats__logo { display: grid; flex: none; width: 38px; height: 38px; border: 1px dashed var(--line-strong); border-radius: 4px; place-items: center; }
+.beats__logo[data-asked] { border: 2px dashed var(--request); }
+.beats__logo:has(svg) { border-color: transparent; }
+.beats__logo svg { width: 38px; height: 38px; }
+.beats__logo path { fill: var(--here); }
+.beats__logo circle { fill: var(--card); }
+.beats__words { display: grid; flex: 1; gap: 6px; max-width: 190px; }
+.beats__words b { color: var(--ink-strong); font: 700 16px/1 var(--display); }
+.beats__words i { height: 5px; border-radius: 1px; background: var(--line-strong); }
+.beats__words i:last-child { width: 70%; }
+
+/* ---- what is happening */
+.beats__line { flex: 1; min-width: 0; align-self: center; }
+.beats__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  margin: 0 0 4px;
+  color: var(--muted);
+  font: 400 13px/18px var(--sans);
+}
+.beats__kind { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.beats__kind[data-kind='request'] { color: var(--request); }
+.beats__kind[data-kind='response'] { color: var(--response); }
+.beats__kind[data-kind='dropped'] { color: var(--blocked); }
+.beats__count { margin-inline-start: auto; }
+.beats__say { margin: 0; color: var(--ink-strong); font: 500 16px/22px var(--sans); }
+
+/* ---- the message's words */
+.beats__tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px 3px 6px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--ink-strong);
+  font: 700 14px/18px var(--mono);
+  visibility: hidden;
+  white-space: nowrap;
+  will-change: transform;
+}
+.beats__tag[data-kind='request'] { border-color: var(--request); }
+.beats__tag[data-kind='response'] { border-color: var(--response); }
+.beats__tag[data-taken] { opacity: 0; transition: opacity calc(250ms * var(--beat)) ease; }
+
+/* What has just arrived: the browser's edge lights for a moment, then rests. */
+.beats__has[data-new] { animation: beats-new calc(900ms * var(--beat)) ease-out; }
+@keyframes beats-new {
+  0%, 60% { border-color: var(--here); box-shadow: 0 0 0 1px var(--here); }
+}
+
+/* Under the map, where the lesson's longest sentence takes three lines at the page's size: a size smaller. */
+.stage__figure[data-room='wide'][data-line='short'] .beats__say { font-size: 14px; line-height: 18px; }
+
+/* A low band sets its lines closer. */
+.stage__figure[data-close] {
+  .beats__bar, .beats__bar :is(b, span) { line-height: 16px; }
+  .beats__facts { gap: 1px 10px; }
+  .beats__facts, .beats__facts dd, .beats__facts dd[data-known] i { font-size: 12px; line-height: 15px; }
+  .beats__html { line-height: 14px; }
+  .beats__logo, .beats__logo svg { width: 28px; height: 28px; }
+  .beats__term { padding-block: 1px; font-size: 12px; line-height: 15px; }
+}
+/* Rows too wide for a phone's window at 13px. */
+.beats__facts[data-snug], .beats__facts[data-snug] :is(dt, dd, dd[data-known] i) { font-size: 12px; }
+/* A phone's width: who sent it to whom has a line of its own. */
+.stage__figure:is([data-room='phone'], [data-room='narrow']) {
+  .beats__band { gap: 10px; }
+  .beats__bar, .beats__facts, .beats__html, .beats__term { padding-inline: 7px; }
+  .beats__facts { gap: 1px 8px; }
+  .beats__page { gap: 10px; }
+  .beats__line { align-self: flex-start; }
+  .beats__who { margin-bottom: 1px; font-size: 12px; line-height: 15px; }
+  .beats__count { order: 1; }
+  .beats__way { flex: 1 0 100%; order: 2; }
+  .beats__say { font-size: 13px; line-height: 15px; }
+}
+/* Three rows in a phone's width: closer to their names and a size smaller, and in the narrowest the values are in the page's own type, so each fits whole. */
+.stage__figure:is([data-room='phone'], [data-room='narrow']) .beats[data-three] .beats__facts { column-gap: 6px; :is(dt, dd, dd[data-known] i) { font-size: 12px; } }
+.stage__figure[data-room='narrow'] .beats[data-three] .beats__facts dd { font-family: var(--sans); }
+.stage__figure[data-room='narrow'] .beats[data-three] {
+  .beats__facts { padding-top: 1px; :is(dt, dd) { line-height: 14px; } }
+  .beats__way { flex: 1; white-space: normal; }
+}
+/* There a piece's look says what its word would: the sentence beside it has the word. */
+.stage__figure:not([data-side]):is([data-room='phone'], [data-room='narrow']) .beats__chips i { display: none; }
+/* A long sentence in a phone's width: the mark alone says request or reply, and the count follows the sentence. */
+.stage__figure[data-room='phone']:not([data-side], [data-alone]) .beats__line[data-long] {
+  .beats__who { gap: 5px; }
+  .beats__kind span, .beats__count { display: none; }
+  .beats__way { flex: 1; order: 0; }
+  .beats__say { font-size: 12px; line-height: 14px; }
+  .beats__say::after { content: '  ' attr(data-count); color: var(--muted); font-weight: 400; }
+}
+/* The narrowest phones: the mark alone says request or reply, and the count follows the sentence. */
+.stage__figure[data-room='narrow'] {
+  .beats__band { gap: 8px; }
+  .beats__bar, .beats__facts, .beats__html, .beats__term { padding-inline: 5px; }
+  .beats__facts { display: block; padding-top: 3px; white-space: nowrap; }
+  .beats__facts dt { float: left; clear: left; margin-inline-end: 5px; }
+  .beats__bar { letter-spacing: -.3px; }
+  .beats__html { letter-spacing: -.8px; }
+  .beats__words i:last-child { display: none; }
+  .beats__who { flex-wrap: nowrap; gap: 5px; line-height: 14px; white-space: nowrap; }
+  .beats__kind { gap: 0; }
+  .beats__kind span { display: none; }
+  .beats__way { flex: none; order: 0; }
+  .beats__count { display: none; }
+  .beats__say { font-size: 12px; font-weight: 400; line-height: 14px; }
+  .beats__say::after { content: '  ' attr(data-count); color: var(--muted); }
+}
+/* Beside the map: the line over the window, each with a height of its own, so nothing shifts as their words change. */
+.stage__figure[data-side] {
+  .beats__bar, .beats__bar :is(b, span) { line-height: 19px; }
+  .beats__band { flex-direction: column; justify-content: space-between; gap: 0; }
+  .beats__line { flex: none; order: -1; width: 100%; }
+  .beats__html { padding-bottom: 1px; }
+  .beats__who { gap: 0 8px; font-size: 12px; line-height: 16px; }
+  .beats__say { font-size: 14px; line-height: 18px; }
+  &[data-line] .beats__say { font-size: 13px; line-height: 16px; }
+  /* The mark alone says request or reply, and who sent it to whom stands by it. */
+  &[data-line='row'] {
+    .beats__who { flex-wrap: nowrap; white-space: nowrap; }
+    .beats__kind span { display: none; }
+    .beats__way { flex: 0 1 auto; order: 0; }
+  }
+}
+.stage__figure[data-small] .beats__tag { padding-block: 2px; font-size: 12px; line-height: 14px; }
+/* On a map this small the laptop's name stands over the laptop, clear of the resolver, and needs no line to it. */
+.stage__figure[data-low]:not([data-side]) .nm-call:has(#nm-lapAddr) .nm-name { text-anchor: middle; }
+.stage__figure[data-low]:not([data-side]) .nm-call:has(#nm-lapAddr) :is(.nm-lead, .nm-lead-dot) { display: none; }
+
+/* A pane too low for the window: the line has the message's words, and each place its name over it, those the step does not touch without one. */
+.stage__figure[data-alone] {
+  .beats__kind b { color: var(--ink-strong); font: 700 13px/16px var(--mono); }
+  &[data-line='small'] .beats__say { font-size: 12px; line-height: 14px; }
+  &[data-side] .beats__band { justify-content: center; }
+  .nm-call :is(.nm-lead, .nm-lead-dot) { display: none; }
+  .nm-call:has(#nm-lapAddr) .nm-name { text-anchor: end; transform: translate(224px, 0); }
+  [data-base='resolver'] .nm-name { text-anchor: middle; transform: translate(38px, 0); }
+  [data-layer='smtp:out'] .nm-name { text-anchor: start; transform: translate(0px, 70px); }
+  [data-layer='smtp:in'] .nm-name { text-anchor: start; transform: translate(275px, -25px); }
+  /* Over the line, or where the map is smaller than its names: each over the middle of its plate, your mail server's in from the pane's end, Sam's under his;
+     and as far from there as `fitOf` says, to stand in the pane and clear of the next. */
+  &[data-over] {
+    &[data-low][data-room] .nm-call:has(#nm-lapAddr) .nm-name { text-anchor: middle; transform: translate(calc(60px + var(--name-l)), var(--name-d)); }
+    [data-layer] .nm-name { transform: translate(calc(47px + var(--name-s)), -192px); }
+    [data-layer$=':mail'] .nm-name { text-anchor: middle; transform: translate(calc(50px + var(--name-s)), -192px); }
+    [data-layer='smtp:out'] .nm-name { transform: translate(calc(-25px + var(--name-s)), 70px); }
+    [data-layer='smtp:in'] .nm-name { text-anchor: end; transform: translate(303px, 20px); }
+  }
+  &[data-back~='resolver'] [data-base='resolver'] .nm-call,
+  &[data-back~='site'] [data-layer] .nm-call,
+  &[data-back~='in'] [data-layer='smtp:in'] .nm-call,
+  &[data-back~='out'] [data-layer='smtp:out'] .nm-call,
+  &[data-back~='laptop'] .nm-call:has(#nm-lapAddr) { display: none; }
+}
+/* Where it has one row for them: the message's words, who sent it to whom if that fits, and which message it is. */
+.stage__figure[data-alone]:is([data-line='row'], [data-line='small']) {
+  .beats__who { flex-wrap: nowrap; gap: 8px; white-space: nowrap; }
+  .beats__way { flex: 0 1 auto; order: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beats__has[data-new], .beats__facts dd[data-fresh] { animation: none; }
+  .beats__tag[data-taken], .stage__figure[data-beats] :is([data-base='resolver'], [data-layer]) { transition: none; }
+}

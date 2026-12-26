@@ -1,13 +1,15 @@
-import { useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import type { FigureId } from '../art/scenes/types';
 import type { SceneEvent, Unit } from '../content/schema';
 import type { PlaybackState } from '../engine/playback';
 import type { DerivedState } from '../engine/timeline';
+import { playsInBeats } from '../scenes/beats';
 import { sceneViewOf, type PanelMark, type PlayOptions, type SceneDriver, type SceneView } from '../scenes/driver';
 import { DRIVERS } from '../scenes/drivers';
 import { SequenceView } from '../scenes/SequenceView';
 import { UnitPanel } from './panels/UnitPanel';
+import { backOf, SceneBeats, tagAt, TIGHT, useFit } from './SceneBeats';
 
 export interface ScenePanelProps {
   unit: Unit;
@@ -148,6 +150,27 @@ export function ScenePanel({ unit, figure, figureData, derived, playback, reduce
   // `pendingEvent(lesson, playback)`, from what is already derived: `derived.events` is the step's events.
   const pending = playback.mode === 'step' || playback.mode === 'run' ? (derived.events[playback.eventIndex] ?? null) : null;
 
+  // One beat at a time (src/scenes/beats.ts, SceneBeats): where the map and the band under it stand, the play that is on, and
+  // whether its message has been taken in. Learn and Practice keep the plain map.
+  const step = derived.slot.kind === 'step' ? unit.steps[derived.slot.step - 1]! : null;
+  const fit = useFit(figureBox, playsInBeats(unit) && (step !== null || derived.slot.kind === 'overview'), unit, step === null ? null : derived.slot.step);
+  const [flight, setFlight] = useState<{ for: PlaybackState; taken: boolean } | null>(null);
+  const tag = useRef<HTMLDivElement>(null);
+  const seat = useRef<[number, number] | null>(null);
+  /** Puts the message's words where they belong for the place the message is in (`tagAt`). */
+  const placeTag = () => {
+    const el = tag.current;
+    if (el === null || fit === null || seat.current === null || pending?.type !== 'message') return;
+    const [left, top] = tagAt(pending, seat.current, [el.offsetWidth, el.offsetHeight], fit, figureBox.current!.clientWidth);
+    el.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)`;
+    el.style.visibility = 'visible';
+  };
+  const putTag = useRef(placeTag);
+  useLayoutEffect(() => {
+    putTag.current = placeTag;
+    placeTag();
+  });
+
   // The playback state the latest play was started for. A play starts once per state, so a return to Network does not replay.
   // `figureData` is here because new data remakes the driver (the effect above), and the new driver must show the scene too.
   const playedFor = useRef<PlaybackState | null>(null);
@@ -175,13 +198,32 @@ export function ScenePanel({ unit, figure, figureData, derived, playback, reduce
         if (signal.aborted) return;
         setMarks((m) => ({ for: playback, list: m.for === playback ? [...m.list, mark] : [mark] }));
       },
+      ...(scene.beats !== undefined
+        ? {
+            onSeat: (x: number, y: number) => {
+              seat.current = [x, y];
+              putTag.current();
+            },
+            onLand: () => {
+              if (!signal.aborted) setFlight({ for: playback, taken: true });
+            },
+          }
+        : {}),
     });
+    if (scene.beats !== undefined) setFlight({ for: playback, taken: false });
     return () => {
       controller.abort();
       if (running.current === controller) running.current = null;
       setMarks(NO_MARKS);
+      seat.current = null;
+      setFlight(null);
     };
   }, [view, scene, playback, pending, reducedMotion, figureData]);
+
+  // The next lesson may play as it always has: React clears the figure's sizes and leaves an empty style, which goes too.
+  useLayoutEffect(() => {
+    if (fit === null && figureBox.current?.getAttribute('style') === '') figureBox.current.removeAttribute('style');
+  }, [fit]);
 
   // The event's marks go with its play: they show only while that very play is on, so the render that applies the event
   // (or moves the learner on) already has none, before the cleanup above has cleared them.
@@ -245,8 +287,40 @@ export function ScenePanel({ unit, figure, figureData, derived, playback, reduce
         </h2>
       </div>
       <div className="console__scene">
-        <div ref={figureBox} className="stage__figure" hidden={view !== 'network'}>
+        <div
+          ref={figureBox}
+          className="stage__figure"
+          hidden={view !== 'network'}
+          {...(fit === null
+            ? {}
+            : {
+                'data-beats': fit.names ? 'names' : 'full',
+                'data-side': fit.side ? '' : undefined,
+                'data-low': fit.low ? '' : undefined,
+                'data-line': fit.line !== 'full' ? fit.line : undefined,
+                'data-alone': fit.alone ? '' : undefined,
+                'data-over': fit.over ? '' : undefined,
+                'data-tight': fit.deep && !fit.alone && fit.scale < TIGHT ? '' : undefined,
+                'data-small': fit.scale < 0.64 ? '' : undefined,
+                'data-room': fit.room,
+                'data-close': fit.close ? '' : undefined,
+                'data-back': backOf(unit, derived),
+                style: { '--fig-top': `${fit.top}px`, '--fig-shift': `${fit.shift}px`, '--fig-height': `${fit.height}px`, '--per-px': 1 / fit.scale, '--name-l': `${fit.nameShift.laptop / fit.scale}px`, '--name-d': `${fit.nameShift.down / fit.scale}px`, '--name-s': `${fit.nameShift.server / fit.scale}px` } as CSSProperties,
+              })}
+        >
           {figure}
+          {fit === null || step === null ? null : (
+            <SceneBeats
+              unit={unit}
+              step={step}
+              derived={derived}
+              flight={flight?.for === playback ? pending : null}
+              taken={flight?.for === playback && flight.taken}
+              speed={playback.speed}
+              fit={fit}
+              tag={tag}
+            />
+          )}
         </div>
         {view === 'sequence' ? <SequenceView parties={unit.scene.parties} rows={derived.log} current={current} /> : null}
       </div>

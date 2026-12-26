@@ -24,6 +24,9 @@ export const PHONE_OPEN = '<g data-base="phone" data-hidden="">';
 export const STRANGER_OPEN = '<g data-layer="nat:stranger" display="none">';
 export const SERVER_OPEN = '<g data-layer="ports:server" display="none">';
 
+/** The resolver's callout as it was before D32, the one line of the drawing that changed: what the hashes were taken with. */
+export const oldCallout = (svg: string): string => svg.replace('turns names into IP addresses', 'turns names into numbers');
+
 /** The map without D11's parts: what the mockup's hash and Router's prototype describe. */
 export const withoutD11 = (svg: string): string => [PHONE_OPEN, STRANGER_OPEN, SERVER_OPEN].reduce((out, open) => groupsOf(out, open).rest, svg);
 

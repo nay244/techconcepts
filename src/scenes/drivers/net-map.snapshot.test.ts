@@ -18,7 +18,9 @@ import { netMapDriver } from './net-map';
  * index: the SHA-256 of `deriveState` (check 4), of the driver's figure after `show` with every layer group the unit
  * does not show cut, and its aria-label (check 4g); every event's duration (check 3); and the SHA-256 of today's SVG
  * (check 1). The states and figures of What is HTTP, What is TCP, What is HTTPS, What is TLS, What is SSH, What is SMTP, What is POP3, What is IMAP, What is UDP, What is IP, What is DNS, What is DHCP, What is ICMP, What is FTP, TCP/UDP, ARP and Ports were recorded
- * again on 2026-12-25 and 26, when their words changed (docs/voice.md); the durations, the SVG and every other lesson are as they were. Recorded with `WRITE_SNAPSHOT=1 npx vitest run src/scenes/drivers/net-map.snapshot.test.ts`.
+ * again on 2026-12-25 and 26, when their words changed (docs/voice.md); the durations and every other lesson's are as they were.
+ * The SVG, the still maps and the figures were recorded again on 2026-12-25 for one line of the drawing, under the DNS
+ * resolver's name ("turns names into IP addresses"); the durations, the states and the aria-labels did not move. Recorded with `WRITE_SNAPSHOT=1 npx vitest run src/scenes/drivers/net-map.snapshot.test.ts`.
  */
 const lessonModules = import.meta.glob<Lesson>(['../../content/lessons/*.ts', '!../../content/lessons/*.test.ts'], { import: 'default', eager: true });
 const sha = (text: string): string => createHash('sha256').update(text).digest('hex');
@@ -84,9 +86,10 @@ const LAYER_SETS = 17;
 const FILE = 'src/scenes/drivers/net-map.snapshot.json';
 
 test('every existing net-map lesson draws, derives and times exactly as it did before the Proxies and VPN patches', () => {
+  const onFile = (): Snapshot => JSON.parse(readFileSync(FILE, 'utf8')) as Snapshot;
   // @ts-expect-error - no @types/node in this project; vitest runs under node
-  if (process.env.WRITE_SNAPSHOT === '1') writeFileSync(FILE, JSON.stringify(take(), null, 1) + '\n');
-  const before = JSON.parse(readFileSync(FILE, 'utf8')) as Snapshot;
+  if (process.env.WRITE_SNAPSHOT === '1') writeFileSync(FILE, JSON.stringify(take(recordedSlugs(onFile())), null, 1) + '\n');
+  const before = onFile();
   const now = take(recordedSlugs(before));
   // The 20 lessons give 409 events and 745 states; Router's fixture adds 20 events and 36 states.
   const real = (keys: string[]): number => keys.filter((k) => !k.startsWith('router-fixture/')).length;

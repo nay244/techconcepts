@@ -182,7 +182,7 @@ describe('the scene’s map', () => {
   test('the place names are the drawing’s own words, and the server’s address the scene’s', () => {
     expect(homePage().places).toEqual([
       { at: 'laptop', name: 'Your laptop', sub: '' },
-      { at: 'resolver', name: 'DNS resolver', sub: 'turns names into numbers' },
+      { at: 'resolver', name: 'DNS resolver', sub: 'turns names into IP addresses' },
       { at: 'internet', name: 'The internet', sub: 'routers pass messages along' },
       { at: 'web', name: 'Web server', sub: '', addr: '203.0.113.80' },
     ]);

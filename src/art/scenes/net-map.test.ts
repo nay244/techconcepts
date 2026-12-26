@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { normaliseFigure, sha256 } from '../../test/figure-hash';
-import { CAFE_OPEN, groupsOf, HOME_OPEN, PHONE_OPEN, PROXIES_OPENS, SERVER_OPEN, STRANGER_OPEN, VOICE_OPEN, VPN_SERVER_OPEN, VPN_WEB_OPEN, withoutD11, withoutVpn } from '../../test/svg-groups';
+import { CAFE_OPEN, groupsOf, HOME_OPEN, oldCallout, PHONE_OPEN, PROXIES_OPENS, SERVER_OPEN, STRANGER_OPEN, VOICE_OPEN, VPN_SERVER_OPEN, VPN_WEB_OPEN, withoutD11, withoutVpn } from '../../test/svg-groups';
 import { drawFigure } from './index';
 import { drawNetMap, type NetMapData } from './net-map';
 import { NET_MAP_BASE_PLACES, NET_MAP_LAYERS, NET_MAP_TAG_MAX, plateSites } from './net-map-layers';
@@ -77,7 +77,7 @@ test('drawNetMap matches the mockup map', async () => {
   expect(svg.split(TRAIL_EDGE)).toHaveLength(2);
   // D11's groups come out whole first: unwrapping the phone first would leave its parts in the hash.
   // D15b's come out the same way, and home's wrappers open, before Router's are unwrapped.
-  expect(await sha256(normaliseFigure(withoutRouterParts(groupsOf(withoutVpn(withoutProxies(withoutD11(svg))), VOICE_OPEN).rest)))).toBe(EXPECTED.svg);
+  expect(await sha256(normaliseFigure(withoutRouterParts(groupsOf(withoutVpn(withoutProxies(withoutD11(oldCallout(svg)))), VOICE_OPEN).rest)))).toBe(EXPECTED.svg);
   const { tops, routes, bays, ...mockup } = data as NetMapData;
   expect(Object.keys(tops)).toEqual(['isp', 'a', 'b', 'c', 'd']);
   expect(await sha256(JSON.stringify({ ...mockup, routes: withoutD11Routes(routes) }))).toBe(EXPECTED.data);
@@ -290,7 +290,7 @@ test('1a: without the two proxies layers the map is today’s, character for cha
   const { svg } = drawNetMap();
   expect(PROXIES_OPENS.map((open) => groupsOf(svg, open).groups.length)).toEqual([5, 5]);
   // With VPN's groups cut and home opened too (D15b), it is the same string.
-  const rest = withoutVpn(PROXIES_OPENS.reduce((out, open) => groupsOf(out, open).rest, svg));
+  const rest = withoutVpn(PROXIES_OPENS.reduce((out, open) => groupsOf(out, open).rest, oldCallout(svg)));
   expect(rest).toHaveLength(870295);
   expect(await sha256(rest)).toBe('4327eb6509888bc8fc1ff02b50407c4b75ad079f05385cded0a6cc00b5237165');
 });
@@ -397,7 +397,7 @@ const vpnHost = (): HTMLElement => {
 
 test('3: the chain that hashes to the mockup needs `withoutVpn`: without it the hash is another', async () => {
   const { svg } = drawNetMap();
-  const chain = (cut: (s: string) => string): string => normaliseFigure(withoutRouterParts(groupsOf(cut(withoutProxies(withoutD11(svg))), VOICE_OPEN).rest));
+  const chain = (cut: (s: string) => string): string => normaliseFigure(withoutRouterParts(groupsOf(cut(withoutProxies(withoutD11(oldCallout(svg)))), VOICE_OPEN).rest));
   expect(await sha256(chain(withoutVpn))).toBe(EXPECTED.svg);
   expect(await sha256(chain((s) => s))).not.toBe(EXPECTED.svg);
 });

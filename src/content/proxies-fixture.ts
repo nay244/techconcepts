@@ -126,6 +126,8 @@ export function proxiesFixture(): Lesson {
   const lesson = structuredClone(whatIsHttps);
   const unit = lesson.units[0]!;
   const template = unit.steps[0]!;
+  // An id of its own: HTTPS's plays one beat at a time (src/scenes/beats.ts), and Proxies does not.
+  unit.id = 'proxies';
   lesson.slug = 'proxies-fixture';
   unit.scene = scene();
   unit.steps = proxiesSteps.map(({ start, events }, i) => {
