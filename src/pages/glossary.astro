@@ -57,8 +57,9 @@ const LEAD = 'Definitions written for this site, each one checked against its so
 <style is:global>
 /* The index as running text, the word you choose wired to its definition. With no script: a dictionary, names at the
    left and definitions at the right. */
-/* What keyboard focus and addresses scroll to stays clear of the field, which sticks only with a script. */
-html.js { scroll-padding-top: 110px; }
+/* What keyboard focus and addresses scroll to stays clear of the field, which sticks only with a script, and a ring stays
+   clear of the window's foot. */
+html.js { scroll-padding-block: 110px 10px; }
 @media (max-width: 719px) { html.js { scroll-padding-top: 92px; } }
 .gl { position: relative; padding: clamp(18px, 2.4vw, 40px) var(--edge) 60px; overflow-x: clip; outline: 0; }
 .gl .t-huge { font-size: clamp(2.8rem, 5.6vw, 6rem); }
@@ -136,7 +137,7 @@ html:not(.js) .w:target a, html:not(.js) .w:target + .def .def__text { text-deco
 .none p:first-child { margin-bottom: 10px; color: var(--ink); font-size: var(--t-big); font-weight: 500; letter-spacing: -.035em; line-height: 1.08; overflow-wrap: anywhere; }
 
 /* ---- the definition, lit ---- */
-.js .def { position: relative; color: var(--ink); container-type: inline-size; }
+.js .def { position: relative; color: var(--ink); container-type: inline-size; overflow-wrap: anywhere; } /* a word too long for its line breaks */
 .js .def > * { position: relative; }
 .js .def__name { font-size: clamp(2.5rem, calc(100cqi / (var(--len) * var(--big, .62))), min(9.5rem, 18vh)); font-weight: 500; letter-spacing: -.022em; line-height: .94; outline: 0; }
 .js .def--two { --big: .9; }

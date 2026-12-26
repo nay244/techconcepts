@@ -484,34 +484,157 @@ test.describe('the Glossary page', () => {
     expect(await page.locator('#q').evaluate((e) => (e as HTMLInputElement).selectionStart)).toBe(2);
   });
 
-  test('G33: no focused word is behind the field, going back up from the footer or down from it', async ({ page }) => {
-    test.setTimeout(240_000);
-    for (const size of BOTH) {
+  test('G33: no stop is behind the field or past the window’s edge, walking every one there and back at five sizes', async ({ page }) => {
+    test.setTimeout(600_000);
+    const sizes = [
+      { width: 320, height: 640 },
+      { width: 375, height: 812 },
+      { width: 390, height: 844 },
+      { width: 768, height: 1024 },
+      { width: 1440, height: 900 },
+    ];
+    for (const size of sizes) {
       await visit(page, size);
-      for (const key of ['Shift+Tab', 'Tab']) {
-        if (key === 'Shift+Tab') await page.locator('.site-foot a').first().focus();
-        else await page.locator('nav.az a').last().focus();
-        const hidden: string[] = [];
+      // A definition with two meanings, its sources open, so their links are stops too.
+      await page.locator('#plain-text a').click();
+      await page.locator('#def-plain-text').evaluate((e) => e.querySelectorAll('details').forEach((d) => (d.open = true)));
+      const sources = await page.locator('#def-plain-text .src a').count();
+      for (const key of ['Tab', 'Shift+Tab']) {
+        if (key === 'Tab') await page.locator('.site-head a, .site-head button').last().focus();
+        else await page.locator('.site-foot a').first().focus();
+        const failures: string[] = [];
         let stops = 0;
-        for (let i = 0; i < 200; i++) {
+        let sourceStops = 0;
+        for (let i = 0; i < 260; i++) {
           await page.keyboard.press(key);
-          // Hidden is under the sticky field, or above the window.
           const at = await page.evaluate(() => {
-            const e = document.activeElement!;
-            const field = document.querySelector('.find__bar')!.getBoundingClientRect();
+            const e = document.activeElement as HTMLElement;
+            const out = !!e.closest('.site-foot') || !!e.closest('.site-head') || e === document.body;
+            const cs = getComputedStyle(e);
+            const grow = e.matches('#q') ? 0 : Math.max(0, (parseFloat(cs.outlineOffset) || 0) + (parseFloat(cs.outlineWidth) || 0));
             const r = e.getBoundingClientRect();
-            return { word: e.matches('#idx .w a'), id: e.textContent, hidden: r.top < Math.max(0, field.bottom) - 0.5, find: e.id === 'q' || e.closest('nav.az') !== null || e.closest('.site-foot') !== null };
+            const field = document.querySelector('.find__bar')!.getBoundingClientRect();
+            const problems: string[] = [];
+            if (!e.closest('.find') && r.top - grow < field.bottom - 0.5 && r.bottom + grow > field.top + 0.5 && r.left < field.right && r.right > field.left) problems.push('behind the field');
+            if (r.top - grow < -0.5) problems.push(`above the window by ${Math.round(grow - r.top)}`);
+            if (r.bottom + grow > innerHeight + 0.5) problems.push(`below the window by ${Math.round(r.bottom + grow - innerHeight)}`);
+            // The first line's box: a link that wraps has no ink at the corner of its whole box.
+            const first = e.getClientRects()[0]!;
+            const hit = document.elementFromPoint(first.left + Math.min(first.width / 2, 12), first.top + Math.min(first.height / 2, 6));
+            if (!problems.length && !(hit && (e === hit || e.contains(hit)))) problems.push(`covered by ${hit?.tagName}.${(hit as Element | null)?.getAttribute('class')}`);
+            return { out, source: e.matches('.src a'), name: (e.textContent || e.id || e.tagName).trim().slice(0, 30), problems };
           });
-          if (at.word) {
-            stops++;
-            if (at.hidden) hidden.push(at.id!);
-          }
-          if (at.find && i > 2) break;
+          if (at.out) break;
+          stops++;
+          if (at.source) sourceStops++;
+          if (at.problems.length) failures.push(`${at.name}: ${at.problems.join(', ')}`);
         }
         expect(stops, `${size.width} ${key}`).toBeGreaterThan(150);
-        expect(hidden, `${size.width} ${key}`).toEqual([]);
+        expect(sourceStops, `${size.width} ${key}`).toBe(sources);
+        expect(failures, `${size.width} ${key}`).toEqual([]);
       }
     }
+  });
+
+  /** Sends a key to the element and says whether the page took it. */
+  const taken = (page: Page, selector: string, init: Record<string, string | boolean>) =>
+    page.locator(selector).evaluate((e, init) => !e.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init })), init);
+  const focused = (page: Page) => page.evaluate(() => document.activeElement?.closest('.w')?.id ?? document.activeElement?.id ?? '');
+
+  test('an arrow with Alt, Ctrl, Meta or Shift is the browser’s: not taken, focus unmoved', async ({ page }) => {
+    await visit(page);
+    for (const mod of ['altKey', 'ctrlKey', 'metaKey', 'shiftKey']) {
+      for (const key of ['ArrowLeft', 'ArrowRight']) {
+        await page.locator('#bit a').focus();
+        expect(await taken(page, '#bit a', { key, [mod]: true }), `${mod} ${key}`).toBe(false);
+        expect(await focused(page), `${mod} ${key}`).toBe('bit');
+      }
+      await page.locator('#q').focus();
+      expect(await taken(page, '#q', { key: 'ArrowDown', [mod]: true }), `${mod} ArrowDown`).toBe(false);
+      expect(await focused(page), `${mod} ArrowDown`).toBe('q');
+    }
+  });
+
+  test('while composing, Down and Escape are the input method’s', async ({ page }) => {
+    await visit(page);
+    await type(page, 'tcp');
+    await page.locator('#q').focus();
+    for (const key of ['ArrowDown', 'Escape']) {
+      expect(await taken(page, '#q', { key, isComposing: true }), key).toBe(false);
+      expect(await focused(page), key).toBe('q');
+      await expect(page.locator('#q')).toHaveValue('tcp');
+    }
+  });
+
+  for (const [hash, name, searched] of [['', 'TCP', true], ['#arp', 'ARP', false]] as const) {
+    test(`text typed before the script loads is searched${hash ? ', but a term in the address wins' : ''}`, async ({ page }) => {
+      let release!: () => void;
+      const held = new Promise<void>((resolve) => (release = resolve));
+      await page.route('**/_astro/glossary.astro*.js', async (route) => {
+        await held;
+        await route.continue();
+      });
+      await page.goto(`/glossary${hash}`, { waitUntil: 'commit' });
+      await page.locator('#q').fill('tcp');
+      release();
+      await expect(page.locator('.def:not([hidden]) .def__name')).toHaveText(name);
+      if (searched) await expect(page.locator('#hits .w').first()).toBeVisible();
+      else await expect(page.locator('#hits')).toBeHidden();
+      await expect(page.locator('#q')).toHaveValue(searched ? 'tcp' : '');
+    });
+  }
+
+  const inView = (page: Page) =>
+    page.evaluate(() => {
+      const r = document.activeElement!.getBoundingClientRect();
+      return r.top >= 0 && r.bottom <= innerHeight;
+    });
+  const go = async (page: Page, way: 'goBack' | 'goForward'): Promise<void> => {
+    await page[way]();
+    await settledFrame(page);
+    await settledFrame(page);
+  };
+  const enter = async (page: Page, id: string): Promise<void> => {
+    await page.locator(`#${id} a`).focus();
+    await page.keyboard.press('Enter');
+    await settledFrame(page);
+  };
+
+  test('after Back or Forward, focus that would be lost goes to the open term’s word, and focus that is safe stays', async ({ page }) => {
+    await visit(page);
+    await enter(page, 'udp');
+    await enter(page, 'tcp');
+    await go(page, 'goBack');
+    expect(await state(page)).toMatchObject({ name: 'UDP' });
+    expect(await focused(page)).toBe('udp');
+    expect(await inView(page)).toBe(true);
+    // Safe on a word that stays on the page.
+    await go(page, 'goForward');
+    expect(await state(page)).toMatchObject({ name: 'TCP' });
+    expect(await focused(page)).toBe('udp');
+    await go(page, 'goBack');
+    await page.locator('#def-udp .def__name').focus();
+    await go(page, 'goForward');
+    expect(await focused(page)).toBe('tcp');
+    await page.locator('#q').focus();
+    await go(page, 'goBack');
+    expect(await focused(page)).toBe('q');
+  });
+
+  test('Back to the bare page: focus goes to the word now open, or with none open to the word that was', async ({ page }) => {
+    await visit(page);
+    await enter(page, 'udp');
+    await go(page, 'goBack');
+    expect(await state(page)).toMatchObject({ name: 'ARP', hash: '' });
+    expect(await focused(page)).toBe('arp');
+    expect(await inView(page)).toBe(true);
+    await visit(page, PHONE);
+    await enter(page, 'udp');
+    await page.locator('#def-udp summary').first().focus();
+    await go(page, 'goBack');
+    expect(await state(page)).toMatchObject({ open: 0, hash: '' });
+    expect(await focused(page)).toBe('udp');
+    expect(await inView(page)).toBe(true);
   });
 
   test('G34: what is announced, and which word is chosen', async ({ page }) => {
@@ -590,25 +713,90 @@ test.describe('the Glossary page', () => {
     expect(await page.locator('.def').evaluateAll((defs) => defs.filter((d) => getComputedStyle(d).display !== 'none').length)).toBe(0);
   });
 
-  test('G38: every term open with its sources open makes no sideways scroll', async ({ page }) => {
-    test.setTimeout(240_000);
-    for (const width of [320, 375, 999, 1000, 1440]) {
-      await visit(page, { width, height: 800 });
-      const wide = await page.evaluate(() => {
-        const out: string[] = [];
-        for (const a of document.querySelectorAll<HTMLAnchorElement>('#idx h3.w a')) {
-          a.click();
-          const def = document.querySelector('.def:not([hidden])')!;
-          for (const d of def.querySelectorAll('details')) d.open = true;
-          // A line that cannot wrap leaves its box's edge where it was, so each box's own overflow is read too
-          // (not the definition's own: its pool of light reaches past it by design).
-          const over = [...def.querySelectorAll('*:not(.sr)')].some((e) => e.getBoundingClientRect().right > innerWidth + 1 || (e.clientWidth > 1 && e.scrollWidth > e.clientWidth + 1));
-          if (over || document.documentElement.scrollWidth > innerWidth) out.push(a.textContent!);
-          for (const d of def.querySelectorAll('details')) d.open = false;
+  /** Opens every term with its sources and says what is wrong: something cut or past the window, a word of a name on two lines, a name smaller than it needs to be. */
+  const walkTerms = (page: Page, normal: boolean) =>
+    page.evaluate((normal) => {
+      const out: string[] = [];
+      for (const a of document.querySelectorAll<HTMLAnchorElement>('#idx h3.w a')) {
+        a.click();
+        const def = document.querySelector('.def:not([hidden])')!;
+        for (const d of def.querySelectorAll('details')) d.open = true;
+        // A line that cannot wrap leaves its box's edge where it was, so each box's own overflow is read too
+        // (not the definition's own: its pool of light reaches past it by design).
+        const over = [...def.querySelectorAll('*:not(.sr)')].some((e) => e.getBoundingClientRect().right > innerWidth + 1 || (e.clientWidth > 1 && e.scrollWidth > e.clientWidth + 1));
+        // With large text the header, which is the shell's, is wider than a phone; only the Glossary's own is read then.
+        if (over || (normal && document.documentElement.scrollWidth > innerWidth)) out.push(`${a.textContent}: cut`);
+        if (normal) {
+          const name = def.querySelector<HTMLElement>('.def__name')!;
+          const text = name.firstChild as Text;
+          for (const m of text.data.matchAll(/[^\s-]+-?/g)) {
+            const range = new Range();
+            range.setStart(text, m.index);
+            range.setEnd(text, m.index + m[0].length);
+            if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) out.push(`${a.textContent}: “${m[0]}” is broken`);
+          }
+          // Where the stylesheet's own size fits, that is the size.
+          const size = getComputedStyle(name).fontSize;
+          const inline = name.style.cssText;
+          name.style.cssText = 'overflow-wrap: normal';
+          const fits = name.scrollWidth <= name.clientWidth;
+          const own = getComputedStyle(name).fontSize;
+          name.style.cssText = inline;
+          if (fits && size !== own) out.push(`${a.textContent}: ${size}, though ${own} fits`);
         }
-        return out;
-      });
-      expect(wide, `${width}`).toEqual([]);
+        for (const d of def.querySelectorAll('details')) d.open = false;
+      }
+      return out;
+    }, normal);
+
+  test('G38: every term open with its sources open: nothing cut, no sideways scroll, each word of a name on one line', async ({ page }) => {
+    test.setTimeout(600_000);
+    const widths = [320, 375, 999, ...Array.from({ length: 11 }, (_, i) => 1000 + i * 10), 1440];
+    for (const width of widths) {
+      await visit(page, { width, height: 800 });
+      expect(await walkTerms(page, true), `${width}`).toEqual([]);
+    }
+  });
+
+  test('G38: a window made narrower refits the open name', async ({ page }) => {
+    await visit(page, { width: 1440, height: 800 }, '#dhcp');
+    await page.setViewportSize({ width: 1000, height: 800 });
+    await settledFrame(page);
+    await expect.poll(() => page.locator('#def-dhcp .def__name').evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
+  });
+
+  test('G38: fonts that arrive late refit the name, and the wire still leaves its word', async ({ page }) => {
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route('**/*.woff2', async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.setViewportSize({ width: 1000, height: 800 });
+    await page.goto('/glossary#dhcp', { waitUntil: 'commit' });
+    await expect(page.locator('#def-dhcp .def__name')).toBeVisible();
+    release();
+    await page.evaluate(() => document.fonts.ready);
+    await settledFrame(page);
+    await settledFrame(page);
+    expect(await page.locator('#def-dhcp .def__name').evaluate((e) => [e.scrollWidth - e.clientWidth, e.getClientRects().length, Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).fontSize))])).toEqual([0, 1, 1]);
+    const gap = await page.evaluate(() => {
+      const from = document.querySelector('#wire path') as SVGPathElement;
+      const o = document.querySelector('.gl')!.getBoundingClientRect();
+      const a = document.querySelector('.w.is-on a')!.getBoundingClientRect();
+      const start = from.getPointAtLength(0);
+      return Math.hypot(a.right - o.left - start.x, a.bottom - 1.5 - o.top - start.y);
+    });
+    expect(gap).toBeLessThan(1);
+  });
+
+  test('G38: with 200% text nothing is cut at 375 or at 1000: a word too long for its line breaks', async ({ page }) => {
+    test.setTimeout(240_000);
+    await page.addInitScript(() => addEventListener('DOMContentLoaded', () => document.head.insertAdjacentHTML('beforeend', '<style>html{font-size:200%}</style>')));
+    for (const width of [375, 1000]) {
+      await visit(page, { width, height: 800 });
+      expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe('32px');
+      expect(await walkTerms(page, false), `${width}`).toEqual([]);
     }
   });
 

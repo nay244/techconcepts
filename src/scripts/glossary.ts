@@ -121,8 +121,26 @@ function open(id: string, { from, focus = false, fresh = true }: { from?: HTMLEl
     entry.def.style.setProperty('--from', `${Math.min(a.left + Math.min(a.width / 2, 40), innerWidth - 40) - d.left}px`);
   }
   paint();
+  fit();
   draw(fresh);
   if (focus) one('.def__name', entry.def).focus({ preventScroll: WIDE.matches });
+}
+
+/** A name is the size the stylesheet gives it, unless its longest word would not fit the column. */
+function fit(): void {
+  if (!on) return;
+  const name = one('.def__name', on.def);
+  name.style.fontSize = '';
+  name.style.overflowWrap = 'normal'; // so that a word too long shows as an overflow
+  // Down to the stylesheet's smallest size; past that the word breaks, as it must with very large text.
+  const floor = parseFloat(getComputedStyle(document.documentElement).fontSize) * (WIDE.matches ? 2.5 : 2.2);
+  let size = parseFloat(getComputedStyle(name).fontSize);
+  while (name.scrollWidth > name.clientWidth && size > floor) {
+    size = Math.max(floor, Math.min(size - 0.5, (size * (name.clientWidth - 1)) / name.scrollWidth));
+    name.style.fontSize = `${size}px`;
+  }
+  // A word that fits stays unbreakable, so that a fraction of a pixel does not break it.
+  if (name.scrollWidth > name.clientWidth) name.style.overflowWrap = '';
 }
 
 // ---------- A word keeps its place on the screen ----------
@@ -179,8 +197,14 @@ function draw(fresh = false): void {
   }
 }
 addEventListener('scroll', () => draw(), { passive: true, capture: true });
-addEventListener('resize', () => draw());
-void document.fonts.ready.then(() => draw());
+/** The column or the font changed. */
+const reset = (): void => {
+  fit();
+  draw();
+};
+addEventListener('resize', reset);
+void document.fonts.ready.then(reset);
+document.fonts.addEventListener('loadingdone', reset);
 
 // ---------- Addresses ----------
 const bare = (): void => {
@@ -282,7 +306,11 @@ form.addEventListener('submit', (event) => {
   push(on.id);
   one('.def__name', on.def).focus({ preventScroll: true });
 });
+/** While composing, a key is the input method's; an arrow with a modifier is the browser's (Back, Forward, a selection). */
+const theirs = (e: KeyboardEvent): boolean => e.isComposing || (e.key.startsWith('Arrow') && (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey));
+
 q.addEventListener('keydown', (event) => {
+  if (theirs(event)) return;
   if (event.key === 'Escape' && q.value) {
     event.preventDefault();
     wipe();
@@ -321,6 +349,7 @@ one('.gl__left').addEventListener('click', (event) => {
 });
 
 page.addEventListener('keydown', (event) => {
+  if (theirs(event)) return;
   const active = document.activeElement;
   if (event.key === 'Escape' && on?.def.contains(active)) {
     linkOf(mark!).focus();
@@ -392,9 +421,25 @@ function arrive(): void {
 const showTerm = (): void => {
   if (termAt(fragment())) show();
 };
+/** Focus that Back or Forward took away goes to the open term's word, or to the word that was open. */
+function refocus(held: Element | null, was: Entry | null): void {
+  if (!held || held === document.body) return;
+  if (document.activeElement !== document.body && held.checkVisibility()) return;
+  const word = mark ?? was?.word;
+  if (!word) return;
+  linkOf(word).focus({ preventScroll: true });
+  linkOf(word).scrollIntoView({ block: 'nearest' });
+}
+
 addEventListener('popstate', () => {
+  const held = document.activeElement;
+  const was = on;
   arrive();
-  requestAnimationFrame(showTerm); // after the browser's own restored scroll
+  // After the browser's own restored scroll.
+  requestAnimationFrame(() => {
+    showTerm();
+    refocus(held, was);
+  });
 });
 WIDE.addEventListener('change', () => {
   const id = on?.id;
@@ -405,6 +450,8 @@ WIDE.addEventListener('change', () => {
   else if (WIDE.matches && !q.value.trim()) open(FIRST, { fresh: false });
 });
 
-arrive();
+// What was typed before this script arrived is searched; a term in the address wins.
+if (q.value.trim() && !termAt(fragment())) find();
+else arrive();
 // After the browser's own jump to the address.
 if (location.hash) requestAnimationFrame(() => requestAnimationFrame(showTerm));
