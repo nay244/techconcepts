@@ -107,23 +107,26 @@ test('HTTP takes exactly the time the owner approved', () => {
     for (const e of step.events) if (e.type === 'message') expect(netMapDriver.duration(e, data, step.events), e.id).toBeCloseTo(of(e, e.to === 'laptop' || e.cues?.some((c) => c.cue === 'conn') ? 1100 : 400));
 });
 
-test('every message of every lesson in beats plays, in its own time, to what show draws', async () => {
-  for (const lesson of lessons.filter((l) => l.units.some((u) => playsInBeats(u)))) {
-    for (const [s, step] of lesson.units[0]!.steps.entries()) {
-      for (const [i, event] of step.events.entries()) {
-        if (event.type !== 'message') continue;
-        // Without its thousands of frames, but for TCP: the beats and the end are the same.
-        const { root, onLand, over, driver, own } = playing(s + 1, i, true, lesson !== tcp, lesson);
-        await vi.advanceTimersByTimeAsync(netMapDriver.duration(event, data, step.events) + 120);
-        expect(over, `${lesson.slug} ${event.id}`).toHaveBeenCalled();
-        expect(onLand, `${lesson.slug} ${event.id}`).toHaveBeenCalledTimes(1);
-        const ended = root.outerHTML;
-        driver.show(sceneViewOf(own, deriveState(lesson, s + 1, i + 1)));
-        expect(root.outerHTML === ended, `${lesson.slug} ${event.id} ends on what show draws`).toBe(true);
-      }
+test.each(lessons.filter((l) => l.units.some((u) => playsInBeats(u))).map((l) => [l.slug, l] as const))('%s: every message plays, in its own time, to what show draws', async (_, lesson) => {
+  const own = lesson.units[0]!;
+  document.body.innerHTML = drawNetMap(own.scene.layers).svg;
+  const root = document.querySelector<SVGSVGElement>('svg[data-figure="net-map"]')!;
+  const driver = netMapDriver.create(root, data);
+  for (const [s, step] of own.steps.entries())
+    for (const [i, event] of step.events.entries()) {
+      if (event.type !== 'message') continue;
+      const view = sceneViewOf(own, deriveState(lesson, s + 1, i));
+      const [onLand, over] = [vi.fn(), vi.fn()];
+      driver.show(view);
+      // Without the ride's hundreds of frames: the beats and the end are the same (the test above plays them).
+      void driver.play(event, view, { speed: 1, reducedMotion: true, signal: new AbortController().signal, onLand }).then(over);
+      await vi.advanceTimersByTimeAsync(netMapDriver.duration(event, data, step.events) + 120);
+      expect([over, onLand].map((f) => f.mock.calls.length), event.id).toEqual([1, 1]);
+      const ended = root.outerHTML;
+      driver.show(sceneViewOf(own, deriveState(lesson, s + 1, i + 1)));
+      expect(root.outerHTML === ended, `${event.id} ends on what show draws`).toBe(true);
     }
-  }
-}, 120_000);
+});
 
 test.each([false, true])('a lost message stops short, is marked lost, and never lights the laptop (reduced motion %s)', async (rm) => {
   const { root, event, seats, onLand } = playing(3, 2, true, rm, tcp);

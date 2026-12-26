@@ -131,7 +131,7 @@ export function fitOf(w: number, h: number, least = h, bare = false, kind = PLAI
   const width = Math.min(w - 24, 720);
   const height = Math.min(h - map.foot - 12, 92);
   const room = width < 340 ? 'narrow' : width < 500 ? 'phone' : 'wide';
-  const has = room === 'narrow' ? 148 : room === 'phone' ? Math.max(177, 0.44 * width) : Math.min(0.46 * width, 308);
+  const has = room === 'narrow' ? 148 : room === 'phone' ? Math.max(three ? 186 : 177, 0.44 * width) : Math.min(0.46 * width, 308);
   return { ...box, band: { left: (w - width) / 2, top: map.foot + 6, width, height }, has, room, close: height < 80 };
 }
 
@@ -239,7 +239,7 @@ export function backOf(unit: Unit, derived: DerivedState): string {
   return [...(touched.has('resolver') ? [] : ['resolver']), ...(still.length === servers.length ? ['site'] : still)].join(' ');
 }
 
-/** A sentence longer than this is set closer in a phone's width, under who sent it alone. */
+/** A sentence longer than this, or half of it for who sent it to whom, is set closer in a phone's width. */
 const LONG = 60;
 
 /** The page the server sends, as the browser gets it: it names the two files the last step fetches. */
@@ -315,6 +315,8 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
   // A lost message is lost only once it is: until then the line is its sentence as far as the comma, and its mark a reply's or a request's.
   const lost = now?.outcome === 'dropped' && (now !== moving || taken);
   const plain = now?.outcome === 'dropped' && !lost ? now.plain.replace(/, .*$/, '.') : now?.plain;
+  const name = (place: string): string => parties.find((p) => p.place === place)?.label ?? place;
+  const way = now === null ? '' : `${name(now.from)} to ${name(now.to)}`;
   const mark = lost ? ('dropped' as const) : now?.kind;
   const count = now === null ? '' : `${messages.indexOf(now) + 1}\u00a0of\u00a0${messages.length}`;
   const window = windowOf(unit);
@@ -323,7 +325,6 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
   const look = taken ? lookOf(window, [...keysOf(derived), key]) : before;
   const fresh = taken && JSON.stringify(look) !== JSON.stringify(before);
   const asked = taken && moving?.kind === 'response' ? null : (window.asks?.[key] ?? null);
-  const name = (place: string): string => parties.find((p) => p.place === place)?.label ?? place;
   const { band } = fit;
   // From the laptop's near corner on the map, straight to what the browser has: down, or across to the column beside it.
   const lead = { x: fit.x - 58.5 * fit.scale, y: fit.y + 131 * fit.scale };
@@ -383,7 +384,7 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
             </dl>
           )}
         </div>
-        <div className="beats__line" aria-hidden="true" data-long={(plain ?? '').length > LONG ? '' : undefined}>
+        <div className="beats__line" aria-hidden="true" data-long={(plain ?? '').length > LONG || way.length > LONG / 2 ? '' : undefined}>
           {now === null ? (
             <p className="beats__say">{step.idle}</p>
           ) : (
@@ -393,7 +394,7 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
                   <Glyph kind={mark!} />
                   <span>{unit.scene.log.legend.find((l) => l.kind === mark)?.label}</span>
                 </span>
-                <span className="beats__way">{`${name(now.from)} to ${name(now.to)}`}</span>
+                <span className="beats__way">{way}</span>
                 <span className="beats__count">{count}</span>
               </p>
               <p className="beats__say" data-count={count}>
