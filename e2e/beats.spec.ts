@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { paneText } from './pane-text';
-import { figureSnapshot } from './support';
+import { figureSnapshot, kicker } from './support';
 
 /**
  * The Network pane one beat at a time, in the built page (D31 to D33; prototypes/d31-cases.md, attack cases 3, 6, 8, 10,
@@ -26,6 +26,21 @@ async function start(page: Page, lesson: string, step: number, [width, height]: 
     await expect(page.locator('.beats')).toHaveCount(1, { timeout: 100 });
   }).toPass({ timeout: 60_000 });
 }
+
+/** The pane hears of its new size before this does, and is drawn again before the message comes round. The page's own frames stand with its clock. */
+const redrawn = (page: Page): Promise<void> =>
+  page.evaluate(
+    () =>
+      new Promise<void>((done) => {
+        const { port1, port2 } = new MessageChannel();
+        port1.onmessage = () => done();
+        const size = new ResizeObserver(() => {
+          size.disconnect();
+          port2.postMessage(0);
+        });
+        size.observe(document.querySelector('.stage__figure')!);
+      }),
+  );
 
 /** What runs into what in the pane, what leaves it, and what is cut in it, as it is now. */
 const faults = (page: Page): Promise<string[]> =>
@@ -91,19 +106,7 @@ for (const [lesson, steps] of Object.entries(LESSONS)) {
       const look = async (at: string, these: readonly (readonly [number, number])[]) => {
         for (const [width, height] of these) {
           await page.setViewportSize({ width, height });
-          // The pane hears of its new size before this does, and is drawn again before the message comes round.
-          await page.evaluate(
-            () =>
-              new Promise<void>((done) => {
-                const { port1, port2 } = new MessageChannel();
-                port1.onmessage = () => done();
-                const size = new ResizeObserver(() => {
-                  size.disconnect();
-                  port2.postMessage(0);
-                });
-                size.observe(document.querySelector('.stage__figure')!);
-              }),
-          );
+          await redrawn(page);
           const wrong = async () => [...(await textFaults(page)), ...(await faults(page))];
           let now = await wrong();
           // A busy machine may draw it a moment later.
@@ -137,6 +140,45 @@ for (const [lesson, steps] of Object.entries(LESSONS)) {
       expect(found).toEqual([]);
     });
 }
+
+/**
+ * The lesson's table grows under the pane, or its rows wrap or go. At a size the window is there or not, and beside the map or under
+ * it, for the whole lesson, and within a step the map does not move. A phone on its side, and two tablets whose rows wrap.
+ */
+for (const [width, height] of [[844, 390], [1133, 744], [1194, 834]] as const)
+  test(`at ${width}×${height} the pane does not rearrange itself while a lesson plays`, async ({ page }) => {
+    test.setTimeout(600_000);
+    // The table and the pane are the same without motion, and the clock has far less to do.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await stopClock(page);
+    const found: string[] = [];
+    for (const [lesson, steps] of Object.entries(LESSONS)) {
+      const places = new Set<string>();
+      await start(page, lesson, 1, [width, height]);
+      for (let step = 1; step <= steps; step += 1) {
+        if (step > 1) await page.keyboard.press('ArrowRight');
+        await expect(kicker(page)).toContainText(`Step ${step} of`);
+        const maps: number[][] = [];
+        for (let ms = 0; ms <= 21_000; ms += 1400) {
+          await redrawn(page);
+          const { map, place } = await page.evaluate(() => {
+            const figure = document.querySelector('.stage__figure')!;
+            const { x, y } = figure.getBoundingClientRect();
+            const box = figure.querySelector('svg[data-figure]')!.getBoundingClientRect();
+            const window = figure.querySelector('.beats__has');
+            return { map: [box.x - x, box.y - y, box.width, box.height], place: `${window === null ? 'no window' : 'a window'}, ${figure.hasAttribute('data-side') ? 'beside' : 'under'}` };
+          });
+          // The figure's own draw-in still has a part of a pixel to go as the step starts.
+          if (maps.length === 0 || map.some((v, i) => Math.abs(v - maps.at(-1)![i]!) > 1)) maps.push(map);
+          places.add(place);
+          await page.clock.runFor(1400);
+        }
+        if (maps.length > 1) found.push(`${lesson}, step ${step}: the map is at ${maps.map((m) => m.map(Math.round).join(' ')).join(', then ')}`);
+      }
+      if (places.size > 1) found.push(`${lesson}: ${[...places].join(', then ')}`);
+    }
+    expect(found).toEqual([]);
+  });
 
 test('HTTP, the connection: the words ride, the window takes the reply in before the log has it, and it never contradicts the line', async ({ page }) => {
   await stopClock(page);

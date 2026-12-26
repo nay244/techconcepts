@@ -21,8 +21,8 @@
 .stage__figure[data-beats='names'] [data-layer] .nm-name { text-anchor: middle; transform: translate(47px, -192px); }
 /* "Your mailbox" is longer, as three more servers' names are: it ends where its plate does, so it stays in the pane. */
 .stage__figure[data-beats='names'] :is([data-layer$=':mail'], [data-layer='udp:call'], [data-layer='dns:names'], [data-layer='ftp:files']) .nm-name { text-anchor: end; transform: translate(127px, -192px); }
-/* It is wider than its plate on the smaller maps. Over the band there is room to go on past the plate's end rather than over the resolver, whose plate ends 106 units left of here. */
-.stage__figure[data-beats='names']:not([data-side], [data-over]) :is([data-layer='udp:call'], [data-layer='dns:names'], [data-layer='ftp:files']) .nm-name { transform: translate(max(127px, 100px * var(--per-px) - 106px), -192px); }
+/* It is wider than its plate on the smaller maps, and there it goes on past the plate's end, as far as the pane has room, rather than over the resolver, whose plate ends 106 units left of here. */
+.stage__figure[data-beats='names']:not([data-over]) :is([data-layer='udp:call'], [data-layer='dns:names'], [data-layer='ftp:files']) .nm-name { transform: translate(max(127px, min(127px + var(--name-r), 100px * var(--per-px) - 106px)), -192px); }
 /* SMTP's two servers: your own has its name over it too, and Sam's, which stands lower, has it under it. */
 .stage__figure[data-beats='names'] [data-layer='smtp:out'] .nm-name { text-anchor: end; transform: translate(146px, 70px); }
 .stage__figure[data-beats='names'] [data-layer='smtp:in'] .nm-name { text-anchor: end; transform: translate(303px, 20px); }
@@ -30,6 +30,8 @@
 /* Your router's, where the lesson gives it one, stands over it too; on a map too small for that under the laptop's, it goes. */
 .stage__figure[data-beats='names'] #nm-router .nm-name { text-anchor: middle; transform: translate(124px, -190px); }
 .stage__figure[data-beats='names'] #nm-router :is(.nm-lead, .nm-lead-dot), .stage__figure[data-tiny] #nm-router { display: none; }
+/* Under the laptop's, it stands where the laptop's line would go. */
+.stage__figure[data-small]:not([data-tiny]):has(#nm-router:not([display='none'])) .nm-call:has(#nm-lapAddr) :is(.nm-lead, .nm-lead-dot) { display: none; }
 /* And on the smallest the internet has the name on its plate alone. */
 .stage__figure[data-low] .nm-call:not(:has(#nm-lapAddr), [data-base] *, [data-layer] *, #nm-router *) { display: none; }
 

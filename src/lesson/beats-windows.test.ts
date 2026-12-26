@@ -115,7 +115,7 @@ test('IMAP: the connection stays encrypted from the moment it is, and says so wh
 const going = (id: string, n: number): string[] => lookOf(WINDOWS[id]!, keys(id).slice(0, n - 1), keys(id)[n - 1]).rows.map(word);
 
 test('UDP: nothing is set up, one packet is lost, and it is not sent again', () => {
-  expect(after('udp', 0)).toEqual(['Connection: none', 'Your voice: nothing sent yet', 'Acknowledged: none']);
+  expect(after('udp', 0)).toEqual(['Connection: none', 'Your voice: nothing yet', 'Acknowledged: none']);
   expect(after('udp', 4)).toEqual(['Connection: none', 'Your voice: 1, 2, 3, 4', 'Acknowledged: none']);
   expect(after('udp', 5)).toEqual(['Packet 5: lost', 'Your voice: 1–4, 5 lost', 'Acknowledged: none']);
   expect(after('udp', 6)[0]).toBe('Packet 5: not sent again');
@@ -150,7 +150,7 @@ test('DNS: the resolver learns one referral at a time, and the laptop waits on i
     ['.app: ask 192.0.2.20', 'techconcepts.app: not known yet', 'Your laptop: waiting for the address'],
     ['.app: ask 192.0.2.20', 'techconcepts.app: ask ns1, 198.51.100.40', 'Your laptop: waiting for the address'],
     ['.app: ask 192.0.2.20', 'techconcepts.app: 198.51.100.7', 'Your laptop: waiting for the address'],
-    ['.app: ask 192.0.2.20', 'techconcepts.app: 198.51.100.7', 'Your laptop: has the address'],
+    ['.app: ask 192.0.2.20', 'techconcepts.app: 198.51.100.7', 'Your laptop: answered'],
   ]);
   // It is the resolver's: no line goes from it to the laptop.
   for (let n = 0; n <= 8; n += 1) expect(lookOf(WINDOWS.dns!, keys('dns').slice(0, n)).here).toBe(false);
@@ -174,7 +174,7 @@ test('ICMP: traceroute’s list grows by one hop as each answer arrives, and onl
 test('FTP: each connection opens at its own SYN-ACK and closes by itself, and a watcher reads the password and the file', () => {
   const [commands, file, reads] = [0, 1, 2].map((r) => Array.from({ length: 21 }, (_, n) => after('ftp', n)[r]!.replace(/^[^:]*: /, '')));
   expect([0, 1, 2, 19, 20].map((n) => commands![n])).toEqual(['no connection yet', 'asked for', 'open', 'open', 'closed']);
-  expect([9, 10, 11, 12, 15, 16, 17].map((n) => file![n])).toEqual(['no connection yet', 'port 50000, not open', 'asked for', 'open', 'open', 'report.pdf sent', 'closed']);
+  expect([9, 10, 11, 12, 15, 16, 17].map((n) => file![n])).toEqual(['no connection yet', 'will use port 50000', 'asked for', 'open', 'open', 'report.pdf sent', 'closed']);
   expect([0, 4, 5, 7, 16, 20].map((n) => reads![n])).toEqual(['nothing yet', 'the greeting', 'your user name', 'name and password', 'password and file', 'password and file']);
   expect(going('ftp', 16)[1]).toBe('For the file: sending report.pdf');
 });

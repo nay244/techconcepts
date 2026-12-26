@@ -14,6 +14,8 @@ import type { Lesson, MessageEvent, SceneEvent } from '../content/schema';
 import { deriveState } from '../engine/timeline';
 import { playsInBeats } from '../scenes/beats';
 import { lookOf, SHORT_NAMES, windowOf } from './beats-windows';
+import { TablePanel } from './panels/TablePanel';
+import { tableMoments } from './pane-heights';
 import { backOf, fitOf, hasHeight, htmlFor, kindOf, LANE, linesOf, rowsFit, SceneBeats, tagAt, useFit, WHOLE, widthOf, wordsOf, type Fit } from './SceneBeats';
 
 /** Every lesson that plays in beats, by its unit. */
@@ -109,37 +111,92 @@ test('the HTML fits the window whole, and always names both files', () => {
   }
 });
 
-test('the map is set for the lowest the pane gets in the step, so the table’s first row does not move it', () => {
-  // 1280×720: a pane of 252px over a table of 100px that has no row yet; the page adds one, which takes 30px and not 39px.
-  let rows = 0;
+/** A pane over the lesson's table, laid out as the browser does it: `under` is the height of the table that stands there now. */
+const paneOver = (l: Lesson, under: (table: Element) => number, section = document.createElement('section')) => {
   const box = document.createElement('div');
-  const section = document.createElement('section');
-  section.innerHTML = '<div class="tpanel"><table><tbody></tbody></table></div>';
-  section.prepend(box);
-  const pane = () => 352 - 61 - (rows === 0 ? 39 : 30 * rows);
-  Object.defineProperties(box, { clientWidth: { get: () => 650 }, clientHeight: { get: pane } });
-  box.getBoundingClientRect = () => ({ bottom: pane() }) as DOMRect;
+  const table = document.createElement('div');
+  section.append(box, table);
+  document.body.append(section);
+  table.outerHTML = '<div class="tpanel" style="color: red"><table><tbody></tbody></table></div>';
+  const inPlace = () => [...section.querySelectorAll<HTMLElement>('.tpanel')].filter((t) => t.style.position !== 'absolute');
+  const high = () => 352 - inPlace().reduce((sum, t) => sum + under(t), 0);
+  Object.defineProperties(box, { clientWidth: { get: () => 650 }, clientHeight: { get: high } });
+  box.getBoundingClientRect = () => ({ bottom: high() }) as DOMRect;
   section.getBoundingClientRect = () => ({ bottom: 352 }) as DOMRect;
   let resized = () => {};
   vi.stubGlobal('ResizeObserver', class { constructor(f: () => void) { resized = f; } observe() {} disconnect() {} });
-  const { result, rerender } = renderHook(({ step }) => useFit({ current: box }, true, unit, step), { initialProps: { step: 4 } });
-  const grow = (n: number) => act(() => {
-    rows = n;
-    section.querySelector('tbody')!.innerHTML = '<tr><td></td></tr>'.repeat(n);
+  const hook = renderHook(({ step }: { step: number | null }) => useFit({ current: box }, true, l.units[0]!, step), { initialProps: { step: 1 as number | null } });
+  /** The page's own table, as the step has it. */
+  const hold = (rows: string) => act(() => {
+    section.querySelector('.tpanel tbody')!.innerHTML = rows;
     resized();
   });
-  const start = result.current;
-  expect(start).toEqual(fitOf(650, 252, 201));
-  grow(1);
-  expect(result.current).toEqual(start);
-  rerender({ step: 5 });
-  const last = result.current;
-  expect(last).toEqual(fitOf(650, 201));
-  for (const n of [2, 3]) {
-    grow(n);
-    expect(result.current).toEqual(last);
+  return { ...hook, section, hold };
+};
+
+test('the pane is set for the lowest it gets in the step and in the lesson, whatever its table holds now, and the page is left as it was', () => {
+  for (const l of others.values()) {
+    const moments = tableMoments(l.units[0]!);
+    // Rows that wrap where their words are long, and a most that the table grows to.
+    const under = (t: Element) => Math.min(190, [...t.querySelectorAll('tr')].reduce((sum, tr) => sum + ([...tr.children].some((td) => td.textContent!.length > 16) ? 48 : 30), 61));
+    const high = (rows: string) => {
+      const t = document.createElement('table');
+      t.innerHTML = rows;
+      return 352 - under(t);
+    };
+    const { result, rerender, section, hold, unmount } = paneOver(l, under);
+    const least = Math.min(...moments.flat().map(high));
+    const page = section.innerHTML;
+    moments.forEach((held, place) => {
+      rerender({ step: place === 0 ? null : place });
+      const fit = fitOf(650, Math.min(...held.map(high)), least, place === 0, kindOf(l.units[0]!));
+      expect(result.current, `${l.slug} ${place}`).toEqual(fit);
+      for (const rows of held) {
+        hold(rows);
+        expect(result.current, `${l.slug} ${place}`).toEqual(fit);
+      }
+    });
+    hold('');
+    expect(section.innerHTML).toBe(page);
+    expect(document.documentElement.getAttribute('style') ?? '').toBe('');
+    unmount();
+    section.remove();
   }
   vi.unstubAllGlobals();
+});
+
+test('the rows that are measured are the rows the table shows, at every moment of every lesson', () => {
+  for (const l of others.values()) {
+    const { panel } = l.units[0]!.scene;
+    if (panel?.type !== 'table') continue;
+    const shown = new Set<string>();
+    l.units[0]!.steps.forEach((s, i) => {
+      for (let played = 0; played <= s.events.length; played += 1) {
+        const { container, unmount } = render(<TablePanel def={panel.table} state={deriveState(l, i + 1, played).tables[panel.table.id]!} />);
+        container.querySelectorAll('.sr-only').forEach((el) => el.remove());
+        container.querySelectorAll('tr').forEach((tr) => ['data-highlight', 'data-miss'].forEach((name) => tr.removeAttribute(name)));
+        shown.add(container.querySelector('tbody')!.innerHTML.replace(/ (?=<\/td>)/g, ''));
+        unmount();
+      }
+    });
+    const measured = tableMoments(l.units[0]!).slice(1).flat().map((rows) => {
+      const body = document.createElement('tbody');
+      body.innerHTML = rows;
+      return body.innerHTML;
+    });
+    expect([...new Set(measured)].sort(), l.slug).toEqual([...shown].sort());
+  }
+});
+
+test('at a size the window is there or not, and beside the map or under it, for the whole lesson; and with it the map keeps its size', () => {
+  const more = [0, 7, 40, 90, 170];
+  for (const [slug, l] of others)
+    for (const w of [560, 650, 720, 768, 844])
+      for (let least = 120; least <= 330; least += 15) {
+        const at = more.map((m) => fitOf(w, least + m, least, false, kindOf(l.units[0]!)));
+        const said = at.map(({ side, alone, line, scale }) => (alone ? [side] : [side, line, scale]));
+        expect(said, `${slug} ${w}×${least}`).toEqual(said.map(() => said[0]));
+      }
 });
 
 /** D32 (prototypes/d32-beats.md): the lessons with three rows in the window, and SMTP's lower map. */
@@ -412,8 +469,8 @@ test('SMTP: to and from Sam’s server the words keep off the internet’s name,
 });
 
 /** What the window's names and words take at 12px, in px, as Chromium measured them: in the page's type, and in its bold. A mono character is 0.632 of its size. */
-const SANS: Record<string, number> = { IP: 12.8, 'IP address': 56.7, 'not known yet': 73.1, Connection: 60.2, 'not open yet': 65.7, Request: 43.1, 'not sent yet': 61.7, Page: 26.6, 'nothing yet': 58.8, 'asked for': 48.2, 'sent, 120 bytes': 78.9, closing: 37.6, 'both closing': 64.7, 'Watcher sees': 71.1, 'open, not encrypted': 105, 'not encrypted': 72.6, 'setting up encryption': 111.8, 'setting up': 52.9, Certificate: 54.9, received: 44.3, 'Shared keys': 63.7, 'not made yet': 68.9, Server: 34.1, 'not checked yet': 83.3, 'public half sent': 81.1, 'certificate checked': 100.2, 'cert. checked': 70.5, Login: 29.3, 'not yet': 35.9, 'methods agreed': 86.2, 'making keys': 65, 'host key matches': 91.7, 'key matches': 65.7, 'asked, as alex': 73.4, 'key allowed': 61.1, 'signature sent': 74.8, Session: 41.1, 'shell asked for': 76.5, Message: 47.1, 'password sent': 75.4, From: 27.4, To: 12.3, 'on its way': 52.2, 'Next stop': 50.6, 'being looked up': 84.8, 'encryption asked for': 107.1, 'TLS asked for': 71.8, 'On the server': 71.4, 'not checked': 64.3, 'name sent': 55.2, 'On this laptop': 74.5, 'none yet': 45.2, 'not opened yet': 79, 'not opened': 60, 'On screen': 53.5, ', waiting': 43.5, 'Your voice': 53.6, 'nothing sent yet': 84.5, Acknowledged: 76.9, none: 26.2, 'Packet 5': 45.8, 'Sam’s voice': 61.3, Report: 35.5, Encoding: 48.8, 'being worked out': 91, 'MAC address asked for': 121.4, 'MAC asked for': 76.5, TTL: 20.1, 'your router': 57.2, 'starts fresh': 59.8, '.app': 22.4, 'techconcepts.app': 92.5, 'Your laptop': 60, 'hasn’t asked yet': 84.4, 'not asked': 51, 'waiting for the address': 120.2, waiting: 37.7, 'ask 192.0.2.20': 75.7, 'ask ns1, 198.51.100.40': 118, 'ask ns1': 38.2, Address: 42.7, Router: 34.7, DNS: 23.5, '192.168.1.100 offered': 110.4, offered: 37.4, '192.168.1.100 requested': 125.9, requested: 52.9, Lease: 31.2, 'asked to renew': 79.5, 'Ping to': 37.4, 'example.net': 64.5, Answer: 38.4, 'Round trip': 55.3, 'waiting for it': 65.2, 'Route to': 44.2, 'Hops found': 60.5, 'Hop 1': 30, 'probe sent': 56.4, ', 1 ms': 29.9, 'Hop 2': 31.6, ', 9 ms': 32.2, 'Hop 3': 32, ', 18 ms': 37.3, 'Hop 4': 32.4, ', 27 ms': 37.7, 'Hop 5': 32.1, ', 31 ms': 36.8, '203.0.113.99': 67.2, 'Answer from': 66.1, 'nobody yet': 57.5, 'For commands': 78.4, 'no connection yet': 93.6, 'For the file': 57.3, 'Watcher reads': 75.8, 'port 50000, not open': 116, 'port 50000': 63.3, 'sending report.pdf': 97.3, 'sending it': 52.1, 'The site': 42 };
-const BOLD: Record<string, number> = { '203.0.113.80': 72.6, open: 27.7, 'all arrived': 57.5, complete: 52.1, closed: 36.9, 'the name': 52.7, '198.51.100.7': 68.9, 'name and address': 103.1, 'name, IP': 50.4, 'both addresses': 86.2, addresses: 57, checked: 46.5, encrypted: 56, 'which site, not the page': 135.4, 'which site': 57, received: 47.4, made: 31, 'alex, with a key': 87.7, alex: 23.5, 'on your laptop': 81.6, accepted: 50.5, 'alex@example.net': 102.2, 'sam@example.org': 102.2, 'on your server': 80.4, 'mx.example.org': 89.7, 'on Sam’s server': 89.1, '2 messages': 66.8, empty: 35.2, 'the list': 39.6, 'message 2': 60.7, 'new mail': 50.6, '60': 15.4, '61': 12.5, '63': 14.7, '64': 15, none: 27.4, lost: 21.1, 'not sent again': 80.6, 'not resent': 57.3, '1 of 6 lost': 56.4, adapted: 45.7, '192.168.1.100': 74.2, '00:00:5E:00:53:01': 105.7, '198.51.100.23': 76.6, 'has the address': 89.2, 'has it': 31.4, '192.168.1.1': 58.4, '192.0.2.53': 57.7, '24 hours, renewed': 103.4, renewed: 47.1, 'a reply': 38.5, '31 ms': 32.9, '198.51.100.1': 67.4, '198.51.100.129': 81.2, '203.0.113.1': 62.1, 'example.net': 69.3, 'can’t be reached': 93.3, unreachable: 68.7, 'the greeting': 68.9, 'your user name': 86.3, 'name and password': 111.8, 'your password': 80.6, 'report.pdf sent': 84.4, 'file sent': 46.4, 'password and file': 99.5, 'the file too': 62.3, 'user name': 57.5 };
+const SANS: Record<string, number> = { IP: 12.8, 'IP address': 56.7, 'not known yet': 73.1, Connection: 60.2, 'not open yet': 65.7, Request: 43.1, 'not sent yet': 61.7, Page: 26.6, 'nothing yet': 58.8, 'asked for': 48.2, 'sent, 120 bytes': 78.9, closing: 37.6, 'both closing': 64.7, 'Watcher sees': 71.1, 'open, not encrypted': 105, 'not encrypted': 72.6, 'setting up encryption': 111.8, 'setting up': 52.9, Certificate: 54.9, received: 44.3, 'Shared keys': 63.7, 'not made yet': 68.9, Server: 34.1, 'not checked yet': 83.3, 'public half sent': 81.1, 'certificate checked': 100.2, 'cert. checked': 70.5, Login: 29.3, 'not yet': 35.9, 'methods agreed': 86.2, 'making keys': 65, 'host key matches': 91.7, 'key matches': 65.7, 'asked, as alex': 73.4, 'key allowed': 61.1, 'signature sent': 74.8, Session: 41.1, 'shell asked for': 76.5, Message: 47.1, 'password sent': 75.4, From: 27.4, To: 12.3, 'on its way': 52.2, 'Next stop': 50.6, 'being looked up': 84.8, 'encryption asked for': 107.1, 'TLS asked for': 71.8, 'On the server': 71.4, 'not checked': 64.3, 'name sent': 55.2, 'On this laptop': 74.5, 'none yet': 45.2, 'not opened yet': 79, 'not opened': 60, 'On screen': 53.5, ', waiting': 43.5, 'Your voice': 53.6, Acknowledged: 76.9, none: 26.2, 'Packet 5': 45.8, 'Sam’s voice': 61.3, Report: 35.5, Encoding: 48.8, 'being worked out': 91, 'MAC address asked for': 121.4, 'MAC asked for': 76.5, TTL: 20.1, 'your router': 57.2, 'starts fresh': 59.8, '.app': 22.4, 'techconcepts.app': 92.5, 'Your laptop': 60, 'hasn’t asked yet': 84.4, 'not asked': 51, 'waiting for the address': 120.2, waiting: 37.7, 'ask 192.0.2.20': 75.7, 'ask ns1, 198.51.100.40': 118, 'ask ns1': 38.2, Address: 42.7, Router: 34.7, DNS: 23.5, '192.168.1.100 offered': 110.4, offered: 37.4, '192.168.1.100 requested': 125.9, requested: 52.9, Lease: 31.2, 'asked to renew': 79.5, 'Ping to': 37.4, 'example.net': 64.5, Answer: 38.4, 'Round trip': 55.3, 'waiting for it': 65.2, 'Route to': 44.2, 'Hops found': 60.5, 'Hop 1': 30, 'probe sent': 56.4, ', 1 ms': 29.9, 'Hop 2': 31.6, ', 9 ms': 32.2, 'Hop 3': 32, ', 18 ms': 37.3, 'Hop 4': 32.4, ', 27 ms': 37.7, 'Hop 5': 32.1, ', 31 ms': 36.8, '203.0.113.99': 67.2, 'Answer from': 66.1, 'nobody yet': 57.5, 'For commands': 78.4, 'no connection yet': 93.6, 'For the file': 57.3, 'Watcher reads': 75.8, 'will use port 50000': 106.3, 'port 50000': 63.3, 'sending report.pdf': 97.3, 'sending it': 52.1, 'The site': 42 };
+const BOLD: Record<string, number> = { '203.0.113.80': 72.6, open: 27.7, 'all arrived': 57.5, complete: 52.1, closed: 36.9, 'the name': 52.7, '198.51.100.7': 68.9, 'name and address': 103.1, 'name, IP': 50.4, 'both addresses': 86.2, addresses: 57, checked: 46.5, encrypted: 56, 'which site, not the page': 135.4, 'which site': 57, received: 47.4, made: 31, 'alex, with a key': 87.7, alex: 23.5, 'on your laptop': 81.6, accepted: 50.5, 'alex@example.net': 102.2, 'sam@example.org': 102.2, 'on your server': 80.4, 'mx.example.org': 89.7, 'on Sam’s server': 89.1, '2 messages': 66.8, empty: 35.2, 'the list': 39.6, 'message 2': 60.7, 'new mail': 50.6, '60': 15.4, '61': 12.5, '63': 14.7, '64': 15, none: 27.4, lost: 21.1, 'not sent again': 80.6, 'not resent': 57.3, '1 of 6 lost': 56.4, adapted: 45.7, '192.168.1.100': 74.2, '00:00:5E:00:53:01': 105.7, '198.51.100.23': 76.6, answered: 53.1, '192.168.1.1': 58.4, '192.0.2.53': 57.7, '24 hours, renewed': 103.4, renewed: 47.1, 'a reply': 38.5, '31 ms': 32.9, '198.51.100.1': 67.4, '198.51.100.129': 81.2, '203.0.113.1': 62.1, 'example.net': 69.3, 'can’t be reached': 93.3, unreachable: 68.7, 'the greeting': 68.9, 'your user name': 86.3, 'name and password': 111.8, 'your password': 80.6, 'report.pdf sent': 84.4, 'file sent': 46.4, 'password and file': 99.5, 'the file too': 62.3, 'user name': 57.5 };
 
 test('the window’s words fit it, at every size', () => {
   const own = imap.units[0]!;
@@ -459,12 +516,12 @@ test('the window’s words fit it, at every size', () => {
   }
 });
 
-test('beside a window on the narrowest phones, the longest word of who sent it to whom is whole', () => {
+test('beside a window on a phone, the longest word of who sent it to whom is whole, with its mark on its row', () => {
   // Measured in Chromium at 12px, in the page's type.
   const host = 111.9;
-  for (let w = 320; w <= 363; w += 1) {
-    const fit = fitOf(w, 330, 330, false, kindOf(dns.units[0]!));
-    if (!fit.alone) expect(host + 20, String(w)).toBeLessThanOrEqual(fit.band.width - fit.has - 8);
+  for (let w = 320; w <= 520; w += 1) {
+    const { alone, room, band, has } = fitOf(w, 330, 330, false, kindOf(dns.units[0]!));
+    if (!alone) expect(host + 20, String(w)).toBeLessThanOrEqual(band.width - has - (room === 'narrow' ? 8 : 10));
   }
 });
 
@@ -521,10 +578,23 @@ test('IP: what a router writes shows as it sends the packet on, and is not told 
   expect(news(during(ip, 'm4', true))).toEqual(['198.51.100.23', '63']);
   // At the web server only the TTL is.
   expect(news(during(ip, 'm5', true))).toEqual(['60']);
+  // On the way back your router's 61 is new as the reply gets to it: who it is from and for was told as it set off.
+  expect(news(during(ip, 'm6', true))).toEqual(['61']);
   const reply = during(ip, 'm6', false);
   expect([reply.querySelector('.beats__bar')!.textContent, ...news(reply)]).toEqual(['The reply', '203.0.113.80', '198.51.100.23', 'starts fresh']);
   // The laptop does not have the reply until it lands.
   expect([false, true].map((taken) => during(ip, 'm7', taken, [543, 330]).querySelector('.beats__lead') !== null)).toEqual([false, true]);
+});
+
+test('at full size your router’s three lines stand between the laptop and the window, and no line runs through them', () => {
+  for (const [lesson, id] of [[ip, 'm7'], [dhcp, 'm2'], [dhcp, 'm4']] as const) {
+    const lead = (size: [number, number]) => during(lesson, id, true, size).querySelector('.beats__lead') !== null;
+    expect([lead([769, 498]), lead([543, 330])], `${lesson.slug} ${id}`).toEqual([false, true]);
+  }
+  // A lesson without those lines has it at both.
+  expect(during(tcp, 'm2', true).querySelector('.beats__lead')).not.toBeNull();
+  // And the call is not the laptop's alone: a line to it would say that the laptop knows what is lost.
+  for (const id of ['m1', 'm5', 'm10']) expect(during(udp, id, true).querySelector('.beats__lead'), id).toBeNull();
 });
 
 test('a broadcast goes to every device, in a word and in the line', () => {

@@ -1,10 +1,10 @@
 import { Fragment, useLayoutEffect, useMemo, useState, type CSSProperties, type RefObject } from 'react';
 import { NET_MAP_BASE_PLACES, NET_MAP_LAYERS } from '../art/scenes/net-map-layers';
 import type { MessageEvent, SceneEvent, Step, Unit } from '../content/schema';
-import { applyTableEvent, initialTables, tablesOf } from '../engine/tables';
 import type { DerivedState } from '../engine/timeline';
 import { keysOf, lookOf, SHORT_NAMES, windowOf, type Look, type Row } from './beats-windows';
 import { Glyph } from './LogPanel';
+import { paneHeights, tableMoments } from './pane-heights';
 import './beats.css';
 
 /**
@@ -55,6 +55,8 @@ export interface Fit {
   over: boolean;
   /** Then: how far from there the laptop's name and the server's stand, in px, to be in the pane and clear of each other; and how much lower the laptop's is, to be clear of the resolver's. */
   nameShift: { laptop: number; server: number; down: number };
+  /** How far past the end of its plate a server's name may go, in px. */
+  spare: number;
 }
 
 /** The figure's frame, what stands in it (the plates' two ends), and the first and last baselines of its callouts (net-map.ts). */
@@ -105,7 +107,7 @@ export interface Kind {
   last: { full: number; names: number };
   far: boolean;
   three: boolean;
-  phone?: { has: number; narrow: number };
+  phone?: { has: number; narrow: number; from?: number };
   says: readonly Said[];
 }
 const PLAIN: Kind = {
@@ -264,7 +266,7 @@ function beside(w: number, h: number, bare: boolean, { deep, three }: Kind): Map
 function bandOf(w: number, h: number, kind: Kind) {
   const { three, phone } = kind;
   const width = Math.min(w - 24, 720);
-  const room: Fit['room'] = width < 340 ? 'narrow' : width < 500 ? 'phone' : 'wide';
+  const room: Fit['room'] = width < (phone?.from ?? 340) ? 'narrow' : width < 500 ? 'phone' : 'wide';
   const has = room === 'narrow' ? (phone?.narrow ?? 148) : room === 'phone' ? Math.max(phone?.has ?? 177, 0.44 * width) : Math.min(0.46 * width, 308);
   const window = WHOLE.under[!three ? 'two' : room === 'narrow' ? 'narrow' : 'three'];
   const least = Math.min(BAND.px, BAND.share * h);
@@ -293,8 +295,10 @@ function lineIn(height: number, column: number, { three, says }: Kind): 'full' |
   return WHO.one + small <= rest && most(says, (m) => MARK + widthOf(m.way, 12) + widthOf(m.count, 12) + 16) <= column ? 'row' : null;
 }
 
-/** The map with the line alone beside it or under it, where the pane is too low for the window. The names stand over their places, so it keeps room for them at its ends. */
-function withoutWindow(w: number, h: number, bare: boolean, kind: Kind): Fit {
+const spareOf = (w: number, x: number, scale: number): number => Math.max(0, w - ENDS.edge - x - PLATES.to * scale);
+
+/** The map with the line alone beside it or under it, where the pane is too low for the window. The names stand over their places, so it keeps room for them at its ends. `side` says which of the two, once the lesson has it. */
+function withoutWindow(w: number, h: number, bare: boolean, kind: Kind, side?: boolean): Fit {
   const { deep, three, says } = kind;
   const last = deep ? 293 : PLATES.bottom;
   const tall = Math.min((h - HEAD.two - 4) / (last - FIRST), LARGEST);
@@ -327,7 +331,7 @@ function withoutWindow(w: number, h: number, bare: boolean, kind: Kind): Fit {
     return { over: true, nameShift: { laptop: l - a, server: s - b, down: Math.max(0, row - under * at) } };
   };
   const box = (at: number, x: number, y: number, set: (typeof ALONE_LINES)[number], column: number) => ({
-    over: false, nameShift: { laptop: 0, server: 0, down: 0 }, scale: at, x, y, top: y + FRAME.y * at, height: FRAME.h * at, shift: x + (FRAME.x + FRAME.w / 2) * at - w / 2, names: true, low: true, deep, close: true, line: set.line as Fit['line'], alone: true, has: 0,
+    over: false, nameShift: { laptop: 0, server: 0, down: 0 }, spare: spareOf(w, x, at), scale: at, x, y, top: y + FRAME.y * at, height: FRAME.h * at, shift: x + (FRAME.x + FRAME.w / 2) * at - w / 2, names: true, low: true, deep, close: true, line: set.line as Fit['line'], alone: true, has: 0,
     way: set.who === WHO.two || most(says, (m) => inRow(m, true)) <= column, room: 'phone' as const,
   });
   const width = w - 24;
@@ -335,7 +339,7 @@ function withoutWindow(w: number, h: number, bare: boolean, kind: Kind): Fit {
   const band = Math.max(ALONE.band, high(set, width) + BAND.edges);
   const under = over(w, h, kind, band);
   const overLine = (): Fit => ({ ...box(under.scale, under.x, under.y, set, width), ...named(under.scale, under.x, 0), side: false, band: { left: 12, top: h - band + 6, width, height: band - BAND.edges } });
-  if (!bare && under.scale > beside.scale) return overLine();
+  if (side === undefined ? !bare && under.scale > beside.scale : !side) return overLine();
   const { column, room } = beside;
   const left = SIDE.edge + (room - wide * beside.scale) / 2;
   let scale = beside.scale;
@@ -351,9 +355,9 @@ function withoutWindow(w: number, h: number, bare: boolean, kind: Kind): Fit {
   const near = ROW_OF_NAMES.beside[server];
   if (scale < SMALLEST || (near.at - laptop.at) * scale + near.px < ROW_OF_NAMES.least) {
     // The names of a row need this much from the column to the pane's end: smaller type gives it where the first does not, and where none does the line goes under the map.
-    const spareOf = (taken: number) => w - taken - SIDE.edge - (laptop.w + ROW_OF_NAMES.apart + ROW_OF_NAMES.over[server].w + 8 + 2 * edge);
-    const { set, column } = [beside, ...sides].find((one) => bare || spareOf(one.column) >= 0) ?? beside;
-    const spare = spareOf(column);
+    const free = (taken: number) => w - taken - SIDE.edge - (laptop.w + ROW_OF_NAMES.apart + ROW_OF_NAMES.over[server].w + 8 + 2 * edge);
+    const { set, column } = [beside, ...sides].find((one) => bare || free(one.column) >= 0) ?? beside;
+    const spare = free(column);
     if (!bare && spare < 0 && under.scale > 0) return overLine();
     // The map has all the room there is, and the names stand over it.
     const all = w - 2 * SIDE.edge - (bare ? 0 : SIDE.gap + column);
@@ -371,9 +375,8 @@ function withoutWindow(w: number, h: number, bare: boolean, kind: Kind): Fit {
 
 /**
  * Where everything stands in a pane `w` by `h`. `least` is the lowest the pane gets in the whole lesson: it alone picks between
- * under and beside, and whether the window is there, so the additions never change sides, and with a window of three rows it sets
- * the map's size and the window's too: they are the same in every step, in the middle of what the step has. `bare` is the Overview,
- * whose map has nothing beside it. The window is whole, and every sentence of the lesson with it, or it is not there.
+ * under and beside, and whether the window is there, and with the window it sets their sizes too: they are the same in every step, in the
+ * middle of what the step has. `bare` is the Overview, whose map has nothing beside it. The window is whole, and every sentence of the lesson with it, or it is not there.
  */
 export function fitOf(w: number, h: number, least = h, bare = false, kind = PLAIN): Fit {
   const { deep, three } = kind;
@@ -389,13 +392,16 @@ export function fitOf(w: number, h: number, least = h, bare = false, kind = PLAI
   const larger = beside(w, least, false, kind).scale > over(w, least, kind, bandOf(w, least, kind).need).scale;
   const holds = line !== null && column.scale >= leastMap(kind).beside;
   const side = !three ? larger : holds && (larger || !fits);
-  if (side ? !holds : !fits) return withoutWindow(w, h, bare, kind);
-  const set = three && !bare ? low : h;
-  const map = side ? beside(w, set, bare, kind) : over(w, set, kind, three ? band.need : bandOf(w, set, kind).need);
+  // Without the window the map is as large as each step lets it be, and on the side the lowest pane gives it.
+  if (side ? !holds : !fits) return withoutWindow(w, h, bare, kind, bare ? undefined : withoutWindow(w, low, false, kind).side);
+  const at = (set: number) => (side ? beside(w, set, bare, kind) : over(w, set, kind, three ? band.need : bandOf(w, set, kind).need));
+  // HTTP's stands where the step's own pane puts it, as long as that is the same map.
+  const set = bare || (!three && at(h).scale - at(low).scale < 0.001) ? h : low;
   const down = (h - set) / 2;
+  const map = at(set);
   const { scale, x, names } = map;
   const y = map.y + down;
-  const box = { scale, x, y, top: y + FRAME.y * scale, height: FRAME.h * scale, shift: x + (FRAME.x + FRAME.w / 2) * scale - w / 2, side, names, low: map.low, deep, alone: false, way: true, over: false, nameShift: { laptop: 0, server: 0, down: 0 } };
+  const box = { scale, x, y, top: y + FRAME.y * scale, height: FRAME.h * scale, shift: x + (FRAME.x + FRAME.w / 2) * scale - w / 2, side, names, low: map.low, deep, alone: false, way: true, over: false, nameShift: { laptop: 0, server: 0, down: 0 }, spare: spareOf(w, x, scale) };
   if ('column' in map) {
     const { left, column } = map as ReturnType<typeof beside>;
     const height = high(set);
@@ -457,62 +463,33 @@ export function tagAt(e: MessageEvent, [x, y]: readonly [number, number], [w, h]
   return [left, Math.min(fit.y + top * fit.scale, fit.side ? Infinity : fit.band.top - h)];
 }
 
-/** The height of a table's rows under the pane, and of the line that stands for them while there are none (console.css). */
-const ROW = 30;
-const NO_ROWS = 39;
-const rowsHigh = (n: number): number => (n === 0 ? NO_ROWS : ROW * n);
-
-/** The most the rows of the unit's table take in each of its steps, in px: the pane is that much lower while they do. */
-function mostRows(unit: Unit): number[] {
-  const defs = tablesOf(unit);
-  const tables = initialTables(defs);
-  const high = () => Math.max(0, ...defs.map((d) => rowsHigh(tables[d.id]!.rows.length)));
-  return unit.steps.map((s) =>
-    s.events.reduce((most, e) => {
-      if (e.type === 'table') applyTableEvent(tables[e.table]!, defs.find((d) => d.id === e.table)!, e);
-      return Math.max(most, high());
-    }, high()),
-  );
-}
-
 /**
- * The pane's fit, kept as it is resized; null while it is off, hidden, or before it has a size. The lesson's table stands under
- * the pane in some layouts and takes a row's height from it each time it gets one. So the map is set, from a step's start, for
- * the lowest the pane will be in that step, and does not move while the step plays.
+ * The pane's fit, kept as it is resized; null while it is off, hidden, or before it has a size. It is set for the lowest the pane
+ * gets, in the step and in the lesson (`paneHeights`), so nothing in it changes as the lesson's table grows under it.
  */
 export function useFit(box: RefObject<HTMLElement | null>, on: boolean, unit: Unit, step: number | null): Fit | null {
-  // The pane's width, its height with the table's rows taken away (`all`), its height now (`h`), and the least it can have: a
-  // long table stops growing at its own most (table.css) and scrolls.
-  const [size, setSize] = useState<{ w: number; h: number; all: number; least: number; table: boolean } | null>(null);
+  const [size, setSize] = useState<{ w: number; lows: number[] } | null>(null);
+  const moments = useMemo(() => (on ? tableMoments(unit) : []), [on, unit]);
   useLayoutEffect(() => {
     const el = box.current;
     if (!on || el === null) return;
     const measure = () => {
-      const [w, h] = [el.clientWidth, el.clientHeight];
-      if (w === 0 || h === 0) return;
-      const section = el.closest('section');
-      const under = section === null ? 0 : section.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom;
-      const table = under > NO_ROWS;
-      const rows = table ? section!.querySelectorAll('.tpanel tbody tr:not(:has(.tpanel__empty))').length : 0;
-      const box = table ? section!.querySelector('.tpanel') : null;
-      const most = box === null ? NaN : (parseFloat(getComputedStyle(box).maxHeight) / 100) * section!.clientHeight;
-      const least = Number.isNaN(most) || most === 0 ? 0 : h + under - most;
-      const full = box !== null && box.scrollHeight > box.clientHeight + 1;
-      const all = !table ? h : full ? h + under - box.scrollHeight - 1 + rowsHigh(rows) : h + rowsHigh(rows);
-      setSize((was) => (was?.w === w && was.h === h && was.all === all && was.least === least && was.table === table ? was : { w, h, all, least, table }));
+      const w = el.clientWidth;
+      if (w === 0 || el.clientHeight === 0) return;
+      const lows = paneHeights(el, moments);
+      setSize((was) => (was?.w === w && was.lows.join() === lows.join() ? was : { w, lows }));
     };
     measure();
+    // The rows wrap elsewhere once the page's own type is there.
+    void document.fonts?.ready.then(measure);
     if (typeof ResizeObserver === 'undefined') return;
     const watch = new ResizeObserver(measure);
     watch.observe(el);
     return () => watch.disconnect();
-  }, [box, on]);
-  const most = useMemo(() => (on ? mostRows(unit) : []), [on, unit]);
+  }, [box, on, moments]);
   if (!on || size === null) return null;
-  const lowest = (rows: number) => (size.table ? Math.max(size.all - rows, size.least) : size.h);
-  const h = lowest(step === null ? NO_ROWS : most[step - 1]!);
-  // A table that is not as high as this says (the reader's own text size) moves the map rather than hide it.
-  return fitOf(size.w, size.h < h - 2 ? size.h : h, lowest(Math.max(...most)), step === null, windowOf(unit) === undefined ? PLAIN : kindOf(unit));
+  const least = Math.min(...size.lows);
+  return fitOf(size.w, size.lows[step ?? 0] ?? least, least, step === null, windowOf(unit) === undefined ? PLAIN : kindOf(unit));
 }
 
 /** The places the step's messages do not touch, which step back: `resolver`, `laptop`, and `site` for the unit's servers, or the one's own name. */

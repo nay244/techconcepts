@@ -51,8 +51,8 @@ interface Window {
   /** Not the laptop's own: no line to it is drawn. */
   here?: false;
   alone: 'name' | 'address';
-  /** In a phone's width: what the widest row needs, in px, in a phone's and in the narrowest's. Without it the window is as wide as HTTP's. */
-  phone?: { has: number; narrow: number };
+  /** In a phone's width: what the widest row needs, in px, in a phone's and in the narrowest's. Without it the window is as wide as HTTP's. `from` is the band's width a phone has more than the narrowest at, where it is not 340. */
+  phone?: { has: number; narrow: number; from?: number };
   rows: Record<string, Row['value']>;
   changes: Record<string, Change>;
   /** What shows as a message sets off, not as it is taken in: the mail itself, on its way; what a router writes on a packet before it sends it on. */
@@ -255,8 +255,10 @@ export const WINDOWS: Record<string, Window> = {
     address: 'with Sam',
     spoken: 'Your call with Sam',
     alone: 'name',
+    // It is the call as the reader watches it: the laptop is not told that a packet is lost.
+    here: false,
     phone: { has: 184, narrow: 170 },
-    rows: { Connection: is('none'), 'Your voice': not('nothing sent yet'), Acknowledged: not('none') },
+    rows: { Connection: is('none'), 'Your voice': not('nothing yet'), Acknowledged: not('none') },
     changes: {
       'm1 VOICE 1': row('Your voice', [{ n: '1' }]),
       'm2 VOICE 2': row('Your voice', [{ n: '1' }, { n: '2' }]),
@@ -296,14 +298,14 @@ export const WINDOWS: Record<string, Window> = {
     address: '192.0.2.53',
     alone: 'name',
     here: false,
-    phone: { has: 206, narrow: 148 },
+    phone: { has: 206, narrow: 148, from: 348 },
     rows: { '.app': not('not known yet'), 'techconcepts.app': not('not known yet'), 'Your laptop': not('hasn’t asked yet', 'not asked') },
     changes: {
       'm1 QUERY': row('Your laptop', way('waiting for the address', 'waiting')),
       'm3 REFERRAL': row('.app', way('ask 192.0.2.20')),
       'm5 REFERRAL': row('techconcepts.app', way('ask ns1, 198.51.100.40', 'ask ns1')),
       'm7 ANSWER': row('techconcepts.app', is('198.51.100.7')),
-      'm8 ANSWER': row('Your laptop', is('has the address', 'has it')),
+      'm8 ANSWER': row('Your laptop', is('answered')),
     },
   },
   dhcp: {
@@ -356,7 +358,7 @@ export const WINDOWS: Record<string, Window> = {
       'm4 220': row(READS, is('the greeting')),
       'm5 USER': row(READS, is('your user name', 'user name')),
       'm7 PASS': row(READS, is('name and password', 'your password')),
-      'm10 227': row(FILE, way('port 50000, not open', 'port 50000')),
+      'm10 227': row(FILE, way('will use port 50000', 'port 50000')),
       'm11 SYN': row(FILE, way('asked for')),
       'm12 SYN-ACK': row(FILE, is('open')),
       'm16 FILE': row(FILE, is('report.pdf sent', 'file sent'), { [READS]: is('password and file', 'the file too') }),
