@@ -46,8 +46,7 @@ test.each(['dhcp', 'what-is-http', 'osi-model'])('without JavaScript, %s says it
   const isHidden = (el: Element): boolean => el.closest(hidden) !== null;
 
   // The controls that cannot work: the theme button, the view switch, the playback controls, the timeline's buttons, the
-  // bar's lessons button, the sheet with its Close, the key line. Every button on the page is under one of them, but the
-  // header's menu button under 960px, which does nothing without JavaScript on every page (E6).
+  // bar's lessons button, the sheet with its Close, the key line. Every button on the page is under one of them.
   for (const selector of ['.theme-toggle', '.stage__views', '.console__controls', '.timeline__nav', '.top__lessons', '.sheet', '.keys'])
     expect(hidden).toContain(selector);
   const buttons = [...doc.querySelectorAll('body button')];

@@ -166,7 +166,7 @@ describe('the words: every text in main is the list written from §9', () => {
       'Lesson',
       '01',
       'HTTP',
-      'Asking for web pages',
+      'Requesting web pages',
       'Start',
       'See the whole track',
       'Then go deeper',
@@ -194,7 +194,7 @@ describe('the words: every text in main is the list written from §9', () => {
 });
 
 describe('the shared Card stack stylesheet', () => {
-  test('is imported by Home, the Tracks page, the track page, About and the 404 page, and by nothing else', () => {
+  test('is imported by Home, the Tracks page, the track page and the 404 page, and by nothing else', () => {
     const importers = (execSync("grep -rlE \"import .*card-stack\\.css\" src || true", { encoding: 'utf8' }) as string)
       .split('\n')
       .filter((f) => f !== '' && !f.endsWith('.test.ts'))
@@ -202,7 +202,6 @@ describe('the shared Card stack stylesheet', () => {
     expect(importers).toEqual([
       'src/pages/404.astro',
       'src/pages/[track]/index.astro',
-      'src/pages/about.astro',
       'src/pages/index.astro',
       'src/pages/tracks.astro',
     ]);

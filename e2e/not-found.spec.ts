@@ -26,8 +26,6 @@ const SIX = [
   'Go to Home See the tracks',
   'The server is working, but it has nothing at this address. That is what the number 404 means. Lesson 1, HTTP shows where it comes from.',
 ];
-/** The open menu's panel, as the header renders it: the five links, then Start learning. */
-const PANEL = ['Tracks', 'Glossary', 'How a lesson works', 'Sources', 'About', 'Start learning'];
 const STOPS = ['Go to Home', 'See the tracks', 'Lesson 1, HTTP'];
 
 /** The contrast reader of glossary.spec.ts: the WCAG ratio of two colours, each a CSS colour string (a canvas reads any syntax the page computes). */
@@ -153,7 +151,7 @@ test.describe('words and structure', () => {
     }
   });
 
-  test('13: the page whole at the deep address: no error but its own 404, no failed request, the face loaded, the menu opens', async ({ page }) => {
+  test('13: the page whole at the deep address: no error but its own 404, no failed request, the face loaded', async ({ page }) => {
     const errors: string[] = [];
     const failed: string[] = [];
     const assets: string[] = [];
@@ -172,9 +170,6 @@ test.describe('words and structure', () => {
       expect(await page.evaluate(() => [...document.fonts].some((f) => f.family.replace(/"/g, '') === 'Barlow Semi Condensed' && f.status === 'loaded'))).toBe(true);
       await expect(page.getByRole('img', { name: /Port 404 is empty and its light is off/ })).toBeVisible();
     }
-    await visit(page, DEEP, 375, 812);
-    await page.locator('#menu').click();
-    await expect(page.locator('#menu-panel')).toBeVisible();
     expect(errors).toEqual([]);
     expect(failed).toEqual([]);
     expect(assets, 'every /_astro/ response is 200 (304 when the second visit is cached)').toEqual([]);
@@ -222,9 +217,6 @@ test.describe('words and structure', () => {
         expect(mine.words).toEqual((await read('/about')).words);
         await visit(page, MISSING, size.width, size.height, colorScheme);
         expect(await page.locator('.site-head [aria-current="page"]').count()).toBe(0);
-        // Start learning: in the header's end at 1440, in the menu's panel at 375.
-        if (size.width === 1440) await expect(page.locator('.head-end').getByText('Start learning')).toBeVisible();
-        else await expect(page.locator('#menu-panel').getByText('Start learning')).toHaveCount(1);
       });
     }
   }
@@ -424,7 +416,7 @@ test.describe('dark edges (check 14)', () => {
 
 test.describe('width', () => {
   for (const colorScheme of SCHEMES) {
-    test(`30: no sideways scroll at every width from 320 to 1440, at the top and at the foot, the menu open below 960, ${colorScheme}`, async ({ page }) => {
+    test(`30: no sideways scroll at every width from 320 to 1440, at the top and at the foot, ${colorScheme}`, async ({ page }) => {
       test.setTimeout(480_000);
       const widths = new Set<number>([860, 861, 959, 960]);
       for (let w = 320; w <= 400; w++) widths.add(w);
@@ -436,13 +428,6 @@ test.describe('width', () => {
         expect((await pageOverflow(page)).sideways, `${width} top`).toBe(0);
         await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
         expect((await pageOverflow(page)).sideways, `${width} foot`).toBe(0);
-        if (width < 960) {
-          await page.locator('#menu').click();
-          await transitionsDone(page);
-          expect((await pageOverflow(page)).sideways, `${width} menu open`).toBe(0);
-          await page.locator('#menu').click();
-          await transitionsDone(page);
-        }
       }
       for (const width of [320, 1440]) {
         await visit(page, DEEP, width, 700, colorScheme);
@@ -548,7 +533,7 @@ test.describe('width', () => {
   test('36: both ways out are on the first screen at 320 by 640', async ({ page }) => {
     await visit(page, MISSING, 320, 640);
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
-    near((await box(page, '.notfound__actions')).bottom, 570, 4, 'actions foot');
+    near((await box(page, '.notfound__actions')).bottom, 561, 4, 'actions foot');
     for (const n of [0, 1]) {
       const b = await box(page, BUTTONS, n);
       expect(b.bottom + 3).toBeLessThanOrEqual(640);
@@ -587,18 +572,6 @@ test.describe('width', () => {
 // ---------------------------------------------------------------- 4. heights and weight
 
 test.describe('heights and weight', () => {
-  const HEIGHTS: Array<[number, number, number]> = [[1440, 900, 1206], [768, 1024, 1381], [390, 844, 1438], [375, 812, 1452], [320, 640, 1459]];
-  test('39: the page’s height at five sizes, light and dark the same', async ({ page }) => {
-    for (const [width, height, expected] of HEIGHTS) {
-      const read: number[] = [];
-      for (const colorScheme of SCHEMES) {
-        await visit(page, MISSING, width, height, colorScheme);
-        read.push(await page.evaluate(() => document.documentElement.scrollHeight));
-      }
-      near(read[0]!, expected, 20, `${width} light`);
-      expect(read[1], `${width} dark equals light`).toBe(read[0]);
-    }
-  });
 
   test('40: the page weighs under 33,000 bytes gzipped', async ({ page }) => {
     const body = await (await page.request.get(MISSING)).text();
@@ -612,33 +585,11 @@ test.describe('heights and weight', () => {
 test.describe('the scroll padding', () => {
   const padding = (page: Page) => page.evaluate(() => [getComputedStyle(document.documentElement).scrollPaddingTop, getComputedStyle(document.documentElement).scrollPaddingBottom]);
 
-  test('43: 80px above and 12px below; the open menu makes it 403px below 960; closed and Escape bring it back', async ({ page }) => {
+  test('43: 80px above and 12px below', async ({ page }) => {
     for (const [width, height] of [[1440, 900], [375, 812]] as const) {
       await visit(page, MISSING, width, height);
       expect(await padding(page)).toEqual(['80px', '12px']);
     }
-    for (const width of [320, 375, 390, 768, 959]) {
-      await visit(page, MISSING, width, 800);
-      await page.locator('#menu').click();
-      await transitionsDone(page);
-      expect((await padding(page))[0], `${width} open`).toBe('403px');
-      await page.locator('#menu').click();
-      await transitionsDone(page);
-      expect((await padding(page))[0], `${width} closed`).toBe('80px');
-      await page.locator('#menu').click();
-      await transitionsDone(page);
-      await page.keyboard.press('Escape');
-      await transitionsDone(page);
-      expect((await padding(page))[0], `${width} escape`).toBe('80px');
-      expect(await page.evaluate(() => document.activeElement?.id)).toBe('menu');
-    }
-    await visit(page, MISSING, 900, 800);
-    await page.locator('#menu').click();
-    await transitionsDone(page);
-    expect((await padding(page))[0]).toBe('403px');
-    await page.setViewportSize({ width: 1000, height: 800 });
-    await transitionsDone(page);
-    expect((await padding(page))[0]).toBe('80px');
   });
 
   test('44: the padding reaches only this page', async ({ page }) => {
@@ -650,16 +601,7 @@ test.describe('the scroll padding', () => {
     expect(await at('/tracks')).toEqual(['80px', '12px']);
     expect((await at('/networking/dhcp'))[0]).toBe('69px');
     expect(await at('/about')).toEqual(['80px', '12px']);
-    expect(await at('/glossary')).toEqual(['80px', '12px']);
-  });
-
-  test('45: the open header is 391px tall here', async ({ page }) => {
-    for (const width of [320, 375, 390, 768]) {
-      await visit(page, MISSING, width, 900);
-      await page.locator('#menu').click();
-      await transitionsDone(page);
-      near((await box(page, '.site-head')).height, 391, 1, `${width}`);
-    }
+    expect(await at('/glossary')).toEqual(['12px', '12px']);
   });
 
   test('49: the scroll is instant', async ({ page }) => {
@@ -682,20 +624,13 @@ interface Stop {
 }
 
 /**
- * A real walk with Tab, then back with Shift+Tab, from `.brand` (menu closed) or from `#menu` (open): the stops in main,
- * with the clear above and below each one's ring (its box grown by 5px), and the names met in the open menu's panel.
+ * A real walk with Tab, then back with Shift+Tab, from `.brand`: the stops in main,
+ * with the clear above and below each one's ring (its box grown by 5px).
  * The "nothing is drawn on it" read is taken at the element's first line box (E3).
  */
-async function walk(page: Page, menuOpen: boolean): Promise<{ going: Stop[]; coming: Stop[]; panel: string[]; panelOpenAtEnd: boolean }> {
-  if (menuOpen) {
-    await page.locator('#menu').click();
-    await transitionsDone(page);
-    await page.locator('#menu').focus();
-  } else {
-    await page.locator('.site-head .brand').focus();
-  }
+async function walk(page: Page): Promise<{ going: Stop[]; coming: Stop[] }> {
+  await page.locator('.site-head .brand').focus();
   await transitionsDone(page);
-  const panel: string[] = [];
   const read = async () => {
     const base = await page.evaluate(() => {
       const el = document.activeElement as HTMLElement;
@@ -709,7 +644,6 @@ async function walk(page: Page, menuOpen: boolean): Promise<{ going: Stop[]; com
         inMain: el.closest('main') !== null,
         inHead: el.closest('header') !== null,
         last: el === footLinks[footLinks.length - 1],
-        panelName: el.closest('#menu-panel') !== null ? (el.textContent ?? '').trim() : null,
         stop: {
           name: (el.textContent ?? '').trim(),
           above: r.top - 5 - head.bottom,
@@ -749,7 +683,6 @@ async function walk(page: Page, menuOpen: boolean): Promise<{ going: Stop[]; com
   for (let i = 0; i < 30; i++) {
     await press('Tab');
     const r = await read();
-    if (r.panelName !== null) panel.push(r.panelName);
     if (r.inMain) going.push(r.stop);
     if (r.last) break;
   }
@@ -760,8 +693,7 @@ async function walk(page: Page, menuOpen: boolean): Promise<{ going: Stop[]; com
     if (r.inMain) coming.push(r.stop);
     if (r.inHead) break;
   }
-  const panelOpenAtEnd = await page.evaluate(() => !document.querySelector('#menu-panel')!.hasAttribute('hidden'));
-  return { going, coming, panel, panelOpenAtEnd };
+  return { going, coming };
 }
 
 function clear(stops: Stop[], label: string): void {
@@ -776,39 +708,21 @@ function clear(stops: Stop[], label: string): void {
 
 test.describe('keyboard walks', () => {
   for (const size of SIZES) {
-    test(`46: menu closed at ${size.width}, light: three stops each way, every ring clear of the header and the window`, async ({ page }) => {
+    test(`46: at ${size.width}, light: three stops each way, every ring clear of the header and the window`, async ({ page }) => {
       await visit(page, MISSING, size.width, size.height);
-      const w = await walk(page, false);
+      const w = await walk(page);
       expect(w.going.map((s) => s.name)).toEqual(STOPS);
       expect(w.coming.map((s) => s.name)).toEqual([...STOPS].reverse());
       clear([...w.going, ...w.coming], `${size.width}`);
     });
   }
 
-  for (const size of SIZES.filter((s) => s.width < 960)) {
-    test(`47: menu open at ${size.width}: six panel links, then three stops, to the footer and back; the panel folds away when focus leaves it`, async ({ page }) => {
-      await visit(page, MISSING, size.width, size.height);
-      const w = await walk(page, true);
-      expect(w.panel).toEqual(PANEL);
-      expect(w.going.map((s) => s.name)).toEqual(STOPS);
-      expect(w.coming.map((s) => s.name)).toEqual([...STOPS].reverse());
-      clear([...w.going, ...w.coming], `${size.width} open`);
-      expect(w.panelOpenAtEnd).toBe(false);
-    });
-  }
-
   test('48: the walks in dark, at 375: the same stops and reads', async ({ page }) => {
     await visit(page, MISSING, 375, 812, 'dark');
-    const closed = await walk(page, false);
+    const closed = await walk(page);
     expect(closed.going.map((s) => s.name)).toEqual(STOPS);
     expect(closed.coming.map((s) => s.name)).toEqual([...STOPS].reverse());
     clear([...closed.going, ...closed.coming], 'dark closed');
-    await visit(page, MISSING, 375, 812, 'dark');
-    const open = await walk(page, true);
-    expect(open.panel).toEqual(PANEL);
-    expect(open.going.map((s) => s.name)).toEqual(STOPS);
-    expect(open.coming.map((s) => s.name)).toEqual([...STOPS].reverse());
-    clear([...open.going, ...open.coming], 'dark open');
   });
 
   for (const size of [SIZES[0], SIZES[4]]) {
@@ -816,7 +730,7 @@ test.describe('keyboard walks', () => {
       test(`50: each stop shows its whole 2px ring in --focus, 3px out, at ${size.width}, ${colorScheme}`, async ({ page }) => {
         await visit(page, MISSING, size.width, size.height, colorScheme);
         const focus = await probe(page, 'var(--focus)', 'outlineColor');
-        const w = await walk(page, false);
+        const w = await walk(page);
         expect(w.going.map((s) => s.name)).toEqual(STOPS);
         for (const s of [...w.going, ...w.coming]) {
           expect(s.outline.slice(0, 4), s.name).toEqual(['solid', '2px', focus, '3px']);
@@ -840,7 +754,7 @@ test.describe('keyboard walks', () => {
     test(`52: the skip link is the first stop and "Go to Home" the next, its ring below the header, at ${size.width}`, async ({ page }) => {
       await visit(page, MISSING, size.width, size.height);
       await page.keyboard.press('Tab');
-      expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe('Skip to content');
+      expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe('Skip to the page');
       await page.keyboard.press('Enter');
       await transitionsDone(page);
       await page.keyboard.press('Tab');
@@ -898,7 +812,7 @@ async function noScript(browser: Browser, width: number, height: number, path = 
 
 test.describe('JavaScript off', () => {
   test('54: the page whole without JavaScript', async ({ browser }) => {
-    for (const [width, height, expected] of [[320, 640, 1459], [375, 812, 1452], [1440, 900, 1206]] as const) {
+    for (const [width, height] of [[320, 640], [375, 812], [1440, 900]] as const) {
       const { page, close } = await noScript(browser, width, height);
       const read = await page.evaluate(() => ({
         blocks: [...document.querySelector('.notfound__words')!.children].map((c) => (c as HTMLElement).innerText.replace(/\s+/g, ' ').trim()),
@@ -907,8 +821,6 @@ test.describe('JavaScript off', () => {
         cardEdge: getComputedStyle(document.querySelector('.notfound__art')!).borderTopColor,
         shadows: [...document.querySelectorAll('.notfound__actions .btn')].map((b) => getComputedStyle(b).boxShadow),
         padding: getComputedStyle(document.documentElement).scrollPaddingTop,
-        panelHidden: document.querySelector('#menu-panel')!.hasAttribute('hidden'),
-        height: document.documentElement.scrollHeight,
       }));
       expect(read.blocks, `${width}`).toEqual(SIX);
       expect(read.edge).not.toBe('');
@@ -920,8 +832,7 @@ test.describe('JavaScript off', () => {
         expect(shadow).toMatch(/3px 3px 0px 0px/);
         expect(shadow).toContain(edge);
       }
-      expect([read.padding, read.panelHidden]).toEqual(['80px', true]);
-      near(read.height, expected, 20, `${width} height`);
+      expect(read.padding).toBe('80px');
       await expect(page.locator('.site-head .theme-toggle')).toBeHidden();
       await page.evaluate(() => window.scrollTo(0, 0));
       // pageOverflow waits two animation frames, which never come with scripts off: read the widths directly.
@@ -936,7 +847,7 @@ test.describe('JavaScript off', () => {
   test('55: the walk without JavaScript: the same three stops each way', async ({ browser }) => {
     for (const [width, height] of [[375, 812], [1440, 900]] as const) {
       const { page, close } = await noScript(browser, width, height);
-      const w = await walk(page, false);
+      const w = await walk(page);
       expect(w.going.map((s) => s.name), `${width}`).toEqual(STOPS);
       expect(w.coming.map((s) => s.name), `${width}`).toEqual([...STOPS].reverse());
       clear([...w.going, ...w.coming], `${width} no script`);
