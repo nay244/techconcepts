@@ -319,7 +319,7 @@ export function LessonConsole({ trackId, trackTitle, lesson, entry, total, next,
   const step = slot.kind === 'step' ? unit.steps[slot.step - 1]! : null;
   // At a step: its title, the latest row it has played, then any table changes since (stepAnnouncement). Elsewhere: the
   // place's name.
-  const moved = step === null ? resumeLabel(lesson, position) : stepAnnouncement(step.title, derived);
+  const moved = step === null ? resumeLabel(lesson, position) : stepAnnouncement(step.title, derived, lesson);
   // A lesson opened in place says its own line first (D26 section 5), and "Opening ..." while the data is on its way; the next move says what it does today.
   const [lead, setLead] = useState<Arrived | null>(null);
   const opening = wait !== null && wait.phase === 'tape' ? `Opening ${wait.title}.` : null;
