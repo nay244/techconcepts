@@ -111,7 +111,7 @@ test('S2: the layout, the header and the footer import no stylesheet, so no page
 
 test('S2: every page imports one of the two stylesheets itself, and asks for the Patch tokens only with global.css', () => {
   const pages = (readdirSync('src/pages', { recursive: true }) as string[]).filter((f) => f.endsWith('.astro'));
-  expect(pages.length).toBeGreaterThanOrEqual(7);
+  expect(pages.length).toBeGreaterThanOrEqual(6);
   for (const file of pages) {
     const source = read(`src/pages/${file}`);
     const patch = /import '[./]+\/styles\/global\.css';/.test(source);

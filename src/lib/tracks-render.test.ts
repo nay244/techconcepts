@@ -1,5 +1,7 @@
 // The Lessons page rendered with Astro's container and parsed with jsdom (prototypes/d28-lessons.md): the first visit,
 // which is the whole page without JavaScript. Vitest runs before any build, so this reads the render, not dist/.
+// @ts-expect-error - no @types/node in this project; vitest runs under node
+import { execSync } from 'node:child_process';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 // @ts-expect-error - no @types/jsdom in this project; jsdom is already here for the component tests
 import { JSDOM } from 'jsdom';
@@ -109,4 +111,14 @@ describe('the end', () => {
 test('no island, and no link to an old track address', () => {
   expect(doc.querySelectorAll('astro-island')).toHaveLength(0);
   expect([...doc.querySelectorAll('a')].map((a) => a.getAttribute('href')!).filter((h) => /^\/(networking|how-the-internet-works)([#?]|$)/.test(h))).toEqual([]);
+});
+
+describe('the shared Card stack stylesheet', () => {
+  test('is imported by Home, the Glossary and the 404 page, and by nothing else', () => {
+    const importers = (execSync("grep -rlE \"import .*card-stack\\.css\" src || true", { encoding: 'utf8' }) as string)
+      .split('\n')
+      .filter((f) => f !== '' && !f.endsWith('.test.ts'))
+      .sort();
+    expect(importers).toEqual(['src/pages/404.astro', 'src/pages/glossary.astro', 'src/pages/index.astro']);
+  });
 });

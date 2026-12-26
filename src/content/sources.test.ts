@@ -171,9 +171,13 @@ describe('the four source groups added by the owner on 2026-11-08', () => {
     expect(() => defineSources([{ ...entry, short: 'ICANN', publisher: 'ICANN', url: 'https://www.icann.org/en/rssac/faq' }])).not.toThrow();
     expect(SOURCES['icann-rssac-faq']!.kind).toBe('internet-registry');
   });
+  test('a government source is allowed on a listed host and refused on any other', () => {
+    const entry: SourceEntry = { id: 'example', kind: 'government', short: 'NCSC', title: 'Example page', publisher: 'NCSC', url: 'https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online' };
+    expect(() => defineSources([entry])).toThrow(/www\.ncsc\.gov\.uk is not an allowed host for government/);
+    expect(SOURCES['cisa-ddos-guide']!.kind).toBe('government');
+  });
   // One real page per group; each publisher's host joins SOURCE_HOSTS with the first lesson that cites it.
   test.each([
-    ['government', 'CISA', 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog'],
     ['security-reference', 'FIRST', 'https://www.first.org/cvss/v4.0/specification-document'],
   ] as const)('a %s source is a kind of its own, refused until its host is listed', (kind, publisher, url) => {
     const entry: SourceEntry = { id: 'example', kind, short: publisher, title: 'Example page', publisher, url };
@@ -325,6 +329,9 @@ describe('the OSI Model lesson’s sources', () => {
       'rfc-4301', 'rfc-4303', 'rfc-7296', 'rfc-3948', 'cisco-what-is-vpn', 'cisco-wifi-security', 'paloalto-what-is-vpn', 'paloalto-vpn-tunnel', 'paloalto-ipsec', 'microsoft-windows-vpn', 'microsoft-azure-vpn-p2s', 'google-cloud-vpn',
       // The voice rewrite of What is HTTP.
       'rfc-9205',
+      // The voice rewrite of What is TLS/SSL.
+      'cloudflare-tls', 'ibm-osi-model', 'cisa-ddos-guide', 'redhat-osi-model',
+      'rfc-5465', 'rfc-1733', 'aws-osi-model', 'jumpcloud-layer-7', 'freecodecamp-osi-model',
     ]);
     expect(SOURCES['microsoft-osi']!.publisher).not.toBe(SOURCES['cisco-ipip-decap']!.publisher);
   });

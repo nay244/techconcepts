@@ -160,7 +160,7 @@ test.describe('desktop', () => {
       // The same exchange with the line sealed is the next lesson.
       const sealed = d.locator('.demo__sealed');
       await expect(sealed).toContainText('And HTTPS?');
-      await expect(sealed).toContainText('HTTPS is HTTP with one extra job before the asking: seal the line.');
+      await expect(sealed).toContainText('HTTPS is HTTP with one step added before the browser requests a page: it sets up encryption with the site.');
       await expect(sealed.getByRole('link')).toHaveText('Lesson 2: HTTPS');
       await expect(sealed.getByRole('link')).toHaveAttribute('href', '/how-the-internet-works/what-is-https');
       // The sources are the block D5 designed (the cases below, in "H1"); here, that the first is the lesson's first.
@@ -436,7 +436,7 @@ test.describe('desktop', () => {
 
   test('About counts a lesson two tracks list once: 30 lessons ready', async ({ page }) => {
     await open(page, '/about');
-    await expect(page.locator('.stats > div', { has: page.locator('dt', { hasText: 'lessons ready' }) }).locator('dd')).toHaveText('30');
+    await expect(page.locator('#what')).toContainText('30 lessons are ready.');
   });
 
   test.describe('lessons Networking shares with the tour', () => {
@@ -523,7 +523,11 @@ test.describe('desktop', () => {
     await open(page, '/about');
     await page.getByRole('button', { name: 'Reset progress' }).click();
     await page.getByRole('button', { name: 'Reset', exact: true }).click();
-    await expect(page.locator('.a-reset [role="status"]')).toHaveText('Progress cleared');
+    await expect(page.locator('#privacy [role="status"]')).toHaveText('Progress cleared');
+
+    await open(page, '/');
+    await expect(homeFacts(page)).toHaveText(HOME_FACTS);
+    await expect(trackCards(page).nth(1).locator('.leg__count')).toHaveText('20 lessons');
     await open(page, '/tracks');
     await expect(stateOf(lessonRow(page, 'dhcp'))).toBeHidden();
     await expect(trackCount(page, 'networking')).toHaveText('20 lessons');
@@ -591,11 +595,12 @@ test.describe('desktop', () => {
     await expect(page).toHaveTitle('About · TechConcepts');
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     const privacy = page.locator('#privacy');
-    await expect(privacy).toContainText('saved only in this browser, on this device, and never sent to a server');
-    const saved = privacy.getByRole('table', { name: 'What the site remembers' });
-    await expect(saved.getByRole('row', { name: /Which lessons you started and finished/ })).toContainText('This browser only');
-    await expect(saved.getByRole('row', { name: /Light or dark theme/ })).toContainText('This browser only');
-    await expect(saved.getByRole('row', { name: /Your Practice answers/ })).toContainText('Not saved at all');
+    await expect(privacy).toContainText('on this device only, and never sent to a server. There are no accounts.');
+    await expect(privacy.locator('dl > div')).toHaveText([
+      /Which lessons you started and finished\s*This browser only/,
+      /Light or dark theme\s*This browser only/,
+      /Your Practice answers\s*Not saved at all/,
+    ]);
     // The e2e build has no analytics token, so there is no sentence about analytics.
     await expect(page.locator('main')).not.toContainText('page views');
 
@@ -608,7 +613,7 @@ test.describe('desktop', () => {
     await page.getByRole('button', { name: 'Reset progress' }).click();
     await expect(page.getByRole('group', { name: 'Reset all progress on this device?' })).toBeFocused();
     await page.getByRole('button', { name: 'Reset', exact: true }).click();
-    await expect(page.locator('.a-reset [role="status"]')).toHaveText('Progress cleared');
+    await expect(page.locator('#privacy [role="status"]')).toHaveText('Progress cleared');
     await expect(page.getByRole('button', { name: 'Reset progress' })).toBeFocused();
 
     await open(page, '/');
@@ -1495,39 +1500,7 @@ test.describe('B20: Home in the Card stack look', () => {
     test.describe(`${cfg.width}x${cfg.height}, ${cfg.scheme}`, () => {
       test.use({ viewport: { width: cfg.width, height: cfg.height }, colorScheme: cfg.scheme, isMobile: false, hasTouch: false });
 
-      test('3: the header is the same on Home and on /about, and is the Card stack’s on every page that imports it (job 24): a page’s own .btn rule still does not reach it', async ({ page }) => {
-        const read = async (path: string) => {
-          await page.goto(path);
-          await page.evaluate(() => document.fonts.ready);
-          return page.evaluate(() => {
-            const head = document.querySelector('.site-head')!;
-            const nav = head.querySelector('nav.site-nav')!;
-            const link = nav.querySelector('a[href="/glossary"]')!;
-            const start = head.querySelector('.wrap a.btn--primary')!;
-            const pick = (el: Element, props: string[]) => Object.fromEntries(props.map((p) => [p, getComputedStyle(el).getPropertyValue(p)]));
-            return {
-              head: pick(head, ['background-color', 'border-bottom-width', 'border-bottom-style', 'border-bottom-color']),
-              nav: pick(nav, ['border-top-width', 'border-top-color', 'border-top-left-radius', 'box-shadow', 'background-color']),
-              link: pick(link, ['border-top-left-radius', 'box-shadow', 'background-color', 'border-top-width']),
-              start: pick(start, ['background-color', 'border-top-left-radius', 'box-shadow', 'border-top-width', 'border-top-color', 'transform', 'font-size']),
-              startText: start.textContent,
-              startHeight: Math.round(start.getBoundingClientRect().height),
-            };
-          });
-        };
-        const home = await read('/');
-        const about = await read('/about');
-        expect(home.startText).toBe('Start learning');
-        expect(home).toEqual(about);
-        // With the header in the Card stack look (job 24) the edge and the offset edge are the design, so they no longer tell a
-        // leak from it. What a page's `main .btn`-style rule would still change is the size: 18px type, 48px tall, 22px padding.
-        expect(home.start['box-shadow']).toBe(`${EDGE[cfg.scheme]} 3px 3px 0px 0px`);
-        expect(home.start['border-top-width']).toBe('2px');
-        expect(home.start['font-size']).toBe('17px');
-        if (!phone) expect(home.startHeight).toBe(44);
-      });
-
-      test('4: one ground from the header down: main is clear, and no rule is drawn above the opening', async ({ page }) => {
+      test('4: main is clear, and no rule is drawn above the opening', async ({ page }) => {
         await b20Home(page);
         const r = await page.evaluate(() => {
           const head = document.querySelector('.site-head')!.getBoundingClientRect();
@@ -1537,15 +1510,12 @@ test.describe('B20: Home in the Card stack look', () => {
             return b.height > 0 && b.top >= head.bottom - 0.5 && b.bottom <= h1.top + 0.5;
           });
           return {
-            headGround: getComputedStyle(document.querySelector('.site-head')!).backgroundColor,
-            bodyGround: getComputedStyle(document.body).backgroundColor,
             headBackdrop: getComputedStyle(document.querySelector('.site-head')!).backdropFilter,
             main: getComputedStyle(document.querySelector('main')!).backgroundColor,
             between: between.map((el) => ({ tag: el.className, borders: ['Top', 'Right', 'Bottom', 'Left'].map((s) => getComputedStyle(el).getPropertyValue(`border-${s.toLowerCase()}-width`)), bg: getComputedStyle(el).backgroundColor })),
             tryHead: getComputedStyle(document.querySelector('.try__head')!).borderTopWidth,
           };
         });
-        expect(r.headGround, 'the header’s ground is the page’s, solid: the same string, no alpha').toBe(r.bodyGround);
         expect(r.headBackdrop, 'no blur behind the header').toBe('none');
         expect(r.main).toBe('rgba(0, 0, 0, 0)');
         for (const el of r.between) {

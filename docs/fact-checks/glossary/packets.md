@@ -1,14 +1,14 @@
 ```json fact-check
 {
   "slug": "glossary/packets",
-  "hash": "36549f68dccdabca008ccae52ad0855e506289ae8b3ba37b33016ba9c65ddbe4",
-  "checked": "2026-11-13",
-  "checker": "claude-opus-5-5",
+  "hash": "67be4507eddfd2d9adce0396fff480ead5c8c86d07c5a32b41d7e6be79caabcd",
+  "checked": "2026-12-25",
+  "checker": "claude-opus-5-6",
   "verdicts": {
     "entry \"datagram\": names": "✅",
     "entry \"datagram\": statement \"datagram-1\"": "✅",
     "entry \"datagram\": statement \"datagram-2\"": "✅",
-    "entry \"datagram\": statement \"datagram-3\"": "✅",
+    "entry \"datagram\": statement \"datagram-3\"": "⚠️",
     "entry \"datagram\": lessons": "✅",
     "entry \"forwarding\": names": "✅",
     "entry \"forwarding\": statement \"forwarding-1\"": "✅",
@@ -62,25 +62,77 @@
     "entry \"segment\": lessons": "✅"
   },
   "sources": [
-    { "id": "itu-x200", "current": true, "checked": "2026-11-13" },
-    { "id": "microsoft-osi", "current": true, "checked": "2026-11-13" },
-    { "id": "nist-sp800-77r1", "current": true, "checked": "2026-11-13" },
-    { "id": "rfc-1122", "current": true, "checked": "2026-11-13" },
-    { "id": "rfc-1812", "current": true, "checked": "2026-11-13" },
-    { "id": "rfc-4443", "current": true, "checked": "2026-11-13" },
-    { "id": "rfc-768", "current": true, "checked": "2026-11-13" },
-    { "id": "rfc-791", "current": true, "checked": "2026-11-13" },
-    { "id": "rfc-792", "current": true, "checked": "2026-11-13" },
-    { "id": "rfc-8200", "current": true, "checked": "2026-11-13" },
-    { "id": "rfc-894", "current": true, "checked": "2026-11-13" },
-    { "id": "rfc-9110", "current": true, "checked": "2026-11-13" },
-    { "id": "rfc-9293", "current": true, "checked": "2026-11-13" }
+    {
+      "id": "itu-x200",
+      "current": true,
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "microsoft-osi",
+      "current": true,
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "nist-sp800-77r1",
+      "current": true,
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "rfc-1122",
+      "current": true,
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "rfc-1812",
+      "current": true,
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "rfc-4443",
+      "current": true,
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "rfc-768",
+      "current": true,
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "rfc-791",
+      "current": true,
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "rfc-792",
+      "current": true,
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "rfc-8200",
+      "current": true,
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "rfc-894",
+      "current": true,
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "rfc-9110",
+      "current": true,
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "rfc-9293",
+      "current": true,
+      "checked": "2026-12-25"
+    }
   ],
   "overrides": [],
   "quotes": {
-    "checked": "2026-11-13",
-    "count": 91,
-    "digest": "dbe7c9383f1cf944274abbd8004e243fd8c08b789e72aa70c982a69f5d276407",
+    "checked": "2026-12-25",
+    "count": 82,
+    "digest": "f0888450fd8437596b48d869518ccf2054a0db89af4fc988247304ec71f702bc",
     "files": {
       "rfc-791": "6cfb387fcecfc1b72f2f69343c5b6951b5d263d708162e2b5c66ab8f394f6265",
       "rfc-1812": "72c2c27fecd3eef085f978a8c0ee5f364877708bfc0251af1c8437b56ad2f56d",
@@ -88,7 +140,7 @@
       "rfc-1122": "9f526e6bebc868324fedb90aebbcf6e5b15c53fd373ca5d5ce1c2cdcd264e04f",
       "rfc-768": "7dc8880e1ecef9c3f9da0db4b876a16e96bfa4f0953cc9d977d414f8f680c2f0",
       "rfc-8200": "371ae3f133d562db5d6385e6def4ca9914c4f831be228ea7779fd28799c2f490",
-      "microsoft-osi": "d0bf680f028e01849b2071b408254ed66710edc5532375e2e9a91deb635d7d6f",
+      "microsoft-osi": "c0b92f0ae90dae1a0ad2b52d38592e6150dcfd9692ac09091478aff5008c8ae6",
       "rfc-894": "be88b9301e53f986aca3a0e55e488d1d79bae3f88fe3f257640397bc089e7035",
       "nist-sp800-77r1": "2343fd37c8cf23a8bfb594b481a867298f4177adf3146228bd365d2b9affe30e",
       "rfc-9110": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
@@ -118,7 +170,7 @@
     "entry \"header\", sense \"http\": label": "44db078db20c441b7bae7fc30272af7195071d6c330b8a907156788dcf921ba1",
     "entry \"header\", sense \"http\": statement \"header-http-1\"": "fdb0f40ecae5502495419e613c22a731b7b2665b18a5d9fd252b2683826fe24d",
     "entry \"header\", sense \"http\": statement \"header-http-2\"": "e3123204575268c5bd0b09640c00a902c3a4faff054ebab683790e4d7ae80872",
-    "entry \"header\", sense \"http\": lessons": "b7205e69a7a6171bccea61c1c9977aed121d5f0df7d527e2630ffea606be7e4e",
+    "entry \"header\", sense \"http\": lessons": "3e8ba865610a636eeabb5ba357c316d4c932bf0a1fe8fae7c780f2154e3f7bbf",
     "entry \"icmp\": names": "2e0d741d5dd82cdd8180bd45c52289f3f18425aee9f60da6552fb136f86d3713",
     "entry \"icmp\": statement \"icmp-1\"": "b58386052c1a0aba77402bedb676bfaa77600446492f9c458b941e81eba9a72d",
     "entry \"icmp\": statement \"icmp-2\"": "2db16d6e78ff1c930f22f710c9a8c227b0f3320a6b0a73b022a75af93b5c85ec",
@@ -131,7 +183,7 @@
     "entry \"ip-header\": statement \"ip-header-1\"": "e95b02894f6ccdd85ff5660e5a1a02c524a3154958154bad2d609968d2d99f40",
     "entry \"ip-header\": statement \"ip-header-2\"": "d4c51a5efed6beffb9e637848666f0a19c4dd365d6b5c2b88202781be6a0972b",
     "entry \"ip-header\": statement \"ip-header-3\"": "eeba97f395748338857f1e755a52569740695b8cd856098d8c2304b50ffea393",
-    "entry \"ip-header\": lessons": "b2634c1fb4fd1546368ca7cbc1b431f780ce8c28b9a25f5fa2ee92ce8a7c91b5",
+    "entry \"ip-header\": lessons": "fc9205b970a7415d66a454882c9f7b9925d322c3497f88150473b580a0624a51",
     "entry \"packet\": names": "c7c7540430d8302f2f8abb034559245badab96b75b58d77ceab078dcd73fc1b9",
     "entry \"packet\": statement \"packet-1\"": "63e5f8177c642f0dae28df0d00c102a2ed93c13efcbb2f25dca62a7ed062725d",
     "entry \"packet\": statement \"packet-2\"": "45a9c5f80baa5e26783184b92b374b449956a3411b89a0ba0362b92e6198127f",
@@ -148,7 +200,7 @@
     "entry \"routing-decision\": statement \"routing-decision-1\"": "de383bd1c6f526629991986349134ff1f20481b23b313410e2b74e2df7381aa4",
     "entry \"routing-decision\": statement \"routing-decision-2\"": "93eb0366602ebe2548a7b08b9c40c91585d787340609c36c2229fcf95309374e",
     "entry \"routing-decision\": statement \"routing-decision-3\"": "7f42d09cf5848ad9fbec9a963e2ab23741ab1a9453642d6366fcefb7575c36af",
-    "entry \"routing-decision\": lessons": "3c509ed25cb827adb1777187f9ff71318ba5ecf0b26747d75e13cdf7125f31a9",
+    "entry \"routing-decision\": lessons": "fae28eeb67cf0197f44cc94a1bee10c585bef776f0509046358686586454c134",
     "entry \"segment\": names": "a87032c36ee377a929631b0177913b13f45934cb308ddc9f0c817e17b82ba6a0",
     "entry \"segment\": statement \"segment-1\"": "534f563f6268698ec8ca9af65e912ca66f94a7dd7a6c19466b9a92050a41405f",
     "entry \"segment\": statement \"segment-2\"": "3dfd80f44476bfda01f74d9d708186a49dc7e42eefba53d3548057d032480b37",
@@ -158,652 +210,539 @@
 }
 ```
 
-# Fact-check: glossary group `packets`
+# Fact-check: glossary/packets
 
-Checked 2026-11-13 by claude-opus-5-5. All 55 items pass: 55 ✅, 0 ⚠️, 0 ❌.
-
-Every source was fetched from its publisher in this run: the RFCs as plain text from the RFC Editor, the Microsoft Learn page as HTML, and NIST SP 800-77r1 and ITU-T X.200 as PDFs, whose text was saved with `pdftotext -raw`.
-
-## Entry: datagram
-
-### entry "datagram": names — ✅
-
-- Note: The only name is "Datagram". Statements datagram-1 to datagram-3 all use it for this thing, and RFC 791 §1.1 and RFC 1122 §1.3.3 give it as the name of IP's unit of data.
+## The claims
 
 ### entry "datagram": statement "datagram-1" — ✅
 
-Text: "A datagram is a message that travels on its own: the network handles each one separately, with no connection set up first."
+A datagram is a message that travels on its own: the network handles each one separately, with no connection set up first.
 
 - `rfc-791` §1.4
-  > The internet protocol treats each internet datagram as an independent
-  > entity unrelated to any other internet datagram. There are no
-  > connections or logical circuits (virtual or otherwise).
-- Note: RFC 791 is the defining standard for IP and its datagram, the original datagram service. It is not obsoleted, and its updates (RFC 1349, 2474, 6864) touch the ToS/DS and ID fields only.
+  > The internet protocol treats each internet datagram as an independent entity unrelated to
+  > any other internet datagram. There are no connections or logical circuits (virtual or
+  > otherwise).
 - `rfc-1812` §2.2.1
-  > IP is a connectionless or datagram internetwork service
+  > IP is a connectionless or datagram internetwork service, providing no end-to-end delivery
+  > guarantees. IP datagrams may arrive at the destination host damaged, duplicated, out of
+  > order, or not at all.
 - `rfc-9293` §4
   > A message sent in a packet-switched computer communications network.
-- Note: RFC 791 and RFC 1812 are two separate standards, and each states that datagrams are handled independently with no connection. RFC 9293's glossary supports "a message".
-- Note: Currency: none of the three RFCs is obsoleted (RFC Editor info pages, 2026-11-13).
+- Note: RFC 791 defines the IP datagram and how IP treats it, which is the defining role claimed. The definition is worded for datagrams in general; RFC 1812 also calls UDP, the other datagram service in this entry, connectionless.
+- Note: Currency: rfc-791; rfc-1812; rfc-9293 checked current on 2026-12-25 (see The sources).
 
 ### entry "datagram": statement "datagram-2" — ✅
 
-Text: "IP’s unit of data is the IP datagram, and UDP’s messages are user datagrams."
+IP’s unit of data is the IP datagram, and UDP’s messages are user datagrams.
 
 - `rfc-1122` §1.3.3
-  > An IP datagram is the unit of end-to-end transmission in
-  > the IP protocol.
+  > An IP datagram is the unit of end-to-end transmission in the IP protocol.
 - `rfc-791` §1.1
-  > The internet protocol provides for
-  > transmitting blocks of data called datagrams from sources to
-  > destinations
-- Note: RFC 791 defines IP and names its unit of data the datagram.
+  > The internet protocol provides for transmitting blocks of data called datagrams from sources
+  > to destinations
 - `rfc-768` §Fields
   > Length is the length in octets of this user datagram including this header and the data.
-- Note: RFC 768 defines UDP and calls each UDP message a user datagram. RFC 768 is updated by RFC 9868 (UDP options), which does not change this name.
+- Note: RFC 791 defines the IP datagram and RFC 768 defines the UDP user datagram, header and data together.
+- Note: Currency: rfc-1122; rfc-791; rfc-768 checked current on 2026-12-25 (see The sources).
 
-### entry "datagram": statement "datagram-3" — ✅
+### entry "datagram": statement "datagram-3" — ⚠️
 
-Text: "Delivery is not guaranteed: a datagram may arrive damaged, duplicated, out of order or not at all."
+Delivery is not guaranteed: a datagram may arrive damaged, duplicated, out of order or not at all.
 
 - `rfc-1812` §2.2.1
-  > IP datagrams may arrive at the
-  > destination host damaged, duplicated, out of order, or not at all.
+  > IP is a connectionless or datagram internetwork service, providing no end-to-end delivery
+  > guarantees. IP datagrams may arrive at the destination host damaged, duplicated, out of
+  > order, or not at all.
 - `rfc-768` §Introduction
-  > delivery and duplicate protection are not guaranteed.
-- Note: RFC 768 defines UDP's datagram service and states that delivery is not guaranteed. RFC 1812 gives the four outcomes word for word.
-- Note: Currency: RFC 1812 is updated by RFC 2644 and RFC 6633, neither of which touches this.
-
-### entry "datagram": lessons — ✅
-
-- Note: The `what-is-udp` term "Datagram" (one message that travels on its own) names the same thing in the same sense as datagram-1, more plainly. It contradicts nothing in the definition.
-
-## Entry: forwarding
-
-### entry "forwarding": names — ✅
-
-- Note: "Forwarding" is used for this thing by forwarding-1. RFC 1812 §2.2.3 also names the choice "relaying or forwarding".
+  > The protocol is transaction oriented, and delivery and duplicate protection are not
+  > guaranteed. Applications requiring ordered reliable delivery of streams of data should use
+  > the Transmission Control Protocol (TCP)
+- Note: What is wrong: the outcome "damaged" is not confirmed. Only RFC 1812, which is not marked as defining here, states it. The cited part of RFC 768 covers missing, duplicated and unordered delivery and says nothing of damage, so that one outcome has neither a second independent source nor a defining standard behind it. Nothing cited contradicts it, and the other three outcomes are confirmed by both citations.
+- Note: A likely fix without changing the words: RFC 791 §1.4, read in this run for other items, says that a datagram's data can contain errors and that IP checks only the header. It is not cited here, so it cannot count for this verdict.
+- Note: RFC 768 defines UDP and its delivery service.
+- Note: Currency: rfc-1812; rfc-768 checked current on 2026-12-25 (see The sources).
 
 ### entry "forwarding": statement "forwarding-1" — ✅
 
-Text: "Forwarding is what a router does with a packet that is not addressed to it: it sends the packet on toward its destination."
+Forwarding is what a router does with a packet that is not addressed to it: it sends the packet on toward its destination.
 
 - `rfc-1812` §5.2.1.1
-  > The IP datagram is not destined for the router, and should be
-  > queued for forwarding.
-- Note: RFC 1812 is the current standard that defines the IPv4 router's forwarding algorithm (§5.2.1).
+  > The router examines the destination IP address of the IP datagram, as described in Section
+  > [5.2.3], to determine how it should continue to process the IP datagram. … The IP datagram
+  > is not destined for the router, and should be queued for forwarding.
 - `rfc-8200` §2
-  > router a node that forwards IPv6 packets not explicitly
-  > addressed to itself.
-- Note: RFC 8200 is the IPv6 standard, and §2 defines a router as a node that forwards packets not addressed to itself. It is not obsoleted, and its one update (RFC 9673, Hop-by-Hop options) does not affect this.
-- Note: "toward its destination" puts the meaning of forwarding into everyday words. Neither section states it in those words, but RFC 1812 §5.2.1.2 (cited by forwarding-2) does it through the next hop, so a beginner is not misled.
+  > a node that forwards IPv6 packets not explicitly addressed to itself.
+- Note: RFC 1812 defines the forwarding procedure of an IPv4 router, and RFC 8200 defines a router by its forwarding in IPv6. Left out: a router may drop a packet instead, for instance when its time to live runs out.
+- Note: Currency: rfc-1812; rfc-8200 checked current on 2026-12-25 (see The sources).
 
 ### entry "forwarding": statement "forwarding-2" — ✅
 
-Text: "It looks up the destination in its routing table to choose the next hop: the next router or, on the last hop, the destination host."
+It looks up the destination in its routing table to choose the next hop: the next router or, on the last hop, the destination host.
 
 - `rfc-1812` §2.2.3
-  > Forwarding
-  > an IP datagram generally requires the router to choose the address
-  > and relevant interface of the next-hop router or (for the final hop)
-  > the destination host. This choice, called relaying or forwarding
-  > depends upon a route database within the router. The route database
-  > is also called a routing table or forwarding table.
+  > Forwarding an IP datagram generally requires the router to choose the address and relevant
+  > interface of the next-hop router or (for the final hop) the destination host. This choice,
+  > called relaying or forwarding depends upon a route database within the router. The route
+  > database is also called a routing table or forwarding table.
 - `rfc-1812` §5.2.1.2
-  > The forwarder determines the next hop IP address for the packet,
-  > usually by looking up the packet's destination in the router's
-  > routing table.
-- Note: RFC 1812 defines the IPv4 forwarding algorithm, including the next-hop lookup. The statement leaves out the source's "usually" (other lookups exist), which is a simplification true in the ordinary case.
-
-### entry "forwarding": lessons — ✅
-
-- Note: The `what-is-ip` term "Forwarding" (passing a packet on to the next router) names the same thing. It leaves out the last hop to the destination host, so it is thinner than the definition but does not contradict it.
-
-## Entry: frame
-
-### entry "frame": names — ✅
-
-- Note: "Frame" is used for this thing by frame-1 and frame-2, and RFC 1122 §1.3.3 gives it as a term.
+  > The forwarder determines the next hop IP address for the packet, usually by looking up the
+  > packet's destination in the router's routing table.
+- Note: RFC 1812 defines this lookup step for IPv4 routers. The source says the lookup is the usual way; the claim leaves out the rarer cases, such as a route named in the packet's own options.
+- Note: Currency: rfc-1812 checked current on 2026-12-25 (see The sources).
 
 ### entry "frame": statement "frame-1" — ✅
 
-Text: "A frame is the unit of data that a link layer protocol, such as Ethernet, sends: a link-layer header followed by a packet."
+A frame is the unit of data that a link layer protocol, such as Ethernet, sends: a link-layer header followed by a packet.
 
 - `rfc-1122` §1.3.3
-  > A frame is the unit of transmission in a link layer
-  > protocol, and consists of a link-layer header followed by
-  > a packet.
+  > A frame is the unit of transmission in a link layer protocol, and consists of a link-layer
+  > header followed by a packet.
 - `microsoft-osi` §Data link layer
   > The data link layer sends frames between physical addresses
 - `rfc-894` §Frame Format
-  > IP datagrams are transmitted in standard Ethernet frames. The type
-  > field of the Ethernet frame must contain the value hexadecimal 0800.
-  > The data field contains the IP header followed immediately by the IP
-  > data.
-- Note: Three independent documents (two RFCs and Microsoft's page) say the frame is the link layer's unit. RFC 894 gives Ethernet as the example, and its frame carries the IP packet after its own fields.
-- Note: The statement leaves out the trailer an Ethernet frame ends with (the frame check sequence). This is a simplification: RFC 1122 itself defines a frame as a header followed by a packet.
+  > IP datagrams are transmitted in standard Ethernet frames. The type field of the Ethernet
+  > frame must contain the value hexadecimal 0800. The data field contains the IP header
+  > followed immediately by the IP data.
+- Note: Two independent documents carry this: RFC 1122 gives the make-up of a frame, and RFC 894 shows an Ethernet frame with its own type field ahead of the IP packet. Left out: a frame may also have a trailer, and some frames carry something other than an IP packet.
+- Note: Currency: rfc-1122; microsoft-osi; rfc-894 checked current on 2026-12-25 (see The sources).
 
 ### entry "frame": statement "frame-2" — ✅
 
-Text: "A router takes the packet out of the frame it arrived in and sends it on in a new frame for the next link."
+A router takes the packet out of the frame it arrived in and sends it on in a new frame for the next link.
 
 - `rfc-1812` §1
-  > It generally removes the Link Layer header a
-  > message was received with, modifies the IP header, and replaces the
-  > Link Layer header for retransmission.
+  > a router examines the IP protocol header as part of the switching process. It generally
+  > removes the Link Layer header a message was received with, modifies the IP header, and
+  > replaces the Link Layer header for retransmission.
 - `rfc-1812` §5.2.1.2
-  > The forwarder encapsulates the IP datagram (or each of the
-  > fragments thereof) in an appropriate Link Layer frame and queues
-  > it for output on the interface selected in step 5.
-- Note: RFC 1812 is the current standard defining what an IPv4 router does with a packet it forwards.
+  > The forwarder encapsulates the IP datagram (or each of the fragments thereof) in an
+  > appropriate Link Layer frame and queues it for output on the interface selected in step 5.
 - `rfc-791` §2.2
-  > The datagram arrives at a gateway host wrapped in the local network
-  > header, the local network interface strips off this header, and
-  > turns the datagram over to the internet module.
-- Note: RFC 791 defines IP's model of operation. It goes on to say that the gateway's interface on the next network creates a new local network header.
-
-## Entry: header
-
-### entry "header": names — ✅
-
-- Note: "Header" is used for this thing by header-layer-1 and header-http-1. "Header field" is given by header-http-1 as HTTP's full name for headers, and RFC 9110 §6.3 says the same.
-
-### entry "header", sense "layer": label — ✅
-
-- Note: "In the layer model" names where this sense applies. Both statements are about headers that protocol layers add.
+  > the local network interface strips off this header, and turns the datagram over to the
+  > internet module. … This local network interface creates a local network header and attaches
+  > the datagram sending the result to the destination host.
+- Note: RFC 1812 defines router behaviour and RFC 791 the model of a datagram crossing a gateway. The claim describes a packet that is forwarded; a packet meant for the router itself, or dropped, is left out.
+- Note: Currency: rfc-1812; rfc-791 checked current on 2026-12-25 (see The sources).
 
 ### entry "header", sense "layer": statement "header-layer-1" — ✅
 
-Text: "A header is control information, such as addresses, that a protocol puts at the front of the data it carries."
+A header is control information, such as addresses, that a protocol puts at the front of the data it carries.
 
 - `rfc-9293` §4
-  > Control information at the beginning of a message, segment,
-  > fragment, packet, or block of data.
+  > Control information at the beginning of a message, segment, fragment, packet, or block of
+  > data.
 - `nist-sp800-77r1` §2.1, footnote 6
-  > At each layer, the logical units are typically composed of a header and a payload. The payload consists of the information
-  > passed down from the previous layer, while the header contains layer-specific information such as addresses.
-- Note: An RFC and a NIST publication are two independent sources. RFC 9293 says a header is control information at the front, and NIST says what it holds (addresses, for example) and that it goes with the data passed down to the layer.
-- Note: Currency: RFC 9293 is not obsoleted, and NIST SP 800-77 Rev. 1 is final and not superseded or withdrawn (NIST CSRC, 2026-11-13).
+  > At each layer, the logical units are typically composed of a header and a payload. The
+  > payload consists of the information passed down from the previous layer, while the header
+  > contains layer-specific information such as addresses.
+- Note: Independent documents from two publishers. RFC 9293 gives the control information and its place at the start; NIST gives the pairing of a header with the payload it carries, and the addresses as the example. Left out: some headers, such as TCP's, hold ports and not addresses.
+- Note: Currency: rfc-9293; nist-sp800-77r1 checked current on 2026-12-25 (see The sources).
 
 ### entry "header", sense "layer": statement "header-layer-2" — ✅
 
-Text: "As data passes down the layers, they add their own headers, so a frame starts with a link-layer header, then an IP header, then a TCP header."
+As data passes down the layers, they add their own headers, so a frame starts with a link-layer header, then an IP header, then a TCP header.
 
 - `nist-sp800-77r1` §2.1
-  > When a user wants to transfer data across networks, the data is passed from the highest layer
-  > through intermediate layers to the lowest layer, with each layer adding additional information.
+  > the data is passed from the highest layer through intermediate layers to the lowest layer,
+  > with each layer adding additional information. … Essentially, the data produced by a layer
+  > is encapsulated in a larger container by the layer below it.
 - `rfc-1122` §1.3.3
-  > A segment consists of a TCP header followed
-  > by application data.
+  > It includes an IP header and data. … A frame is the unit of transmission in a link layer
+  > protocol, and consists of a link-layer header followed by a packet.
 - `rfc-1122` §1.3.3
-  > A frame is the unit of transmission in a link layer
-  > protocol, and consists of a link-layer header followed by
-  > a packet.
-- Note: RFC 1122 §1.3.3 (pages 17 and 18) also defines a packet as including an IP header and data. Taken together, its definitions give the order: link-layer header, IP header, TCP header, then application data. NIST, separately, states that each layer adds its own information on the way down.
-- Note: The order is given for TCP traffic. The statement leaves out IPv6 extension headers and a frame's trailer, which are simplifications that mislead no beginner.
-
-### entry "header", sense "layer": lessons — ✅
-
-- Note: The `osi-model` term "Header" (the information a layer puts in front of what it carries) matches this sense.
-
-### entry "header", sense "http": label — ✅
-
-- Note: "In HTTP" names where this sense applies. Both statements are about HTTP header fields.
+  > A segment consists of a TCP header followed by application data. A segment is transmitted by
+  > encapsulation inside an IP datagram.
+- Note: NIST places TCP above IP and IP above Ethernet, each wrapped by the next, and RFC 1122 gives the header that starts each unit; both lead to the order in the claim. Looser than the source: it takes the common case of a frame carrying TCP. A frame carrying UDP or ICMP has that protocol's header in the third place.
+- Note: Currency: nist-sp800-77r1; rfc-1122 checked current on 2026-12-25 (see The sources).
 
 ### entry "header", sense "http": statement "header-http-1" — ✅
 
-Text: "In HTTP, header fields (headers, for short) are name and value pairs sent before the content of a request or a response."
+In HTTP, header fields (headers, for short) are name and value pairs sent before the content of a request or a response.
 
 - `rfc-9110` §6.3
-  > Fields (Section 5) that are sent or received before the content are
-  > referred to as "header fields" (or just "headers", colloquially).
+  > Fields (Section 5) that are sent or received before the content are referred to as "header
+  > fields" (or just "headers", colloquially).
 - `rfc-9110` §5
-  > HTTP uses "fields" to provide data in the form of extensible name/
-  > value pairs with a registered key namespace.
+  > HTTP uses "fields" to provide data in the form of extensible name/ value pairs with a
+  > registered key namespace.
 - `rfc-9110` §3.4
-  > The request might also contain header fields (Section 6.3) for
-  > request modifiers, client information, and representation metadata
-- Note: RFC 9110 is the current standard defining HTTP's semantics and its fields. It is not obsoleted or updated.
+  > The request might also contain header fields (Section 6.3) for request modifiers, client
+  > information, and representation metadata … The response might also contain header fields for
+  > server information, resource metadata, and representation metadata
+- Note: RFC 9110 defines HTTP header fields. A message may have no content after its headers; the claim leaves that out.
+- Note: Currency: rfc-9110 checked current on 2026-12-25 (see The sources).
 
 ### entry "header", sense "http": statement "header-http-2" — ✅
 
-Text: "They can describe the sender or the content, change what the message means, or add context."
+They can describe the sender or the content, change what the message means, or add context.
 
 - `rfc-9110` §6.3
-  > Each header field might modify or extend message
-  > semantics, describe the sender, define the content, or provide
-  > additional context.
-- Note: RFC 9110 defines HTTP header fields. "describe … the content" and "change what the message means" put the source's terms in everyday words.
-
-### entry "header", sense "http": lessons — ✅
-
-- Note: The `what-is-http` term "Headers" (notes on a request or a reply) is a plain form of this sense and contradicts nothing.
-
-## Entry: icmp
-
-### entry "icmp": names — ✅
-
-- Note: "ICMP" and "Internet Control Message Protocol" are both given by icmp-1, as RFC 792 gives them.
+  > Each header field might modify or extend message semantics, describe the sender, define the
+  > content, or provide additional context.
+- Note: RFC 9110 defines what header fields are for, and the four purposes in the claim are the four it lists.
+- Note: Currency: rfc-9110 checked current on 2026-12-25 (see The sources).
 
 ### entry "icmp": statement "icmp-1" — ✅
 
-Text: "ICMP, the Internet Control Message Protocol, lets a router or the destination host send messages back to the source, for example to report an error in handling a datagram."
+ICMP, the Internet Control Message Protocol, lets a router or the destination host send messages back to the source, for example to report an error in handling a datagram.
 
 - `rfc-792` §Introduction
-  > Occasionally a
-  > gateway or destination host will communicate with a source host, for
-  > example, to report an error in datagram processing. For such
-  > purposes this protocol, the Internet Control Message Protocol (ICMP),
-  > is used.
-- Note: RFC 792 defines ICMP for IPv4. It is not obsoleted. Its updates (RFC 950, 4884, 6633, 6918) add messages or retire old ones, and none changes this purpose.
+  > Occasionally a gateway or destination host will communicate with a source host, for example,
+  > to report an error in datagram processing. For such purposes this protocol, the Internet
+  > Control Message Protocol (ICMP), is used.
 - `rfc-1812` §2.2.1
-  > ICMP provides error reporting, congestion reporting,
-  > and first-hop router redirection.
+  > The Internet Control Message Protocol (ICMP) is a control protocol that is considered to be
+  > an integral part of IP … ICMP provides error reporting, congestion reporting, and first-hop
+  > router redirection.
 - `rfc-1812` §2.2.3
   > Many older Internet documents refer to routers as gateways.
-- Note: RFC 1812 §2.2.3 shows that RFC 792's "gateway" is a router.
+- Note: RFC 792 defines ICMP and gives its full name; its gateway is today's router, as RFC 1812 says. Left out: ICMP also carries requests such as the ping echo, which a source sends itself.
+- Note: Currency: rfc-792; rfc-1812 checked current on 2026-12-25 (see The sources).
 
 ### entry "icmp": statement "icmp-2" — ✅
 
-Text: "It is part of IP and travels inside IP datagrams; it gives feedback about problems but does not make IP reliable."
+It is part of IP and travels inside IP datagrams; it gives feedback about problems but does not make IP reliable.
 
 - `rfc-792` §Introduction
-  > ICMP, uses the basic support of IP as if it were a higher
-  > level protocol, however, ICMP is actually an integral part of IP
-- `rfc-792` §Introduction
-  > The purpose of these control messages is to
-  > provide feedback about problems in the communication environment, not
-  > to make IP reliable.
+  > ICMP is actually an integral part of IP, and must be implemented by every IP module. … The
+  > purpose of these control messages is to provide feedback about problems in the communication
+  > environment, not to make IP reliable.
 - `rfc-1812` §2.2.1
-  > The Internet Control Message Protocol (ICMP) is a control protocol
-  > that is considered to be an integral part of IP, although it is
-  > architecturally layered upon IP - it uses IP to carry its data
-  > end-to-end.
-- Note: RFC 792 defines ICMP, and RFC 1812 independently confirms that ICMP is part of IP and is carried in IP.
+  > it uses IP to carry its data end-to-end.
+- Note: RFC 792 defines ICMP, its purpose and its use of the IP header.
+- Note: Currency: rfc-792; rfc-1812 checked current on 2026-12-25 (see The sources).
 
 ### entry "icmp": statement "icmp-3" — ✅
 
-Text: "IPv6 has its own version, ICMPv6."
+IPv6 has its own version, ICMPv6.
 
 - `rfc-4443` §2
-  > ICMPv6 is used by IPv6 nodes to report errors encountered in
-  > processing packets, and to perform other internet-layer functions,
-  > such as diagnostics (ICMPv6 "ping"). ICMPv6 is an integral part of
-  > IPv6
-- Note: RFC 4443 defines ICMPv6, the ICMP for IPv6 (as its §2 heading says). It is not obsoleted, and its one update (RFC 4884, multi-part messages) does not affect this.
-
-## Entry: ip
-
-### entry "ip": names — ✅
-
-- Note: "IP" and "Internet Protocol" are both given by ip-1, as RFC 791 gives them.
+  > ICMPv6 is used by IPv6 nodes to report errors encountered in processing packets, and to
+  > perform other internet-layer functions, such as diagnostics (ICMPv6 "ping"). ICMPv6 is an
+  > integral part of IPv6
+- Note: RFC 4443 defines ICMPv6; its section title gives ICMPv6 as the ICMP for IPv6.
+- Note: Currency: rfc-4443 checked current on 2026-12-25 (see The sources).
 
 ### entry "ip": statement "ip-1" — ✅
 
-Text: "IP, the Internet Protocol, carries datagrams from a source host to a destination host across interconnected networks, using the addresses in their headers."
+IP, the Internet Protocol, carries datagrams from a source host to a destination host across interconnected networks, using the addresses in their headers.
 
 - `rfc-791` §1.2
-  > The internet protocol is specifically limited in scope to provide the
-  > functions necessary to deliver a package of bits (an internet
-  > datagram) from a source to a destination over an interconnected system
-  > of networks.
+  > provide the functions necessary to deliver a package of bits (an internet datagram) from a
+  > source to a destination over an interconnected system of networks.
 - `rfc-791` §1.4
-  > The internet modules use the addresses carried in the internet header
-  > to transmit internet datagrams toward their destinations.
-- Note: RFC 791 defines IPv4.
+  > The internet modules use the addresses carried in the internet header to transmit internet
+  > datagrams toward their destinations.
 - `rfc-1812` §2.2.1
-  > All Internet transport protocols use the Internet Protocol (IP) to
-  > carry data from source host to destination host.
+  > All Internet transport protocols use the Internet Protocol (IP) to carry data from source
+  > host to destination host.
+- Note: RFC 791 defines IP. The claim is worded for a single destination host and leaves out multicast and broadcast.
+- Note: Currency: rfc-791; rfc-1812 checked current on 2026-12-25 (see The sources).
 
 ### entry "ip": statement "ip-2" — ✅
 
-Text: "It does not guarantee delivery: protocols above it, such as TCP, provide reliability when it is needed."
+It does not guarantee delivery: protocols above it, such as TCP, provide reliability when it is needed.
 
 - `rfc-1812` §2.2.1
-  > IP is a connectionless or datagram internetwork service, providing no
-  > end-to-end delivery guarantees.
-- `rfc-1812` §2.2.1
-  > The layers above IP are responsible for reliable delivery service
-  > when it is required.
-- `rfc-1812` §2.2.1
-  > TCP is a reliable connection-oriented transport service that
-  > provides end-to-end reliability, resequencing, and flow control.
+  > TCP is a reliable connection-oriented transport service … IP is a connectionless or datagram
+  > internetwork service, providing no end-to-end delivery guarantees. … The layers above IP are
+  > responsible for reliable delivery service when it is required.
 - `rfc-791` §1.2
-  > There are no mechanisms to augment end-to-end data
-  > reliability, flow control, sequencing, or other services commonly
-  > found in host-to-host protocols.
-- Note: RFC 791 defines IP and states that it adds no reliability. RFC 1812 independently says reliability belongs to the layers above and names TCP as the reliable one.
+  > There are no mechanisms to augment end-to-end data reliability, flow control, sequencing, or
+  > other services commonly found in host-to-host protocols.
+- Note: RFC 791 defines IP, states that it adds no reliability, and places that service in the host-to-host protocols that use IP. RFC 1812 names TCP as the reliable one. Left out: an application may do this work itself.
+- Note: Currency: rfc-1812; rfc-791 checked current on 2026-12-25 (see The sources).
 
 ### entry "ip": statement "ip-3" — ✅
 
-Text: "IPv6 is the newer version, designed as the successor to IPv4."
+IPv6 is the newer version, designed as the successor to IPv4.
 
 - `rfc-8200` §1
-  > IP version 6 (IPv6) is a new version of the Internet Protocol (IP),
-  > designed as the successor to IP version 4 (IPv4) [RFC791].
-- Note: RFC 8200 is the current standard defining IPv6 (it obsoletes RFC 2460).
-
-## Entry: ip-header
-
-### entry "ip-header": names — ✅
-
-- Note: "IP header" is used for this thing by ip-header-1, as RFC 1122 §1.3.3 uses it.
+  > IP version 6 (IPv6) is a new version of the Internet Protocol (IP), designed as the
+  > successor to IP version 4 (IPv4)
+- Note: RFC 8200 defines IPv6 and is the current specification.
+- Note: Currency: rfc-8200 checked current on 2026-12-25 (see The sources).
 
 ### entry "ip-header": statement "ip-header-1" — ✅
 
-Text: "The IP header is the control information at the front of an IP packet, before the data it carries."
+The IP header is the control information at the front of an IP packet, before the data it carries.
 
 - `rfc-791` §2.2
-  > The internet module prepares a datagram header and attaches the data
-  > to it.
-- Note: RFC 791 defines IP and its header.
+  > The internet module prepares a datagram header and attaches the data to it.
 - `rfc-1122` §1.3.3
-  > An IP datagram consists of an IP header
-  > followed by transport layer data
+  > An IP datagram consists of an IP header followed by transport layer data
 - `rfc-9293` §4
-  > Control information at the beginning of a message, segment,
-  > fragment, packet, or block of data.
+  > Control information at the beginning of a message, segment, fragment, packet, or block of
+  > data.
+- Note: RFC 791 defines the IPv4 header.
+- Note: Currency: rfc-791; rfc-1122; rfc-9293 checked current on 2026-12-25 (see The sources).
 
 ### entry "ip-header": statement "ip-header-2" — ✅
 
-Text: "It holds the source and destination addresses, the Time to Live (Hop Limit in IPv6) and a number naming the protocol of the data inside."
+It holds the source and destination addresses, the Time to Live (Hop Limit in IPv6) and a number naming the protocol of the data inside.
 
 - `rfc-791` §3.1
-  > This field indicates the maximum time the datagram is allowed to
-  > remain in the internet system.
-- `rfc-791` §3.1
-  > This field indicates the next level protocol used in the data
-  > portion of the internet datagram.
-- `rfc-791` §3.1
-  > Source Address: 32 bits
-- `rfc-791` §3.1
-  > Destination Address: 32 bits
-- Note: RFC 791 §3.1 defines the IPv4 header: the Time to Live, Protocol, Source Address and Destination Address fields.
+  > This field indicates the maximum time the datagram is allowed to remain in the internet
+  > system. … This field indicates the next level protocol used in the data portion of the
+  > internet datagram. … The source address. … The destination address.
 - `rfc-8200` §3
-  > Decremented by 1 by
-  > each node that forwards the packet.
-- `rfc-8200` §3
-  > Identifies the type of header
-  > immediately following the IPv6 header. Uses
-  > the same values as the IPv4 Protocol field
-- `rfc-8200` §3
-  > 128-bit address of the originator of the
-  > packet.
-- Note: RFC 8200 §3 defines the IPv6 header, including its Hop Limit field (the first quote is that field's description). The IPv6 Next Header can name an extension header rather than the protocol inside. This is a rarer case, and the statement is true in the ordinary one.
+  > Identifies the type of header immediately following the IPv6 header. Uses the same values as
+  > the IPv4 Protocol field … Decremented by 1 by each node that forwards the packet. … 128-bit
+  > address of the originator of the packet. … 128-bit address of the intended recipient of the
+  > packet
+- Note: RFC 791 and RFC 8200 define the two header formats. Looser than the source: in IPv6 the number names the next header, which is an extension header when the packet has one and otherwise the protocol of the data. The list is not presented as complete.
+- Note: Currency: rfc-791; rfc-8200 checked current on 2026-12-25 (see The sources).
 
 ### entry "ip-header": statement "ip-header-3" — ✅
 
-Text: "Routers read it to decide where to send the packet next."
+Routers read it to decide where to send the packet next.
 
 - `rfc-1812` §1
-  > An IP router can be distinguished from other sorts of packet switching
-  > devices in that a router examines the IP protocol header as part of
-  > the switching process.
+  > a router examines the IP protocol header as part of the switching process.
 - `rfc-791` §1.4
-  > The internet modules use the addresses carried in the internet header
-  > to transmit internet datagrams toward their destinations.
-- Note: RFC 1812 defines IPv4 router behaviour, and RFC 791 defines IP. They are two independent standards.
-
-### entry "ip-header": lessons — ✅
-
-- Note: The `what-is-ip` term "IP header" (the label on the front of the packet) is a plain, consistent form of ip-header-1.
-
-## Entry: packet
-
-### entry "packet": names — ✅
-
-- Note: "Packet" is used for this thing by packet-1 to packet-3, and RFC 1122 §1.3.3 gives it as a term.
+  > The internet modules use the addresses carried in the internet header to transmit internet
+  > datagrams toward their destinations.
+- Note: RFC 1812 defines the router's use of the header and RFC 791 the use of its addresses to move a datagram on.
+- Note: Currency: rfc-1812; rfc-791 checked current on 2026-12-25 (see The sources).
 
 ### entry "packet": statement "packet-1" — ✅
 
-Text: "A packet is the unit of data at IP’s layer: an IP header followed by data."
+A packet is the unit of data at IP’s layer: an IP header followed by data.
 
 - `rfc-1122` §1.3.3
-  > A packet is the unit of data passed across the interface
-  > between the internet layer and the link layer. It
-  > includes an IP header and data.
+  > A packet is the unit of data passed across the interface between the internet layer and the
+  > link layer. It includes an IP header and data.
 - `rfc-8200` §2
-  > packet an IPv6 header plus payload.
-- Note: RFC 8200 §2 defines "packet" for IPv6.
-- Note: RFC 1122 places the packet at the boundary between the internet layer and the link layer. The statement's "at IP's layer" says this more loosely, without misleading.
+  > an IPv6 header plus payload.
+- Note: RFC 8200 defines the IPv6 packet, and RFC 1122 says the same for IPv4. The word has looser uses elsewhere; the claim gives the ordinary one. It agrees with the datagram entry, because the next statement ties the two terms.
+- Note: Currency: rfc-1122; rfc-8200 checked current on 2026-12-25 (see The sources).
 
 ### entry "packet": statement "packet-2" — ✅
 
-Text: "It may be a whole IP datagram, or a fragment of one that was split to cross a network that only takes smaller packets."
+It may be a whole IP datagram, or a fragment of one that was split to cross a network that only takes smaller packets.
 
 - `rfc-1122` §1.3.3
-  > A packet may be a
-  > complete IP datagram or a fragment of an IP datagram.
+  > A packet may be a complete IP datagram or a fragment of an IP datagram.
 - `rfc-791` §1.4
-  > The internet modules use fields in the internet header to fragment and
-  > reassemble internet datagrams when necessary for transmission through
-  > "small packet" networks.
-- Note: RFC 791 defines IP fragmentation. In IPv6 only the source fragments, a detail the statement leaves out.
+  > The internet modules use fields in the internet header to fragment and reassemble internet
+  > datagrams when necessary for transmission through "small packet" networks.
+- Note: RFC 791 defines IP fragmentation.
+- Note: Currency: rfc-1122; rfc-791 checked current on 2026-12-25 (see The sources).
 
 ### entry "packet": statement "packet-3" — ✅
 
-Text: "Routers forward packets from network to network toward their destination."
+Routers forward packets from network to network toward their destination.
 
 - `rfc-8200` §2
-  > router a node that forwards IPv6 packets not explicitly
-  > addressed to itself.
+  > a node that forwards IPv6 packets not explicitly addressed to itself.
 - `nist-sp800-77r1` §2.1
-  > Network Layer. This layer routes packets across networks.
-- Note: RFC 8200 defines the IPv6 router. NIST independently says packets are routed across networks.
-
-## Entry: protocol-data-unit
-
-### entry "protocol-data-unit": names — ✅
-
-- Note: protocol-data-unit-1 gives both "protocol data unit" and its abbreviation "PDU" for this thing. X.200 itself names it "(N)-protocol-data-unit" and abbreviates it "(N)-PDU" (Figure 9).
+  > This layer routes packets across networks. IP is the fundamental network layer protocol for
+  > TCP/IP.
+- Note: RFC 8200 defines the router as the node that forwards packets meant for others. NIST adds the movement across networks.
+- Note: Currency: rfc-8200; nist-sp800-77r1 checked current on 2026-12-25 (see The sources).
 
 ### entry "protocol-data-unit": statement "protocol-data-unit-1" — ✅
 
-Text: "A protocol data unit (PDU) is a unit of data defined by a protocol at one layer: that layer’s control information plus any data it carries for the layer above."
+A protocol data unit (PDU) is a unit of data defined by a protocol at one layer: that layer’s control information plus any data it carries for the layer above.
 
 - `itu-x200` §5.6.1.3
-  > A unit of data specified in an (N)-protocol and consisting of (N)-protocol-control-information and possibly (N)-user-data.
+  > A unit of data specified in an (N)-protocol and consisting of
+  > (N)-protocol-control-information and possibly (N)-user-data.
 - `itu-x200` §5.6.1.1
-  > Information exchanged between (N)-entities to co-ordinate their joint
-  > operation.
+  > Information exchanged between (N)-entities to co-ordinate their joint operation.
 - `itu-x200` §5.6.1.2
   > The data transferred between (N)-entities on behalf of the (N+1)-entities for whom the
   > (N)-entities are providing services.
 - `itu-x200` §5.6.2
-  > Information is transferred in various types of data-units between peer-(N)-entities.
-- Note: ITU-T X.200 (07/94) is the in-force Basic Reference Model and defines the (N)-protocol-data-unit, its protocol-control-information and its user-data. The statement's "any data" matches the source's "possibly".
+  > PCI PDU SDU Protocol-control-information Protocol-data-unit Service-data-unit
+- Note: X.200 defines the protocol data unit, its two parts, and the short form PDU in the key to Figure 9. N stands for any layer and N+1 for the layer above.
+- Note: Currency: itu-x200 checked current on 2026-12-25 (see The sources).
 
 ### entry "protocol-data-unit": statement "protocol-data-unit-2" — ✅
 
-Text: "The layer below carries the PDU as its own data."
+The layer below carries the PDU as its own data.
 
 - `itu-x200` §5.8.8.1.3
   > (N)-protocol-data-units are mapped into (N–1)-service-data-units.
 - `itu-x200` §5.8.8.1.4
-  > Each (N)-service-data-unit is transferred as (N)-user-data in one or more (N)-protocol-data-units.
-- Note: X.200 defines this mapping between adjacent layers: one layer's PDU becomes the service data unit of the layer below, which carries it as user data.
+  > Each (N)-service-data-unit is transferred as (N)-user-data in one or more
+  > (N)-protocol-data-units.
 - `nist-sp800-77r1` §2.1
-  > Essentially, the data produced by a layer is
-  > encapsulated in a larger container by the layer below it.
+  > Essentially, the data produced by a layer is encapsulated in a larger container by the layer
+  > below it.
+- Note: X.200 defines how one layer's unit becomes the user data of the layer below. Left out: the lower layer may split a unit or join several.
+- Note: Currency: itu-x200; nist-sp800-77r1 checked current on 2026-12-25 (see The sources).
 
 ### entry "protocol-data-unit": statement "protocol-data-unit-3" — ✅
 
-Text: "In the Internet’s protocols, TCP’s unit of data is called a segment and IP’s a datagram."
+In the Internet’s protocols, TCP’s unit of data is called a segment and IP’s a datagram.
 
 - `rfc-1122` §1.3.3
-  > A segment is the unit of end-to-end transmission in the
-  > TCP protocol.
+  > A segment is the unit of end-to-end transmission in the TCP protocol.
 - `rfc-1122` §1.3.3
-  > An IP datagram is the unit of end-to-end transmission in
-  > the IP protocol.
+  > An IP datagram is the unit of end-to-end transmission in the IP protocol.
 - `rfc-9293` §4
-  > In particular, a TCP segment is the
-  > unit of data transferred between a pair of TCP modules.
-- Note: RFC 9293 is the current TCP standard and defines the segment.
+  > a TCP segment is the unit of data transferred between a pair of TCP modules.
 - `rfc-791` §1.1
-  > The internet protocol provides for
-  > transmitting blocks of data called datagrams
-- Note: RFC 791 defines IP and names its unit the datagram. This does not clash with packet-1: RFC 1122 defines both terms, the datagram as IP's end-to-end unit and the packet as a whole datagram or a fragment of one.
-
-## Entry: router
-
-### entry "router": names — ✅
-
-- Note: "Router" is used for this thing by router-1 to router-3, and RFC 1812 §2.2.3 gives it.
+  > The internet protocol provides for transmitting blocks of data called datagrams from sources
+  > to destinations
+- Note: RFC 9293 defines the TCP segment and RFC 791 the IP datagram.
+- Note: Currency: rfc-1122; rfc-9293; rfc-791 checked current on 2026-12-25 (see The sources).
 
 ### entry "router": statement "router-1" — ✅
 
-Text: "A router is a device that connects two or more networks and forwards IP packets between them."
+A router is a device that connects two or more networks and forwards IP packets between them.
 
 - `rfc-1812` §2.2.3
-  > In the Internet model, constituent networks are connected together by
-  > IP datagram forwarders which are called routers or IP routers.
-- `rfc-1812` §2.2.3
-  > A router connects to two or more logical interfaces, represented by
+  > constituent networks are connected together by IP datagram forwarders which are called
+  > routers or IP routers. … A router connects to two or more logical interfaces, represented by
   > IP subnets or unnumbered point to point lines
-- Note: RFC 1812 defines the IPv4 router.
 - `rfc-8200` §2
-  > router a node that forwards IPv6 packets not explicitly
-  > addressed to itself.
-- Note: RFC 8200 defines the IPv6 router.
+  > a node that forwards IPv6 packets not explicitly addressed to itself.
+- Note: RFC 1812 defines the IPv4 router and RFC 8200 the IPv6 one.
+- Note: Currency: rfc-1812; rfc-8200 checked current on 2026-12-25 (see The sources).
 
 ### entry "router": statement "router-2" — ✅
 
-Text: "It reads each packet’s IP header, then sends the packet on in a new frame for the next link."
+It reads each packet’s IP header, then sends the packet on in a new frame for the next link.
 
 - `rfc-1812` §1
-  > a router examines the IP protocol header as part of
-  > the switching process. It generally removes the Link Layer header a
-  > message was received with, modifies the IP header, and replaces the
-  > Link Layer header for retransmission.
+  > a router examines the IP protocol header as part of the switching process. It generally
+  > removes the Link Layer header a message was received with, modifies the IP header, and
+  > replaces the Link Layer header for retransmission.
 - `rfc-1812` §5.2.1.2
-  > The forwarder encapsulates the IP datagram (or each of the
-  > fragments thereof) in an appropriate Link Layer frame and queues
-  > it for output on the interface selected in step 5.
+  > The forwarder encapsulates the IP datagram (or each of the fragments thereof) in an
+  > appropriate Link Layer frame and queues it for output on the interface selected in step 5.
 - `rfc-791` §2.2
-  > This local network interface creates a local network header and
-  > attaches the datagram sending the result to the destination host.
-- Note: RFC 1812 defines router processing, and RFC 791 defines IP's model of operation through a gateway. Packets addressed to the router itself are delivered locally, not sent on, which is a case the statement leaves out.
+  > the local network interface strips off this header, and turns the datagram over to the
+  > internet module. … This local network interface creates a local network header and attaches
+  > the datagram sending the result to the destination host.
+- Note: RFC 1812 defines router behaviour. The claim leaves out packets the router keeps for itself or drops.
+- Note: Currency: rfc-1812; rfc-791 checked current on 2026-12-25 (see The sources).
 
 ### entry "router": statement "router-3" — ✅
 
-Text: "Older documents call routers gateways."
+Older documents call routers gateways.
 
 - `rfc-1812` §2.2.3
   > Many older Internet documents refer to routers as gateways.
 - `rfc-792` §Introduction
   > The network connecting devices are called Gateways.
 - `rfc-1122` §1.1.1
-  > The networks are interconnected
-  > using packet-switching computers called "gateways" or "IP
+  > The networks are interconnected using packet-switching computers called "gateways" or "IP
   > routers" by the Internet community
-- Note: Two independent RFCs (1812 and 1122) state the older name, and RFC 792 is an example of an older document that uses it. The statement does not say that the word is no longer used.
-
-## Entry: routing-decision
-
-### entry "routing-decision": names — ✅
-
-- Note: "Routing decision" is used for this thing by routing-decision-1, and RFC 791 §1.4 speaks of "making routing decisions".
+- Note: RFC 1812 states the naming directly; RFC 792 (1981) and RFC 1122 (1989) are themselves older documents that use the name. The claim does not say that every older document does so.
+- Note: Currency: rfc-1812; rfc-792; rfc-1122 checked current on 2026-12-25 (see The sources).
 
 ### entry "routing-decision": statement "routing-decision-1" — ✅
 
-Text: "A routing decision is the choice IP makes, for each packet it sends, of where the packet goes next."
+A routing decision is the choice IP makes, for each packet it sends, of where the packet goes next.
 
 - `rfc-1122` §3.3.1
-  > The IP layer chooses the correct next hop for each datagram it
-  > sends.
-- Note: RFC 1122 is the current Internet Standard defining host requirements, and §3.3.1 defines how a host routes outbound datagrams. RFC 1122 is not obsoleted, and its updates (including RFC 9293, 1349 and 8029) do not change this.
+  > The IP layer chooses the correct next hop for each datagram it sends.
 - `rfc-791` §1.4
-  > these modules (especially in
-  > gateways) have procedures for making routing decisions
-- Note: RFC 791 defines IP.
+  > The selection of a path for transmission is called routing. … these modules (especially in
+  > gateways) have procedures for making routing decisions and other functions.
+- Note: RFC 1122 defines how a host's IP layer routes outbound datagrams, and RFC 791 gives routing decisions to the IP module.
+- Note: Currency: rfc-1122; rfc-791 checked current on 2026-12-25 (see The sources).
 
 ### entry "routing-decision": statement "routing-decision-2" — ✅
 
-Text: "A host first checks whether the destination is on its own connected network: if so, it sends the packet straight there; if not, to a router."
+A host first checks whether the destination is on its own connected network: if so, it sends the packet straight there; if not, to a router.
 
 - `rfc-1122` §3.3.1
-  > If the destination is on a connected network, the
-  > datagram is sent directly to the destination host; otherwise,
-  > it has to be routed to a gateway on a connected network.
+  > If the destination is on a connected network, the datagram is sent directly to the
+  > destination host; otherwise, it has to be routed to a gateway on a connected network.
 - `rfc-1122` §3.3.1.1
-  > To decide if the destination is on a connected network, the
-  > following algorithm MUST be used
-- Note: RFC 1122 defines the host's local/remote decision.
+  > then the destination is on the corresponding connected network, and the datagram is to be
+  > transmitted directly to the destination host. … If not, then the destination is accessible
+  > only through a gateway.
 - `rfc-1812` §2.2.3
   > Many older Internet documents refer to routers as gateways.
-- Note: RFC 1812 shows that RFC 1122's "gateway" is a router. RFC 1122 describes IPv4. IPv6 hosts make the same on-link-or-router choice, so the statement holds for a beginner. It leaves out broadcast and multicast special cases.
+- Note: RFC 1122 defines the local or remote decision of a host. RFC 1812 backs only the reading of gateway as router. Left out: broadcast and multicast, and a host with several networks.
+- Note: Currency: rfc-1122; rfc-1812 checked current on 2026-12-25 (see The sources).
 
 ### entry "routing-decision": statement "routing-decision-3" — ✅
 
-Text: "A router decides by looking up the destination in its routing table."
+A router decides by looking up the destination in its routing table.
 
 - `rfc-1812` §5.2.1.2
-  > The forwarder determines the next hop IP address for the packet,
-  > usually by looking up the packet's destination in the router's
-  > routing table.
-- Note: RFC 1812 defines the IPv4 router's forwarding algorithm. The statement drops the source's "usually", a simplification true in the ordinary case.
-
-### entry "routing-decision": lessons — ✅
-
-- Note: The `what-is-ip` term "Routing decision" ("Is it on my network, or do I send it out?") is the host's decision of routing-decision-2, put plainly, and contradicts nothing.
-
-## Entry: segment
-
-### entry "segment": names — ✅
-
-- Note: "Segment" is used for this thing by segment-1 and segment-2, and RFC 1122 §1.3.3 and RFC 9293 §4 give it.
+  > The forwarder determines the next hop IP address for the packet, usually by looking up the
+  > packet's destination in the router's routing table.
+- Note: RFC 1812 defines the router's next-hop lookup. The source calls it the usual way, and the claim leaves out the rarer cases.
+- Note: Currency: rfc-1812 checked current on 2026-12-25 (see The sources).
 
 ### entry "segment": statement "segment-1" — ✅
 
-Text: "A segment is the unit of data TCP sends: a TCP header followed by application data."
+A segment is the unit of data TCP sends: a TCP header followed by application data.
 
 - `rfc-1122` §1.3.3
-  > A segment is the unit of end-to-end transmission in the
-  > TCP protocol. A segment consists of a TCP header followed
-  > by application data.
+  > A segment is the unit of end-to-end transmission in the TCP protocol. A segment consists of
+  > a TCP header followed by application data.
 - `rfc-9293` §4
-  > In particular, a TCP segment is the
-  > unit of data transferred between a pair of TCP modules.
-- Note: RFC 9293 is the current TCP standard and defines the segment.
+  > Control information at the beginning of a message, segment, fragment, packet, or block of
+  > data. … a TCP segment is the unit of data transferred between a pair of TCP modules.
+- Note: RFC 9293 defines the TCP segment. Left out: some segments, such as a bare acknowledgment, carry a header and no data.
+- Note: Currency: rfc-1122; rfc-9293 checked current on 2026-12-25 (see The sources).
 
 ### entry "segment": statement "segment-2" — ✅
 
-Text: "TCP splits an application’s stream of bytes into segments, and each segment travels inside an IP datagram."
+TCP splits an application’s stream of bytes into segments, and each segment travels inside an IP datagram.
 
 - `rfc-9293` §3.7
-  > The term "segmentation" refers to the activity TCP performs when
-  > ingesting a stream of bytes from a sending application and
-  > packetizing that stream of bytes into TCP segments.
+  > ingesting a stream of bytes from a sending application and packetizing that stream of bytes
+  > into TCP segments.
 - `rfc-9293` §2.2
-  > The application byte-stream is conveyed over the network via TCP
-  > segments, with each TCP segment sent as an Internet Protocol (IP)
-  > datagram.
-- Note: RFC 9293 defines TCP.
+  > The application byte-stream is conveyed over the network via TCP segments, with each TCP
+  > segment sent as an Internet Protocol (IP) datagram.
 - `rfc-1122` §1.3.3
-  > A segment is transmitted by
+  > A segment consists of a TCP header followed by application data. A segment is transmitted by
   > encapsulation inside an IP datagram.
+- Note: RFC 9293 defines TCP, including how the byte stream becomes segments.
+- Note: Currency: rfc-9293; rfc-1122 checked current on 2026-12-25 (see The sources).
 
-### entry "segment": lessons — ✅
+## Names, labels and ties
 
-- Note: The `what-is-tcp` term "Segment" (one piece of the data) is a plain form of segment-1 and segment-2 and contradicts nothing.
+- entry "datagram": names — ✅. Note: "Datagram" is used for the thing by all three statements.
+- entry "datagram": lessons — ✅. Note: The lesson's term is the same thing, and its line matches the first statement.
+- entry "forwarding": names — ✅. Note: "Forwarding" is defined in the first statement, and RFC 1812 uses the word for the same act.
+- entry "forwarding": lessons — ✅. Note: Same act. The line is thinner than the definition: it names the next router and leaves out the last hop to the host.
+- entry "frame": names — ✅. Note: "Frame" is used for the thing by both statements.
+- entry "header": names — ✅. Note: "Header" is given by the layer sense and the HTTP sense. "Header field" is given by the HTTP sense, where RFC 9110 uses it as the full form of the same name.
+- entry "header", sense "layer": label — ✅. Note: Both statements of this sense are about headers added by the layers.
+- entry "header", sense "layer": lessons — ✅. Note: Same sense, and the line says what the first statement says.
+- entry "header", sense "http": label — ✅. Note: Both statements of this sense are about HTTP messages.
+- entry "header", sense "http": lessons — ✅. Note: Same sense: HTTP headers on requests and responses. The line is plainer and contradicts nothing.
+- entry "icmp": names — ✅. Note: The first statement gives both the short form and the full name, as RFC 792 does.
+- entry "ip": names — ✅. Note: The first statement gives both the short form and the full name, as RFC 1812 does.
+- entry "ip-header": names — ✅. Note: "IP header" is defined in the first statement.
+- entry "ip-header": lessons — ✅. Note: Same thing, with its place and its addresses as the definition has them.
+- entry "packet": names — ✅. Note: "Packet" is defined in the first statement.
+- entry "protocol-data-unit": names — ✅. Note: The first statement gives the full name and PDU, and X.200 gives both.
+- entry "router": names — ✅. Note: "Router" is defined in the first statement. "Gateway" is not offered as a spelling; the third statement presents it as an older name.
+- entry "routing-decision": names — ✅. Note: The first statement defines the term, and RFC 791 uses it in the same sense.
+- entry "routing-decision": lessons — ✅. Note: Same choice. The line gives the host's side of it, as the second statement does.
+- entry "segment": names — ✅. Note: "Segment" is defined in the first statement.
+- entry "segment": lessons — ✅. Note: Same thing, seen in the TCP lesson: one piece of the data TCP splits. The line is plainer and contradicts nothing.
 
-## Sources
+## The sources
 
-- `itu-x200`: ITU-T X.200. The ITU-T page lists X.200 (07/94) as in force, and the 11/88 edition as superseded. Checked 2026-11-13.
-- `microsoft-osi`: Microsoft Learn, "Windows network architecture and the OSI model". The page is live, last updated 2025-01-31, and describes current Windows networking. It is a vendor documentation page. Checked 2026-11-13.
-- `nist-sp800-77r1`: NIST SP 800-77 Rev. 1 (June 2020). NIST CSRC lists it as final and does not mark it superseded or withdrawn. Checked 2026-11-13.
-- `rfc-1122`: Internet Standard. The RFC Editor info page shows it is not obsoleted, and its updates do not touch the terminology or routing text used here. Checked 2026-11-13.
-- `rfc-1812`: Standards Track. Not obsoleted, and updated only by RFC 2644 and RFC 6633, neither relevant here. Checked 2026-11-13.
-- `rfc-4443`: Standards Track. Not obsoleted, and updated by RFC 4884, which is not relevant here. Checked 2026-11-13.
-- `rfc-768`: Internet Standard. Not obsoleted, and updated by RFC 9868 (UDP options), which does not affect the claims. Checked 2026-11-13.
-- `rfc-791`: Internet Standard. Not obsoleted, and updated by RFC 1349, 2474 and 6864, which change header fields not relied on here. Checked 2026-11-13.
-- `rfc-792`: Internet Standard. Not obsoleted, and updated by RFC 950, 4884, 6633 and 6918, none of which changes ICMP's purpose. Checked 2026-11-13.
-- `rfc-8200`: Internet Standard. Not obsoleted, and updated by RFC 9673, which is not relevant here. Checked 2026-11-13.
-- `rfc-894`: Internet Standard. Not obsoleted or updated. Checked 2026-11-13.
-- `rfc-9110`: Internet Standard. Not obsoleted or updated. Checked 2026-11-13.
-- `rfc-9293`: Internet Standard. Not obsoleted or updated. Checked 2026-11-13.
+Each was fetched from its publisher and checked on 2026-12-25. RFC status is from the RFC Editor's info pages.
 
-## Limit overrides
+- `itu-x200`: the ITU-T page for X.200 lists the 07/94 edition as in force and the 11/88 one as superseded.
+- `microsoft-osi`: the page is live on Microsoft Learn (updated March 2025) with no retirement notice.
+- `nist-sp800-77r1`: the NIST CSRC page lists Revision 1 (June 2020) as final, with no withdrawal or newer revision.
+- `rfc-1122`: not obsoleted. Its updates (RFC 1349, 4379, 5884, 6093, 6298, 6633, 6864, 8029, 9293) touch TCP details, type of service, source quench, the ID field and MPLS or BFD, and no passage used here. RFC 9293 takes over its TCP material and agrees on the segment.
+- `rfc-1812`: not obsoleted. Updated by RFC 2644 (directed broadcasts) and RFC 6633 (source quench); neither changes a claim.
+- `rfc-4443`: not obsoleted. Updated by RFC 4884 (multi-part messages), which changes no claim.
+- `rfc-768`: not obsoleted. Updated by RFC 9868 (options after the user data), which changes no claim.
+- `rfc-791`: not obsoleted. Updated by RFC 1349 and RFC 2474 (the type of service byte) and RFC 6864 (the ID field); none changes a claim.
+- `rfc-792`: not obsoleted. Updated by RFC 950, 4884, 6633 and 6918, which add or retire message types and leave its purpose alone.
+- `rfc-8200`: not obsoleted. Updated by RFC 9673 (hop-by-hop options), which changes no claim.
+- `rfc-894`: not obsoleted and not updated.
+- `rfc-9110`: not obsoleted and not updated.
+- `rfc-9293`: not obsoleted and not updated.
+
+## The limit overrides
 
 None.

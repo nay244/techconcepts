@@ -124,6 +124,8 @@ for (const [size, low, high] of [[S1440, 62, 70], [S1280, 56, 64]] as const) {
 
 /** Check 6. */
 test('on every lesson at 1280×720 nothing in Learn is cut or scrolls sideways, and the scene head is 50px', async ({ page }) => {
+  // One test opens every lesson: 31 s on a quiet machine.
+  test.setTimeout(180_000);
   await page.setViewportSize(S1280);
   for (const lesson of LESSONS) {
     await openAt(page, lesson.slug, 'learn');
