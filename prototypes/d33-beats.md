@@ -96,7 +96,7 @@ Each is one general means that any lesson may use.
 3. **Broadcasts play in beats.** The ring spreads during the ride. The line says "Broadcast" and "Laptop to every device"; the moving words have the log's pink and its mark. With reduced motion the ring stands still, as it did.
 4. **A numbered box may be lost** (`lost`): dashed, in the red of "Lost on the way", and never filled.
 5. **A sentence about a lost message is cut at its first full stop as well as at a comma**, so UDP's "This one is lost." comes when it is.
-6. **Longer names of servers** ("Voice server", "Name servers", "File server") stand as "Your mailbox" does on a small map. The last line under the map is worked out from each lesson's callouts instead of being named lesson by lesson.
+6. **Longer names of servers** ("Voice server", "Name servers", "File server") stand as "Your mailbox" does on a small map. On the smaller maps over the band they go on past their plate's end, or "Name servers" would run over the resolver's drawing. The last line under the map is worked out from each lesson's callouts instead of being named lesson by lesson.
 7. **"Your router" has a callout of its own** in IP and DHCP. With all its lines it stands over the window, and the line from the laptop, which would run through it, is not drawn there. On a small map its name stands over the router; on a map under 0.3 of its size it goes (`data-tiny`).
 8. **Of several servers each steps back by itself**, now DNS's three towers too.
 9. **The switch looks at the map as well as the unit's id**: Networking's DHCP shares `dhcp`.
@@ -120,7 +120,7 @@ D32's rules, unchanged. Seconds a step, now (before):
 - Each window's width on a phone: UDP 184 (170 on the narrowest), IP 204 (184), DNS 206 (148), DHCP 177 (162), ICMP 190 (178), FTP 200 (174).
 - **On the narrowest phones "techconcepts.app" is "The site"** in DNS's window, as "IP address" is "IP" in others (`SHORT_NAMES`): the window took so much width for its label that "ns1.techconcepts.app" beside it was cut at 320×800.
 - **IP's and DNS's maps are smaller at 1280×800** than they were (451 and 455 wide, from 503 and 495), for D32's reason: the window stands beside them. The other four are larger, and all six are at 1440×900. IP and DNS have floors of their own in `figure-floor.spec.ts`.
-- Every text of the pane was looked at at 140 sizes, 320 to 1920 wide, in the Overview and three moments of each step: 14,700 views of the six. The one fault was DNS's, above. The eight finished lessons were compared box by box with the code before, at 19 sizes in every step: none moved.
+- Every text of the pane was looked at at 140 sizes, 320 to 1920 wide, in the Overview and three moments of each step: 14,700 views of the six. The one fault was DNS's, above. The eight finished lessons were looked at the same way at the end of each step, with no fault, and compared box by box with the code before, at 19 sizes in every step: none moved.
 - A phone's short forms are in brackets in the list below. On a phone a box has no word in it, so a lost packet's row says "lost".
 
 ## Strings written here, for a fact-check
@@ -179,6 +179,7 @@ Short forms are in brackets. Each is followed by what it rests on in the lesson.
 - **A change seen away from the laptop lights for 1.3 s**, not 2, by D32's rule. It then stays in the window, unlit.
 - **DHCP's map** has no right-hand plate, so that side of the pane is empty, as it was.
 - **IP and DHCP at full size** have no line from the laptop to the window: the router's three lines stand there.
+- **On the smallest maps beside the text**, as on a phone on its side, "Name servers", "Voice server" and "File server" still run over the resolver's drawing: there is no room to their right. Every letter can be read.
 - D32's own list holds: the smallest phones, 200% zoom, and panes under 300px high.
 
 ## Checks
