@@ -110,7 +110,6 @@ const PA_NO_ENCRYPT = at('paloalto-proxy-server', 'What does a proxy server do?'
 const CF_REVERSE = at('cloudflare-how-works', 'Cloudflare as a reverse proxy', `${CF_HOW}#cloudflare-as-a-reverse-proxy`);
 const CF_XFF = at('cloudflare-http-headers', 'X-Forwarded-For', `${CF_HEADERS}#x-forwarded-for`);
 const CF_GW_PROXY = at('cloudflare-gateway-proxy', 'Proxy', `${CF_GW}#:~:text=Gateway%20will%20accept%20the%20connection`);
-const CF_GW_TCP = at('cloudflare-gateway-proxy', 'Proxy algorithm', `${CF_GW}#proxy-algorithm`);
 const CF_TLS_HIDDEN = at('cloudflare-tls-decryption', 'TLS decryption', `${CF_TLS}#:~:text=information%20contained%20within%20HTTPS%20encryption`);
 const CF_TLS_REENCRYPT = at('cloudflare-tls-decryption', 'TLS decryption', `${CF_TLS}#:~:text=When%20you%20turn%20on%20TLS%20decryption`);
 const CF_TLS_TRUST = at('cloudflare-tls-decryption', 'Turn on TLS decryption', `${CF_TLS}#turn-on-tls-decryption`);
@@ -591,8 +590,8 @@ export default defineLesson({
         pattern: {
           id: 'pattern',
           names: ['Take the request', 'Allow or block it', 'Open its own connection', 'Pass the answer back'],
-          note: 'What a proxy does with a request, forward or reverse. Its own connection is a new TCP connection to the server. Through a tunnel it can’t read the request, so it only connects and passes the encrypted bytes both ways.',
-          cite: [RFC_INTERMEDIARY, RFC_CONNECT, MS_WHAT, MS_HOW, G_SWP_HOW, MS_AGW_ROUTES, CF_GW_PROXY, CF_GW_TCP, CF_REVERSE, PA_HOW],
+          note: 'What a proxy does with a request, forward or reverse. Its own connection is a new TCP connection to the server. For a tunnel, it can allow or block the site and port your browser asks for. Once the tunnel is open, it only passes the encrypted bytes both ways, without reading them.',
+          cite: [RFC_INTERMEDIARY, RFC_CONNECT, MS_WHAT, MS_HOW, G_SWP_HOW, MS_AGW_ROUTES, G_L4_PROXY, CF_GW_PROXY, CF_REVERSE, PA_HOW],
         },
         why: [
           {
