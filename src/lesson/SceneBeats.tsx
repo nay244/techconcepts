@@ -147,7 +147,7 @@ const ALONE = { band: 58, column: 200, name: { left: 88, right: 40, deep: 134 } 
  * 12px: beside the line, or in the Overview, the laptop's to the left and a server's to the right; over the line, your mail server's,
  * the only one there that can reach the pane's end. One that would leave its room stands `edge` in from the end of it.
  */
-const ENDS = { laptop: { at: 160, w: 89 }, web: { at: 443, w: 41 }, mail: { at: 523, w: 0 }, deep: { at: 495, w: 137 }, out: { at: 355, w: 129 }, edge: 4 };
+const ENDS = { laptop: { at: 160, w: 88.7 }, web: { at: 443, w: 41 }, mail: { at: 523, w: 0 }, deep: { at: 495, w: 137 }, out: { at: 355, w: 129 }, edge: 4 };
 
 /**
  * The most a line of the page's own type takes, in px: each character as wide as the widest of its class, in hundredths of the
@@ -293,7 +293,7 @@ function withoutWindow(w: number, h: number, bare: boolean, kind: Kind): Fit {
   const band = Math.max(ALONE.band, high(set, width) + BAND.edges);
   const under = over(w, h, kind, band);
   const past = deep ? under.x + ENDS.out.at * under.scale + ENDS.out.w - w : 0;
-  if (!bare && under.scale > beside.scale) return { ...box(under.scale, under.x, under.y, set, width, past > 0 ? past + ENDS.edge : 0), side: false, band: { left: 12, top: h - band + 6, width, height: band - BAND.edges } };
+  if (!bare && under.scale > beside.scale) return { ...box(under.scale, under.x, under.y, set, width, past > 0.5 ? past + ENDS.edge : 0), side: false, band: { left: 12, top: h - band + 6, width, height: band - BAND.edges } };
   const { column, room } = beside;
   const left = SIDE.edge + (room - wide * beside.scale) / 2;
   let scale = beside.scale;
@@ -328,8 +328,9 @@ export function fitOf(w: number, h: number, least = h, bare = false, kind = PLAI
   const fits = (!three || (band.need <= (band.room === 'wide' ? BAND.share : BAND.phone) * low && under.scale >= leastMap(kind).over)) && Math.min(low - under.foot - BAND.edges, Math.max(BAND.window, band.high)) + 0.1 >= band.high;
   // The larger map of the two; with three rows, of those that hold the window.
   const larger = beside(w, least, false, kind).scale > over(w, least, kind, bandOf(w, least, kind).need).scale;
-  const side = column.scale >= leastMap(kind).beside && (!three ? larger : line !== null && (larger || !fits));
-  if (side ? line === null : !fits) return withoutWindow(w, h, bare, kind);
+  const holds = line !== null && column.scale >= leastMap(kind).beside;
+  const side = !three ? larger : holds && (larger || !fits);
+  if (side ? !holds : !fits) return withoutWindow(w, h, bare, kind);
   const set = three && !bare ? low : h;
   const map = side ? beside(w, set, bare, kind) : over(w, set, kind, three ? band.need : bandOf(w, set, kind).need);
   const down = (h - set) / 2;
