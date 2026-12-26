@@ -72,8 +72,15 @@ describe('3. ids', () => {
   test('an entry keeps its own id, not one made from its term', () => {
     expect(items(run([group([entry('ipv4-addr', 'IP address')])]))[0]!.id).toBe('ipv4-addr');
   });
-  test.each(['letters', 'main', 'menu', 'menu-panel', 'theme-toggle', 'letter-q'])('the reserved entry id %s throws and is named', (id) => {
+  test.each(['letters', 'main', 'menu', 'menu-panel', 'theme-toggle', 'letter-q', 'q', 'find', 'say', 'clear', 'hits', 'idx', 'pane', 'wire', 'def-arp'])('the reserved entry id %s throws and is named', (id) => {
     expect(() => run([group([entry(id, 'Thing')])])).toThrow(`"${id}"`);
+  });
+  test('a term called Wire cannot take the page’s wire: the spelling takes a suffix', () => {
+    const d = run([group([entry('a', 'Apple', { also: ['Wire'] })])]);
+    expect(items(d).find((i) => i.name === 'Wire')!.id).toBe('wire-2');
+  });
+  test('a spelling whose id would start def- throws and is named (the definitions’ own ids)', () => {
+    expect(() => run([group([entry('a', 'Apple', { also: ['Def box'] })])])).toThrow('"Def box"');
   });
   test('letter and lettering are not reserved', () => {
     expect(items(run([group([entry('letter', 'One'), entry('lettering', 'Two')])])).map((i) => i.id)).toEqual(['letter', 'lettering']);

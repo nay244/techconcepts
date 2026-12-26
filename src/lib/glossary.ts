@@ -92,8 +92,10 @@ export const DIGITS = '0–9';
 /** From this many letters with an item the keys are the whole alphabet. */
 export const FULL_ALPHABET_FROM = 13;
 
-const RESERVED = new Set(['main', 'menu', 'menu-panel', 'theme-toggle', 'letters']);
-const isReserved = (id: string): boolean => RESERVED.has(id) || id.startsWith('letter-');
+// The shell's ids and the Glossary page's own. `letter-…` (its letters) and `def-…` (each term's definition) are reserved whole.
+const RESERVED = new Set(['main', 'menu', 'menu-panel', 'theme-toggle', 'letters', 'q', 'find', 'say', 'clear', 'hits', 'idx', 'pane', 'wire']);
+const RESERVED_PREFIXES = ['letter-', 'def-'];
+export const isReserved = (id: string): boolean => RESERVED.has(id) || RESERVED_PREFIXES.some((p) => id.startsWith(p));
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
 const COLLATOR = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
@@ -168,7 +170,7 @@ export function glossaryData({ groups, lessons, trackTitles, sources, dates }: G
 
   // Entry ids are their own; a reserved one cannot be an anchor.
   for (const e of entries) {
-    if (isReserved(e.id)) throw new Error(`The glossary entry id "${e.id}" is reserved by the page (main, menu, menu-panel, theme-toggle, letters, letter-…); give the entry another id.`);
+    if (isReserved(e.id)) throw new Error(`The glossary entry id "${e.id}" is reserved by the page (${[...RESERVED, ...RESERVED_PREFIXES.map((p) => `${p}…`)].join(', ')}); give the entry another id.`);
   }
 
   interface Filed {
@@ -207,8 +209,9 @@ export function glossaryData({ groups, lessons, trackTitles, sources, dates }: G
   for (const f of filed) {
     if (f.item.kind !== 'pointer') continue;
     const base = slugOf(f.item.name);
-    // `letter-…` is reserved whole, so no suffix could free it: the spelling must change, as an entry id must.
-    if (base.startsWith('letter-')) throw new Error(`The glossary spelling "${f.item.name}" makes the id "${base}", which the page reserves (letter-…); give the spelling another form.`);
+    // A reserved prefix is reserved whole, so no suffix could free it: the spelling must change, as an entry id must.
+    const prefix = RESERVED_PREFIXES.find((p) => base.startsWith(p));
+    if (prefix !== undefined) throw new Error(`The glossary spelling "${f.item.name}" makes the id "${base}", which the page reserves (${prefix}…); give the spelling another form.`);
     let id = base;
     for (let n = 2; taken.has(id) || isReserved(id); n++) id = `${base}-${n}`;
     taken.add(id);
