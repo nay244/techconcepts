@@ -33,7 +33,7 @@ export default defineConfig({
   // A test that loops over every page takes seconds on an idle machine and past the default 30 on a busy one.
   timeout: 180_000,
   reporter: 'list',
-  // Finds the ready lessons on the built track page, for the specs to loop over.
+  // Finds the ready lessons on the built Lessons page, for the specs to loop over.
   globalSetup: './e2e/global-setup.ts',
   use: {
     baseURL: `http://localhost:${PORT}`,

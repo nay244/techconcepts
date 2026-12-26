@@ -194,7 +194,7 @@ test('16: the bar holds "Tracks", the track’s link and the timeline, and no h1
       await at(page, w, h, path);
       const bar = page.locator('.console__top');
       await expect(bar.getByRole('link', { name: 'Tracks' })).toHaveAttribute('href', '/tracks');
-      await expect(bar.locator('.top__trk a').nth(1)).toHaveAttribute('href', /^\/(networking|how-the-internet-works)$/);
+      await expect(bar.locator('.top__trk a').nth(1)).toHaveAttribute('href', /^\/tracks#(networking|how-the-internet-works)$/);
       await expect(bar.getByRole('heading', { level: 1 })).toHaveCount(0);
       await expect(bar).not.toContainText(/Lesson \d+ of \d+|OSI layer/);
       await expect(bar.locator('.stamp, .brand, .logo, .theme-toggle, .topbar__segments')).toHaveCount(0);
@@ -537,11 +537,7 @@ test('12, 13: no stamp on the lesson at any place; Learn still ends with "Source
   await expect(mark).toHaveAttribute('target', '_blank');
 });
 
-test('14: the track page’s lesson cards and Home’s demo still show the stamp', async ({ page }) => {
-  await open(page, '/networking');
-  const stamps = await page.locator('main .route li.stop:not(.stop--soon) .stamp').allTextContents();
-  expect(stamps.length).toBeGreaterThan(5);
-  for (const s of stamps) expect(s.trim()).toMatch(/^Checked \d{1,2} [A-Z][a-z]{2} \d{4}$/);
+test('14: Home’s demo still shows the stamp', async ({ page }) => {
   await open(page, '/');
   await expect(page.locator('.demo__src .stamp')).toHaveText('Checked 25 Dec 2026, 21 sources');
 });
@@ -657,8 +653,8 @@ test('35: the forward button’s names and titles on the built page: Overview, s
 
 test('36: the forward button’s words are never cut and the button is inside the window, at every place of every ready lesson at 1440×900, 1280×800 and 1100×700', async ({ page }) => {
   test.setTimeout(600_000);
-  const lessons = await page.request.get('/networking').then(async (r) => [...(await r.text()).matchAll(/href="(\/(?:networking|how-the-internet-works)\/[a-z0-9-]+)"/g)].map((m) => m[1]!));
-  const paths = [...new Set(lessons)].filter((p) => !/^\/(networking|how-the-internet-works)$/.test(p));
+  const lessons = await page.request.get('/tracks').then(async (r) => [...(await r.text()).matchAll(/href="(\/(?:networking|how-the-internet-works)\/[a-z0-9-]+)"/g)].map((m) => m[1]!));
+  const paths = [...new Set(lessons)];
   expect(paths.length).toBeGreaterThan(10);
   for (const [w, h] of [[1440, 900], [1280, 800], [1100, 700]] as const) {
     for (const path of paths) {

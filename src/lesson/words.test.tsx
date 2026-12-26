@@ -38,7 +38,7 @@ test.each(lessons.map((l) => [l.key, l] as const))('(b) %s: the words say what t
         nextFigure={null}
         number={entry.number}
         total={entries.length}
-        trackUrl={`/${track.id}`}
+        trackUrl={`/tracks#${track.id}`}
         definitions={definitionsFor(siteGlossary().lessonMap, lesson.slug)}
         onGo={vi.fn()}
       />,

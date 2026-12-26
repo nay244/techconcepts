@@ -47,7 +47,7 @@ test('TCP/UDP has the Network and Sequence views', async ({ page }) => {
   await expect(viewSwitch(page).getByRole('button')).toHaveText(['Network', 'Sequence']);
 });
 
-test('the Networking track page shows TCP/UDP’s spot at stop 11 with its description (case 28)', async ({ page }) => {
+test('the Lessons page lists TCP/UDP as Networking’s lesson 11 (case 28)', async ({ page }) => {
   await checkCard(
     page,
     'tcp-udp',

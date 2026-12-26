@@ -126,7 +126,7 @@ export function LessonConsole({ trackId, trackTitle, lesson, entry, total, next,
   const { slot } = derived;
   const unit = lesson.units[derived.unit]!;
   const reducedMotion = useReducedMotion();
-  const trackUrl = `/${trackId}`;
+  const trackUrl = `/tracks#${trackId}`;
   const go = useCallback((target: Position) => dispatch({ type: 'go', position: target }), [dispatch]);
 
   // A jump whose button leaves with the old position (Resume, the end row's next unit) hands focus to the explanation.

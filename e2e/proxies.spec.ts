@@ -1,12 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 import { spot } from '../src/art/figures/spots';
 import { checkCard, DESKTOP, figure, onlyInDesktopDark, PHONE, playToEnd, RUN_TIMEOUT } from './batch1';
-import { collectErrors, kicker, lessonCard, open, pageOverflow, playButton } from './support';
+import { collectErrors, kicker, lessonRow, open, pageOverflow, playButton } from './support';
 
 /**
  * Proxies' page checks (design D15a, prototypes/d15-proxies-cases.md, the [browser] cases 14, 20, 20b, 20c, 21 and the
  * JavaScript-off case): the map's proxy and reverse proxy at each step, the callouts and the sideways scroll at both
- * sizes and themes, the tunnel under the proxy's box, the log and the frames of each start, the track card, and the
+ * sizes and themes, the tunnel under the proxy's box, the log and the frames of each start, the lesson's row, and the
  * figure with JavaScript off.
  *
  * Each test sets its own window or theme, so the window-bound ones run in d1440-dark only (`onlyInDesktopDark`).
@@ -186,11 +186,11 @@ test('20c: Play all runs to the end with 14 log rows; the first frame of step 2 
 });
 
 for (const scheme of ['dark', 'light'] as const) {
-  test(`21 in the ${scheme} theme: the Proxies card on /networking shows the spot, its title and subtitle, at stop 18`, async ({ page }) => {
+  test(`21 in the ${scheme} theme: the Proxies row on /tracks shows its title and subtitle, lesson 18 of Networking`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
     await checkCard(page, 'proxies', 18, ariaOf('proxies'));
-    const card = lessonCard(page, 'proxies');
-    await expect(card.locator('h3')).toHaveText('Proxies');
+    const card = lessonRow(page, 'proxies');
+    await expect(card.locator('.les__name .name')).toHaveText('Proxies');
     await expect(card).toContainText(CARD_SUB);
   });
 }

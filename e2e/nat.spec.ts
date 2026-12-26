@@ -82,7 +82,7 @@ test('at 375 the phone’s screen glows when the router’s reply lands on it', 
   expect((await watched(page)).lit).toContain('nm-busy-phone');
 });
 
-test('the Networking track page shows NAT’s spot at stop 12 with its description (case 24)', async ({ page }) => {
+test('the Lessons page lists NAT as Networking’s lesson 12 (case 24)', async ({ page }) => {
   await checkCard(
     page,
     'nat',

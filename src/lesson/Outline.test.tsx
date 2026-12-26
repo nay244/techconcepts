@@ -42,7 +42,7 @@ function show(lesson: Lesson, position: number, onGo = vi.fn(), seen: number[] =
       currentKey={lesson.slug}
       progress={progress}
       trackTitle={lesson === TWO ? 'How the Internet Works' : 'Networking Concepts'}
-      trackUrl={lesson === TWO ? '/how-the-internet-works' : '/networking'}
+      trackUrl={lesson === TWO ? '/tracks#how-the-internet-works' : '/tracks#networking'}
       number={entries.find((e) => e.slug === lesson.slug)!.number}
       total={entries.length}
       sheetOpen={sheetOpen}
@@ -113,7 +113,7 @@ test('the lessons sheet is a modal named "All 20 lessons" with the track’s hea
   expect(dialog).toHaveAttribute('open');
   expect(within(dialog).getByRole('heading', { name: 'All 20 lessons' })).toBeInTheDocument();
   expect(within(dialog).getByRole('link', { name: 'Tracks' })).toHaveAttribute('href', '/tracks');
-  expect(within(dialog).getByRole('link', { name: 'Networking Concepts' })).toHaveAttribute('href', '/networking');
+  expect(within(dialog).getByRole('link', { name: 'Networking Concepts' })).toHaveAttribute('href', '/tracks#networking');
   expect(dialog).toHaveTextContent('2 of 20 done');
   expect(dialog.querySelectorAll('details')).toHaveLength(0);
   expect(dialog.querySelectorAll('.outline__lesson')).toHaveLength(20);

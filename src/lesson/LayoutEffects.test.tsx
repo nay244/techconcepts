@@ -82,7 +82,7 @@ test('P2 the explanation is at its top in the commit that changes the position',
     const slot = slotsFor(DHCP)[position]!;
     return (
       <>
-        <Explanation lesson={DHCP} position={position} slot={slot} unit={DHCP.units[slot.unit]!} picked={{}} onPick={() => {}} next={neighbors(NETWORKING, 'dhcp').next} nextFigure={null} number={entry.number} total={NETWORKING.length} trackUrl="/networking" onGo={() => {}} />
+        <Explanation lesson={DHCP} position={position} slot={slot} unit={DHCP.units[slot.unit]!} picked={{}} onPick={() => {}} next={neighbors(NETWORKING, 'dhcp').next} nextFigure={null} number={entry.number} total={NETWORKING.length} trackUrl="/tracks#networking" onGo={() => {}} />
         <Probe />
       </>
     );
@@ -230,7 +230,7 @@ test('X3 the explanation keeps the reader’s scroll at the same position (an ev
   const entry = NETWORKING.find((e): e is AvailableSummary => e.available && e.slug === 'dhcp')!;
   const view = (position: number, picked = {}) => {
     const slot = slotsFor(DHCP)[position]!;
-    return <Explanation lesson={DHCP} position={position} slot={slot} unit={DHCP.units[slot.unit]!} picked={picked} onPick={() => {}} next={null} nextFigure={null} number={entry.number} total={NETWORKING.length} trackUrl="/networking" onGo={() => {}} />;
+    return <Explanation lesson={DHCP} position={position} slot={slot} unit={DHCP.units[slot.unit]!} picked={picked} onPick={() => {}} next={null} nextFigure={null} number={entry.number} total={NETWORKING.length} trackUrl="/tracks#networking" onGo={() => {}} />;
   };
   const { rerender } = render(view(2));
   screen.getByRole('region', { name: 'Explanation' }).scrollTop = 300;
