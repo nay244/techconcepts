@@ -331,6 +331,8 @@ describe('the OSI Model lesson’s sources', () => {
       'rfc-9205',
       // The voice rewrite of What is TLS/SSL.
       'cloudflare-tls', 'ibm-osi-model', 'cisa-ddos-guide', 'redhat-osi-model',
+      // The voice rewrite of What is DHCP: its OSI badge.
+      'splunk-osi-model', 'prosec-dhcp',
       'rfc-5465', 'rfc-1733', 'aws-osi-model', 'jumpcloud-layer-7', 'freecodecamp-osi-model',
     ]);
     expect(SOURCES['microsoft-osi']!.publisher).not.toBe(SOURCES['cisco-ipip-decap']!.publisher);

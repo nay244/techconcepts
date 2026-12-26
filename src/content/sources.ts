@@ -57,7 +57,8 @@ export const SOURCE_HOSTS: Record<SourceKind, readonly string[]> = {
   // Baeldung's computer-science tutorials joined with What is SSH: with Cloudflare's page, its "Introduction to SSH" is the second publisher that places SSH at an OSI layer.
   // Red Hat's blog joined with What is TLS: it puts SSL encryption at layer 6.
   // freeCodeCamp's article on the OSI model joined with IMAP's badge.
-  community: ['canonical.com', 'www.baeldung.com', 'www.redhat.com', 'www.freecodecamp.org'],
+  // Splunk's and ProSec's blogs joined with What is DHCP's badge: each puts DHCP at OSI layer 7.
+  community: ['canonical.com', 'www.baeldung.com', 'www.redhat.com', 'www.freecodecamp.org', 'www.splunk.com', 'www.prosec-networks.com'],
   // Three joined with What is HTTPS: what a browser shows and tries first is in its maker's own help pages
   // (Microsoft's and Google's), and what Let's Encrypt issues is in its own documentation.
   vendor: [
@@ -3501,6 +3502,22 @@ export const SOURCES: SourceRegistry = defineSources([
     title: 'Decyphering the OSI model of networking: 7 layers of bean dip',
     publisher: 'Red Hat',
     url: 'https://www.redhat.com/en/blog/osi-model-bean-dip',
+  },
+  {
+    id: 'splunk-osi-model',
+    kind: 'community',
+    short: 'Splunk blog',
+    title: 'The OSI Model: Understanding the Layered Approach to Network Communication',
+    publisher: 'Splunk',
+    url: 'https://www.splunk.com/en_us/blog/learn/osi-model.html',
+  },
+  {
+    id: 'prosec-dhcp',
+    kind: 'community',
+    short: 'ProSec blog',
+    title: 'DHCP: Dynamic Host Configuration Protocol explained',
+    publisher: 'ProSec',
+    url: 'https://www.prosec-networks.com/en/blog/dhcp/',
   },
   {
     id: 'rfc-5465',
