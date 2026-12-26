@@ -290,7 +290,9 @@ export function homePicture(stage: HTMLElement, frame: Frame, words: number[]) {
       const shown = inside && !covered && !onWords;
       el.style.visibility = shown ? 'visible' : 'hidden';
       el.style.transform = `translate(${left.toFixed(1)}px,${(y - 12).toFixed(1)}px)`;
-      if (shown && el.classList.contains('on')) lines += `<line x1="${a[0]}" y1="${a[1]}" x2="${above ? Math.max(x, left + 14) : x}" y2="${above ? y + 30 + grown : y}"/><circle cx="${a[0]}" cy="${a[1]}" r="3"/>`;
+      // Larger text (a name is 17px at 100%): the pointer stops at its name's edge, where the window has pushed it across.
+      const stop = above ? (grown ? foot : y + 30) : x > left && x < left + w && parseFloat(getComputedStyle(el).fontSize) > 17 ? Math.min(Math.max(a[1], top), foot) : y;
+      if (shown && el.classList.contains('on')) lines += `<line x1="${a[0]}" y1="${a[1]}" x2="${above ? Math.max(x, left + 14) : x}" y2="${stop}"/><circle cx="${a[0]}" cy="${a[1]}" r="3"/>`;
     }
     set(wires, 'html', lines);
   }

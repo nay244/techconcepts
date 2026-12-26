@@ -554,6 +554,9 @@ test.describe('7. reduced motion', () => {
     await page.locator('.pick[data-go="3"]').click();
     await run(page, 2600);
     await calm(page);
+    // The browser tells the page of the change when it next renders, which the fake clock does not drive. A frame of the
+    // fake clock run before that is one of the step still playing.
+    await expect(playLabel(page)).toBeHidden();
     await run(page, 100);
     const settled = await state(page);
     await run(page, 5000);
@@ -1054,6 +1057,28 @@ test.describe('15. enlarged text with no script', () => {
   }
 });
 
+test.describe('15. enlarged text: the names’ pointers', () => {
+  for (const [width, height, percent, step] of [[1920, 1080, 200, 4], [1440, 900, 150, 2]] as const) {
+    test(`at ${width}, text at ${percent}%, step ${step}: no pointer ends inside the words of its name`, async ({ page }) => {
+      await calm(page);
+      await page.addInitScript((p) => document.addEventListener('DOMContentLoaded', () => (document.documentElement.style.fontSize = `${p}%`)), percent);
+      await home(page, { width, height });
+      await page.locator('#enter').click();
+      await page.locator(`.pick[data-go="${step}"]`).click();
+      await expect.poll(() => onStep(page)).toBe(String(step));
+      await settledFrame(page);
+      const found = await page.evaluate(() => {
+        const svg = document.querySelector('#over > svg')!.getBoundingClientRect();
+        const ends = [...document.querySelectorAll<SVGLineElement>('#over > svg line:not(.m)')].map((l) => [svg.left + l.x2.baseVal.value, svg.top + l.y2.baseVal.value] as const);
+        const names = [...document.querySelectorAll<HTMLElement>('.place.on')].filter((el) => el.style.visibility === 'visible');
+        return { ends: ends.length, inside: names.filter((el) => { const r = el.getBoundingClientRect(); return ends.some(([x, y]) => x > r.left + 1 && x < r.right - 1 && y > r.top + 1 && y < r.bottom - 1); }).map((el) => el.textContent!.trim().slice(0, 20)) };
+      });
+      expect(found.ends).toBeGreaterThan(0);
+      expect(found.inside).toEqual([]);
+    });
+  }
+});
+
 test.describe('15. enlarged text: the lesson board', () => {
   for (const [width, height] of [[1280, 800], [1440, 900]] as const) {
     test(`at ${width}, text at 200%: two columns, the log’s note across both, the questions beside theirs, no words under the glow`, async ({ page }) => {
@@ -1088,10 +1113,10 @@ test.describe('15. enlarged text: the lesson board', () => {
 });
 
 test.describe('3. the foot of a stage that grows', () => {
-  const enlarge = (page: Page) => page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => (document.documentElement.style.fontSize = '200%')));
-  for (const [width, height] of [[320, 568], [360, 640], [375, 667], [390, 664]] as const) {
-    test(`${width}×${height}, text at 200%, with motion: after Enter, Next is whole in the window`, async ({ page }) => {
-      await enlarge(page);
+  const enlarge = (page: Page, percent = 200) => page.addInitScript((p) => document.addEventListener('DOMContentLoaded', () => (document.documentElement.style.fontSize = `${p}%`)), percent);
+  for (const [width, height, percent] of [[320, 568, 200], [360, 640, 200], [375, 667, 200], [375, 667, 175], [390, 664, 200]] as const) {
+    test(`${width}×${height}, text at ${percent}%, with motion: after Enter, Next is whole in the window`, async ({ page }) => {
+      await enlarge(page, percent);
       await home(page, { width, height });
       await page.locator('#enter').click();
       await expect.poll(() => onStep(page)).toBe('1');
