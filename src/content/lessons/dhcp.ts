@@ -158,7 +158,7 @@ const leaseRenewed: TableEvent = {
   op: 'update',
   key: LAPTOP_IP,
   row: { expires: 'in 24 h (renewed)' },
-  summary: 'The router moves the expiry forward by a full lease.',
+  summary: 'The router starts the 24-hour lease again.',
   backing: { traces: ['deep-3', 'term-lease-table', 'term-lease'] },
 };
 
@@ -171,7 +171,7 @@ export default defineLesson({
   level: 'beginner',
   certTags: ['a-plus', 'network-plus', 'ccna', 'helpdesk'],
   summary:
-    'Watch a laptop join a Wi-Fi network and get its IP address, plus the other settings it needs to go online, from the router in four short messages.',
+    'Watch a laptop join a Wi-Fi network and get its IP address, plus the other settings it needs, from the router in four short messages.',
   figure: 'dhcp',
   backing: { traces: ['term-ip', 'fact-settings', 'fact-home', 'pattern', 'fact-ack', 'why-1'] },
   units: [
@@ -352,7 +352,7 @@ export default defineLesson({
           title: 'DHCP Acknowledge',
           sub: 'The router confirms the address',
           narrative:
-            'The router confirms with an **Acknowledge**: the laptop can use 192.168.1.100 for 24 hours. The router records this in its **lease table**, the server’s list of which device has which address, so that two devices aren’t given the same one. Now the laptop can go online. These four messages are often called DORA: Discover, Offer, Request, Acknowledge.',
+            'The router confirms with an **Acknowledge**: the laptop can use 192.168.1.100 for 24 hours. The router records this in its **lease table**, the server’s list of which device has which address, so that two devices aren’t given the same one. Only now does the laptop use the address and the other settings. These four messages are often called DORA: Discover, Offer, Request, Acknowledge.',
           deep: [
             {
               text: 'The confirmation is called an ACK.',
