@@ -628,7 +628,8 @@ test.describe('what is not a swap', () => {
     await expectLoad(page, '/networking/load-balancers', () => pressRow(page, 'load-balancers'), json);
     // The track crumb and the track title are page loads.
     await open(page, TCP);
-    await expectLoad(page, HTIW, () => page.locator('.console__top a.track__title').click(), json);
+    // Every track is a part of the Lessons page.
+    await expectLoad(page, '/tracks', () => page.locator('.console__top a.track__title').click(), json);
   });
 
   test('the rule is the figure, not adjacency: Networking\'s ARP row pressed at Packets is a swap (B44-0.5)', async ({ page }) => {
