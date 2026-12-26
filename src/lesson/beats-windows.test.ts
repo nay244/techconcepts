@@ -7,7 +7,7 @@ import { lookOf, WINDOWS, type Row } from './beats-windows';
 const units = Object.values(import.meta.glob<Lesson>(['../content/lessons/*.ts', '!../content/lessons/*.test.ts'], { import: 'default', eager: true })).flatMap((l) => l.units).filter(playsInBeats);
 const messages = (id: string): MessageEvent[] => units.find((u) => u.id === id)!.steps.flatMap((s) => s.events.filter((e): e is MessageEvent => e.type === 'message'));
 const keys = (id: string): string[] => messages(id).map((m) => `${m.id} ${m.tag}`);
-const word = ({ label, value }: Row): string => `${label}: ${Array.isArray(value) ? value.map((c) => c.n + (c.word === undefined ? '' : ` ${c.word}`)).join(', ') : value.text}`;
+const word = ({ label, value }: Row): string => `${label}: ${Array.isArray(value) ? value.map((c) => c.n + (c.word === undefined ? '' : ` ${c.word}`)).join(', ') : value.text + (value.then ?? '')}`;
 /** The rows, or what takes their place, after message `upTo`. */
 const after = (id: string, upTo: number): string[] => {
   const look = lookOf(WINDOWS[id]!, keys(id).slice(0, upTo));
@@ -50,9 +50,9 @@ test('TCP: the connection opens, the pieces arrive with a gap, the gap is filled
   expect(after('tcp', 14)).toEqual(['Connection: closed', 'Request: all arrived', 'Page: complete']);
 });
 
-test('HTTPS: what someone watching sees stops at encrypted data', () => {
+test('HTTPS: once it is encrypted, someone watching sees which site and not the page', () => {
   const sees = (n: number) => after('https', n).at(-1);
-  expect([0, 1, 3, 6, 8, 13].map(sees)).toEqual(['nothing yet', 'the name', 'both addresses', 'the name', 'encrypted data', 'encrypted data'].map((s) => `Watcher sees: ${s}`));
+  expect([0, 1, 3, 6, 8, 13].map(sees)).toEqual(['nothing yet', 'the name', 'both addresses', 'the name', 'which site, not the page', 'which site, not the page'].map((s) => `Watcher sees: ${s}`));
   expect(after('https', 13)[0]).toBe('{"page":"plain"}');
 });
 
@@ -76,10 +76,9 @@ test('the window says "encrypted" as the lesson’s own connection is sealed, ne
     const now = keys(id).map((_, i) => lookOf(w, keys(id).slice(0, i + 1)).rows.some((r) => r.label === 'Connection' && !Array.isArray(r.value) && r.value.text === 'encrypted'));
     messages(id).forEach((m, i) => {
       if (!now[i] || (i > 0 && now[i - 1])) return;
-      // IMAP's goes back to "encrypted" when it stops waiting: the connection was sealed long before.
       const sealed = messages(id).slice(0, i + 1).filter((e) => JSON.stringify(e).includes('"seal'));
       expect(sealed.length, `${id} ${m.id}`).toBeGreaterThan(0);
-      if (sealed.length === 1 && !(id === 'imap' && m.id === 'm22')) expect(sealed[0]!.id, `${id} ${m.id}`).toBe(m.id);
+      if (sealed.length === 1) expect(sealed[0]!.id, `${id} ${m.id}`).toBe(m.id);
     });
   }
 });
@@ -88,6 +87,8 @@ test('SMTP: where the message is, in one form every time', () => {
   const where = [0, 16, 17, 18, 32, 33, 34].map((n) => after('smtp', n)[0]);
   expect(where).toEqual(['on your laptop', 'on your laptop', 'on its way', 'on your server', 'on your server', 'on its way', 'on Sam’s server'].map((s) => `Message: ${s}`));
   expect(after('smtp', 19)[1]).toBe('Next stop: being looked up');
+  // On Sam's server there is no next stop.
+  expect([33, 34].map((n) => after('smtp', n).some((r) => r.startsWith('Next stop')))).toEqual([true, false]);
 });
 
 test('a connection is open for the side that asked as the SYN-ACK arrives, not before and not only at its own ACK', () => {
@@ -100,4 +101,10 @@ test('a connection is open for the side that asked as the SYN-ACK arrives, not b
       expect(now[i + 2], `${id} ${m.id}`).toEqual(now[i + 1]);
     });
   }
+});
+
+test('IMAP: the connection stays encrypted from the moment it is, and says so while it waits for new mail', () => {
+  const connection = Array.from({ length: 25 }, (_, n) => after('imap', n)[0]!);
+  expect(connection.slice(5).every((c) => c.startsWith('Connection: encrypted'))).toBe(true);
+  expect([17, 18, 21, 22].map((n) => connection[n])).toEqual(['encrypted', 'encrypted, waiting', 'encrypted, waiting', 'encrypted'].map((s) => `Connection: ${s}`));
 });

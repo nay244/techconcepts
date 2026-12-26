@@ -49,17 +49,39 @@ const faults = (page: Page): Promise<string[]> =>
       for (const b of boxes.slice(i + 1)) if (Math.min(a.r, b.r) - Math.max(a.l, b.l) > 1 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 1) out.push(`${a.group} "${a.is}" and ${b.group} "${b.is}"`);
     });
     for (const el of figure.querySelectorAll('.beats__has, .beats__has > *, .beats__say')) if (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) out.push(`cut: ${el.className}`);
+    // A sentence stands whole inside the band, all its lines and its count, and none of it is left out.
+    const band = figure.querySelector('.beats__band')?.getBoundingClientRect();
+    for (const el of figure.querySelectorAll('.beats__say, .beats__who')) {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      for (const r of [el.getBoundingClientRect(), ...range.getClientRects()])
+        if (r.width > 0 && (r.top < band!.top - 1 || r.bottom > band!.bottom + 1 || r.right > band!.right + 1)) {
+          out.push(`out of its band: ${el.textContent}`);
+          break;
+        }
+      if (getComputedStyle(el).webkitLineClamp !== 'none') out.push(`may be cut: ${el.textContent}`);
+    }
+    const say = figure.querySelector('.beats__say');
+    const count = figure.querySelector('.beats__count');
+    if (say !== null && count !== null && count.getClientRects().length === 0 && getComputedStyle(say, '::after').content === 'none') out.push('no count');
     return out;
   });
 
 const SHORT = [[720, 450], [640, 360], [844, 390], [1280, 720]] as const;
 const PHONES = [[375, 812], [375, 667]] as const;
-// SMTP names the most places, IMAP has the longest name and sentence, and 1173×719 has one of the smallest maps with a window.
-const SIZES = [['http', 5, SHORT], ['tcp', 6, SHORT], ['smtp', 6, [...SHORT, ...PHONES, [1173, 719]]], ['imap', 5, [[640, 360], ...PHONES, [1173, 719]]]] as const;
+/** The map at its full size, with the callouts' second lines; the longest sentences under it, on a tablet and on small laptops; and the smallest phone. */
+const WHOLE = [[1440, 900], [768, 1024], [1280, 800], [1180, 820], [320, 568]] as const;
+// SMTP names the most places, IMAP has the longest name and sentence, a mailbox has its port on a third line, and 1173×719 has one of the smallest maps with a window.
+const SIZES = [
+  ['http', 5, SHORT],
+  ['tcp', 6, [...SHORT, ...WHOLE]],
+  ['smtp', 6, [...SHORT, ...PHONES, [1173, 719], ...WHOLE]],
+  ['pop3', 5, [[1173, 719], ...WHOLE]],
+  ['imap', 5, [[640, 360], [360, 640], ...PHONES, [1173, 719], ...WHOLE]],
+] as const;
 for (const [lesson, steps, sizes] of SIZES)
   for (const size of sizes)
     test(`${lesson} at ${size.join('×')}: at every moment nothing in the pane overlaps, and nothing is cut`, async ({ page }) => {
-      test.setTimeout(300_000);
       await stopClock(page);
       for (let step = 1; step <= steps; step += 1) {
         await start(page, lesson, step, size);
@@ -156,7 +178,6 @@ test('with the keyboard alone a step is reached, played again and left, and the 
 
 for (const theme of ['dark', 'light'] as const)
   test(`every word of the pane has a contrast of 4.5 or more, ${theme}`, async ({ page }) => {
-    test.setTimeout(120_000);
     await page.emulateMedia({ colorScheme: theme });
     await stopClock(page);
     const low = new Set<string>();

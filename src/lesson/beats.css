@@ -111,6 +111,7 @@
 }
 .beats__facts dd { margin: 0; }
 .beats__facts dd[data-known] { color: var(--ink-strong); font: 700 13px/18px var(--mono); }
+.beats__facts dd[data-known] i { color: var(--ink); font: 400 13px/18px var(--sans); }
 .beats__facts[data-rows='3'] { gap: 1px 12px; }
 .beats__facts dd[data-way] { color: var(--ink); }
 /* The row that has just changed, of three: a tint that rests with the window's edge. */
@@ -208,11 +209,14 @@
   0%, 60% { border-color: var(--here); box-shadow: 0 0 0 1px var(--here); }
 }
 
+/* Under the map, where the lesson's longest sentence takes three lines at the page's size: a size smaller. */
+.stage__figure[data-room='wide'][data-line='short'] .beats__say { font-size: 14px; line-height: 18px; }
+
 /* A low band sets its lines closer. */
 .stage__figure[data-close] {
   .beats__bar, .beats__bar :is(b, span) { line-height: 16px; }
   .beats__facts { gap: 1px 10px; }
-  .beats__facts, .beats__facts dd { font-size: 12px; line-height: 15px; }
+  .beats__facts, .beats__facts dd, .beats__facts dd[data-known] i { font-size: 12px; line-height: 15px; }
   .beats__html { line-height: 14px; }
   .beats__logo, .beats__logo svg { width: 28px; height: 28px; }
   .beats__term { padding-block: 1px; font-size: 12px; line-height: 15px; }
@@ -230,17 +234,16 @@
   .beats__say { font-size: 13px; line-height: 15px; }
 }
 /* Three rows in a phone's width: closer to their names and a size smaller, and in the narrowest the values are in the page's own type, so each fits whole. */
-.stage__figure:is([data-room='phone'], [data-room='narrow']) .beats[data-three] .beats__facts { column-gap: 6px; :is(dt, dd) { font-size: 12px; } }
+.stage__figure:is([data-room='phone'], [data-room='narrow']) .beats[data-three] .beats__facts { column-gap: 6px; :is(dt, dd, dd[data-known] i) { font-size: 12px; } }
 .stage__figure[data-room='narrow'] .beats[data-three] .beats__facts dd { font-family: var(--sans); }
 .stage__figure[data-room='narrow'] .beats[data-three] {
   .beats__facts { padding-top: 1px; :is(dt, dd) { line-height: 14px; } }
-  .beats__say { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines); }
   [data-long='way'] .beats__way { flex: 1; white-space: normal; }
 }
 /* There a piece's look says what its word would: the sentence beside it has the word. */
 .stage__figure:not([data-side]):is([data-room='phone'], [data-room='narrow']) .beats__chips i { display: none; }
 /* A long sentence in a phone's width: the mark alone says request or reply, and the count follows the sentence. */
-.stage__figure[data-room='phone']:not([data-side]) .beats__line[data-long] {
+.stage__figure[data-room='phone']:not([data-side], [data-alone]) .beats__line[data-long] {
   .beats__who { gap: 5px; }
   .beats__kind span, .beats__count { display: none; }
   .beats__way { flex: 1; order: 0; }
@@ -288,22 +291,28 @@
 /* A pane too low for the window: the line has the message's words, and each place its name over it, those the step does not touch without one. */
 .stage__figure[data-alone] {
   .beats__kind b { color: var(--ink-strong); font: 700 13px/16px var(--mono); }
-  .beats__say { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines); }
+  &[data-line='small'] .beats__say { font-size: 12px; line-height: 14px; }
   &[data-side] .beats__band { justify-content: center; }
   .nm-call :is(.nm-lead, .nm-lead-dot) { display: none; }
   .nm-call:has(#nm-lapAddr) .nm-name { text-anchor: end; transform: translate(224px, 0); }
   [data-base='resolver'] .nm-name { text-anchor: middle; transform: translate(38px, 0); }
   [data-layer='smtp:out'] .nm-name { text-anchor: start; transform: translate(0px, 70px); }
   [data-layer='smtp:in'] .nm-name { text-anchor: start; transform: translate(275px, -25px); }
+  /* Over the line, where the map is narrower than its names: the mailbox's in the middle of its plate, your mail server's in from the pane's end, Sam's under his. */
+  &:not([data-side]) [data-layer$=':mail'] .nm-name { text-anchor: middle; transform: translate(50px, -192px); }
+  &:not([data-side]) [data-layer='smtp:out'] .nm-name { transform: translate(-25px, 70px); }
+  &:not([data-side]) [data-layer='smtp:in'] .nm-name { text-anchor: end; transform: translate(303px, 20px); }
   &[data-back~='resolver'] [data-base='resolver'] .nm-call,
   &[data-back~='site'] [data-layer] .nm-call,
   &[data-back~='in'] [data-layer='smtp:in'] .nm-call,
   &[data-back~='out'] [data-layer='smtp:out'] .nm-call,
   &[data-back~='laptop'] .nm-call:has(#nm-lapAddr) { display: none; }
 }
-/* Under the map: one row for the words, who sent it to whom, and which message it is. */
-.stage__figure[data-alone]:not([data-side]) .beats__who { flex-wrap: nowrap; gap: 8px; white-space: nowrap; }
-.stage__figure[data-alone]:not([data-side]) .beats__way { flex: 0 1 auto; order: 0; }
+/* Where it has one row for them: the message's words, who sent it to whom if that fits, and which message it is. */
+.stage__figure[data-alone]:is([data-line='row'], [data-line='small']) {
+  .beats__who { flex-wrap: nowrap; gap: 8px; white-space: nowrap; }
+  .beats__way { flex: 0 1 auto; order: 0; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .beats__has[data-new], .beats__facts dd[data-fresh] { animation: none; }

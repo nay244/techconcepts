@@ -11,11 +11,13 @@ import type { DerivedState } from '../engine/timeline';
  * changes nothing the reader has is not in the list. The words are the lesson's own, from its rows, cues and table.
  */
 
-/** Where a row has got to: not yet, on its way, or done. `short` is for a phone. */
+/** Where a row has got to: not yet, on its way, or done. `short` is for a phone. `then` is what follows words that stay true: it
+ * shows where there is room, and its going is no news. */
 export interface Words {
   tone: 'not' | 'way' | 'is';
   text: string;
   short?: string;
+  then?: string;
 }
 /** A numbered piece or message: here, or in the state its word says. */
 export interface Chip {
@@ -41,12 +43,13 @@ export interface Look {
 type Change = { rows?: Record<string, Row['value'] | null>; screen?: Screen; here?: false; lock?: true };
 interface Window {
   name: string;
+  /** What the window is, said aloud, where "at" its address would be no sentence. */
+  spoken?: string;
   /** What stands by the name, or alone where there is no room for both (`alone` says which of the two stays). */
   address: string;
   alone: 'name' | 'address';
-  /** In a phone's width: what the widest row needs, in px, in a phone's and in the narrowest's, and the lines the longest sentence then
-   * takes, with its count. Without it the window is as wide as HTTP's. */
-  phone?: { has: number; narrow: number; lines: number };
+  /** In a phone's width: what the widest row needs, in px, in a phone's and in the narrowest's. Without it the window is as wide as HTTP's. */
+  phone?: { has: number; narrow: number };
   rows: Record<string, Row['value']>;
   changes: Record<string, Change>;
   /** The messages whose change shows as they set off, not as they are taken in: the mail itself, on its way. */
@@ -62,7 +65,7 @@ const row = (label: string, value: Row['value'] | null, more: Record<string, Row
 
 const PLAIN = way('open, not encrypted', 'not encrypted');
 /** The side that asked has its connection open as the SYN-ACK arrives, before its own ACK leaves (RFC 9293 §3.5, figure 6): the ACK changes nothing here. */
-const OPENING = { syn: row('Connection', way('asked for')), synAck: row('Connection', PLAIN), tls: way('setting up encryption', 'encrypting') };
+const OPENING = { syn: row('Connection', way('asked for')), synAck: row('Connection', PLAIN), tls: way('setting up encryption', 'setting up') };
 const WATCHER = 'Watcher sees';
 
 export const WINDOWS: Record<string, Window> = {
@@ -84,7 +87,7 @@ export const WINDOWS: Record<string, Window> = {
     name: 'Your browser',
     address: 'example.net',
     alone: 'address',
-    phone: { has: 177, narrow: 146, lines: 4 },
+    phone: { has: 177, narrow: 146 },
     rows: { Connection: not('not open yet'), Request: not('not sent yet'), Page: not('nothing yet') },
     changes: {
       'm1 SYN': OPENING.syn,
@@ -105,7 +108,7 @@ export const WINDOWS: Record<string, Window> = {
     name: 'Your browser',
     address: 'techconcepts.app',
     alone: 'address',
-    phone: { has: 190, narrow: 154, lines: 5 },
+    phone: { has: 190, narrow: 154 },
     rows: { 'IP address': not('not known yet'), Connection: not('not open yet'), [WATCHER]: not('nothing yet') },
     changes: {
       'm1 LOOKUP': row(WATCHER, is('the name')),
@@ -114,7 +117,7 @@ export const WINDOWS: Record<string, Window> = {
       'm4 SYN-ACK': OPENING.synAck,
       'm6 CLIENT HELLO': row('Connection', OPENING.tls, { [WATCHER]: is('the name') }),
       'm7 SERVER HELLO': { rows: { 'IP address': null, Certificate: way('received') } },
-      'm8 FINISHED': { rows: { Certificate: is('checked'), Connection: is('encrypted'), [WATCHER]: is('encrypted data', 'encrypted') } },
+      'm8 FINISHED': { rows: { Certificate: is('checked'), Connection: is('encrypted'), [WATCHER]: is('which site, not the page', 'which site') } },
       'm9 ENCRYPTED': { rows: { Certificate: null, Page: way('asked for') } },
       'm10 ENCRYPTED': row('Page', is('received')),
       'm12 ENCRYPTED': { rows: { Page: null, Connection: null }, screen: { page: 'plain' }, lock: true },
@@ -124,7 +127,7 @@ export const WINDOWS: Record<string, Window> = {
     name: 'Your browser',
     address: 'techconcepts.app',
     alone: 'address',
-    phone: { has: 177, narrow: 164, lines: 4 },
+    phone: { has: 177, narrow: 164 },
     rows: { Connection: PLAIN, 'Shared keys': not('not made yet'), Server: not('not checked yet') },
     changes: {
       'm1 CLIENT HELLO': row('Connection', OPENING.tls, { 'Shared keys': way('public half sent') }),
@@ -142,7 +145,7 @@ export const WINDOWS: Record<string, Window> = {
     name: 'Your terminal',
     address: 'srv.example.net',
     alone: 'address',
-    phone: { has: 177, narrow: 166, lines: 4 },
+    phone: { has: 177, narrow: 166 },
     rows: { Connection: not('not open yet'), Server: not('not checked yet'), Login: not('not yet') },
     changes: {
       'm1 SYN': OPENING.syn,
@@ -168,8 +171,9 @@ export const WINDOWS: Record<string, Window> = {
   smtp: {
     name: 'Your message',
     address: '“Saturday?”',
+    spoken: 'Your message, “Saturday?”',
     alone: 'name',
-    phone: { has: 200, narrow: 162, lines: 5 },
+    phone: { has: 200, narrow: 162 },
     rows: { Message: is('on your laptop'), Connection: not('not open yet'), Login: not('not yet') },
     changes: {
       'm1 SYN': OPENING.syn,
@@ -190,7 +194,7 @@ export const WINDOWS: Record<string, Window> = {
       'm29 TLS HELLO': row('Connection', OPENING.tls),
       'm30 TLS HELLO': row('Connection', is('encrypted')),
       'm33 MESSAGE': row('Message', way('on its way')),
-      'm34 250': row('Message', is('on Sam’s server')),
+      'm34 250': row('Message', is('on Sam’s server'), { 'Next stop': null }),
     },
     leaves: ['m17 MESSAGE', 'm33 MESSAGE'],
   },
@@ -198,7 +202,7 @@ export const WINDOWS: Record<string, Window> = {
     name: 'Your mail app',
     address: 'mail.example.net',
     alone: 'name',
-    phone: { has: 177, narrow: 158, lines: 4 },
+    phone: { has: 177, narrow: 158 },
     rows: { Connection: not('not open yet'), Login: not('not yet'), 'On the server': not('not checked yet', 'not checked') },
     changes: {
       'm1 SYN': OPENING.syn,
@@ -222,7 +226,7 @@ export const WINDOWS: Record<string, Window> = {
     name: 'Your mail app',
     address: 'mail.example.net',
     alone: 'name',
-    phone: { has: 177, narrow: 158, lines: 5 },
+    phone: { has: 177, narrow: 158 },
     rows: { Connection: not('not open yet'), Login: not('not yet'), 'On the server': not('not opened yet', 'not opened') },
     changes: {
       'm1 SYN': OPENING.syn,
@@ -235,7 +239,7 @@ export const WINDOWS: Record<string, Window> = {
       'm12 HEADERS': { rows: { Login: null, 'On the server': [{ n: '1' }, { n: '2', word: 'unread' }], 'On screen': is('the list') } },
       'm14 MESSAGE': row('On screen', is('message 2')),
       'm16 a5 OK': row('On the server', [{ n: '1' }, { n: '2' }]),
-      'm18 + IDLING': row('Connection', way('waiting for new mail', 'waiting')),
+      'm18 + IDLING': row('Connection', { ...is('encrypted'), then: ', waiting' }),
       'm19 SMTP': row('On the server', [{ n: '1' }, { n: '2' }, { n: '3', word: 'unread' }]),
       'm20 3 EXISTS': row('On screen', is('new mail')),
       'm22 a6 OK': row('Connection', is('encrypted')),

@@ -297,7 +297,7 @@ export function ScenePanel({ unit, figure, figureData, derived, playback, reduce
                 'data-beats': fit.names ? 'names' : 'full',
                 'data-side': fit.side ? '' : undefined,
                 'data-low': fit.low ? '' : undefined,
-                'data-line': fit.side && fit.line !== 'full' ? fit.line : undefined,
+                'data-line': fit.line !== 'full' ? fit.line : undefined,
                 'data-alone': fit.alone ? '' : undefined,
                 'data-tight': fit.deep && !fit.alone && fit.scale < TIGHT ? '' : undefined,
                 'data-small': fit.scale < 0.64 ? '' : undefined,

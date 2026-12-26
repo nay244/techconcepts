@@ -3,12 +3,14 @@ import { act, render, renderHook } from '@testing-library/react';
 import { createRef } from 'react';
 import { expect, test, vi } from 'vitest';
 import http from '../content/lessons/what-is-http';
+import imap from '../content/lessons/what-is-imap';
 import smtp from '../content/lessons/what-is-smtp';
 import tcp from '../content/lessons/what-is-tcp';
 import type { Lesson, MessageEvent, SceneEvent } from '../content/schema';
 import { deriveState } from '../engine/timeline';
 import { playsInBeats } from '../scenes/beats';
-import { backOf, fitOf, hasHeight, htmlFor, kindOf, LANE, SceneBeats, tagAt, useFit, WHOLE } from './SceneBeats';
+import { lookOf, windowOf } from './beats-windows';
+import { backOf, fitOf, hasHeight, htmlFor, kindOf, LANE, linesOf, SceneBeats, tagAt, useFit, WHOLE, widthOf, wordsOf } from './SceneBeats';
 
 /** Every lesson that plays in beats, by its unit. */
 const others = new Map(Object.values(import.meta.glob<Lesson>(['../content/lessons/*.ts', '!../content/lessons/*.test.ts'], { import: 'default', eager: true })).filter((l) => l.units.some(playsInBeats)).map((l) => [l.slug, l]));
@@ -292,4 +294,122 @@ test('on a small map the words keep over the internet’s name, and the lane is 
   }
   const roomy = fitOf(650, 260);
   expect(tagAt(e, [150, 150], [80, 21], roomy, 650)[1]).toBeCloseTo(roomy.y + LANE * roomy.scale);
+});
+
+/** The sizes of the pane the lessons have at the windows people have, from 320px wide up, with the least a step leaves it. */
+const PANES = [[320, 152, 152], [320, 177, 177], [320, 231, 231], [344, 259, 259], [360, 177, 177], [360, 211, 211], [375, 186, 186], [375, 235, 235], [390, 246, 246], [430, 276, 276], [470, 324, 211], [470, 491, 491], [480, 265, 265], [514, 132, 105], [540, 204, 204], [543, 251, 171], [543, 251, 230], [550, 339, 219], [550, 339, 318], [568, 68, 68], [600, 285, 285], [638, 300, 279], [640, 81, 81], [650, 252, 171], [650, 324, 303], [715, 300, 198], [744, 344, 344], [768, 369, 369], [769, 498, 498], [800, 471, 471], [820, 431, 431], [862, 372, 237], [1006, 630, 630], [1886, 1020, 1020]] as const;
+
+test('a line of type takes no more than the lines worked out for it: what the browser gave, for the longest sentences', () => {
+  const longest = (id: string) => kindOf([...others.values()].find((l) => l.units[0]!.id === id)!.units[0]!).says.map((m) => m.plain).sort((a, b) => b.length - a.length)[0]!;
+  // [lesson, type, width, the lines it took in Chromium]
+  for (const [id, size, width, took] of [['imap', 16, 390, 3], ['imap', 14, 390, 2], ['imap', 13, 340, 2], ['pop3', 16, 390, 2], ['pop3', 13, 230, 3], ['https', 14, 230, 3], ['smtp', 13, 340, 2], ['tcp', 13, 240, 2]] as const) {
+    expect(linesOf(longest(id), size, width), `${id} ${size}px in ${width}px`).toBeGreaterThanOrEqual(took);
+    expect(linesOf(longest(id), size, width), `${id} ${size}px in ${width}px`).toBeLessThanOrEqual(took + 1);
+  }
+});
+
+test('every sentence of every lesson stands whole in its place, at every size, with the window or without it', () => {
+  // A character is 0.45 of the type's size at the least, over a sentence: what this says is too long is too long.
+  const lines = (text: string, size: number, width: number) => Math.ceil((text.length * 0.45 * size) / width);
+  for (const [id, l] of others) {
+    const kind = kindOf(l.units[0]!);
+    for (const [w, h, least] of PANES) {
+      const fit = fitOf(w, h, least, false, kind);
+      const { band, room, side, alone, line } = fit;
+      const column = side || alone ? band.width : band.width - fit.has - (room === 'wide' ? 16 : 10);
+      const [size, high] = line === 'small' || (!alone && !side && room !== 'wide') ? [12, 14] : room === 'wide' ? (line === 'full' ? [16, 22] : [14, 18]) : side && line === 'full' ? [14, 18] : [13, 16];
+      const free = band.height - (side && !alone ? hasHeight(fit) : 0) - (room === 'wide' ? 22 : 15);
+      for (const { plain } of kind.says) expect(lines(plain, size, column) * high, `${id} ${w}×${h}: ${plain}`).toBeLessThanOrEqual(free + 1);
+      expect(band.top + band.height, `${id} ${w}×${h}`).toBeLessThanOrEqual(h - 5.9);
+      expect(fit.scale, `${id} ${w}×${h}`).toBeGreaterThan(0.15);
+    }
+  }
+});
+
+test('under the map the additions start below its last name: a mailbox has its port on a third line', () => {
+  for (const [id, last] of [['what-is-tcp', 250], ['what-is-pop3', 266], ['what-is-imap', 266], ['what-is-smtp', 300]] as const)
+    for (const [w, h, least] of PANES) {
+      const fit = fitOf(w, h, least, false, kindOf(others.get(id)!.units[0]!));
+      if (fit.side || fit.names) continue;
+      expect(fit.band.top, `${id} ${w}×${h}`).toBeGreaterThanOrEqual(fit.y + last * fit.scale + 4);
+    }
+});
+
+test('SMTP: to and from Sam’s server the words keep off the internet’s name, both its lines, and off the message', () => {
+  const e = { from: 'out', to: 'in' } as MessageEvent;
+  for (const [w, h] of [[769, 498], [1006, 630], [1886, 1020], [800, 471], [820, 431], [834, 437], [912, 506], [1024, 505], [470, 491], [650, 303], [543, 230]] as const) {
+    const fit = fitOf(w, h, h, false, SMTP);
+    const at = (x: number, y: number) => [fit.x + x * fit.scale, fit.y + y * fit.scale] as const;
+    // "routers pass messages along" ends at 200, and "THE INTERNET", over it, has its letters' tops at 223.
+    const [end, tops] = at(201, 222);
+    for (const width of [58, 128, 152])
+      for (let i = 0; i <= 60; i += 1) {
+        const [x, y] = [237 + (169 * i) / 60, 177 + (91 * i) / 60];
+        const [left, top] = tagAt(e, [x, y], [width, 27], fit, w);
+        const say = `${w}×${h}, ${width}px, ${i}`;
+        expect(fit.low || left >= end || top + 27 <= tops, say).toBe(true);
+        const [l, t] = at(x - 20, y - 10);
+        expect(fit.side || left + width <= l + 3 || top + 27 <= t, say).toBe(true);
+      }
+  }
+});
+
+test('the window’s words fit it, at every size', () => {
+  const own = imap.units[0]!;
+  const window = windowOf(own);
+  const shows = (w: number, h: number) => {
+    const { rows } = lookOf(window, ['m5 TLS HELLO', 'm18 + IDLING']);
+    const words = wordsOf(rows[0]!, rows, fitOf(w, h, h, false, kindOf(own)))!;
+    return words.text + words.then;
+  };
+  expect([shows(769, 498), shows(543, 230), shows(375, 235)]).toEqual(['encrypted, waiting', 'encrypted, waiting', 'encrypted']);
+  for (const l of others.values()) {
+    const unit = l.units[0]!;
+    for (const [w, h, least] of PANES) {
+      const fit = fitOf(w, h, least, false, kindOf(unit));
+      if (fit.alone) continue;
+      const keys = unit.steps.flatMap((s) => s.events.flatMap((e) => (e.type === 'message' ? [`${e.id} ${e.tag}`] : [])));
+      keys.forEach((key, i) => {
+        const { rows, screen } = lookOf(windowOf(unit), keys.slice(0, i + 1));
+        if (screen !== null) return;
+        for (const row of rows) {
+          const words = wordsOf(row, rows, fit);
+          if (words === null || Array.isArray(row.value)) continue;
+          const mono = row.value.tone === 'is' && fit.room !== 'narrow';
+          const size = fit.room === 'wide' && !fit.close ? 13 : 12;
+          const wide = (mono ? words.text.length * 0.6 * size : widthOf(words.text, size) * 0.9) + widthOf(words.then, size) * 0.9;
+          expect(wide + widthOf(row.label, size) * 0.9 + 14, `${unit.id} ${key} ${w}×${h}: ${row.label} ${words.text}`).toBeLessThanOrEqual(fit.has);
+        }
+      });
+    }
+  }
+});
+
+test('IMAP: the end of the wait is not told as something new, and its start is', () => {
+  const own = imap.units[0]!;
+  const draw = (id: string) => {
+    const step = own.steps.findIndex((s) => s.events.some((e) => e.id === id));
+    const index = own.steps[step]!.events.findIndex((e) => e.id === id);
+    return render(<SceneBeats unit={own} step={own.steps[step]!} derived={deriveState(imap, step + 1, index)} flight={own.steps[step]!.events[index]!} taken speed={1} fit={fitOf(769, 498, 498, false, kindOf(own))} tag={createRef()} />).container;
+  };
+  const news = (box: Element) => [box.querySelector('.beats__has')!.hasAttribute('data-new'), ...[...box.querySelectorAll('dd[data-fresh]')].map((el) => el.textContent)];
+  expect(news(draw('m18'))).toEqual([true, 'encrypted, waiting']);
+  expect(news(draw('m22'))).toEqual([false]);
+  expect(news(draw('m24'))).toEqual([true, 'the list']);
+});
+
+test('SMTP’s window says what it is in a sentence', () => {
+  const own = smtp.units[0]!;
+  const box = render(<SceneBeats unit={own} step={own.steps[0]!} derived={deriveState(smtp, 1, 0)} flight={null} taken={false} speed={1} fit={fitOf(769, 498)} tag={createRef()} />).container;
+  expect(has(box)).toBe('Your message, “Saturday?”: Message on your laptop, connection not open yet, login not yet.');
+});
+
+test('TCP: the piece asked for again is marked until it is taken in, and not after', () => {
+  const own = tcp.units[0]!;
+  const step = own.steps.findIndex((s) => s.events.some((e) => e.id === 'm10'));
+  const index = own.steps[step]!.events.findIndex((e) => e.id === 'm10');
+  const asked = (taken: boolean) =>
+    [...render(<SceneBeats unit={own} step={own.steps[step]!} derived={deriveState(tcp, step + 1, index)} flight={own.steps[step]!.events[index]!} taken={taken} speed={1} fit={fitOf(769, 498)} tag={createRef()} />).container.querySelectorAll('[data-asked]')].map((el) => el.firstChild!.textContent);
+  expect(asked(false)).toEqual(['2']);
+  expect(asked(true)).toEqual([]);
 });

@@ -6,7 +6,7 @@ import tcp from '../../content/lessons/what-is-tcp';
 import type { Lesson, MessageEvent } from '../../content/schema';
 import { deriveState } from '../../engine/timeline';
 import { playsInBeats } from '../beats';
-import { sceneViewOf } from '../driver';
+import { sceneViewOf, type PlayOptions } from '../driver';
 import { netMapDriver } from './net-map';
 
 /** D31 and D32: a unit in src/scenes/beats.ts plays one beat at a time. */
@@ -18,7 +18,7 @@ const unit = http.units[0]!;
 beforeEach(() => vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance'] }));
 afterEach(() => vi.useRealTimers());
 
-function playing(step: number, index: number, beats: boolean, reducedMotion = false, lesson = http) {
+function playing(step: number, index: number, beats: boolean, reducedMotion = false, lesson = http, speed: PlayOptions['speed'] = 1) {
   const unit = lesson.units[0]!;
   document.body.innerHTML = drawn.svg;
   const root = document.querySelector<SVGSVGElement>('svg[data-figure="net-map"]')!;
@@ -31,7 +31,7 @@ function playing(step: number, index: number, beats: boolean, reducedMotion = fa
   const over = vi.fn();
   driver.show(view);
   const controller = new AbortController();
-  void driver.play(event, view, { speed: 1, reducedMotion, signal: controller.signal, onSeat: (x, y) => seats.push([x, y]), onLand }).then(over);
+  void driver.play(event, view, { speed, reducedMotion, signal: controller.signal, onSeat: (x, y) => seats.push([x, y]), onLand }).then(over);
   return { root, event, seats, onLand, over, controller, driver, own };
 }
 
@@ -138,4 +138,43 @@ test.each([false, true])('a lost message stops short, is marked lost, and never 
   expect([lost(), onLand.mock.calls.length]).toEqual(['1', 1]);
   expect(seats.at(-1)![0]).toBeGreaterThan(100);
   expect(root.querySelectorAll('#nm-busy-laptop.on')).toHaveLength(0);
+});
+
+test('one end is lit at a time: the sender until its message has left it, then the receiver as it arrives, before it is taken in', async () => {
+  const { root, event, onLand } = playing(4, 0, true);
+  const lit = (place: string) => root.querySelectorAll(`[id$="-busy-${place}"].on`).length > 0;
+  const { from, to } = event as MessageEvent;
+  const total = netMapDriver.duration(event, data, unit.steps[3]!.events);
+  await vi.advanceTimersByTimeAsync(900);
+  expect([lit(from), lit(to)]).toEqual([true, false]);
+  // The ride is what is left between the reading and the taking in (650 ms), the fading (250 ms) and the rest (400 ms).
+  const ride = total - 1000 - 650 - 250 - 400;
+  await vi.advanceTimersByTimeAsync(100 + ride / 2);
+  expect([lit(from), lit(to)]).toEqual([false, false]);
+  await vi.advanceTimersByTimeAsync(ride / 2 + 300);
+  expect([lit(from), lit(to), onLand.mock.calls.length]).toEqual([false, true, 0]);
+});
+
+test('the name of what carries the message is not on the map, for the words beside it have it in the log', async () => {
+  const { root, event } = playing(4, 0, true);
+  expect((event as MessageEvent).over).toBeDefined();
+  for (let ms = 0; ms < 2400; ms += 400) {
+    expect(root.querySelector<SVGElement>('#nm-over')!.style.opacity, `${ms} ms`).toBe('0');
+    await vi.advanceTimersByTimeAsync(400);
+  }
+});
+
+test.each([0.5, 1, 2] as const)('at %s× every beat takes its share of the time', async (speed) => {
+  const { event, seats, onLand, over } = playing(4, 1, true, false, http, speed);
+  const total = netMapDriver.duration(event, data, unit.steps[3]!.events) / speed;
+  const landing = total - 1350 / speed;
+  await vi.advanceTimersByTimeAsync(940 / speed);
+  expect(new Set(seats.map(String)).size).toBe(1);
+  await vi.advanceTimersByTimeAsync(landing - 940 / speed - 80);
+  expect(onLand).not.toHaveBeenCalled();
+  await vi.advanceTimersByTimeAsync(160);
+  expect(onLand).toHaveBeenCalledTimes(1);
+  expect(over).not.toHaveBeenCalled();
+  await vi.advanceTimersByTimeAsync(1350 / speed + 40);
+  expect(over).toHaveBeenCalledTimes(1);
 });

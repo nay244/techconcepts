@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, render } from '@testing-library/react';
+import { act, fireEvent, render, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import http from '../content/lessons/what-is-http';
 import tcp from '../content/lessons/what-is-tcp';
@@ -77,4 +77,27 @@ test('going on to a lesson that plays as it always has leaves nothing of the bea
   expect(figure.getAttributeNames()).toContain('data-beats');
   rerender(panel(udp));
   expect(figure.getAttributeNames()).toEqual(['class']);
+});
+
+/** To the Sequence view and back while the step's first message is on its way: it is not replayed. */
+const awayAndBack = () => {
+  const { container, say } = playing(http, 3, 0);
+  const view = (name: string) => fireEvent.click(within(container).getByRole('button', { name }));
+  expect(container.querySelector('.beats__tag')).not.toBeNull();
+  view('Sequence');
+  view('Network');
+  return { container, say };
+};
+
+test('back from the Sequence view in mid-flight, no words stand on the map with no message under them', () => {
+  const plays = fake.driver.play.mock.calls.length;
+  const { container } = awayAndBack();
+  expect(fake.driver.play.mock.calls.length).toBe(plays + 1);
+  expect(container.querySelector('.beats__tag')).toBeNull();
+});
+
+test('back from the Sequence view in mid-flight, the line still says what the step’s first message is', () => {
+  const { say } = awayAndBack();
+  const [first] = http.units[0]!.steps[2]!.events;
+  expect(say()).toBe(first!.type === 'message' ? first!.plain : null);
 });
