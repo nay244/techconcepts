@@ -173,3 +173,35 @@ The rule is the project's: true in the ordinary case passes; what would leave a 
 | ✅ | File server | FTP | RFC 959 §2.2 | "port 21" under it is the commands' port; the file's is in the window. |
 
 Not listed, because they state nothing about the network: the windows' names other than IP's two, and the addresses in their bars, which match each lesson's own example names. The names for a screen reader are built from the same strings and say the same.
+
+## Re-check, 2026-12-26
+
+Checked by `claude-opus-5-6`, on branch `redesign-beats2` at `4b00a2c`: the words and moments that changed since `6d38796`. **95 strings: 94 ✅, 1 ❌.** Both failures above are closed. The one that fails is new, and it is the word that remark 3 above proposed: that advice was wrong.
+
+The changes were played through again in order with the lessons' own events, by the same rule. UDP's steps 1, 3 and 5, DNS's step 5 and FTP's steps 3 and 4 were watched in a built page with these strings, at 1440, 390 and 320 wide. The sections named were opened at the RFC Editor in the check above, earlier the same day.
+
+### 1. UDP, no line to the laptop: "Packet 5: lost" and "5 lost" — ✅ ✅
+
+m5 to m6, and m5 to the end. No line is drawn at any of the three widths, from the first packet to the last. "Your call" now reads as the whole call, which the reader watches, as the lesson's table and log do. "Lost" is what happened in it (RFC 768, Introduction; RFC 8085 §3.3), and step 5's report is news to the app (RFC 3550 §6.4.1). "Acknowledged: none" beside it says that nobody has told the laptop.
+
+"not sent again" / "not resent" and the rest of UDP's rows still hold without the line. Sam's voice and the report reach the laptop, but they are part of the call too.
+
+### 2. UDP, "Your voice: nothing yet" — ✅
+
+Start to m1. It is true until the first packet lands, while that packet is on its way too, and it no longer disagrees with "Sends 20 milliseconds of your voice" beside it. It has no short form and needs none. Remark 2 is closed.
+
+### 3. FTP, "For the file: will use port 50000" / "port 50000" — ✅
+
+m10 227 to m11, and as the SYN rides. The server is listening on that port and has just given its number (RFC 959 §4.1.2, PASV), and the app's next message goes there. The words speak of the connection to come and say nothing of the port being shut. "asked for" and "open" follow in their turn. "For commands: open" beside it is the other connection. The phone's form says less, and nothing else.
+
+### 4. DNS, "Your laptop: answered" — ❌
+
+m8 to the end, in the resolver's window. One form at every width.
+
+- **What a beginner would wrongly believe:** that the laptop answered. In this row the laptop is the one that does each thing: "Your laptop: hasn't asked yet", "Your laptop: waiting for the address". So "Your laptop: answered" reads as its next act. A screen reader is given it as a sentence, "your laptop answered". Who asks and who answers is what this lesson teaches.
+- **What is true:** the resolver answers and the laptop gets the answer (RFC 1034 §4.3.1; RFC 9499 §6, recursive mode).
+- **Smallest fix (wording, same timing):** go back to `is('has the address', 'has it')`, which passed above. What remark 3 said against it is small: it is true as the message lands, and that is when it shows.
+
+### Any other word, moment or callout that changed
+
+None in the two files. The rest of the diff of `SceneBeats.tsx` is sizes and places: how low the pane gets, which side the line stands on, how far a server's name may run past its plate. In DNS a slightly wider phone now counts as one of the narrowest, so it shows "The site" for techconcepts.app and the short forms; all of them were checked above. What a screen reader is told of each message ("From …", `announce.ts`) changed in other files and was not judged here.
