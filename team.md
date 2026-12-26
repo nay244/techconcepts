@@ -1567,14 +1567,14 @@ Token figures are the agents' reported totals. Rows for D27 to D32 and B45 to B4
 
 | Unit | Agent | Model | Tries | Growth | Result |
 |---|---|---|---|---|---|
-| D33 | designer (one continued) | Opus 5.6 | 1 + 3 rounds | 713,995 | Six lessons in beats, `prototypes/d33-beats.md`. The review's blocker (the pane rearranged itself mid-step) had its cause in guessed row heights; the browser is now asked (`pane-heights.ts`). HTTP's map got its approved size back at the orchestrator's word. |
+| D33 | designer (one continued) | Opus 5.6 | 1 + 3 rounds | 713,996 | Six lessons in beats, `prototypes/d33-beats.md`. The review's blocker (the pane rearranged itself mid-step) had its cause in guessed row heights; the browser is now asked (`pane-heights.ts`). HTTP's map got its approved size back at the orchestrator's word. |
 | D33 facts | fact-checker (one continued) | Opus | 1 + re-check | 574,700 | 92 of 95, then 94 of 95; the last failure was the word the orchestrator took from the checker's own remark, put back. `prototypes/d33-fact-check.md`. |
-| D33 review | reviewer (one continued) | Opus | 2 | 394,373 | FAIL (one blocker, five fixes), then PASS WITH FIXES (two). |
-| D33 join | orchestrator | Opus 5.6 | 1 | not counted | 2,753 unit tests; Lesson page's end-to-end specs 422 passed, 1 skipped, 2 timing tests of `lesson-change.spec.ts` failed in the full run. |
+| D33 review | reviewer (one continued) | Opus | 2 | 394,350 | FAIL (one blocker, five fixes), then PASS WITH FIXES (two). |
+| D33 join | orchestrator | Opus 5.6 | 1 | not counted | 2,753 unit tests; Lesson page's end-to-end specs 422 passed, 1 skipped, 2 timing tests of `lesson-change.spec.ts` failed in the full run and passed 5 of 5 alone on the merged branch. |
 
 ## What to do differently next time
 
-- **Give every session one queue.** Two copies of the queue script overloaded the Mac; twelve timeouts and an hour went to it.
+- **Give every session one queue.** Two copies of the queue script overloaded the Mac; twelve tests failed under the load and passed alone.
 - **A queue's ticket is a process id, and the system gives ids out again.** Count a ticket only if its process is a queue run.
 - **A checker's suggestion is unchecked too.** Ask for a re-check of a string even when the checker proposed it.
 - **Break source to see a test red in a copy only:** a rerun was built from a broken source and had to be done again.
