@@ -372,7 +372,7 @@ test.describe('lesson specifics', () => {
     const osi = lessonNamed('osi-model');
     // Steps 2 to 6 are layers 6 to 2 on the laptop, one each; step 6 is layer 2's.
     await open(page, `${osi.path}?step=6`);
-    await expect(page.locator('[aria-live="polite"][data-announce]')).toHaveText(/adds header 2 in front\.$/, { timeout: 30_000 });
+    await expect(page.locator('[aria-live="polite"][data-announce]')).toHaveText(/adds header 2\.$/, { timeout: 30_000 });
     await expect(page.locator('.labels .sr-only')).toHaveText('Headers on the message: layer 2 (just added), 3, 4, 5, 6, 7, then the data.');
     // The log keeps the unit's events so far: one for each of layers 7 to 2.
     await expect(logRows(page)).toHaveCount(6);

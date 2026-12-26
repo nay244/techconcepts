@@ -13,9 +13,9 @@ import { cite } from '../sources';
  * floor, checks whether two devices are on the same subnet, and ends on a /30
  * link to the provider.
  *
- * The words are the approved mockup's (subnet-v1.html), changed only where a
- * source does not state them. The addresses (RFC 1918 and RFC 5737) are example
- * data, and the analogies (the street, the card with holes) cite nothing.
+ * The words follow docs/voice.md; they began as the approved mockup's
+ * (subnet-v1.html). The addresses (RFC 1918 and RFC 5737) are example data, and
+ * the one comparison (a street address, in step 1) cites nothing.
  * Every number is the
  * engine's (src/engine/net): each log row is worked out by `calc`, the boards
  * take their network and broadcast rows from the engine, the bare values (the
@@ -187,7 +187,7 @@ const subnetting = defineLesson({
   level: 'beginner',
   certTags: ['network-plus', 'ccna'],
   summary:
-    'See how one big network is cut into smaller ones, how many devices fit in each, and how a device tells whether another device is its neighbour.',
+    'See how one big network is cut into smaller ones, how many devices fit in each, and how a device works out whether another device is on its own network.',
   figure: 'subnet',
   backing: traces('term-subnet', 'fact-usable', 'lead-2'),
   units: [
@@ -221,11 +221,11 @@ const subnetting = defineLesson({
         backing: traces('fact-examples', 'fact-cidr', 'lead-1'),
       },
       overview: {
-        hook: 'An office has one block of addresses and four teams: Sales, Design, the servers, and the guest Wi-Fi. It wants each kept to itself, so a guest’s phone can’t wander onto the servers. It cuts its one network into four smaller ones, one for each team.',
+        hook: 'An office has one block of addresses and four groups of devices: the Sales team’s, the Design team’s, the servers and the guest Wi-Fi. On one network, a guest’s phone can send straight to the servers. Subnetting cuts the network into four smaller ones, one for each group, so traffic between them has to go through the router, which can block it.',
         hookBacking: traces('why-1', 'term-subnet', 'lead-1'),
         description:
-          'Every IP address has two parts: which network, then which device. A number called the subnet mask says where one part ends and the other begins. Move that line, and one network becomes several. Subnetting comes down to moving a line and counting.',
-        backing: traces('term-network', 'term-host', 'term-mask', 'term-borrow', 'term-subnet', 'fact-usable'),
+          'Every IP address has two parts: which network, then which device. The subnet mask marks where one part ends and the other begins. Make the network part longer, and one network becomes several smaller ones.',
+        backing: traces('term-network', 'term-host', 'term-mask', 'term-borrow', 'term-subnet'),
         facts: [
           { label: 'Written as', value: FLOOR_CIDR, backing: traces('fact-cidr') },
           { label: 'Mask', value: mask(FLOOR), backing: traces('fact-cidr', 'term-mask') },
@@ -246,9 +246,9 @@ const subnetting = defineLesson({
         {
           id: 'portions',
           title: 'Network and Host Portions',
-          sub: 'Which network, then which device',
+          sub: 'An address names a network, then a device on it',
           narrative:
-            'Think of an address like 12 Oak Street: the street, then the house. An IP address works the same way. The Sales laptop is 192.168.1.10. The first three numbers, 192.168.1, say which network it’s on, and they’re the same for every device in this office. The last number, 10, says which device it is. The first part is the **network portion**, and the second is the **host portion**. A host is any device with an address. Under the map, the same address is written the way a computer reads it: 32 ones and zeros, called bits.',
+            'An IP address has two parts. The first says which network a device is on, and the second which device it is. A street address also has two parts, the street and the house. The Sales laptop is 192.168.1.10. The first three numbers, 192.168.1, say which network it’s on, and they’re the same for every device in this office. The last number, 10, says which device it is. The first part is the **network portion**, and the second is the **host portion**. A host is any device with an address. Under the map it’s written the way a computer reads it: 32 ones and zeros, called bits.',
           deep: [
             {
               text: 'Each of the four numbers is one byte: 8 bits, so it runs from 0 to 255. 192 is 11000000 and 10 is 00001010. Nothing in the address itself says where the network part ends. That is the mask’s job, in the next step.',
@@ -313,9 +313,9 @@ const subnetting = defineLesson({
         {
           id: 'subnet-mask',
           title: 'Subnet Mask',
-          sub: 'A number marks where the network ends',
+          sub: 'The mask marks where the network part ends',
           narrative:
-            'How does the laptop know where the network part ends? Picture a card with holes in it, laid over the address. The bits under the holes are the network part, and the covered ones are the host part. That card is the **subnet mask**: a 1 for every network bit and a 0 for every host bit. 255.255.255.0 is 24 ones, then 8 zeros. People usually just count the ones and write the count after a slash: 192.168.1.10/24. That count is the **prefix length**.',
+            'How does the laptop know where the network part ends? Its **subnet mask** marks the line between the two parts. The mask is a number with a 1 for every network bit and a 0 for every host bit, and the laptop uses it to keep the network part of an address. 255.255.255.0 is 24 ones, then 8 zeros. People usually just count the ones and write the count after a slash: 192.168.1.10/24. That count is the **prefix length**.',
           deep: [
             {
               text: 'Writing /24 is called CIDR notation, from Classless Inter-Domain Routing. A mask’s ones always come first and never mix with its zeros, so the prefix length says everything the mask does. Common pairs: /8 is 255.0.0.0, /16 is 255.255.0.0 and /24 is 255.255.255.0.',
@@ -355,17 +355,17 @@ const subnetting = defineLesson({
               traces: ['term-prefix', 'fact-cidr'],
             }),
           ],
-          backing: traces('term-mask', 'term-prefix', 'fact-cidr', 'fact-examples'),
+          backing: traces('term-mask', 'term-prefix', 'fact-cidr', 'fact-examples', 'lead-2'),
         },
         {
           id: 'network-broadcast',
           title: 'Network and Broadcast Addresses',
           sub: 'Two addresses are kept back',
           narrative:
-            'A street has a name of its own, and a loudspeaker every house can hear. A network keeps two addresses back in the same way. Set every host bit to 0 and you get 192.168.1.0, the network’s own name: the **network address**. Set every host bit to 1 and you get 192.168.1.255, the address every device hears at once: the **broadcast address**. Watch the laptop send to it: the whole floor hears. Neither can be given to a device, so 8 host bits make 256 addresses, minus 2: 254 for devices.',
+            'A network keeps two addresses back. Set every host bit to 0 and you get 192.168.1.0, the address of the network itself: the **network address**. Set every host bit to 1 and you get 192.168.1.255, the address that reaches every device on the network: the **broadcast address**. Watch the laptop send a broadcast, a message to every device on the network at once. Neither can be given to a device, so 8 host bits make 256 addresses, minus 2: 254 for devices.',
           deep: [
             {
-              text: 'Up to a /30, the number of usable addresses is 2 to the power of the host bits, minus 2. A broadcast reaches every device on the network, which is how DHCP finds a server and ARP finds a neighbour’s hardware address. Routers don’t pass broadcasts on, so a broadcast never leaves its network.',
+              text: 'Up to a /30, the number of usable addresses is 2 to the power of the host bits, minus 2. A broadcast reaches every device on the network, which is how DHCP finds a server and ARP finds the hardware address of a device on the same network. Routers don’t pass broadcasts on, so a broadcast never leaves its network.',
               cite: [
                 CISCO_EXAMPLE,
                 rfc('rfc-3021', '2.1', true),
@@ -397,7 +397,7 @@ const subnetting = defineLesson({
               id: 'network-24',
               row: 'Network address',
               shown: 'network',
-              plain: 'Host bits all 0: the network’s own name',
+              plain: 'Host bits all 0: it names the network itself',
               board: { ...LAPTOP_BOARD, prefix: FLOOR, mask: true, third: { who: 'Network', addr: network(LAPTOP, FLOOR), mode: 'net' } },
               cues: [{ cue: 'pulse', arg: 'onenet' }],
               traces: ['term-netaddr', 'term-prefix', 'fact-cidr'],
@@ -406,7 +406,7 @@ const subnetting = defineLesson({
               id: 'broadcast-24',
               row: 'Broadcast address',
               shown: 'broadcast',
-              plain: 'Host bits all 1: the whole floor hears it',
+              plain: 'Host bits all 1: it reaches every device',
               board: {
                 ...LAPTOP_BOARD,
                 prefix: FLOOR,
@@ -440,9 +440,9 @@ const subnetting = defineLesson({
         {
           id: 'borrowing-bits',
           title: 'Borrowing Bits',
-          sub: 'Move the line right for smaller networks',
+          sub: 'More network bits make more, smaller networks',
           narrative:
-            'The office wants each team on a network of its own. So the line moves right by 2 bits, and the mask grows from /24 to /26. Those 2 bits used to name devices. Now they name a smaller network. That is called **borrowing bits**. 2 bits can be 00, 01, 10 or 11, so the one network becomes 4 **subnets** of 64 addresses each, starting at .0, .64, .128 and .192. The Design PC, 192.168.1.70, has 01 in those bits, so it’s in the second subnet, 192.168.1.64. Now when it broadcasts, only Design hears.',
+            'The office wants each group on a network of its own. So the line moves right by 2 bits, and the mask grows from /24 to /26. Those 2 bits used to name devices. Now they name a smaller network. That is called **borrowing bits**. 2 bits can be 00, 01, 10 or 11, so the one network becomes 4 **subnets** of 64 addresses each, starting at .0, .64, .128 and .192. The Design PC, 192.168.1.70, has 01 in those bits, so it’s in the second subnet, 192.168.1.64. Now its broadcasts reach only the Design subnet.',
           deep: [
             {
               text: 'Each borrowed bit doubles the number of subnets and halves their size. At /26 the 6 host bits give 64 addresses, 62 of them usable. The mask’s last number, 192, is 256 minus 64, the block size, and every subnet starts at a multiple of it. The router now needs an address in each subnet: here .1, .65, .129 and .193.',
@@ -515,7 +515,7 @@ const subnetting = defineLesson({
               id: 'broadcast-26',
               row: 'Broadcast address',
               shown: 'broadcast',
-              plain: 'Host bits all 1: only Design hears it',
+              plain: 'Host bits all 1: it reaches only Design',
               board: {
                 ...DESIGN_PC_BOARD,
                 prefix: CUT,
@@ -548,9 +548,9 @@ const subnetting = defineLesson({
         {
           id: 'local-remote',
           title: 'Local vs. Remote Delivery',
-          sub: 'Same subnet: direct. Different: the router',
+          sub: 'Same subnet: sent directly. Another: through the router',
           narrative:
-            'Before it sends anything, the laptop checks: is the other device on my subnet? It lays its mask over both addresses and compares the network parts. The printer, 192.168.1.20, matches, so the laptop sends straight to it. That’s **local delivery**. The Design PC, 192.168.1.70, doesn’t match: the borrowed bits differ, 00 against 01. So the laptop hands the message to the router, its way out, called the **default gateway**.',
+            'Before it sends anything, the laptop checks whether the other device is on its own subnet. It uses its mask to keep the network part of each address, and compares them. The printer, 192.168.1.20, matches, so the laptop sends straight to it. Sending straight to a device on the same subnet is called **local delivery**. The Design PC, 192.168.1.70, doesn’t match: the borrowed bits differ, 00 against 01. So the laptop sends the message to its **default gateway**, the router it uses for addresses on other subnets.',
           deep: [
             {
               text: 'The comparison is a bitwise AND: each address with the laptop’s own mask. If the results match, the laptop finds the printer’s hardware address with ARP and sends to it directly. If not, it sends to its default gateway, 192.168.1.1, and the router passes it on. At /24 the same two addresses would be on one network and talk directly.',
@@ -614,7 +614,7 @@ const subnetting = defineLesson({
           title: 'Point-to-Point Subnet',
           sub: 'A /30 holds exactly two devices',
           narrative:
-            'Some networks are tiny on purpose. The office router has one cable to its internet provider’s router, and that cable needs exactly two addresses, one for each end. A /30 leaves 2 host bits: 4 addresses. Take away the network and broadcast addresses and 2 are left, just right. Here the link is 203.0.113.4/30. The provider’s router is 203.0.113.5 and the office router is 203.0.113.6. A tiny subnet like this, joining two routers, is a **point-to-point** link, and it wastes very few addresses.',
+            'Some networks are tiny on purpose. The office router has one cable to its internet provider’s router, and that cable needs exactly two addresses, one for each end. A /30 leaves 2 host bits: 4 addresses. Take away the network and broadcast addresses and 2 are left, exactly what the link needs. Here the link is 203.0.113.4/30. The provider’s router is 203.0.113.5 and the office router is 203.0.113.6. A link that joins just two routers like this is a **point-to-point** link, and a subnet this small wastes very few addresses.',
           deep: [
             {
               text: 'The link’s network address is 203.0.113.4 and its broadcast address is 203.0.113.7. Routers may instead use a /31 for links like this: RFC 3021 lets both of its 2 addresses be used, with no network or broadcast address. 203.0.113.0/24 is set aside for documentation, so these addresses are examples.',
@@ -685,12 +685,12 @@ const subnetting = defineLesson({
         lead: [
           {
             id: 'lead-1',
-            text: 'One office, one block of 256 addresses, cut into four smaller networks, one for each team. Here is what each part was, and what it’s called.',
+            text: 'One office, one block of 256 addresses, cut into four smaller networks, one for each group of devices. Here is what each part was, and what it’s called.',
             cite: [rfc('rfc-4632', '3.1', true), ms('Subnetting', 'subnetting')],
           },
           {
             id: 'lead-2',
-            text: 'Before it sends, a device lays its mask over its own address and the other one, a bitwise AND, and compares the network parts. If they match, the device finds the other’s hardware address with ARP and sends to it directly: that is local delivery. If not, it sends to its default gateway.',
+            text: 'Before it sends, a device works out whether the other device is on its own network. It uses its mask to keep the network part of its own address and of the other one, an operation called a bitwise AND, and compares the two. If they match, the device finds the other’s hardware address with ARP and sends to it directly: that is local delivery. If not, it sends to its default gateway.',
             cite: [host('3.3.1.1', 47), rfc950('2.2', 7), ARP_GENERATION, ms('Default gateways', 'default-gateways')],
           },
         ],
@@ -699,7 +699,7 @@ const subnetting = defineLesson({
             id: 'term-network',
             idea: 'The part of an address that says which network, the same for every device on it',
             name: 'Network portion',
-            cite: [ms('IP addresses, networks and hosts', 'ip-addresses-networks-and-hosts'), CISCO_BACKGROUND],
+            cite: [ms('IP addresses, networks and hosts', 'ip-addresses-networks-and-hosts'), CISCO_BACKGROUND, host('3.3.1.1', 47)],
           },
           {
             id: 'term-host',
@@ -709,25 +709,25 @@ const subnetting = defineLesson({
           },
           {
             id: 'term-mask',
-            idea: 'The card laid over the address: a 1 for each network bit and a 0 for each host bit',
+            idea: 'The number that marks the network part: a 1 for each network bit and a 0 for each host bit',
             name: 'Subnet mask',
             cite: [CISCO_MASKS, rfc950('2.2', 7)],
           },
           {
             id: 'term-prefix',
-            idea: 'Counting the mask’s ones and writing them after a slash',
+            idea: 'The number of ones in the mask, written after a slash',
             name: 'Prefix length',
             cite: [rfc('rfc-1812', '2.2.5.1'), rfc('rfc-4632', '3.1', true)],
           },
           {
             id: 'term-netaddr',
-            idea: 'The network’s own name: every host bit 0',
+            idea: 'The address of the network itself: every host bit 0',
             name: 'Network address',
-            cite: [ms('Glossary', 'glossary'), CISCO_EXAMPLE],
+            cite: [ms('Glossary', 'glossary'), CISCO_EXAMPLE, ms('Subnetting', 'subnetting')],
           },
           {
             id: 'term-broadcast',
-            idea: 'The address every device on the network hears: every host bit 1',
+            idea: 'The address that reaches every device on the network: every host bit 1',
             name: 'Broadcast address',
             cite: [ms('Glossary', 'glossary'), rfc('rfc-1812', '5.3.5'), ms('Subnetting', 'subnetting')],
           },
@@ -751,8 +751,8 @@ const subnetting = defineLesson({
           },
           {
             id: 'term-p2p',
-            idea: 'A tiny subnet with exactly two usable addresses, one for each end of a link, such as between two routers',
-            name: 'Point-to-point /30',
+            idea: 'A link that joins exactly two devices, such as two routers; a /30 gives it two usable addresses, one for each end',
+            name: 'Point-to-point link',
             cite: [rfc('rfc-3021', '1'), CISCO_31BIT],
           },
         ],
@@ -765,7 +765,7 @@ const subnetting = defineLesson({
         why: [
           {
             id: 'why-1',
-            text: 'Subnets keep groups apart. A guest’s phone can’t reach the servers unless the router lets it, and one team’s broadcasts don’t disturb the others.',
+            text: 'Subnets keep groups apart. On one network, devices send to each other directly. Traffic between subnets has to go through a router, which can block it, so a guest’s phone can’t reach the servers unless the router lets it. And one group’s broadcasts don’t disturb the others.',
             cite: [
               CISCO_SUBNETTING,
               host('3.3.1.1', 47),
@@ -783,8 +783,8 @@ const subnetting = defineLesson({
         deep: [
           {
             id: 'deep-block',
-            text: 'From /24 on, each prefix has a block size: 256 minus the mask’s last number below 255. Subnets start at multiples of it. To find which subnet an address is in, round its last number down to a multiple of the block size: at /26, .70 rounds down to .64. The broadcast address is the next subnet’s start, minus 1.',
-            cite: [rfc('rfc-4632', '3.1', true), ms('Subnetting', 'subnetting')],
+            text: 'From /24 to /30, each prefix has a block size: 256 minus the mask’s last number below 255. Subnets start at multiples of it. To find which subnet an address is in, round its last number down to a multiple of the block size: at /26, .70 rounds down to .64. The broadcast address is the next subnet’s start, minus 1.',
+            cite: [rfc('rfc-4632', '3.1', true), ms('Subnetting', 'subnetting'), rfc('rfc-1812', '5.3.5'), CISCO_EXAMPLE],
           },
         ],
         facts: [
@@ -792,7 +792,7 @@ const subnetting = defineLesson({
             id: `fact-${p}`,
             label: `/${p}`,
             value: `${mask(p)}: ${total(p)} addresses, ${usable(p)} usable`,
-            cite: [rfc('rfc-4632', '3.1', true), CISCO_TABLE],
+            cite: [rfc('rfc-4632', '3.1', true), CISCO_TABLE, rfc('rfc-1812', '4.2.2.11')],
           })),
           {
             id: 'fact-defined',
@@ -1015,13 +1015,13 @@ export const STATED: Stated[] = [
   },
   {
     at: plainOf('network-broadcast', 'network-24'),
-    text: 'Host bits all 0: the network’s own name',
-    value: () => `Host bits all ${NETWORK_BIT}: the network’s own name`,
+    text: 'Host bits all 0: it names the network itself',
+    value: () => `Host bits all ${NETWORK_BIT}: it names the network itself`,
   },
   {
     at: plainOf('network-broadcast', 'broadcast-24'),
-    text: 'Host bits all 1: the whole floor hears it',
-    value: () => `Host bits all ${BROADCAST_BIT}: the whole floor hears it`,
+    text: 'Host bits all 1: it reaches every device',
+    value: () => `Host bits all ${BROADCAST_BIT}: it reaches every device`,
   },
   {
     at: plainOf('network-broadcast', 'usable-24'),
@@ -1086,8 +1086,8 @@ export const STATED: Stated[] = [
   },
   {
     at: plainOf('borrowing-bits', 'broadcast-26'),
-    text: 'Host bits all 1: only Design hears it',
-    value: () => `Host bits all ${bitsOf(design.broadcast).at(-1)}: only Design hears it`,
+    text: 'Host bits all 1: it reaches only Design',
+    value: () => `Host bits all ${bitsOf(design.broadcast).at(-1)}: it reaches only Design`,
   },
 
   // Step 5, Local vs. Remote Delivery.
@@ -1118,10 +1118,10 @@ export const STATED: Stated[] = [
   },
   {
     at: step('point-to-point', 'narrative'),
-    text: 'A /30 leaves 2 host bits: 4 addresses. Take away the network and broadcast addresses and 2 are left, just right.',
+    text: 'A /30 leaves 2 host bits: 4 addresses. Take away the network and broadcast addresses and 2 are left, exactly what the link needs.',
     value: () =>
       `A /${LINK} leaves ${hostBits(LINK)} host bits: ${link.totalAddresses} addresses. ` +
-      `Take away the network and broadcast addresses and ${link.usableHosts} are left, just right.`,
+      `Take away the network and broadcast addresses and ${link.usableHosts} are left, exactly what the link needs.`,
   },
   {
     at: step('point-to-point', 'narrative'),
@@ -1166,9 +1166,9 @@ export const STATED: Stated[] = [
     text: 'a 1 for each network bit and a 0 for each host bit',
     value: () => `a ${MASK_NETWORK_BIT} for each network bit and a ${MASK_HOST_BIT} for each host bit`,
   },
-  { at: 'learn.terms.4.idea', text: 'own name: every host bit 0', value: () => `own name: every host bit ${NETWORK_BIT}` },
-  { at: 'learn.terms.5.idea', text: 'hears: every host bit 1', value: () => `hears: every host bit ${BROADCAST_BIT}` },
-  { at: 'learn.terms.9.name', text: 'Point-to-point /30', value: () => `Point-to-point /${LINK}` },
+  { at: 'learn.terms.4.idea', text: 'network itself: every host bit 0', value: () => `network itself: every host bit ${NETWORK_BIT}` },
+  { at: 'learn.terms.5.idea', text: 'on the network: every host bit 1', value: () => `on the network: every host bit ${BROADCAST_BIT}` },
+  { at: 'learn.terms.9.idea', text: 'a /30 gives it two usable addresses', value: () => `a /${LINK} gives it ${NUMBER_WORDS[link.usableHosts]} usable addresses` },
   { at: 'learn.pattern.note', text: 'any prefix up to /30', value: () => `any prefix up to /${LINK}` },
   {
     at: 'learn.pattern.note',
@@ -1178,8 +1178,8 @@ export const STATED: Stated[] = [
   { at: 'learn.why', text: 'needs 2 addresses, not 254.', value: () => `needs ${link.usableHosts} addresses, not ${floor.usableHosts}.` },
   {
     at: 'learn.deep',
-    text: 'From /24 on, each prefix has a block size: 256 minus the mask’s last number below 255',
-    value: () => `From /${FLOOR} on, each prefix has a block size: ${OCTET_MAX + 1} minus the mask’s last number below ${OCTET_MAX}`,
+    text: 'From /24 to /30, each prefix has a block size: 256 minus the mask’s last number below 255',
+    value: () => `From /${FLOOR} to /${LINK}, each prefix has a block size: ${OCTET_MAX + 1} minus the mask’s last number below ${OCTET_MAX}`,
   },
   {
     at: 'learn.deep',

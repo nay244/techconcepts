@@ -6,8 +6,8 @@ import { cite, SOURCES } from '../sources';
 /**
  * Ports, Networking Concepts lesson 10. One server, example.net, listens on TCP ports 22, 80 and 443. The laptop opens
  * a connection to each from a temporary port of its own and each is answered by the program listening there; a fourth
- * connection, to port 3389, finds nobody listening and is answered with a reset; then the server's owner turns on
- * Remote Desktop, the port opens and the same knock is answered.
+ * connection, to port 3389, finds nothing listening and is answered with a reset; then the server's owner turns on
+ * Remote Desktop, the port opens and a new connection request to it is accepted.
  *
  * The scene is the approved design's (prototypes/d11-batch-1.md section 3.2, with the spec review's errata E4 and E5:
  * Ports' messages carry no `over`, and no step sets `status`, so the status line moves by the `status` cues alone).
@@ -65,6 +65,7 @@ const CF_RDP_PORT = vendor('cloudflare-rdp-browser', '4. Create an Access applic
 const MS_DYNAMIC = vendor('microsoft-dynamic-ports', 'The default dynamic port range for TCP/IP has changed since Windows Vista and in Windows Server 2008', 'Microsoft has increased the dynamic client port range for outgoing connections');
 const MS_DYNAMIC_OLD = vendor('microsoft-dynamic-ports', 'The default dynamic port range for TCP/IP has changed since Windows Vista and in Windows Server 2008', 'This is a change from the configuration of earlier versions of Windows');
 const MS_REFUSED = vendor('microsoft-winsock-errors', 'WSAECONNREFUSED', 'No connection could be made because the target computer actively refused it');
+const BSD_REFUSED = cite('openbsd-man-connect', 'ERRORS', { url: 'https://man.openbsd.org/connect#ECONNREFUSED' });
 const PALO_RANGE = vendor('paloalto-port-scan', 'What is a Port Scan?', 'They are numbered from 0 to 65535');
 const PALO_WELL_KNOWN = vendor('paloalto-port-scan', 'What is a Port Scan?', 'Ports 0 to 1023 are identified as the');
 const PALO_OPEN = vendor('paloalto-port-scan', 'What is a Port Scan?', 'Running a port scan on a network or server reveals which ports are open and listening');
@@ -114,7 +115,7 @@ const syn = (id: string, laptopPort: number, port: number, plain: string, extra:
   kind: 'request',
   log: { time: '—', source: `${LAPTOP}:${laptopPort}`, destination: `${WEB}:${port}`, protocol: 'TCP', info: `SYN to port ${port}`, size: '—' },
   plain,
-  backing: traced('fact-handshake', 'fact-defined', 'term-temporary', 'fact-two-ports', 'fact-common', 'deep-nat', ...extra),
+  backing: traced('fact-handshake', 'fact-defined', 'term-temporary', 'term-connection', 'fact-two-ports', 'fact-common', 'deep-nat', ...extra),
 });
 
 /** The server's answer from the listening program: SYN-ACK, from its port back to the port the SYN came from. */
@@ -128,7 +129,7 @@ const synAck = (id: string, laptopPort: number, port: number, plain: string, sta
   log: { time: '—', source: `${WEB}:${port}`, destination: `${LAPTOP}:${laptopPort}`, protocol: 'TCP', info: `SYN-ACK from port ${port}`, size: '—' },
   plain,
   cues: [{ cue: 'status', arg: status }, { cue: 'status-done' }],
-  backing: traced('fact-handshake', 'fact-defined', 'term-temporary', 'fact-two-ports', 'fact-common', 'deep-nat'),
+  backing: traced('fact-handshake', 'fact-defined', 'term-temporary', 'term-connection', 'fact-two-ports', 'fact-common', 'deep-nat'),
 });
 
 const listens = (id: string, key: string, summary: string): TableEvent => ({
@@ -142,25 +143,25 @@ const listens = (id: string, key: string, summary: string): TableEvent => ({
 });
 
 const step1: SceneEvent[] = [
-  syn('s1-syn', 50422, 80, 'Your laptop sends a SYN from temporary port 50422 to port 80 on example.net.'),
+  syn('s1-syn', 50422, 80, 'Asks to open a connection to port 80.'),
   listens('s1-match', 'TCP 80', 'The web server is listening on port 80.'),
-  synAck('s1-synack', 50422, 80, 'The web server answers with a SYN-ACK, from port 80 back to port 50422.', 'Connected to port 80'),
+  synAck('s1-synack', 50422, 80, 'Accepts the connection.', 'Connected to port 80'),
 ];
 
 const step2: SceneEvent[] = [
-  syn('s2-syn', 50423, 443, 'Your laptop sends a SYN from a new temporary port, 50423, to port 443.', ['fact-temporary']),
+  syn('s2-syn', 50423, 443, 'Asks to connect to port 443, from a new port.', ['fact-temporary']),
   listens('s2-match', 'TCP 443', 'The web server is listening on port 443 too.'),
-  synAck('s2-synack', 50423, 443, 'The web server answers with a SYN-ACK, from port 443 back to port 50423.', 'Connected to port 443'),
+  synAck('s2-synack', 50423, 443, 'Accepts the connection.', 'Connected to port 443'),
 ];
 
 const step3: SceneEvent[] = [
-  syn('s3-syn', 50431, 22, 'Your SSH app’s own temporary port, 50431, sends a SYN to port 22.'),
+  syn('s3-syn', 50431, 22, 'The SSH app asks to connect to port 22.'),
   listens('s3-match', 'TCP 22', 'The SSH server is listening on port 22.'),
-  synAck('s3-synack', 50431, 22, 'The SSH server answers with a SYN-ACK, from port 22 back to port 50431.', 'SSH app: connected to port 22'),
+  synAck('s3-synack', 50431, 22, 'Accepts the connection.', 'SSH app: connected to port 22'),
 ];
 
 const step4: SceneEvent[] = [
-  syn('s4-syn', 50440, 3389, 'Your Remote Desktop app sends a SYN from temporary port 50440 to port 3389. It arrives.'),
+  syn('s4-syn', 50440, 3389, 'The Remote Desktop app asks to connect to 3389.'),
   {
     type: 'table',
     id: 's4-nomatch',
@@ -178,9 +179,9 @@ const step4: SceneEvent[] = [
     tag: 'RST',
     kind: 'control',
     log: { time: '—', source: `${WEB}:3389`, destination: `${LAPTOP}:50440`, protocol: 'TCP', info: 'RST: nothing listening on 3389', size: '—' },
-    plain: 'Nothing is listening on port 3389, so the server answers with a reset (RST) instead of a SYN-ACK.',
+    plain: 'Refuses the connection with a reset (RST).',
     cues: [{ cue: 'status', arg: 'Refused: nothing listening on 3389' }],
-    backing: traced('term-reset', 'term-closed', 'fact-closed', 'fact-two-ports', 'fact-common', 'fact-defined', 'term-temporary', 'deep-nat'),
+    backing: traced('term-reset', 'term-closed', 'term-connection', 'fact-closed', 'fact-two-ports', 'fact-common', 'fact-defined', 'term-temporary', 'deep-nat'),
   },
 ];
 
@@ -194,9 +195,9 @@ const step5: SceneEvent[] = [
     summary: 'Remote Desktop is now listening on 3389.',
     backing: traced('term-open', 'term-listen', 'fact-common'),
   },
-  syn('s5-syn', 50441, 3389, 'Your Remote Desktop app tries again, from a new temporary port, 50441, to port 3389.', ['fact-temporary']),
+  syn('s5-syn', 50441, 3389, 'Tries again, from a new temporary port.', ['fact-temporary']),
   listens('s5-match', 'TCP 3389', 'Remote Desktop is listening on port 3389.'),
-  synAck('s5-synack', 50441, 3389, 'Remote Desktop answers with a SYN-ACK, from port 3389 back to port 50441.', 'Connected to port 3389'),
+  synAck('s5-synack', 50441, 3389, 'Accepts the connection.', 'Connected to port 3389'),
 ];
 
 // ------------------------------------------------------------------- lesson
@@ -208,7 +209,7 @@ export default defineLesson({
   level: 'beginner',
   certTags: [],
   summary:
-    'One address can run many services. Each one listens on its own port, and the port number in a message says which one it is for. Watch your laptop try four ports on one server: three answer, and one has nobody listening until the server opens it.',
+    'One address can run many services. Each one listens on its own port, and the port number in a message says which one it is for. Watch your laptop try four ports on one server: three answer, and one refuses until a program starts listening on it.',
   figure: 'net-map',
   backing: { traces: ['why-1', 'term-port', 'term-listen', 'term-closed', 'term-open'] },
   units: [
@@ -256,10 +257,10 @@ export default defineLesson({
       steps: [
         {
           id: 'port-80',
-          title: 'Port 80: the web’s door',
+          title: 'Port 80: the web server',
           sub: 'The web server answers',
           narrative:
-            'Your browser wants a page from example.net. Your laptop picks a **temporary port**, 50422, for its own side of the connection, and sends a SYN, the first message of a TCP connection, to 203.0.113.80, port 80. At the server, the destination port says which program the message is for. The web server is **listening** on port 80, so the SYN reaches it, and it answers SYN-ACK, from port 80 back to port 50422. Your laptop hands that answer to the browser.',
+            'Your browser wants a page from example.net, so your laptop starts a **connection**, an agreed two-way path for data between two computers. For its own side, it picks a **port**, the number that says which program a message is for. This one, 50422, is a **temporary port**. The laptop sends a SYN, the first message of a TCP connection, to 203.0.113.80, port 80. At the server, the destination port says which program gets the message. The web server is **listening** on port 80, waiting there for connections, so it accepts with a SYN-ACK, from port 80 back to port 50422. Your laptop hands that answer to the browser.',
           deep: [
             {
               text: 'A port is not a plug on the back of a computer. It is only a number in the message.',
@@ -272,14 +273,14 @@ export default defineLesson({
             { label: 'The answer goes to', value: 'port 50422, the port the SYN came from', backing: { traces: ['fact-two-ports'] } },
           ],
           events: step1,
-          backing: { traces: ['term-port', 'term-listen', 'term-temporary', 'fact-two-ports', 'fact-common', 'fact-handshake', 'deep-nat'] },
+          backing: { traces: ['term-connection', 'term-port', 'term-listen', 'term-temporary', 'fact-two-ports', 'fact-common', 'fact-handshake', 'deep-nat'] },
         },
         {
           id: 'port-443',
-          title: 'Port 443: same server, another door',
-          sub: 'A second connection',
+          title: 'Port 443: a second port',
+          sub: 'A second connection, told apart by its ports',
           narrative:
-            'You open the secure version of the site. Your browser starts a second **connection**, from a new temporary port, 50423, to port 443. A connection is known by both addresses and both ports, so the server can tell your two connections apart: their ports differ. The web server is listening on 443 too, so it answers with a SYN-ACK.',
+            'You open the secure version of the site. Your browser starts a second connection, from a new temporary port, 50423, to port 443. A connection is known by both addresses and both ports, so the server can tell your two connections apart: their ports differ. The web server is listening on 443 too, so it answers with a SYN-ACK.',
           deep: [
             {
               text: 'One server port can carry many connections at once. Each is told apart by the other end’s address and port.',
@@ -299,7 +300,7 @@ export default defineLesson({
           title: 'Port 22: a different program',
           sub: 'The SSH server answers',
           narrative:
-            'Now you open an SSH app. It gets its own temporary port, 50431, and sends a SYN to port 22. A different program is listening there, the SSH server, so the SYN goes to it and not to the web server. The SYN-ACK comes back to port 50431, so your laptop hands it to the SSH app, not to the browser.',
+            'Now you open an SSH app, for secure remote login to the server. It gets its own temporary port, 50431, and sends a SYN to port 22. A different program is listening there, the SSH server, so the SYN goes to it and not to the web server. The SYN-ACK comes back to port 50431, so your laptop hands it to the SSH app, not to the browser.',
           deep: [
             {
               text: 'SSH’s port, 22, is registered with IANA and officially assigned for SSH.',
@@ -316,13 +317,13 @@ export default defineLesson({
         },
         {
           id: 'port-3389',
-          title: 'Port 3389: nobody home',
-          sub: 'Nothing is listening',
+          title: 'Port 3389: a closed port',
+          sub: 'The server refuses the connection',
           narrative:
-            'Now you try Remote Desktop, whose port is 3389. Your laptop sends a SYN to port 3389, from temporary port 50440. The SYN arrives, but nothing is listening on 3389: the table has no row for it, so it is a **closed port**. The server answers with a **reset**, RST, instead of a SYN-ACK. Your Remote Desktop app reports that the connection was refused.',
+            'Now you try Remote Desktop, which connects you to a Windows computer from another one. Its port is 3389. Your laptop sends a SYN to port 3389, from temporary port 50440. The SYN arrives, but nothing is listening on 3389: the table has no row for it, so it is a **closed port**. The server answers with a **reset**, RST, instead of a SYN-ACK. Your Remote Desktop app reports that the connection was refused.',
           deep: [
             {
-              text: 'TCP’s standard says a reset is sent whenever a segment arrives that apparently is not intended for the current connection. A SYN that does not match an existing connection is rejected this way.',
+              text: 'TCP’s standard says a reset is sent whenever a segment arrives that apparently is not intended for the current connection. That is how a SYN to a port with nothing listening on it is rejected.',
               cite: [tcp('3.5.2')],
             },
           ],
@@ -363,11 +364,6 @@ export default defineLesson({
             text: 'An IP address gets a message to the right computer. A port number says which program on that computer the message is for.',
             cite: [tcp('2.2'), NIST_PORTS, rfc('rfc-791', '1.1', true)],
           },
-          {
-            id: 'lead-2',
-            text: 'Think of the address as a building and each port as a door number. The building is the same, and each door leads to a different office. Knock on a door with nobody behind it and you hear “nobody here”.',
-            analogy: true,
-          },
         ],
         terms: [
           {
@@ -392,13 +388,13 @@ export default defineLesson({
             id: 'term-temporary',
             idea: 'The port your device picks for its own side of a connection, so answers can come back to it',
             name: 'Temporary (ephemeral) port',
-            cite: [rfc('rfc-6056', '1'), rfc('rfc-6335', '8.1.2'), MS_DYNAMIC, NIST_PORTS],
+            cite: [rfc('rfc-6056', '1'), rfc('rfc-6335', '8.1.2'), MS_DYNAMIC, NIST_PORTS, tcp('4'), RFC768_FIELDS],
           },
           {
             id: 'term-connection',
-            idea: 'One conversation, known by both addresses and both ports',
+            idea: 'An agreed two-way path for data, known by both addresses and both ports',
             name: 'Connection',
-            cite: [tcp('4'), rfc('rfc-6335', '3'), NIST_PORTS],
+            cite: [tcp('2.2'), tcp('3.5'), tcp('4'), rfc('rfc-6335', '3'), NIST_PORTS],
           },
           {
             id: 'term-open',
@@ -421,9 +417,9 @@ export default defineLesson({
         ],
         pattern: {
           id: 'pattern',
-          names: ['Read the destination port', 'Find who is listening', 'Hand it over: SYN-ACK', 'Nobody? Send RST'],
+          names: ['Read the destination port', 'Find the program listening', 'Listening: send SYN-ACK', 'Not listening: send RST'],
           note: 'What a server’s TCP does with each new connection request, in outline.',
-          cite: [tcp('3.3.2'), tcp('3.10.7.1'), tcp('3.10.7.2'), NIST_PORTS],
+          cite: [tcp('2.2'), tcp('3.3.2'), tcp('3.10.7.1'), tcp('3.10.7.2'), NIST_PORTS],
         },
         why: [
           {
@@ -433,8 +429,8 @@ export default defineLesson({
           },
           {
             id: 'why-2',
-            text: 'Services usually sit on fixed, well-known ports, so a client knows where to knock. The client’s side usually needs no fixed number: its system picks a free temporary port, and the answer comes back to it.',
-            cite: [rfc('rfc-6056', '1'), rfc('rfc-6335', '8.1.2'), NIST_PORTS, MS_DYNAMIC],
+            text: 'Services usually sit on fixed, well-known ports, so a client knows which port to connect to. The client’s side usually needs no fixed number: its system picks a free temporary port, and the answer comes back to it.',
+            cite: [rfc('rfc-6056', '1'), rfc('rfc-6335', '8.1.2'), NIST_PORTS, MS_DYNAMIC, tcp('4'), RFC768_FIELDS],
           },
         ],
         deep: [
@@ -445,7 +441,7 @@ export default defineLesson({
           },
           {
             id: 'deep-udp',
-            text: 'UDP has ports too. A message to a UDP port that nobody listens on may get an ICMP “port unreachable” message back.',
+            text: 'UDP has ports too. A message to a UDP port that nothing is listening on may get an ICMP “port unreachable” message back.',
             cite: [RFC1122_UDP_PORT, ICMP_UNREACHABLE],
           },
           {
@@ -466,14 +462,14 @@ export default defineLesson({
           {
             id: 'fact-two-ports',
             label: 'Every TCP or UDP message',
-            value: 'carries two port numbers: a destination port, which says which service it is for, and a source port, which says where answers should go',
-            cite: [tcp('3.1'), RFC768_FIELDS, NIST_PORTS],
+            value: 'carries two port numbers: a destination port, which says which program or service it is for, and a source port, which says where answers should go',
+            cite: [tcp('3.1'), tcp('2.2'), RFC768_FIELDS, NIST_PORTS],
           },
           {
             id: 'fact-common',
             label: 'Common ports',
-            value: '22 SSH, 80 HTTP (the web), 443 HTTPS (the secure web), 3389 Remote Desktop',
-            cite: [ssh('4.1'), http('4.2.1'), http('4.2.2'), MS_RDP_PORT, CF_RDP_PORT, PALO_PORT_80, CF_HTTP_PORTS, CF_SSH_22],
+            value: '22 SSH (secure remote login), 80 HTTP (the web), 443 HTTPS (the secure web), 3389 Remote Desktop (connecting to a Windows computer)',
+            cite: [ssh('4.1'), rfc('rfc-4251', '1', true), http('4.2.1'), http('4.2.2'), MS_RDP_PORT, CF_RDP_PORT, PALO_PORT_80, CF_HTTP_PORTS, CF_SSH_22],
           },
           {
             id: 'fact-ranges',
@@ -497,7 +493,7 @@ export default defineLesson({
             id: 'fact-closed',
             label: 'Nothing listening (TCP)',
             value: 'the server answers with a reset (RST), and your app reports the connection refused',
-            cite: [tcp('3.5.2'), tcp('3.10.7.1'), MS_REFUSED, cite('openbsd-man-connect', 'ERRORS', { url: 'https://man.openbsd.org/connect#ECONNREFUSED' })],
+            cite: [tcp('3.5.2'), tcp('3.10.7.1'), MS_REFUSED, BSD_REFUSED],
           },
           {
             id: 'fact-see',
@@ -515,12 +511,12 @@ export default defineLesson({
             {
               text: 'A reset (RST): the connection is refused.',
               feedback: 'Right. With nothing listening, the server’s TCP answers with a reset, and your app reports the connection refused.',
-              cite: [tcp('3.5.2'), MS_REFUSED],
+              cite: [tcp('3.5.2'), MS_REFUSED, BSD_REFUSED],
             },
             {
               text: 'Nothing at all.',
               feedback: 'Not quite. A closed port answers with a reset. Silence is what you often get when a firewall blocks the port.',
-              cite: [tcp('3.5.2'), PALO_FILTERED],
+              cite: [tcp('3.5.2'), PALO_FILTERED, CISCO_BLOCK],
             },
             {
               text: 'The web server on port 80 answers instead.',
@@ -554,7 +550,7 @@ export default defineLesson({
         },
         {
           id: 'which-port',
-          prompt: 'A web server is waiting for HTTPS visitors. Which port is it listening on, by default?',
+          prompt: 'A web server is waiting for HTTPS connections. Which port is it listening on, by default?',
           options: [
             {
               text: '443',

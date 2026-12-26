@@ -1,17 +1,17 @@
 ```json fact-check
 {
   "slug": "ports",
-  "base": "db1a5e07b5f87988b96ae032bc0cd39969fa6429fe9b4b5dcc82abab4d59729a",
-  "hash": "2a42cd887863e80a1d1dd76838047087953ba6b51351f6232ac62f492d9074a7",
-  "checked": "2026-11-14",
-  "checker": "claude-opus-5-5",
+  "base": "b4f914b61b6de7476e7a739c77f1194e1f2e8c0ff5eb5e3f0029ef5c737a8198",
+  "hash": "fd11921b66babe9d6119de562020859151be1f416805c9e59d3632a069d2d3ce",
+  "checked": "2026-12-26",
+  "checker": "claude-opus-5-6",
   "verdicts": {
-    "units[0].overview.backing (the Overview description)": "✅",
-    "units[0].overview.facts[2] (Overview fact \"Nothing listening (TCP)\")": "✅"
+    "units[0].steps[1] (step \"port-443\")": "✅",
+    "units[0].steps[3] (step \"port-3389\")": "✅"
   },
   "sources": [],
   "quotes": {
-    "checked": "2026-11-14",
+    "checked": "2026-12-26",
     "count": 0,
     "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "files": {}
@@ -19,20 +19,31 @@
 }
 ```
 
-# Fact-check re-check: ports
+# Re-check: ports
 
-A targeted re-check of the two items the re-check sheet lists. Both are traced items; neither cites a source, so no source was fetched.
+Two traced items were judged, each against the Learn parts it traces to and in its place in the list of steps. Neither cites a source, so none was fetched.
 
-## Traced items
+## Traced
 
-### units[0].overview.backing (the Overview description) — ✅
+### units[0].steps[1] (step "port-443") — ✅
 
-- Note: The first sentence (a port number says which program a message is for) repeats lead-1 and term-port. The second sentence's "a server listens on its own ports" repeats term-listen (a program waiting for connections on its port), with "server" as the name fact-closed itself uses for the side that answers. Its last clause (a TCP connection attempt to a port where nothing listens gets a reset) repeats fact-closed, whose label names TCP and the nothing-listening case and whose value names the reset; "connection request" is the plain reading of term-listen's "waiting for connections". It adds no value, number, name, outcome or condition beyond those parts. It leaves out fact-closed's note that the app reports the connection refused, which is allowed.
+Title: Port 443: a second port. Sub: A second connection, told apart by its ports.
 
-### units[0].overview.facts[2] (Overview fact "Nothing listening (TCP)") — ✅
+- Note: The title and sub hold in this place. The step before used port 80, so 443 is the second server port the learner meets, and this is the browser's second connection.
+- Note: Telling the two connections apart by their ports follows from term-connection, which knows a connection by both addresses and both ports. Here both addresses stay the same and both ports differ, so the reason given is the right one.
+- Note: A new temporary port for the new connection is fact-temporary and term-temporary. The number 50423 is the story's example value, and it lies inside the range fact-temporary gives.
+- Note: Port 443 for the secure version of the site is fact-common. The web server waiting on 443 is term-listen, and its SYN-ACK reply is the second message in fact-handshake.
 
-- Note: Label and value are fact-closed's own words, with its second clause (the app reports the connection refused) left out. Nothing is added. In its place, third of five Overview facts between "Common ports" and "OSI layer", it reads true and in order.
+### units[0].steps[3] (step "port-3389") — ✅
+
+Title: Port 3389: a closed port. Sub: The server refuses the connection.
+
+- Note: The title and sub are term-closed: nothing listens on the port, and a connection to it is refused. They hold in this place, because Remote Desktop starts listening only in the next step.
+- Note: Remote Desktop on 3389, connecting to a Windows computer, is fact-common. The words "from another one" are read as "from another computer", which connecting remotely already implies. The sentence does not say that only a Windows computer can connect, so it rules nothing out.
+- Note: The reset sent in place of a SYN-ACK is term-reset, fact-closed and fact-handshake. The app reporting a refused connection is fact-closed.
+- Note: The table with no row for 3389 is the server's list of listening ports, the kind of list fact-see describes. The step gives the missing row as the sign that nothing is listening, which matches term-listen and term-closed.
+- Note: The number 50440 is the story's example of a temporary port, inside the range fact-temporary gives for them.
 
 ## Sources
 
-None: the judged items cite nothing.
+None: the judged items cite no source.
