@@ -12,7 +12,7 @@ import { collectErrors, kicker, lessonCard, open, pageOverflow, playButton } fro
  * Each test sets its own window or theme, so the window-bound ones run in d1440-dark only (`onlyInDesktopDark`).
  */
 const PATH = '/networking/proxies';
-const CARD_SUB = 'A go-between for your requests';
+const CARD_SUB = 'A server that makes requests for you';
 const ariaOf = (kind: Parameters<typeof spot>[0]): string => spot(kind).match(/aria-label="([^"]*)"/)![1]!;
 const PROXY_STEPS = [2, 3];
 const REVERSE_STEPS = [4, 5];

@@ -224,11 +224,11 @@ test('19: the page text is dark before step 3’s last ACK and on the laptop’s
   }
 });
 
-test('the laptop’s status and address bar follow the cues: "Saying hello" to "Talking, one packet lost", and the url reads Call from step 4', () => {
+test('the laptop’s status and address bar follow the cues: "Opening a connection" to "Talking, one packet lost", and the url reads Call from step 4', () => {
   const { root, driver } = mount();
   const state = (): string => part(root, 'nm-lapState').textContent ?? '';
   driver.show(viewAt(lesson, 1, 1));
-  expect(state()).toBe('Saying hello');
+  expect(state()).toBe('Opening a connection');
   expect(part(root, 'nm-url').textContent).toBe('example.net');
   driver.show(viewAt(lesson, 4, 1));
   expect(part(root, 'nm-url').textContent).toBe('Call');

@@ -288,8 +288,8 @@ const tcpUdp: Fixture = {
     {
       title: 'TCP: Three-Way Handshake',
       events: [
-        piece({ id: 's1-syn', over: 'TCP', from: 'laptop', to: 'web', tag: 'SYN', kind: 'request', info: 'SYN: hello', cues: status('Saying hello') }),
-        piece({ id: 's1-synack', over: 'TCP', from: 'web', to: 'laptop', tag: 'SYN-ACK', kind: 'response', info: 'SYN-ACK: hello back' }),
+        piece({ id: 's1-syn', over: 'TCP', from: 'laptop', to: 'web', tag: 'SYN', kind: 'request', info: 'SYN: open a connection', cues: status('Opening a connection') }),
+        piece({ id: 's1-synack', over: 'TCP', from: 'web', to: 'laptop', tag: 'SYN-ACK', kind: 'response', info: 'SYN-ACK: accepted' }),
         piece({ id: 's1-ack', over: 'TCP', from: 'laptop', to: 'web', tag: 'ACK', kind: 'request', info: 'ACK: connection open', cues: [{ cue: 'conn', arg: 'open laptop>web' }, ...status('Connected', 'status-known')] }),
       ],
     },
@@ -303,7 +303,7 @@ const tcpUdp: Fixture = {
         piece({ id: 's2-p3', over: 'TCP', from: 'web', to: 'laptop', tag: 'PIECE 3', kind: 'response', info: 'Piece 3: there’s a gap before it', cues: status('Piece 2 is missing') }),
         got('s2-g2', 'add', '2', { piece: '2', page: 'Missing', sam: DASH }),
         got('s2-g3', 'add', '3', { piece: '3', page: 'Arrived, waiting', sam: DASH }),
-        piece({ id: 's2-ack', over: 'TCP', from: 'laptop', to: 'web', tag: 'ACK', kind: 'request', info: 'ACK: got everything up to the end of piece 1' }),
+        piece({ id: 's2-ack', over: 'TCP', from: 'laptop', to: 'web', tag: 'ACK', kind: 'request', info: 'ACK: everything up to the end of piece 1' }),
       ],
     },
     {
@@ -312,7 +312,7 @@ const tcpUdp: Fixture = {
         piece({ id: 's3-p2', over: 'TCP', from: 'web', to: 'laptop', tag: 'PIECE 2', kind: 'response', info: 'Piece 2, sent again' }),
         got('s3-g2', 'update', '2', { page: 'Arrived, sent again' }),
         got('s3-g3', 'update', '3', { page: 'Arrived' }),
-        piece({ id: 's3-ack', over: 'TCP', from: 'laptop', to: 'web', tag: 'ACK', kind: 'request', info: 'ACK: got everything up to the end of piece 3', cues: [...status('Page complete', 'status-done'), { cue: 'page', arg: 'text' }] }),
+        piece({ id: 's3-ack', over: 'TCP', from: 'laptop', to: 'web', tag: 'ACK', kind: 'request', info: 'ACK: everything up to the end of piece 3', cues: [...status('Page complete', 'status-done'), { cue: 'page', arg: 'text' }] }),
       ],
     },
     {
