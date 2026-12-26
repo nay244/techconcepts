@@ -8,7 +8,7 @@ import { kicker, nextButton, nodeEnv, open, readyLessons, requireLessons, settle
  *
  * HTTP at 1280×800 has a floor of its own since D31: its map used to open the step at 603.7 and shrink to 495 as the table
  * got its rows; it now holds 506 from the step's start to its end. TCP, SMTP, POP3 and IMAP have theirs since D32, for the same
- * reason: what the reader has stands beside the map there, and the map keeps one size through the lesson.
+ * reason: what the reader has stands beside the map there, and the map keeps one size through the lesson, with each of its sentences whole.
  */
 const FLOOR: Record<string, { d1440: [number, number]; d1280: [number, number] }> = {
   '/how-the-internet-works/what-is-http': { d1440: [733.2, 404.6], d1280: [506, 279.2] },
@@ -20,8 +20,8 @@ const FLOOR: Record<string, { d1440: [number, number]; d1280: [number, number] }
   '/how-the-internet-works/what-is-dhcp': { d1440: [521.1, 287.6], d1280: [387, 213.6] },
   '/how-the-internet-works/what-is-icmp': { d1440: [466.9, 257.7], d1280: [381.8, 210.7] },
   '/how-the-internet-works/what-is-smtp': { d1440: [683.6, 377.2], d1280: [451.3, 249] },
-  '/how-the-internet-works/what-is-pop3': { d1440: [683.6, 377.2], d1280: [533.4, 294.3] },
-  '/how-the-internet-works/what-is-imap': { d1440: [683.6, 377.2], d1280: [454.9, 251] },
+  '/how-the-internet-works/what-is-pop3': { d1440: [683.6, 377.2], d1280: [507.2, 279.9] },
+  '/how-the-internet-works/what-is-imap': { d1440: [683.6, 377.2], d1280: [451.3, 249] },
   '/how-the-internet-works/what-is-ftp': { d1440: [466.9, 257.7], d1280: [381.8, 210.7] },
   '/how-the-internet-works/what-is-ssh': { d1440: [481.6, 265.7], d1280: [381.8, 210.7] },
   '/how-the-internet-works/what-is-tls': { d1440: [455.6, 251.4], d1280: [381.8, 210.7] },

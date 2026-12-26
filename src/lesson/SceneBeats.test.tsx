@@ -98,9 +98,9 @@ test('the HTML fits the window whole, and always names both files', () => {
     const fit = fitOf(w, h);
     const lines = htmlFor(fit);
     expect(lines.join('')).toMatch(/^<link rel=stylesheet href=\/style\.css><img src=\/logo\.png>/);
-    // Measured in Chromium: 12px type is 7.584px a character, set 0.6px closer in the narrowest phones, where it may take the room at its right.
-    const widest = Math.max(...lines.map((l) => l.length)) * (fit.room === 'narrow' ? 6.984 : 7.584);
-    expect(widest, `${w}×${h}`).toBeLessThanOrEqual(fit.has - (fit.room === 'narrow' ? 7 : 16));
+    // Measured in Chromium: 12px type is 7.584px a character, set 0.8px closer in the narrowest phones.
+    const widest = Math.max(...lines.map((l) => l.length)) * (fit.room === 'narrow' ? 6.784 : 7.584);
+    expect(widest, `${w}×${h}`).toBeLessThanOrEqual(fit.has - (fit.room === 'narrow' ? 12 : 16));
     expect(lines.length * (fit.close ? 14 : 17) + 19, `${w}×${h}`).toBeLessThanOrEqual(fit.side ? hasHeight(fit) : fit.band.height);
   }
 });

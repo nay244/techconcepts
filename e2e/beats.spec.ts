@@ -73,9 +73,13 @@ const PHONES = [[375, 812], [375, 667]] as const;
 const WHOLE = [[1440, 900], [768, 1024], [1280, 800], [1180, 820], [320, 568]] as const;
 // SMTP names the most places, IMAP has the longest name and sentence, a mailbox has its port on a third line, and 1173×719 has one of the smallest maps with a window.
 const SIZES = [
-  ['http', 5, SHORT],
+  // 360×800 is a tall phone of the narrowest kind: its map is large, and its names close to the edges.
+  ['http', 5, [...SHORT, [360, 800]]],
   ['tcp', 6, [...SHORT, ...WHOLE]],
-  ['smtp', 6, [...SHORT, ...PHONES, [1173, 719], ...WHOLE]],
+  // Its address makes the widest window of the narrowest phones', and HTTPS has the widest row beside the map.
+  ['tls', 6, [[320, 640], [360, 800]]],
+  ['https', 6, [[1280, 720], [320, 568]]],
+  ['smtp', 6, [...SHORT, ...PHONES, [320, 800], [1173, 719], ...WHOLE]],
   ['pop3', 5, [[1173, 719], ...WHOLE]],
   ['imap', 5, [[640, 360], [360, 640], ...PHONES, [1173, 719], ...WHOLE]],
 ] as const;

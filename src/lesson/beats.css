@@ -32,12 +32,11 @@
 .stage__figure:is([data-low][data-room='narrow'], [data-tight]):is([data-back~='in'], [data-back~='out'], [data-back~='laptop'])[data-back~='resolver'] [data-base='resolver'] .nm-call,
 .stage__figure:is([data-low][data-room='narrow'], [data-tight])[data-back~='in'] [data-layer='smtp:in'] .nm-call,
 .stage__figure:is([data-low][data-room='narrow'], [data-tight])[data-back~='laptop'] .nm-call:has(#nm-lapAddr) { display: none; }
-/* And its servers' names begin over them, for the room is to the right. */
-.stage__figure[data-low][data-room='narrow'] [data-layer='smtp:out'] .nm-name { text-anchor: start; transform: translate(0px, 70px); }
-.stage__figure[data-low][data-room='narrow'] [data-layer='smtp:in'] .nm-name { text-anchor: start; transform: translate(150px, 20px); }
+/* And there your mail server's name stands over the middle of its plate, for the map is narrower than the laptop's name and it. */
+.stage__figure[data-low][data-room='narrow'] [data-layer='smtp:out'] .nm-name { text-anchor: middle; transform: translate(73px, 70px); }
 
-/* In a phone's width the seven lessons' laptop has its name over it, whole, where the internet has given up its own. */
-.stage__figure[data-low][data-room='phone']:not([data-side]):has(.beats[data-three]) .nm-call:has(#nm-lapAddr) .nm-name { transform: translate(60px, 0); }
+/* Where the internet has given up its own name, the laptop has its name over it: further left it would leave a phone's pane. */
+.stage__figure[data-low][data-room]:not([data-side]) .nm-call:has(#nm-lapAddr) .nm-name { transform: translate(60px, 0); }
 
 /* On SMTP's small map it ends 6px before your mail server's name (`NAME` in SceneBeats.tsx), over the laptop. */
 .stage__figure[data-tight][data-low][data-room='phone']:not([data-side]):has(.beats[data-three]) .nm-call:has(#nm-lapAddr) .nm-name { text-anchor: end; transform: translate(calc(590px - 136px * var(--per-px)), 0); }
@@ -238,7 +237,7 @@
 .stage__figure[data-room='narrow'] .beats[data-three] .beats__facts dd { font-family: var(--sans); }
 .stage__figure[data-room='narrow'] .beats[data-three] {
   .beats__facts { padding-top: 1px; :is(dt, dd) { line-height: 14px; } }
-  [data-long='way'] .beats__way { flex: 1; white-space: normal; }
+  .beats__way { flex: 1; white-space: normal; }
 }
 /* There a piece's look says what its word would: the sentence beside it has the word. */
 .stage__figure:not([data-side]):is([data-room='phone'], [data-room='narrow']) .beats__chips i { display: none; }
@@ -257,7 +256,7 @@
   .beats__facts { display: block; padding-top: 3px; white-space: nowrap; }
   .beats__facts dt { float: left; clear: left; margin-inline-end: 5px; }
   .beats__bar { letter-spacing: -.3px; }
-  .beats__html { letter-spacing: -.6px; }
+  .beats__html { letter-spacing: -.8px; }
   .beats__words i:last-child { display: none; }
   .beats__who { flex-wrap: nowrap; gap: 5px; line-height: 14px; white-space: nowrap; }
   .beats__kind { gap: 0; }

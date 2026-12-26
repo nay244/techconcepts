@@ -181,7 +181,7 @@ function highUnder({ says }: Kind, room: Fit['room'], column: number, line: Fit[
     }
     const long = longOf(m);
     const closest = linesOf(`${plain} ${count}`, 12, column);
-    if (room === 'narrow') return 14 * (long === 'way' ? linesOf(way, 12, column - MARK) : 1) + 1 + 14 * closest;
+    if (room === 'narrow') return 14 * linesOf(way, 12, column - MARK) + 1 + 14 * closest;
     return long === undefined ? 31 + 15 * linesOf(plain, 13, column) : 15 * linesOf(way, 12, column - MARK) + 1 + 14 * closest;
   });
 }
@@ -365,7 +365,7 @@ export function tagAt(e: MessageEvent, [x, y]: readonly [number, number], [w, h]
     // Your mail server's name stands right of the resolver's line: beside it the words keep left of it, and come back as they pass under it.
     if (fit.deep && fit.names) {
       const beside = Math.min(1, Math.max(0, 1 - ((top - NAME.y) * fit.scale - 3) / 16));
-      const edge = fit.room === 'narrow' ? px(NAME.from) : px(NAME.to) - NAME.w;
+      const edge = fit.room === 'narrow' ? px((NAME.from + NAME.to) / 2) - NAME.w / 2 : px(NAME.to) - NAME.w;
       left = inPane(left - beside * Math.max(0, left + w + 6 - edge));
     }
   }
