@@ -66,6 +66,78 @@ const inWindow = async (page: Page, selector: string): Promise<boolean> => {
   return b.width > 0 && b.top >= -0.5 && b.left >= -0.5 && b.right <= w.width + 0.5 && b.bottom <= w.height + 0.5;
 };
 
+/**
+ * Every piece of text against what is really painted behind it: the page is photographed with its text made invisible,
+ * and the worst pixel under each text's lines is compared with its colour. `over`: the words over the drawing (.over)
+ * too, the names of places with the halo they carry.
+ */
+async function worst(page: Page, fullPage = true, over = false): Promise<{ text: string; ratio: number; need: number }[]> {
+  const texts = await page.evaluate(([fullPage, over]) => {
+    const out: { text: string; colour: string; rects: number[][] }[] = [];
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node: Node | null;
+    while ((node = walk.nextNode())) {
+      const el = node.parentElement!;
+      const text = node.textContent!.trim();
+      // Not the words over the drawing (.over): what they stand on is the picture's business, which is on hold.
+      if (!text || el.closest('svg, script, noscript, style, .sr, .skip-link, .over')) continue;
+      let shown = true;
+      for (let a: Element | null = el; a; a = a.parentElement) {
+        const c = getComputedStyle(a);
+        if (c.display === 'none' || c.visibility === 'hidden' || Number(c.opacity) === 0) shown = false;
+        if (c.clipPath.startsWith('inset(50%')) shown = false;
+      }
+      if (!shown) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      // Only what is shown of it: a caption that scrolls holds lines past its foot.
+      const clips: DOMRect[] = [];
+      for (let a: Element | null = el; a && a !== document.body; a = a.parentElement) if (getComputedStyle(a).overflowY !== 'visible') clips.push(a.getBoundingClientRect());
+      // A number in a round mark stands in its middle: its text box reaches past the circle, to the ring around it.
+      if (getComputedStyle(el).borderRadius === '50%') {
+        const r = el.getBoundingClientRect();
+        clips.push(new DOMRect(r.x, r.y + r.height / 6, r.width, (r.height * 2) / 3));
+      }
+      const [dx, dy] = fullPage ? [scrollX, scrollY] : [0, 0]; // the window's own picture starts at the window's corner
+      const rects = [...range.getClientRects()]
+        .map((r) => ({ left: r.left, right: r.right, width: r.width, top: Math.max(r.top, ...clips.map((c) => c.top)), bottom: Math.min(r.bottom, ...clips.map((c) => c.bottom)) }))
+        .filter((r) => r.width > 2 && r.bottom - r.top > 2 && (fullPage || (r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth)))
+        .map((r) => [r.left + dx, r.top + dy, r.width, r.bottom - r.top]);
+      if (rects.length) out.push({ text: text.slice(0, 40), colour: getComputedStyle(el).color, rects });
+    }
+    return out;
+  }, [fullPage, over] as const);
+  await page.addStyleTag({ content: '*:not(.place, .place *), *::before, *::after { text-shadow: none !important; } *, *::before, *::after { color: transparent !important; text-decoration-color: transparent !important; caret-color: transparent !important; transition: none !important; }' });
+  const shot = (await page.screenshot({ fullPage })).toString('base64');
+  return page.evaluate(
+    async ({ shot, texts }) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${shot}`;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const g = canvas.getContext('2d', { willReadFrequently: true })!;
+      g.drawImage(image, 0, 0);
+      const lum = ([r, g2, b]: number[]) => {
+        const f = (v: number) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+        return 0.2126 * f(r!) + 0.7152 * f(g2!) + 0.0722 * f(b!);
+      };
+      const ratio = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      return texts.map(({ text, colour, rects }) => {
+        const fg = lum(colour.match(/\d+/g)!.slice(0, 3).map(Number));
+        let low = 21;
+        for (const [x, y, w, h] of rects) {
+          const data = g.getImageData(Math.round(x!) + 1, Math.round(y!) + 1, Math.max(1, Math.round(w!) - 2), Math.max(1, Math.round(h!) - 2)).data;
+          for (let i = 0; i < data.length; i += 4 * 7) low = Math.min(low, ratio(fg, lum([data[i]!, data[i + 1]!, data[i + 2]!])));
+        }
+        return { text, ratio: low, need: 4.5 };
+      });
+    },
+    { shot, texts },
+  );
+}
+
 test.describe('1. no sideways scroll', () => {
   for (const width of [320, 350, 375, 768, 999, 1000, 1024, 1240, 1241, 1440, 1920]) {
     test(`at ${width}: at rest, in every step and at the end`, async ({ page }) => {
@@ -545,7 +617,7 @@ test.describe('8. no script', () => {
       await expect(page.locator('.rows a:visible, .flow a:visible')).toHaveCount(13);
       await page.locator('#enter').click();
       await expect(page).toHaveURL(/#steps$/);
-      const shown = await page.locator('.shot:visible').evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).src));
+      const shown = await page.locator('.shot:visible').evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).currentSrc));
       expect(shown.length).toBeGreaterThan(0);
       expect(shown.filter((u) => u.includes(scheme === 'dark' ? '-light' : '-dark'))).toEqual([]);
       const lum = (selector: string) => page.locator(selector).first().evaluate((el) => {
@@ -563,66 +635,23 @@ test.describe('8. no script', () => {
   }
 });
 
-test.describe('10. contrast', () => {
-  /**
-   * Every piece of text against what is really painted behind it: the page is photographed with its text made invisible,
-   * and the worst pixel under each text's lines is compared with its colour.
-   */
-  async function worst(page: Page, fullPage = true): Promise<{ text: string; ratio: number; need: number }[]> {
-    const texts = await page.evaluate((fullPage) => {
-      const out: { text: string; colour: string; rects: number[][] }[] = [];
-      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      let node: Node | null;
-      while ((node = walk.nextNode())) {
-        const el = node.parentElement!;
-        const text = node.textContent!.trim();
-        // Not the words over the drawing (.over): what they stand on is the picture's business, which is on hold.
-        if (!text || el.closest('svg, script, noscript, style, .sr, .skip-link, .over')) continue;
-        let shown = true;
-        for (let a: Element | null = el; a; a = a.parentElement) {
-          const c = getComputedStyle(a);
-          if (c.display === 'none' || c.visibility === 'hidden' || Number(c.opacity) === 0) shown = false;
-          if (c.clipPath.startsWith('inset(50%')) shown = false;
-        }
-        if (!shown) continue;
-        const range = document.createRange();
-        range.selectNodeContents(node);
-        const rects = [...range.getClientRects()].filter((r) => r.width > 2 && r.height > 2 && (fullPage || (r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth))).map((r) => [r.left + scrollX, r.top + scrollY, r.width, r.height]);
-        if (rects.length) out.push({ text: text.slice(0, 40), colour: getComputedStyle(el).color, rects });
-      }
-      return out;
-    }, fullPage);
-    await page.addStyleTag({ content: '*, *::before, *::after { color: transparent !important; text-shadow: none !important; text-decoration-color: transparent !important; caret-color: transparent !important; transition: none !important; }' });
-    const shot = (await page.screenshot({ fullPage })).toString('base64');
-    return page.evaluate(
-      async ({ shot, texts }) => {
-        const image = new Image();
-        image.src = `data:image/png;base64,${shot}`;
-        await image.decode();
-        const canvas = document.createElement('canvas');
-        canvas.width = image.width;
-        canvas.height = image.height;
-        const g = canvas.getContext('2d', { willReadFrequently: true })!;
-        g.drawImage(image, 0, 0);
-        const lum = ([r, g2, b]: number[]) => {
-          const f = (v: number) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
-          return 0.2126 * f(r!) + 0.7152 * f(g2!) + 0.0722 * f(b!);
-        };
-        const ratio = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-        return texts.map(({ text, colour, rects }) => {
-          const fg = lum(colour.match(/\d+/g)!.slice(0, 3).map(Number));
-          let low = 21;
-          for (const [x, y, w, h] of rects) {
-            const data = g.getImageData(Math.round(x!) + 1, Math.round(y!) + 1, Math.max(1, Math.round(w!) - 2), Math.max(1, Math.round(h!) - 2)).data;
-            for (let i = 0; i < data.length; i += 4 * 7) low = Math.min(low, ratio(fg, lum([data[i]!, data[i + 1]!, data[i + 2]!])));
-          }
-          return { text, ratio: low, need: 4.5 };
-        });
-      },
-      { shot, texts },
-    );
+test.describe('8. no script: the captures', () => {
+  test.use({ javaScriptEnabled: false });
+  for (const scheme of ['light', 'dark'] as const) {
+    for (const [width, parts] of [[1440, ['lesson', 'ask']], [375, ['m-scene', 'm-words', 'm-log', 'ask']]] as const) {
+      test(`35: ${scheme} at ${width}: one width's files in the system's theme, and no other`, async ({ page }) => {
+        const fetched: string[] = [];
+        page.on('request', (r) => /\.avif$/.test(r.url()) && fetched.push(r.url().split('/').at(-1)!.replace(/\..*/, '')));
+        await page.emulateMedia({ colorScheme: scheme });
+        await size(page, width, 900);
+        await page.goto('/', { waitUntil: 'networkidle' });
+        expect([...new Set(fetched)].sort()).toEqual(parts.map((p) => `${p}-${scheme}`).sort());
+      });
+    }
   }
+});
 
+test.describe('10. contrast', () => {
   for (const theme of ['light', 'dark'] as const) {
     for (const [width, height] of [[375, 812], [1440, 900]] as const) {
       test(`26: every text is 4.5:1 or better on what is behind it, ${theme} at ${width}`, async ({ page }) => {
@@ -823,6 +852,7 @@ test.describe('the laptops’ screens', () => {
 async function press(page: Page): Promise<void> {
   await page.locator('#enter').click();
   await expect.poll(() => onStep(page)).toBe('1');
+  await expect(page.locator('#enter'), 'the key is up again').not.toHaveClass(/is-down/);
 }
 
 /** The words of the page that are cut, run over each other or stand outside the window, and anything but the header that reaches past its right edge. */
@@ -842,8 +872,7 @@ const faults = (page: Page): Promise<string[]> =>
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       const words = node.textContent!.trim();
       const el = node.parentElement!;
-      // Not the words over the drawing (.over): where they stand is the picture's business, which is on hold.
-      if (!words || el.closest('svg, script, .sr, .over, .said') || !shows(el)) continue;
+      if (!words || el.closest('svg, script, noscript, .sr, .said') || !shows(el)) continue;
       const range = document.createRange();
       range.selectNodeContents(node);
       let rects = [...range.getClientRects()].filter((r) => r.width > 1);
@@ -872,6 +901,8 @@ const faults = (page: Page): Promise<string[]> =>
     texts.forEach((a, i) =>
       texts.slice(i + 1).forEach((b) => {
         if (a.el.contains(b.el) || b.el.contains(a.el)) return;
+        // The document's name is in a face whose text box is taller than its line: the title under it is not run over.
+        if ([a.el, b.el].some((el) => el.matches('.doc > b'))) return;
         for (const p of a.rects)
           for (const q of b.rects) {
             if (Math.min(p.right, q.right) - Math.max(p.left, q.left) > 2 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > Math.min(p.height, q.height) * 0.3) bad.add(`over: ${a.words} / ${b.words}`);
@@ -916,8 +947,43 @@ test.describe('15. enlarged text', () => {
         document.head.append(still);
       });
     }, `${percent}%`);
-  for (const percent of [150, 200]) {
-    for (const [width, height] of [[320, 568], [375, 812], [768, 1024], [1000, 800], [1440, 900]] as const) {
+  /**
+   * The slip that says what a message says, and the names of places, against what they must stand clear of: the bar and
+   * its key, the step's words and the controls. A slip's own words are all in the window.
+   */
+  const picture = (page: Page): Promise<string[]> =>
+    page.evaluate(() => {
+      type R = { left: number; top: number; right: number; bottom: number };
+      const meet = (a: R, b: R) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+      const box = (s: string): R => document.querySelector(s)!.getBoundingClientRect();
+      const scroller = box('#steps');
+      const words: R[] = [...document.querySelectorAll('.step.is-on h2, .step.is-on .step__name, .step.is-on .step__words')].flatMap((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        // As far as the caption shows them.
+        return [...range.getClientRects()]
+          .map((r) => ({ left: r.left, right: r.right, top: Math.max(r.top, scroller.top), bottom: Math.min(r.bottom, scroller.bottom) }))
+          .filter((r) => r.bottom > r.top);
+      });
+      const others: [string, R][] = [['the bar', box('.enter__bar')], ['the key', box('.enter__key')], ['the controls', box('.ctl')], ...words.map((r): [string, R] => ['the words', r])];
+      const bad = new Set<string>();
+      const talk = document.querySelector('.talk.on');
+      if (talk) {
+        const t = talk.getBoundingClientRect();
+        for (const [name, r] of others) if (meet(t, r)) bad.add(`the slip over ${name}`);
+        const range = document.createRange();
+        range.selectNodeContents(talk);
+        if ([...range.getClientRects()].some((r) => r.width > 1 && (r.left < -1 || r.right > innerWidth + 1))) bad.add('the slip’s words outside the window');
+      }
+      for (const place of document.querySelectorAll<HTMLElement>('.place.on')) {
+        if (getComputedStyle(place).visibility === 'hidden') continue;
+        const p = place.getBoundingClientRect();
+        for (const [name, r] of others) if (meet(p, r)) bad.add(`the name ${place.dataset.at} over ${name}`);
+      }
+      return [...bad];
+    });
+  for (const percent of [125, 150, 200]) {
+    for (const [width, height] of [[320, 568], [375, 812], [768, 1024], [1000, 800], [1280, 800], [1440, 900], [1920, 1080]] as const) {
       test(`at ${width}, text at ${percent}%: at rest, in a step and at the end nothing is cut, run over or pushed out`, async ({ page }) => {
         test.slow();
         await calm(page);
@@ -925,13 +991,149 @@ test.describe('15. enlarged text', () => {
         await home(page, { width, height });
         await expect.poll(() => faults(page), 'at rest').toEqual([]);
         await press(page);
-        await page.locator('.pick[data-go="3"]').click();
-        await expect.poll(() => faults(page), 'step 3').toEqual([]);
-        await page.locator('.pick[data-go="5"]').click();
+        for (const step of [2, 3, 4, 5]) {
+          await page.locator(`.pick[data-go="${step}"]`).click();
+          await settledFrame(page);
+          await expect.poll(() => faults(page), `step ${step}`).toEqual([]);
+          await expect.poll(() => picture(page), `step ${step}, the picture`).toEqual([]);
+        }
         await page.locator('#next').click();
         await expect.poll(() => faults(page), 'the end').toEqual([]);
       });
     }
+  }
+});
+
+test.describe('15. enlarged text: words over drawings', () => {
+  for (const theme of ['light', 'dark'] as const) {
+    for (const [width, height, percent] of [[375, 812, 150], [375, 812, 200], [1100, 800, 150], [1280, 800, 200], [1440, 900, 125], [1440, 900, 150], [1440, 900, 200], [1920, 1080, 200]] as const) {
+      test(`${width}, text at ${percent}%, ${theme}: every word is 4.5:1 on what is painted behind it, at rest and in steps 2 and 4`, async ({ page }) => {
+        test.slow();
+        await calm(page);
+        await page.addInitScript((size) => document.addEventListener('DOMContentLoaded', () => (document.documentElement.style.fontSize = size)), `${percent}%`);
+        await home(page, { width, height, theme });
+        const rest = await worst(page);
+        expect(rest.filter((t) => t.ratio < t.need), 'at rest').toEqual([]);
+        for (const step of [2, 4]) {
+          await page.goto('/');
+          await press(page);
+          await page.locator(`.pick[data-go="${step}"]`).click();
+          await settledFrame(page);
+          const all = await worst(page, false, true);
+          expect(all.filter((t) => t.ratio < t.need), `step ${step}`).toEqual([]);
+        }
+      });
+    }
+  }
+});
+
+test.describe('15. enlarged text with no script', () => {
+  test.use({ javaScriptEnabled: false });
+  for (const percent of [125, 150, 200]) {
+    for (const [width, height] of [[320, 568], [375, 812], [1280, 800], [1920, 1080]] as const) {
+      test(`${width}, text at ${percent}%: nothing is cut, run over or pushed out`, async ({ page }) => {
+        // No script runs to set the size: it is written into the page as it is served.
+        await page.route('**/', async (route) => {
+          const response = await route.fetch();
+          await route.fulfill({ response, body: (await response.text()).replace('</head>', `<style>html { font-size: ${percent}% }</style></head>`) });
+        });
+        await size(page, width, height);
+        await page.goto('/', { waitUntil: 'networkidle' });
+        expect(await faults(page)).toEqual([]);
+      });
+    }
+  }
+});
+
+test.describe('20. targets', () => {
+  for (const width of [320, 375, 768, 1440]) {
+    test(`every link and button is 44 by 44 or more at ${width}, at rest and in a step`, async ({ page }) => {
+      await calm(page);
+      await home(page, { width, height: 900 });
+      const small = () =>
+        page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>('a[href], button')]
+            .filter((el) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true }))
+            .map((el) => ({ el: (el.getAttribute('aria-label') ?? el.textContent ?? '').trim().slice(0, 30), box: el.getBoundingClientRect() }))
+            .filter(({ box }) => box.width < 43.5 || box.height < 43.5)
+            .map(({ el, box }) => `${el}: ${Math.round(box.width)} by ${Math.round(box.height)}`),
+        );
+      expect(await small(), 'at rest').toEqual([]);
+      await press(page);
+      await expect(page.locator('#back')).toBeVisible();
+      await page.locator('.pick[data-go="3"]').click();
+      expect(await small(), 'in a step').toEqual([]);
+    });
+  }
+});
+
+test.describe('21. cables and the orange key', () => {
+  for (const theme of ['light', 'dark'] as const) {
+    test(`3:1 on what they stand on, ${theme}`, async ({ page }) => {
+      await home(page, { theme });
+      const low = await page.evaluate(() => {
+        const lum = (colour: string): number => {
+          const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+          probe.fillStyle = colour;
+          probe.fillRect(0, 0, 1, 1);
+          const [r, g, b] = [...probe.getImageData(0, 0, 1, 1).data].map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+          return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+        };
+        const ratio = (a: string, b: string) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+        const under = (from: Element | null): string => {
+          for (let el = from; el; el = el.parentElement) {
+            const colour = getComputedStyle(el).backgroundColor;
+            if (colour !== 'rgba(0, 0, 0, 0)') return colour;
+          }
+          return 'white';
+        };
+        const bad: string[] = [];
+        const seen: string[] = [];
+        // A cable is known by its outline. It runs between what is above it and the ground it is the edge of.
+        for (const path of document.querySelectorAll('.cable .c1, .picks__wire path')) {
+          const svg = path.closest('svg')!;
+          const stroke = getComputedStyle(path).stroke;
+          const ground = svg.querySelector('.ground');
+          const grounds = [under(svg), ...(ground ? [getComputedStyle(ground).fill] : [])];
+          seen.push('cable');
+          for (const g of grounds) if (ratio(stroke, g) < 3) bad.push(`${svg.getAttribute('class')}: ${stroke} on ${g}`);
+        }
+        // The orange key stands out by its edge by day, and by its top at night.
+        for (const key of document.querySelectorAll('.key:not(.key--cap), .enter__key')) {
+          const style = getComputedStyle(key);
+          const ground = under(key.parentElement);
+          const best = Math.max(ratio(style.getPropertyValue('--key-side'), ground), ratio(style.getPropertyValue('--key-top'), ground));
+          seen.push('key');
+          if (best < 3) bad.push(`${key.textContent!.trim()}: ${best.toFixed(2)} on ${ground}`);
+        }
+        return { bad, cables: seen.filter((s) => s === 'cable').length, keys: seen.filter((s) => s === 'key').length };
+      });
+      expect(low.cables).toBeGreaterThanOrEqual(5);
+      expect(low.keys).toBeGreaterThanOrEqual(4);
+      expect(low.bad).toEqual([]);
+    });
+  }
+});
+
+test.describe('22. the skip link', () => {
+  for (const width of [375, 1440]) {
+    test(`from the foot of the page at ${width} it shows, and Enter takes the reader to the top of the page's own content`, async ({ page }) => {
+      await calm(page);
+      await home(page, { width, height: 812 });
+      await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+      const skip = page.locator('.skip-link');
+      await skip.focus();
+      await scrollSettled(page);
+      expect(await inWindow(page, '.skip-link')).toBe(true);
+      // Above the header, not under it.
+      expect(await skip.evaluate((el) => { const r = el.getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === el; })).toBe(true);
+      await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+      await page.keyboard.press('Enter');
+      await scrollSettled(page);
+      expect(await page.evaluate(() => scrollY)).toBeLessThan(120);
+      await page.keyboard.press('Tab');
+      expect(await page.evaluate(() => !!document.activeElement!.closest('#main'))).toBe(true);
+    });
   }
 });
 

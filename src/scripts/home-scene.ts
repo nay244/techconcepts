@@ -23,7 +23,7 @@ function scene(): void {
   const END = LAST + 1;
 
   const words = steps.map((el) => $$('h2,.step__words', el).map((x) => x.textContent).join(' ').split(/\s+/).length);
-  const frameOf: Frame = { W: 0, H: 0, wide: true, barFoot: 0, sheet: 0, roof: 0, capRight: 0 };
+  const frameOf: Frame = { W: 0, H: 0, wide: true, barFoot: 0, sheet: 0, roof: 0, capRight: 0, keep: [] };
   const picture = homePicture(stage, frameOf, words);
 
   let step = 0;
@@ -72,7 +72,7 @@ function scene(): void {
     next.disabled = step === END;
     // The controls go at the end; a reader who was on them is taken to what comes next.
     if (step === END && fromControls) $('.end .key', stage).focus({ preventScroll: true });
-    fit();
+    measure();
     say();
     const now = steps[step - 1]!;
     live.textContent = `${step <= LAST ? `Step ${step} of ${LAST}. ` : ''}${$('h2', now).textContent} ${step <= LAST ? $('.step__name', now).textContent : ''}`;
@@ -91,26 +91,62 @@ function scene(): void {
     setTimeout(() => stage.classList.remove('is-starting'), 1100);
     enter.classList.add('is-down');
     setTimeout(() => enter.classList.remove('is-down'), 190);
-    // To the top of the page; where the stage is taller than the window, far enough for its foot, so the caption and the controls show.
-    const short = stage.offsetHeight > innerHeight;
-    const top = stage.getBoundingClientRect().top + scrollY + (short ? stage.offsetHeight - innerHeight : 0);
-    if (Math.abs(scrollY - top) > (short ? 1 : 80)) scrollTo({ top, behavior: calm.matches ? 'auto' : 'smooth' });
+    // While it plays the stage is as tall as the window (home.css), whatever the waiting page took.
+    const full = Math.max(innerHeight, 640);
+    toStage(Math.min(stage.offsetHeight, full));
     clearTimeout(pending);
     pending = window.setTimeout(
       () => {
         measure();
         go(1, true);
+        // Text so large that the stage had to grow: its foot again.
+        if (stage.offsetHeight > full) toStage(stage.offsetHeight);
       },
       calm.matches ? 0 : 150,
     );
   }
-  /** On a phone the words take the room they need, and the map the rest: the caption, then the controls. */
+  /** To the top of the page; where the stage is taller than the window, far enough for its foot, so the caption and the controls show. */
+  function toStage(height: number): void {
+    const short = height > innerHeight;
+    const top = stage.getBoundingClientRect().top + scrollY + (short ? height - innerHeight : 0);
+    if (Math.abs(scrollY - top) > (short ? 1 : 80)) scrollTo({ top, behavior: calm.matches ? 'auto' : 'smooth' });
+  }
+  /** On a phone the words take the room they need, and the map the rest: the caption, then the controls. The words
+      give way to the message's slip, which stands between them and the bar; where the text is so large that the window
+      cannot hold the bar, a slip, a heading and the controls, the stage grows. */
   function fit(): void {
-    if (frameOf.wide || !step) return;
-    const caption = steps[step - 1]!;
-    const foot = step === END ? 28 : Math.max(140, ctl.offsetHeight + 26);
-    frameOf.sheet = Math.min(Math.max(caption.scrollHeight + foot, 300), frameOf.H * 0.66);
-    stage.style.setProperty('--sheet', `${Math.round(frameOf.sheet)}px`);
+    if (!step) return;
+    if (frameOf.wide) stage.style.removeProperty('--need');
+    else {
+      const caption = steps[step - 1]!;
+      const foot = step === END ? 28 : Math.max(140, ctl.offsetHeight + 26);
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const tallest = Math.max(...picks.map((_, i) => picture.slip(i + 1)));
+      stage.style.setProperty('--need', `${Math.ceil(frameOf.roof + tallest + 6 * rem + Math.max(140, ctl.offsetHeight + 26))}px`);
+      frameOf.H = stage.clientHeight;
+      frameOf.sheet = Math.min(Math.max(caption.scrollHeight + foot, 300), frameOf.H * 0.66, frameOf.H - frameOf.roof - picture.slip(step));
+      stage.style.setProperty('--sheet', `${Math.round(frameOf.sheet)}px`);
+    }
+    // Where the words and the controls are now: a name of a place stands clear of them.
+    const from = stage.getBoundingClientRect();
+    // The words' own lines, as far as the caption shows them, the controls and the bar.
+    const scroller = $('#steps').getBoundingClientRect();
+    const words = $$('h2, .step__name, .step__words', steps[step - 1]!).flatMap((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return [...range.getClientRects()].filter((r) => r.top < scroller.bottom && r.bottom > scroller.top);
+    });
+    const others = [ctl, enter].map((el) => el.getBoundingClientRect());
+    frameOf.keep = step === END ? [] : [...words, ...others].map((r) => [r.left - from.left, r.top - from.top, r.right - from.left, r.bottom - from.top]);
+    picture.repaint();
+  }
+  /** The foot of the small bar, and a gap. Enlarged text makes the bar taller than its one row, or puts the key under it. */
+  function roof(head: number, W: number): number {
+    const row = Math.min(Math.max(W * 0.042, 48), 64) + 10;
+    // While the bar is still easing to its small size its height says nothing yet.
+    const settled = stage.classList.contains('is-playing') && !enter.getAnimations({ subtree: true }).some((a) => a instanceof CSSTransition && a.playState === 'running');
+    // (offsetHeight is whole pixels: a row's own fraction is not a taller bar.)
+    return head + 6 + (settled && enter.offsetHeight > row + 1 ? enter.offsetHeight : row) + 14;
   }
   function measure(): void {
     const W = stage.clientWidth;
@@ -121,8 +157,10 @@ function scene(): void {
     frameOf.W = W;
     frameOf.H = stage.clientHeight;
     frameOf.wide = wide;
-    frameOf.roof = head + 6 + Math.min(Math.max(W * 0.042, 48), 64) + 10 + 14;
+    frameOf.roof = roof(head, W);
     frameOf.capRight = wide ? caption.offsetLeft + caption.offsetWidth + 22 : 12;
+    // A slip that lists a message's lines is as wide as the room beside the words, at most.
+    stage.style.setProperty('--room', `${W - frameOf.capRight - 12}px`);
     stage.style.setProperty('--lift', `${-open + 6}px`);
     stage.style.setProperty('--ctl', `${ctl.offsetHeight}px`);
     frameOf.barFoot = head + open + enter.offsetHeight;
@@ -198,6 +236,11 @@ function scene(): void {
     wait();
   });
   for (const el of [stage, $('.open', stage), enter, ctl]) resized.observe(el);
+  // The bar's height is read once it has arrived.
+  enter.addEventListener('transitionend', () => {
+    measure();
+    wait();
+  });
 
   measure();
   picture.draw(0, 0, 0);

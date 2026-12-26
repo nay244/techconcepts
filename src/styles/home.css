@@ -44,6 +44,9 @@
 .js .stage { min-height: max(100svh, 640px); }
 .js .open { transition: opacity 260ms ease, transform 620ms var(--ease-move); }
 .js .enter { transition: transform 620ms var(--ease-move); }
+/* While it plays the stage is a window tall: the waiting words, made large, take more, and are not there to be seen.
+   --need (home-scene.ts) is what a phone's bar, slip, heading and controls take when that is more. */
+.js .stage.is-playing { height: max(100svh, 640px, var(--need, 0px)); }
 .js .is-playing .open { opacity: 0; transform: translateY(-30px); pointer-events: none; }
 .js .is-playing { --bar-h: clamp(48px, 4.2vw, 64px); }
 .js .is-playing .enter { transform: translateY(var(--lift, 0)); }
@@ -173,7 +176,14 @@
 .way1__say .t-lead { margin-top: 20px; }
 /* Beside the figure the words stop where it starts: the figure is a share of the window, and does not grow with the text. */
 @media (min-width: 1000px) { .way1__say { max-width: min(33rem, 52.8vw); } }
-@media (min-width: 1241px) { .way1__say { max-width: min(33rem, 42.5vw); } }
+@media (min-width: 1241px) {
+  .way1__say { max-width: min(33rem, 42.6vw); }
+  /* Larger text takes the lead and the rows down to the drawing, whose near corner is at about a third of the window:
+     they end before it. --clear is wider than either at 100%, and 33rem comes off it as the text grows. */
+  .way1__say { --clear: max(32.6vw, 1056px - 33rem); }
+  .way1__say .t-lead { max-width: var(--clear); }
+  .way1 .rows { width: min(100%, 27.5rem, var(--clear)); }
+}
 .rows { position: relative; width: min(100%, 27.5rem); margin: 34px 0 34px; }
 .way2 { display: grid; grid-template-columns: 5fr 7fr; gap: 0 5vw; align-items: center; padding: clamp(10px, 3vw, 50px) var(--edge) clamp(8px, 1vw, 16px); }
 .edge--out { --above: var(--field) !important; } .edge--out .ground { fill: var(--ground); }

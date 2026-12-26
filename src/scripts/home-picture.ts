@@ -50,6 +50,8 @@ export interface Frame {
   roof: number;
   /** Where the caption ends. */
   capRight: number;
+  /** What a name must not stand on: the step's words, the controls and the bar, as left, top, right, bottom on the stage. */
+  keep: number[][];
 }
 type Cached = Element & { [key: `_${string}`]: string };
 
@@ -167,6 +169,7 @@ export function homePicture(stage: HTMLElement, frame: Frame, words: number[]) {
     still = false;
     svg.setAttribute('viewBox', `${(cam.x - cam.px / cam.s).toFixed(2)} ${(cam.y - cam.py / cam.s).toFixed(2)} ${(frame.W / cam.s).toFixed(2)} ${((frame.H + BELOW) / cam.s).toFixed(2)}`);
   }
+  const slipHtml = (row: Row): string => `<i class="sign"></i> ${row.words ? esc(row.words) : ''}<span class="name">${row.lines.map(esc).join('<br>')}</span>`;
   const onPage = ([x, y]: Point): Point => [cam.px + (x! - cam.x) * cam.s, cam.py + (y! - cam.y) * cam.s];
 
   /** How far above the message its words must stand to clear what is under them, in map units: the laptop's lid, the cabinet, the racks. */
@@ -248,7 +251,7 @@ export function homePicture(stage: HTMLElement, frame: Frame, words: number[]) {
       set(trail, 'class', `nm-trail is-${row.kind}`);
       trail.setAttribute('points', [...r.flat.slice(0, seg), f].map((q) => q.map((v) => v.toFixed(1)).join()).join(' '));
       trail.style.opacity = sent ? '.95' : '0';
-      set(talk, 'html', `<i class="sign"></i> ${row.words ? esc(row.words) : ''}<span class="name">${row.lines.map(esc).join('<br>')}</span>`);
+      set(talk, 'html', slipHtml(row));
       set(talk, 'class', `talk on is-${row.kind}${row.words ? '' : ' is-open'}`);
       const w = talk.offsetWidth;
       const h = talk.offsetHeight;
@@ -275,13 +278,19 @@ export function homePicture(stage: HTMLElement, frame: Frame, words: number[]) {
       const x = a[0] + dx;
       // no room beside the figure: the label goes above it
       const above = frame.wide && !!s.over && x + 8 + w > frame.W - 12;
-      const y = a[1] + (above ? -40 - s.over! * cam.s : frame.wide ? s.by[1]! : s.by[1]! * 0.6);
+      // Above the figure the name's foot stays put: larger text makes it taller than the 46px it has at 100%.
+      const grown = above ? Math.max(0, el.offsetHeight - 46) : 0;
+      const y = a[1] + (above ? -40 - s.over! * cam.s - grown : frame.wide ? s.by[1]! : s.by[1]! * 0.6);
       const inside = y > 140 && a[0] > (frame.wide && n ? frame.capRight - 20 : 0) && a[0] < frame.W - 40 && (n === 0 || y < (frame.wide ? frame.H - 150 : frame.H - frame.sheet - 30));
       const left = Math.min(Math.max(end ? x - w - 8 : x + 8, 14), frame.W - w - 12);
       const covered = !!slip && left < slip[2]! + 8 && left + w > slip[0]! - 8 && y - 12 < slip[3]! + 6 && y + 32 > slip[1]! - 6;
-      el.style.visibility = inside && !covered ? 'visible' : 'hidden';
+      const top = y - 12;
+      const foot = top + el.offsetHeight;
+      const onWords = frame.keep.some(([l, t, r, b]) => left < r! && left + w > l! && top < b! && foot > t!);
+      const shown = inside && !covered && !onWords;
+      el.style.visibility = shown ? 'visible' : 'hidden';
       el.style.transform = `translate(${left.toFixed(1)}px,${(y - 12).toFixed(1)}px)`;
-      if (inside && !covered && el.classList.contains('on')) lines += `<line x1="${a[0]}" y1="${a[1]}" x2="${above ? Math.max(x, left + 14) : x}" y2="${above ? y + 30 : y}"/><circle cx="${a[0]}" cy="${a[1]}" r="3"/>`;
+      if (shown && el.classList.contains('on')) lines += `<line x1="${a[0]}" y1="${a[1]}" x2="${above ? Math.max(x, left + 14) : x}" y2="${above ? y + 30 + grown : y}"/><circle cx="${a[0]}" cy="${a[1]}" r="3"/>`;
     }
     set(wires, 'html', lines);
   }
@@ -289,6 +298,19 @@ export function homePicture(stage: HTMLElement, frame: Frame, words: number[]) {
   return {
     /** How long a step lasts, in ms. */
     ms: (n: number): number => plan[n - 1]!.ms,
+    /** The height of the tallest slip step `n` shows, at the size of text and window there is now. */
+    slip(n: number): number {
+      const { innerHTML, className } = talk;
+      const tall = (plan[n - 1]?.rows ?? []).map((row) => {
+        talk.className = `talk is-${row.kind}${row.words ? '' : ' is-open'}`;
+        talk.innerHTML = slipHtml(row);
+        return talk.offsetHeight;
+      });
+      // Back as the moment had it, so what `set` remembers still holds.
+      talk.innerHTML = innerHTML;
+      talk.className = className;
+      return Math.max(0, ...tall);
+    },
     /** The next draw jumps to its view instead of gliding there. */
     cut(): void {
       still = true;

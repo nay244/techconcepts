@@ -87,7 +87,8 @@ describe('36. links', () => {
 
 describe('the parts the scene and the captures need', () => {
   test('35: every capture has its size and is lazy, in both themes', () => {
-    const images = [...main().querySelectorAll('img')];
+    // Held in a <template> that a script opens: a browser with scripts off would fetch every one, lazy or not.
+    const images = [...main().querySelectorAll('template')].flatMap((t) => [...t.content.querySelectorAll('img')]);
     expect(images).toHaveLength(12);
     for (const img of images) {
       expect(Number(img.getAttribute('width'))).toBeGreaterThan(300);
@@ -98,6 +99,22 @@ describe('the parts the scene and the captures need', () => {
     }
     expect(images.filter((i) => i.classList.contains('night'))).toHaveLength(6);
     expect(images.filter((i) => i.classList.contains('day'))).toHaveLength(6);
+  });
+
+  test('35: with no script each capture asks for one width’s file, in the system’s theme', () => {
+    // jsdom parses a <noscript> as a browser with scripts off does.
+    const pictures = [...main().querySelectorAll('noscript picture')];
+    expect(pictures).toHaveLength(6);
+    for (const picture of pictures) {
+      const [width, night] = [...picture.querySelectorAll('source')];
+      const desk = picture.closest('.cut')!.classList.contains('desk');
+      expect([width!.getAttribute('media'), width!.getAttribute('srcset')]).toEqual([desk ? '(max-width: 999px)' : '(min-width: 1000px)', 'about:blank']);
+      expect(night!.getAttribute('media')).toBe('(prefers-color-scheme: dark)');
+      expect(night!.getAttribute('srcset')).toContain('-dark');
+      const day = picture.querySelector('img')!;
+      expect(day.getAttribute('src')).toContain('-light');
+      expect([day.getAttribute('class'), Number(day.getAttribute('width')) > 300, day.getAttribute('alt')!.length > 10]).toEqual(['shot', true, true]);
+    }
   });
 
   test('38: every id on the page is there once', () => {
