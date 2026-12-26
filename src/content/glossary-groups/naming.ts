@@ -30,6 +30,8 @@ const ROOT_ZONE_APP = cite('iana-root-zone-file', 'The app. NS records', {
   url: 'https://www.internic.net/domain/root.zone#:~:text=ns-tld1.charlestonroadregistry.com',
   defining: true,
 });
+/** The registry of every top-level domain and its type, kept by the body that delegates them, so it is the standard for which exist. */
+const ROOT_DB = cite('iana-root-db', 'Top-Level Domains', { url: 'https://www.iana.org/domains/root/db#:~:text=Country%20Code', defining: true });
 const RSSAC = cite('icann-rssac-faq', '1.1', {
   url: 'https://www.icann.org/en/rssac/faq#:~:text=more%20than%201500%20anycast%20instances',
 });
@@ -91,7 +93,7 @@ export default defineGlossaryGroup({
         {
           id: 'root-server-1',
           text: 'A root server is an authoritative name server for the DNS root zone, the top of the naming tree.',
-          cite: [rfc('rfc-7720', '1'), IANA_ROOT_SERVERS, IANA_ROOT_ZONE],
+          cite: [rfc('rfc-7720', '1'), IANA_ROOT_SERVERS, IANA_ROOT_ZONE, d('rfc-1034', '3.1')],
         },
         {
           id: 'root-server-2',
@@ -114,7 +116,7 @@ export default defineGlossaryGroup({
         {
           id: 'top-level-domain-1',
           text: 'A top-level domain (TLD) is a domain one level below the root, such as .com, .jp or .app: the last part of a name like example.com.',
-          cite: [rfc('rfc-9499', '2'), IANA_APP, d('rfc-1034', '3.1'), IANA_ROOT_ZONE],
+          cite: [rfc('rfc-9499', '2'), IANA_APP, ROOT_DB, d('rfc-1034', '3.1'), IANA_ROOT_ZONE],
         },
         {
           id: 'top-level-domain-2',
@@ -127,7 +129,7 @@ export default defineGlossaryGroup({
           cite: [
             rfc('rfc-9499', '2'),
             IANA_APP,
-            cite('iana-root-db', 'Top-Level Domains', { url: 'https://www.iana.org/domains/root/db#:~:text=Country%20Code' }),
+            ROOT_DB,
           ],
         },
       ],

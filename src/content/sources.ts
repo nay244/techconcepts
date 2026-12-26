@@ -63,6 +63,8 @@ export const SOURCE_HOSTS: Record<SourceKind, readonly string[]> = {
   vendor: [
     'learn.microsoft.com', 'www.cisco.com', 'developers.cloudflare.com', 'docs.paloaltonetworks.com',
     'support.microsoft.com', 'support.google.com', 'letsencrypt.org',
+    // Microsoft's Xbox developer documentation moved here from learn.microsoft.com, whose copy is now an archive.
+    'docs.xbox.com',
     // Cloudflare's own explainer pages joined with What is ICMP: no other allowed host has a second vendor that places
     // ICMP at a layer. The site refuses a command-line read; the page reads in a browser.
     'www.cloudflare.com',    // Two joined with batch 3's mail lessons. Palo Alto's own explainer pages: with Cloudflare's, its "What Is Layer 7?"
@@ -473,9 +475,9 @@ export const SOURCES: SourceRegistry = defineSources([
     id: 'microsoft-gdk-udp',
     kind: 'vendor',
     short: 'Microsoft GDK',
-    title: 'Preferred local UDP multiplayer port networking APIs',
+    title: 'Preferred UDP multiplayer port',
     publisher: 'Microsoft',
-    url: 'https://learn.microsoft.com/en-us/gaming/gdk/docs/features/console/networking/game-mesh/preferred-local-udp-multiplayer-port-networking',
+    url: 'https://docs.xbox.com/build/console-features/networking/game-mesh/preferred-local-udp-multiplayer-port-networking',
   },
   {
     id: 'rfc-3611',

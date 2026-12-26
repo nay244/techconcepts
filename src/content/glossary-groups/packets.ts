@@ -174,7 +174,7 @@ export default defineGlossaryGroup({
         {
           id: 'datagram-3',
           text: 'Delivery is not guaranteed: a datagram may arrive damaged, duplicated, out of order or not at all.',
-          cite: [rfc1812('2.2.1'), R768_INTRO],
+          cite: [rfc791('1.4'), rfc1812('2.2.1'), R768_INTRO],
         },
       ],
       lessons: [{ lesson: 'what-is-udp', term: 'term-datagram' }],
