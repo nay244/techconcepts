@@ -290,13 +290,14 @@ test('each place’s name stands in the pane, and clear of the next and of the l
   for (const l of others.values()) {
     const own = l.units[0]!;
     // Phones held upright, 480 to 800px high; low, wide panes; and phones on their side.
-    for (const [ws, from, to] of [[[320, 335, 345, 360, 375], 120, 232], [[412, 430, 470, 480, 540], 104, 260], [[568, 640, 667, 740, 844, 932], 64, 130]] as const)
+    for (const [ws, from, to] of [[[320, 335, 345, 360, 375], 120, 232], [[412, 430, 470, 480, 540], 104, 260], [[561, 568, 600, 640, 667, 740, 844, 932], 64, 130]] as const)
       for (const w of ws)
         for (let h = from; h <= to; h += 3)
           for (const bare of [true, false]) {
             const fit = fitOf(w, h, h, bare, kindOf(own));
             // SMTP with its window has names and places of its own (`NAME`, above).
             if (own.id === 'smtp' && !fit.alone) continue;
+            if (!(fit.scale > 0.07 && fit.scale < 1.2)) out.push(`${own.id} ${bare ? 'Overview' : 'step'} ${w}×${h}: a map of ${fit.scale.toFixed(3)}`);
             const left = fit.side && !bare ? fit.band.left + fit.band.width : 0;
             const ends = nameEnds(own.id, fit).map(([name, wide, at, px]) => ({ name, l: fit.x + at * fit.scale + px, r: fit.x + at * fit.scale + px + wide }));
             const at = `${own.id} ${bare ? 'Overview' : 'step'} ${w}×${h}`;

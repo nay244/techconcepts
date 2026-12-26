@@ -70,7 +70,9 @@ const HEAD = { two: 11, three: 17 };
 /** The figure stops growing here (console.css, `.stage__figure > svg`). */
 const LARGEST = 440 / FRAME.h;
 /** In a lower pane, or on a smaller map, the callouts' second lines cannot reach 12px without running into it. */
-const NAMES_UNDER = { h: 360, scale: 0.9 };
+const NAMES_UNDER = { h: 360, scale: 0.9, far: 0.913 };
+/** The web servers whose second line, an address of 12 figures with its port, still passes the map's end at 0.9. */
+const FAR = ['https:web', 'tls:web'];
 /** What the additions take under the map, with 6px over them and 6px under them, and never more than this much of the pane; the most the window
  * needs of it. A lesson with longer sentences than HTTP's takes what its longest needs, and in a phone's width a little more of the pane. */
 const BAND = { px: 78, share: 0.5, phone: 0.54, edges: 12, window: 92 };
@@ -97,6 +99,7 @@ export type Said = { plain: string; way: string; tag: string; mark: string; coun
 export interface Kind {
   deep: boolean;
   mail: boolean;
+  far: boolean;
   three: boolean;
   phone?: { has: number; narrow: number };
   says: readonly Said[];
@@ -104,6 +107,7 @@ export interface Kind {
 const PLAIN: Kind = {
   deep: false,
   mail: false,
+  far: false,
   three: false,
   says: [{ plain: 'Answers that example.net is at 203.0.113.80.', way: 'DNS resolver to Laptop', tag: 'ANSWER', mark: 'Reply', count: '2\u00a0of\u00a02' }],
 };
@@ -115,6 +119,7 @@ export function kindOf(unit: Unit): Kind {
   const kind: Kind = {
     deep: unit.scene.layers.includes('smtp:in'),
     mail: unit.scene.layers.some((l) => l.endsWith(':mail')),
+    far: unit.scene.layers.some((l) => FAR.includes(l)),
     three: Object.keys(windowOf(unit).rows).length > 2,
     phone: windowOf(unit).phone,
     says: unit.steps.flatMap((s) => {
@@ -211,10 +216,10 @@ function highUnder({ says }: Kind, room: Fit['room'], column: number, line: Fit[
 type Map = Pick<Fit, 'scale' | 'x' | 'y' | 'names' | 'low'> & { foot: number };
 
 /** The map with its additions under it, which need `need`: where it always stood if they fit there; in a lower pane it gives up its empty edges first, then a little size. */
-function over(w: number, h: number, { deep, mail, three }: Kind, need: number): Map {
+function over(w: number, h: number, { deep, mail, far, three }: Kind, need: number): Map {
   const most = Math.min(w / FRAME.w, h / FRAME.h, LARGEST);
   const head = HEAD[three ? 'three' : 'two'];
-  const names = h < NAMES_UNDER.h || most < NAMES_UNDER.scale;
+  const names = h < NAMES_UNDER.h || most < NAMES_UNDER[far ? 'far' : 'scale'];
   const last = (deep ? DEEP : mail ? MAIL : LAST)[names ? 'names' : 'full'];
   const x = (scale: number) => (w - FRAME.w * scale) / 2 - FRAME.x * scale;
   const top = (h - FRAME.h * most) / 2;
@@ -332,18 +337,20 @@ function withoutWindow(w: number, h: number, bare: boolean, kind: Kind): Fit {
   }
   const near = ROW_OF_NAMES.beside[server];
   if (scale < SMALLEST || (near.at - laptop.at) * scale + near.px < ROW_OF_NAMES.least) {
+    // The names of a row need this much from the column to the pane's end: smaller type gives it where the first does not, and where none does the line goes under the map.
+    const spareOf = (taken: number) => w - taken - SIDE.edge - (laptop.w + ROW_OF_NAMES.apart + ROW_OF_NAMES.over[server].w + 8 + 2 * edge);
+    const { set, column } = [beside, ...sides].find((one) => bare || spareOf(one.column) >= 0) ?? beside;
+    const spare = spareOf(column);
+    if (!bare && spare < 0 && under.scale > 0) return overLine();
     // The map has all the room there is, and the names stand over it.
     const all = w - 2 * SIDE.edge - (bare ? 0 : SIDE.gap + column);
     const lowest = deep ? DEEP.names : last;
     scale = Math.min((h - HEAD.two - 4) / (lowest - FIRST), LARGEST, all / wide);
-    // The names of a row need this much from the column to the pane's end. Where it is not there, the line goes under the map.
-    const spare = w - column - SIDE.edge - (laptop.w + ROW_OF_NAMES.apart + ROW_OF_NAMES.over[server].w + 8 + 2 * edge);
-    if (!bare && spare < 0) return overLine();
     const start = SIDE.edge + Math.min((all - wide * scale) / 2, bare ? Infinity : spare);
     const end = start + column;
     x = end + (bare ? 0 : SIDE.gap) - PLATES.from * scale;
     const top = (h - HEAD.two - 4 - (lowest - FIRST) * scale) / 2 + HEAD.two - FIRST * scale;
-    return { ...box(scale, x, top, beside.set, column), ...named(scale, x, bare ? 0 : end + 8), side: true, band: { left: start, top: 6, width: column, height: h - BAND.edges }, hasHeight: 0 };
+    return { ...box(scale, x, top, set, column), ...named(scale, x, bare ? 0 : end + 8), side: true, band: { left: start, top: 6, width: column, height: h - BAND.edges }, hasHeight: 0 };
   }
   const y = (h - HEAD.two - 4 - (last - FIRST) * scale) / 2 + HEAD.two - FIRST * scale;
   return { ...box(scale, x, y, beside.set, column), side: true, band: { left, top: 6, width: column, height: h - BAND.edges }, hasHeight: 0 };
