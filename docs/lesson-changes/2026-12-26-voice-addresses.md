@@ -193,7 +193,7 @@ Tokens, as each agent’s run reported them.
 | OSI Model | 143,698 | 174,726 (124 of 126) and 170,523 (126 of 126) | 488,947 |
 | Glossary: Subnets | none | 150,737 (49 of 50) and 146,724 (50 of 50) | 297,461 |
 | Glossary: Layers | none | 97,381 (re-check, pass) | 97,381 |
-| The orchestrator | | | about 250,000 |
+| The orchestrator | | | about 280,000 |
 | **All of batch 7** | | | **about 2.9 million** |
 
 The estimate the owner saw was 2.1 to 3.6 million. One item was marked wrong, the glossary tie above. Why the full checks missed:
