@@ -1559,3 +1559,22 @@ Planned on 2026-11-21 in the main folder on Fable 5.2, by the owner's word for t
 - **A test of "fast" must not depend on the server's speed.** Answer the data from inside the page with a body fetched beforehand, and time in the page; the first version passed for the builder and failed in the orchestrator's run.
 - **A swap needs its own timing script.** `measure.mjs` forces a page load (`location.assign`); `measure-swap.mjs` times the click to the new lesson in the page.
 - **Two long end-to-end tests time out under the full pass** (the Glossary's walk, 15 min; `reading.spec.ts:126`, 30 s) and pass alone, as in job 24: worth a job of their own before the next full `npm run e2e`.
+
+
+# Job 31: the whole site redesigned (open)
+
+Token figures are the agents' reported totals. Rows for D27 to D32 and B45 to B48 are added when the job closes, from the session's records.
+
+| Unit | Agent | Model | Tries | Growth | Result |
+|---|---|---|---|---|---|
+| D33 | designer (one continued) | Opus 5.6 | 1 + 3 rounds | 713,995 | Six lessons in beats, `prototypes/d33-beats.md`. The review's blocker (the pane rearranged itself mid-step) had its cause in guessed row heights; the browser is now asked (`pane-heights.ts`). HTTP's map got its approved size back at the orchestrator's word. |
+| D33 facts | fact-checker (one continued) | Opus | 1 + re-check | 574,700 | 92 of 95, then 94 of 95; the last failure was the word the orchestrator took from the checker's own remark, put back. `prototypes/d33-fact-check.md`. |
+| D33 review | reviewer (one continued) | Opus | 2 | 394,373 | FAIL (one blocker, five fixes), then PASS WITH FIXES (two). |
+| D33 join | orchestrator | Opus 5.6 | 1 | not counted | 2,753 unit tests; Lesson page's end-to-end specs 422 passed, 1 skipped, 2 timing tests of `lesson-change.spec.ts` failed in the full run. |
+
+## What to do differently next time
+
+- **Give every session one queue.** Two copies of the queue script overloaded the Mac; twelve timeouts and an hour went to it.
+- **A queue's ticket is a process id, and the system gives ids out again.** Count a ticket only if its process is a queue run.
+- **A checker's suggestion is unchecked too.** Ask for a re-check of a string even when the checker proposed it.
+- **Break source to see a test red in a copy only:** a rerun was built from a broken source and had to be done again.

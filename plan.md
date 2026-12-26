@@ -2,7 +2,12 @@
 
 Started 2026-12-25. The last plan (job 30) is in git history. **Status: the owner approved D27, D28 and D29 on 2026-12-25 ("Build it"), after one change: the track switcher's sagging, dotted lines became two equal, straight bars. The design is frozen. The build is on the branch `redesign`, cut from `revamp`.**
 
-**Paused and resumed on 2026-12-26.** What was done at the pause, what is open and what comes next: [docs/briefs/job31-resume.md](docs/briefs/job31-resume.md).
+**Where it stands (2026-12-26, evening), all on `redesign`, nothing pushed:**
+
+- **Built, reviewed and merged:** B45, B46, B47, B48; J1, all eight batches of the wording and Router's shorter log lines; D31, D32 and D33, so all fourteen lessons of How the Internet Works play one beat at a time. A screen reader says who sends each message (direction 2.163).
+- **Under way:** D34, on `redesign-beats3` (`.superpowers/wt/beats3`).
+- **To do:** D35, B49 with F31's first half and F32, F33 (ask the owner before downloading the browsers), then the whole site to the owner with the list of differences from the approved designs.
+- F31's second half (Switch's Learn) is done, in batch 8.
 
 ## What the owner asked for
 
