@@ -92,8 +92,8 @@ Tokens, measured from the agents' transcripts (growth).
 | Networking's DHCP | 174,320 | 194,380 (89 of 92) and 45,856 (re-check, pass) | 414,556 |
 | Glossary: Leases | none | 142,240 (all pass) | 142,240 |
 | Glossary: Pilot and Transport | none | 67,432 and 75,826 (re-checks, pass) | 143,258 |
-| The orchestrator | | | about 100,000 |
-| **All of it** | | | **about 0.8 million** |
+| The orchestrator | | | about 170,000 |
+| **All of it** | | | **about 0.9 million** |
 
 The estimate the owner saw was 0.5 to 0.9 million. The glossary was a third of it: checked together with batch 5, which touches the same three groups, it would have cost little more.
 
