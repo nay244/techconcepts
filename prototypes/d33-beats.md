@@ -44,7 +44,7 @@ Rows: .app, techconcepts.app, Your laptop. It is the resolver's window, so no li
 | 2 | .app: "ask 192.0.2.20" |
 | 3 | techconcepts.app: "ask ns1, 198.51.100.40" |
 | 4 | techconcepts.app: 198.51.100.7, in bold: the answer, where the two before were referrals |
-| 5 | Your laptop: "answered", which is all the resolver knows |
+| 5 | Your laptop: "has the address" |
 
 On the map the two name servers a step does not ask step back, so the one being asked is seen.
 
@@ -129,11 +129,14 @@ The table under the pane takes its height from it. The fit used to work out how 
 
 - **The browser is asked instead** (`src/lesson/pane-heights.ts`). Whenever the pane has a new size, a copy of the table stands in its place for a moment with what it holds at each moment of the lesson, the pane's height is read, and the copy is gone before anything is painted. The table itself keeps its size, its scroll and the keyboard; the page keeps its height, so it does not scroll.
 - **The lowest pane of the lesson** says whether the window is there, on which side of the map it stands, and how large both are, for every step.
+- **HTTP's map alone keeps the size each step allows**, as it was approved: its window's place and side are the lesson's, and within a step nothing moves.
 - **The lowest pane of the step** says where they stand in it, so within a step nothing moves.
 - Without the window the map is as large as each step lets it be, as before, but on one side for the whole lesson.
 - **The eight finished lessons** were compared with the code before, at 90 sizes at the end of every step. They change where they rearranged themselves:
-  - The window came and went, and is now not there: TLS at 780×360 to 932×430; HTTP, HTTPS, SMTP and IMAP at 1133×670.
-  - The map changed its size from step to step beside or over its window, and now keeps one: HTTP at fourteen sizes from 1000×700 to 1536×730, where steps 1 to 4 now have step 5's smaller map (at 1024×680, 333 wide from 430). The others move by up to 4px, but for TLS at 1100×710 and 1100×800 (10px), SMTP at 1100×800 (29px) and SSH at 1920×880 (14.5px).
+  - TLS at 780×360 to 932×430: the window came and went, and is now not there.
+  - HTTP, HTTPS, SMTP and IMAP at 1133×670, which have no window: the message's words went from under the map to beside it, and are now beside it throughout.
+  - The map of the others than HTTP changed its size from step to step beside or over its window, and now keeps one. It moves by up to 4px, but for TLS at 1100×710 and 1100×800 (10px), SMTP at 1100×800 (29px) and SSH at 1920×880 (14.5px).
+  - HTTP is as it was at 81 of the 90 sizes: beside 1133×670, its step 5 moves by up to 2.6px at the eight sizes under 641px high where it has no window.
   - The window moved against the map, or the map within a step: SMTP at 1100×710 (8px) and 1133×720 (5.5px); TLS's step 1 at 1133×670 to 1133×744 (10px).
   - Without a window the map moves by up to 5px in the later steps (9.5 for TLS at 1100×600): the real table is not as high as the one assumed.
   - At some sizes where nothing rearranged, TLS, HTTPS and SSH move by 2.3px or less, for the same reason.
@@ -161,7 +164,7 @@ Short forms are in brackets. Each is followed by what it rests on in the lesson.
   - ".app" and "techconcepts.app" "not known yet": step 1, "It finds nothing for this name".
   - "The site" for techconcepts.app on the narrowest phones: step 4, "The site's name server gives the address".
   - "ask 192.0.2.20", "ask ns1, 198.51.100.40" ("ask ns1"), 198.51.100.7: the lesson's table.
-  - Your laptop "hasn't asked yet" ("not asked"), "waiting for the address" ("waiting"), "answered": steps 1 and 5.
+  - Your laptop "hasn't asked yet" ("not asked"), "waiting for the address" ("waiting"), "has the address" ("has it"): steps 1 and 5.
 - **DHCP**
   - "Your laptop's settings": the table's title. Address, Router, DNS "none yet": step 1.
   - "asked for": step 2. "192.168.1.100 offered" ("offered"), "192.168.1.100 requested" ("requested"): the table's Offered and Requested.

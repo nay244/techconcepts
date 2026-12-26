@@ -150,7 +150,7 @@ test('DNS: the resolver learns one referral at a time, and the laptop waits on i
     ['.app: ask 192.0.2.20', 'techconcepts.app: not known yet', 'Your laptop: waiting for the address'],
     ['.app: ask 192.0.2.20', 'techconcepts.app: ask ns1, 198.51.100.40', 'Your laptop: waiting for the address'],
     ['.app: ask 192.0.2.20', 'techconcepts.app: 198.51.100.7', 'Your laptop: waiting for the address'],
-    ['.app: ask 192.0.2.20', 'techconcepts.app: 198.51.100.7', 'Your laptop: answered'],
+    ['.app: ask 192.0.2.20', 'techconcepts.app: 198.51.100.7', 'Your laptop: has the address'],
   ]);
   // It is the resolver's: no line goes from it to the laptop.
   for (let n = 0; n <= 8; n += 1) expect(lookOf(WINDOWS.dns!, keys('dns').slice(0, n)).here).toBe(false);

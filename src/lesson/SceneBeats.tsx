@@ -376,7 +376,7 @@ function withoutWindow(w: number, h: number, bare: boolean, kind: Kind, side?: b
 /**
  * Where everything stands in a pane `w` by `h`. `least` is the lowest the pane gets in the whole lesson: it alone picks between
  * under and beside, and whether the window is there, and with the window it sets their sizes too: they are the same in every step, in the
- * middle of what the step has. `bare` is the Overview, whose map has nothing beside it. The window is whole, and every sentence of the lesson with it, or it is not there.
+ * middle of what the step has. HTTP's map alone keeps the size each step allows, as the owner approved it. `bare` is the Overview, whose map has nothing beside it. The window is whole, and every sentence of the lesson with it, or it is not there.
  */
 export function fitOf(w: number, h: number, least = h, bare = false, kind = PLAIN): Fit {
   const { deep, three } = kind;
@@ -394,11 +394,10 @@ export function fitOf(w: number, h: number, least = h, bare = false, kind = PLAI
   const side = !three ? larger : holds && (larger || !fits);
   // Without the window the map is as large as each step lets it be, and on the side the lowest pane gives it.
   if (side ? !holds : !fits) return withoutWindow(w, h, bare, kind, bare ? undefined : withoutWindow(w, low, false, kind).side);
-  const at = (set: number) => (side ? beside(w, set, bare, kind) : over(w, set, kind, three ? band.need : bandOf(w, set, kind).need));
-  // HTTP's stands where the step's own pane puts it, as long as that is the same map.
-  const set = bare || (!three && at(h).scale - at(low).scale < 0.001) ? h : low;
+  // HTTP's map, with two rows in its window, is as large as each step lets it be.
+  const set = bare || !three ? h : low;
   const down = (h - set) / 2;
-  const map = at(set);
+  const map = side ? beside(w, set, bare, kind) : over(w, set, kind, three ? band.need : bandOf(w, set, kind).need);
   const { scale, x, names } = map;
   const y = map.y + down;
   const box = { scale, x, y, top: y + FRAME.y * scale, height: FRAME.h * scale, shift: x + (FRAME.x + FRAME.w / 2) * scale - w / 2, side, names, low: map.low, deep, alone: false, way: true, over: false, nameShift: { laptop: 0, server: 0, down: 0 }, spare: spareOf(w, x, scale) };

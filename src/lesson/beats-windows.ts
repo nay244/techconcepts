@@ -305,7 +305,7 @@ export const WINDOWS: Record<string, Window> = {
       'm3 REFERRAL': row('.app', way('ask 192.0.2.20')),
       'm5 REFERRAL': row('techconcepts.app', way('ask ns1, 198.51.100.40', 'ask ns1')),
       'm7 ANSWER': row('techconcepts.app', is('198.51.100.7')),
-      'm8 ANSWER': row('Your laptop', is('answered')),
+      'm8 ANSWER': row('Your laptop', is('has the address', 'has it')),
     },
   },
   dhcp: {

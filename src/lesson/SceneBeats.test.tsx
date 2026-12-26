@@ -190,13 +190,30 @@ test('the rows that are measured are the rows the table shows, at every moment o
 
 test('at a size the window is there or not, and beside the map or under it, for the whole lesson; and with it the map keeps its size', () => {
   const more = [0, 7, 40, 90, 170];
-  for (const [slug, l] of others)
+  for (const [slug, l] of [...others].filter(([slug]) => slug !== http.slug))
     for (const w of [560, 650, 720, 768, 844])
       for (let least = 120; least <= 330; least += 15) {
         const at = more.map((m) => fitOf(w, least + m, least, false, kindOf(l.units[0]!)));
         const said = at.map(({ side, alone, line, scale }) => (alone ? [side] : [side, line, scale]));
         expect(said, `${slug} ${w}×${least}`).toEqual(said.map(() => said[0]));
       }
+});
+
+test('HTTP’s window and its side are the lesson’s too, and its map is as large as each step’s own lowest pane lets it be', () => {
+  let larger = 0;
+  for (const w of [560, 650, 720, 768, 844])
+    for (let least = 120; least <= 330; least += 15) {
+      const at = [0, 7, 40, 90, 170].map((m) => fitOf(w, least + m, least));
+      const said = at.map(({ side, alone, line }) => [side, alone, alone || line]);
+      expect(said, `${w}×${least}`).toEqual(said.map(() => said[0]));
+      if (!at[0]!.alone && at[4]!.scale > at[0]!.scale + 0.01) larger += 1;
+      // On the same side, it is the map of a pane that is never lower than this.
+      for (const [i, m] of [0, 7, 40, 90, 170].entries()) {
+        const own = fitOf(w, least + m, least + m);
+        if (!at[i]!.alone && !own.alone && at[i]!.side === own.side) expect(at[i]!.scale, `${w}×${least}+${m}`).toBe(own.scale);
+      }
+    }
+  expect(larger).toBeGreaterThan(20);
 });
 
 /** D32 (prototypes/d32-beats.md): the lessons with three rows in the window, and SMTP's lower map. */
@@ -470,7 +487,7 @@ test('SMTP: to and from Sam’s server the words keep off the internet’s name,
 
 /** What the window's names and words take at 12px, in px, as Chromium measured them: in the page's type, and in its bold. A mono character is 0.632 of its size. */
 const SANS: Record<string, number> = { IP: 12.8, 'IP address': 56.7, 'not known yet': 73.1, Connection: 60.2, 'not open yet': 65.7, Request: 43.1, 'not sent yet': 61.7, Page: 26.6, 'nothing yet': 58.8, 'asked for': 48.2, 'sent, 120 bytes': 78.9, closing: 37.6, 'both closing': 64.7, 'Watcher sees': 71.1, 'open, not encrypted': 105, 'not encrypted': 72.6, 'setting up encryption': 111.8, 'setting up': 52.9, Certificate: 54.9, received: 44.3, 'Shared keys': 63.7, 'not made yet': 68.9, Server: 34.1, 'not checked yet': 83.3, 'public half sent': 81.1, 'certificate checked': 100.2, 'cert. checked': 70.5, Login: 29.3, 'not yet': 35.9, 'methods agreed': 86.2, 'making keys': 65, 'host key matches': 91.7, 'key matches': 65.7, 'asked, as alex': 73.4, 'key allowed': 61.1, 'signature sent': 74.8, Session: 41.1, 'shell asked for': 76.5, Message: 47.1, 'password sent': 75.4, From: 27.4, To: 12.3, 'on its way': 52.2, 'Next stop': 50.6, 'being looked up': 84.8, 'encryption asked for': 107.1, 'TLS asked for': 71.8, 'On the server': 71.4, 'not checked': 64.3, 'name sent': 55.2, 'On this laptop': 74.5, 'none yet': 45.2, 'not opened yet': 79, 'not opened': 60, 'On screen': 53.5, ', waiting': 43.5, 'Your voice': 53.6, Acknowledged: 76.9, none: 26.2, 'Packet 5': 45.8, 'Sam’s voice': 61.3, Report: 35.5, Encoding: 48.8, 'being worked out': 91, 'MAC address asked for': 121.4, 'MAC asked for': 76.5, TTL: 20.1, 'your router': 57.2, 'starts fresh': 59.8, '.app': 22.4, 'techconcepts.app': 92.5, 'Your laptop': 60, 'hasn’t asked yet': 84.4, 'not asked': 51, 'waiting for the address': 120.2, waiting: 37.7, 'ask 192.0.2.20': 75.7, 'ask ns1, 198.51.100.40': 118, 'ask ns1': 38.2, Address: 42.7, Router: 34.7, DNS: 23.5, '192.168.1.100 offered': 110.4, offered: 37.4, '192.168.1.100 requested': 125.9, requested: 52.9, Lease: 31.2, 'asked to renew': 79.5, 'Ping to': 37.4, 'example.net': 64.5, Answer: 38.4, 'Round trip': 55.3, 'waiting for it': 65.2, 'Route to': 44.2, 'Hops found': 60.5, 'Hop 1': 30, 'probe sent': 56.4, ', 1 ms': 29.9, 'Hop 2': 31.6, ', 9 ms': 32.2, 'Hop 3': 32, ', 18 ms': 37.3, 'Hop 4': 32.4, ', 27 ms': 37.7, 'Hop 5': 32.1, ', 31 ms': 36.8, '203.0.113.99': 67.2, 'Answer from': 66.1, 'nobody yet': 57.5, 'For commands': 78.4, 'no connection yet': 93.6, 'For the file': 57.3, 'Watcher reads': 75.8, 'will use port 50000': 106.3, 'port 50000': 63.3, 'sending report.pdf': 97.3, 'sending it': 52.1, 'The site': 42 };
-const BOLD: Record<string, number> = { '203.0.113.80': 72.6, open: 27.7, 'all arrived': 57.5, complete: 52.1, closed: 36.9, 'the name': 52.7, '198.51.100.7': 68.9, 'name and address': 103.1, 'name, IP': 50.4, 'both addresses': 86.2, addresses: 57, checked: 46.5, encrypted: 56, 'which site, not the page': 135.4, 'which site': 57, received: 47.4, made: 31, 'alex, with a key': 87.7, alex: 23.5, 'on your laptop': 81.6, accepted: 50.5, 'alex@example.net': 102.2, 'sam@example.org': 102.2, 'on your server': 80.4, 'mx.example.org': 89.7, 'on Sam’s server': 89.1, '2 messages': 66.8, empty: 35.2, 'the list': 39.6, 'message 2': 60.7, 'new mail': 50.6, '60': 15.4, '61': 12.5, '63': 14.7, '64': 15, none: 27.4, lost: 21.1, 'not sent again': 80.6, 'not resent': 57.3, '1 of 6 lost': 56.4, adapted: 45.7, '192.168.1.100': 74.2, '00:00:5E:00:53:01': 105.7, '198.51.100.23': 76.6, answered: 53.1, '192.168.1.1': 58.4, '192.0.2.53': 57.7, '24 hours, renewed': 103.4, renewed: 47.1, 'a reply': 38.5, '31 ms': 32.9, '198.51.100.1': 67.4, '198.51.100.129': 81.2, '203.0.113.1': 62.1, 'example.net': 69.3, 'can’t be reached': 93.3, unreachable: 68.7, 'the greeting': 68.9, 'your user name': 86.3, 'name and password': 111.8, 'your password': 80.6, 'report.pdf sent': 84.4, 'file sent': 46.4, 'password and file': 99.5, 'the file too': 62.3, 'user name': 57.5 };
+const BOLD: Record<string, number> = { '203.0.113.80': 72.6, open: 27.7, 'all arrived': 57.5, complete: 52.1, closed: 36.9, 'the name': 52.7, '198.51.100.7': 68.9, 'name and address': 103.1, 'name, IP': 50.4, 'both addresses': 86.2, addresses: 57, checked: 46.5, encrypted: 56, 'which site, not the page': 135.4, 'which site': 57, received: 47.4, made: 31, 'alex, with a key': 87.7, alex: 23.5, 'on your laptop': 81.6, accepted: 50.5, 'alex@example.net': 102.2, 'sam@example.org': 102.2, 'on your server': 80.4, 'mx.example.org': 89.7, 'on Sam’s server': 89.1, '2 messages': 66.8, empty: 35.2, 'the list': 39.6, 'message 2': 60.7, 'new mail': 50.6, '60': 15.4, '61': 12.5, '63': 14.7, '64': 15, none: 27.4, lost: 21.1, 'not sent again': 80.6, 'not resent': 57.3, '1 of 6 lost': 56.4, adapted: 45.7, '192.168.1.100': 74.2, '00:00:5E:00:53:01': 105.7, '198.51.100.23': 76.6, 'has the address': 89.2, 'has it': 31.4, '192.168.1.1': 58.4, '192.0.2.53': 57.7, '24 hours, renewed': 103.4, renewed: 47.1, 'a reply': 38.5, '31 ms': 32.9, '198.51.100.1': 67.4, '198.51.100.129': 81.2, '203.0.113.1': 62.1, 'example.net': 69.3, 'can’t be reached': 93.3, unreachable: 68.7, 'the greeting': 68.9, 'your user name': 86.3, 'name and password': 111.8, 'your password': 80.6, 'report.pdf sent': 84.4, 'file sent': 46.4, 'password and file': 99.5, 'the file too': 62.3, 'user name': 57.5 };
 
 test('the window’s words fit it, at every size', () => {
   const own = imap.units[0]!;
