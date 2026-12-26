@@ -282,3 +282,14 @@ test('once a pane holds the window, a higher one does too', () => {
         held ||= !alone;
       }
 });
+
+test('on a small map the words keep over the internet’s name, and the lane is the lane where there is room', () => {
+  const e = { from: 'laptop', to: 'mail' } as MessageEvent;
+  for (const [w, h] of [[543, 151], [602, 151], [543, 178], [650, 201]] as const) {
+    const fit = fitOf(w, h, h, false, THREE_ROWS);
+    if (fit.low || !fit.names) continue;
+    expect(tagAt(e, [150, 150], [80, 21], fit, w)[1] + 21, `${w}×${h}`).toBeLessThanOrEqual(fit.y + 232 * fit.scale - 9);
+  }
+  const roomy = fitOf(650, 260);
+  expect(tagAt(e, [150, 150], [80, 21], roomy, 650)[1]).toBeCloseTo(roomy.y + LANE * roomy.scale);
+});

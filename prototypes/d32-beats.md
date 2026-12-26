@@ -56,6 +56,7 @@ IMAP step 5 is the one over 20 s: its eight sentences need that long to be read.
 - **At the DNS resolver** the moving words keep 6px left of your mail server's name and come back under their message as they pass below it (SMTP step 4).
 - **A phone:** each lesson's window is as wide as its widest row (177 to 200px at 375, 146 to 166 at 320), and the band under the map as high as its longest sentence (four lines, or five in HTTPS, SMTP and IMAP), so no sentence is cut from 360px up. Three rows at 12px; at 320 the values are in the page's own type. A long sentence, or a long "who to whom", is set at 12px with the count after it.
 - **Where SMTP's map is under a third of its size** (320 wide, 360×640, 375×667) it names only the places its step touches: five names do not fit.
+- **"Your mailbox"** ends where its plate does, or it would leave a narrow pane. On a small map the moving words keep over "The internet".
 - **To and from Sam's server** the moving words stay over his name. His name has no lead: it ran through the letters.
 - The map's callout under the DNS resolver now reads "turns names into IP addresses", everywhere the map is drawn with its second lines, Home's demo included.
 
@@ -106,5 +107,5 @@ Every one is in `src/lesson/beats-windows.ts`, beside the message that brings it
 - `src/lesson/SceneBeats.test.tsx`: the window whole or absent at every height from 80 to 220px, and never lost again in a higher pane; three-row fits; SMTP's map and its names; one size through a lesson; the lost line; "on its way".
 - `src/lesson/ScenePanel.beats.test.tsx`: "open" at the SYN-ACK in HTTP and TCP, and D31's three pieces of wiring.
 - `src/scenes/drivers/net-map.beats.test.ts`: the beats, no step over 21 s, every message of all eight ends on what `show` draws.
-- `e2e/beats.spec.ts`: HTTP, TCP and SMTP at 720×450, 640×360, 844×390 and 1280×720 (SMTP at 375×812 and 375×667 too), a look every 0.7 s of every step, with nothing overlapping, cut or out of the pane; the window before the log; a resize in the middle of a ride; no JavaScript; the keyboard alone; contrast of 4.5 in both themes.
+- `e2e/beats.spec.ts`: HTTP, TCP and SMTP at 720×450, 640×360, 844×390 and 1280×720, SMTP and IMAP at 375×812, 375×667 and 1173×719, a look every 0.7 s of every step, with nothing overlapping, cut or out of the pane; the window before the log; a resize in the middle of a ride; no JavaScript; the keyboard alone; contrast of 4.5 in both themes.
 - The end-to-end specs lesson, lesson-change, lesson-layout, controls and figure-floor. TCP, SMTP, POP3 and IMAP have floors of their own at 1280×800, as HTTP does: 454.9, 451.3, 533.4 and 454.9px wide (495.3 and 549.5 before).

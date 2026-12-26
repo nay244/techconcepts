@@ -253,8 +253,10 @@ export function tagAt(e: MessageEvent, [x, y]: readonly [number, number], [w, h]
     }
   } else {
     if (fit.deep) left = Math.min(left, px(FRONT.edge) - w);
+    // On a small map the internet's name is close under the lane: the words keep over its letters.
+    else if (fit.names && !fit.low) top = Math.min(LANE, LAST.names - (h + 11) / fit.scale);
     const past = Math.max(0, (left - fit.x) / fit.scale - LAPTOP_END);
-    if (e.from === 'resolver' || e.to === 'resolver') top = Math.min(LANE, Math.max(y + UNDER, LANE - past));
+    if (e.from === 'resolver' || e.to === 'resolver') top = Math.min(top, Math.max(y + UNDER, top - past));
     // Your mail server's name stands right of the resolver's line: beside it the words keep left of it, and come back as they pass under it.
     if (fit.deep && fit.names) {
       const beside = Math.min(1, Math.max(0, 1 - ((top - NAME.y) * fit.scale - 3) / 16));

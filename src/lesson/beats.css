@@ -19,6 +19,8 @@
 .stage__figure[data-beats]:has(.beats) #nm-lapState { display: none; }
 /* On a small map the web server's name stands over it, as the laptop's and the resolver's do, and leaves the moving words their lane. */
 .stage__figure[data-beats='names'] [data-layer] .nm-name { text-anchor: middle; transform: translate(47px, -192px); }
+/* "Your mailbox" is longer: it ends where its plate does, so it stays in the pane. */
+.stage__figure[data-beats='names'] [data-layer$=':mail'] .nm-name { text-anchor: end; transform: translate(127px, -192px); }
 /* SMTP's two servers: your own has its name over it too, and Sam's, which stands lower, has it under it. */
 .stage__figure[data-beats='names'] [data-layer='smtp:out'] .nm-name { text-anchor: end; transform: translate(146px, 70px); }
 .stage__figure[data-beats='names'] [data-layer='smtp:in'] .nm-name { text-anchor: end; transform: translate(303px, 20px); }

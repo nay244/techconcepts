@@ -45,11 +45,12 @@ const faults = (page: Page): Promise<string[]> =>
     return out;
   });
 
-const SIZES = [[720, 450], [640, 360], [844, 390], [1280, 720]] as const;
-// SMTP names the most places, so it has the phones too.
+const SHORT = [[720, 450], [640, 360], [844, 390], [1280, 720]] as const;
 const PHONES = [[375, 812], [375, 667]] as const;
-for (const [lesson, steps] of [['http', 5], ['tcp', 6], ['smtp', 6]] as const)
-  for (const size of lesson === 'smtp' ? [...SIZES, ...PHONES] : SIZES)
+// SMTP names the most places, IMAP has the longest name and sentence, and 1173×719 has one of the smallest maps with a window.
+const SIZES = [['http', 5, SHORT], ['tcp', 6, SHORT], ['smtp', 6, [...SHORT, ...PHONES, [1173, 719]]], ['imap', 5, [[640, 360], ...PHONES, [1173, 719]]]] as const;
+for (const [lesson, steps, sizes] of SIZES)
+  for (const size of sizes)
     test(`${lesson} at ${size.join('×')}: at every moment nothing in the pane overlaps, and nothing is cut`, async ({ page }) => {
       test.setTimeout(300_000);
       await page.clock.install({ time: 0 });
