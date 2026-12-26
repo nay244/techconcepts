@@ -206,15 +206,15 @@ const step2: SceneEvent[] = [
     source: `${VPN}:500`,
     destination: `${LAPTOP}:500`,
     info: 'Finishes the key exchange; there’s a NAT in the way, so carry on at port 4500',
-    plain: 'Agrees. Both find a NAT in the way.',
+    plain: 'Agrees. A NAT is found in the way.',
     backing: traced('term-ike', 'fact-setup', 'fact-ports', 'fact-nat'),
   }),
   msg('s2-auth', 'laptop', 'vpn', 'IKE_AUTH', 'request', {
     proto: 'IKE',
     source: `${LAPTOP}:4500`,
     destination: `${VPN}:4500`,
-    info: 'Encrypted: its identity, and a request for an address',
-    plain: 'Proves who it is, and asks for an address.',
+    info: 'Encrypted: its identity',
+    plain: 'Proves who it is, encrypted.',
     backing: traced('term-ike', 'fact-setup', 'fact-address', 'fact-ports'),
   }),
   msg('s2-auth-back', 'vpn', 'laptop', 'IKE_AUTH', 'response', {
@@ -356,7 +356,7 @@ export default defineLesson({
         facts: [
           { label: 'Does', value: 'encrypts your traffic in a tunnel to a VPN server', backing: { traces: ['lead-1', 'term-tunnel'] } },
           { label: 'Protects', value: 'your device to the VPN server, not beyond', backing: { traces: ['fact-ends'] } },
-          { label: 'The network you’re on sees', value: 'for traffic in the tunnel, only that you’re talking to the VPN server', backing: { traces: ['fact-outer'] } },
+          { label: 'The network you’re on sees', value: 'for traffic in the tunnel, only that you’re talking to the VPN server', backing: { traces: ['fact-outer', 'lead-1'] } },
           { label: 'Kinds include', value: 'remote access (device to network) and site-to-site (network to network)', backing: { traces: ['term-remote-access', 'term-site-to-site'] } },
           { label: 'One way to build it', value: 'IPsec, with IKE and ESP', backing: { traces: ['term-ipsec', 'term-ike', 'term-esp'] } },
         ],
