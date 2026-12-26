@@ -1123,11 +1123,11 @@ test.describe('focus, words and the column at 1440', () => {
     expect((await sameDocument(page)).svg).toBe(true);
   });
 
-  test('the track page and back: from a swapped UDP the crumb opens the track page, Back is UDP (B44-6.8)', async ({ page }) => {
+  test('the track’s part of /tracks and back: from a swapped UDP the crumb opens it, Back is UDP (B44-6.8)', async ({ page }) => {
     await openMarked(page, TCP);
     await row(page, 'what-is-udp').click();
     await expect(page).toHaveURL(new RegExp(`${UDP}$`));
-    await Promise.all([page.waitForURL(`**${HTIW}`), page.locator('.console__top a.track__title').click()]);
+    await Promise.all([page.waitForURL(`**/tracks#how-the-internet-works`), page.locator('.console__top a.track__title').click()]);
     await page.goBack();
     await expect(page).toHaveURL(new RegExp(`${UDP}$`));
     await hydrated(page);

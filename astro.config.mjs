@@ -18,6 +18,11 @@ export default defineConfig({
   site: 'https://techconcepts.app',
   integrations: [react()],
   vite: { define: { __BUILD_STAMP__: JSON.stringify(buildStamp) } },
-  // How the Internet Works was lesson 1 of Networking before it became its own track (2026-11-08).
-  redirects: { '/networking/how-the-internet-works': '/how-the-internet-works' },
+  // The two track pages are parts of the Lessons page, /tracks. How the Internet Works was lesson 1 of Networking before
+  // it became its own track (2026-11-08), so that address goes straight to the part too, in one hop.
+  redirects: {
+    '/how-the-internet-works': '/tracks#how-the-internet-works',
+    '/networking': '/tracks#networking',
+    '/networking/how-the-internet-works': '/tracks#how-the-internet-works',
+  },
 });

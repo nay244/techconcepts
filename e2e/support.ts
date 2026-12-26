@@ -2,7 +2,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 
 // ---------------------------------------------------------------- the ready lessons
 
-/** A ready lesson, as a built track page lists it (`global-setup.ts`). */
+/** A ready lesson, as the built Lessons page lists it (`global-setup.ts`). */
 export interface ReadyLesson {
   /** The last part of its address, such as `dhcp`. */
   slug: string;
@@ -21,7 +21,7 @@ export const LESSONS_ENV = 'TECHCONCEPTS_E2E_LESSONS';
 export const nodeEnv = (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env;
 
 /**
- * The ready lessons the built site's track pages link to. Empty only when the global setup has not run (as with
+ * The ready lessons the built site's Lessons page links to. Empty only when the global setup has not run (as with
  * `--list`); `requireLessons` turns that into a failing test rather than a suite that checks nothing.
  */
 export function readyLessons(): ReadyLesson[] {
@@ -31,21 +31,18 @@ export function readyLessons(): ReadyLesson[] {
 
 /** A test that fails when no ready lesson was found, so a spec that loops over none cannot pass by checking nothing. */
 export function requireLessons(lessons: ReadyLesson[]): void {
-  test('the built track pages link to the ready lessons to check', () => {
-    expect(lessons.length, 'global-setup.ts found no ready lesson on the track pages').toBeGreaterThan(0);
+  test('the built Lessons page links to the ready lessons to check', () => {
+    expect(lessons.length, 'global-setup.ts found no ready lesson on the Lessons page').toBeGreaterThan(0);
   });
 }
 
-/** A ready lesson's stop on the track page's route, found by the slug its title links to (a lesson in progress links to `?step=N`). */
-export const lessonCard = (page: Page, slug: string): Locator =>
-  page.locator('main .route li.stop:not(.stop--soon)', { has: page.locator(`h3 a[href$="/${slug}"], h3 a[href*="/${slug}?"]`) });
+/** A lesson's row on the Lessons page, in one track's part (`/tracks`; a shared lesson has a row in each). */
+export const lessonRow = (page: Page, slug: string, track = 'networking'): Locator => page.locator(`#${track} a.les[data-slug="${slug}"]`);
 
 /** Every page outside the lessons, by the address it is served at. */
 export const SITE_PAGES = [
   { name: 'home', path: '/' },
   { name: 'tracks', path: '/tracks' },
-  { name: 'track-internet', path: '/how-the-internet-works' },
-  { name: 'track', path: '/networking' },
   { name: 'about', path: '/about' },
   { name: 'glossary', path: '/glossary' },
   { name: '404', path: '/does-not-exist' },

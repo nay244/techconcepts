@@ -5,7 +5,7 @@ import { collectErrors, open, pageOverflow, playButton } from './support';
 
 /**
  * Switch's page checks (design D13, prototypes/d13-switch-cases.md, checks 15 and 16, JavaScript off, and the Sequence
- * switch, 31): the page's width at 375 and 1440 in both themes, the callouts' text, the sizes at 375, the track card,
+ * switch, 31): the page's width at 375 and 1440 in both themes, the callouts' text, the sizes at 375, the lesson row,
  * the figure with JavaScript off, and a reduced-motion run.
  *
  * The window and the theme are set by each test, so these run once, in d1440-dark.
@@ -101,7 +101,7 @@ test('15c: the callouts are as large as §4.2 says: at 375 the MAC words are at 
   expect(Math.round(box!.width), 'the drawing at 1440').toBe(769);
 });
 
-test('16: the Networking track page shows the switch’s spot at stop 05, in both themes', async ({ page }) => {
+test('16: the Lessons page lists Switch as Networking’s lesson 5, in both themes', async ({ page }) => {
   for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme });
     await checkCard(page, 'switch', 5, ariaOf('switch'));

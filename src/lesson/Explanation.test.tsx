@@ -38,7 +38,7 @@ function show(position: number, lesson: Lesson = DHCP, onGo = vi.fn(), definitio
       nextFigure={neighbors(entries, lesson.slug).next === null ? null : '<svg class="stub-figure" viewBox="0 0 4 3"></svg>'}
       number={entry.number}
       total={entries.length}
-      trackUrl={tour ? '/how-the-internet-works' : '/networking'}
+      trackUrl={tour ? '/tracks#how-the-internet-works' : '/tracks#networking'}
       definitions={definitions}
       onGo={onGo}
     />,
@@ -119,7 +119,7 @@ test('a cited lesson numbers its sources, and each claim in Learn links the exac
       nextFigure={null}
       number={entry.number}
       total={entries.length}
-      trackUrl="/networking"
+      trackUrl="/tracks#networking"
       onGo={vi.fn()}
     />,
   );
@@ -222,14 +222,14 @@ test('the end row names the next ready lesson, or says the last ready one for no
   expect(screen.getByText(/last ready one/)).toHaveTextContent(
     'That’s the whole lesson, and the last ready one for now. Lessons 18 to 20 are coming soon.',
   );
-  expect(screen.getByRole('link', { name: 'Back to the track' })).toHaveAttribute('href', '/networking');
+  expect(screen.getByRole('link', { name: 'Back to the track' })).toHaveAttribute('href', '/tracks#networking');
 });
 
 test('the end row of a track’s last lesson says the track ends there, not that more is coming', () => {
   show(7, TLS);
   expect(screen.getByText(/whole lesson/)).toHaveTextContent('That’s the whole lesson, and the last lesson of this track.');
   expect(screen.queryByText(/for now|coming soon/)).toBeNull();
-  expect(screen.getByRole('link', { name: 'Back to the track' })).toHaveAttribute('href', '/how-the-internet-works');
+  expect(screen.getByRole('link', { name: 'Back to the track' })).toHaveAttribute('href', '/tracks#how-the-internet-works');
 });
 
 test('in a lesson of many units, a unit’s end row leads to the next unit', async () => {
@@ -294,7 +294,7 @@ test('a unit that names a layer opens its words with the OSI badge beside the ki
         nextFigure={null}
         number={1}
         total={entries.length}
-        trackUrl="/networking"
+        trackUrl="/tracks#networking"
         onGo={vi.fn()}
       />,
     );
@@ -437,7 +437,7 @@ test('28: what is open stays open when the reader goes to Practice and back', as
       nextFigure={null}
       number={1}
       total={1}
-      trackUrl="/networking"
+      trackUrl="/tracks#networking"
       definitions={DEFS}
       onGo={vi.fn()}
     />

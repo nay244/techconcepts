@@ -45,7 +45,7 @@ test('at 1440 the panel never scrolls, the map is never under 438px tall (the sc
   expect(errors).toEqual([]);
 });
 
-test('the Networking track page shows Ports’ spot at stop 10 with its description (case 24)', async ({ page }) => {
+test('the Lessons page lists Ports as Networking’s lesson 10 (case 24)', async ({ page }) => {
   await checkCard(
     page,
     'ports',

@@ -75,7 +75,7 @@ test('the Patch tokens are written only for a page that asks for them', async ()
 test.each([
   ['tracks', '/tracks', 'Lessons', 'page'],
   ['tracks', '/tracks/', 'Lessons', 'page'],
-  ['tracks', '/how-the-internet-works', 'Lessons', 'true'],
+  ['tracks', '/how-the-internet-works/what-is-http', 'Lessons', 'true'],
   ['tracks', '/networking/dhcp', 'Lessons', 'true'],
   ['glossary', '/glossary/', 'Glossary', 'page'],
   ['about', '/about', 'About', 'page'],

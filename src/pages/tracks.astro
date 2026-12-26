@@ -1,427 +1,141 @@
 ---
-// The Tracks page in the Card stack (prototypes/d18-tracks-card-stack.md, layout 1, Stack): one card a track, down the
-// page, in the order to take them, each with its index tab. A track's cover, name and who it is for are built here; its
-// strip, its Start / Continue button and the lesson up next are the progress island, which shows a first visit until
-// this browser's progress has loaded (and in full without JavaScript). A+ has no lessons yet: its card says so, with no
-// link. The look's shared parts are src/styles/card-stack.css; the rules below are this page's own and scoped to it.
-import '../styles/global.css';
-import '../art/lumen.css';
-import { coverStill, type CoverId } from '../art/figures/covers';
-import { cropViewBox } from '../art/ids';
-import { homeStops } from '../lib/home';
-import { trackCards } from '../lib/tracks-page';
+// The Lessons page (prototypes/d28-lessons.md): every lesson of every track on one page, in parts, plain words first,
+// with the drawing of the lesson in view beside the list (bands on the parts below 1000px). The served page is a first
+// visit, which is all there is without JavaScript; src/scripts/lessons-page.ts reads this browser's progress and moves
+// the drawing. The drawings are each lesson's own figure, drawn once into a hidden store and shown with <use>.
+import '../styles/system.css';
+import '../styles/lessons.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import TrackPanelProgress from '../components/hub/TrackPanelProgress';
-import '../components/site.css';
-import '../components/hub/hub.css';
-import '../styles/card-stack.css';
+import { getLesson } from '../content/registry';
+import { lessonFigures, PART_FACE, PART_LIGHT } from '../lib/lesson-drawings';
+import { assertAllChecked, comingWords, lessonList, listed } from '../lib/lessons-page';
+import { drawingName, knownOf, lessonsState } from '../lib/lessons-state';
+import { emptyProgress } from '../progress/store';
 
-// Each card's tab names its place in the order, in the words Home's cards use ("Start here", "Then go deeper").
-const order = new Map(homeStops().map((stop) => [stop.id, stop.order]));
-const cards = trackCards();
-// A track's cover, cropped close to its plate as Home crops it; a box of another shape crops it from the middle.
-const art = (id: CoverId): string =>
-  cropViewBox(coverStill(id, `tracks-${id}`), '30 20 540 378').replace(/^<svg /, '<svg preserveAspectRatio="xMidYMid slice" ');
+assertAllChecked();
+const { tracks, shared } = lessonList();
+const slugs = Object.keys(knownOf(tracks));
+const drawings = lessonFigures(slugs);
+const figures = new Map(drawings.figures.map((f) => [f.slug, f]));
+const firstVisit = lessonsState(tracks, emptyProgress());
+const coming = comingWords();
+
+const names = Object.fromEntries(
+  tracks.flatMap((t) => t.lessons).map((l) => [l.slug, { name: l.title, full: getLesson(l.slug)!.units[0]!.fullName }]),
+);
+const first = tracks[0]!.parts[0]!;
+const firstName = names[first.lessons[0]!.slug]!;
+const firstDrawing = figures.get(first.lessons[0]!.slug)!;
+
+// What the script reads: the lessons for the progress words, and each lesson's drawing.
+const data = {
+  tracks: tracks.map((t) => ({ id: t.id, title: t.title, lessons: t.lessons })),
+  drawings: Object.fromEntries(
+    slugs.map((slug) => {
+      const { cls, frame, ride } = figures.get(slug)!;
+      return [slug, { ...names[slug]!, cls, frame, ride }];
+    }),
+  ),
+  packet: drawings.packet,
+};
+const cablePath = 'M940 0C1000 190 1000 330 962 470C930 600 930 740 968 900';
+const endPath = 'M0 30C420 190 960 170 1440 50';
 ---
 
-<BaseLayout tokens title="Tracks" current="tracks" description="Every TechConcepts track: sets of short visual lessons, taken in order.">
-  <div class="wrap tp">
-    <div class="tp-head">
-      <h1>Pick a track</h1>
-      <div class="tp-head__words">
-        <p>Each track is a set of short visual lessons, taken in order.</p>
-        {/* One line: Astro drops the space at a line break before a link. */}
-        <p>New to IT? Start with <a href="#how-the-internet-works">How the Internet Works</a>, then go deeper with <a href="#networking">Networking Concepts</a>. Every lesson is Watch, Learn, then Practice.</p>
+<BaseLayout title="Lessons" current="tracks" description="Every TechConcepts lesson on one page: short visual lessons in two tracks, each taken in order.">
+  <Fragment set:html={drawings.store} />
+  <div class="top">
+    <div class="top__words">
+      <h1 class="t-huge" id="say">{firstVisit.opening.heading}</h1>
+      <p class="t-lead" id="more">{firstVisit.opening.line}</p>
+    </div>
+    <a class="key" id="go" href={firstVisit.opening.href}><span>{firstVisit.opening.key}</span></a>
+  </div>
+
+  <nav class="jumps" aria-label="Tracks">
+    {tracks.map((t, i) => (
+      <a class="jump" href={`#${t.id}`} data-track={t.id}>
+        <span class="jump__name">{t.title}</span>
+        <span class="jump__sum">{firstVisit.tracks[i]!.count}</span>
+        <i class="jump__bar" hidden aria-hidden="true"></i>
+      </a>
+    ))}
+  </nav>
+
+  <div class="walk">
+    <div class="pane" aria-hidden="true">
+      <svg class="pane__ground cable" data-light={PART_LIGHT[first.id]} viewBox="0 0 1000 900" preserveAspectRatio="none">
+        <path class="ground" d={`M0 0H940C1000 190 1000 330 962 470C930 600 930 740 968 900H0Z`}></path>
+        <path class="c1" d={cablePath}></path>
+        <path class="c2" d={cablePath}></path>
+        <path class="c3" d={cablePath}></path>
+      </svg>
+      <div class="pane__in">
+        <p class="pane__name"><span class="name">{firstName.name}</span><span class="pane__full">{drawingName(firstName.name, firstName.full)}</span></p>
+        <div class="pane__fig">
+          <i class="pool" data-light={PART_LIGHT[first.id]}></i>
+          <svg class={`${firstDrawing.cls} show`} viewBox={firstDrawing.frame.join(' ')}><use href={`#f-${firstDrawing.slug}`}></use></svg>
+        </div>
       </div>
     </div>
 
-    <div class="panels">
-      {
-        cards.map((c, i) =>
-          c.ready ? (
-            <article class="panel trk cs-card cs-card--beneath" id={c.id} aria-labelledby={`${c.id}-h`} style={`--strip-longest: "${c.stripLongest}"`}>
-              <div class="trk__art" aria-hidden="true" set:html={art(c.cover)} />
-              <p class:list={['trk__tab', 'cs-tab', { 'cs-tab--here': i === 0 }]}>{order.get(c.id)}</p>
-              <h2 class="trk__name" id={`${c.id}-h`}>
-                <a href={c.href}>{c.title}</a>
-              </h2>
-              <p class="trk__who">{c.blurb}</p>
-              {/* The island draws the strip and the lesson up next straight into this grid. */}
-              <TrackPanelProgress client:load entries={c.entries} known={c.known} trackUrl={c.href} />
-            </article>
-          ) : (
-            <article class="panel trk trk--soon cs-card cs-card--soon" id={c.id} aria-labelledby={`${c.id}-h`}>
-              <div class="trk__art" aria-hidden="true" set:html={art(c.cover)} />
-              <p class="trk__tab cs-tab">Not ready yet</p>
-              <h2 class="trk__name" id={`${c.id}-h`}>{c.title}</h2>
-              <p class="trk__who">{c.blurb}</p>
-              <p class="trk__soon"><b>Lesson 1 is being written.</b> Each lesson will follow the A+ exam objectives.</p>
-            </article>
-          ),
-        )
-      }
+    <div class="list">
+      {tracks.map((t, i) => (
+        <section class="track" id={t.id} aria-labelledby={`t-${t.id}`}>
+          <div class="track__head">
+            <h2 class="t-big" id={`t-${t.id}`}>{t.title}</h2>
+            <p>{t.words}{i > 0 && shared.length > 0 ? ` ${listed(shared)} are in both tracks. Finish one and it counts in both.` : ''}</p>
+          </div>
+          {t.parts.map((p) => {
+            const face = PART_FACE[p.id]!;
+            return (
+              <section class="part" data-light={PART_LIGHT[p.id]} data-part-id={p.id} aria-labelledby={`p-${t.id}-${p.id}`}>
+                <div class="part__head">
+                  <h3 id={`p-${t.id}-${p.id}`}>{p.title}</h3>
+                  <div class="part__fig" aria-hidden="true">
+                    <i class="pool"></i>
+                    <svg class={`${figures.get(face.slug)!.cls} face`} viewBox={face.box.join(' ')}><use href={`#f-${face.slug}`}></use></svg>
+                  </div>
+                </div>
+                <ol start={p.lessons[0]!.number}>
+                  {p.lessons.map((l) => (
+                    <li>
+                      <a class="les" href={l.url} data-slug={l.slug}>
+                        <i class="lamp-n" aria-hidden="true">
+                          <b>{l.number}</b>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4.3 4.3L18.5 8"></path></svg>
+                        </i>
+                        <span class="les__say">{l.subtitle}</span>
+                        <span class="les__name"><span class="name">{l.title}</span><span class="les__at" hidden></span></span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            );
+          })}
+        </section>
+      ))}
     </div>
   </div>
+
+  <svg class="walk__end cable" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true">
+    <path class="ground" d={`${endPath}V171H0Z`}></path>
+    <path class="c1" d={endPath}></path>
+    <path class="c2" d={endPath}></path>
+    <path class="c3" d={endPath}></path>
+  </svg>
+  <div class="end">
+    <p class="t-lead end__check"><b>Every lesson here has been checked, claim by claim, against its sources.</b> Each one lists them at the end. <a class="link link--tap" href="/about#facts">How a lesson is made and checked</a></p>
+    <div class="end__soon">
+      <h2>Not ready yet</h2>
+      <p><b>{coming.planned}</b> is next, and its first lesson is being written. {coming.blurb}</p>
+      <p>Planned after that: {coming.later}.</p>
+    </div>
+  </div>
+  <script type="application/json" id="know" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
 </BaseLayout>
 
-<style>
-  .tp {
-    padding-top: clamp(32px, 4vw, 48px);
-    padding-bottom: 8px; /* the footer keeps its own space above it */
-  }
-
-  /* The head: the page's name on the desk, and the order to take the tracks in, said before the cards. */
-  .tp-head {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 14px clamp(24px, 4vw, 64px);
-    align-items: end;
-    margin-bottom: 76px; /* 34px of it is the first row of tabs */
-  }
-  .tp-head h1 {
-    margin: 0;
-    font-size: clamp(44px, 5vw, 72px);
-    line-height: 0.95;
-    letter-spacing: -0.012em;
-    color: var(--ink-strong);
-  }
-  .tp-head p {
-    margin: 0;
-    max-width: 34em;
-    color: var(--ink);
-    font-size: 18px;
-    line-height: 1.55;
-  }
-  .tp-head p + p {
-    margin-top: 6px;
-  }
-  .tp-head a {
-    color: var(--ink-strong);
-    text-decoration: underline;
-    text-decoration-color: var(--cs-hair);
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.16em;
-  }
-  .tp-head a:hover {
-    text-decoration-color: currentColor;
-  }
-  /* A focused link keeps 3px corners; a focused button keeps the shared 8px (the card stack's own rule). */
-  .tp :global(a:not(.btn):focus-visible) {
-    border-radius: 3px;
-  }
-
-  /* The root keeps 80px above anything scrolled into view on this page. The cards' margin is the 114px Home's
-     links need (80px, the 34px tab, less the header that no longer sticks) less that, so the anchors land where they always have. */
-  :global(html) {
-    scroll-padding-top: 80px;
-    /* The 12px below keeps the footer's rings whole. */
-    scroll-padding-bottom: 12px;
-  }
-  .panel {
-    scroll-margin-top: 34px;
-    scroll-margin-inline: 16px;
-    min-width: 0;
-  }
-  .trk__art {
-    overflow: hidden;
-    background: var(--cs-card);
-  }
-  .trk__art :global(svg) {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-  .trk__name {
-    margin: 0;
-    font-size: 28px;
-    line-height: 1.1;
-    color: var(--ink-strong);
-  }
-  .trk__name a {
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-color: var(--cs-hair);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.14em;
-  }
-  .trk__name a:hover {
-    text-decoration-color: currentColor;
-  }
-  .trk__who {
-    margin: 8px 0 0;
-    max-width: 36em;
-    color: var(--ink);
-    font-size: 16.5px;
-    line-height: 1.5;
-  }
-  .trk--soon .trk__name {
-    color: var(--muted);
-  }
-
-  /* How far this browser has got: one square a lesson. Hollow is not done, green is done, orange is up next. The
-     island's parts are the card's children (its wrapper is display: contents). hub.css holds only the strip's base rules
-     and .wholetrack, and each page that shows the strip draws its own over them (the track page's are in
-     [track]/index.astro). A lesson that is not ready keeps hub.css's faint look: only the three states below are drawn here. */
-  .tp :global(.strip) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 12px;
-    margin-top: 16px;
-  }
-  .tp :global(.strip__sq) {
-    align-items: center;
-  }
-  .tp :global(.strip__sq i) {
-    width: 10px;
-    height: 10px;
-    margin-block: 2px;
-  }
-  .tp :global(.strip__sq i[data-state]) {
-    background: none;
-    box-shadow: inset 0 0 0 1.5px var(--cs-edge);
-    opacity: 1;
-  }
-  .tp :global(.strip__sq i[data-state='done']) {
-    background: var(--cs-done);
-  }
-  .tp :global(.strip__sq i[data-state='current']) {
-    height: 14px;
-    margin-block: 0;
-    background: var(--cs-here);
-  }
-  /* The words keep the width of their longest form ("14 of 14 lessons done"), so the strip wraps at the same width
-     whatever the count: a hidden copy of the longest form sets the box. */
-  .tp :global(.strip__w) {
-    color: var(--muted);
-    font: 400 15px/1.3 var(--sans);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .tp :global(.strip__w)::after {
-    content: var(--strip-longest);
-    display: block;
-    height: 0;
-    overflow: hidden;
-    visibility: hidden;
-  }
-
-  /* The lesson up next, and the way in. Not a link as a whole: the button is the one way to the lesson. */
-  .tp :global(.upnext) {
-    padding: 14px 16px 16px;
-    border-radius: var(--cs-r-in);
-    background: var(--cs-quiet);
-  }
-  .tp :global(.upnext__k) {
-    margin: 0;
-    color: var(--ink);
-    font: 600 15px/1.2 var(--display);
-    letter-spacing: 0.01em;
-  }
-  .tp :global(.upnext__l) {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 10px 0 0;
-  }
-  .tp :global(.upnext__n) {
-    flex: none;
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border: 2px solid var(--cs-edge);
-    border-radius: 6px;
-    background: var(--cs-card);
-    color: var(--ink-strong);
-    font: 700 14px/1 var(--mono);
-  }
-  .tp :global(.upnext__n[data-state='here']) {
-    background: var(--cs-here);
-    color: var(--cs-here-ink);
-  }
-  .tp :global(.upnext__n[data-state='done']) {
-    font-size: 0;
-  }
-  .tp :global(.upnext__n[data-state='done'])::after {
-    content: '';
-    width: 13px;
-    height: 7px;
-    margin-top: -3px;
-    border: solid var(--cs-done);
-    border-width: 0 0 3px 3px;
-    transform: rotate(-45deg);
-  }
-  .tp :global(.upnext__t) {
-    min-width: 0;
-    color: var(--ink-strong);
-    font: 700 22px/1.15 var(--display);
-  }
-  .tp :global(.upnext__s) {
-    margin: 6px 0 0 46px;
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.45;
-  }
-  .tp :global(.upnext__go) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 20px;
-    margin: 16px 0 0;
-  }
-  .tp :global(.upnext__go .btn) {
-    padding: 0 24px;
-  }
-  .tp :global(.wholetrack) {
-    color: var(--ink-strong);
-    font-size: 15.5px;
-    text-decoration: underline;
-    text-decoration-color: var(--cs-hair);
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.2em;
-  }
-  .tp :global(.wholetrack:hover) {
-    color: var(--ink-strong);
-    text-decoration-color: currentColor;
-  }
-
-  /* A+: no lessons yet, so no strip, no button and no link: the place where a lesson would be says so. */
-  .trk__soon {
-    margin: 0;
-    padding: 14px 16px 16px;
-    border: 2px dashed var(--cs-hair);
-    border-radius: var(--cs-r-in);
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.5;
-  }
-  .trk__soon b {
-    display: block;
-    margin-bottom: 4px;
-    color: var(--ink-strong);
-    font: 700 20px/1.2 var(--display);
-  }
-
-  /* On a narrow card the button and "See the whole track" stack, in every state, so the card is as tall with Watch
-     again as with Start and does not move when progress loads. */
-  @media (max-width: 480px) {
-    .tp :global(.upnext__go) {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 14px;
-    }
-  }
-  /* Below 430px a subtitle can take one line or two, depending on the lesson; room for two is always kept, so no
-     card's height depends on which lesson is up next. */
-  @media (max-width: 429px) {
-    .tp :global(.upnext__s) {
-      min-height: calc(2 * 1.45 * 15px);
-    }
-  }
-  @media (max-width: 860px) {
-    .tp-head {
-      grid-template-columns: minmax(0, 1fr);
-      margin-bottom: 62px;
-    }
-    .tp-head p {
-      font-size: 17px;
-    }
-    .trk__name {
-      font-size: 24px;
-    }
-  }
-
-  /* ---------- Stack: one card a track, down the page; on a desk, the drawing, the track, the lesson up next ---------- */
-  .panels {
-    display: grid;
-    gap: 70px;
-  }
-  @media (min-width: 861px) {
-    .panel {
-      display: grid;
-      grid-template-columns: 300px minmax(0, 1fr) minmax(320px, 380px);
-      grid-template-rows: auto auto 1fr;
-      column-gap: 32px;
-      padding-right: 22px;
-    }
-    /* The whole drawing, as Home shows it, centred in the column, however tall the card grows. */
-    .trk__art :global(svg) {
-      height: auto;
-    }
-    .trk__art {
-      display: grid;
-      align-items: center;
-      grid-column: 1;
-      grid-row: 1 / -1;
-      min-height: 210px;
-      border-right: 2px solid var(--cs-edge);
-      border-radius: 0 0 0 var(--cs-r-in);
-    }
-    .trk--soon .trk__art {
-      border-right-style: dashed;
-    }
-    .trk__name {
-      grid-column: 2;
-      grid-row: 1;
-      margin-top: 24px;
-    }
-    .trk__who {
-      grid-column: 2;
-      grid-row: 2;
-    }
-    .tp :global(.strip) {
-      grid-column: 2;
-      grid-row: 3;
-      align-self: end;
-      margin-bottom: 24px;
-    }
-    .tp :global(.upnext),
-    .trk__soon {
-      grid-column: 3;
-      grid-row: 1 / -1;
-      align-self: center;
-      margin: 20px 0;
-    }
-  }
-  @media (min-width: 861px) and (max-width: 1140px) {
-    .panel {
-      grid-template-columns: 240px minmax(0, 1fr);
-      grid-template-rows: auto auto auto 1fr;
-      padding-right: 24px;
-    }
-    .tp :global(.strip) {
-      align-self: start;
-      margin-bottom: 0;
-    }
-    .tp :global(.upnext),
-    .trk__soon {
-      grid-column: 2;
-      grid-row: 4;
-      align-self: start;
-      margin: 18px 0 24px;
-    }
-  }
-  @media (max-width: 860px) {
-    /* The card sits 14px in from the screen's edge, as Home's cards do; its words start at 32px. */
-    .panels {
-      gap: 62px;
-    }
-    .panel {
-      margin: 0 calc(-18px + var(--cs-stack)) 0 -18px;
-      padding: 0 16px 18px;
-    }
-    /* No drawing on a phone: the card is the track's name, who it is for, the progress and the way in. */
-    .trk__art {
-      display: none;
-    }
-    .trk__name {
-      margin-top: 18px;
-    }
-    .tp :global(.upnext),
-    .trk__soon {
-      margin-top: 16px;
-    }
-  }
-</style>
+<script>
+  import '../scripts/lessons-page';
+</script>
