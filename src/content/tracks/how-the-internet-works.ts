@@ -25,7 +25,7 @@ export const internetTrack = defineTrack({
     },
     {
       id: 'getting-there',
-      title: 'Getting the data there',
+      title: 'Moving the data',
       lessons: [
         { slug: 'what-is-tcp', title: 'TCP' },
         { slug: 'what-is-udp', title: 'UDP' },
@@ -34,7 +34,7 @@ export const internetTrack = defineTrack({
     },
     {
       id: 'behind-the-scenes',
-      title: 'Behind the scenes',
+      title: 'Names, addresses and errors',
       lessons: [
         { slug: 'what-is-dns', title: 'DNS' },
         { slug: 'what-is-dhcp', title: 'DHCP' },
@@ -60,7 +60,7 @@ export const internetTrack = defineTrack({
     },
     {
       id: 'the-seal',
-      title: 'The seal',
+      title: 'Encryption',
       lessons: [{ slug: 'what-is-tls', title: 'TLS/SSL' }],
     },
   ],

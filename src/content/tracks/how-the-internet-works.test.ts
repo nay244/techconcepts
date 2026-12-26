@@ -60,11 +60,11 @@ test('the track: How the Internet Works, a beginner concept track, first in the 
 test('six parts in teaching order', () => {
   expect(internetTrack.parts.map((p) => [p.title, p.lessons.map((l) => l.title)])).toEqual([
     ['Loading a web page', ['HTTP', 'HTTPS']],
-    ['Getting the data there', ['TCP', 'UDP', 'IP']],
-    ['Behind the scenes', ['DNS', 'DHCP', 'ICMP']],
+    ['Moving the data', ['TCP', 'UDP', 'IP']],
+    ['Names, addresses and errors', ['DNS', 'DHCP', 'ICMP']],
     ['Email', ['SMTP', 'POP3', 'IMAP']],
     ['Files and remote control', ['FTP', 'SSH']],
-    ['The seal', ['TLS/SSL']],
+    ['Encryption', ['TLS/SSL']],
   ]);
 });
 

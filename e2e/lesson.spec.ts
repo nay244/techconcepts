@@ -362,8 +362,8 @@ test.describe('lesson specifics', () => {
     // Step 4 plays the Acknowledge, then the table change, which the real driver gives no time.
     await open(page, `${dhcp.path}?step=4`);
     await expect(page.locator('[aria-live="polite"][data-announce]')).toHaveText(
-      'DHCP Acknowledge. The router confirms: 192.168.1.100 is the laptop’s for 24 hours. ' +
-        'The router writes down that 192.168.1.100 belongs to the laptop for 24 hours.',
+      'DHCP Acknowledge. The router confirms the address for 24 hours. ' +
+        'The router records that 192.168.1.100 is lent to the laptop for 24 hours.',
       { timeout: 30_000 },
     );
   });

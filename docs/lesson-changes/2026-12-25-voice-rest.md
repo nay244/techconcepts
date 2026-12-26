@@ -6,13 +6,25 @@ Step titles, step order, the drawings and which practice answer is right are unc
 
 ## Look at these first
 
-1. **DHCP's OSI badge changed: it spanned layers, and is now layer 7.** Splunk's and ProSec's pages both put DHCP there, and under the rule you changed for TLS, two publishers that agree settle it. No standard gives DHCP a layer, so the badge rests on two blogs. Networking's own DHCP lesson still spans layers, so the two lessons disagree until batch 7.
+1. **DHCP's OSI badge changed: it spanned layers, and is now layer 7.** Splunk's and ProSec's pages both put DHCP there, and under the rule you changed for TLS, two publishers that agree settle it. No standard gives DHCP a layer, so the badge rests on two blogs. Networking's own DHCP lesson followed the same day (`2026-12-25-voice-networking-dhcp.md`), so the two agree.
 2. **ICMP's purpose line was "Network check-ups" and is now "Network tests and errors".** It also shows on the track pages.
 3. **The comparisons are gone from all three:** the hotel desk in DHCP, the doctor's check-up in ICMP, the phone call to a warehouse in FTP.
 4. **FTP no longer says "line", "door" or "seal".** They are "connection", "port" and "encrypted", in the scene's title, the table and two statuses on the map too.
 5. **FTP calls passive mode "recommended", not "usual".** The source says it is recommended; nothing cited says how often it is used. The list of steps in Learn now says it is passive mode's order, because active mode's differs.
 6. **ICMP claims less in two places.** Firewalls "can" block it, not "often" or "many". A router that doesn't answer traceroute shows as * * *, without the promise that later hops still appear.
 7. **Two glossary entries were corrected** (below). Both faults were there before this batch.
+
+8. **Three section names of How the Internet Works changed** (below). They show wherever the track's lessons are listed.
+
+## The section names
+
+The redesign's session asked for these on 2026-12-25; the approved design of the Lessons page shows them, in the words of the audit. They state no fact a source must back, so they had the lightest check: each was read against the lessons under it. The ids are unchanged, so addresses and saved progress are too.
+
+| Before | After | Its lessons |
+|---|---|---|
+| Getting the data there | Moving the data | TCP, UDP, IP |
+| Behind the scenes | Names, addresses and errors | DNS, DHCP, ICMP |
+| The seal | Encryption | TLS/SSL |
 
 ## DHCP (38 changes)
 
@@ -219,6 +231,6 @@ Each lesson at 0.35 to 0.6 million, about 0.12 million a lesson for the orchestr
 | Batch | Lessons | Glossary groups | Revised |
 |---|---|---|---|
 | 6. Networking, traffic | Firewalls, VPN, Proxies, TCP/UDP | 1 or 2 | 2.0 to 3.4 M |
-| 7. Networking, addresses | DHCP, Ports, ARP, Subnetting, OSI Model | 4 | 2.6 to 4.5 M |
+| 7. Networking, addresses | Ports, ARP, Subnetting, OSI Model | 3 or 4 | 2.1 to 3.6 M |
 | 8. Touch-ups | NAT, Switch, MAC Address, Packets, Load Balancers | none | 1.2 to 2.2 M |
-| **Everything left** | 14 | | **5.8 to 10.1 M** |
+| **Everything left** | 13 | | **5.3 to 9.2 M** |
