@@ -236,3 +236,25 @@ test('without its window the pane has the line, with the message’s words in it
   expect(box.querySelector('.beats__kind')!.textContent).toBe('SYN-ACK');
   expect(box.querySelector('.beats__say')!.textContent).toBe('Accepts the connection.');
 });
+
+test('SMTP: the message is on its way from the moment it sets off until the reply to it is taken in', () => {
+  const own = smtp.units[0]!;
+  const events = own.steps[2]!.events;
+  const at = events.findIndex((e) => e.type === 'message' && e.tag === 'MESSAGE');
+  const where = (index: number, taken: boolean) =>
+    /Message ([^,]*)/.exec(has(render(<SceneBeats unit={own} step={own.steps[2]!} derived={deriveState(smtp, 3, index)} flight={events[index]!} taken={taken} speed={1} fit={fitOf(769, 498)} tag={createRef()} />).container)!)![1];
+  expect([where(at - 1, true), where(at, false), where(at, true), where(at + 1, false), where(at + 1, true)]).toEqual(['on your laptop', 'on its way', 'on its way', 'on its way', 'on your server']);
+});
+
+test('SMTP: to and from the resolver the words keep off your mail server’s name', () => {
+  const e = { from: 'resolver', to: 'out' } as MessageEvent;
+  for (const [w, h] of [[650, 201], [602, 151], [375, 235], [470, 273]] as const) {
+    const fit = fitOf(w, h, h, false, SMTP);
+    const name = { l: fit.x + 526 * fit.scale - 128, t: fit.y + 76 * fit.scale - 9, b: fit.y + 76 * fit.scale };
+    // Down from the resolver to the middle router, and along to the server.
+    for (let i = 0; i <= 40; i += 1) {
+      const [left, top] = tagAt(e, [226 + i * 0.3, 60 + i * 2.8], [120, 21], fit, w);
+      expect(left + 120 <= name.l || top >= name.b || top + 21 <= name.t, `${w}×${h} ${i}`).toBe(true);
+    }
+  }
+});

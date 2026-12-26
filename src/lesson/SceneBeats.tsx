@@ -220,6 +220,9 @@ const UNDER = 17;
  */
 const FRONT = { edge: 378, turn: 205, end: 300, cable: { x: 237, y: 177, fall: 0.538 }, server: 406, under: 12 };
 
+/** Your mail server's name where the places keep their names alone (beats.css): its baseline, its two ends in the figure's units, and its width at 12px. */
+const NAME = { y: 76, from: 380, to: 526, w: 130 };
+
 /**
  * Where a message's words stand: inside the pane, and clear of the column beside the map. To and from a server they keep to one
  * level (`LANE`), under all there is on the way. To and from the resolver, which stands higher, they follow the message up,
@@ -241,6 +244,12 @@ export function tagAt(e: MessageEvent, [x, y]: readonly [number, number], [w, h]
     if (fit.deep) left = Math.min(left, px(FRONT.edge) - w);
     const past = Math.max(0, (left - fit.x) / fit.scale - LAPTOP_END);
     if (e.from === 'resolver' || e.to === 'resolver') top = Math.min(LANE, Math.max(y + UNDER, LANE - past));
+    // Your mail server's name stands right of the resolver's line: beside it the words keep left of it, and come back as they pass under it.
+    if (fit.deep && fit.names) {
+      const beside = Math.min(1, Math.max(0, 1 - ((top - NAME.y) * fit.scale - 3) / 16));
+      const edge = fit.room === 'narrow' ? px(NAME.from) : px(NAME.to) - NAME.w;
+      left = inPane(left - beside * Math.max(0, left + w + 6 - edge));
+    }
   }
   // On the narrowest phones' map that level is in the band, whose words come first.
   return [left, Math.min(fit.y + top * fit.scale, fit.side ? Infinity : fit.band.top - h)];
@@ -397,8 +406,9 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
   const window = windowOf(unit);
   const key = moving === null ? '' : `${moving.id} ${moving.tag}`;
   const before = lookOf(window, keysOf(derived));
-  const look = taken ? lookOf(window, [...keysOf(derived), key]) : before;
-  const fresh = taken && JSON.stringify(look) !== JSON.stringify(before);
+  const shown = taken || (window.leaves?.includes(key) ?? false);
+  const look = shown ? lookOf(window, [...keysOf(derived), key]) : before;
+  const fresh = shown && JSON.stringify(look) !== JSON.stringify(before);
   const asked = taken && moving?.kind === 'response' ? null : (window.asks?.[key] ?? null);
   const { band } = fit;
   // From the laptop's near corner on the map, straight to what the browser has: down, or across to the column beside it.

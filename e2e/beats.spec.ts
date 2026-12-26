@@ -1,0 +1,185 @@
+import { expect, test, type Page } from '@playwright/test';
+import { figureSnapshot, hydrated } from './support';
+
+/**
+ * The Network pane one beat at a time, in the built page (D31 and D32; prototypes/d31-cases.md, attack cases 3, 6, 8, 10,
+ * 11 and 13). The page's clock is the test's, so a step is looked at moment by moment. Every size is set here.
+ */
+test.beforeEach(({}, info) => test.skip(info.project.name !== 'd1440-dark', 'sizes and themes are set in the test'));
+
+const TOUR = '/how-the-internet-works/what-is-';
+
+/** Opens a step with the clock stopped at its start; it plays as the clock is moved on. */
+async function start(page: Page, lesson: string, step: number, [width, height]: readonly [number, number]): Promise<void> {
+  await page.setViewportSize({ width, height });
+  await page.goto(`${TOUR}${lesson}?step=${step}`);
+  await hydrated(page);
+  await page.evaluate(() => document.fonts.ready);
+  for (let i = 0; i < 20 && (await page.locator('.beats').count()) === 0; i += 1) await page.clock.runFor(50);
+  await expect(page.locator('.beats')).toHaveCount(1);
+}
+
+/** What runs into what in the pane, what leaves it, and what is cut in it, as it is now. */
+const faults = (page: Page): Promise<string[]> =>
+  page.evaluate(() => {
+    const figure = document.querySelector('.stage__figure')!;
+    const pane = figure.getBoundingClientRect();
+    type Box = { is: string; group: string; l: number; t: number; r: number; b: number };
+    const boxes: Box[] = [];
+    // Of a line of type, what its letters take: the box of the line is taller by the space round them.
+    const add = (el: Element, group: string, trim: number) => {
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0 || getComputedStyle(el).visibility === 'hidden') return;
+      boxes.push({ is: el.textContent!.trim().slice(0, 24), group, l: r.left, t: r.top + trim, r: r.right, b: r.bottom - trim });
+    };
+    figure.querySelectorAll('.beats__kind, .beats__way, .beats__count, .beats__say').forEach((el, i) => add(el, `line ${i}`, 2));
+    figure.querySelectorAll('.beats__has').forEach((el) => add(el, 'window', 0));
+    figure.querySelectorAll('.nm-call text').forEach((el, i) => add(el, `name ${i}`, 3));
+    figure.querySelectorAll('.beats__tag:not([data-taken])').forEach((el) => add(el, 'words', 0));
+    const out: string[] = [];
+    for (const b of boxes) if (b.l < pane.left - 1 || b.r > pane.right + 1 || b.t < pane.top - 1 || b.b > pane.bottom + 1) out.push(`out of the pane: ${b.is}`);
+    boxes.forEach((a, i) => {
+      for (const b of boxes.slice(i + 1)) if (Math.min(a.r, b.r) - Math.max(a.l, b.l) > 1 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 1) out.push(`${a.group} "${a.is}" and ${b.group} "${b.is}"`);
+    });
+    for (const el of figure.querySelectorAll('.beats__has, .beats__has > *, .beats__say')) if (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) out.push(`cut: ${el.className}`);
+    return out;
+  });
+
+const SIZES = [[720, 450], [640, 360], [844, 390], [1280, 720]] as const;
+for (const [lesson, steps] of [['http', 5], ['tcp', 6], ['smtp', 6]] as const)
+  for (const size of SIZES)
+    test(`${lesson} at ${size.join('×')}: at every moment nothing in the pane overlaps, and nothing is cut`, async ({ page }) => {
+      test.setTimeout(300_000);
+      await page.clock.install({ time: 0 });
+      for (let step = 1; step <= steps; step += 1) {
+        await start(page, lesson, step, size);
+        // The longest step is 20 s. The words stand still for a second or more at each end of a ride.
+        for (let ms = 0; ms <= 21_000; ms += 700) {
+          expect(await faults(page), `step ${step}, ${ms} ms`).toEqual([]);
+          await page.clock.runFor(700);
+        }
+      }
+    });
+
+test('HTTP, the connection: the words ride, the window takes the reply in before the log has it, and it never contradicts the line', async ({ page }) => {
+  await page.clock.install({ time: 0 });
+  await start(page, 'http', 3, [1280, 720]);
+  const seen: { words: string | null; say: string; has: string; rows: number }[] = [];
+  for (let ms = 0; ms <= 14_000; ms += 100) {
+    seen.push(
+      await page.evaluate(() => {
+        const tag = document.querySelector<HTMLElement>('.beats__tag');
+        return {
+          words: tag !== null && getComputedStyle(tag).visibility === 'visible' ? tag.textContent : null,
+          say: document.querySelector('.beats__say')!.textContent!,
+          has: document.querySelector('.beats__has')!.getAttribute('aria-label')!,
+          rows: document.querySelectorAll('.console__log tbody tr:not(:has(td[data-idle]))').length,
+        };
+      }),
+    );
+    await page.clock.runFor(100);
+  }
+  expect([...new Set(seen.map((s) => s.words).filter((w) => w !== null))]).toEqual(['SYN', 'SYN-ACK', 'ACK']);
+  const open = seen.findIndex((s) => s.has.includes('connection open'));
+  expect(seen[open]).toMatchObject({ words: 'SYN-ACK', say: 'Accepts the connection.' });
+  // The SYN-ACK's own row comes as its play ends, about a second later.
+  const before = seen[open]!.rows;
+  expect(seen.slice(open, open + 5).map((s) => s.rows)).toEqual(Array.from({ length: 5 }, () => before));
+  expect(seen.at(-1)!.rows).toBe(before + 2);
+  for (const s of seen) if (s.say.includes('is open')) expect(s.has).toContain('connection open');
+});
+
+test('a window resized in the middle of a ride: the words stay under the message, and the step ends on the same picture', async ({ page }) => {
+  await page.clock.install({ time: 0 });
+  const end = async () => {
+    await page.clock.runFor(22_000);
+    return { map: await figureSnapshot(page), beats: await page.locator('.beats').innerHTML() };
+  };
+  await start(page, 'http', 4, [1280, 720]);
+  const plain = await end();
+  await start(page, 'http', 4, [1280, 720]);
+  await page.clock.runFor(1900);
+  for (const [width, height] of [[375, 667], [1280, 720]] as const) {
+    await page.setViewportSize({ width, height });
+    await expect(page.locator('.stage__figure')).toHaveAttribute('data-room', 'phone');
+    await expect.poll(() => faults(page)).toEqual([]);
+    const words = (await page.locator('.beats__tag').boundingBox())!;
+    const message = await page.evaluate(() => {
+      const [slab] = [...document.querySelectorAll<SVGGElement>('.stage__figure .nm-tag')].filter((g) => Number(getComputedStyle(g).opacity) > 0.5);
+      const { x, y, width } = slab!.getBoundingClientRect();
+      return { x, y, width };
+    });
+    expect(Math.abs(words.x + words.width / 2 - message.x - message.width / 2)).toBeLessThan(width < 500 ? 60 : 30);
+    expect(words.y).toBeGreaterThan(message.y);
+  }
+  expect(await end()).toEqual(plain);
+});
+
+test('without JavaScript the page has the plain map, whole, and none of the beats', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 720 }, baseURL });
+  const page = await context.newPage();
+  await page.goto(`${TOUR}http`);
+  await expect(page.locator('.stage__figure svg[data-figure]')).toBeVisible();
+  await expect(page.locator('.beats, .stage__figure[data-beats]')).toHaveCount(0);
+  await context.close();
+});
+
+test('with the keyboard alone a step is reached, played again and left, and the pane takes no focus', async ({ page }) => {
+  await page.clock.install({ time: 0 });
+  await start(page, 'tcp', 1, [1280, 720]);
+  await page.keyboard.press('ArrowRight');
+  await page.clock.runFor(21_000);
+  await expect(page.locator('.beats__say')).toHaveText('Confirms that everything up to byte 120 arrived.');
+  for (let i = 0; i < 60 && !(await page.evaluate(() => document.activeElement?.matches('.cbtn--replay') ?? false)); i += 1) {
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => document.activeElement?.closest('.stage__figure') === null)).toBe(true);
+  }
+  await page.keyboard.press('Enter');
+  await page.clock.runFor(300);
+  await expect(page.locator('.beats__tag')).toHaveText('BYTES 1–120');
+  await page.keyboard.press('ArrowLeft');
+  await page.clock.runFor(300);
+  await expect(page.locator('.beats__tag')).toHaveText('SYN');
+});
+
+for (const theme of ['dark', 'light'] as const)
+  test(`every word of the pane has a contrast of 4.5 or more, ${theme}`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.emulateMedia({ colorScheme: theme });
+    await page.clock.install({ time: 0 });
+    const low = new Set<string>();
+    for (const [lesson, steps] of [['http', 5], ['tcp', 6], ['imap', 5]] as const)
+      for (let step = 1; step <= steps; step += 1) {
+        await start(page, lesson, step, [1280, 720]);
+        for (let ms = 0; ms < 21_000; ms += 3000) {
+          const found = await page.evaluate(() => {
+            const paint = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+            const rgb = (color: string): number[] => {
+              paint.clearRect(0, 0, 1, 1);
+              paint.fillStyle = color;
+              paint.fillRect(0, 0, 1, 1);
+              return [...paint.getImageData(0, 0, 1, 1).data];
+            };
+            const light = (c: number[]) => {
+              const [r, g, b] = c.slice(0, 3).map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4)) as [number, number, number];
+              return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            };
+            const out: string[] = [];
+            for (const el of document.querySelectorAll('.beats :is(b, span, dt, dd, i, mark, p, pre), .stage__figure .nm-call text')) {
+              if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim() !== '') || el.getClientRects().length === 0) continue;
+              const style = getComputedStyle(el);
+              if (style.visibility === 'hidden' || el.closest('[data-taken]')) continue;
+              let under: Element | null = el;
+              while (under !== null && rgb(getComputedStyle(under).backgroundColor)[3]! < 255) under = under.parentElement;
+              const [a, b] = [light(rgb(el instanceof SVGElement ? style.fill : style.color)), light(rgb(under === null ? '#fff' : getComputedStyle(under).backgroundColor))];
+              const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+              if (ratio < 4.5) out.push(`${el.className || el.tagName} "${el.textContent!.slice(0, 20)}" ${ratio.toFixed(2)}`);
+            }
+            return out;
+          });
+          found.forEach((f) => low.add(`${lesson} ${step}: ${f}`));
+          await page.clock.runFor(3000);
+        }
+      }
+    expect([...low]).toEqual([]);
+  });

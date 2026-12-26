@@ -49,6 +49,8 @@ interface Window {
   phone?: { has: number; narrow: number; lines: number };
   rows: Record<string, Row['value']>;
   changes: Record<string, Change>;
+  /** The messages whose change shows as they set off, not as they are taken in: the mail itself, on its way. */
+  leaves?: readonly string[];
   /** What a message is asking for, or bringing: marked from its request until its reply is taken in. */
   asks?: Record<string, string>;
 }
@@ -107,7 +109,7 @@ export const WINDOWS: Record<string, Window> = {
     rows: { 'IP address': not('not known yet'), Connection: not('not open yet'), [WATCHER]: not('nothing yet') },
     changes: {
       'm1 LOOKUP': row(WATCHER, is('the name')),
-      'm2 ANSWER': row('IP address', is('198.51.100.7')),
+      'm2 ANSWER': row('IP address', is('198.51.100.7'), { [WATCHER]: is('name and address', 'name, IP') }),
       'm3 SYN': row('Connection', way('asked for'), { [WATCHER]: is('both addresses', 'addresses') }),
       'm4 SYN-ACK': OPENING.synAck,
       'm6 CLIENT HELLO': row('Connection', OPENING.tls, { [WATCHER]: is('the name') }),
@@ -190,6 +192,7 @@ export const WINDOWS: Record<string, Window> = {
       'm33 MESSAGE': row('Message', way('on its way')),
       'm34 250': row('Message', is('on Sam’s server')),
     },
+    leaves: ['m17 MESSAGE', 'm33 MESSAGE'],
   },
   pop3: {
     name: 'Your mail app',
