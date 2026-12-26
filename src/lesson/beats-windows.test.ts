@@ -19,7 +19,7 @@ test('each lesson in beats has a window, and each change belongs to a message of
   for (const [id, w] of Object.entries(WINDOWS)) {
     const own = new Set(keys(id));
     const lost = messages(id).filter((m) => m.outcome === 'dropped').map((m) => `${m.id} ${m.tag}`);
-    for (const key of [...Object.keys(w.changes), ...Object.keys(w.asks ?? {})]) expect(own.has(key), `${id}: ${key}`).toBe(true);
+    for (const key of [...Object.keys(w.changes), ...Object.keys(w.asks ?? {}), ...(w.leaves ?? [])]) expect(own.has(key), `${id}: ${key}`).toBe(true);
     for (const key of lost) expect(w.changes, `${id}: ${key}`).not.toHaveProperty([key]);
   }
 });

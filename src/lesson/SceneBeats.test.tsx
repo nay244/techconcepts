@@ -139,6 +139,7 @@ test('the map is set for the lowest the pane gets in the step, so the table’s 
 /** D32 (prototypes/d32-beats.md): the lessons with three rows in the window, and SMTP's lower map. */
 const THREE_ROWS = kindOf(tcp.units[0]!);
 const SMTP = kindOf(smtp.units[0]!);
+const PLAIN_KIND = kindOf(unit);
 
 test('a window of three rows has its height, and a sentence of three lines room over it, down to the owner’s own window', () => {
   for (const [w, h] of [[650, 252], [650, 201], [650, 171], [602, 195], [602, 151]] as const) {
@@ -257,4 +258,27 @@ test('SMTP: to and from the resolver the words keep off your mail server’s nam
       expect(left + 120 <= name.l || top >= name.b || top + 21 <= name.t, `${w}×${h} ${i}`).toBe(true);
     }
   }
+});
+
+test('SMTP: to and from Sam’s server the words keep over his name, wherever the map is small', () => {
+  const e = { from: 'in', to: 'out' } as MessageEvent;
+  for (const [w, h] of [[375, 235], [375, 186], [320, 186], [650, 201], [602, 151]] as const) {
+    const fit = fitOf(w, h, h, false, SMTP);
+    // Along the cable, from his server to the router over it.
+    for (let i = 0; i <= 40; i += 1) {
+      const [left, top] = tagAt(e, [400 - i * 4.1, 265 - i * 2.2], [88, 21], fit, w);
+      expect(top + 21, `${w}×${h} ${i}`).toBeLessThanOrEqual(fit.y + 300 * fit.scale - 9);
+      expect(left).toBeGreaterThanOrEqual(fit.side ? fit.band.left + fit.band.width : 0);
+    }
+  }
+});
+
+test('once a pane holds the window, a higher one does too', () => {
+  for (const kind of [PLAIN_KIND, THREE_ROWS, SMTP])
+    for (const w of [320, 375, 602, 650, 720, 769, 900, 1050])
+      for (let h = 156, held = false; h <= 600; h += 1) {
+        const { alone } = fitOf(w, h, h, false, kind);
+        expect(held && alone, `${w}×${h}`).toBe(false);
+        held ||= !alone;
+      }
 });

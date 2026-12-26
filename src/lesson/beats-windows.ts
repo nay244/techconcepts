@@ -199,7 +199,7 @@ export const WINDOWS: Record<string, Window> = {
     address: 'mail.example.net',
     alone: 'name',
     phone: { has: 177, narrow: 158, lines: 4 },
-    rows: { Connection: not('not open yet'), Login: not('not yet'), 'On the server': not('not checked yet', 'not yet') },
+    rows: { Connection: not('not open yet'), Login: not('not yet'), 'On the server': not('not checked yet', 'not checked') },
     changes: {
       'm1 SYN': OPENING.syn,
       'm2 SYN-ACK': OPENING.synAck,
@@ -223,7 +223,7 @@ export const WINDOWS: Record<string, Window> = {
     address: 'mail.example.net',
     alone: 'name',
     phone: { has: 177, narrow: 158, lines: 5 },
-    rows: { Connection: not('not open yet'), Login: not('not yet'), 'On the server': not('not opened yet', 'not yet') },
+    rows: { Connection: not('not open yet'), Login: not('not yet'), 'On the server': not('not opened yet', 'not opened') },
     changes: {
       'm1 SYN': OPENING.syn,
       'm2 SYN-ACK': OPENING.synAck,

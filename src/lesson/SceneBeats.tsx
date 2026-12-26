@@ -204,7 +204,8 @@ export function fitOf(w: number, h: number, least = h, bare = false, kind = PLAI
   const width = Math.min(w - 24, 720);
   const room = width < 340 ? 'narrow' : width < 500 ? 'phone' : 'wide';
   const height = Math.min(set - map.foot - 12, 92);
-  const lowest = Math.min(low - over(w, low, kind).foot - 12, 92);
+  // The map is sized to leave just this much: a tenth keeps the arithmetic's last digits out of it.
+  const lowest = Math.min(low - over(w, low, kind).foot - 12, 92) + 0.1;
   if (lowest < WHOLE.under[!three ? 'two' : room === 'narrow' ? 'narrow' : 'three']) return withoutWindow(w, h, bare, kind);
   const has = room === 'narrow' ? (phone?.narrow ?? 148) : room === 'phone' ? Math.max(phone?.has ?? 177, 0.44 * width) : Math.min(0.46 * width, 308);
   return { ...box, band: { left: (w - width) / 2, top: map.foot + down + 6, width, height }, has, room, close: height < 80, line: 'full' };
@@ -222,6 +223,10 @@ const FRONT = { edge: 378, turn: 205, end: 300, cable: { x: 237, y: 177, fall: 0
 
 /** Your mail server's name where the places keep their names alone (beats.css): its baseline, its two ends in the figure's units, and its width at 12px. */
 const NAME = { y: 76, from: 380, to: 526, w: 130 };
+/** And the baseline of Sam's, under his. */
+const SAM = 300;
+/** On a smaller map than this SMTP's five names run into each other, so it names the places its step touches. */
+export const TIGHT = 0.34;
 
 /**
  * Where a message's words stand: inside the pane, and clear of the column beside the map. To and from a server they keep to one
@@ -240,6 +245,12 @@ export function tagAt(e: MessageEvent, [x, y]: readonly [number, number], [w, h]
     const right = falling ? turn + ((x - cable.x) / (server - cable.x)) * (end - turn) : Math.min(turn + x - cable.x + 11, FRONT.edge);
     left = inPane(px(right) - w);
     if (falling) top = Math.max(LANE, cable.y + (right - cable.x) * cable.fall + under);
+    // Over Sam's name, which on a small map is close under his server; and as far to the left as the cable then asks.
+    if (fit.names) {
+      const over = SAM - 12 / fit.scale - h / fit.scale;
+      left = inPane(left - (Math.max(0, top - over) * fit.scale) / cable.fall);
+      top = Math.min(top, over);
+    }
   } else {
     if (fit.deep) left = Math.min(left, px(FRONT.edge) - w);
     const past = Math.max(0, (left - fit.x) / fit.scale - LAPTOP_END);

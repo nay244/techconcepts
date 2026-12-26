@@ -82,3 +82,9 @@ The switch is one line, the unit's id in `src/scenes/beats.ts`. It is not a less
 ## Checks a build must pass
 
 `src/scenes/drivers/net-map.beats.test.ts` and `src/lesson/SceneBeats.test.tsx`: only HTTP is on; the beats' times; sender, then receiver, then the change; the play ends on what `show` draws; reduced motion; an abort; each settled step's words; the pane's fit at twelve sizes: the words' level, the HTML whole, the larger map beside the column; and the map's place as the table gets its rows. The recorded timings and drawings of every net-map lesson (`net-map.durations`, `net-map.snapshot`) pass unedited. `net-map.snapshot` needed about 150 s on a busy machine, over its own 120 s limit, so it was run with a longer one.
+
+## Errata from the build review (2026-12-25)
+
+- The connection is "open" as the SYN-ACK arrives, not the ACK (RFC 9293 §3.5, §3.10.7.3).
+- A pane that cannot hold the whole window has none of it: the line and the map carry the step ([d32-beats.md](d32-beats.md), "A pane too short for the window").
+- The panel's own wiring has tests: `src/lesson/ScenePanel.beats.test.tsx` and `e2e/beats.spec.ts`.

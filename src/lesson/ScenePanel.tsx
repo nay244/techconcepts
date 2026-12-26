@@ -9,7 +9,7 @@ import { sceneViewOf, type PanelMark, type PlayOptions, type SceneDriver, type S
 import { DRIVERS } from '../scenes/drivers';
 import { SequenceView } from '../scenes/SequenceView';
 import { UnitPanel } from './panels/UnitPanel';
-import { backOf, SceneBeats, tagAt, useFit } from './SceneBeats';
+import { backOf, SceneBeats, tagAt, TIGHT, useFit } from './SceneBeats';
 
 export interface ScenePanelProps {
   unit: Unit;
@@ -294,6 +294,7 @@ export function ScenePanel({ unit, figure, figureData, derived, playback, reduce
                 'data-low': fit.low ? '' : undefined,
                 'data-line': fit.side && fit.line !== 'full' ? fit.line : undefined,
                 'data-alone': fit.alone ? '' : undefined,
+                'data-tight': fit.deep && !fit.alone && fit.scale < TIGHT ? '' : undefined,
                 'data-small': fit.scale < 0.64 ? '' : undefined,
                 'data-room': fit.room,
                 'data-close': fit.close ? '' : undefined,
