@@ -5,10 +5,11 @@ import { cite } from '../sources';
 
 /**
  * TCP/UDP, Networking Concepts lesson 11. Your browser fetches a page from example.net over TCP: a handshake first,
- * then three pieces; piece 2 is lost, piece 3 waits, the ACK says what is missing, piece 2 is sent again and the page is
+ * then three pieces; piece 2 is lost, piece 3 waits, the ACK covers only piece 1, piece 2 is sent again and the page is
  * whole (RFC 9293 sections 3.4, 3.5, 3.8). Then you are in a call with Sam over UDP: no handshake, packets straight away;
  * Sam's packet 2 is lost, nobody sends it again, packet 3 goes straight to the call app and the call goes on (RFC 768,
  * RFC 8085 section 3.3). Both losses land at the laptop, so one table, "What your laptop got", shows both lanes.
+ * The words follow docs/voice.md.
  *
  * The scene is the approved design's (prototypes/d12-batch-2.md sections 3.3, 2.2 variant A, 2.7 and 7): the web server
  * and the voice server stand on the map together for the whole unit, and the steps run TCP first, then UDP, in turn.
@@ -138,9 +139,9 @@ const step1: SceneEvent[] = [
     to: 'web',
     tag: 'SYN',
     kind: 'request',
-    info: 'SYN: hello',
-    plain: 'Hello. Let’s set up a connection.',
-    cues: status('Saying hello'),
+    info: 'SYN: open a connection',
+    plain: 'Asks to open a connection.',
+    cues: status('Opening a connection'),
     backing: traced('term-handshake', 'term-connection', 'fact-setup', 'fact-used', 'fact-ports'),
   }),
   piece({
@@ -150,8 +151,8 @@ const step1: SceneEvent[] = [
     to: 'laptop',
     tag: 'SYN-ACK',
     kind: 'response',
-    info: 'SYN-ACK: hello back',
-    plain: 'Hello back. I got your hello.',
+    info: 'SYN-ACK: accepted',
+    plain: 'Accepts the connection.',
     backing: traced('term-handshake', 'term-connection', 'fact-setup', 'fact-used', 'fact-ports'),
   }),
   piece({
@@ -162,7 +163,7 @@ const step1: SceneEvent[] = [
     tag: 'ACK',
     kind: 'request',
     info: 'ACK: connection open',
-    plain: 'OK. The connection is open.',
+    plain: 'Confirms. The connection is open.',
     cues: [{ cue: 'conn', arg: 'open laptop>web' }, ...status('Connected', 'status-known')],
     backing: traced('term-handshake', 'term-connection', 'fact-setup', 'fact-used', 'fact-ports'),
   }),
@@ -177,7 +178,7 @@ const step2: SceneEvent[] = [
     tag: 'REQUEST',
     kind: 'request',
     info: 'Request for the page',
-    plain: 'Your laptop asks for the page.',
+    plain: 'Asks for the page.',
     backing: traced('fact-used', 'fact-ports', 'term-connection'),
   }),
   piece({
@@ -188,7 +189,7 @@ const step2: SceneEvent[] = [
     tag: 'PIECE 1',
     kind: 'response',
     info: 'Piece 1 of the page',
-    plain: 'The server sends the page in pieces. Piece 1 arrives.',
+    plain: 'Sends the page in pieces. Piece 1 arrives.',
     backing: traced('fact-used', 'fact-ports', 'deep-messages'),
   }),
   got('s2-g1', 'add', '1', { piece: '1', page: 'Arrived', sam: DASH }, 'Piece 1 of the page arrived.', traced('fact-tcp-gives', 'deep-messages')),
@@ -200,7 +201,7 @@ const step2: SceneEvent[] = [
     tag: 'PIECE 2',
     kind: 'response',
     info: 'Piece 2 (lost)',
-    plain: 'Piece 2 is lost on the way, perhaps dropped by a busy router.',
+    plain: 'Piece 2 is lost on the way.',
     dropAt: 0.55,
     backing: traced('fact-loss', 'fact-used', 'fact-ports'),
   }),
@@ -212,7 +213,7 @@ const step2: SceneEvent[] = [
     tag: 'PIECE 3',
     kind: 'response',
     info: 'Piece 3: there’s a gap before it',
-    plain: 'Piece 3 arrives, but piece 2 is missing before it.',
+    plain: 'Piece 3 arrives, but piece 2 is missing.',
     cues: status('Piece 2 is missing'),
     backing: traced('fact-hold', 'fact-loss', 'fact-used', 'fact-ports'),
   }),
@@ -225,8 +226,8 @@ const step2: SceneEvent[] = [
     to: 'web',
     tag: 'ACK',
     kind: 'request',
-    info: 'ACK: got everything up to the end of piece 1',
-    plain: 'The laptop’s ACK says “got everything up to the end of piece 1”: piece 2 is missing.',
+    info: 'ACK: everything up to the end of piece 1',
+    plain: 'Confirms only up to the end of piece 1.',
     backing: traced('term-ack', 'fact-resend', 'fact-used', 'fact-ports'),
   }),
 ];
@@ -240,7 +241,7 @@ const step3: SceneEvent[] = [
     tag: 'PIECE 2',
     kind: 'response',
     info: 'Piece 2, sent again',
-    plain: 'The server sends piece 2 again. This time it arrives.',
+    plain: 'Sends piece 2 again. This time it arrives.',
     backing: traced('term-retransmission', 'fact-resend', 'fact-used', 'fact-ports'),
   }),
   got('s3-g2', 'update', '2', { page: 'Arrived, sent again' }, 'Piece 2 of the page arrived, sent again.', traced('term-retransmission', 'fact-resend')),
@@ -252,8 +253,8 @@ const step3: SceneEvent[] = [
     to: 'web',
     tag: 'ACK',
     kind: 'request',
-    info: 'ACK: got everything up to the end of piece 3',
-    plain: 'All three pieces are here, in order. The laptop says “got everything”.',
+    info: 'ACK: everything up to the end of piece 3',
+    plain: 'Confirms all three pieces.',
     cues: [...status('Page complete', 'status-done'), { cue: 'page', arg: 'text' }],
     backing: traced('term-ack', 'fact-tcp-gives', 'fact-hold', 'fact-used', 'fact-ports'),
   }),
@@ -268,7 +269,7 @@ const step4: SceneEvent[] = [
     tag: 'VOICE 1',
     kind: 'request',
     info: 'Your voice, packet 1: no handshake first',
-    plain: 'Your voice goes out as soon as you speak. There is no handshake first.',
+    plain: 'Sends your voice at once, with no handshake.',
     cues: [{ cue: 'url', arg: 'Call' }, ...status('In a call with Sam', 'status-known')],
     backing: traced('fact-used', 'term-connectionless', 'term-datagram', 'fact-setup', 'fact-ports'),
   }),
@@ -280,7 +281,7 @@ const step4: SceneEvent[] = [
     tag: 'SAM 1',
     kind: 'response',
     info: 'Sam’s voice, packet 1',
-    plain: 'Sam’s voice comes back the same way, one datagram at a time.',
+    plain: 'Sends Sam’s voice, one datagram at a time.',
     backing: traced('fact-used', 'term-datagram', 'fact-ports'),
   }),
   got('s4-g1', 'update', '1', { sam: 'Arrived' }, 'Sam’s voice, packet 1, arrived.', traced('fact-used', 'term-datagram')),
@@ -295,7 +296,7 @@ const step5: SceneEvent[] = [
     tag: 'SAM 2',
     kind: 'response',
     info: 'Sam’s voice, packet 2 (lost)',
-    plain: 'Sam’s packet 2 is lost on the way, perhaps dropped by a busy router.',
+    plain: 'Sam’s packet 2 is lost on the way.',
     dropAt: 0.5,
     backing: traced('fact-loss', 'fact-lost', 'fact-used', 'fact-ports'),
   }),
@@ -308,7 +309,7 @@ const step5: SceneEvent[] = [
     tag: 'SAM 3',
     kind: 'response',
     info: 'Sam’s voice, packet 3',
-    plain: 'Packet 3 goes straight to the call app, with no waiting.',
+    plain: 'Packet 3 goes straight to the call app.',
     cues: status('Talking, one packet lost'),
     backing: traced('fact-lost', 'why-2', 'fact-used', 'fact-ports'),
   }),
@@ -361,8 +362,8 @@ export default defineLesson({
         hook: 'An app’s data usually travels over TCP or UDP. TCP sets up a connection, checks that every piece arrived and sends again whatever didn’t. UDP just sends: no setup, no resending. Watch one piece go missing in each. TCP fills the gap and the page arrives whole; UDP carries on without it, and the call goes on.',
         hookBacking: { traces: ['lead-1', 'fact-two', 'term-ack', 'fact-lost', 'fact-used'] },
         description:
-          'TCP is like sending a long letter as numbered postcards and asking “got them all?”; anything missing is sent again. UDP is like a walkie-talkie: you just speak, and a crackled word is gone.',
-        backing: { analogy: true },
+          'Which one an app uses depends on what it needs. A web page, an email or a file needs every byte, so it usually goes over TCP and waits when a piece is lost. A call often goes over UDP, because sound that arrives too late to be played is as bad as sound that is lost.',
+        backing: { traces: ['why-1', 'why-2', 'fact-used'] },
         facts: [
           { label: 'Used for', value: 'TCP: web pages (except HTTP/3), email, files. UDP: typically calls and DNS lookups', backing: { traces: ['fact-used'] } },
           { label: 'Before any data', value: 'TCP: a handshake. UDP: nothing', backing: { traces: ['fact-setup'] } },
@@ -375,9 +376,9 @@ export default defineLesson({
         {
           id: 'handshake',
           title: 'TCP: Three-Way Handshake',
-          sub: 'Hello, hello back, OK',
+          sub: 'Three short messages open the connection',
           narrative:
-            'Your browser wants a page from example.net, and web pages usually travel over **TCP**. Before any data moves, TCP sets up a **connection** with a **three-way handshake**. The laptop says hello (SYN), the server says hello back (SYN-ACK), and the laptop says OK (ACK). Now the connection is open. That cost one round trip before the page could even be asked for.',
+            'Your browser wants a page from example.net, and web pages usually travel over **TCP**. Before any data moves, TCP sets up a **connection**, an agreed two-way path for data between the two computers. It takes three short messages, SYN, SYN-ACK and ACK, known as the TCP handshake, or **three-way handshake**. The laptop sends the SYN to ask for the connection, the server accepts with the SYN-ACK, and the laptop confirms with the ACK. Now the connection is open. That cost one round trip before the page could even be asked for.',
           deep: [
             {
               text: 'SYN means synchronize: each side tells the other the number its bytes start from, and the other acknowledges it.',
@@ -396,9 +397,9 @@ export default defineLesson({
         {
           id: 'tcp-loss',
           title: 'TCP: Packet Loss',
-          sub: 'One piece goes missing',
+          sub: 'One piece of the page is lost on the way',
           narrative:
-            'The laptop asks for the page, and the server sends it in pieces. Piece 1 arrives. Piece 2 is lost on the way, perhaps dropped by a busy router. Piece 3 arrives, but TCP hands bytes to the browser in order, so piece 3 has to wait. The laptop’s **acknowledgement** (ACK) still says “got everything up to the end of piece 1”: piece 2 is missing.',
+            'The laptop asks for the page, and the server sends it in pieces. Piece 1 arrives. Piece 2 is lost on the way, perhaps dropped by a busy router. Piece 3 arrives, but TCP hands bytes to the browser in order, so piece 3 has to wait. The laptop’s **acknowledgement** (ACK), a message saying how much data has arrived so far, still covers only the data up to the end of piece 1, because piece 2 is missing.',
           deep: [
             {
               text: 'An ACK names the next byte the laptop expects. While piece 2 is missing, every ACK names the same byte, which tells the server a piece is missing.',
@@ -408,7 +409,7 @@ export default defineLesson({
           facts: [
             { label: 'Piece 2', value: 'lost on the way', backing: { traces: ['fact-loss'] } },
             { label: 'Piece 3', value: 'arrived, waiting for piece 2', backing: { traces: ['fact-hold'] } },
-            { label: 'The ACK says', value: 'got everything up to the end of piece 1', backing: { traces: ['term-ack'] } },
+            { label: 'The ACK covers', value: 'everything up to the end of piece 1', backing: { traces: ['term-ack'] } },
           ],
           events: step2,
           backing: { traces: ['term-ack', 'fact-loss', 'fact-hold', 'fact-resend', 'fact-used', 'fact-ports', 'deep-messages', 'lead-1'] },
@@ -416,9 +417,9 @@ export default defineLesson({
         {
           id: 'retransmission',
           title: 'TCP: Retransmission',
-          sub: 'Sent again, then the page is whole',
+          sub: 'The server sends the lost piece again',
           narrative:
-            'The ACK told the server that piece 2 never arrived, so it sends piece 2 again: a **retransmission**. This time it arrives. The gap is filled, and the laptop hands all three pieces to the browser, in order, then confirms: “got everything”. The cost was the wait: piece 3 sat at the laptop until piece 2 came back.',
+            'The ACK told the server that piece 2 never arrived, so it sends piece 2 again: a **retransmission**. This time it arrives. The gap is filled, and the laptop hands all three pieces to the browser, in order, and its ACK now covers all three. The cost was the wait: piece 3 sat at the laptop until piece 2 came back.',
           deep: [
             {
               text: 'If no ACK came back at all, the server’s timer would run out and it would send the piece again anyway. And if the other end never answered, TCP would give up after a while and tell the app the connection failed.',
@@ -436,9 +437,9 @@ export default defineLesson({
         {
           id: 'udp-send',
           title: 'UDP: Connectionless Send',
-          sub: 'No hello, just send',
+          sub: 'The first packet already carries sound',
           narrative:
-            'Now you join a call with Sam. A call usually sends its sound over **UDP**. There’s no handshake: your first packet already carries sound. That’s **connectionless**: UDP never sets up a line. Each packet is a **datagram**, a message that travels on its own. Sam’s voice comes back the same way.',
+            'Now you join a call with Sam. A call usually sends its sound over **UDP**. There’s no handshake: your first packet already carries sound. That’s **connectionless**: UDP never sets up a connection. Each packet is a **datagram**, a message that travels on its own. Sam’s voice comes back the same way.',
           deep: [
             {
               text: 'UDP’s header is four 2-byte fields: source port, destination port, length and checksum. There’s no sequence number, no ACK and no window.',
@@ -457,7 +458,7 @@ export default defineLesson({
         {
           id: 'udp-loss',
           title: 'UDP: Packet Loss, No Retransmission',
-          sub: 'Lost, and nobody sends it again',
+          sub: 'The lost packet is not sent again',
           narrative:
             'Sam’s packet 2 is lost on the way, perhaps dropped by a busy router. UDP doesn’t send it again: there’s no ACK to notice it’s missing. Packet 3 goes straight to the call app, with no waiting. The app has to cope with the gap itself, and the call goes on. In a call, a resend would only help if it arrived in time to be played.',
           deep: [
@@ -479,31 +480,26 @@ export default defineLesson({
         lead: [
           {
             id: 'lead-1',
-            text: 'TCP and UDP both carry an app’s data from port to port. TCP sets up a connection, numbers the bytes and sends again whatever is lost, so the app gets every byte in order, or hears that the connection failed. UDP just sends each message on its own: no setup, no resending.',
+            text: 'TCP and UDP both carry an app’s data from port to port. TCP sets up a connection, numbers the bytes and sends again whatever is lost, so the app gets every byte in order, or is told that the connection failed. UDP just sends each message on its own: no setup, no resending.',
             cite: [tcp('2.2'), tcp('3.4'), tcp('3.8'), tcp('3.8.3'), RFC768_INTRO, RFC768_FIELDS, rfc('rfc-8085', '1'), rfc('rfc-8085', '3.3'), MS_SOCKET_PARAMS, MS_SOCKET_REMARKS, BSD_SOCKET],
-          },
-          {
-            id: 'lead-2',
-            text: 'TCP is like sending a long letter as numbered postcards and asking “got them all?”; anything missing is sent again. UDP is like a walkie-talkie: you just speak, and a crackled word is gone.',
-            analogy: true,
           },
         ],
         terms: [
           {
             id: 'term-connection',
-            idea: 'An agreed two-way line, set up before any data moves',
+            idea: 'An agreed two-way path for data, set up before any data moves',
             name: 'Connection',
             cite: [tcp('3.5'), tcp('2.2'), MS_SOCKET_REMARKS, BSD_SOCKET],
           },
           {
             id: 'term-handshake',
-            idea: 'Hello, hello back, OK',
+            idea: 'Three short messages, SYN, SYN-ACK and ACK, that open a connection',
             name: 'Three-way handshake',
             cite: [tcp('3.5')],
           },
           {
             id: 'term-ack',
-            idea: '“Got everything up to here”',
+            idea: 'A message saying how much data has arrived so far',
             name: 'Acknowledgement (ACK)',
             cite: [tcp('3.4'), tcp('3.1')],
           },
@@ -515,7 +511,7 @@ export default defineLesson({
           },
           {
             id: 'term-flow-control',
-            idea: 'The receiver saying how much more it can take',
+            idea: 'The receiver saying how much more data it can take',
             name: 'Flow control',
             cite: [tcp('3.8.6'), RFC1122_SUITE],
           },
@@ -596,7 +592,7 @@ export default defineLesson({
           {
             id: 'fact-setup',
             label: 'Before any data',
-            value: 'TCP: a three-way handshake (SYN, SYN-ACK, ACK), one round trip. UDP: nothing',
+            value: 'TCP: a three-way handshake, one round trip. The computer that wants to connect sends SYN, the other accepts with SYN-ACK, and the first confirms with ACK. UDP: nothing',
             cite: [tcp('3.5'), rfc('rfc-7413', '1'), RFC768_INTRO, rfc('rfc-8085', '1')],
           },
           {
@@ -709,7 +705,7 @@ export default defineLesson({
           options: [
             {
               text: 'No. It sends again whatever is lost, but if the other end stops answering, it gives up and tells the app.',
-              feedback: 'Right. The app gets every byte in order, or hears that the connection failed.',
+              feedback: 'Right. The app gets every byte in order, or is told that the connection failed.',
               cite: [tcp('3.8.3'), MS_SOCKET_REMARKS, BSD_SOCKET],
             },
             {
