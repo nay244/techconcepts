@@ -16,6 +16,8 @@ svg.nm .nm-conn { stroke: var(--lit-b); stroke-width: 4px; opacity: .8; }
 svg.nm .nm-glow { fill: url(#lm-top); } svg.nm .nm-glow.on { opacity: .92; }
 svg.nm .nm-px { fill: #ee6a1c; opacity: 1; } svg.nm .nm-px.soft { fill: #e9a878; } svg.nm .nm-page-bg { fill: #fff4e9; }
 svg.nm .nm-url { fill: #c4ccd1; }
+/* The laptop's screen is black until its page arrives: hidden here too, so it does not fade out as the script lands. */
+.js svg.nm #nm-page [data-part] { opacity: 0; }
 .js .map { position: absolute; inset: 0 0 -150px; margin: 0; -webkit-mask-image: linear-gradient(#000 calc(100% - 130px), transparent); mask-image: linear-gradient(#000 calc(100% - 130px), transparent); }
 .js .map svg { width: 100%; height: 100%; }
 /* What stands over the map: names of places, and what a message says. Sizes stay put while the camera moves. */

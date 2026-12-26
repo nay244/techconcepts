@@ -80,6 +80,8 @@ function scene(): void {
   }
   function say(): void {
     play.firstElementChild!.textContent = playing ? 'Pause' : 'Play';
+    // Less motion asked for while the focus is on Play: the focus goes to Next, or to what follows at the end, not to nowhere.
+    if (calm.matches && document.activeElement === play) (next.disabled ? $('.end .key', stage) : next).focus({ preventScroll: true });
     play.hidden = calm.matches;
   }
 
@@ -106,7 +108,7 @@ function scene(): void {
   function fit(): void {
     if (frameOf.wide || !step) return;
     const caption = steps[step - 1]!;
-    const foot = step === END ? 28 : 140;
+    const foot = step === END ? 28 : Math.max(140, ctl.offsetHeight + 26);
     frameOf.sheet = Math.min(Math.max(caption.scrollHeight + foot, 300), frameOf.H * 0.66);
     stage.style.setProperty('--sheet', `${Math.round(frameOf.sheet)}px`);
   }
@@ -122,7 +124,9 @@ function scene(): void {
     frameOf.roof = head + 6 + Math.min(Math.max(W * 0.042, 48), 64) + 10 + 14;
     frameOf.capRight = wide ? caption.offsetLeft + caption.offsetWidth + 22 : 12;
     stage.style.setProperty('--lift', `${-open + 6}px`);
-    frameOf.barFoot = head + open + parseFloat(getComputedStyle($('.enter__key')).height);
+    stage.style.setProperty('--enter', `${enter.offsetHeight}px`);
+    stage.style.setProperty('--ctl', `${ctl.offsetHeight}px`);
+    frameOf.barFoot = head + open + enter.offsetHeight;
     picture.repaint();
     fit();
   }
@@ -135,21 +139,24 @@ function scene(): void {
 
   enter.setAttribute('role', 'button');
   const modified = (e: MouseEvent | KeyboardEvent): boolean => e.ctrlKey || e.metaKey || e.shiftKey || e.altKey;
+  /** A key with a modifier is the browser's, and one that is putting a character together is the input method's. */
+  const theirs = (e: KeyboardEvent): boolean => modified(e) || e.isComposing;
   enter.addEventListener('click', (e) => {
     if (modified(e)) return; // the link opens in a new tab or window, as any link does
     e.preventDefault();
     start();
   });
   enter.addEventListener('keydown', (e) => {
+    if (theirs(e)) return;
     if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault();
-    else if (e.key === ' ' && !modified(e)) {
+    else if (e.key === ' ') {
       e.preventDefault();
       start();
     }
   });
   // The real key works from the top of the page too, while nothing else has the focus.
   addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.repeat && !modified(e) && document.activeElement === document.body && seen && step === 0 && scrollY < 80) start();
+    if (e.key === 'Enter' && !e.repeat && !theirs(e) && document.activeElement === document.body && seen && step === 0 && scrollY < 80) start();
   });
   $('#again').addEventListener('click', () => {
     go(1, true);
@@ -183,16 +190,24 @@ function scene(): void {
     },
     { threshold: 0.25 },
   ).observe(stage);
-  new ResizeObserver(() => {
-    const size = `${frameOf.W}x${frameOf.H}`;
+  // The words, the bar and the controls too: their sizes change under a stage that keeps its own (enlarged text, a
+  // rotation that the key is still easing through), and the picture is placed against them.
+  const resized = new ResizeObserver(() => {
+    const before = `${frameOf.W}x${frameOf.H}x${step ? 0 : frameOf.barFoot}`;
     measure();
-    if (`${frameOf.W}x${frameOf.H}` !== size) picture.cut();
+    if (`${frameOf.W}x${frameOf.H}x${step ? 0 : frameOf.barFoot}` !== before) picture.cut();
     wait();
-  }).observe(stage);
+  });
+  for (const el of [stage, $('.open', stage), enter, ctl]) resized.observe(el);
 
   measure();
   picture.draw(0, 0, 0);
   enter.style.setProperty('--done', '0');
+  // Enter pressed before this script ran was followed as the link it is, to #steps: the scene it asked for starts now.
+  if (location.hash === '#steps') {
+    history.replaceState(history.state, '', location.pathname + location.search);
+    start();
+  }
   // The faces may arrive after a reader has pressed Enter: what was measured in the fallback is measured again.
   document.fonts.ready.then(remeasure);
   document.fonts.addEventListener('loadingdone', remeasure);

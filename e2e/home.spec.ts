@@ -816,3 +816,205 @@ test.describe('the laptops’ screens', () => {
     await read('step 5', 1);
   });
 });
+
+// ---------------------------------------------------------------- the six the other pages' reviews failed on
+
+/** Presses Enter with the page's own clock, and waits for the first step. */
+async function press(page: Page): Promise<void> {
+  await page.locator('#enter').click();
+  await expect.poll(() => onStep(page)).toBe('1');
+}
+
+/** The words of the page that are cut, run over each other or stand outside the window, and anything but the header that reaches past its right edge. */
+const faults = (page: Page): Promise<string[]> =>
+  page.evaluate(() => {
+    const shows = (el: Element): boolean => {
+      let opacity = 1;
+      for (let a: Element | null = el; a; a = a.parentElement) {
+        const c = getComputedStyle(a);
+        if (c.display === 'none' || c.visibility === 'hidden') return false;
+        opacity *= Number(c.opacity);
+      }
+      return opacity > 0.05;
+    };
+    const texts: { words: string; el: Element; rects: DOMRect[] }[] = [];
+    const walker = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const words = node.textContent!.trim();
+      const el = node.parentElement!;
+      // Not the words over the drawing (.over): where they stand is the picture's business, which is on hold.
+      if (!words || el.closest('svg, script, .sr, .over, .said') || !shows(el)) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      let rects = [...range.getClientRects()].filter((r) => r.width > 1);
+      // The caption scrolls: a line past its foot is reached, not cut.
+      const scroller = el.closest('.is-playing #steps');
+      if (scroller) {
+        const s = scroller.getBoundingClientRect();
+        rects = rects.filter((r) => r.top >= s.top - 2 && r.bottom <= s.bottom + 2);
+      }
+      texts.push({ words: words.slice(0, 24), el, rects });
+    }
+    const bad = new Set<string>();
+    for (const { words, el, rects } of texts) {
+      const size = parseFloat(getComputedStyle(el).fontSize);
+      for (const r of rects) {
+        if (r.left < -1 || r.right > innerWidth + 1) bad.add(`outside: ${words}`);
+        for (let a: Element | null = el; a && a !== document.body && a.id !== 'steps'; a = a.parentElement) {
+          const c = getComputedStyle(a);
+          const box = a.getBoundingClientRect();
+          if ((c.overflowX !== 'visible' && (r.left < box.left - 1 || r.right > box.right + 1)) || (c.overflowY !== 'visible' && (r.top < box.top - size * 0.2 || r.bottom > box.bottom + size * 0.2))) {
+            bad.add(`cut: ${words}`);
+          }
+        }
+      }
+    }
+    texts.forEach((a, i) =>
+      texts.slice(i + 1).forEach((b) => {
+        if (a.el.contains(b.el) || b.el.contains(a.el)) return;
+        for (const p of a.rects)
+          for (const q of b.rects) {
+            if (Math.min(p.right, q.right) - Math.max(p.left, q.left) > 2 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > Math.min(p.height, q.height) * 0.3) bad.add(`over: ${a.words} / ${b.words}`);
+          }
+      }),
+    );
+    const box = (s: string): DOMRect | null => {
+      const el = document.querySelector(s);
+      return el && shows(el) ? el.getBoundingClientRect() : null;
+    };
+    const stage = box('#stage')!;
+    for (const s of ['.open', '.enter', '.ctl']) {
+      const r = box(s);
+      if (r && (r.bottom > stage.bottom + 1 || r.left < -1 || r.right > innerWidth + 1)) bad.add(`out of the stage: ${s}`);
+    }
+    for (const [p, q] of [['.open', '.enter'], ['.enter', '.is-playing .step.is-on'], ['.ctl', '.is-playing .step.is-on']] as const) {
+      const a = box(p);
+      let b = box(q);
+      const scroller = box('#steps');
+      if (a && b && scroller && q !== '.enter') b = new DOMRect(b.x, Math.max(b.top, scroller.top), b.width, Math.max(0, Math.min(b.bottom, scroller.bottom) - Math.max(b.top, scroller.top)));
+      if (a && b && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2) bad.add(`${p} over ${q}`);
+    }
+    // F32: the header's own overflow at enlarged text is the header's.
+    const inClip = (el: Element): boolean => {
+      for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) if (getComputedStyle(a).overflowX !== 'visible') return true;
+      return false;
+    };
+    for (const el of document.querySelectorAll('body *:not(.site-head, .site-head *)')) {
+      const r = el.getBoundingClientRect();
+      if (r.width && r.right > document.documentElement.clientWidth + 1 && !inClip(el)) bad.add(`sideways: ${el.tagName}.${el.getAttribute('class')}`);
+    }
+    return [...bad];
+  });
+
+test.describe('15. enlarged text', () => {
+  const enlarge = (page: Page, percent: number) =>
+    page.addInitScript((size) => {
+      document.addEventListener('DOMContentLoaded', () => {
+        document.documentElement.style.fontSize = size;
+        const still = document.createElement('style');
+        still.textContent = '*, *::before, *::after { transition: none !important; animation: none !important; }';
+        document.head.append(still);
+      });
+    }, `${percent}%`);
+  for (const percent of [150, 200]) {
+    for (const [width, height] of [[320, 568], [375, 812], [768, 1024], [1000, 800], [1440, 900]] as const) {
+      test(`at ${width}, text at ${percent}%: at rest, in a step and at the end nothing is cut, run over or pushed out`, async ({ page }) => {
+        test.slow();
+        await calm(page);
+        await enlarge(page, percent);
+        await home(page, { width, height });
+        await expect.poll(() => faults(page), 'at rest').toEqual([]);
+        await press(page);
+        await page.locator('.pick[data-go="3"]').click();
+        await expect.poll(() => faults(page), 'step 3').toEqual([]);
+        await page.locator('.pick[data-go="5"]').click();
+        await page.locator('#next').click();
+        await expect.poll(() => faults(page), 'the end').toEqual([]);
+      });
+    }
+  }
+});
+
+test.describe('16. a window that changes shape, with no scroll after', () => {
+  const picture = (page: Page) =>
+    page.evaluate(() => [document.querySelector('#map svg')!.getAttribute('viewBox')!, ...[...document.querySelectorAll<HTMLElement>('.place, .talk.on')].map((p) => `${p.style.visibility} ${p.style.transform}`)]);
+  const near = (a: string[], b: string[]) => {
+    const numbers = (list: string[]) => list.join(' ').match(/-?\d+(\.\d+)?/g)!.map(Number);
+    const [x, y] = [numbers(a), numbers(b)];
+    return x.length === y.length && x.every((n, i) => Math.abs(n - y[i]!) <= 2);
+  };
+  for (const [from, to] of [[[1440, 900], [1010, 700]], [[1010, 700], [1440, 900]], [[768, 1024], [1024, 768]], [[1024, 768], [768, 1024]]] as const) {
+    for (const step of [0, 3]) {
+      test(`from ${from.join('x')} to ${to.join('x')}, ${step ? 'in step 3' : 'at rest'}: the picture is where a page opened that size has it`, async ({ page }) => {
+        const there = async (width: number, height: number) => {
+          await home(page, { width, height });
+          if (!step) return;
+          await press(page);
+          await page.locator(`.pick[data-go="${step}"]`).click();
+        };
+        if (step) await calm(page);
+        await there(to[0], to[1]);
+        await page.waitForTimeout(1500);
+        const opened = await picture(page);
+        await there(from[0], from[1]);
+        await page.waitForTimeout(1500);
+        await size(page, to[0], to[1]);
+        await expect.poll(async () => near(await picture(page), opened), { message: `opened that size: ${opened.join(' | ')}` }).toBe(true);
+      });
+    }
+  }
+});
+
+test.describe('17. keys, and where the focus goes', () => {
+  test('a key that is putting a character together starts nothing', async ({ page }) => {
+    await home(page);
+    await page.evaluate(() => document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true })));
+    await page.evaluate(() => document.querySelector('#enter')!.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', isComposing: true, bubbles: true })));
+    await page.waitForTimeout(600);
+    expect(await onStep(page)).toBe('0');
+  });
+  test('a held key with a modifier stays the browser’s', async ({ page }) => {
+    await home(page);
+    const kept = await page.evaluate(() =>
+      ['ctrlKey', 'metaKey', 'altKey', 'shiftKey'].map((m) => document.querySelector('#enter')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', repeat: true, [m]: true, bubbles: true, cancelable: true }))),
+    );
+    expect(kept).toEqual([true, true, true, true]);
+  });
+  test('less motion asked for with the focus on Play: the focus goes to Next, not to the page', async ({ page }) => {
+    await home(page);
+    await press(page);
+    await page.locator('#play').focus();
+    await calm(page);
+    await expect(page.locator('#play')).toBeHidden();
+    await expect(page.locator('#next')).toBeFocused();
+  });
+});
+
+test.describe('18. before the script has loaded', () => {
+  test('Enter pressed on the key before the script is there starts the scene when it arrives', async ({ page }) => {
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route('**/_astro/index.astro*.js', async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto('/', { waitUntil: 'commit' });
+    await page.locator('#enter').focus();
+    await page.keyboard.press('Enter');
+    release();
+    await expect.poll(() => onStep(page)).toBe('1');
+  });
+});
+
+test.describe('19. on load', () => {
+  test('nothing hidden runs an animation: the laptop’s page does not fade out as the script lands', async ({ page }) => {
+    await page.addInitScript(() => {
+      const ran: string[] = [];
+      (window as unknown as { ran: string[] }).ran = ran;
+      addEventListener('transitionrun', (e) => (e.target as Element).closest?.('#nm-page') && ran.push((e.target as Element).getAttribute('class') ?? ''), true);
+    });
+    await home(page);
+    await page.waitForTimeout(600);
+    expect(await page.evaluate(() => (window as unknown as { ran: string[] }).ran)).toEqual([]);
+  });
+});
