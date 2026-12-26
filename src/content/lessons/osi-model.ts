@@ -395,7 +395,7 @@ export default defineLesson({
           title: 'Relay',
           sub: 'A router reads up to layer 3',
           narrative:
-            'The router only passes the message on, so it needs just the **lowest three layers**. Its layer 1 takes in the bits. Its layer 2 reads **header 2**. Its layer 3 reads **header 3** and works out where the message goes next. Then the message goes back down: layer 2 adds a new **header 2** of its own, and layer 1 sends the bits along the next cable. The router never reads headers 4 to 7: those are for the web server. A machine in the middle that only passes data on is called a **relay**.',
+            'The router only passes the message on, so it needs just the **lowest three layers**. Its layer 1 takes in the bits. Its layer 2 reads **header 2**. Its layer 3 reads **header 3** and works out where the message goes next. Then the message goes back down: layer 2 adds a new **header 2** of its own, and layer 1 sends the bits along the next cable. To pass the message on, the router doesn’t need headers 4 to 7: those are for the web server. A machine in the middle that only passes data on is called a **relay**.',
           deep: [
             {
               text: 'In X.200, a system that only passes data on to other systems is a relay open system, and the functions that forward data are in its lower layers.',
@@ -588,7 +588,7 @@ export default defineLesson({
           },
           {
             id: 'why-2',
-            text: 'Layers 4 to 7 work only between the two end machines: the Transport Layer’s protocols run only between them, and layers 5 to 7 sit on top. So a router never needs to read those headers.',
+            text: 'Layers 4 to 7 work only between the two end machines: the Transport Layer’s protocols run only between them, and layers 5 to 7 sit on top. So a router doesn’t need to read those headers to pass a message on.',
             cite: [x200('5.2.2.3'), x200('6.1.2'), x200('6.1.6'), x200('7.4.2.3'), x200('7.5.2.4')],
           },
         ],
