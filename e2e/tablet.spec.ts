@@ -245,7 +245,8 @@ for (const theme of THEMES) {
         expect(await shown(page, '.console__top .top__of')).toBe(false);
         expect(await page.locator('.stamp').count()).toBe(0);
         expect(await shown(page, '.console__top .tl')).toBe(true);
-        // DHCP spans layers, so it has no badge; Firewalls (layers 3 and 4) has one at the head of the words while watching.
+        // OSI Model spans layers, so it has no badge; Firewalls (layers 3 and 4) has one at the head of the words while watching.
+        await openAt(page, '/networking/osi-model?step=2', [width, 768], theme);
         expect(await shown(page, '.explain__osi')).toBe(false);
         await openAt(page, '/networking/firewalls?step=2', [width, 768], theme);
         expect(await shown(page, '.explain__osi')).toBe(true);
