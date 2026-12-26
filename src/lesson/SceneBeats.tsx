@@ -76,7 +76,7 @@ const BAND = { px: 78, share: 0.5, phone: 0.54, edges: 12, window: 92 };
  * The least map that a window leaves, under it (one of three rows) and beside it. On a smaller one the words that ride cover the way
  * they go, or the names do not fit: a web server's, over the middle of its plate, leaves the pane beside a window, and a mailbox's runs into the laptop's.
  */
-const LEAST_MAP = { over: 0.25, beside: 0.3, web: { over: 0.25, beside: 0.38 }, mail: { over: 0.27, beside: 0.32 } };
+const LEAST_MAP = { over: 0.25, beside: 0.3, web: { over: 0.25, beside: 0.374 }, mail: { over: 0.27, beside: 0.32 } };
 const leastMap = ({ deep, mail }: Kind) => (deep ? LEAST_MAP : LEAST_MAP[mail ? 'mail' : 'web']);
 /** The column beside the map: its least and most width, the space round it, and between it and the map. */
 const SIDE = { least: 176, most: 300, edge: 10, gap: 12 };
