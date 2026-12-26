@@ -453,7 +453,7 @@ export default defineLesson({
           {
             id: 'deep-many',
             text: 'One port can lead to another switch, so the table can list several addresses on one port.',
-            cite: [C9300_MANY, BRIDGE, CISCO_HOW_MANY],
+            cite: [C9300_MANY, BRIDGE, CISCO_HOW_MANY, CF_NAME],
           },
           {
             id: 'deep-age',
