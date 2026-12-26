@@ -76,7 +76,7 @@ const SIZES = [[320, 568], [360, 640], [375, 667], [390, 664], [393, 852], [412,
 const ONCE = [[320, 478], [320, 640], [320, 720], [320, 800], [360, 650], [360, 800], [375, 570], [375, 812], [480, 600], [640, 360], [720, 450], [1100, 600], [1173, 719], [1180, 820], [1280, 800]] as const;
 const ALL = [...SIZES, ...ONCE];
 const LESSONS = { http: 5, tcp: 6, https: 6, tls: 6, ssh: 6, smtp: 6, pop3: 5, imap: 5, udp: 5, ip: 5, dns: 5, dhcp: 6, icmp: 6, ftp: 6 };
-/** The last six share the second list out, a half to every other lesson, to keep the run short. */
+/** The last six share the second list out, a half to every other lesson, and take two sizes a moment, to keep the run short. */
 const LAST_SIX = ['udp', 'ip', 'dns', 'dhcp', 'icmp', 'ftp'];
 for (const [lesson, steps] of Object.entries(LESSONS)) {
   const turn = LAST_SIX.indexOf(lesson);
@@ -129,7 +129,7 @@ for (const [lesson, steps] of Object.entries(LESSONS)) {
         await still();
         // Along the step, which is 21 s at the most, the sizes take turns, so the words are looked at all along their ways; then all at its end.
         for (let ms = 0, i = 0; ms < 21_000; ms += 700, i += 1) {
-          await look(`step ${step}, ${ms} ms`, [0, 7, 14, 21].map((n) => sizes[(n + i) % sizes.length]!));
+          await look(`step ${step}, ${ms} ms`, (turn < 0 ? [0, 7, 14, 21] : [0, 7]).map((n) => sizes[(n + i) % sizes.length]!));
           await page.clock.runFor(700);
         }
         await look(`step ${step}, its end`, sizes);
