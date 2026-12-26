@@ -12,7 +12,7 @@ import { transitionsDone } from './support';
 
 const PAGE_PROJECTS = ['d1440-dark'];
 const LESSON = '/networking/dhcp';
-const PAGES = ['/', '/tracks', '/how-the-internet-works', '/networking', '/about', '/glossary', '/does-not-exist', LESSON];
+const PAGES = ['/', '/tracks', '/about', '/glossary', '/does-not-exist', LESSON];
 const SCHEMES = ['light', 'dark'] as const;
 type Scheme = (typeof SCHEMES)[number];
 const WIDTHS = [320, 350, 351, 375, 520, 521, 720, 721, 959, 960, 1440, 1920];
@@ -170,8 +170,6 @@ test.describe('the header and the footer', () => {
       '/': null,
       '/does-not-exist': null,
       '/tracks': ['Lessons', 'page'],
-      '/how-the-internet-works': ['Lessons', 'true'],
-      '/networking': ['Lessons', 'true'],
       '/glossary': ['Glossary', 'page'],
       '/about': ['About', 'page'],
       [LESSON]: ['Lessons', 'true'],
@@ -199,8 +197,9 @@ test.describe('the header and the footer', () => {
           return { box: [cs.borderTopWidth, cs.backgroundColor], gap: el.getBoundingClientRect().top - main.bottom, links: [...el.querySelectorAll('a')].map((a) => a.getBoundingClientRect().height) };
         });
         expect(look.box, `${path} ${width}`).toEqual(['0px', 'rgba(0, 0, 0, 0)']);
-        // The old page bodies keep the space the old footer left above itself, until their own units.
-        expect(Math.round(look.gap), `${path} ${width}`).toBe(width <= 720 ? 96 : 128);
+        // The old page bodies keep the space the old footer left above itself, until their own units. The Lessons page is
+        // one of the new ones: its last section spaces itself.
+        if (path !== '/tracks') expect(Math.round(look.gap), `${path} ${width}`).toBe(width <= 720 ? 96 : 128);
         expect(Math.min(...look.links), `${path} ${width}`).toBeGreaterThanOrEqual(43.9);
       }
     }

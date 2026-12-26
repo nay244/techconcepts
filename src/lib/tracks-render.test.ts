@@ -1,219 +1,124 @@
-// The Tracks page rendered with Astro's container and parsed with jsdom (B21, prototypes/d18-cases.md): the words the
-// page says, its parts and their order, its scripts and its three drawings. Vitest runs before any build, so this
-// reads the render, not dist/. The page's first render is the first-visit state, as without JavaScript.
-import { getContainerRenderer } from '@astrojs/react/container-renderer';
-import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { loadRenderers } from 'astro:container';
-// @ts-expect-error - no @types/node; vitest runs under node
+// The Lessons page rendered with Astro's container and parsed with jsdom (prototypes/d28-lessons.md): the first visit,
+// which is the whole page without JavaScript. Vitest runs before any build, so this reads the render, not dist/.
+// @ts-expect-error - no @types/node in this project; vitest runs under node
 import { execSync } from 'node:child_process';
-// @ts-expect-error - no @types/node; vitest runs under node
-import { readFileSync } from 'node:fs';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 // @ts-expect-error - no @types/jsdom in this project; jsdom is already here for the component tests
 import { JSDOM } from 'jsdom';
-import { beforeAll, describe, expect, test } from 'vitest';
+import { beforeAll, describe, expect, test, vi } from 'vitest';
+import { getEntries } from '../content/registry';
+import { internetTrack, networkingTrack } from '../content/tracks';
 import Tracks from '../pages/tracks.astro';
-import { homeStops } from './home';
+import { PART_FACE, PART_LIGHT } from './lesson-drawings';
 
-let html = '';
+// Drawing the 30 figures takes many seconds and is lesson-drawings.test.ts's to prove: the page gets empty stand-ins,
+// one a lesson, and the built page's figures are lessons.spec.ts's.
+const drawn = vi.hoisted(() => ({ asked: [] as string[][] }));
+vi.mock('./lesson-drawings', async (actual) => ({
+  ...(await actual<typeof import('./lesson-drawings')>()),
+  lessonFigures: (slugs: readonly string[]) => {
+    drawn.asked.push([...slugs]);
+    return {
+      figures: slugs.map((slug) => ({ slug, figure: 'net-map', cls: 'lm-svg', frame: [0, 0, 1, 1], ride: null, label: null })),
+      store: slugs.map((slug) => `<svg class="store"><g id="f-${slug}"></g></svg>`).join(''),
+      packet: '',
+    };
+  },
+}));
+
 let doc: Document;
 beforeAll(async () => {
-  const container = await AstroContainer.create({ renderers: await loadRenderers([getContainerRenderer()]) });
-  html = await container.renderToString(Tracks);
-  doc = new JSDOM(html).window.document;
-});
+  const container = await AstroContainer.create();
+  doc = new JSDOM(await container.renderToString(Tracks)).window.document;
+}, 300_000);
 
 const squash = (text: string | null | undefined): string => (text ?? '').replace(/\s+/g, ' ').trim();
 const main = (): Element => doc.querySelector('main')!;
-const panels = (): Element[] => [...main().querySelectorAll('article.panel')];
+const all = (selector: string): Element[] => [...main().querySelectorAll(selector)];
+const words = (selector: string): string[] => all(selector).map((el) => squash(el.textContent));
+const PARTS = [...internetTrack.parts, ...networkingTrack.parts];
 
-const OUTRO = 'New to IT? Start with How the Internet Works, then go deeper with Networking Concepts. Every lesson is Watch, Learn, then Practice.';
-
-describe('1. the head, the three cards, no outro, no em', () => {
-  test('h1 "Pick a track" with no element in it, then a div of two paragraphs, then three articles in order', () => {
-    const h1 = main().querySelector('h1')!;
-    expect(h1.textContent).toBe('Pick a track');
-    expect(h1.children).toHaveLength(0);
-    const head = h1.parentElement!;
-    const words = head.querySelector('.tp-head__words')!;
-    expect([...words.children].map((el) => el.tagName)).toEqual(['P', 'P']);
-    expect(squash(words.children[0]!.textContent)).toBe('Each track is a set of short visual lessons, taken in order.');
-    expect(squash(words.children[1]!.textContent)).toBe(OUTRO);
-    expect([...words.children[1]!.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(['#how-the-internet-works', '#networking']);
-    expect(panels().map((p) => p.id)).toEqual(['how-the-internet-works', 'networking', 'comptia-a-plus']);
-  });
-
-  test('the sentence occurs once in main; there is no p.outro and no em', () => {
-    expect(squash(main().textContent).split(OUTRO)).toHaveLength(2);
-    expect(main().querySelector('p.outro')).toBeNull();
-    expect(main().querySelectorAll('em')).toHaveLength(0);
-  });
-
-  test('each name is the track’s title in one text node', () => {
-    const names = panels().map((p) => p.querySelector('h2.trk__name')!);
-    expect(names.map((h) => h.textContent!.trim())).toEqual(['How the Internet Works', 'Networking Concepts', 'CompTIA A+']);
-    for (const h of names) expect([...(h.querySelector('a') ?? h).childNodes].filter((n) => n.nodeType === 3)).toHaveLength(1);
-    // Two names link to their tracks; A+'s has no link.
-    expect(names.map((h) => h.querySelector('a')?.getAttribute('href') ?? null)).toEqual(['/how-the-internet-works', '/networking', null]);
-  });
+test('the opening is the first visit’s: one heading, one line, one key to lesson 1', () => {
+  expect(words('h1')).toEqual(['Start at lesson 1, or anywhere.']);
+  expect(words('#more')).toEqual(['30 lessons in two tracks. If IT is new to you, take the first track from the top.']);
+  expect(words('#go')).toEqual(['Start lesson 1']);
+  expect(main().querySelector('#go')!.getAttribute('href')).toBe('/how-the-internet-works/what-is-http');
 });
 
-describe('2. the tabs', () => {
-  test('"Start here", "Then go deeper", "Not ready yet" in order, the card’s second child, only the first marked here', () => {
-    const tabs = panels().map((p) => p.querySelector('.cs-tab')!);
-    expect(tabs.map((t) => t.textContent!.trim())).toEqual(['Start here', 'Then go deeper', 'Not ready yet']);
-    expect(tabs.map((t) => t.classList.contains('cs-tab--here'))).toEqual([true, false, false]);
-    for (const p of panels()) {
-      expect([...p.children][0]!.className).toBe('trk__art');
-      expect([...p.children][1]!.classList.contains('cs-tab')).toBe(true);
-      expect([...p.children][2]!.tagName).toBe('H2');
-    }
-  });
-
-  test('the first two tabs are Home’s own words, from the one source', () => {
-    expect(homeStops().map((s) => s.order)).toEqual(['Start here', 'Then go deeper']);
-  });
-
-  test('"Start here" occurs once and "Not ready yet" once in main on a first visit, and "First lesson" is the boxes’ kicker', () => {
-    const text = squash(main().textContent);
-    expect(text.split('Start here')).toHaveLength(2);
-    expect(text.split('Not ready yet')).toHaveLength(2);
-    expect(main().querySelector('.h-chip')).toBeNull();
-    expect([...main().querySelectorAll('.upnext__k')].map((k) => k.textContent)).toEqual(['First lesson', 'First lesson']);
-  });
+test('two track links with their counts and no bar, then the two tracks under their ids, in content’s order', () => {
+  expect(all('nav.jumps a').map((a) => a.getAttribute('href'))).toEqual(['#how-the-internet-works', '#networking']);
+  expect(words('.jump__sum')).toEqual(['14 lessons', '20 lessons']);
+  expect(all('.jump__bar').map((b) => b.hasAttribute('hidden'))).toEqual([true, true]);
+  expect(all('section.track').map((t) => t.id)).toEqual(['how-the-internet-works', 'networking']);
+  expect(words('section.track h2')).toEqual([internetTrack.title, networkingTrack.title]);
+  expect(words('.track__head p')).toEqual([
+    'Start here if IT is new to you. It goes from opening a web page to email, remote login and encryption.',
+    'Once you know the basics. How devices find each other, how packets cross networks, and what protects them. DNS, HTTP, HTTPS and TLS/SSL are in both tracks. Finish one and it counts in both.',
+  ]);
+  expect(words('.part h3')).toEqual(PARTS.map((p) => p.title));
 });
 
-describe('4. A+ has nothing to press', () => {
-  test('no link, button, tabindex, strip or .btn; the note is two sentences, the first in b, with its period', () => {
-    const aplus = main().querySelector('#comptia-a-plus')!;
-    expect(aplus.querySelectorAll('a, button, [tabindex], .strip, .btn, input, select')).toHaveLength(0);
-    expect(squash(aplus.querySelector('.trk__soon')!.textContent)).toBe('Lesson 1 is being written. Each lesson will follow the A+ exam objectives.');
-    expect(aplus.querySelector('.trk__soon b')!.textContent).toBe('Lesson 1 is being written.');
-    expect(aplus.classList.contains('cs-card--soon')).toBe(true);
-    expect(aplus.classList.contains('cs-card--beneath')).toBe(false);
-  });
-
-  test('"Coming soon", "Lessons on the way" and a "Lesson NN ·" line are on the page nowhere', () => {
-    const text = squash(main().textContent);
-    expect(text).not.toContain('Coming soon');
-    expect(text).not.toContain('Lessons on the way');
-    expect(text).not.toMatch(/Lesson \d\d ·/);
-    expect(main().querySelector('span.btn, .panel__off, .next, .lift, .panel__cta')).toBeNull();
-  });
+test('34 rows, 14 and 20, each with its number, purpose line, name, address and an empty, hidden mark', () => {
+  for (const id of ['how-the-internet-works', 'networking']) {
+    const entries = getEntries(id);
+    const rows = all(`#${id} a.les`);
+    expect(rows.map((r) => [squash(r.querySelector('.lamp-n b')!.textContent), squash(r.querySelector('.les__say')!.textContent), squash(r.querySelector('.les__name .name')!.textContent), r.getAttribute('href')])).toEqual(
+      entries.map((e) => (e.available ? [String(e.number), e.subtitle, e.title, e.url] : [])),
+    );
+    for (const row of rows) {
+      expect(row.querySelector('.les__at')!.hasAttribute('hidden')).toBe(true);
+      expect(row.querySelector('.lamp-n')!.getAttribute('aria-hidden')).toBe('true');
+    }
+  }
+  expect(all('a.les')).toHaveLength(34);
+  // Each part's list counts on from the part before it.
+  for (const list of all('.part ol')) expect(list.getAttribute('start')).toBe(squash(list.querySelector('.lamp-n b')!.textContent));
 });
 
-describe('6. scripts, templates and three drawings', () => {
-  test('as many <script> elements as the page had before the change (4), and no template or slot', () => {
-    // Counted on revamp at e6441c2 before the change: 4 in the container render, 4 in the built page.
-    expect(html.match(/<script/g)).toHaveLength(4);
-    // (The island's own runtime script names these in its code, so look for elements, not strings.)
-    expect(doc.querySelectorAll('template, astro-slot, [data-astro-template]')).toHaveLength(0);
-  });
-
-  test('exactly three .lm-svg in main, one a card inside .trk__art[aria-hidden], the covers in order', () => {
-    const svgs = [...main().querySelectorAll('.lm-svg')];
-    expect(svgs).toHaveLength(3);
-    for (const [i, svg] of svgs.entries()) {
-      expect(svg.closest('.trk__art')!.getAttribute('aria-hidden')).toBe('true');
-      expect(svg.closest('article')).toBe(panels()[i]);
-    }
-    expect(svgs.map((s) => ['lm-web', 'lm-router', 'lm-pc'].find((c) => s.classList.contains(c)))).toEqual(['lm-web', 'lm-router', 'lm-pc']);
-  });
-
-  test('each root svg is cropped like Home’s and slices from the middle: the attribute once, no nested svg touched', () => {
-    for (const art of main().querySelectorAll('.trk__art')) {
-      const root = art.querySelector(':scope > svg')!;
-      expect(root.getAttribute('viewBox')).toBe('30 20 540 378');
-      expect(root.getAttribute('preserveAspectRatio')).toBe('xMidYMid slice');
-      expect(art.innerHTML.match(/preserveAspectRatio/g)).toHaveLength(1);
-    }
-  });
-
-  test('every id on the page is unique, and each card is labelled by an h2 that exists', () => {
-    const ids = [...doc.querySelectorAll('[id]')].map((el) => el.id);
-    expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
-    for (const p of panels()) expect(doc.getElementById(p.getAttribute('aria-labelledby')!)?.tagName).toBe('H2');
-  });
-
-  test('the page is a fraction of its old weight: no lesson figure is sent', () => {
-    expect(html.length).toBeLessThan(400_000);
-  });
+test('every part has a light and a face of one of its own lessons', () => {
+  expect(Object.keys(PART_LIGHT).sort()).toEqual(PARTS.map((p) => p.id).sort());
+  for (const part of PARTS) expect(part.lessons.map((l) => l.slug), part.id).toContain(PART_FACE[part.id]!.slug);
 });
 
-describe('the words: every text in main is the list written from §9', () => {
-  test('the page says these things and no others, in this order', () => {
-    const texts: string[] = [];
-    const walker = doc.createTreeWalker(main(), 4);
-    let node: Node | null;
-    while ((node = walker.nextNode())) {
-      const parent = node.parentElement!;
-      const t = squash(node.textContent);
-      if (t === '' || parent.closest('svg,style,script') !== null) continue;
-      texts.push(t);
-    }
-    expect(texts).toEqual([
-      'Pick a track',
-      'Each track is a set of short visual lessons, taken in order.',
-      'New to IT? Start with',
-      'How the Internet Works',
-      ', then go deeper with',
-      'Networking Concepts',
-      '. Every lesson is Watch, Learn, then Practice.',
-      'Start here',
-      'How the Internet Works',
-      'Meet the 14 protocols the internet runs on, from HTTP and DNS to email, SSH and TLS, one short lesson each.',
-      '0 of 14 lessons done',
-      'First lesson',
-      'Lesson',
-      '01',
-      'HTTP',
-      'Requesting web pages',
-      'Start',
-      'See the whole track',
-      'Then go deeper',
-      'Networking Concepts',
-      'How devices find each other and talk: addresses, switches and routers, the web, and the tools that protect and scale it.',
-      '0 of 20 lessons done',
-      'First lesson',
-      'Lesson',
-      '01',
-      'OSI Model',
-      'One big job, split into seven layers',
-      'Start',
-      'See the whole track',
+test('the drawing: hidden from screen readers, lesson 1’s, from a store that has each lesson once', () => {
+  expect(main().querySelector('.pane')!.getAttribute('aria-hidden')).toBe('true');
+  expect(main().querySelector('.pane__fig use')!.getAttribute('href')).toBe('#f-what-is-http');
+  expect(words('.pane__name .name')).toEqual(['HTTP']);
+  expect(words('.pane__full')).toEqual(['Hypertext Transfer Protocol']);
+  // Every lesson once, asked for in one call.
+  expect(drawn.asked).toHaveLength(1);
+  expect(new Set(drawn.asked[0]).size).toBe(30);
+  expect(drawn.asked[0]).toHaveLength(30);
+  const ids = [...doc.querySelectorAll('[id]')].map((el) => el.id);
+  expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+  expect(ids.filter((id) => id.startsWith('f-'))).toHaveLength(30);
+  for (const use of doc.querySelectorAll('use')) expect(ids).toContain(use.getAttribute('href')!.slice(1));
+  expect(all('.part__fig').map((f) => f.getAttribute('aria-hidden'))).toEqual(PARTS.map(() => 'true'));
+});
+
+describe('the end', () => {
+  test('the check sentence, the link to how, and what is not ready', () => {
+    expect(squash(main().querySelector('.end__check')!.textContent)).toBe('Every lesson here has been checked, claim by claim, against its sources. Each one lists them at the end. How a lesson is made and checked');
+    expect(main().querySelector('.end__check a')!.getAttribute('href')).toBe('/about#facts');
+    expect(words('.end__soon h2, .end__soon p')).toEqual([
       'Not ready yet',
-      'CompTIA A+',
-      'Hardware, operating systems, networking and troubleshooting, mapped to the A+ exam objectives.',
-      'Lesson 1 is being written.',
-      'Each lesson will follow the A+ exam objectives.',
+      'CompTIA A+ is next, and its first lesson is being written. Hardware, operating systems, networking and troubleshooting, mapped to the A+ exam objectives.',
+      'Planned after that: Cryptography, AI Concepts, Privilege Escalation and Threat & Vulnerability Management.',
     ]);
   });
+});
 
-  test('the strip reserves the longest form of its words, per track', () => {
-    expect(panels().slice(0, 2).map((p) => p.getAttribute('style'))).toEqual(['--strip-longest: "14 of 14 lessons done"', '--strip-longest: "20 of 20 lessons done"']);
-  });
+test('no island, and no link to an old track address', () => {
+  expect(doc.querySelectorAll('astro-island')).toHaveLength(0);
+  expect([...doc.querySelectorAll('a')].map((a) => a.getAttribute('href')!).filter((h) => /^\/(networking|how-the-internet-works)([#?]|$)/.test(h))).toEqual([]);
 });
 
 describe('the shared Card stack stylesheet', () => {
-  test('is imported by Home, the Tracks page, the track page and the Glossary, and by nothing else', () => {
+  test('is imported by Home, and by nothing else', () => {
     const importers = (execSync("grep -rlE \"import .*card-stack\\.css\" src || true", { encoding: 'utf8' }) as string)
       .split('\n')
       .filter((f) => f !== '' && !f.endsWith('.test.ts'))
       .sort();
-    expect(importers).toEqual([
-      'src/pages/[track]/index.astro',
-      'src/pages/glossary.astro',
-      'src/pages/index.astro',
-      'src/pages/tracks.astro',
-    ]);
-  });
-
-  test('shadow-sm, the "task 8" rules and the prototype’s switch are not built', () => {
-    const page = readFileSync('src/pages/tracks.astro', 'utf8');
-    expect(page).not.toContain('shadow-sm');
-    expect(page).not.toContain('task 8');
-    expect(page).not.toContain('.isl');
-    expect(page).not.toContain('scroll-snap');
-    expect(page).not.toContain('pl-1');
-    expect(page).not.toContain('var(--link)');
+    expect(importers).toEqual(['src/pages/index.astro']);
   });
 });

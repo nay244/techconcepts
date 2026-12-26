@@ -52,7 +52,7 @@ Keep your working notes: after the lesson passes its check you will be asked for
 
 ## A voice rewrite (2026-12-25, direction 2.157)
 
-When your prompt says **voice rewrite**, the lesson is already cited and checked, and the job is its words. `docs/voice.md` is the guide. For this job, this section replaces "The lesson's words" in your standing instructions and "What must stay" above, where they say to keep the wording.
+When your prompt says **voice rewrite**, the lesson is already cited and checked, and the job is its words. `docs/voice.md` is the guide. For this job, this section adds to "The lesson's words" in your standing instructions, and replaces "What must stay" above where that says to keep the wording.
 
 - **Rewrite every reader-visible sentence that breaks the guide**: purpose line, summary and hook, description, step subtitles, narratives, log lines (`sum`, `plain`), statuses, step facts, Learn's lead, term ideas, why, facts, and Practice. **Leave a sentence that already keeps to it word for word.** Go deeper is mostly right already.
 - **What stays:** the step titles, their order and events, the figure (parties, labels, layers, start), `info` and the other technical log fields, times, addresses, the term `name`s, every `id`, and the questions with their option counts and answers.

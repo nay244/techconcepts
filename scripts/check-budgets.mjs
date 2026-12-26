@@ -61,7 +61,7 @@ function htmlFiles(root, dir = root) {
 }
 
 /**
- * Every page in `dist`, sorted by route. A lesson page is one at `/<track>/<lesson>` under a track page,
+ * Every page in `dist`, sorted by route. A lesson page is one at `/<track>/<lesson>` under its track,
  * `/<track>`, that is itself built: the site's lessons live there, and nothing else does. Either may be built as a
  * folder (`networking/dhcp/index.html`, `/networking/dhcp/`) or as a file (`networking/dhcp.html`,
  * `/networking/dhcp`), as Astro's `build.format` says.

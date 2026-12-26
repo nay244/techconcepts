@@ -1,11 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 import { spot } from '../src/art/figures/spots';
 import { checkCard, DESKTOP, PHONE, playToEnd, RUN_TIMEOUT, watchPanel, watched } from './batch1';
-import { collectErrors, hydrated, lessonCard, open, pageOverflow, playButton } from './support';
+import { collectErrors, hydrated, lessonRow, open, pageOverflow, playButton } from './support';
 
 /**
  * Load Balancers' page checks (design D13, prototypes/d13-load-balancers-cases.md, the builder's list E1 to E7): the
- * figure's size at 1440 and at 375, no sideways scroll, a reduced-motion run, the theme colours, the track card at
+ * figure's size at 1440 and at 375, no sideways scroll, a reduced-motion run, the theme colours, the lesson row at
  * stop 19, the figure with JavaScript off, and the keyboard and screen reader.
  *
  * Each test sets its own window or theme, so these run once, in d1440-dark. The page reads its theme when it loads, so
@@ -174,12 +174,12 @@ test('E4: the lamps look the same in both themes, the health words change, and "
   }
 });
 
-test('E5: on /networking, stop 19 is Load Balancers, with its one-line sub and Not started', async ({ page }) => {
+test('E5: on /tracks, Networking lesson 19 is Load Balancers, with its one-line sub and no progress', async ({ page }) => {
   await checkCard(page, 'load-balancers', 19, ariaOf('load-balancers'));
-  const card = lessonCard(page, 'load-balancers');
-  await expect(card.locator('h3')).toHaveText('Load Balancers');
+  const card = lessonRow(page, 'load-balancers');
+  await expect(card.locator('.les__name .name')).toHaveText('Load Balancers');
   await expect(card).toContainText(CARD_SUB);
-  await expect(card.locator('.stop__k')).toHaveText('Not started');
+  await expect(card.locator('.les__at')).toBeHidden();
 });
 
 test.describe('without JavaScript', () => {

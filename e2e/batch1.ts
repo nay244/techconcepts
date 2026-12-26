@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { collectErrors, hydrated, lessonCard, open, pageOverflow, playButton, setSpeed } from './support';
+import { collectErrors, lessonRow, open, pageOverflow, playButton, setSpeed } from './support';
 
 /**
  * What ARP's, Ports' and NAT's page checks share (design D11, prototypes/d11-batch-1.md §8 and the attack cases in
@@ -82,19 +82,18 @@ export async function checkPhoneTable(page: Page, path: string): Promise<Seen> {
 }
 
 /**
- * Case 24 on the track page: the lesson's card at its stop, once, at its place in the route, and with no drawing: the
- * page draws no lesson figure (direction 2.106). The lesson's own spec checks its spot and its description where the
- * spot is drawn, on the lesson page; `_aria` is kept so the callers need not change.
+ * Case 24 on the Lessons page: the lesson's row in Networking, once, at its place in the track, and with no drawing of
+ * its own. The lesson's own spec checks its spot and its description where the spot is drawn, on the lesson page;
+ * `_aria` is kept so the callers need not change.
  */
 export async function checkCard(page: Page, slug: string, stop: number, _aria: string): Promise<void> {
   await page.setViewportSize(DESKTOP);
   const errors = collectErrors(page);
-  await page.goto('/networking');
-  await hydrated(page);
-  const card = lessonCard(page, slug);
-  await expect(card).toHaveCount(1);
-  await expect(card.locator('svg[role="img"]')).toHaveCount(0);
-  const stops = page.locator('main .route li.stop');
-  expect(await stops.evaluateAll((els, el) => els.indexOf(el as HTMLElement), await card.elementHandle())).toBe(stop - 1);
+  await page.goto('/tracks');
+  const row = lessonRow(page, slug);
+  await expect(row).toHaveCount(1);
+  await expect(row.locator('svg[role="img"]')).toHaveCount(0);
+  const rows = page.locator('#networking a.les');
+  expect(await rows.evaluateAll((els, el) => els.indexOf(el as HTMLElement), await row.elementHandle())).toBe(stop - 1);
   expect(errors).toEqual([]);
 }

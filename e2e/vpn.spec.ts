@@ -1,13 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 import { spot } from '../src/art/figures/spots';
 import { checkCard, checkPhoneTable, DESKTOP, figure, onlyInDesktopDark, PHONE, playToEnd, RUN_TIMEOUT } from './batch1';
-import { collectErrors, kicker, lessonCard, open, pageOverflow, playButton, stepCount, viewSwitch } from './support';
+import { collectErrors, kicker, lessonRow, open, pageOverflow, playButton, stepCount, viewSwitch } from './support';
 
 /**
  * VPN's page checks (design D15b, prototypes/d15-vpn-cases.md, the [browser] cases 30 to 40, and checks 21, 23 and 24 of
  * prototypes/d15-vpn.md §8): the sideways scroll at both sizes and themes, the listener's two callouts, the band's
  * weight and its width at each size, the callout's place on the café's plate, the tags over the wire, the lock at the
- * ride's end, the contrast of the band, the lesson's place in the lesson console and the Networking card.
+ * ride's end, the contrast of the band, the lesson's place in the lesson console and the lesson's row.
  *
  * Each test sets its own window or theme, so these run once, in d1440-dark only.
  */
@@ -322,11 +322,11 @@ test('39: VPN has no Network / Sequence switch and no OSI chip, at the overview 
 });
 
 for (const scheme of ['dark', 'light'] as const) {
-  test(`40 in the ${scheme} theme: the VPN card on /networking shows the spot, its title and its sentence, at stop 20`, async ({ page }) => {
+  test(`40 in the ${scheme} theme: the VPN row on /tracks shows its title and its sentence, lesson 20 of Networking`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
     await checkCard(page, 'vpn', 20, ariaOf('vpn'));
-    const card = lessonCard(page, 'vpn');
-    await expect(card.locator('h3')).toHaveText('VPN');
+    const card = lessonRow(page, 'vpn');
+    await expect(card.locator('.les__name .name')).toHaveText('VPN');
     await expect(card).toContainText(CARD_SUB);
   });
 }

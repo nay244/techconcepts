@@ -98,7 +98,7 @@ for (const scheme of ['dark', 'light'] as const) {
   });
 }
 
-test('the Networking track page shows MAC Address’s spot at stop 4 with its description (case 28)', async ({ page }) => {
+test('the Lessons page lists MAC Address as Networking’s lesson 4 (case 28)', async ({ page }) => {
   await checkCard(
     page,
     'mac-address',

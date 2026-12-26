@@ -57,7 +57,7 @@ Details that matter:
 
 From `CLAUDE.md` and direction 2.23 to 2.32:
 
-- A sentence true for a beginner in the ordinary case stays word for word; only what would leave a beginner believing something false changes. Keep the lesson's Watch words and grow Learn to carry them.
+- A sentence that keeps to `docs/voice.md` and is true for a beginner in the ordinary case stays word for word; what breaks the voice, or would leave a beginner believing something false, changes. Keep such Watch words and grow Learn to carry them.
 - A claim rests on one document that defines the thing, or on two publishers. No vendor page carries the defining marker. A product's or tool's own detail needs two publishers, or is reworded or cut. A source must be current: no drafts, no archived pages for retired products.
 - Every phrase a Watch part shows must be stated by a Learn part on its traces, the unit's full name and its purpose line included.
 - A lesson keeps its steps, events, tables, scene and questions. A mark on the figure changes only by your ruling: a page cue stays only where the story fetched what it draws.

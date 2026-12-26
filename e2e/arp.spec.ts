@@ -39,7 +39,7 @@ test('at 1440 the panel never scrolls, the router names its hardware address, an
   expect(errors).toEqual([]);
 });
 
-test('the Networking track page shows ARP’s spot at stop 6 with its description (case 24)', async ({ page }) => {
+test('the Lessons page lists ARP as Networking’s lesson 6 (case 24)', async ({ page }) => {
   await checkCard(
     page,
     'arp',

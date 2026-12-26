@@ -1,12 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 import { spot } from '../src/art/figures/spots';
 import { checkCard, DESKTOP, PHONE, playToEnd, tableTab, watchPanel, watched } from './batch1';
-import { open, pageOverflow } from './support';
+import { open, pageOverflow, lessonRow } from './support';
 
 /**
  * Packets' page checks (design D13, prototypes/d13-packets-cases.md, checks 19, 21 and 22; the cases the builder left to
  * the e2e specs): the lesson's view, the width at 375 and 1440 in both themes, the contrast of a parked tag's words, and
- * the card on the track page. The lesson's own event times are pinned in src/scenes/drivers/net-map.packets.test.ts.
+ * the row on the Lessons page. The lesson's own event times are pinned in src/scenes/drivers/net-map.packets.test.ts.
  *
  * The width and contrast checks set their own window size and theme, so they run once, in d1440-dark.
  */
@@ -118,9 +118,9 @@ test('19a: Packets has no Network / Sequence switch, and its page shows the netw
   await expect(page.locator('svg[data-figure="net-map"]')).toBeVisible();
 });
 
-test('22a: on /networking, Packets’ card holds its spot, the title and the sub, in stop 2’s slot', async ({ page }) => {
+test('22a: on /tracks, Networking lesson 2 is Packets, with its title and sub', async ({ page }) => {
   await checkCard(page, 'packets', 2, ariaOf('packets'));
-  const card = page.locator('main .route li.stop:not(.stop--soon)', { has: page.locator('h3 a[href$="/packets"]') });
-  await expect(card.locator('h3')).toHaveText('Packets');
-  await expect(card).toContainText(CARD_SUB);
+  const row = lessonRow(page, 'packets');
+  await expect(row.locator('.les__name .name')).toHaveText('Packets');
+  await expect(row).toContainText(CARD_SUB);
 });
