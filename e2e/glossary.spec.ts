@@ -600,8 +600,9 @@ test.describe('the Glossary page', () => {
           a.click();
           const def = document.querySelector('.def:not([hidden])')!;
           for (const d of def.querySelectorAll('details')) d.open = true;
-          // A line that cannot wrap leaves its box's edge where it was, so each box's own overflow is read too.
-          const over = [def, ...def.querySelectorAll('*:not(.sr)')].some((e) => e.getBoundingClientRect().right > innerWidth + 1 || (e.clientWidth > 1 && e.scrollWidth > e.clientWidth + 1));
+          // A line that cannot wrap leaves its box's edge where it was, so each box's own overflow is read too
+          // (not the definition's own: its pool of light reaches past it by design).
+          const over = [...def.querySelectorAll('*:not(.sr)')].some((e) => e.getBoundingClientRect().right > innerWidth + 1 || (e.clientWidth > 1 && e.scrollWidth > e.clientWidth + 1));
           if (over || document.documentElement.scrollWidth > innerWidth) out.push(a.textContent!);
           for (const d of def.querySelectorAll('details')) d.open = false;
         }
