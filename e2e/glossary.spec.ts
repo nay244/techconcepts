@@ -12,14 +12,14 @@ const ICMP = '/how-the-internet-works/what-is-icmp';
 const ICMP_LEARN = `${ICMP}?step=7`;
 const TCP_LEARN = '/how-the-internet-works/what-is-tcp?step=7';
 const NINE = [
-  ['“Are you there?”', 'Echo request'],
-  ['“Yes, I’m here”', 'Echo reply'],
-  ['The tool that sends those', 'Ping'],
-  ['How long there and back', 'Latency (round-trip time)'],
+  ['A message that asks a device to reply', 'Echo request'],
+  ['The answer to an echo request, with the same data', 'Echo reply'],
+  ['The tool that sends echo requests and times the replies', 'Ping'],
+  ['The time a message and its reply take, there and back', 'Latency (round-trip time)'],
   ['The hop counter on every packet', 'TTL'],
-  ['“Your packet ran out of hops here”', 'Time exceeded'],
-  ['Listing every router on the way', 'Traceroute'],
-  ['“I can’t deliver this”', 'Destination unreachable'],
+  ['A router’s message that a packet’s TTL ran out', 'Time exceeded'],
+  ['The tool that lists the routers on the way', 'Traceroute'],
+  ['A message that a packet can’t be delivered', 'Destination unreachable'],
   ['Pings that never come back', 'Packet loss'],
 ] as const;
 const PING_TEXT = /^Ping is a tool that sends .* were lost\.$/;
@@ -577,7 +577,8 @@ test.describe('the Glossary page', () => {
       await page.goto(`/glossary${hash}`, { waitUntil: 'commit' });
       await page.locator('#q').fill('tcp');
       release();
-      await expect(page.locator('.def:not([hidden]) .def__name')).toHaveText(name);
+      // The default window is wide, so the open one is in the pane: the script has run once it is there.
+      await expect(page.locator('.pane .def__name')).toHaveText(name);
       if (searched) await expect(page.locator('#hits .w').first()).toBeVisible();
       else await expect(page.locator('#hits')).toBeHidden();
       await expect(page.locator('#q')).toHaveValue(searched ? 'tcp' : '');
@@ -1099,7 +1100,7 @@ test.describe('Learn with definitions', () => {
       const row = document.activeElement!.closest('li');
       const ping = [...document.querySelectorAll('button.explain__term')].find((b) => b.textContent === 'Ping')!.closest('li')!;
       return { sameRow: row === ping, text: document.activeElement!.textContent, inLatency: row === ping.nextElementSibling };
-    })).toEqual({ sameRow: false, text: '4', inLatency: true });
+    })).toEqual({ sameRow: false, text: '5', inLatency: true });
     await page.keyboard.press('Shift+Tab');
     await expect(ping).toBeFocused();
     await page.keyboard.press('Space');
