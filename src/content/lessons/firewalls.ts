@@ -258,7 +258,7 @@ const firewalls = defineLesson({
             },
             {
               text: 'The firewall reads the source and destination addresses in its IP header and the destination port in its TCP header.',
-              cite: [d('rfc-791', '3.1'), d('rfc-9293', '3.1'), NIST_FILTER],
+              cite: [d('rfc-791', '3.1'), d('rfc-9293', '3.1'), NIST_FILTER, CISCO_PACKET_FILTER],
             },
             {
               text: 'Port 443 is HTTPS.',
