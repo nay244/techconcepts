@@ -86,21 +86,36 @@ function scene(): void {
   }
 
   let pending = 0;
+  // Just after Enter the stage may still grow, as the bar arrives at its height: the page follows its foot, unless the
+  // reader has touched or scrolled it since.
+  let pressed = -Infinity;
+  let held = false;
+  let lastY = scrollY;
+  let down = false;
+  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const) addEventListener(type, () => (held = true), { capture: true, passive: true });
+  addEventListener('scroll', () => {
+    // A scroll against the way the page was sent is the reader's: a scrollbar tells nothing else.
+    if (down && scrollY < lastY - 2) held = true;
+    lastY = scrollY;
+  }, { passive: true });
+  function follow(): void {
+    if (!held && performance.now() - pressed < 1500 && stage.offsetHeight > Math.max(innerHeight, 640)) toStage(stage.offsetHeight);
+  }
   function start(): void {
     stage.classList.add('is-starting');
     setTimeout(() => stage.classList.remove('is-starting'), 1100);
     enter.classList.add('is-down');
     setTimeout(() => enter.classList.remove('is-down'), 190);
+    pressed = performance.now();
+    held = false;
     // While it plays the stage is as tall as the window (home.css), whatever the waiting page took.
-    const full = Math.max(innerHeight, 640);
-    toStage(Math.min(stage.offsetHeight, full));
+    toStage(Math.min(stage.offsetHeight, Math.max(innerHeight, 640)));
     clearTimeout(pending);
     pending = window.setTimeout(
       () => {
         measure();
         go(1, true);
-        // Text so large that the stage had to grow: its foot again.
-        if (stage.offsetHeight > full) toStage(stage.offsetHeight);
+        follow();
       },
       calm.matches ? 0 : 150,
     );
@@ -109,6 +124,8 @@ function scene(): void {
   function toStage(height: number): void {
     const short = height > innerHeight;
     const top = stage.getBoundingClientRect().top + scrollY + (short ? height - innerHeight : 0);
+    down = top > scrollY;
+    lastY = scrollY;
     if (Math.abs(scrollY - top) > (short ? 1 : 80)) scrollTo({ top, behavior: calm.matches ? 'auto' : 'smooth' });
   }
   /** On a phone the words take the room they need, and the map the rest: the caption, then the controls. The words
@@ -233,6 +250,7 @@ function scene(): void {
     const before = `${frameOf.W}x${frameOf.H}x${step ? 0 : frameOf.barFoot}`;
     measure();
     if (`${frameOf.W}x${frameOf.H}x${step ? 0 : frameOf.barFoot}` !== before) picture.cut();
+    follow();
     wait();
   });
   for (const el of [stage, $('.open', stage), enter, ctl]) resized.observe(el);

@@ -79,8 +79,7 @@ async function worst(page: Page, fullPage = true, over = false): Promise<{ text:
     while ((node = walk.nextNode())) {
       const el = node.parentElement!;
       const text = node.textContent!.trim();
-      // Not the words over the drawing (.over): what they stand on is the picture's business, which is on hold.
-      if (!text || el.closest('svg, script, noscript, style, .sr, .skip-link, .over')) continue;
+      if (!text || el.closest(`svg, script, noscript, style, .sr, .skip-link${over ? '' : ', .over'}`)) continue;
       let shown = true;
       for (let a: Element | null = el; a; a = a.parentElement) {
         const c = getComputedStyle(a);
@@ -107,7 +106,8 @@ async function worst(page: Page, fullPage = true, over = false): Promise<{ text:
     }
     return out;
   }, [fullPage, over] as const);
-  await page.addStyleTag({ content: '*:not(.place, .place *), *::before, *::after { text-shadow: none !important; } *, *::before, *::after { color: transparent !important; text-decoration-color: transparent !important; caret-color: transparent !important; transition: none !important; }' });
+  // The leaders are the names' own pointers, not a ground the words are read against.
+  await page.addStyleTag({ content: '#over > svg { visibility: hidden !important; } *:not(.place, .place *), *::before, *::after { text-shadow: none !important; } *, *::before, *::after { color: transparent !important; text-decoration-color: transparent !important; caret-color: transparent !important; transition: none !important; }' });
   const shot = (await page.screenshot({ fullPage })).toString('base64');
   return page.evaluate(
     async ({ shot, texts }) => {
@@ -882,6 +882,17 @@ const faults = (page: Page): Promise<string[]> =>
         const s = scroller.getBoundingClientRect();
         rects = rects.filter((r) => r.top >= s.top - 2 && r.bottom <= s.bottom + 2);
       }
+      // The document's name is in a face whose text box is taller than its line: it counts as far as its letters are drawn.
+      if (el.matches('.doc > b')) {
+        const g = document.createElement('canvas').getContext('2d')!;
+        const c = getComputedStyle(el);
+        g.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;
+        const m = g.measureText(words);
+        rects = rects.map((r) => {
+          const line = r.top + (r.height * m.fontBoundingBoxAscent) / (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent);
+          return new DOMRect(r.x, line - m.actualBoundingBoxAscent, r.width, m.actualBoundingBoxAscent + m.actualBoundingBoxDescent);
+        });
+      }
       texts.push({ words: words.slice(0, 24), el, rects });
     }
     const bad = new Set<string>();
@@ -901,8 +912,6 @@ const faults = (page: Page): Promise<string[]> =>
     texts.forEach((a, i) =>
       texts.slice(i + 1).forEach((b) => {
         if (a.el.contains(b.el) || b.el.contains(a.el)) return;
-        // The document's name is in a face whose text box is taller than its line: the title under it is not run over.
-        if ([a.el, b.el].some((el) => el.matches('.doc > b'))) return;
         for (const p of a.rects)
           for (const q of b.rects) {
             if (Math.min(p.right, q.right) - Math.max(p.left, q.left) > 2 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > Math.min(p.height, q.height) * 0.3) bad.add(`over: ${a.words} / ${b.words}`);
@@ -1043,6 +1052,62 @@ test.describe('15. enlarged text with no script', () => {
       });
     }
   }
+});
+
+test.describe('15. enlarged text: the lesson board', () => {
+  for (const [width, height] of [[1280, 800], [1440, 900]] as const) {
+    test(`at ${width}, text at 200%: two columns, the log’s note across both, the questions beside theirs, no words under the glow`, async ({ page }) => {
+      await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => (document.documentElement.style.fontSize = '200%')));
+      await home(page, { width, height });
+      const boxes = await page.evaluate(() => {
+        const box = (s: string) => {
+          const r = document.querySelector(s)!.getBoundingClientRect();
+          return { left: r.left, right: r.right, top: r.top + scrollY, bottom: r.bottom + scrollY, width: r.width };
+        };
+        return { board: box('.lesson__board'), a: box('.note.a'), b: box('.note.b'), c: box('.note.c'), d: box('.note.d'), ask: box('.cut.desk ~ .cut.desk') };
+      });
+      const beside = (p: { left: number; right: number; top: number; bottom: number }, q: typeof p) => p.right <= q.left && p.top < q.bottom && q.top < p.bottom;
+      expect(beside(boxes.a, boxes.b), 'the first two notes').toBe(true);
+      expect(boxes.c.width, 'the log’s note').toBeGreaterThan(boxes.board.width * 0.7);
+      expect(boxes.c.top).toBeGreaterThanOrEqual(boxes.a.bottom);
+      expect(beside(boxes.ask, boxes.d), 'the questions and their note').toBe(true);
+      expect(boxes.ask.top).toBeGreaterThanOrEqual(boxes.c.bottom);
+      // The pool is let catch the pointer, to say what is painted on top at each note's words.
+      const under = await page.evaluate(() => {
+        const pool = document.querySelector<HTMLElement>('.lesson .pool')!;
+        pool.style.pointerEvents = 'auto';
+        return [...document.querySelectorAll('.note h3, .note p, .cut.desk')].flatMap((el) => {
+          el.scrollIntoView({ block: 'center', behavior: 'instant' });
+          const r = el.getBoundingClientRect();
+          return [0.15, 0.5, 0.85].some((x) => document.elementFromPoint(r.left + r.width * x, r.top + r.height / 2) === pool) ? [el.textContent!.trim().slice(0, 30) || el.className] : [];
+        });
+      });
+      expect(under).toEqual([]);
+    });
+  }
+});
+
+test.describe('3. the foot of a stage that grows', () => {
+  const enlarge = (page: Page) => page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => (document.documentElement.style.fontSize = '200%')));
+  for (const [width, height] of [[320, 568], [360, 640], [375, 667], [390, 664]] as const) {
+    test(`${width}×${height}, text at 200%, with motion: after Enter, Next is whole in the window`, async ({ page }) => {
+      await enlarge(page);
+      await home(page, { width, height });
+      await page.locator('#enter').click();
+      await expect.poll(() => onStep(page)).toBe('1');
+      await page.waitForTimeout(2000);
+      expect(await inWindow(page, '#next')).toBe(true);
+    });
+  }
+  test('a reader who has scrolled since pressing Enter is not moved', async ({ page }) => {
+    await enlarge(page);
+    await home(page, { width: 375, height: 667 });
+    await page.locator('#enter').click();
+    await page.mouse.wheel(0, -4000);
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await page.waitForTimeout(2000);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+  });
 });
 
 test.describe('20. targets', () => {

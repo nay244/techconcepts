@@ -185,6 +185,8 @@
   .way1 .rows { width: min(100%, 27.5rem, var(--clear)); }
 }
 .rows { position: relative; width: min(100%, 27.5rem); margin: 34px 0 34px; }
+/* Enlarged text wraps a row's words: a gap keeps one row apart from the next, and there is none at the usual size. */
+.rows li + li { margin-top: max(0px, 1rem - 16px); }
 .way2 { display: grid; grid-template-columns: 5fr 7fr; gap: 0 5vw; align-items: center; padding: clamp(10px, 3vw, 50px) var(--edge) clamp(8px, 1vw, 16px); }
 .edge--out { --above: var(--field) !important; } .edge--out .ground { fill: var(--ground); }
 .way2 .fig { width: 52vw; margin-left: -15.5vw; }
