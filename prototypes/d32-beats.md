@@ -105,7 +105,7 @@ Every one is in `src/lesson/beats-windows.ts`, beside the message that brings it
 
 - `src/lesson/beats-windows.test.ts`: each window's rows, its keys, "encrypted" with the seal.
 - `src/lesson/SceneBeats.test.tsx`: the window whole or absent at every height from 80 to 220px, and never lost again in a higher pane; three-row fits; SMTP's map and its names; one size through a lesson; the lost line; "on its way".
-- `src/lesson/ScenePanel.beats.test.tsx`: "open" at the SYN-ACK in HTTP and TCP, and D31's three pieces of wiring.
+- `src/lesson/ScenePanel.beats.test.tsx`: "open" at the SYN-ACK in HTTP and TCP, and D31's three pieces of wiring; going on to a lesson that is not one of the eight leaves nothing of the beats on its figure.
 - `src/scenes/drivers/net-map.beats.test.ts`: the beats, no step over 21 s, every message of all eight ends on what `show` draws.
-- `e2e/beats.spec.ts`: HTTP, TCP and SMTP at 720×450, 640×360, 844×390 and 1280×720, SMTP and IMAP at 375×812, 375×667 and 1173×719, a look every 0.7 s of every step, with nothing overlapping, cut or out of the pane; the window before the log; a resize in the middle of a ride; no JavaScript; the keyboard alone; contrast of 4.5 in both themes.
+- `e2e/beats.spec.ts`: HTTP, TCP and SMTP at 720×450, 640×360, 844×390 and 1280×720, SMTP and IMAP at 375×812, 375×667 and 1173×719, IMAP at 640×360 too, a look every 0.7 s of every step, with nothing overlapping, cut or out of the pane; the window before the log; a resize in the middle of a ride; no JavaScript; the keyboard alone; contrast of 4.5 in both themes.
 - The end-to-end specs lesson, lesson-change, lesson-layout, controls and figure-floor. TCP, SMTP, POP3 and IMAP have floors of their own at 1280×800, as HTTP does: 454.9, 451.3, 533.4 and 454.9px wide (495.3 and 549.5 before).
