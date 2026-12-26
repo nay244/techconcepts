@@ -315,7 +315,7 @@ test('HTTP’s address fits its window in every phone’s width, and its page st
       if (fit.alone || fit.side) continue;
       // "Connection" beside the address, as the browser had them: 62.2px and 65px at 13px, and 0.632 of the type's size a character.
       const size = fit.close || !rowsFit(own, fit) ? 12 : 13;
-      expect((65 / 13) * size + 8 + 12 * 0.632 * size + 16, `${w}×${h}`).toBeLessThanOrEqual(fit.has);
+      expect((65 / 13) * size + 8 + 12 * 0.632 * size + 10, `${w}×${h}`).toBeLessThanOrEqual(fit.has);
     }
   for (const [w, least] of [[470, 100], [650, 120]] as const)
     for (let h = least; h <= 260; h += 1) {

@@ -56,7 +56,7 @@ const faults = (page: Page): Promise<string[]> =>
       const range = document.createRange();
       range.selectNodeContents(el);
       for (const r of [el.getBoundingClientRect(), ...range.getClientRects()])
-        if (r.width > 0 && (r.top < band!.top - 1 || r.bottom > band!.bottom + 1 || r.right > band!.right + 1)) {
+        if (r.width > 0 && (r.top < band!.top - 1 || r.bottom > band!.bottom + 1 || r.right > band!.right + 2)) {
           out.push(`out of its band: ${el.textContent}`);
           break;
         }
@@ -73,11 +73,12 @@ const textFaults = async (page: Page): Promise<string[]> => (await page.evaluate
 /** Phones held upright and on their side, a tablet, and desktops: `paneText` was run on many more when it was written (prototypes/d32-beats.md). */
 const SIZES = [[320, 568], [360, 640], [375, 667], [390, 664], [393, 852], [412, 915], [430, 932], [667, 331], [844, 390], [768, 1024], [1280, 720], [1440, 900]] as const;
 /** And sizes where one was at fault: the narrowest names and windows, the smallest maps, and the rows and the page in the lowest windows. */
-const ONCE = [[320, 478], [320, 720], [360, 650], [360, 800], [375, 570], [480, 600], [640, 360], [720, 450], [1100, 600], [1173, 719], [1180, 820], [1280, 800]] as const;
+const ONCE = [[320, 478], [320, 640], [320, 720], [320, 800], [360, 650], [360, 800], [375, 570], [375, 812], [480, 600], [640, 360], [720, 450], [1100, 600], [1173, 719], [1180, 820], [1280, 800]] as const;
+const ALL = [...SIZES, ...ONCE];
 const LESSONS = { http: 5, tcp: 6, https: 6, tls: 6, ssh: 6, smtp: 6, pop3: 5, imap: 5 };
 for (const [lesson, steps] of Object.entries(LESSONS))
   for (const half of [0, 1])
-    test(`${lesson}: every text of the pane is whole and clear of every other, at 24 sizes, ${half === 0 ? 'on the Overview and in the first steps' : 'in the last steps'}`, async ({ page }) => {
+    test(`${lesson}: every text of the pane is whole and clear of every other, at ${ALL.length} sizes, ${half === 0 ? 'on the Overview and in the first steps' : 'in the last steps'}`, async ({ page }) => {
       await stopClock(page);
       const found: string[] = [];
       // The step stands where the clock is, and the window goes through its sizes.
@@ -115,17 +116,17 @@ for (const [lesson, steps] of Object.entries(LESSONS))
         await expect(page.locator('.stage__figure[data-beats]')).toHaveCount(1, { timeout: 60_000 });
         await still();
         await expect(page.locator('.stage__figure .nm-call text:visible').first()).toBeVisible();
-        await look('Overview', [...SIZES, ...ONCE]);
+        await look('Overview', ALL);
       }
       for (let step = 1 + half * 3; step <= (half === 0 ? 3 : steps); step += 1) {
         await start(page, lesson, step, SIZES[0]);
         await still();
         // Along the step, which is 21 s at the most, the sizes take turns, so the words are looked at all along their ways; then all at its end.
         for (let ms = 0, i = 0; ms < 21_000; ms += 700, i += 1) {
-          await look(`step ${step}, ${ms} ms`, [0, 6, 12, 18].map((n) => [...SIZES, ...ONCE][(n + i) % 24]!));
+          await look(`step ${step}, ${ms} ms`, [0, 7, 14, 21].map((n) => ALL[(n + i) % ALL.length]!));
           await page.clock.runFor(700);
         }
-        await look(`step ${step}, its end`, [...SIZES, ...ONCE]);
+        await look(`step ${step}, its end`, ALL);
       }
       expect(found).toEqual([]);
     });

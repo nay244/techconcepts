@@ -324,9 +324,9 @@ function withoutWindow(w: number, h: number, bare: boolean, kind: Kind): Fit {
   let x = left + column + (bare ? 0 : SIDE.gap) + before - PLATES.from * scale;
   // The room at the ends is worked out for the tallest map, and a narrow pane's is smaller. Where a name still leaves it, the map is the one whose names just fit.
   const { laptop, [server]: far, edge } = ENDS;
-  // The line's count ends where the column does: a name keeps 3px from it.
-  const from = bare ? 0 : left + column + 3;
-  if (x + laptop.at * scale - laptop.w < from - 0.5 || x + far.at * scale + far.w > w + 0.5) {
+  // The line's count ends where the column does: a name keeps clear of it.
+  const from = bare ? 0 : left + column;
+  if (x + laptop.at * scale - laptop.w < (bare ? -0.5 : from + 2) || x + far.at * scale + far.w > w + 0.5) {
     scale = Math.min(scale, (w - from - 2 * edge - laptop.w - far.w) / (far.at - laptop.at));
     x = (from + w + laptop.w - far.w - (laptop.at + far.at) * scale) / 2;
   }
@@ -558,8 +558,8 @@ export function rowsFit(unit: Unit, { has, room, close, side }: Fit): boolean {
   const { rows, changes } = windowOf(unit);
   const all = [rows, ...Object.values(changes).map((c) => c.rows ?? {})].flatMap((r) => Object.entries(r));
   const value = (v: Row['value'] | null) => (v === null || Array.isArray(v) ? 0 : v.tone === 'is' ? 13 * MONO * v.text.length : widthOf(v.text, 13));
-  // The edges take 16px, and 8px stand between the two.
-  return Math.max(...all.map(([label]) => widthOf(label, 13))) + 8 + Math.max(...all.map(([, v]) => value(v))) <= has - 16;
+  // 8px stand between the two, and 8px before them; after them the edge and a pixel are enough, and a name's letters take 4px less than this says.
+  return Math.max(...all.map(([label]) => widthOf(label, 13))) + 8 + Math.max(...all.map(([, v]) => value(v))) <= has - 7;
 }
 
 /** A row whose words were there before says nothing new: not when it is the same, nor when only what followed them has gone. */
