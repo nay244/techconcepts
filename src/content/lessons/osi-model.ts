@@ -6,15 +6,16 @@ import { cite } from '../sources';
  * OSI Model, the first lesson of the Networking track and the first in the cited shape. One message goes from a
  * laptop to a web server: down the laptop's seven layers, one step for each, each from 7 to 2 saying its own job and
  * adding its header; across the cable to a router, which reads only up to layer 3 and adds its own header 2 going back
- * down; and up the server's seven layers, each from 2 to 7 reading and removing its twin's header. The last step lights
- * the twins together. X.200 defines the model, so every citation of it is marked as the defining standard.
+ * down; and up the server's seven layers, each from 2 to 7 reading and removing the header written by the same layer on
+ * another machine. The last step lights the peer layers together. X.200 defines the model, so every citation of it is
+ * marked as the defining standard. The words follow docs/voice.md.
  */
 
 // ---------------------------------------------------------------- citations
 
 const X200 = 'https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-X.200-199407-I!!PDF-E&type=items';
 /** X.200's PDF page for each section cited (spec §6, measured with pdftotext). */
-const X200_PAGE: Record<string, number> = { '1.1': 5, '1.2': 5, '5.2.1.3': 10, '5.2.2.1': 10, '5.2.2.3': 11, '5.2.2.4': 12, '5.2.2.5': 12, '5.2.2.7': 12, '5.6.1.1': 19, '5.6.1.3': 19, '5.6.1.4': 19, '6.1.2': 32, '6.1.3': 32, '6.1.6': 33, '6.2.1': 33, '7.1.2.1': 36, '7.2.1.2': 37, '7.2.2.2': 37, '7.2.2.3': 37, '7.3.1.4': 39, '7.3.2.1': 39, '7.3.3.1.1': 39, '7.4.2.1': 41, '7.4.2.3': 41, '7.4.2.4': 41, '7.4.2.5': 41, '7.4.4.1.1': 42, '7.5.2.1': 45, '7.5.2.3': 45, '7.5.2.4': 45, '7.5.4.2.1': 48, '7.6.2.1': 50, '7.6.4': 51, '7.6.2.2': 50, '7.6.4.5': 52, '7.7.2': 53, '7.7.4.6.1': 56 };
+const X200_PAGE: Record<string, number> = { '1.1': 5, '1.2': 5, '5.2.1.3': 10, '5.2.1.9': 10, '5.2.2.1': 10, '5.2.2.3': 11, '5.2.2.4': 12, '5.2.2.5': 12, '5.2.2.7': 12, '5.6.1.1': 19, '5.6.1.3': 19, '5.6.1.4': 19, '6.1.2': 32, '6.1.3': 32, '6.1.6': 33, '6.2.1': 33, '7.1.2.1': 36, '7.2.1.2': 37, '7.2.2.2': 37, '7.2.2.3': 37, '7.3.1.4': 39, '7.3.2.1': 39, '7.3.3.1.1': 39, '7.4.2.1': 41, '7.4.2.3': 41, '7.4.2.4': 41, '7.4.2.5': 41, '7.4.4.1.1': 42, '7.5.2.1': 45, '7.5.2.3': 45, '7.5.2.4': 45, '7.5.4.2.1': 48, '7.6.2.1': 50, '7.6.4': 51, '7.6.2.2': 50, '7.6.4.5': 52, '7.7.2': 53, '7.7.4.6.1': 56 };
 const x200 = (section: string) => cite('itu-x200', section, { url: `${X200}#page=${X200_PAGE[section]}`, defining: true });
 /** The Foreword, on PDF page 2, says the same text is published as ISO/IEC 7498-1. */
 const X200_FOREWORD = cite('itu-x200', 'Foreword', { url: `${X200}#page=2`, defining: true });
@@ -43,6 +44,10 @@ const CISCO =
   'https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/ip-in-ip-tunnels-overview/ip-in-ip-decapsulation.html';
 /** The page's first section; the sentence that decapsulation removes the outer IP header introduces it. */
 const CISCO_DECAP = cite('cisco-ipip-decap', 'IP-in-IP Decapsulation', { url: `${CISCO}#ip-in-ip-decapsulation__d32401e22` });
+
+/** What a bit is: RFC 4949's glossary and FIPS 197's, the two the glossary's "Bit" entry rests on. */
+const RFC4949_BIT = cite('rfc-4949', '4', { url: 'https://www.rfc-editor.org/rfc/rfc4949.html#page-36' });
+const FIPS197_BIT = cite('nist-fips-197', '2.1', { url: 'https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf#page=10' });
 
 // ---------------------------------------------------------------- events
 
@@ -96,7 +101,7 @@ function peer(n: number): NoteEvent {
     log: { where: endToEnd ? 'Laptop ↔ Web server' : 'Laptop ↔ Router ↔ Web server', layer: layerCell(n) },
     plain: endToEnd
       ? `Layer ${n} on your laptop works with layer ${n} on the web server.`
-      : `Layer ${n} works with its twin one hop at a time, through the router.`,
+      : `Layer ${n} works with layer ${n} one hop at a time, through the router.`,
     cues: [{ cue: 'peer', arg: String(n) }],
     labels: { list: [] },
     backing: { traces: endToEnd ? ['term-peer', 'why-2'] : ['term-peer', 'lead-5'] },
@@ -108,7 +113,7 @@ function peer(n: number): NoteEvent {
 export default defineLesson({
   slug: 'osi-model',
   title: 'OSI Model',
-  subtitle: 'One big job, split into seven layers',
+  subtitle: 'Networking, split into seven layers',
   level: 'beginner',
   certTags: ['a-plus', 'network-plus', 'ccna'],
   summary: 'Watch one message go from your laptop to a web server: down seven layers, through a router, and up seven more.',
@@ -117,7 +122,7 @@ export default defineLesson({
     {
       limit: 'steps',
       max: 10,
-      reason: 'One Watch step for each layer on the way down, so a beginner sees each layer’s own job; then the router, the way up and the twins.',
+      reason: 'One Watch step for each layer on the way down, so a beginner sees each layer’s own job; then the router, the way up and the peer layers.',
     },
   ],
   backing: { traces: ['lead-1', 'lead-2', 'lead-3', 'lead-4', 'lead-5'] },
@@ -126,7 +131,7 @@ export default defineLesson({
       id: 'osi',
       name: 'OSI Model',
       fullName: 'Open Systems Interconnection model',
-      purpose: 'Seven jobs, stacked',
+      purpose: 'Seven layers, each with its own job',
       // The lesson is about every layer, so no one layer is its badge (direction doc §6.4).
       osi: 'spans',
       backing: { traces: ['lead-1', 'lead-2'] },
@@ -167,10 +172,11 @@ export default defineLesson({
         backing: { traces: ['lead-1', 'lead-2', 'lead-4', 'lead-5', 'fact-3'] },
       },
       overview: {
-        hook: 'Sending a message across a network is one big job. The OSI model splits it into seven smaller jobs, stacked one on top of another. Each one is a **layer**. A layer does its own job and leans on the layer below it.',
-        hookBacking: { traces: ['lead-1', 'lead-2'] },
-        description: 'Follow one message from your laptop to a web server: down seven layers, through a router, and up seven more.',
-        backing: { traces: ['lead-1', 'lead-4', 'lead-5'] },
+        hook: 'Sending a message across networks takes several different jobs, such as agreeing how the data is written, finding a route and sending bits over a cable. The OSI model sorts them into seven **layers**, stacked one on top of another. Each layer does its own job, and can use the service of the layer below it without knowing how that layer does it.',
+        hookBacking: { traces: ['lead-1', 'lead-2', 'job-6', 'job-3', 'lead-4', 'why-1'] },
+        description:
+          'Follow one message from your laptop to a web server: down seven layers, through a router, and up seven more. On the way down, a layer adds its own information, usually as a header in front. At the other end, the same layer reads it.',
+        backing: { traces: ['lead-1', 'lead-3', 'lead-4', 'lead-5', 'lead-6'] },
         facts: [
           { label: 'Layers', value: '7', backing: { traces: ['lead-1'] } },
           { label: 'Example', value: 'a laptop and a web server', backing: { example: true } },
@@ -182,7 +188,7 @@ export default defineLesson({
           title: 'Application Layer',
           sub: 'The message enters at the top',
           narrative:
-            'An app on your laptop wants to send a message to a web server. It hands the message to the top layer: **layer 7, the Application Layer**. Layer 7 adds a small note of its own in front of the message. That note is called a **header**. It is written for layer 7 on the other side: the same layer, on the web server.',
+            'An app on your laptop wants to send a message to a web server. The OSI model splits networking into seven **layers**, each with its own job, numbered from 1 at the bottom to 7 at the top. The app hands the message to the top one, **layer 7, the Application Layer**. Layer 7 puts its own information in front of the message. That information is called a **header**. It is written for the same layer on the web server, which reads it.',
           deep: [
             {
               text: 'In X.200, the Application Layer is an application’s only way into the OSI environment. As the highest layer, it has no boundary with a layer above it.',
@@ -198,19 +204,19 @@ export default defineLesson({
               id: 'laptop-7',
               place: 'laptop',
               n: 7,
-              plain: 'Takes the app’s message and adds header 7 in front.',
+              plain: 'Adds header 7 in front of the app’s message.',
               labels: { list: [7], mark: { n: 7, kind: 'new' } },
               traces: ['lead-1', 'lead-3'],
             }),
           ],
-          backing: { traces: ['lead-1', 'lead-3', 'lead-6'] },
+          backing: { traces: ['lead-1', 'lead-2', 'lead-3', 'lead-6'] },
         },
         {
           id: 'presentation',
           title: 'Presentation Layer',
           sub: 'Both ends agree how the data is written',
           narrative:
-            'Layer 7 hands the bundle down to **layer 6, the Presentation Layer**. Its job is about how the data is written. Layer 6 gives your laptop and the web server **a common way to represent the data**, and the two ends agree on how it is written while it travels. So the apps at either end don’t have to sort that out themselves, and the message keeps its meaning on the way. Then layer 6 adds **its own header** in front and passes the bundle down.',
+            'Layer 7 hands the message and its header down to **layer 6, the Presentation Layer**. Its job is about how the data is written. Layer 6 gives your laptop and the web server **a common way to represent the data**, and the two ends agree on how it is written while it travels. So the apps at either end don’t have to sort that out themselves, and the message keeps its meaning on the way. As a layer does on the way down, layer 6 then adds **its own header** in front and passes it all to the layer below.',
           deep: [
             {
               text: 'In X.200, the way data is written while it travels between two systems is its **transfer syntax**. Layer 6 selects transfer syntaxes that both ends accept, and keeps the meaning of the application’s data intact on the way.',
@@ -230,7 +236,7 @@ export default defineLesson({
               id: 'laptop-6',
               place: 'laptop',
               n: 6,
-              plain: 'Gives both ends a common way to represent the data, and adds header 6.',
+              plain: 'Agrees how the data is written, and adds header 6.',
               labels: { list: from(6), mark: { n: 6, kind: 'new' } },
               traces: ['lead-1', 'lead-3', 'job-6'],
             }),
@@ -240,9 +246,9 @@ export default defineLesson({
         {
           id: 'session',
           title: 'Session Layer',
-          sub: 'Opens the conversation and keeps it in order',
+          sub: 'Sets up a session and keeps it in order',
           narrative:
-            'Next, **layer 5, the Session Layer**, looks after the conversation itself. It sets up a **session** between your laptop and the web server, keeps their exchange in good order, and ends the session neatly when they’re done. Along the way, it can set **synchronization points**, a kind of checkpoint. Later, the two ends can agree to reset the session to one of those points. Then layer 5 adds its own header and passes the bundle down.',
+            'Next, **layer 5, the Session Layer**, organizes the **dialogue**, the exchange between your laptop and the web server. It sets up a **session** between them, keeps their exchange orderly, and ends the session in an orderly way. Along the way, it can set **synchronization points**, a kind of checkpoint. Later, the two ends can agree to reset the session to one of those points.',
           deep: [
             {
               text: 'In X.200, the Session Layer’s services include setting up and releasing a **session-connection**, sending data over it, and synchronization. Synchronization lets the two ends mark points in their dialogue, and later go back to one they agree on.',
@@ -259,7 +265,7 @@ export default defineLesson({
               id: 'laptop-5',
               place: 'laptop',
               n: 5,
-              plain: 'Sets up the session between the two ends, and adds header 5.',
+              plain: 'Sets up the session, and adds header 5.',
               labels: { list: from(5), mark: { n: 5, kind: 'new' } },
               traces: ['lead-1', 'lead-3', 'job-5'],
             }),
@@ -271,7 +277,7 @@ export default defineLesson({
           title: 'Transport Layer',
           sub: 'Carries the data from end to end',
           narrative:
-            '**Layer 4, the Transport Layer**, works **end to end**: only your laptop and the web server take part in it, never a machine in between. Its job is to carry the data across for the layers above, so they don’t have to worry about how. Depending on the protocol, it can split the data into **pieces**, keep the pieces in order, recover from errors and control how fast the data flows. Then layer 4 adds its own header and passes the bundle down.',
+            '**Layer 4, the Transport Layer**, works **end to end**: only your laptop and the web server take part in it, never a machine in between. Its job is to carry the data across for the layers above, so they don’t have to worry about how. Depending on the **protocol**, the set of rules and formats the layer follows, it can split the data into **pieces**, keep the pieces in order, recover from errors and control how fast the data flows.',
           deep: [
             {
               text: 'In X.200, Transport Layer functions can include end-to-end sequence control, error detection and recovery, segmenting, and flow control. Which ones are used depends on the quality of the network service below.',
@@ -292,7 +298,7 @@ export default defineLesson({
               id: 'laptop-4',
               place: 'laptop',
               n: 4,
-              plain: 'Takes charge of carrying the data end to end, and adds header 4.',
+              plain: 'Carries the data end to end, and adds header 4.',
               labels: { list: from(4), mark: { n: 4, kind: 'new' } },
               traces: ['lead-1', 'lead-3', 'job-4'],
             }),
@@ -302,9 +308,9 @@ export default defineLesson({
         {
           id: 'network',
           title: 'Network Layer',
-          sub: 'Finds the way across networks',
+          sub: 'Finds a route across networks',
           narrative:
-            '**Layer 3, the Network Layer**, works out the way. Between your laptop and the web server there can be several networks, one after another, with routers passing the message on. Layer 3 finds a **route** to the web server’s **network address**, so the message can cross them all. The layers above never need to know which way it goes. Then layer 3 adds its own header and passes the bundle down.',
+            '**Layer 3, the Network Layer**, finds the way. Between your laptop and the web server there can be several networks, one after another, with routers passing the message from one to the next. Layer 3 finds a **route** across them to the web server’s **network address**. The layers above don’t need to know how the route is chosen.',
           deep: [
             {
               text: 'In X.200, the relaying that supports the network service between the two end systems happens in the Network Layer or below, so the Transport Layer is relieved of any concern with routing and relaying.',
@@ -325,7 +331,7 @@ export default defineLesson({
               id: 'laptop-3',
               place: 'laptop',
               n: 3,
-              plain: 'Finds a route to the web server’s network address, and adds header 3.',
+              plain: 'Finds a route to the web server, and adds header 3.',
               labels: { list: from(3), mark: { n: 3, kind: 'new' } },
               traces: ['lead-1', 'lead-3', 'job-3'],
             }),
@@ -335,9 +341,9 @@ export default defineLesson({
         {
           id: 'data-link',
           title: 'Data Link Layer',
-          sub: 'Carries it to the next machine',
+          sub: 'Carries the data to the next machine',
           narrative:
-            '**Layer 2, the Data Link Layer**, looks after one stretch of the trip: **one link**, from your laptop to the next machine along the way. Here, that’s the router. It also detects **errors** that happen down in layer 1, on the cable. Layer 2 adds **header 2** in front. Now the message carries six headers, one for each layer from 2 to 7. Wrapping each layer’s bundle inside a bigger one on the way down is called **encapsulation**.',
+            '**Layer 2, the Data Link Layer**, carries the data across **one link**, the stretch from one machine to the next. Here, that is from your laptop to the router. It also detects **errors** that happen in layer 1, the Physical Layer below it. Layer 2 adds **header 2** in front. Now the message has six headers, one for each layer from 2 to 7. Carrying each layer’s data inside the data of the layer below it is called **encapsulation**.',
           deep: [
             {
               text: 'In X.200, a data link is built on one or more physical connections, and the Data Link Layer detects errors that occur in the Physical Layer, and possibly corrects them. In connection mode, it also recognizes a run of bits as one unit of its own, which is sometimes called framing.',
@@ -355,7 +361,7 @@ export default defineLesson({
               id: 'laptop-2',
               place: 'laptop',
               n: 2,
-              plain: 'Handles the first link, to the router, and adds header 2 in front.',
+              plain: 'Handles the link to the router, and adds header 2.',
               labels: { list: from(2), mark: { n: 2, kind: 'new' } },
               traces: ['lead-1', 'lead-3', 'lead-5', 'job-2'],
             }),
@@ -365,9 +371,9 @@ export default defineLesson({
         {
           id: 'physical',
           title: 'Physical Layer',
-          sub: 'The bundle leaves as bits',
+          sub: 'The message leaves as bits',
           narrative:
-            'The bundle reaches the bottom: **layer 1, the Physical Layer**. Layer 1 sends the whole bundle as **bits** over the cable, to the next machine along the way. Here, that machine is a router.',
+            'The message and its headers reach the bottom: **layer 1, the Physical Layer**. Layer 1 sends all of it as **bits**, each one a 0 or a 1, over the cable to the next machine along the way. Here, that machine is a router.',
           deep: [
             {
               text: 'The Physical Layer provides the means to transmit bits over a physical medium.',
@@ -379,17 +385,17 @@ export default defineLesson({
             { label: 'Sends', value: 'bits', backing: { traces: ['lead-4'] } },
           ],
           events: [
-            layer({ id: 'laptop-1', place: 'laptop', n: 1, plain: 'Sends the whole bundle as bits.', labels: { list: ALL }, traces: ['lead-4'] }),
+            layer({ id: 'laptop-1', place: 'laptop', n: 1, plain: 'Sends the whole message as bits.', labels: { list: ALL }, traces: ['lead-4'] }),
             bits({ id: 'bits-to-router', from: 'laptop', to: 'router', plain: 'The bits cross the cable to the router.', traces: ['lead-4'] }),
           ],
-          backing: { traces: ['lead-1', 'lead-4', 'lead-5'] },
+          backing: { traces: ['lead-1', 'lead-3', 'lead-4', 'lead-5'] },
         },
         {
           id: 'relay',
           title: 'Relay',
           sub: 'A router reads up to layer 3',
           narrative:
-            'The router only passes the message on, so it needs just the **lowest three layers**. Its layer 1 takes in the bits. Its layer 2 reads **header 2**. Its layer 3 reads **header 3** and works out where the message goes next. Then the message goes back down: layer 2 adds a new **header 2** of its own, and layer 1 sends the bits along the next cable. The router never reads headers 4 to 7: those are for the web server. A machine in the middle that only passes data on is called a **relay**.',
+            'The router only passes the message on, so it needs just the **lowest three layers**. Its layer 1 takes in the bits. Its layer 2 reads **header 2**. Its layer 3 reads **header 3** and works out where the message goes next. Then the message goes back down: layer 2 adds a new **header 2** of its own, and layer 1 sends the bits along the next cable. To pass the message on, the router doesn’t need headers 4 to 7: those are for the web server. A machine in the middle that only passes data on is called a **relay**.',
           deep: [
             {
               text: 'In X.200, a system that only passes data on to other systems is a relay open system, and the functions that forward data are in its lower layers.',
@@ -408,7 +414,7 @@ export default defineLesson({
               id: 'router-3',
               place: 'router',
               n: 3,
-              plain: 'Reads header 3 and works out where the message goes next.',
+              plain: 'Reads header 3 and works out the next stop.',
               labels: { list: from(3), mark: { n: 3, kind: 'read' } },
               traces: ['lead-5', 'lead-6'],
             }),
@@ -417,7 +423,7 @@ export default defineLesson({
               id: 'router-2-down',
               place: 'router',
               n: 2,
-              plain: 'Adds its own header 2 in front, as a layer does going down.',
+              plain: 'Adds a new header 2 of its own.',
               labels: { list: ALL, mark: { n: 2, kind: 'new' } },
               traces: ['lead-3', 'lead-5'],
             }),
@@ -429,18 +435,18 @@ export default defineLesson({
         {
           id: 'decapsulation',
           title: 'Decapsulation',
-          sub: 'Each header comes off at its twin',
+          sub: 'Each layer removes the header written for it',
           narrative:
-            'At the web server, the bundle climbs back up, layer by layer. From layer 2 up, each layer reads the header **its twin** added, the one meant for it. Then it removes that header and passes the rest up. When layer 7 is done, only the message itself is left. Removing an outer header to reach what’s inside is called **decapsulation**.',
+            'At the web server, the message is passed back up, layer by layer. From layer 2 up, each layer reads the header written for it, the one **the same layer** on another machine added. Then it removes that header and passes the rest up. When layer 7 is done, only the message itself is left. Removing an outer header to reach what’s inside is called **decapsulation**.',
           deep: [
             {
-              text: 'In X.200, what a layer carries for the layer above is a service-data-unit. It keeps its identity on the way between the twin layers above, and the layer carrying it does not interpret it.',
+              text: 'In X.200, what a layer carries for the layer above is a service-data-unit. It keeps its identity on the way between the layers above on the two machines, and the layer carrying it does not interpret it.',
               cite: [x200('5.6.1.4')],
             },
           ],
           facts: [
             { label: 'Order', value: '1 up to 7', backing: { traces: ['lead-4'] } },
-            { label: 'Each header', value: 'read and removed by its twin', backing: { traces: ['lead-6'] } },
+            { label: 'Each header', value: 'read and removed by the same layer', backing: { traces: ['lead-6', 'term-decap'] } },
           ],
           events: [
             layer({ id: 'server-1', place: 'server', n: 1, plain: 'Takes in the bits.', labels: { list: ALL }, traces: ['lead-4', 'lead-6', 'term-decap'] }),
@@ -460,12 +466,12 @@ export default defineLesson({
         {
           id: 'peer-layers',
           title: 'Peer Layers',
-          sub: 'Each layer talks to its twin',
+          sub: 'Each layer works with the same layer on another machine',
           narrative:
-            'Look at the whole trip again. Each header was written for **the same layer** on another machine, its twin, and read there. **Layers 4 to 7** work straight from your laptop to the web server. **Layers 1 to 3** work one hop at a time, so the router takes part in those. Twin layers like these are called **peer layers**.',
+            'Look at the whole trip again. Each header was written for **the same layer** on another machine, and read there. **Layers 4 to 7** work only between the two end machines, your laptop and the web server. **Layers 1 to 3** work one hop at a time, from one machine to the next, so the router takes part in those. The same layer on another machine is called a **peer layer**.',
           deep: [
             {
-              text: 'In X.200, how twin layers work together is governed by that layer’s protocol. Transport protocols, at layer 4, run only between the two end systems.',
+              text: 'In X.200, how peer layers work together is governed by that layer’s protocol. Transport protocols, at layer 4, run only between the two end systems.',
               cite: [x200('5.2.2.7'), x200('6.1.2'), x200('7.4.2.3')],
             },
           ],
@@ -496,13 +502,13 @@ export default defineLesson({
           },
           {
             id: 'job-5',
-            text: '**Layer 5, the Session Layer**, organizes the **dialogue**, the conversation between the two ends. It sets up a **session** between them, keeps their exchange orderly, and ends the session in an orderly way. It can also set **synchronization points**, a kind of checkpoint, so the two ends can reset the session to a point they agree on.',
+            text: '**Layer 5, the Session Layer**, organizes the **dialogue** between the two ends. It sets up a **session** between them, keeps their exchange orderly, and ends the session in an orderly way. It can also set **synchronization points**, a kind of checkpoint, so the two ends can reset the session to a point they agree on.',
             cite: [x200('6.1.2'), x200('7.3.1.4'), x200('7.3.2.1')],
           },
           {
             id: 'job-4',
-            text: '**Layer 4, the Transport Layer**, works **end to end**: its protocols run only between the two end machines. It carries the data across for the layers above, so they don’t have to worry about how. Depending on the protocol, it can split the data into **pieces**, keep them in order, recover from errors, and control how fast the data flows.',
-            cite: [x200('6.1.2'), x200('7.4.2.1'), x200('7.4.2.3'), x200('7.4.4.1.1'), NIST_2_1, microsoft('Transport layer', 'transport-layer')],
+            text: '**Layer 4, the Transport Layer**, works **end to end**: its protocols run only between the two end machines. It carries the data across for the layers above, so they don’t have to worry about how. Depending on the **protocol**, the set of rules and formats the layer follows, it can split the data into **pieces**, keep them in order, recover from errors, and control how fast the data flows.',
+            cite: [x200('6.1.2'), x200('7.4.2.1'), x200('7.4.2.3'), x200('7.4.4.1.1'), x200('5.2.1.9'), NIST_2_1, microsoft('Transport layer', 'transport-layer')],
           },
           {
             id: 'job-3',
@@ -521,8 +527,8 @@ export default defineLesson({
           },
           {
             id: 'lead-4',
-            text: 'The lowest layer sends the whole bundle as **bits** over the physical medium, such as a cable. At the other end, it is passed back up, layer by layer.',
-            cite: [x200('5.2.2.4'), x200('7.7.2'), x200('7.7.4.6.1'), NIST_2_1],
+            text: 'The lowest layer sends the message, with all its headers, as **bits**, each one a 0 or a 1, over the physical medium, such as a cable. At the other end, it is passed back up, layer by layer.',
+            cite: [x200('5.2.2.4'), x200('7.7.2'), x200('7.7.4.6.1'), NIST_2_1, RFC4949_BIT, FIPS197_BIT],
           },
           {
             id: 'lead-5',
@@ -531,15 +537,14 @@ export default defineLesson({
           },
           {
             id: 'lead-6',
-            text: 'Going up, a layer reads the control information its **twin** added, usually as a header. Then it passes the rest up to the layer above without reading it.',
+            text: 'Going up, a layer reads the control information that **the same layer** on another machine added, usually as a header. Then it passes the rest up to the layer above without reading it.',
             cite: [x200('5.6.1.1'), x200('5.6.1.4'), NIST_FOOTNOTE_6, rfc1122('1.3.3')],
           },
-          { id: 'lead-7', text: 'A header works like a note stuck on a parcel, written for the same layer at the other end.', analogy: true },
         ],
         terms: [
           {
             id: 'term-layer',
-            idea: 'One job in the stack, with its own place in the order',
+            idea: 'One of the model’s seven jobs, with its own place in the order',
             name: 'Layer',
             cite: [x200('5.2.2.1'), x200('5.2.2.5'), x200('6.1.2'), x200('6.2.1')],
           },
@@ -551,7 +556,7 @@ export default defineLesson({
           },
           {
             id: 'term-encap',
-            idea: 'Each layer’s data wrapped in a bigger bundle by the layer below it',
+            idea: 'Each layer’s data carried inside the data of the layer below it',
             name: 'Encapsulation',
             cite: [NIST_2_1, rfc1122('1.3.3')],
           },
@@ -578,19 +583,19 @@ export default defineLesson({
         why: [
           {
             id: 'why-1',
-            text: 'Why split the job? Each layer can use the service of the layer below without knowing the details of how that service is done.',
+            text: 'Why split networking into layers? Each layer can use the service of the layer below without knowing the details of how that service is done.',
             cite: [x200('5.2.2.3'), x200('6.2.1'), x200('7.4.2.1'), x200('7.5.2.3'), MICROSOFT_INTRO_SHIELD],
           },
           {
             id: 'why-2',
-            text: 'Layers 4 to 7 work only between the two end machines: the Transport Layer’s protocols run only between them, and layers 5 to 7 sit on top. So a router never needs to read those headers.',
+            text: 'Layers 4 to 7 work only between the two end machines: the Transport Layer’s protocols run only between them, and layers 5 to 7 sit on top. So a router doesn’t need to read those headers to pass a message on.',
             cite: [x200('5.2.2.3'), x200('6.1.2'), x200('6.1.6'), x200('7.4.2.3'), x200('7.5.2.4')],
           },
         ],
         deep: [
           {
             id: 'deep-1',
-            text: 'X.200 calls a layer’s control information **protocol-control-information** (PCI), which twin layers exchange to coordinate. The PCI plus, possibly, data from above makes the layer’s **protocol-data-unit**.',
+            text: 'X.200 calls a layer’s control information **protocol-control-information** (PCI), which peer layers exchange to coordinate. The PCI plus, possibly, data from above makes the layer’s **protocol-data-unit**.',
             cite: [x200('5.6.1.1'), x200('5.6.1.3')],
           },
           {

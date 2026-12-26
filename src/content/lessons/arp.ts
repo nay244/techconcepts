@@ -5,7 +5,7 @@ import { cite, SOURCES } from '../sources';
 
 /**
  * ARP, Networking Concepts lesson 6. The laptop has a packet for example.net, so its next stop is the router, and
- * to put the packet in a frame it needs the router's MAC address. It looks in its ARP cache (empty), asks everyone
+ * to put the packet in a frame it needs the router's MAC address. It looks in its ARP cache (empty), broadcasts
  * "Who has 192.168.1.1?", only the router answers, the answer goes into the cache and the packet goes out; a second
  * packet finds the answer in the cache and needs no question; later the entry runs out and the laptop asks again.
  *
@@ -14,7 +14,8 @@ import { cite, SOURCES } from '../sources';
  * 2.1.4) and the clock times are example data, and agree with What is IP's ARP step word for word. No message size is
  * shown: no source states one. RFC 826 defines ARP; RFC 1122 what a host does with its ARP cache and a waiting
  * packet; RFC 894 IP in Ethernet frames. Vendor pages carry no defining marker. No standard places ARP at an OSI
- * layer, so the badge rests on two vendors' pages. The analogy (calling out in a crowded room) cites nothing.
+ * layer, so the badge rests on two vendors' pages. The words follow
+ * docs/voice.md.
  */
 
 // ---------------------------------------------------------------- citations
@@ -128,7 +129,7 @@ const ask = (id: string, time: string): MessageEvent =>
     source: LAPTOP_MAC,
     destination: 'ff:ff:ff:ff:ff:ff',
     info: 'ARP: who has 192.168.1.1? Tell 192.168.1.100',
-    plain: 'Everyone: who has 192.168.1.1?',
+    plain: 'Asks every device who has 192.168.1.1.',
     cues: status('Finding the router'),
     backing: traced('term-arp', 'term-request', 'term-broadcast', 'fact-arp', 'fact-broadcast', 'fact-frame', 'term-gateway'),
   });
@@ -141,7 +142,7 @@ const answer = (id: string, time: string): MessageEvent =>
     source: ROUTER_MAC,
     destination: LAPTOP_MAC,
     info: `ARP: 192.168.1.1 is at ${ROUTER_MAC}`,
-    plain: `That’s me. My hardware address is ${ROUTER_MAC}.`,
+    plain: 'Answers with its MAC address.',
     cues: status('Found the router', true),
     backing: traced('term-arp', 'term-reply', 'term-mac', 'fact-arp', 'fact-frame', 'term-gateway'),
   });
@@ -160,9 +161,9 @@ const step3: SceneEvent[] = [
     source: LAPTOP_MAC,
     destination: ROUTER_MAC,
     info: `Frame to ${ROUTER_MAC}, carrying the packet for ${WEB}`,
-    plain: `The laptop sends the waiting packet to the router, in a frame addressed to ${ROUTER_MAC}.`,
+    plain: 'Sends the waiting packet to the router.',
     cues: status('Sent to the router'),
-    backing: traced('fact-frame', 'fact-wait', 'fact-arp', 'term-arp'),
+    backing: traced('fact-frame', 'fact-wait', 'fact-arp', 'term-arp', 'term-gateway'),
   }),
 ];
 
@@ -176,14 +177,14 @@ const step4: SceneEvent[] = [
     source: LAPTOP_MAC,
     destination: ROUTER_MAC,
     info: `In the cache: straight to ${ROUTER_MAC}, no ARP needed`,
-    plain: 'The answer is in the cache, so the laptop sends the frame straight to the router.',
-    cues: status('Sent: no question needed'),
-    backing: traced('fact-cache-first', 'fact-frame', 'term-arp', 'term-cache'),
+    plain: 'Sends the packet straight to the router.',
+    cues: status('Sent: no request needed'),
+    backing: traced('fact-cache-first', 'fact-frame', 'term-arp', 'term-cache', 'term-gateway'),
   }),
 ];
 
 const step5: SceneEvent[] = [
-  table('s5-remove', 'remove', 'The entry ran out and is removed.', traced('term-timeout', 'fact-life'), { key: '192.168.1.1' }),
+  table('s5-remove', 'remove', 'The entry has expired and is removed.', traced('term-timeout', 'fact-life'), { key: '192.168.1.1' }),
   { ...miss('s5-miss'), backing: traced('term-cache', 'fact-cache-first', 'fact-ask-again') },
   ask('s5-ask', '—'),
   answer('s5-answer', '—'),
@@ -195,13 +196,13 @@ const step5: SceneEvent[] = [
 export default defineLesson({
   slug: 'arp',
   title: 'ARP',
-  subtitle: 'Finding the hardware address',
+  subtitle: 'From an IP address to a MAC address',
   level: 'beginner',
   certTags: [],
   summary:
-    'Watch your laptop ask everyone on your home network, “Who has 192.168.1.1?” Only the router answers, and your laptop keeps the answer, so it doesn’t have to ask every time.',
+    'To send on your home network, your laptop needs a MAC address. Watch it broadcast a request for the router’s, get one reply, and keep the answer in its cache, so it doesn’t have to ask every time.',
   figure: 'net-map',
-  backing: { traces: ['term-arp', 'term-mac', 'fact-arp', 'fact-cache-first', 'why-1'] },
+  backing: { traces: ['term-arp', 'term-mac', 'fact-arp', 'fact-cache-first', 'why-1', 'why-2', 'term-broadcast', 'term-request', 'term-reply', 'term-cache', 'term-gateway'] },
   units: [
     {
       id: 'arp',
@@ -211,7 +212,7 @@ export default defineLesson({
       osi: { layers: [3], cite: [CISCO_L3, CLOUDFLARE_L3] },
       backing: { traces: ['term-arp', 'fact-defined', 'fact-job', 'fact-name'] },
       scene: {
-        title: 'Finding the router’s hardware address',
+        title: 'Finding the router’s MAC address',
         views: ['network'],
         layers: ['ip:web'],
         labels: { laptop: 'Has a packet for example.net', router: `192.168.1.1\n${ROUTER_MAC}` },
@@ -229,11 +230,11 @@ export default defineLesson({
         backing: { traces: ['term-arp', 'term-cache', 'term-mac', 'term-broadcast', 'term-reply', 'term-gateway', 'fact-frame'] },
       },
       overview: {
-        hook: 'Your laptop knows your router’s IP address, but on your home network, frames go to a MAC address, a card’s hardware number. ARP finds it. Your laptop asks everyone at once, “Who has 192.168.1.1?”, only the router answers, and your laptop keeps the answer so it doesn’t have to ask every time.',
-        hookBacking: { traces: ['why-2', 'term-mac', 'term-arp', 'fact-arp', 'fact-cache-first', 'why-1'] },
+        hook: 'On your home network, messages travel in frames, and a frame goes to a MAC address, a network card’s hardware number, not to an IP address. Your laptop knows your router’s IP address but not its MAC address. ARP finds it: the laptop asks every device on the network at once, only the router answers, and the laptop keeps the answer.',
+        hookBacking: { traces: ['why-2', 'fact-frame', 'term-mac', 'term-gateway', 'term-arp', 'fact-arp', 'term-broadcast', 'term-cache'] },
         description:
-          'ARP turns an IP address into a MAC address on your own network. It asks only when the answer isn’t already in its cache, and the cache forgets after a while.',
-        backing: { traces: ['fact-job', 'term-arp', 'fact-cache-first', 'fact-life', 'fact-local'] },
+          'ARP finds the MAC address that goes with an IP address on your own network. A device asks only when the answer isn’t already in its ARP cache, the list of answers it keeps, and each entry is removed after a while.',
+        backing: { traces: ['fact-job', 'term-arp', 'fact-cache-first', 'why-1', 'fact-life', 'fact-local', 'term-cache', 'term-timeout'] },
         facts: [
           { label: 'Asks', value: 'who has this IP address?', backing: { traces: ['term-request'] } },
           { label: 'Answered by', value: 'only the owner of that address', backing: { traces: ['fact-arp'] } },
@@ -247,9 +248,9 @@ export default defineLesson({
         {
           id: 'who-has',
           title: 'Who has 192.168.1.1?',
-          sub: 'Asking everyone',
+          sub: 'The laptop broadcasts an ARP request',
           narrative:
-            'Your laptop has a packet for example.net, 203.0.113.80. That’s outside its network, so the packet’s next stop is the **default gateway**, your router, 192.168.1.1. To put the packet in a frame, the laptop needs the router’s **MAC address**. It looks in its **ARP cache**: empty. So it asks everyone on the network at once, at the **broadcast** address ff:ff:ff:ff:ff:ff: “Who has 192.168.1.1? Tell 192.168.1.100.” That question is an **ARP request**. The packet waits.',
+            'Your laptop has a packet for example.net, 203.0.113.80. That’s outside your network, so the packet first goes to the **default gateway**, your router, at 192.168.1.1. It travels there inside a frame, which is addressed to a **MAC address**, a network card’s hardware number. The laptop looks for the router’s MAC address in its **ARP cache**, the list of answers it keeps. The cache is empty. So the laptop sends an **ARP request** as a **broadcast**, a message to every device on the network at once, at ff:ff:ff:ff:ff:ff: “Who has 192.168.1.1? Tell 192.168.1.100.” The packet waits.',
           deep: [
             {
               text: 'A request names the asker’s own MAC address and IP address, and the IP address it wants. It doesn’t fill in the MAC address it wants, because that is what it is looking for.',
@@ -259,22 +260,22 @@ export default defineLesson({
           facts: [
             { label: 'Looking for', value: '192.168.1.1, the router', backing: { traces: ['term-gateway', 'fact-local'] } },
             { label: 'In the cache', value: 'no answer yet', backing: { traces: ['term-cache', 'fact-cache-first'] } },
-            { label: 'Sent to', value: 'everyone: ff:ff:ff:ff:ff:ff', backing: { traces: ['term-broadcast', 'fact-broadcast'] } },
+            { label: 'Sent to', value: 'every device: ff:ff:ff:ff:ff:ff', backing: { traces: ['term-broadcast', 'fact-broadcast'] } },
           ],
           events: step1,
           backing: {
-            traces: ['term-gateway', 'fact-local', 'why-2', 'term-mac', 'fact-frame', 'term-cache', 'fact-cache-first', 'term-request', 'term-broadcast', 'fact-broadcast', 'fact-arp', 'fact-wait'],
+            traces: ['term-arp', 'term-gateway', 'fact-local', 'why-2', 'term-mac', 'fact-frame', 'term-cache', 'fact-cache-first', 'term-request', 'term-broadcast', 'fact-broadcast', 'fact-arp', 'fact-wait'],
           },
         },
         {
           id: 'only-the-owner',
           title: 'Only the owner answers',
-          sub: 'The router replies',
+          sub: 'The router sends back its MAC address',
           narrative:
-            'Every device on the network reads the question. Only the router has 192.168.1.1, so only the router answers, and it answers the laptop directly, not everyone: “192.168.1.1 is at 00:00:5E:00:53:01.” Any other device that heard the question ignores it. That answer is an **ARP reply**.',
+            'Every device on the network receives the request and reads it. Only the router has the IP address 192.168.1.1, so only the router answers. It sends an **ARP reply** to the laptop alone, not to every device: 192.168.1.1 is at 00:00:5E:00:53:01. The other devices ignore the request. The laptop now has the MAC address its frame needs.',
           deep: [
             {
-              text: 'The router also writes down the laptop’s addresses from the question, so it can send straight back without asking.',
+              text: 'The router also writes down the laptop’s addresses from the request, so it can send straight back without asking.',
               cite: [ARP_RECEPTION, ARP_EXAMPLE, CISCO_DAI],
             },
           ],
@@ -284,12 +285,12 @@ export default defineLesson({
             { label: 'Answer', value: ROUTER_MAC, backing: { traces: ['term-reply', 'fact-arp'] } },
           ],
           events: step2,
-          backing: { traces: ['fact-broadcast', 'fact-arp', 'term-reply', 'term-mac'] },
+          backing: { traces: ['fact-broadcast', 'fact-arp', 'term-request', 'term-reply', 'term-mac', 'fact-frame'] },
         },
         {
           id: 'cache-fills',
           title: 'The cache fills',
-          sub: 'Now it can send',
+          sub: 'The laptop keeps the answer and sends the packet',
           narrative:
             'The laptop writes the answer into its ARP cache: 192.168.1.1 is at 00:00:5E:00:53:01. Then it sends the waiting packet, in a frame addressed to the router’s MAC address.',
           deep: [
@@ -304,14 +305,14 @@ export default defineLesson({
             { label: 'Packet for', value: `${WEB}, example.net`, backing: { traces: ['fact-wait', 'fact-frame'] } },
           ],
           events: step3,
-          backing: { traces: ['term-cache', 'fact-arp', 'fact-frame', 'fact-wait', 'pattern'] },
+          backing: { traces: ['term-cache', 'fact-arp', 'fact-frame', 'fact-wait', 'term-mac', 'term-gateway', 'pattern'] },
         },
         {
           id: 'send-again',
           title: 'Send again: the cache answers',
-          sub: 'No question needed',
+          sub: 'The address is already in the cache',
           narrative:
-            'A moment later the laptop has another packet for example.net. It looks in its ARP cache and finds 192.168.1.1 there, so it sends the frame straight to the router’s MAC address. No question, no broadcast. Keeping the answer saves a broadcast for every packet.',
+            'A moment later the laptop has another packet for example.net. It looks in its ARP cache and finds 192.168.1.1 there, so it sends the packet in a frame straight to the router’s MAC address, without sending a request first. Keeping the answer saves a broadcast for every packet.',
           deep: [
             {
               text: 'ARP doesn’t broadcast on a timer: a device asks when it needs an address it doesn’t have.',
@@ -324,14 +325,14 @@ export default defineLesson({
             { label: 'ARP messages', value: 'none', backing: { traces: ['fact-cache-first'] } },
           ],
           events: step4,
-          backing: { traces: ['term-cache', 'fact-cache-first', 'fact-frame', 'why-1'] },
+          backing: { traces: ['term-cache', 'fact-cache-first', 'fact-frame', 'why-1', 'term-mac', 'term-gateway', 'term-request', 'term-broadcast'] },
         },
         {
           id: 'entry-runs-out',
           title: 'The entry runs out: ask again',
-          sub: 'The cache forgets',
+          sub: 'The laptop has to ask again',
           narrative:
-            'The cache doesn’t keep answers forever. After a while the entry is removed, and how long that takes depends on the device. The next time the laptop sends to the router, the cache has no answer, so it asks everyone again. The router answers as before, and the cache fills once more.',
+            'An entry in the ARP cache isn’t kept forever. After a while it is removed, and how long that takes depends on the device. The next time the laptop sends to the router, the cache has no answer, so the laptop broadcasts an ARP request again. The router replies as before, and the answer goes into the cache again.',
           deep: [
             {
               text: 'Many devices let you change how long entries are kept, for example on a network where entries come and go a lot.',
@@ -341,29 +342,24 @@ export default defineLesson({
           facts: [
             { label: 'The entry', value: 'removed after a while', backing: { traces: ['fact-life', 'term-timeout'] } },
             { label: 'How long', value: 'depends on the device', backing: { traces: ['fact-life'] } },
-            { label: 'Then', value: 'asks everyone again', backing: { traces: ['fact-ask-again'] } },
+            { label: 'Then', value: 'asks every device again', backing: { traces: ['fact-ask-again'] } },
           ],
           events: step5,
-          backing: { traces: ['fact-life', 'term-timeout', 'fact-ask-again', 'fact-arp', 'term-cache', 'fact-cache-first'] },
+          backing: { traces: ['fact-life', 'term-timeout', 'fact-ask-again', 'fact-arp', 'term-cache', 'fact-cache-first', 'term-request', 'term-reply', 'term-broadcast', 'term-gateway'] },
         },
       ],
       learn: {
         lead: [
           {
             id: 'lead-1',
-            text: 'To send on your own network, a device needs the next device’s MAC address. ARP finds it: it asks everyone, only the owner answers, and the answer is kept for next time.',
+            text: 'To send on your own network, a device needs the next device’s MAC address. ARP finds it: the device broadcasts a request, only the device with that IP address replies, and the answer is kept in a cache for next time.',
             cite: [ARP_GENERATION, ARP_RECEPTION, ARP_EXAMPLE, CISCO_OVERVIEW],
-          },
-          {
-            id: 'lead-2',
-            text: 'Like calling out in a crowded room, “Who’s Sam?”: only Sam waves back, and you remember Sam’s face so you don’t have to shout next time.',
-            analogy: true,
           },
         ],
         terms: [
           {
             id: 'term-arp',
-            idea: '“Who has this address?”',
+            idea: 'The protocol that finds the MAC address for an IP address on your own network',
             name: 'ARP',
             cite: [ARP_ABSTRACT, ARP_GENERATION, CISCO_INTRO, MS_ARP],
           },
@@ -381,39 +377,39 @@ export default defineLesson({
           },
           {
             id: 'term-broadcast',
-            idea: 'Shouting to every device on the network at once, because you don’t know who to ask',
+            idea: 'A message to every device on the network at once',
             name: 'Broadcast',
             cite: [rfc('rfc-919', '3', true), ETHERNET_BROADCAST, CISCO_OVERVIEW],
           },
           {
             id: 'term-request',
-            idea: 'The question to everyone: who has this IP address?',
+            idea: 'The broadcast that asks which device has an IP address',
             name: 'ARP request',
             cite: [ARP_GENERATION, CISCO_OVERVIEW, CISCO_DAI],
           },
           {
             id: 'term-reply',
-            idea: 'The answer, sent back to the one who asked: that’s me, at this MAC address',
+            idea: 'The owner’s answer, sent only to the device that asked: its MAC address',
             name: 'ARP reply',
             cite: [ARP_RECEPTION, ARP_EXAMPLE, CISCO_OVERVIEW],
           },
           {
             id: 'term-gateway',
-            idea: 'The way out of your network: your router',
+            idea: 'The router your device sends to when a packet is for another network',
             name: 'Default gateway',
             cite: [host('3.3.1.2', 48), MS_GATEWAY, CISCO_REMOTE],
           },
           {
             id: 'term-timeout',
-            idea: 'How long an answer stays in the cache before it’s removed',
+            idea: 'How long an entry stays in the cache before it’s removed',
             name: 'Cache timeout',
             cite: [host('2.3.2.1', 22), CISCO_ENTRIES, OPENBSD_4],
           },
         ],
         pattern: {
           id: 'pattern',
-          names: ['Look in the cache', 'Ask everyone', 'The owner replies', 'Keep the answer', 'Send the frame'],
-          note: 'What a device does each time it needs a neighbour’s MAC address, in outline.',
+          names: ['Look in the cache', 'Broadcast a request', 'The owner replies', 'Keep the answer', 'Send the frame'],
+          note: 'What a device does when the MAC address it needs isn’t in its cache, in outline.',
           cite: [ARP_GENERATION, ARP_RECEPTION, ARP_EXAMPLE, CISCO_OVERVIEW, OPENBSD_4],
         },
         why: [
@@ -458,7 +454,7 @@ export default defineLesson({
             id: 'fact-arp',
             label: 'ARP',
             value:
-              'asks everyone on the network at once, “who has this address?”, and gives its own; every device reads the question, but only the owner replies with its MAC address, straight back, and the others ignore it; the asker keeps the answer in its ARP cache',
+              'broadcasts a request to every device on the network, asking which one has an IP address, and gives its own addresses; every device reads the request, but only the one with that IP address replies with its MAC address, to the asker alone, and the others ignore it; the asker keeps the answer in its ARP cache',
             cite: [ARP_GENERATION, ARP_RECEPTION, ARP_EXAMPLE, CISCO_OVERVIEW, CISCO_DAI],
           },
           {
@@ -476,8 +472,8 @@ export default defineLesson({
           {
             id: 'fact-frame',
             label: 'On the network',
-            value: 'each IP packet travels in a frame, such as an Ethernet frame, addressed to the next device’s MAC address',
-            cite: [ETHERNET_FRAME, ARP_ABSTRACT, CISCO_OVERVIEW],
+            value: 'each IP packet, data with a header that says which IP address it’s going to, travels across your network in a frame, such as an Ethernet frame, addressed to the next device’s MAC address',
+            cite: [rfc('rfc-791', '3.1', true), ETHERNET_FRAME, ARP_ABSTRACT, CISCO_OVERVIEW],
           },
           {
             id: 'fact-life',
@@ -488,14 +484,14 @@ export default defineLesson({
           {
             id: 'fact-ask-again',
             label: 'When the entry is gone',
-            value: 'the next packet means asking everyone again',
+            value: 'for the next packet, the device broadcasts a request again',
             cite: [ARP_GENERATION, CISCO_OVERVIEW, MS_CACHING],
           },
           {
             id: 'fact-local',
             label: 'Reaches',
             value: 'only your own network: routers don’t pass the broadcast on, so for anything farther a device asks for its router’s MAC address',
-            cite: [CISCO_PROXY, CISCO_REMOTE, ARP_GENERATION, host('3.3.1', 47)],
+            cite: [CISCO_PROXY, rfc('rfc-1812', '5.3.4', true), CISCO_REMOTE, ARP_GENERATION, host('3.3.1', 47)],
           },
           {
             id: 'fact-command',
@@ -523,8 +519,8 @@ export default defineLesson({
               cite: [ARP_GENERATION, CISCO_OVERVIEW],
             },
             {
-              text: 'Asks everyone “Who has 192.168.1.1?” again.',
-              feedback: 'Not quite. It asks everyone when the cache has no answer, as after the entry runs out. Here the answer is there.',
+              text: 'Broadcasts “Who has 192.168.1.1?” again.',
+              feedback: 'Not quite. It broadcasts a request when the cache has no answer, for example after the entry has been removed. Here the answer is there.',
               cite: [ARP_GENERATION, CISCO_CACHING],
             },
             {
@@ -537,11 +533,11 @@ export default defineLesson({
         },
         {
           id: 'who-answers',
-          prompt: 'Your laptop asks everyone, “Who has 192.168.1.1?” Your phone, on the same Wi-Fi, hears it. What does the phone do?',
+          prompt: 'Your laptop broadcasts “Who has 192.168.1.1?” Your phone, on the same Wi-Fi, receives it. What does the phone do?',
           options: [
             {
               text: 'Ignores it: it isn’t 192.168.1.1.',
-              feedback: 'Yes. Every device reads the question, but only the one with that address answers.',
+              feedback: 'Yes. Every device reads the request, but only the one with that address answers.',
               cite: [ARP_RECEPTION, CISCO_OVERVIEW],
             },
             {
@@ -550,7 +546,7 @@ export default defineLesson({
               cite: [ARP_RECEPTION, CISCO_OVERVIEW],
             },
             {
-              text: 'Passes the question on to other networks.',
+              text: 'Passes the request on to other networks.',
               feedback: 'Not quite. ARP stays on your own network.',
               cite: [CISCO_PROXY, ARP_GENERATION],
             },

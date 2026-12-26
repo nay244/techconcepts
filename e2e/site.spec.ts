@@ -126,7 +126,7 @@ test.describe('desktop', () => {
     await expect(foot.locator('.stamp')).toHaveCount(0);
     const listed = foot.locator('ol.explain__sources > li');
     const count = await listed.count();
-    expect(count).toBe(6);
+    expect(count).toBe(8);
     await expect(listed.first().getByRole('link')).toHaveAttribute('href', /^https:\/\/www\.itu\.int\//);
     // The first claim's number is 1, and it opens a page of that document, in a new tab.
     const marks = words.getByRole('link', { name: /^Source \d+: / });

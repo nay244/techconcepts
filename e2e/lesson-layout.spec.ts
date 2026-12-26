@@ -513,7 +513,7 @@ test('61: the progress count loads without a jump: "0 of 20 done" before it, "6 
 
 // ---------------------------------------------------------------- no stamp (cases 12 to 14)
 
-test('12, 13: no stamp on the lesson at any place; Learn still ends with "Sources" and its numbered list (18 on DHCP, 6 on OSI Model), the first mark opens its page in a new tab', async ({ page }) => {
+test('12, 13: no stamp on the lesson at any place; Learn still ends with "Sources" and its numbered list (18 on DHCP, 8 on OSI Model), the first mark opens its page in a new tab', async ({ page }) => {
   for (const path of [DHCP, OSI, HTTP]) {
     for (const [w, h] of [[1440, 900], [1280, 800]] as const) {
       await at(page, w, h, path);
@@ -531,7 +531,7 @@ test('12, 13: no stamp on the lesson at any place; Learn still ends with "Source
   await expect(page.locator('ol.explain__sources > li')).toHaveCount(18);
   await at(page, 1440, 900, OSI);
   await page.getByRole('button', { name: 'Learn', exact: true }).click();
-  await expect(page.locator('ol.explain__sources > li')).toHaveCount(6);
+  await expect(page.locator('ol.explain__sources > li')).toHaveCount(8);
   const mark = page.getByRole('link', { name: /^Source \d+: / }).first();
   await expect(mark).toHaveText('1');
   await expect(mark).toHaveAttribute('target', '_blank');

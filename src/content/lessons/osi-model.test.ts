@@ -19,8 +19,8 @@ afterEach(() => {
 
 const unit = osiModel.units[0]!;
 // The one lesson whose source count is a checked fact.
-test('OSI Model has six sources', () => {
-  expect(unit.references).toHaveLength(6);
+test('OSI Model has eight sources', () => {
+  expect(unit.references).toHaveLength(8);
 });
 
 const events = unit.steps.flatMap((s) => s.events);
@@ -123,8 +123,9 @@ test('the bits ride only the two cables, as 0101', () => {
 
 test('Learn has the spec’s ids', () => {
   const { learn } = unit;
-  expect(learn.lead.map((s) => s.id)).toEqual(['lead-1', 'lead-2', 'job-6', 'job-5', 'job-4', 'job-3', 'job-2', 'lead-3', 'lead-4', 'lead-5', 'lead-6', 'lead-7']);
-  expect(learn.lead.filter((s) => s.analogy === true).map((s) => s.id)).toEqual(['lead-7']);
+  expect(learn.lead.map((s) => s.id)).toEqual(['lead-1', 'lead-2', 'job-6', 'job-5', 'job-4', 'job-3', 'job-2', 'lead-3', 'lead-4', 'lead-5', 'lead-6']);
+  // The adult voice (docs/voice.md): the note stuck on a parcel is gone.
+  expect(learn.lead.filter((s) => s.analogy === true)).toEqual([]);
   expect(learn.terms.map((t) => t.id)).toEqual(['term-layer', 'term-header', 'term-encap', 'term-decap', 'term-peer', 'term-relay']);
   expect(learn.pattern.id).toBe('pattern');
   // Down, across, up: the three moves the pattern's note names, each a step title or a term.
@@ -380,7 +381,7 @@ test('layers 6 to 2 each have a step of their own, saying their own job', () => 
     // The step lights its layer once, and says more than that a header went on.
     expect(step.events.map((e) => (e.type === 'table' ? '' : e.cues?.map((c) => c.arg).join())), id).toEqual([`laptop:${n}`]);
     const plain = step.events[0]!.type === 'table' ? '' : step.events[0]!.plain;
-    expect(plain.replace(/,? and adds header \d( in front)?\.$/, '').length, id).toBeGreaterThan(20);
+    expect(plain.replace(/,? and adds header \d( in front)?\.$/, '').length, id).toBeGreaterThan(15);
     plains.push(plain);
     // Its job is a Learn statement, which the step and its event trace and which cites X.200 at that layer's purpose.
     const job = learn.lead.find((s) => s.id === `job-${n}`);

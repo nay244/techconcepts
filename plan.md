@@ -2,7 +2,7 @@
 
 Started 2026-12-25. The last plan (job 30) is in git history. **Status: the owner approved D27, D28 and D29 on 2026-12-25 ("Build it"), after one change: the track switcher's sagging, dotted lines became two equal, straight bars. The design is frozen. The build is on the branch `redesign`, cut from `revamp`.**
 
-**Paused on 2026-12-26.** What is done, what is open and what comes next: [docs/briefs/job31-resume.md](docs/briefs/job31-resume.md).
+**Paused and resumed on 2026-12-26.** What was done at the pause, what is open and what comes next: [docs/briefs/job31-resume.md](docs/briefs/job31-resume.md).
 
 ## What the owner asked for
 

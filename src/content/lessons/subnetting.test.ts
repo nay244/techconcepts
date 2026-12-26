@@ -43,7 +43,7 @@ test('the lesson is lesson 7, Subnetting, on the office figure with the bits boa
     level: 'beginner',
     certTags: ['network-plus', 'ccna'],
     summary:
-      'See how one big network is cut into smaller ones, how many devices fit in each, and how a device tells whether another device is its neighbour.',
+      'See how one big network is cut into smaller ones, how many devices fit in each, and how a device works out whether another device is on its own network.',
     figure: 'subnet',
   });
   expect(getEntries('networking').find((e) => e.slug === 'subnetting')).toMatchObject({ number: 7, available: true });
@@ -59,11 +59,11 @@ test('the lesson is lesson 7, Subnetting, on the office figure with the bits boa
 
 test('step titles are the technical terms, in order, and the pattern names the four things worked out', () => {
   expect(unit.steps.map((s) => [s.title, s.sub])).toEqual([
-    ['Network and Host Portions', 'Which network, then which device'],
-    ['Subnet Mask', 'A number marks where the network ends'],
+    ['Network and Host Portions', 'An address names a network, then a device on it'],
+    ['Subnet Mask', 'The mask marks where the network part ends'],
     ['Network and Broadcast Addresses', 'Two addresses are kept back'],
-    ['Borrowing Bits', 'Move the line right for smaller networks'],
-    ['Local vs. Remote Delivery', 'Same subnet: direct. Different: the router'],
+    ['Borrowing Bits', 'More network bits make more, smaller networks'],
+    ['Local vs. Remote Delivery', 'Same subnet: sent directly. Another: through the router'],
     ['Point-to-Point Subnet', 'A /30 holds exactly two devices'],
   ]);
   expect(unit.learn.pattern.names).toEqual(['Subnet Mask', 'Network Address', 'Broadcast Address', 'Usable Addresses']);
@@ -85,13 +85,13 @@ const MOCKUP_ROWS = [
   ['Host portion', '10', '–', 'Which device: the laptop'],
   ['Subnet mask', '255.255.255.0', '/24', '24 ones, then 8 zeros'],
   ['Prefix length', '/24', '/24', 'Written 192.168.1.10/24'],
-  ['Network address', '192.168.1.0', '/24', 'Host bits all 0: the network’s own name'],
-  ['Broadcast address', '192.168.1.255', '/24', 'Host bits all 1: the whole floor hears it'],
+  ['Network address', '192.168.1.0', '/24', 'Host bits all 0: it names the network itself'],
+  ['Broadcast address', '192.168.1.255', '/24', 'Host bits all 1: it reaches every device'],
   ['Usable addresses', '254', '/24', '256 addresses, minus those two: .1 to .254'],
   ['Subnet mask', '255.255.255.192', '/26', '2 host bits borrowed for the network'],
   ['Subnets', '4 × 64 addresses', '/26', 'Starting at .0, .64, .128 and .192'],
   ['Network address', '192.168.1.64', '/26', 'The Design PC, .70, has 01 in the borrowed bits'],
-  ['Broadcast address', '192.168.1.127', '/26', 'Host bits all 1: only Design hears it'],
+  ['Broadcast address', '192.168.1.127', '/26', 'Host bits all 1: it reaches only Design'],
   ['Same subnet', '192.168.1.20', '/26', 'Network parts match: straight to the printer'],
   ['Different subnet', '192.168.1.70', '/26', 'Network parts differ: sent via the router'],
   ['Subnet mask', '255.255.255.252', '/30', '30 network bits, 2 host bits'],
