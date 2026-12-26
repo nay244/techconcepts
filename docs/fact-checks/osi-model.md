@@ -1,7 +1,7 @@
 ```json fact-check
 {
   "slug": "osi-model",
-  "hash": "b8363a0172f8b69b7eba760a3d8210d2286affed208981aeb136d05266a52a02",
+  "hash": "e99a0d52766a96cd6364543cae1f12403987f4d2b700fa3ac030e5a0dc57b768",
   "checked": "2026-12-26",
   "checker": "claude-opus-5-6",
   "verdicts": {
@@ -49,7 +49,7 @@
     "units[0].steps[6].facts[1] (step \"physical\", fact \"Sends\")": "✅",
     "units[0].steps[6].events[0] (event \"laptop-1\")": "✅",
     "units[0].steps[6].events[1] (event \"bits-to-router\")": "✅",
-    "units[0].steps[7] (step \"relay\")": "⚠️",
+    "units[0].steps[7] (step \"relay\")": "✅",
     "units[0].steps[7].facts[0] (step \"relay\", fact \"Uses\")": "✅",
     "units[0].steps[7].facts[1] (step \"relay\", fact \"Reads\")": "✅",
     "units[0].steps[7].events[0] (event \"router-1\")": "✅",
@@ -110,7 +110,7 @@
     "units[0].learn.terms[5] (\"term-relay\")": "✅",
     "units[0].learn.pattern (\"pattern\")": "✅",
     "units[0].learn.why[0] (\"why-1\")": "✅",
-    "units[0].learn.why[1] (\"why-2\")": "⚠️",
+    "units[0].learn.why[1] (\"why-2\")": "✅",
     "units[0].learn.deep[0] (\"deep-1\", Learn's Go deeper)": "✅",
     "units[0].learn.deep[1] (\"deep-2\", Learn's Go deeper)": "✅",
     "units[0].learn.deep[2] (\"deep-3\", Learn's Go deeper)": "✅",
@@ -148,7 +148,7 @@
   "quotes": {
     "checked": "2026-12-26",
     "count": 139,
-    "digest": "9afa8b9484802e8ca3a1ba2bdf65186236f84cc8f1f4eeb2ad88375c74fdd73e",
+    "digest": "ee48cbba9accb0bde6a2ba14b6275dfc1f1c2778ad6821fda4a4f08a97f96c36",
     "files": {
       "itu-x200": "12f95d7e80f10fcc51355316e172d2f3fe93e6c606c00493ceafc227cfcde759",
       "rfc-1122": "9f526e6bebc868324fedb90aebbcf6e5b15c53fd373ca5d5ce1c2cdcd264e04f",
@@ -156,7 +156,7 @@
       "microsoft-osi": "c0b92f0ae90dae1a0ad2b52d38592e6150dcfd9692ac09091478aff5008c8ae6",
       "rfc-4949": "32d1e3837ae5a7d2e99a63f43c6fea3dd350ffc6ac55b3aaadad250546ad7f87",
       "nist-fips-197": "51bf588ce610230ddc451bf5938995bd97ee8238d76b1f8ce9c9ea11c1f69569",
-      "cisco-ipip-decap": "49cdf1abc52afd27d453ebaaf04aa3b896aa801108ad4a74a82023e62652d203",
+      "cisco-ipip-decap": "58b3d51305446c31de10f26c3caaeff5a0028833dc6152671b2b702ca7d44a39",
       "rfc-2003": "f7d1e7c3bd69741088f21596adf4b77330342deb4e47f5f0bf1840d829e199c5"
     }
   },
@@ -205,7 +205,7 @@
     "units[0].steps[6].facts[1] (step \"physical\", fact \"Sends\")": "54f2757e848fc0a38ec74a0ad90d2c9262c9128e6459fc2132c68e17fd964fc8",
     "units[0].steps[6].events[0] (event \"laptop-1\")": "63781a508996d096df1ae424cf740fa51e44488574dcf57900dfff442cc71c3f",
     "units[0].steps[6].events[1] (event \"bits-to-router\")": "265a774ff266d5d8cf370ab234003a6b94eade9fde1884c9e633f6492b63d5d2",
-    "units[0].steps[7] (step \"relay\")": "47c68f99d70ea7c03a4bfee1f43d2ade946e480423736cc0d9b9a489bcec3aa1",
+    "units[0].steps[7] (step \"relay\")": "3b3f6fcb761f8d5f9b90bb0e11695bbd8365520dc5fe78a65e46d74a69562413",
     "units[0].steps[7].facts[0] (step \"relay\", fact \"Uses\")": "65e772af5d65a16653233688a24b5eae23132b5bdee7c490f8580f799c8e6613",
     "units[0].steps[7].facts[1] (step \"relay\", fact \"Reads\")": "0fcc42195696b35a0716a569d2f8f954ace7688e63c6e11ed38f5f95b427ebd9",
     "units[0].steps[7].events[0] (event \"router-1\")": "fa26e1284d1e47c0b32ced26efcd1e989310756d9de748d0b9ca2224bc10a719",
@@ -266,7 +266,7 @@
     "units[0].learn.terms[5] (\"term-relay\")": "473c6ec75116d94bfb07b3157190e0f9f6f1c1f40923796495e42a790ed0ef83",
     "units[0].learn.pattern (\"pattern\")": "355dc01b5c6fb88d5147f13a4917d7f706b7e93133bb0f2608215137d8fa7427",
     "units[0].learn.why[0] (\"why-1\")": "980d1709bc18d3488939e1b2f4b08c50c22fea7ed0d2f7996f018852b5e716eb",
-    "units[0].learn.why[1] (\"why-2\")": "4c6b645e3497d1c671e134fc5f2e70c2d06fdd2c67a2557b595ab5ef44a2608f",
+    "units[0].learn.why[1] (\"why-2\")": "8315bc8a163fc449cbe2c5cef96212679de70f8e6f81d0d347dcf0b1c4ba74a8",
     "units[0].learn.deep[0] (\"deep-1\", Learn's Go deeper)": "1c43540e983e0d831d15aa928e3ca8f9c725a489e3f3eb4f97a57dcbe9274c12",
     "units[0].learn.deep[1] (\"deep-2\", Learn's Go deeper)": "0d0fea9c7cc8c2ab492764c83c907ab97b6b4f4db1488eb90e1cbc40e3355664",
     "units[0].learn.deep[2] (\"deep-3\", Learn's Go deeper)": "cf8bdbc4c7ec334c4cfd2b157e4ec465a2fd938d1406f6477b80e83b0a3698dc",
@@ -294,143 +294,141 @@
 
 # Fact-check: osi-model
 
-124 items pass and 2 do not. Both failures are one idea: that a router never needs to read, or never reads, headers 4 to 7.
+Every source was fetched and read on 2026-12-26. Currency is set out once per source under "The sources"; a claim's own note repeats it only where a later document bears on the claim.
 
-## Claims
-
-Currency for every claim below: X.200 (07/94) is the component ITU-T lists as in force, and it is the document that defines the OSI model and its layers. The other sources' status is in "The sources".
+## The OSI badge
 
 ### units[0].osi — ✅
 
-Claim: the lesson's topic spans the layers.
+Text: the topic spans the layers.
 
-- Note: the topic is the seven-layer model itself, so no single layer fits. None of the publishers read in this run (ITU-T, Microsoft, NIST, Cisco, the RFC Editor) places the model at one OSI layer.
+- Note: The topic is the seven-layer model itself, so it belongs to no single layer. None of the publishers read in this run (ITU-T, Microsoft, NIST, the IETF, Cisco) puts the model at one layer. NIST and RFC 1122 describe a four-layer model of the internet, which does not count against the badge.
+
+## Watch, Go deeper
 
 ### units[0].steps[0].deep[0] (step "application", Go deeper) — ✅
 
-Claim: in X.200 the Application Layer is an application's only way into the OSI environment, and has no boundary with a layer above.
+Text: In X.200, the Application Layer is an application’s only way into the OSI environment. As the highest layer, it has no boundary with a layer above it.
 
 - `itu-x200` §7.1.2.1
   > As the highest layer in the Reference Model of Open Systems Interconnection, the Application Layer provides
   > the sole means for the application process to access the OSIE. Hence the Application Layer has no boundary with a
   > higher layer.
-- Note: X.200 defines the Application Layer and its purpose.
+- Note: Defining standard: X.200 defines the seven layers, this one's purpose included. In force.
 
 ### units[0].steps[1].deep[0] (step "presentation", Go deeper) — ✅
 
-Claim: transfer syntax is how data is written while it travels; layer 6 selects transfer syntaxes both ends accept, and keeps the data's meaning.
+Text: In X.200, the way data is written while it travels between two systems is its **transfer syntax**. Layer 6 selects transfer syntaxes that both ends accept, and keeps the meaning of the application’s data intact on the way.
 
 - `itu-x200` §6.1.2
-  > b) the Presentation Layer (layer 6);
+  > the Presentation Layer (layer 6);
 - `itu-x200` §7.2.1.2
   > transfer syntax: The abstract and concrete syntax used in the transfer of data between open systems.
 - `itu-x200` §7.2.2.3
   > The Presentation Layer ensures that the information content of the Application Layer data is preserved during
-  > transfer.
-  > …
-  > the Presentation Layer is responsible for selecting mutually
+  > transfer. … the Presentation Layer is responsible for selecting mutually
   > acceptable transfer syntaxes.
-- Note: X.200 defines the term and the layer's purpose. The claim leaves out the split into abstract and concrete syntax.
+- Note: Defining standard: X.200 defines the term transfer syntax and the Presentation Layer's purpose. In force.
+- Note: Put more loosely than the source: the formal pair of abstract and concrete syntax becomes the way data is written.
 
 ### units[0].steps[1].deep[1] (step "presentation", Go deeper) — ✅
 
-Claim: the internet's own protocols have no separate presentation layer; their application layer combines OSI's top two.
+Text: The internet’s own protocols have no separate presentation layer: their application layer essentially combines the functions of OSI’s Presentation and Application layers.
 
 - `rfc-1122` §1.1.3
   > The Internet suite does not further
   > subdivide the application layer, although some of the
   > Internet application layer protocols do contain some
-  > internal sub-layering.  The application layer of the
+  > internal sub-layering. The application layer of the
   > Internet suite essentially combines the functions of the
   > top two layers -- Presentation and Application -- of the
   > OSI reference model.
-- Note: RFC 1122 is the standard that sets out the layers of the Internet protocol suite. It is updated, not obsoleted, and no update changes this passage.
+- Note: Defining standard: RFC 1122 is an Internet Standard and defines the layers of the internet protocol suite. Not obsoleted; none of the nine RFCs that update it touches this passage.
 
 ### units[0].steps[2].deep[0] (step "session", Go deeper) — ✅
 
-Claim: the Session Layer's services include setting up and releasing a session-connection, sending data, and synchronization, which lets the ends mark points and go back to an agreed one.
+Text: In X.200, the Session Layer’s services include setting up and releasing a **session-connection**, sending data over it, and synchronization. Synchronization lets the two ends mark points in their dialogue, and later go back to one they agree on.
 
 - `itu-x200` §7.3.1.4
   > session-connection synchronization: A facility of the session-service which allows presentation-entities to
   > define and to identify synchronization points and to reset a session-connection to a predefined state and to agree on a
   > resynchronization point.
 - `itu-x200` §7.3.3.1.1
+  > In connection-mode, the services provided by the Session Layer are described below:
   > a) session-connection establishment;
   > b) session-connection release;
   > c) normal data transfer;
-  > …
-  > f) session-connection synchronization;
-- Note: X.200 defines the layer's services. The claim leaves out that this list is for connection mode, which the word session-connection already implies.
+- Note: Defining standard: X.200 defines the Session Layer's services. In force.
+- Note: Leaves out that this list is for connection mode; naming a session-connection already implies it.
 
 ### units[0].steps[3].deep[0] (step "transport", Go deeper) — ✅
 
-Claim: Transport Layer functions can include sequence control, error detection and recovery, segmenting and flow control; which are used depends on the network service.
+Text: In X.200, Transport Layer functions can include end-to-end sequence control, error detection and recovery, segmenting, and flow control. Which ones are used depends on the quality of the network service below.
 
 - `itu-x200` §7.4.2.5
   > The transport functions invoked in the Transport Layer to provide a requested service quality depend on the
   > quality of the network-service.
 - `itu-x200` §7.4.4.1.1
-  > In connection-mode, the Transport Layer functions may include:
-  > …
-  > d) end-to-end sequence control on individual connections;
-  > …
+  > In connection-mode, the Transport Layer functions may include: …
+  > d) end-to-end sequence control on individual connections; …
   > e) end-to-end error detection and any necessary monitoring of the quality of service;
   > f) end-to-end error recovery;
   > g) end-to-end segmenting, blocking, and concatenation;
   > h) end-to-end flow control on individual connections;
-- Note: X.200 defines the layer's functions. The claim says "can include" without saying that the full list is for connection mode.
+- Note: Defining standard: X.200 defines the Transport Layer's functions. In force.
+- Note: Leaves out connection mode, and that the requested quality matters as well as the network's; the optional wording of the claim keeps both true.
 
 ### units[0].steps[3].deep[1] (step "transport", Go deeper) — ✅
 
-Claim: the internet's two main transport protocols are TCP (reliable, reorders, controls flow) and UDP (connectionless).
+Text: On the internet, the two main transport protocols are **TCP**, which is reliable and also puts data back in order and controls its flow, and **UDP**, a connectionless “datagram” service.
 
 - `rfc-1122` §1.1.3
-  > There are two primary
-  > transport layer protocols at present:
-  > …
   > TCP is a reliable connection-oriented transport service
   > that provides end-to-end reliability, resequencing, and
-  > flow control.  UDP is a connectionless ("datagram")
+  > flow control. UDP is a connectionless ("datagram")
   > transport service.
 - `nist-sp800-77r1` §2.1
   > TCP, which provides
   > reliable connection-oriented communications, and the User Datagram Protocol
   > (UDP), which provides unreliable connectionless communications, are commonly
   > used transport layer protocols.
-- Note: RFC 1122 defines the Internet suite's transport layer and names its primary protocols, so the marker holds for that. NIST independently confirms the two protocols, TCP's reliability and UDP's connectionless service. Reordering and flow control rest on RFC 1122.
-- Note: RFC 9293 updates RFC 1122 and replaces its TCP requirements. I read its description of TCP, and it still gives a reliable service that delivers in order.
+- Note: Defining standard: RFC 1122 defines the internet suite's transport layer, naming its two primary protocols and the service each gives. NIST confirms the pair, that TCP is reliable and that UDP is connectionless; ordering and flow control rest on RFC 1122 alone.
+- Note: RFC 9293, today's TCP specification, updates RFC 1122 and replaces its TCP requirements. I read it: it says it leaves the older descriptive text as it was, and it describes TCP as reliable and in order, with flow control. So this passage stands. A citation to RFC 9293 would be a stronger footing for the TCP half, but is not needed for a pass.
 
 ### units[0].steps[4].deep[0] (step "network", Go deeper) — ✅
 
-Claim: relaying between the end systems happens in the Network Layer or below, so the Transport Layer is relieved of routing and relaying.
+Text: In X.200, the relaying that supports the network service between the two end systems happens in the Network Layer or below, so the Transport Layer is relieved of any concern with routing and relaying.
 
 - `itu-x200` §7.4.2.4
   > The Transport Layer is relieved of any concern with routing and relaying since the network-service provides
-  > data transfer from any transport-entity to any other
+  > data transfer from any transport-entity to any other, including the case of tandem subnetworks (see 7.5.1).
 - `itu-x200` §7.5.2.4
   > Any relay functions and hop-by-hop service enhancement protocols used to support the network-service
   > between the OSI end systems are operating below the Transport Layer, i.e. within the Network Layer or below.
-- Note: X.200 defines which layer does the relaying.
+- Note: Defining standard: X.200 defines where relaying sits among the layers. In force.
 
 ### units[0].steps[4].deep[1] (step "network", Go deeper) — ✅
 
-Claim: IP is the internet's main network layer protocol; it guarantees no delivery, data may arrive out of order or not at all, and the layers above add reliability when needed.
+Text: On the internet, the main network layer protocol is **IP**, the Internet Protocol. IP itself guarantees no delivery: data may arrive out of order or not at all, and the layers above make delivery reliable when that is needed.
 
 - `rfc-1122` §1.1.3
+  > All Internet transport protocols use the Internet Protocol
+  > (IP) to carry data from source host to destination host.
   > IP is a connectionless or datagram internetwork service,
   > providing no end-to-end delivery guarantees. Thus, IP
   > datagrams may arrive at the destination host damaged,
-  > duplicated, out of order, or not at all.  The layers above
+  > duplicated, out of order, or not at all. The layers above
   > IP are responsible for reliable delivery service when it
   > is required.
 - `nist-sp800-77r1` §2.1
   > IP is the fundamental
   > network layer protocol for TCP/IP.
-- Note: RFC 1122 defines the Internet layer of the suite and the service IP gives there. The claim leaves out damaged and duplicated data. The updates to RFC 1122 do not change this passage.
+- Note: Defining standard: RFC 1122 defines the internet suite's layers, and so which layer is answerable for reliable delivery. The updates to its IP parts (type of service, the ID field, loopback use) leave this passage alone.
+- Note: Leaves out that data may also arrive damaged or twice.
 
 ### units[0].steps[5].deep[0] (step "data-link", Go deeper) — ✅
 
-Claim: a data link is built on one or more physical connections; layer 2 detects and possibly corrects Physical Layer errors; in connection mode it recognizes a run of bits as its own unit, sometimes called framing.
+Text: In X.200, a data link is built on one or more physical connections, and the Data Link Layer detects errors that occur in the Physical Layer, and possibly corrects them. In connection mode, it also recognizes a run of bits as one unit of its own, which is sometimes called framing.
 
 - `itu-x200` §7.6.2.1
   > A data-link-connection is built upon one or several
@@ -438,63 +436,63 @@ Claim: a data link is built on one or more physical connections; layer 2 detects
 - `itu-x200` §7.6.2.2
   > The Data Link Layer detects and possibly corrects errors which may occur in the Physical Layer.
 - `itu-x200` §7.6.4
-  > In connection-mode, the following functions are also performed by the Data Link Layer:
-  > …
+  > In connection-mode, the following functions are also performed by the Data Link Layer: …
   > e) delimiting and synchronization;
 - `itu-x200` §7.6.4.5
   > These functions provide recognition of a sequence of physical-service-data-units (i.e. bits, see 7.7.3.2) transmitted over
   > the physical-connection, as a data-link-protocol-data-unit.
   > NOTE – These functions are sometimes referred to as framing.
-- Note: X.200 defines the layer's purpose and functions.
+- Note: Defining standard: X.200 defines the Data Link Layer's purpose and functions. In force.
 
 ### units[0].steps[6].deep[0] (step "physical", Go deeper) — ✅
 
-Claim: the Physical Layer provides the means to transmit bits over a physical medium.
+Text: The Physical Layer provides the means to transmit bits over a physical medium.
 
 - `itu-x200` §7.7.2
   > The Physical Layer provides the mechanical, electrical, functional and procedural means to activate, maintain, and
-  > de-activate physical-connections for bit transmission between data-link-entities.
-  > …
-  > Physical Layer entities are
+  > de-activate physical-connections for bit transmission between data-link-entities. … Physical Layer entities are
   > interconnected by means of a physical medium.
 - `microsoft-osi` §Physical layer
   > This layer manages the reception and transmission of the unstructured raw bit stream over a physical medium.
-- Note: X.200 defines the layer's purpose, and Microsoft states the same.
+- Note: Defining standard: X.200 defines the Physical Layer. In force. Microsoft states the claim independently.
 
 ### units[0].steps[7].deep[0] (step "relay", Go deeper) — ✅
 
-Claim: a system that only passes data on is a relay open system, and its forwarding functions are in the lower layers.
+Text: In X.200, a system that only passes data on to other systems is a relay open system, and the functions that forward data are in its lower layers.
 
 - `itu-x200` §6.1.6
   > some open systems act only as relay open systems, passing data to other open
   > systems. The functions and protocols which support the forwarding of data are then provided in the lower layers.
-- Note: X.200 defines the relay open system.
+- Note: Defining standard: X.200 defines the relay open system. In force.
 
 ### units[0].steps[8].deep[0] (step "decapsulation", Go deeper) — ✅
 
-Claim: what a layer carries for the layer above is a service-data-unit; it keeps its identity between the peers above, and the carrying layer does not interpret it.
+Text: In X.200, what a layer carries for the layer above is a service-data-unit. It keeps its identity on the way between the layers above on the two machines, and the layer carrying it does not interpret it.
 
 - `itu-x200` §5.6.1.4
   > (N)-service-data-unit: An amount of information whose identity is preserved when transferred between
   > peer-(N+1)-entities and which is not interpreted by the supporting (N)-entities.
-- Note: X.200 defines the service-data-unit.
+- Note: Defining standard: X.200 defines the service-data-unit. In force.
 
 ### units[0].steps[9].deep[0] (step "peer-layers", Go deeper) — ✅
 
-Claim: a layer's protocol governs how its peers work together; transport protocols, at layer 4, run only between the end systems.
+Text: In X.200, how peer layers work together is governed by that layer’s protocol. Transport protocols, at layer 4, run only between the two end systems.
 
 - `itu-x200` §5.2.2.7
   > Cooperation between (N)-entities is governed by one or more (N)-protocols.
 - `itu-x200` §6.1.2
-  > d) the Transport Layer (layer 4);
+  > the Transport Layer (layer 4);
 - `itu-x200` §7.4.2.3
-  > the Transport Layer is OSI end open system oriented and
+  > Therefore, the Transport Layer is OSI end open system oriented and
   > transport-protocols operate only between OSI end open systems.
-- Note: X.200 defines both. The claim speaks of one protocol where X.200 allows several in a layer.
+- Note: Defining standard: X.200 defines how peers in a layer cooperate and the reach of transport protocols. In force.
+- Note: A layer may have several protocols; the claim speaks of one.
+
+## Learn
 
 ### units[0].learn.lead[0] ("lead-1") — ✅
 
-Claim: the OSI model splits networking into seven layers, 1 at the bottom to 7 at the top, with their names.
+Text: The **OSI model** splits networking into **seven layers**, numbered from 1 at the bottom to 7 at the top: Physical, Data Link, Network, Transport, Session, Presentation and Application.
 
 - `itu-x200` §6.1.2
   > The Reference Model contains seven layers:
@@ -505,18 +503,18 @@ Claim: the OSI model splits networking into seven layers, 1 at the bottom to 7 a
   > e) the Network Layer (layer 3);
   > f) the Data Link Layer (layer 2); and
   > g) the Physical Layer (layer 1).
-- Note: X.200 defines the layers, their names and their numbers.
+- Note: Defining standard: X.200 defines the model, its seven layers, their names and their numbers. In force.
 
 ### units[0].learn.lead[1] ("lead-2") — ✅
 
-Claim: OSI is short for Open Systems Interconnection, also called the OSI Reference Model; each layer has its own job, and each except the top serves the layer above.
+Text: OSI is short for Open Systems Interconnection, and the model is also called the **OSI Reference Model**. Each layer has its own job, and each one except the top offers a service to the layer above it.
 
 - `itu-x200` §1.1
   > The purpose of this Reference Model of Open Systems Interconnection is to provide a common basis for the
   > coordination of standards development for the purpose of systems interconnection
 - `itu-x200` §1.2
   > The term Open Systems Interconnection (OSI) qualifies standards for the exchange of information among
-  > systems
+  > systems that are “open” to one another
 - `itu-x200` §5.2.2.3
   > Except for the highest layer, each (N)-layer provides (N+1)-entities in the (N+1)-layer with an (N)-service at
   > (N)-SAP(s).
@@ -528,15 +526,15 @@ Claim: OSI is short for Open Systems Interconnection, also called the OSI Refere
   > technology involved.
   > d) Collect similar functions into the same layer.
 - `microsoft-osi` §Introduction
-  > The ISO Open Systems Interconnection (OSI) Reference model describes networking as "a series of protocol layers with a specific set of functions allocated to each layer.
-- Note: X.200 defines the model, its name and the layer service. "Job" is an everyday word for a layer's set of functions.
+  > The ISO Open Systems Interconnection (OSI) Reference model describes networking as "a series of protocol layers with a specific set of functions allocated to each layer. Each layer offers specific services to higher layers
+- Note: Defining standard: X.200 defines the model, its name and how one layer serves the next. In force. Microsoft confirms the name and the separate jobs.
 
 ### units[0].learn.lead[2] ("job-6") — ✅
 
-Claim: layer 6 gives the apps a common way to represent data, so they need not sort it out; the ends agree how data is written in transit, and its meaning is kept.
+Text: **Layer 6, the Presentation Layer**, gives the apps at both ends a **common way to represent the data** they exchange, so the apps don’t have to sort that out themselves. The two ends agree on how the data is written while it travels, and its meaning is kept on the way.
 
 - `itu-x200` §6.1.2
-  > b) the Presentation Layer (layer 6);
+  > the Presentation Layer (layer 6);
 - `itu-x200` §7.2.1.2
   > transfer syntax: The abstract and concrete syntax used in the transfer of data between open systems.
 - `itu-x200` §7.2.2.2
@@ -544,45 +542,44 @@ Claim: layer 6 gives the apps a common way to represent data, so they need not s
   > application-entities. This relieves application-entities of any concern with the problem of “common” representation of information,
 - `itu-x200` §7.2.2.3
   > The Presentation Layer ensures that the information content of the Application Layer data is preserved during
-  > transfer.
-  > …
-  > the Presentation Layer is responsible for selecting mutually
+  > transfer. … the Presentation Layer is responsible for selecting mutually
   > acceptable transfer syntaxes.
-- Note: X.200 defines the layer's purpose. The claim leaves out that the apps still choose which kinds of data they exchange.
+- Note: Defining standard: X.200 defines the Presentation Layer. In force.
+- Note: Looser than the source: the apps do still settle which abstract syntaxes they use. What they are spared is the shared written form, which is what the claim is about.
 
 ### units[0].learn.lead[3] ("job-5") — ✅
 
-Claim: layer 5 organizes the dialogue: sets up a session, keeps the exchange orderly, ends it in an orderly way, and can set synchronization points to reset to.
+Text: **Layer 5, the Session Layer**, organizes the **dialogue** between the two ends. It sets up a **session** between them, keeps their exchange orderly, and ends the session in an orderly way. It can also set **synchronization points**, a kind of checkpoint, so the two ends can reset the session to a point they agree on.
 
 - `itu-x200` §6.1.2
-  > c) the Session Layer (layer 5);
+  > the Session Layer (layer 5);
 - `itu-x200` §7.3.1.4
+  > A facility of the session-service which allows presentation-entities to
   > define and to identify synchronization points and to reset a session-connection to a predefined state and to agree on a
   > resynchronization point.
 - `itu-x200` §7.3.2.1
+  > The purpose of the Session Layer is to provide the means necessary for cooperating presentation-entities to
   > organize and to synchronize their dialogue and to manage their data exchange. To do this, the Session Layer provides
   > services to establish a session-connection between two presentation-entities, to support orderly data exchange
   > interactions, and to release the connection in an orderly manner.
-- Note: X.200 defines the layer's purpose. The claim leaves out connectionless mode, where the layer does very little.
+- Note: Defining standard: X.200 defines the Session Layer. In force.
+- Note: Leaves out connectionless mode, where the layer does much less. Checkpoint is an everyday word for the point.
 
 ### units[0].learn.lead[4] ("job-4") — ✅
 
-Claim: layer 4 works end to end, carries data for the layers above so they need not worry how, and depending on the protocol can split, order, recover and control flow.
+Text: **Layer 4, the Transport Layer**, works **end to end**: its protocols run only between the two end machines. It carries the data across for the layers above, so they don’t have to worry about how. Depending on the **protocol**, the set of rules and formats the layer follows, it can split the data into **pieces**, keep them in order, recover from errors, and control how fast the data flows.
 
 - `itu-x200` §6.1.2
-  > d) the Transport Layer (layer 4);
+  > the Transport Layer (layer 4);
 - `itu-x200` §7.4.2.1
   > The transport-service provides transparent transfer of data between session-entities and relieves them from any
   > concern with the detailed way in which reliable and cost effective transfer of data is achieved.
 - `itu-x200` §7.4.2.3
-  > All protocols defined in the Transport Layer have end-to-end significance
-  > …
+  > All protocols defined in the Transport Layer have end-to-end significance, … Therefore, the Transport Layer is OSI end open system oriented and
   > transport-protocols operate only between OSI end open systems.
 - `itu-x200` §7.4.4.1.1
-  > In connection-mode, the Transport Layer functions may include:
-  > …
-  > d) end-to-end sequence control on individual connections;
-  > …
+  > In connection-mode, the Transport Layer functions may include: …
+  > d) end-to-end sequence control on individual connections; …
   > f) end-to-end error recovery;
   > g) end-to-end segmenting, blocking, and concatenation;
   > h) end-to-end flow control on individual connections;
@@ -590,41 +587,44 @@ Claim: layer 4 works end to end, carries data for the layers above so they need 
   > (N)-protocol: A set of rules and formats (semantic and syntactic) which determines the communication
   > behavior of (N)-entities in the performance of (N)-functions.
 - `nist-sp800-77r1` §2.1
-  > The transport
+  > This layer provides connection-oriented or connectionless
+  > services for transporting application-layer services between networks. The transport
   > layer can optionally assure the reliability of communications.
 - `microsoft-osi` §Transport layer
   > This layer relieves the higher-layer protocols from being concerned about data transfer with their peers.
-- Note: X.200 defines the layer's purpose and functions, and the protocol. "Pieces" is an everyday word for the result of segmenting.
+- Note: Defining standard: X.200 defines the Transport Layer and the word protocol. In force.
+- Note: Microsoft describes the reliable kind of transport as if it were the only one. The claim's condition on the protocol is the more exact, and matches X.200 and NIST.
 
 ### units[0].learn.lead[5] ("job-3") — ✅
 
-Claim: layer 3 finds a route between network addresses across several networks; the layers above need not know how.
+Text: **Layer 3, the Network Layer**, finds a **route** between **network addresses**, so a message can cross several networks, one after another. The layers above don’t need to know how the route is chosen.
 
 - `itu-x200` §6.1.2
-  > e) the Network Layer (layer 3);
+  > the Network Layer (layer 3);
 - `itu-x200` §7.5.2.3
   > It provides to the transport-entities independence from routing and relay consideration associated with the
   > establishment and operation of a given network-connection. This includes the case where several subnetworks are used
-  > in tandem
+  > in tandem (see 7.5.4.2) or in parallel.
 - `itu-x200` §7.5.4.2.1
   > Routing functions determine an appropriate route between network-addresses.
 - `nist-sp800-77r1` §2.1
   > This layer routes packets across networks.
 - `microsoft-osi` §Network layer
   > This layer determines the physical path that the data should take
-- Note: X.200 defines the layer's purpose and its routing function.
+- Note: Defining standard: X.200 defines the Network Layer. In force. NIST and Microsoft agree on routing.
 
 ### units[0].learn.lead[6] ("job-2") — ✅
 
-Claim: layer 2 carries data across one link at a time, from one machine to the next, and detects and may correct Physical Layer errors.
+Text: **Layer 2, the Data Link Layer**, carries the data across **one link** at a time, from one machine to the next. It detects errors that happen in the Physical Layer below it, and may correct them.
 
 - `itu-x200` §6.1.2
-  > f) the Data Link Layer (layer 2); and
+  > the Data Link Layer (layer 2); and
 - `itu-x200` §7.5.2.4
   > Any relay functions and hop-by-hop service enhancement protocols used to support the network-service
   > between the OSI end systems are operating below the Transport Layer, i.e. within the Network Layer or below.
 - `itu-x200` §7.6.2.1
-  > for connection-mode for the establishment, maintenance, and release data-link-connections among
+  > The Data Link Layer provides functional and procedural means for connectionless-mode among
+  > network-entities, and for connection-mode for the establishment, maintenance, and release data-link-connections among
   > network-entities and for the transfer of data-link-service-data-units.
 - `itu-x200` §7.6.2.2
   > The Data Link Layer detects and possibly corrects errors which may occur in the Physical Layer.
@@ -632,14 +632,13 @@ Claim: layer 2 carries data across one link at a time, from one machine to the n
   > This layer handles communications between the physical network
   > components.
 - `microsoft-osi` §Data link layer
-  > The data link layer sends frames between physical addresses and is responsible for error detection and recovery occurring in the physical layer.
-  > …
   > The LLC sublayer provides error-free transfer of data frames from one node to another.
-- Note: X.200 defines the layer's purpose. Microsoft states the node-to-node delivery over the link. The claim leaves out switches, which join several stretches into one link.
+- Note: Defining standard: X.200 defines the Data Link Layer. In force. Microsoft states the node-to-node reach over a link in its own words.
+- Note: Leaves out switches, which can join several stretches inside one link.
 
 ### units[0].learn.lead[7] ("lead-3") — ✅
 
-Claim: going down, a layer adds its own control information to what the layer above handed it, usually as a header in front.
+Text: On the way down, a layer adds its own control information to what the layer above handed it, usually as a **header** in front.
 
 - `itu-x200` §5.6.1.1
   > (N)-protocol-control information: Information exchanged between (N)-entities to co-ordinate their joint
@@ -651,42 +650,47 @@ Claim: going down, a layer adds its own control information to what the layer ab
   > At each layer, the logical units are typically composed of a header and a payload. The payload consists of the information
   > passed down from the previous layer, while the header contains layer-specific information such as addresses.
 - `rfc-1122` §1.3.3
-  > A segment consists of a TCP header followed
-  > by application data.
-- Note: X.200 defines the control information and the unit it goes into, but not where in the unit it sits. NIST and RFC 1122 give the header, and "usually" leaves room for trailers.
+  > An IP datagram consists of an IP header
+  > followed by transport layer data
+- Note: Defining standard: X.200 defines a layer's control information and data unit. In force. It fixes no position for that information, so the place in front rests on NIST and RFC 1122, which are independent of each other.
 
 ### units[0].learn.lead[8] ("lead-4") — ✅
 
-Claim: the lowest layer sends the message with all its headers as bits, 0 or 1, over a physical medium such as a cable; at the other end it is passed back up layer by layer.
+Text: The lowest layer sends the message, with all its headers, as **bits**, each one a 0 or a 1, over the physical medium, such as a cable. At the other end, it is passed back up, layer by layer.
 
 - `itu-x200` §5.2.2.4
-  > (N)-entities in any layer, other than those in the lowest layer, communicate by means of the set of services
-  > provided by the (N–1)-layer (see Figure 4). The entities in the lowest layer are assumed to communicate directly via the
+  > The entities in the lowest layer are assumed to communicate directly via the
   > physical media which connect them.
 - `itu-x200` §7.7.2
-  > de-activate physical-connections for bit transmission between data-link-entities.
+  > for bit transmission between data-link-entities. … Physical Layer entities are
+  > interconnected by means of a physical medium.
 - `itu-x200` §7.7.4.6.1
-  > Metallic cable Optical fibre
+  > For open systems to
+  > communicate in the real environment, real physical connections should be made as, for example, in Figure 19 a). … Metallic cable Optical fibre
 - `nist-sp800-77r1` §2.1
   > The lowest layer sends the accumulated data through the physical network; the data is then
   > passed up through the layers to its destination.
 - `rfc-4949` §4
-  > The
+  > A contraction of the term "binary digit"; the smallest unit of
+  > information storage, which has two possible states or values. The
   > values usually are represented by the symbols "0" (zero) and "1"
   > (one).
 - `nist-fips-197` §2.1
   > Bit A binary digit: 0 or 1.
-- Note: X.200 defines the lowest layer's role and its use of the medium; cable is an example in its Figure 19. RFC 4949 and FIPS 197 confirm the bit's two values. The claim leaves out radio.
+- Note: Defining standard: X.200 defines the Physical Layer as the one that transmits bits over a medium. In force. The meaning of a bit has two independent sources, RFC 4949 and FIPS 197.
 
 ### units[0].learn.lead[9] ("lead-5") — ✅
 
-Claim: a router passes the message on using only layers 1 to 3, one hop at a time; it needs layer 3 because that layer routes across networks.
+Text: In between, a **router** passes the message on, using only layers 1 to 3. Its work goes one hop at a time, from one machine to the next. It needs layer 3, the Network Layer, because that is the layer that routes messages across networks.
 
 - `itu-x200` §6.1.2
   > e) the Network Layer (layer 3);
+  > f) the Data Link Layer (layer 2); and
+  > g) the Physical Layer (layer 1).
 - `itu-x200` §6.1.6
   > some open systems act only as relay open systems, passing data to other open
-  > systems. The functions and protocols which support the forwarding of data are then provided in the lower layers.
+  > systems. The functions and protocols which support the forwarding of data are then provided in the lower layers. This is
+  > illustrated in Figure 12.
 - `itu-x200` §7.5.2.1
   > provides to the transport-entities independence of routing and
   > relay considerations.
@@ -702,130 +706,137 @@ Claim: a router passes the message on using only layers 1 to 3, one hop at a tim
   > by the OSI world
 - `microsoft-osi` §Network layer
   > This layer determines the physical path that the data should take
-- Note: X.200 defines relaying, and its Figure 12, viewed in this run, draws the relay with exactly the lowest three layers. The sentence is about the act of passing a message on, and for that it is true. It leaves out the extra jobs many routers also do, such as address and port translation.
+- Note: Defining standard: X.200 defines the relay and which layers it uses. I looked at Figure 12 on its page: the relay in the middle is drawn with the Physical, Data Link and Network layers and nothing above. RFC 1122 ties the router to OSI's intermediate system. Both current.
+- Note: Leaves out the extra jobs a real router box may do, such as address translation, which looks at port numbers. The claim is about passing a message on, where three layers are enough.
 
 ### units[0].learn.lead[10] ("lead-6") — ✅
 
-Claim: going up, a layer reads the control information its peer added, then passes the rest up without reading it.
+Text: Going up, a layer reads the control information that **the same layer** on another machine added, usually as a header. Then it passes the rest up to the layer above without reading it.
 
 - `itu-x200` §5.6.1.1
   > (N)-protocol-control information: Information exchanged between (N)-entities to co-ordinate their joint
   > operation.
 - `itu-x200` §5.6.1.4
-  > which is not interpreted by the supporting (N)-entities.
+  > An amount of information whose identity is preserved when transferred between
+  > peer-(N+1)-entities and which is not interpreted by the supporting (N)-entities.
 - `nist-sp800-77r1` §2.1, footnote 6
   > At each layer, the logical units are typically composed of a header and a payload.
 - `rfc-1122` §1.3.3
-  > An IP datagram consists of an IP header
-  > followed by transport layer data
-- Note: X.200 defines both the control information and what the layer leaves alone. "Reading" stands in for interpreting: a layer may still run an error check over what it carries.
+  > A frame is the unit of transmission in a link layer
+  > protocol, and consists of a link-layer header followed by
+  > a packet.
+- Note: Defining standard: X.200 defines both the information peers exchange and the unit a layer carries uninterpreted. In force. The header form rests on NIST and RFC 1122.
 
 ### units[0].learn.terms[0] ("term-layer") — ✅
 
-Claim: Layer: one of the model's seven jobs, with its own place in the order.
+Text: Layer: One of the model’s seven jobs, with its own place in the order
 
 - `itu-x200` §5.2.2.1
-  > each open system is viewed as logically composed of an ordered set of (N)-subsystems,
-  > represented for convenience in the vertical sequence shown in Figure 3.
+  > each open system is viewed as logically composed of an ordered set of (N)-subsystems, …
+  > (N)-subsystems of the same rank (N) collectively form the (N)-layer of the Reference Model
+  > of Open Systems Interconnection.
 - `itu-x200` §5.2.2.5
   > The services of an (N)-layer are provided to the (N+1)-layer using the (N)-functions performed within the
   > (N)-layer
 - `itu-x200` §6.1.2
   > The Reference Model contains seven layers:
 - `itu-x200` §6.2.1
-  > d) Collect similar functions into the same layer.
-- Note: X.200 defines the layers and their order. "Job" is an everyday word for a group of similar functions.
+  > Collect similar functions into the same layer.
+- Note: Defining standard: X.200 defines what a layer is. In force.
+- Note: A job is an everyday word for a layer's group of functions.
 
 ### units[0].learn.terms[1] ("term-header") — ✅
 
-Claim: Header: the information a layer puts in front of what it carries.
+Text: Header: The information a layer puts in front of what it carries
 
 - `nist-sp800-77r1` §2.1, footnote 6
-  > the header contains layer-specific information such as addresses.
+  > At each layer, the logical units are typically composed of a header and a payload. The payload consists of the information
+  > passed down from the previous layer, while the header contains layer-specific information such as addresses.
 - `rfc-1122` §1.3.3
-  > A frame is the unit of transmission in a link layer
-  > protocol, and consists of a link-layer header followed by
-  > a packet.
-- Note: two independent sources, NIST and the IETF. RFC 1122 gives the order outright, and NIST names the header before the payload.
+  > A segment consists of a TCP header followed
+  > by application data.
+- Note: Two independent sources, a NIST guide and an Internet Standard. Both current.
 
 ### units[0].learn.terms[2] ("term-encap") — ✅
 
-Claim: Encapsulation: each layer's data carried inside the data of the layer below.
+Text: Encapsulation: Each layer’s data carried inside the data of the layer below it
 
 - `nist-sp800-77r1` §2.1
-  > the data produced by a layer is
+  > Essentially, the data produced by a layer is
   > encapsulated in a larger container by the layer below it.
 - `rfc-1122` §1.3.3
   > A segment is transmitted by
   > encapsulation inside an IP datagram.
-- Note: two independent sources, NIST and the IETF.
+- Note: Two independent sources. Both current.
 
 ### units[0].learn.terms[3] ("term-decap") — ✅
 
-Claim: Decapsulation: removing an outer header to reach what's inside.
+Text: Decapsulation: Removing an outer header to reach what’s inside
 
 - `cisco-ipip-decap` §IP-in-IP Decapsulation
-  > removes the outer IP header of an encapsulated packet
+  > This topic describes IP-in-IP decapsulation on the Cisco 8000 Series Router, which removes the outer IP header of an encapsulated packet so that the router can direct the packet to the next hop through the network.
 - `rfc-2003` §1
-  > it is decapsulated, yielding the original IP datagram, which is then
-  > delivered to the destination
+  > Once the
+  > encapsulated datagram arrives at this intermediate destination node,
+  > it is decapsulated, yielding the original IP datagram
 - `rfc-2003` §3
-  > an outer
-  > IP header [10] is inserted before the datagram's existing IP header,
-- Note: two independent sources, Cisco and the IETF. Both show the word in a tunnel, one IP packet inside another; the lesson uses the same action for every layer's header, which is the same idea.
+  > To encapsulate an IP datagram using IP in IP encapsulation, an outer
+  > IP header [10] is inserted before the datagram's existing IP header
+- Note: Two independent sources. Both describe IP carried in IP; the word means the same act at any layer. RFC 2003 is updated on congestion marking and the ID field only, neither of which changes this.
 
 ### units[0].learn.terms[4] ("term-peer") — ✅
 
-Claim: Peer layer: the same layer on another machine, working with it by that layer's own rules.
+Text: Peer layer: The same layer on another machine, working with it by that layer’s own rules
 
 - `itu-x200` §5.2.1.3
   > peer-(N)-entities: Entities within the same (N)-layer.
 - `itu-x200` §5.2.2.7
   > Cooperation between (N)-entities is governed by one or more (N)-protocols.
 - `itu-x200` §6.1.3
-  > Peer protocol
-- Note: X.200 defines peers. Its own term is for the active parts within a layer, and "peer layer" is a plainer name for the same relation, as its Figure 11 draws it.
+  > Seven layer reference model and peerprotocols
+- Note: Defining standard: X.200 defines peers and the protocols between them. In force.
+- Note: X.200 gives the word peer to the active parts within a layer; the lesson gives it to the layer on the other machine, the usual teaching form. Nothing false follows.
 
 ### units[0].learn.terms[5] ("term-relay") — ✅
 
-Claim: Relay: a machine in the middle that only passes data on to other machines.
+Text: Relay: A machine in the middle that only passes data on to other machines
 
 - `itu-x200` §6.1.6
-  > some open systems act only as relay open systems, passing data to other open
+  > Not all open systems provide the initial source or final destination of data. When the physical media for OSI
+  > do not link all open systems directly, some open systems act only as relay open systems, passing data to other open
   > systems.
-- Note: X.200 defines the relay open system.
+- Note: Defining standard: X.200 defines the relay open system. In force.
 
 ### units[0].learn.pattern ("pattern") — ✅
 
-Claim: Encapsulation, Relay, Decapsulation: down the layers at the sender, across each link, up the layers at the receiver.
+Text: Encapsulation, Relay, Decapsulation: Down the layers at the sender, across each link, up the layers at the receiver.
 
 - `itu-x200` §5.2.2.4
-  > The entities in the lowest layer are assumed to communicate directly via the
+  > (N)-entities in any layer, other than those in the lowest layer, communicate by means of the set of services
+  > provided by the (N–1)-layer (see Figure 4). The entities in the lowest layer are assumed to communicate directly via the
   > physical media which connect them.
 - `itu-x200` §6.1.6
   > some open systems act only as relay open systems, passing data to other open
   > systems.
 - `nist-sp800-77r1` §2.1
   > the data is passed from the highest layer
-  > through intermediate layers to the lowest layer, with each layer adding additional information.
-  > …
-  > the data is then
+  > through intermediate layers to the lowest layer, with each layer adding additional information. … The lowest layer sends the accumulated data through the physical network; the data is then
   > passed up through the layers to its destination.
 - `cisco-ipip-decap` §IP-in-IP Decapsulation
-  > removes the outer IP header of an encapsulated packet
+  > IP-in-IP decapsulation on the Cisco 8000 Series Router, which removes the outer IP header of an encapsulated packet
 - `rfc-2003` §1
-  > it is decapsulated, yielding the original IP datagram, which is then
-  > delivered to the destination
-- Note: X.200 defines the layered path and the relay; NIST gives the trip down and up; Cisco and RFC 2003 both give decapsulation.
+  > This use of encapsulation and decapsulation of a
+  > datagram is frequently referred to as "tunneling" the datagram
+- Note: Defining standard: X.200 defines how layers reach one another and the relay in between. In force. NIST gives the whole trip independently.
 
 ### units[0].learn.why[0] ("why-1") — ✅
 
-Claim: each layer can use the service of the layer below without knowing the details of how it is done.
+Text: Why split networking into layers? Each layer can use the service of the layer below without knowing the details of how that service is done.
 
 - `itu-x200` §5.2.2.3
-  > Except for the highest layer, each (N)-layer provides (N+1)-entities in the (N+1)-layer with an (N)-service at
-  > (N)-SAP(s).
+  > Except for the highest layer, each (N)-layer provides (N+1)-entities in the (N+1)-layer with an (N)-service
 - `itu-x200` §6.2.1
+  > Create a layer of easily localized functions so that the layer could be totally redesigned and its protocols
   > changed in a major way to take advantage of new advances in architectural, hardware or software
   > technology without changing the services expected from and provided to the adjacent layers.
 - `itu-x200` §7.4.2.1
@@ -836,16 +847,20 @@ Claim: each layer can use the service of the layer below without knowing the det
   > data-link-connections are used to provide network-connections.
 - `microsoft-osi` §Introduction
   > Each layer offers specific services to higher layers while shielding these layers from the details of how the services are implemented.
-- Note: X.200 defines the layering principles, and Microsoft states the same reason. The claim gives one reason of several.
+- Note: Defining standard: X.200 defines the layering principles. In force. Microsoft states the claim almost whole.
+- Note: One reason among several that X.200 lists.
 
-### units[0].learn.why[1] ("why-2") — ⚠️
+### units[0].learn.why[1] ("why-2") — ✅
 
-Claim: layers 4 to 7 work only between the two end machines, so a router never needs to read those headers.
+Text: Layers 4 to 7 work only between the two end machines: the Transport Layer’s protocols run only between them, and layers 5 to 7 sit on top. So a router doesn’t need to read those headers to pass a message on.
 
 - `itu-x200` §5.2.2.3
-  > Such open systems need not contain the
-  > higher layers of the architecture
+  > Not all open systems provide the initial source or final destination of data. Such open systems need not contain the
+  > higher layers of the architecture (see Figure 12).
 - `itu-x200` §6.1.2
+  > a) the Application Layer (layer 7);
+  > b) the Presentation Layer (layer 6);
+  > c) the Session Layer (layer 5);
   > d) the Transport Layer (layer 4);
 - `itu-x200` §6.1.6
   > The functions and protocols which support the forwarding of data are then provided in the lower layers.
@@ -853,15 +868,13 @@ Claim: layers 4 to 7 work only between the two end machines, so a router never n
   > transport-protocols operate only between OSI end open systems.
 - `itu-x200` §7.5.2.4
   > Any relay functions and hop-by-hop service enhancement protocols used to support the network-service
-  > between the OSI end systems are operating below the Transport Layer, i.e. within the Network Layer or below.
-- Note: the first sentence is supported. X.200 defines the end-to-end scope of the transport protocols, and draws layers 4 to 7 between the end systems only.
-- Note: for the last sentence I also read RFC 3022, which is not cited here. It describes a small office or home router that shares one address among several machines by translating the TCP or UDP port, which is in the layer 4 header, before it forwards the packet.
-
-What is wrong: "a router never needs to read those headers" is an absolute about every router, and it rules out something common. A home router that shares one address reads and rewrites the layer 4 ports. The cited sections say only that a system acting purely as a relay needs no higher layers. Limiting the sentence to that would fix it: to pass a message on, a router doesn't need to read those headers.
+  > between the OSI end systems are operating below the Transport Layer
+- Note: Defining standard: X.200 defines the reach of each layer and what a relay needs. In force.
+- Note: The claim says a router has no need of those headers, not that none ever looks at them, so routers that also filter or translate do not contradict it.
 
 ### units[0].learn.deep[0] ("deep-1", Learn's Go deeper) — ✅
 
-Claim: X.200 calls a layer's control information protocol-control-information, exchanged by peers to coordinate; with, possibly, data from above it makes the protocol-data-unit.
+Text: X.200 calls a layer’s control information **protocol-control-information** (PCI), which peer layers exchange to coordinate. The PCI plus, possibly, data from above makes the layer’s **protocol-data-unit**.
 
 - `itu-x200` §5.6.1.1
   > (N)-protocol-control information: Information exchanged between (N)-entities to co-ordinate their joint
@@ -869,325 +882,319 @@ Claim: X.200 calls a layer's control information protocol-control-information, e
 - `itu-x200` §5.6.1.3
   > (N)-protocol-data-unit: A unit of data specified in an (N)-protocol and consisting of (N)-protocol-control-information
   > and possibly (N)-user-data.
-- Note: X.200 defines both terms.
+- Note: Defining standard: X.200 defines both terms. In force. The short form PCI is spelled out in its Figure 9, on the next page, and in its index entry for this clause.
 
 ### units[0].learn.deep[1] ("deep-2", Learn's Go deeper) — ✅
 
-Claim: the internet's own protocols use four layers, Application, Transport, Internet and Link; NIST calls the lower two Network and Data Link.
+Text: The internet’s own protocols use four layers: Application, Transport, Internet and Link. NIST calls the lower two Network and Data Link.
 
 - `rfc-1122` §1.1.3
   > The protocol layers used in the Internet architecture are as
   > follows [INTRO:4]:
-  > …
-  > o  Application Layer
-  > …
-  > o  Transport Layer
-  > …
-  > o  Internet Layer
-  > …
-  > o  Link Layer
+  > o Application Layer … o Transport Layer … o Internet Layer … o Link Layer
 - `nist-sp800-77r1` §2.1
-  > IP communications are roughly composed of four layers that work together.
-  > …
-  > Network Layer. This layer routes packets across networks.
-  > …
-  > Data Link Layer. This layer handles communications between the physical network
+  > IP communications are roughly composed of four layers that work together. … Network Layer. This layer routes packets across networks. … Data Link Layer. This layer handles communications between the physical network
   > components.
-- Note: RFC 1122 defines the Internet suite's layers. The NIST names are NIST's own usage, quoted from NIST.
+- Note: Defining standard: RFC 1122 defines the internet suite's four layers. Not obsoleted. NIST's names are quoted from NIST itself.
 
 ### units[0].learn.deep[2] ("deep-3", Learn's Go deeper) — ✅
 
-Claim: a segment is a TCP header then application data; an IP datagram is an IP header then transport data, travelling as one packet or several; a frame is a link-layer header then a packet.
+Text: A **segment** is a TCP header followed by application data. An IP **datagram** is an IP header followed by transport data; it travels as one **packet**, or as several when fragmented. A **frame** is a link-layer header followed by a packet.
 
 - `rfc-1122` §1.3.3
   > A segment consists of a TCP header followed
-  > by application data.
-  > …
-  > An IP datagram consists of an IP header
-  > followed by transport layer data
-  > …
-  > A packet may be a
-  > complete IP datagram or a fragment of an IP datagram.
-  > …
-  > A frame is the unit of transmission in a link layer
+  > by application data. … An IP datagram consists of an IP header
+  > followed by transport layer data, … A packet may be a
+  > complete IP datagram or a fragment of an IP datagram. … A frame is the unit of transmission in a link layer
   > protocol, and consists of a link-layer header followed by
   > a packet.
 - `nist-sp800-77r1` §2.1, footnote 6
   > At each layer, the logical units are typically composed of a header and a payload.
-- Note: RFC 1122's terminology section defines these terms for the Internet suite. The claim leaves out segments that carry no data and frame trailers.
+- Note: Defining standard: this clause of RFC 1122 is where the internet's host standard defines these four terms. RFC 9293 replaces its TCP requirements but still sends TCP segments inside IP datagrams.
+- Note: Leaves out the trailer that some link layers, Ethernet among them, put after the packet, and segments that carry no data.
 
 ### units[0].learn.facts[0] ("fact-1") — ✅
 
-Claim: Layers: 7.
+Text: Layers: 7
 
 - `itu-x200` §6.1.2
   > The Reference Model contains seven layers:
-- Note: X.200 defines the number of layers.
+- Note: Defining standard: X.200 defines the number of layers. In force.
 
 ### units[0].learn.facts[1] ("fact-2-top") — ✅
 
-Claim: Top: 7 Application.
+Text: Top: 7 Application
 
 - `itu-x200` §6.1.2
-  > a) the Application Layer (layer 7);
-- Note: X.200 defines the layer and its number, and its Figure 11 puts it at the top.
+  > the Application Layer (layer 7);
+- Note: Defining standard: X.200 defines each layer's name and number. Clause 6.1.4 calls this layer the highest. In force.
 
 ### units[0].learn.facts[2] ("fact-2-bottom") — ✅
 
-Claim: Bottom: 1 Physical.
+Text: Bottom: 1 Physical
 
 - `itu-x200` §6.1.2
-  > g) the Physical Layer (layer 1).
-- Note: X.200 defines the layer and its number, and its Figure 11 puts it at the bottom.
+  > the Physical Layer (layer 1).
+- Note: Defining standard: X.200 defines each layer's name and number, and Figure 11 draws this one at the foot. In force.
 
 ### units[0].learn.facts[3] ("fact-3") — ✅
 
-Claim: Defined in ITU-T X.200, the same text as ISO/IEC 7498-1.
+Text: Defined in: ITU-T X.200, the same text as ISO/IEC 7498-1
 
 - `itu-x200` §Foreword
   > The text of ITU-T Recommendation X.200 was approved on 1st of July 1994. The
   > identical text is also published as ISO/IEC International Standard 7498-1.
-- Note: X.200 is the defining document itself, and states its own twin.
+- Note: Defining standard: X.200 is itself the document that defines the model. ITU-T lists the 07/94 edition as in force.
+
+## Practice
 
 ### units[0].practice[0].options[0] (question "going-down") — ✅
 
-Claim (the right answer): going down, a layer adds its own control information, usually a header in front.
+Text: Adds its own control information, usually a header. Feedback: Right. Going down, a layer adds its own control information to what the layer above handed it, usually as a header in front.
 
 - `itu-x200` §5.6.1.3
-  > (N)-protocol-data-unit: A unit of data specified in an (N)-protocol and consisting of (N)-protocol-control-information
+  > A unit of data specified in an (N)-protocol and consisting of (N)-protocol-control-information
   > and possibly (N)-user-data.
 - `nist-sp800-77r1` §2.1
   > the data is passed from the highest layer
   > through intermediate layers to the lowest layer, with each layer adding additional information.
 - `nist-sp800-77r1` §2.1, footnote 6
-  > At each layer, the logical units are typically composed of a header and a payload.
+  > The payload consists of the information
+  > passed down from the previous layer, while the header contains layer-specific information such as addresses.
 - `rfc-1122` §1.3.3
-  > A segment consists of a TCP header followed
-  > by application data.
-- Note: X.200 defines the unit a layer makes. The option speaks generally; the lesson's own layer 1 sends bits and is shown adding no header, which "usually" leaves room for.
+  > An IP datagram consists of an IP header
+  > followed by transport layer data
+- Note: Defining standard: X.200 defines a layer's data unit as control information plus carried data. In force. The place in front rests on NIST and RFC 1122.
+- Note: This is the right answer, and the feedback fits it.
 
 ### units[0].practice[0].options[1] (question "going-down") — ✅
 
-Claim (a wrong answer): going down, a layer does not read what the layer above handed it.
+Text: Removes the header of the layer above. Feedback: Not quite. Going down, a layer doesn’t read what the layer above handed it.
 
 - `itu-x200` §5.6.1.4
-  > which is not interpreted by the supporting (N)-entities.
-- Note: X.200 defines this. "Read" stands in for interpret.
+  > An amount of information whose identity is preserved when transferred between
+  > peer-(N+1)-entities and which is not interpreted by the supporting (N)-entities.
+- Note: Defining standard: X.200 defines the unit a layer carries without interpreting it. In force.
+- Note: A wrong answer, rightly marked wrong.
 
 ### units[0].practice[0].options[2] (question "going-down") — ✅
 
-Claim (a wrong answer): each layer above the lowest gets its service from the layer just below, so the message goes down one layer at a time.
+Text: Sends it straight to the cable. Feedback: Not quite. Each layer above the lowest gets its service from the layer just below it, so the message goes down one layer at a time.
 
 - `itu-x200` §5.2.2.3
-  > Except for the highest layer, each (N)-layer provides (N+1)-entities in the (N+1)-layer with an (N)-service at
+  > each (N)-layer provides (N+1)-entities in the (N+1)-layer with an (N)-service at
   > (N)-SAP(s).
 - `itu-x200` §5.2.2.4
   > (N)-entities in any layer, other than those in the lowest layer, communicate by means of the set of services
-  > provided by the (N–1)-layer
-- Note: X.200 defines the layer service.
+  > provided by the (N–1)-layer (see Figure 4).
+- Note: Defining standard: X.200 defines which layer serves which. In force.
+- Note: A wrong answer, rightly marked wrong: only the lowest layer meets the cable.
 
 ### units[0].practice[1].options[0] (question "router-layers") — ✅
 
-Claim (the right answer): a machine that only passes data on needs just the lower layers, up to the Network Layer, which routes across networks.
+Text: Layers 1 to 3. Feedback: Right. A machine that only passes data on needs just the lower layers, up to the Network Layer, which routes messages across networks.
 
 - `itu-x200` §6.1.2
   > e) the Network Layer (layer 3);
+  > f) the Data Link Layer (layer 2); and
+  > g) the Physical Layer (layer 1).
 - `itu-x200` §6.1.6
-  > The functions and protocols which support the forwarding of data are then provided in the lower layers.
+  > The functions and protocols which support the forwarding of data are then provided in the lower layers. This is
+  > illustrated in Figure 12.
 - `itu-x200` §7.5.2.1
   > provides to the transport-entities independence of routing and
   > relay considerations.
 - `nist-sp800-77r1` §2.1
   > This layer routes packets across networks.
-- Note: X.200 defines relaying. The feedback is limited to a machine that only passes data on, so it stays true beside routers that do more.
+- Note: Defining standard: X.200 defines the relay, drawn in Figure 12 with its lowest three layers. In force.
+- Note: This is the right answer. It sets aside extra jobs some routers do besides passing messages on.
 
 ### units[0].practice[1].options[1] (question "router-layers") — ✅
 
-Claim (a wrong answer): transport protocols, at layer 4, run only between the end machines, so the router has no part in them.
+Text: All seven. Feedback: Not quite. Transport protocols, at layer 4, run only between the two end machines, so the router in the middle has no part in them.
 
 - `itu-x200` §6.1.2
-  > d) the Transport Layer (layer 4);
+  > the Transport Layer (layer 4);
 - `itu-x200` §7.4.2.3
   > transport-protocols operate only between OSI end open systems.
-- Note: X.200 defines the scope of transport protocols. The feedback says the router is not one of the parties to them, not that it can never look at a port, so it holds.
+- Note: Defining standard: X.200 defines the reach of transport protocols. In force.
+- Note: A wrong answer, rightly marked wrong. Ruling out layer 4 is enough to rule out all seven.
 
 ### units[0].practice[1].options[2] (question "router-layers") — ✅
 
-Claim (a wrong answer): to send the message toward the right network, the router needs layer 3, which routes across networks.
+Text: Only layer 1. Feedback: Not quite. To send the message on toward the right network, it needs layer 3, the Network Layer, which routes messages across networks.
 
 - `itu-x200` §6.1.2
-  > e) the Network Layer (layer 3);
+  > the Network Layer (layer 3);
 - `itu-x200` §7.5.2.1
   > provides to the transport-entities independence of routing and
   > relay considerations.
 - `nist-sp800-77r1` §2.1
   > This layer routes packets across networks.
-- Note: X.200 defines the layer, and NIST states its routing job.
+- Note: Defining standard: X.200 defines the Network Layer's part in routing. In force. NIST says it plainly.
+- Note: A wrong answer, rightly marked wrong.
 
 ### units[0].practice[2].options[0] (question "layer-4") — ✅
 
-Claim (the right answer): layer 4 is the Transport Layer.
+Text: Transport. Feedback: Right. Layer 4 is the Transport Layer.
 
 - `itu-x200` §6.1.2
-  > d) the Transport Layer (layer 4);
-- Note: X.200 defines the layer's number.
+  > the Transport Layer (layer 4);
+- Note: Defining standard: X.200 defines each layer's name and number. In force. This is the right answer.
 
 ### units[0].practice[2].options[1] (question "layer-4") — ✅
 
-Claim (a wrong answer): the Network Layer is layer 3; layer 4 is Transport.
+Text: Network. Feedback: Not quite. The Network Layer is layer 3. Layer 4 is the Transport Layer.
 
 - `itu-x200` §6.1.2
   > d) the Transport Layer (layer 4);
   > e) the Network Layer (layer 3);
-- Note: X.200 defines both numbers.
+- Note: Defining standard: X.200 defines each layer's name and number. In force. Rightly marked wrong.
 
 ### units[0].practice[2].options[2] (question "layer-4") — ✅
 
-Claim (a wrong answer): the Session Layer is layer 5; layer 4 is Transport.
+Text: Session. Feedback: Not quite. The Session Layer is layer 5. Layer 4 is the Transport Layer.
 
 - `itu-x200` §6.1.2
   > c) the Session Layer (layer 5);
   > d) the Transport Layer (layer 4);
-- Note: X.200 defines both numbers.
+- Note: Defining standard: X.200 defines each layer's name and number. In force. Rightly marked wrong.
 
 ### units[0].practice[2].options[3] (question "layer-4") — ✅
 
-Claim (a wrong answer): the Data Link Layer is layer 2; layer 4 is Transport.
+Text: Data Link. Feedback: Not quite. The Data Link Layer is layer 2. Layer 4 is the Transport Layer.
 
 - `itu-x200` §6.1.2
   > d) the Transport Layer (layer 4);
   > e) the Network Layer (layer 3);
   > f) the Data Link Layer (layer 2); and
-- Note: X.200 defines both numbers.
+- Note: Defining standard: X.200 defines each layer's name and number. In force. Rightly marked wrong.
 
-## Traced, example and unbacked items
+## The traced, example and unbacked parts
 
-Unbacked:
+The lesson and unit:
 
-- `title` — ✅ The model's name, given in lead-1.
-- `units[0].name` — ✅ The same name.
-- `units[0].practice[0].prompt (question "going-down")` — ✅ It asks what a layer does on the way down, the subject of lead-3. NIST says each layer adds information, so the premise holds.
-- `units[0].practice[1].prompt (question "router-layers")` — ✅ It asks about passing a message on, the subject of lead-5.
-- `units[0].practice[2].prompt (question "layer-4")` — ✅ Layer 4 exists and is named in lead-1.
-
-Example:
-
-- `units[0].overview.facts[1] (Overview fact "Example")` — ✅ Only the lesson's two example machines.
-
-The frame of the lesson:
-
-- `backing (the lesson's subtitle and summary)` — ✅ Seven layers, the trip down, the router and the trip up are lead-1, lead-3, lead-4 and lead-5.
-- `units[0].backing (the unit's full name and purpose)` — ✅ lead-1 and lead-2.
-- `units[0].scene.backing (the scene)` — ✅ The layer names and the model's name are lead-1 and lead-2; bits on the cable is lead-4; the router is lead-5.
-- `units[0].overview.hookBacking (the Overview hook)` — ✅ The three jobs are job-6, job-3 and lead-4; the reason is why-1.
-- `units[0].overview.backing (the Overview description)` — ✅ lead-3 to lead-6. "At the other end" is loose for layer 2, whose other end is the next machine.
-- `units[0].overview.facts[0] (Overview fact "Layers")` — ✅ lead-1.
+- `title` — ✅ Names the topic and claims nothing more.
+- `units[0].name` — ✅ The same name as the title.
+- `backing (the lesson's subtitle and summary)` — ✅ Seven layers is lead-1; down, through a router and up again is lead-3 to lead-5.
+- `units[0].backing (the unit's full name and purpose)` — ✅ The full name and the separate jobs are both in lead-2.
+- `units[0].scene.backing (the scene)` — ✅ The seven names match lead-1 in order and number, and the plate uses the name lead-2 gives. The legend's bits and cable are lead-4.
+- `units[0].overview.hookBacking (the Overview hook)` — ✅ The three example jobs are job-6, job-3 and lead-4; using the layer below without knowing how it works is why-1.
+- `units[0].overview.backing (the Overview description)` — ✅ The header in front keeps lead-3's "usually"; the same layer reading it is lead-6.
+- `units[0].overview.facts[0] (Overview fact "Layers")` — ✅ Seven, as lead-1 says.
+- `units[0].overview.facts[1] (Overview fact "Example")` — ✅ Two generic machines, plainly an example, with no statement about how anything works.
 
 Step "application":
 
-- `units[0].steps[0] (step "application")` — ✅ The layers, the header in front and the peer that reads it are lead-1, lead-3 and lead-6. The app starting the message is the scene.
-- `units[0].steps[0].facts[0] (step "application", fact "Layer")` — ✅ lead-1.
-- `units[0].steps[0].facts[1] (step "application", fact "Adds")` — ✅ lead-3.
-- `units[0].steps[0].events[0] (event "laptop-7")` — ✅ lead-3.
+- `units[0].steps[0] (step "application")` — ✅ Numbering, own job, header in front and the same layer reading it all trace. The app handing its message to the top layer is the story's entry point, and fits a trip that starts at the top.
+- `units[0].steps[0].facts[0] (step "application", fact "Layer")` — ✅ Matches lead-1.
+- `units[0].steps[0].facts[1] (step "application", fact "Adds")` — ✅ Matches lead-3.
+- `units[0].steps[0].events[0] (event "laptop-7")` — ✅ Layer 7 adding a header in front is lead-3 applied to the top layer.
 
 Step "presentation":
 
-- `units[0].steps[1] (step "presentation")` — ✅ It repeats job-6 and lead-3.
-- `units[0].steps[1].facts[0] (step "presentation", fact "Layer")` — ✅ lead-1.
-- `units[0].steps[1].facts[1] (step "presentation", fact "Gives both ends")` — ✅ job-6.
-- `units[0].steps[1].events[0] (event "laptop-6")` — ✅ job-6 and lead-3.
+- `units[0].steps[1] (step "presentation")` — ✅ Every sentence on the job is in job-6; the header and passing down are lead-3 and term-encap.
+- `units[0].steps[1].facts[0] (step "presentation", fact "Layer")` — ✅ Matches lead-1.
+- `units[0].steps[1].facts[1] (step "presentation", fact "Gives both ends")` — ✅ The words of job-6.
+- `units[0].steps[1].events[0] (event "laptop-6")` — ✅ Agreement on the written form is job-6, the header is lead-3.
 
 Step "session":
 
-- `units[0].steps[2] (step "session")` — ✅ It repeats job-5, and keeps the synchronization points optional as job-5 does.
-- `units[0].steps[2].facts[0] (step "session", fact "Layer")` — ✅ lead-1.
-- `units[0].steps[2].facts[1] (step "session", fact "Sets up")` — ✅ job-5.
-- `units[0].steps[2].facts[2] (step "session", fact "Can set")` — ✅ job-5.
-- `units[0].steps[2].events[0] (event "laptop-5")` — ✅ job-5 and lead-3.
+- `units[0].steps[2] (step "session")` — ✅ Dialogue, set-up, order, orderly end and synchronization points are all in job-5, with the same "can".
+- `units[0].steps[2].facts[0] (step "session", fact "Layer")` — ✅ Matches lead-1.
+- `units[0].steps[2].facts[1] (step "session", fact "Sets up")` — ✅ Stated in job-5.
+- `units[0].steps[2].facts[2] (step "session", fact "Can set")` — ✅ Stated in job-5, and kept optional.
+- `units[0].steps[2].events[0] (event "laptop-5")` — ✅ The session is job-5, the header is lead-3.
 
 Step "transport":
 
-- `units[0].steps[3] (step "transport")` — ✅ It repeats job-4. "Take part" keeps to who the parties of the protocol are.
-- `units[0].steps[3].facts[0] (step "transport", fact "Layer")` — ✅ lead-1.
-- `units[0].steps[3].facts[1] (step "transport", fact "Works")` — ✅ job-4.
-- `units[0].steps[3].facts[2] (step "transport", fact "Can")` — ✅ job-4.
-- `units[0].steps[3].events[0] (event "laptop-4")` — ✅ job-4 and lead-3.
+- `units[0].steps[3] (step "transport")` — ✅ End to end only is job-4 and why-2, and what it can do keeps job-4's condition on the protocol.
+- `units[0].steps[3].facts[0] (step "transport", fact "Layer")` — ✅ Matches lead-1.
+- `units[0].steps[3].facts[1] (step "transport", fact "Works")` — ✅ Stated in job-4.
+- `units[0].steps[3].facts[2] (step "transport", fact "Can")` — ✅ Two of job-4's four abilities, still said as an ability.
+- `units[0].steps[3].events[0] (event "laptop-4")` — ✅ Job-4 and lead-3.
 
 Step "network":
 
-- `units[0].steps[4] (step "network")` — ✅ The route, the addresses and the several networks are job-3; the routers are lead-5.
-- `units[0].steps[4].facts[0] (step "network", fact "Layer")` — ✅ lead-1.
-- `units[0].steps[4].facts[1] (step "network", fact "Finds")` — ✅ job-3.
-- `units[0].steps[4].facts[2] (step "network", fact "Uses")` — ✅ job-3.
-- `units[0].steps[4].events[0] (event "laptop-3")` — ✅ job-3 and lead-3.
+- `units[0].steps[4] (step "network")` — ✅ The route, the several networks and the network address are job-3; routers passing the message on are lead-5.
+- `units[0].steps[4].facts[0] (step "network", fact "Layer")` — ✅ Matches lead-1.
+- `units[0].steps[4].facts[1] (step "network", fact "Finds")` — ✅ Stated in job-3.
+- `units[0].steps[4].facts[2] (step "network", fact "Uses")` — ✅ Stated in job-3.
+- `units[0].steps[4].events[0] (event "laptop-3")` — ✅ Job-3 and lead-3.
 
 Step "data-link":
 
-- `units[0].steps[5] (step "data-link")` — ✅ The link and the errors are job-2; six headers is a count of the scene, layers 2 to 7; the last sentence is term-encap.
-- `units[0].steps[5].facts[0] (step "data-link", fact "Layer")` — ✅ lead-1.
-- `units[0].steps[5].facts[1] (step "data-link", fact "Carries it")` — ✅ job-2.
-- `units[0].steps[5].facts[2] (step "data-link", fact "Detects")` — ✅ job-2, with the Physical Layer's number from lead-1.
-- `units[0].steps[5].facts[3] (step "data-link", fact "Called")` — ✅ term-encap.
-- `units[0].steps[5].events[0] (event "laptop-2")` — ✅ job-2, lead-3 and lead-5.
+- `units[0].steps[5] (step "data-link")` — ✅ One link and error detection are job-2, encapsulation is term-encap. Six headers is the count that follows when layers 7 to 2 have each added one, as the steps show.
+- `units[0].steps[5].facts[0] (step "data-link", fact "Layer")` — ✅ Matches lead-1.
+- `units[0].steps[5].facts[1] (step "data-link", fact "Carries it")` — ✅ Stated in job-2.
+- `units[0].steps[5].facts[2] (step "data-link", fact "Detects")` — ✅ Job-2, with the Physical Layer's number from lead-1.
+- `units[0].steps[5].facts[3] (step "data-link", fact "Called")` — ✅ The name term-encap gives.
+- `units[0].steps[5].events[0] (event "laptop-2")` — ✅ The link to the next machine is job-2, and that machine is lead-5's router.
 
 Step "physical":
 
-- `units[0].steps[6] (step "physical")` — ✅ lead-4, with the router from lead-5.
-- `units[0].steps[6].facts[0] (step "physical", fact "Layer")` — ✅ lead-1.
-- `units[0].steps[6].facts[1] (step "physical", fact "Sends")` — ✅ lead-4.
-- `units[0].steps[6].events[0] (event "laptop-1")` — ✅ lead-4.
-- `units[0].steps[6].events[1] (event "bits-to-router")` — ✅ Bits over the cable is lead-4. The router is the scene's next machine, which the step traces to lead-5.
+- `units[0].steps[6] (step "physical")` — ✅ Bits, 0 or 1, and the cable are lead-4; the router is lead-5.
+- `units[0].steps[6].facts[0] (step "physical", fact "Layer")` — ✅ Matches lead-1.
+- `units[0].steps[6].facts[1] (step "physical", fact "Sends")` — ✅ Stated in lead-4.
+- `units[0].steps[6].events[0] (event "laptop-1")` — ✅ Stated in lead-4, headers included.
+- `units[0].steps[6].events[1] (event "bits-to-router")` — ✅ Lead-4's cable, with the scene's router at its end.
 
 Step "relay":
 
-- `units[0].steps[7] (step "relay")` — ⚠️ One sentence fails: "The router never reads headers 4 to 7". It says more than the part it traces to, since why-2 says a router never needs to read them, not that it never does. It also carries why-2's fault: a home router that shares one address reads layer 4 ports, so a beginner would take away something false. "To pass the message on, the router doesn't need headers 4 to 7" would hold. The rest of the step is supported by lead-3 to lead-6 and term-relay.
-- `units[0].steps[7].facts[0] (step "relay", fact "Uses")` — ✅ lead-5.
-- `units[0].steps[7].facts[1] (step "relay", fact "Reads")` — ✅ lead-5 and lead-6.
-- `units[0].steps[7].events[0] (event "router-1")` — ✅ lead-4 and lead-5.
-- `units[0].steps[7].events[1] (event "router-2")` — ✅ lead-6.
-- `units[0].steps[7].events[2] (event "router-3")` — ✅ lead-6 for the header, lead-5 for the next stop.
-- `units[0].steps[7].events[3] (event "router-2-down")` — ✅ lead-3 on the router's way down, one hop at a time as in lead-5.
-- `units[0].steps[7].events[4] (event "router-1-down")` — ✅ lead-4.
-- `units[0].steps[7].events[5] (event "bits-to-server")` — ✅ lead-4 and lead-5.
+- `units[0].steps[7] (step "relay")` — ✅ Three layers and one hop at a time are lead-5; reading going up is lead-6; adding a new header going down is lead-3; having no need of headers 4 to 7 is why-2, in the same measured words; the name is term-relay.
+- `units[0].steps[7].facts[0] (step "relay", fact "Uses")` — ✅ Stated in lead-5.
+- `units[0].steps[7].facts[1] (step "relay", fact "Reads")` — ✅ Follows from lead-5's layers and lead-6's reading; layer 1 has no header in this lesson.
+- `units[0].steps[7].events[0] (event "router-1")` — ✅ The receiving side of lead-4's bits.
+- `units[0].steps[7].events[1] (event "router-2")` — ✅ Lead-6 applied to layer 2.
+- `units[0].steps[7].events[2] (event "router-3")` — ✅ Lead-6 for the reading, lead-5 for routing to the next machine.
+- `units[0].steps[7].events[3] (event "router-2-down")` — ✅ Lead-3 applied to the router's layer 2.
+- `units[0].steps[7].events[4] (event "router-1-down")` — ✅ Lead-4 applied to the router.
+- `units[0].steps[7].events[5] (event "bits-to-server")` — ✅ Lead-4's cable on the second hop.
 
 Step "decapsulation":
 
-- `units[0].steps[8] (step "decapsulation")` — ✅ The way up is lead-4 and lead-6; the removal and its name are term-decap; the same layer elsewhere is term-peer.
-- `units[0].steps[8].facts[0] (step "decapsulation", fact "Order")` — ✅ lead-4.
-- `units[0].steps[8].facts[1] (step "decapsulation", fact "Each header")` — ✅ lead-6 and term-decap.
-- `units[0].steps[8].events[0] (event "server-1")` — ✅ lead-4.
-- `units[0].steps[8].events[1] (event "server-2")` — ✅ lead-6 and term-decap. The header here is the router's new one, as the step before shows.
-- `units[0].steps[8].events[2] (event "server-3")` — ✅ lead-6 and term-decap.
-- `units[0].steps[8].events[3] (event "server-4")` — ✅ lead-6 and term-decap.
-- `units[0].steps[8].events[4] (event "server-5")` — ✅ lead-6 and term-decap.
-- `units[0].steps[8].events[5] (event "server-6")` — ✅ lead-6 and term-decap.
-- `units[0].steps[8].events[6] (event "server-7")` — ✅ lead-6 and term-decap.
+- `units[0].steps[8] (step "decapsulation")` — ✅ Passing up is lead-4, reading the same layer's header is lead-6, removing it is term-decap. It says another machine, not the laptop, which is right for headers 2 and 3.
+- `units[0].steps[8].facts[0] (step "decapsulation", fact "Order")` — ✅ Bottom to top, as in lead-4.
+- `units[0].steps[8].facts[1] (step "decapsulation", fact "Each header")` — ✅ Lead-6 and term-decap.
+- `units[0].steps[8].events[0] (event "server-1")` — ✅ Bits arrive at the lowest layer, as in lead-4; no header is claimed for it.
+- `units[0].steps[8].events[1] (event "server-2")` — ✅ Header 2 is read and removed by layer 2, as lead-6 and term-decap have it.
+- `units[0].steps[8].events[2] (event "server-3")` — ✅ Header 3 by layer 3, next in the order up.
+- `units[0].steps[8].events[3] (event "server-4")` — ✅ Header 4 by layer 4, with 5 to 7 still inside.
+- `units[0].steps[8].events[4] (event "server-5")` — ✅ Header 5 by layer 5, with 6 and 7 still inside.
+- `units[0].steps[8].events[5] (event "server-6")` — ✅ Header 6 by layer 6, with only 7 still inside.
+- `units[0].steps[8].events[6] (event "server-7")` — ✅ Header 7 by layer 7, the last one, which leaves the message.
 
 Step "peer-layers":
 
-- `units[0].steps[9] (step "peer-layers")` — ✅ It rests on why-2's first sentence, which is supported, and on lead-5, lead-6 and term-peer. It does not repeat the sentence that fails.
-- `units[0].steps[9].facts[0] (step "peer-layers", fact "Layers 4 to 7")` — ✅ why-2's first sentence.
-- `units[0].steps[9].facts[1] (step "peer-layers", fact "Layers 1 to 3")` — ✅ lead-5.
-- `units[0].steps[9].events[0] (event "peer-7")` — ✅ term-peer and why-2's first sentence.
-- `units[0].steps[9].events[1] (event "peer-6")` — ✅ term-peer and why-2's first sentence.
-- `units[0].steps[9].events[2] (event "peer-5")` — ✅ term-peer and why-2's first sentence.
-- `units[0].steps[9].events[3] (event "peer-4")` — ✅ term-peer and why-2's first sentence.
-- `units[0].steps[9].events[4] (event "peer-3")` — ✅ term-peer and lead-5.
-- `units[0].steps[9].events[5] (event "peer-2")` — ✅ term-peer and lead-5.
-- `units[0].steps[9].events[6] (event "peer-1")` — ✅ term-peer and lead-5.
+- `units[0].steps[9] (step "peer-layers")` — ✅ The end-to-end layers are why-2, the hop-by-hop ones lead-5, the name term-peer. X.200's Figure 12 draws the same split.
+- `units[0].steps[9].facts[0] (step "peer-layers", fact "Layers 4 to 7")` — ✅ Stated in why-2.
+- `units[0].steps[9].facts[1] (step "peer-layers", fact "Layers 1 to 3")` — ✅ Stated in lead-5.
+- `units[0].steps[9].events[0] (event "peer-7")` — ✅ Laptop and server only, as why-2 says of layer 7.
+- `units[0].steps[9].events[1] (event "peer-6")` — ✅ Laptop and server only, as why-2 says of layer 6.
+- `units[0].steps[9].events[2] (event "peer-5")` — ✅ Laptop and server only, as why-2 says of layer 5.
+- `units[0].steps[9].events[3] (event "peer-4")` — ✅ Laptop and server only, which why-2 states outright for the Transport Layer.
+- `units[0].steps[9].events[4] (event "peer-3")` — ✅ The router takes part at layer 3, as in lead-5.
+- `units[0].steps[9].events[5] (event "peer-2")` — ✅ The router takes part at layer 2, as in lead-5.
+- `units[0].steps[9].events[6] (event "peer-1")` — ✅ The router takes part at layer 1, as in lead-5.
+
+The questions' prompts:
+
+- `units[0].practice[0].prompt (question "going-down")` — ✅ No false premise: NIST says each layer adds information on the way down. The lesson shows no header for layer 1, a simplification its "usually" leaves room for, and only one option is right.
+- `units[0].practice[1].prompt (question "router-layers")` — ✅ A router passing a message on is lead-5; one option is right.
+- `units[0].practice[2].prompt (question "layer-4")` — ✅ There is a layer 4, and one option names it.
+
+There are no analogy parts on the sheet.
 
 ## The sources
 
-All checked on 2026-12-26, each from its publisher's own site.
-
-- `cisco-ipip-decap`: current. A live page of Cisco's configuration guide for the Cisco 8000 Series, marked as updated this month.
-- `itu-x200`: current. ITU-T's page for X.200 lists the 07/94 edition as in force and the 11/88 edition as superseded.
-- `microsoft-osi`: current. A live Microsoft Learn documentation page, with no archive notice.
-- `nist-fips-197`: current. NIST lists this edition, updated May 9, 2023, as final, and shows no withdrawal.
-- `nist-sp800-77r1`: current. NIST lists Revision 1, June 2020, as final; it replaced the 2005 edition, and shows no withdrawal.
-- `rfc-1122`: current. An Internet Standard, updated by nine RFCs and obsoleted by none. The updates concern type of service, MPLS and BFD, TCP details, source quench and the IPv4 ID field. None changes the passages quoted here.
-- `rfc-2003`: current. Updated by RFC 3168 and RFC 6864, obsoleted by none. The updates concern congestion marking and the IPv4 ID field, not what decapsulation is.
-- `rfc-4949`: current. It replaced RFC 2828, and nothing obsoletes or updates it.
+- `cisco-ipip-decap`: live on Cisco's own site on 2026-12-26, marked as updated this month, for a current router series. Vendor documentation. Allowed.
+- `itu-x200`: ITU-T's page for X.200, read 2026-12-26, lists the 07/94 edition as in force and the 11/88 edition as superseded. Allowed.
+- `microsoft-osi`: live on Microsoft Learn on 2026-12-26, last updated 2025-01-31, not marked as archived. A documentation page, not a forum or blog page. Allowed.
+- `nist-fips-197`: NIST's publication page, read 2026-12-26, lists it as final, with the May 2023 update, which is the file cited. Not withdrawn. Allowed.
+- `nist-sp800-77r1`: NIST's publication page, read 2026-12-26, lists Revision 1 (June 2020) as final. It supersedes the 2005 edition and is not withdrawn. Allowed.
+- `rfc-1122`: the RFC Editor, read 2026-12-26, lists it as an Internet Standard, not obsoleted. Updated by RFCs 1349, 4379, 5884, 6093, 6298, 6633, 6864, 8029 and 9293. I looked at what each says of RFC 1122: they concern type of service, loopback addresses, urgent data, timers, source quench, the ID field and TCP requirements, and none changes a passage quoted here. Allowed.
+- `rfc-2003`: the RFC Editor, read 2026-12-26, lists it as a Proposed Standard, not obsoleted. Updated by RFCs 3168 and 6864, on congestion marking and the ID field. Allowed.
+- `rfc-4949`: the RFC Editor, read 2026-12-26, lists it as Informational, neither obsoleted nor updated. Allowed.
 
 ## The limit overrides
 
