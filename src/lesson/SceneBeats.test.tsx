@@ -10,7 +10,7 @@ import type { Lesson, MessageEvent, SceneEvent } from '../content/schema';
 import { deriveState } from '../engine/timeline';
 import { playsInBeats } from '../scenes/beats';
 import { lookOf, windowOf } from './beats-windows';
-import { backOf, fitOf, hasHeight, htmlFor, kindOf, LANE, linesOf, SceneBeats, tagAt, useFit, WHOLE, widthOf, wordsOf } from './SceneBeats';
+import { backOf, fitOf, hasHeight, htmlFor, kindOf, LANE, linesOf, SceneBeats, tagAt, useFit, WHOLE, widthOf, wordsOf, type Fit } from './SceneBeats';
 
 /** Every lesson that plays in beats, by its unit. */
 const others = new Map(Object.values(import.meta.glob<Lesson>(['../content/lessons/*.ts', '!../content/lessons/*.test.ts'], { import: 'default', eager: true })).filter((l) => l.units.some(playsInBeats)).map((l) => [l.slug, l]));
@@ -273,6 +273,35 @@ test('SMTP: to and from Sam’s server the words keep over his name, wherever th
       expect(left).toBeGreaterThanOrEqual(fit.side ? fit.band.left + fit.band.width : 0);
     }
   }
+});
+
+/** The width of a place's name at 12px, and where its two ends are: `at` in the figure's units and `px` from there, as the browser had them for beats.css. */
+const nameEnds = (own: string, { alone, side, low, nameIn }: Fit): [name: string, wide: number, at: number, px: number][] => {
+  const deep = own === 'smtp';
+  const server: [string, number, number, number] = own === 'pop3' || own === 'imap' ? ['Your mailbox', 96.7, alone && !side ? 446 : 523, alone && !side ? -48.3 : -96.7] : ['Web server', 80.7, 443, -40.3];
+  return [
+    ['Your laptop', 88.7, alone ? (side ? 160 : -4) : side || !low ? -64 : -4, alone ? (side ? -88.7 : -44.4) : side || !low ? 0 : -44.4],
+    ...(deep ? ([['Your mail server', 129, side ? 380 : 355, -nameIn], ['Sam’s mail server', 137, side ? 495 : 523, side ? 0 : -137]] as [string, number, number, number][]) : [server]),
+  ];
+};
+
+test('on every phone from 320 to 375 wide each place’s name stands in the pane, and clear of the next, in the Overview and in the steps', () => {
+  const out: string[] = [];
+  for (const l of others.values()) {
+    const own = l.units[0]!;
+    for (const w of [320, 325, 330, 335, 340, 345, 350, 355, 360, 365, 370, 375])
+      // The pane at 560 to 800px high.
+      for (let h = 149; h <= 232; h += 2)
+        for (const bare of [true, false]) {
+          const fit = fitOf(w, h, h, bare, kindOf(own));
+          // SMTP with its window has names and places of its own (`NAME`, above).
+          if (own.id === 'smtp' && !fit.alone) continue;
+          const ends = nameEnds(own.id, fit).map(([name, wide, at, px]) => ({ name, l: fit.x + at * fit.scale + px, r: fit.x + at * fit.scale + px + wide }));
+          for (const { name, l, r } of ends) if (l < -0.5 || r > w + 0.5) out.push(`${own.id} ${bare ? 'Overview' : 'step'} ${w}×${h}: ${name} ${l.toFixed(1)} to ${r.toFixed(1)}`);
+          if (ends[1]!.l < ends[0]!.r - 0.5) out.push(`${own.id} ${bare ? 'Overview' : 'step'} ${w}×${h}: ${ends[0]!.name} and ${ends[1]!.name}`);
+        }
+  }
+  expect(out).toEqual([]);
 });
 
 test('once a pane holds the window, a higher one does too', () => {

@@ -50,6 +50,8 @@ export interface Fit {
   alone: boolean;
   /** Without the window: there is room by the mark for who sent it to whom. */
   way: boolean;
+  /** Without the window, over the line: how far in from its own place your mail server's name stands, in px, where it would leave the pane. */
+  nameIn: number;
 }
 
 /** The figure's frame, what stands in it (the plates' two ends), and the first and last baselines of its callouts (net-map.ts). */
@@ -70,8 +72,12 @@ const NAMES_UNDER = { h: 360, scale: 0.9 };
 /** What the additions take under the map, with 6px over them and 6px under them, and never more than this much of the pane; the most the window
  * needs of it. A lesson with longer sentences than HTTP's takes what its longest needs, and in a phone's width a little more of the pane. */
 const BAND = { px: 78, share: 0.5, phone: 0.54, edges: 12, window: 92 };
-/** The least map that a window of three rows leaves, under it and beside it: on a smaller one the words that ride cover the way they go. */
-const LEAST_MAP = { over: 0.25, beside: 0.3 };
+/**
+ * The least map that a window leaves, under it (one of three rows) and beside it. On a smaller one the words that ride cover the way
+ * they go, or the names do not fit: a web server's, over the middle of its plate, leaves the pane beside a window, and a mailbox's runs into the laptop's.
+ */
+const LEAST_MAP = { over: 0.25, beside: 0.3, web: { over: 0.25, beside: 0.38 }, mail: { over: 0.27, beside: 0.32 } };
+const leastMap = ({ deep, mail }: Kind) => (deep ? LEAST_MAP : LEAST_MAP[mail ? 'mail' : 'web']);
 /** The column beside the map: its least and most width, the space round it, and between it and the map. */
 const SIDE = { least: 176, most: 300, edge: 10, gap: 12 };
 
@@ -136,6 +142,12 @@ const ALONE_LINES = [
 ] as const;
 /** The rest of it: the least band under the map, and what the names over the laptop and a server take past the map's ends. */
 const ALONE = { band: 58, column: 200, name: { left: 88, right: 40, deep: 134 } };
+/**
+ * The outermost names without the window (beats.css), each by a place on the map in the figure's units and what it takes from there at
+ * 12px: beside the line, or in the Overview, the laptop's to the left and a server's to the right; over the line, your mail server's,
+ * the only one there that can reach the pane's end. One that would leave its room stands `edge` in from the end of it.
+ */
+const ENDS = { laptop: { at: 160, w: 89 }, web: { at: 443, w: 41 }, mail: { at: 523, w: 0 }, deep: { at: 495, w: 137 }, out: { at: 355, w: 129 }, edge: 4 };
 
 /**
  * The most a line of the page's own type takes, in px: each character as wide as the widest of its class, in hundredths of the
@@ -272,19 +284,29 @@ function withoutWindow(w: number, h: number, bare: boolean, kind: Kind): Fit {
     return { set, column, room, scale: Math.min(tall, room / wide) };
   });
   const beside = sides.reduce((best, next) => (next.scale > best.scale * 1.25 || best.scale <= 0 ? next : best));
-  const box = (at: number, x: number, y: number, set: (typeof ALONE_LINES)[number], column: number) => ({
-    scale: at, x, y, top: y + FRAME.y * at, height: FRAME.h * at, shift: x + (FRAME.x + FRAME.w / 2) * at - w / 2, names: true, low: true, deep, close: true, line: set.line as Fit['line'], alone: true, has: 0,
+  const box = (at: number, x: number, y: number, set: (typeof ALONE_LINES)[number], column: number, nameIn = 0) => ({
+    nameIn, scale: at, x, y, top: y + FRAME.y * at, height: FRAME.h * at, shift: x + (FRAME.x + FRAME.w / 2) * at - w / 2, names: true, low: true, deep, close: true, line: set.line as Fit['line'], alone: true, has: 0,
     way: set.who === WHO.two || most(says, (m) => inRow(m, true)) <= column, room: 'phone' as const,
   });
   const width = w - 24;
   const set = ALONE_LINES[high(ALONE_LINES[1], width) + BAND.edges <= BAND.share * h ? 1 : 2];
   const band = Math.max(ALONE.band, high(set, width) + BAND.edges);
   const under = over(w, h, kind, band);
-  if (!bare && under.scale > beside.scale) return { ...box(under.scale, under.x, under.y, set, width), side: false, band: { left: 12, top: h - band + 6, width, height: band - BAND.edges } };
-  const { column, room, scale } = beside;
-  const left = SIDE.edge + (room - wide * scale) / 2;
+  const past = deep ? under.x + ENDS.out.at * under.scale + ENDS.out.w - w : 0;
+  if (!bare && under.scale > beside.scale) return { ...box(under.scale, under.x, under.y, set, width, past > 0 ? past + ENDS.edge : 0), side: false, band: { left: 12, top: h - band + 6, width, height: band - BAND.edges } };
+  const { column, room } = beside;
+  const left = SIDE.edge + (room - wide * beside.scale) / 2;
+  let scale = beside.scale;
+  let x = left + column + (bare ? 0 : SIDE.gap) + before - PLATES.from * scale;
+  // The room at the ends is worked out for the tallest map, and a narrow pane's is smaller. Where a name still leaves it, the map is the one whose names just fit.
+  const { laptop, edge } = ENDS;
+  const server = ENDS[deep ? 'deep' : kind.mail ? 'mail' : 'web'];
+  const from = bare ? 0 : left + column;
+  if (x + laptop.at * scale - laptop.w < from - 0.5 || x + server.at * scale + server.w > w + 0.5) {
+    scale = Math.min(scale, (w - from - 2 * edge - laptop.w - server.w) / (server.at - laptop.at));
+    x = (from + w + laptop.w - server.w - (laptop.at + server.at) * scale) / 2;
+  }
   const y = (h - HEAD.two - 4 - (last - FIRST) * scale) / 2 + HEAD.two - FIRST * scale;
-  const x = left + column + (bare ? 0 : SIDE.gap) + before - PLATES.from * scale;
   return { ...box(scale, x, y, beside.set, column), side: true, band: { left, top: 6, width: column, height: h - BAND.edges }, hasHeight: 0 };
 }
 
@@ -303,17 +325,17 @@ export function fitOf(w: number, h: number, least = h, bare = false, kind = PLAI
   const line = lineIn(high(low), column.column, kind);
   const under = over(w, low, kind, band.need);
   // The map is sized to leave just what the band needs: a tenth keeps the arithmetic's last digits out of it.
-  const fits = (!three || (band.need <= (band.room === 'wide' ? BAND.share : BAND.phone) * low && under.scale >= LEAST_MAP.over)) && Math.min(low - under.foot - BAND.edges, Math.max(BAND.window, band.high)) + 0.1 >= band.high;
+  const fits = (!three || (band.need <= (band.room === 'wide' ? BAND.share : BAND.phone) * low && under.scale >= leastMap(kind).over)) && Math.min(low - under.foot - BAND.edges, Math.max(BAND.window, band.high)) + 0.1 >= band.high;
   // The larger map of the two; with three rows, of those that hold the window.
   const larger = beside(w, least, false, kind).scale > over(w, least, kind, bandOf(w, least, kind).need).scale;
-  const side = !three ? larger : line !== null && column.scale >= LEAST_MAP.beside && (larger || !fits);
+  const side = column.scale >= leastMap(kind).beside && (!three ? larger : line !== null && (larger || !fits));
   if (side ? line === null : !fits) return withoutWindow(w, h, bare, kind);
   const set = three && !bare ? low : h;
   const map = side ? beside(w, set, bare, kind) : over(w, set, kind, three ? band.need : bandOf(w, set, kind).need);
   const down = (h - set) / 2;
   const { scale, x, names } = map;
   const y = map.y + down;
-  const box = { scale, x, y, top: y + FRAME.y * scale, height: FRAME.h * scale, shift: x + (FRAME.x + FRAME.w / 2) * scale - w / 2, side, names, low: map.low, deep, alone: false, way: true };
+  const box = { scale, x, y, top: y + FRAME.y * scale, height: FRAME.h * scale, shift: x + (FRAME.x + FRAME.w / 2) * scale - w / 2, side, names, low: map.low, deep, alone: false, way: true, nameIn: 0 };
   if ('column' in map) {
     const { left, column } = map as ReturnType<typeof beside>;
     const height = high(set);

@@ -73,13 +73,14 @@ const WHOLE = [[1440, 900], [768, 1024], [1280, 800], [1180, 820], [320, 568]] a
 // SMTP names the most places, IMAP has the longest name and sentence, a mailbox has its port on a third line, and 1173×719 has one of the smallest maps with a window.
 const SIZES = [
   // 360×800 is a tall phone of the narrowest kind: its map is large, and its names close to the edges.
-  ['http', 5, [...SHORT, [360, 800]]],
+  ['http', 5, [...SHORT, [360, 800], [375, 570]]],
   ['tcp', 6, [...SHORT, ...WHOLE]],
   // Its address makes the widest window of the narrowest phones', and HTTPS has the widest row beside the map.
   ['tls', 6, [[320, 640], [360, 800]]],
   ['https', 6, [[1280, 720], [320, 568]]],
-  ['smtp', 6, [...SHORT, ...PHONES, [320, 800], [1173, 719], ...WHOLE]],
-  ['pop3', 5, [[1173, 719], ...WHOLE]],
+  // At 320×720 it has no window and its largest map without one, and at 360×650 the mailboxes have their smallest with one.
+  ['smtp', 6, [...SHORT, ...PHONES, [320, 720], [320, 800], [1173, 719], ...WHOLE]],
+  ['pop3', 5, [[360, 650], [320, 800], [1173, 719], ...WHOLE]],
   ['imap', 5, [[640, 360], [360, 640], ...PHONES, [1173, 719], ...WHOLE]],
 ] as const;
 for (const [lesson, steps, sizes] of SIZES)
@@ -95,6 +96,18 @@ for (const [lesson, steps, sizes] of SIZES)
         }
       }
     });
+
+for (const size of [[320, 568], [320, 720]] as const)
+  test(`the Overview of all eight lessons at ${size.join('×')}: every place has its name whole in the pane, and none runs into another`, async ({ page }) => {
+    await page.setViewportSize({ width: size[0], height: size[1] });
+    for (const lesson of ['http', 'tcp', 'https', 'tls', 'ssh', 'smtp', 'pop3', 'imap']) {
+      await page.goto(`${TOUR}${lesson}`);
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator('.stage__figure[data-beats]')).toHaveCount(1, { timeout: 60_000 });
+      await expect(page.locator('.stage__figure .nm-call text:visible')).toHaveCount(lesson === 'smtp' ? 4 : 3);
+      expect(await faults(page), lesson).toEqual([]);
+    }
+  });
 
 test('HTTP, the connection: the words ride, the window takes the reply in before the log has it, and it never contradicts the line', async ({ page }) => {
   await stopClock(page);

@@ -299,7 +299,7 @@
   [data-layer='smtp:in'] .nm-name { text-anchor: start; transform: translate(275px, -25px); }
   /* Over the line, where the map is narrower than its names: the mailbox's in the middle of its plate, your mail server's in from the pane's end, Sam's under his. */
   &:not([data-side]) [data-layer$=':mail'] .nm-name { text-anchor: middle; transform: translate(50px, -192px); }
-  &:not([data-side]) [data-layer='smtp:out'] .nm-name { transform: translate(-25px, 70px); }
+  &:not([data-side]) [data-layer='smtp:out'] .nm-name { transform: translate(calc(-25px - var(--name-in)), 70px); }
   &:not([data-side]) [data-layer='smtp:in'] .nm-name { text-anchor: end; transform: translate(303px, 20px); }
   &[data-back~='resolver'] [data-base='resolver'] .nm-call,
   &[data-back~='site'] [data-layer] .nm-call,

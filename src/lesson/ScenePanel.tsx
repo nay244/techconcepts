@@ -304,7 +304,7 @@ export function ScenePanel({ unit, figure, figureData, derived, playback, reduce
                 'data-room': fit.room,
                 'data-close': fit.close ? '' : undefined,
                 'data-back': backOf(unit, derived),
-                style: { '--fig-top': `${fit.top}px`, '--fig-shift': `${fit.shift}px`, '--fig-height': `${fit.height}px`, '--per-px': 1 / fit.scale } as CSSProperties,
+                style: { '--fig-top': `${fit.top}px`, '--fig-shift': `${fit.shift}px`, '--fig-height': `${fit.height}px`, '--per-px': 1 / fit.scale, '--name-in': `${fit.nameIn / fit.scale}px` } as CSSProperties,
               })}
         >
           {figure}
