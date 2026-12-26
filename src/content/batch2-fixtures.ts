@@ -142,7 +142,7 @@ const frameMsg = (id: string, m: { kind: MessageEvent['kind']; from: Device; to:
   log: { time: DASH, source: MAC_OF[m.from], destination: m.destination, protocol: 'Wi-Fi', info: m.info, size: DASH },
   plain: m.info,
 });
-const keeps = (id: string, who: Device, word: string): TableEvent => table(id, 'update', 'frames', `The ${who} says: ${word}.`, { key: MAC_OF[who], row: row({ frame: word }) });
+const keeps = (id: string, who: Device, word: string): TableEvent => table(id, 'update', 'frames', `The ${who} ${word === 'Keeps it' ? 'keeps' : 'ignores'} the frame.`, { key: MAC_OF[who], row: row({ frame: word }) });
 /** After each frame, one replace: the sender "Sent it", every other row "Hears it", as the ride leaves the figure (§11.1). */
 const heard = (id: string, sender: Device, summary: string): TableEvent =>
   table(id, 'replace', 'frames', summary, { rows: DEVICES.map(([device, place]) => row({ device, mac: MAC_OF[place], frame: place === sender ? 'Sent it' : 'Hears it' })) });
@@ -180,16 +180,16 @@ const mac: Fixture = {
       title: 'Everyone hears it',
       events: [
         frameMsg('s1-frame', { kind: 'request', from: 'laptop', to: 'router', tag: 'FRAME', destination: MAC_OF.router, info: 'Frame to 00:00:5E:00:53:01 (the router), carrying a packet for example.net' }),
-        heard('s1-heard', 'laptop', 'Every device hears the frame: the router, the phone and the TV.'),
+        heard('s1-heard', 'laptop', 'Every device hears it: the router, phone and TV.'),
       ],
     },
     { title: 'Only the match keeps it', events: [keeps('s2-router', 'router', 'Keeps it'), keeps('s2-phone', 'phone', 'Ignores it'), keeps('s2-tv', 'tv', 'Ignores it')] },
-    { title: 'Two halves', events: [table('s3-match', 'match', 'frames', 'The laptop’s address: 00:00:5E, the OUI, then 00:53:10, this card.', { key: MAC_OF.laptop })] },
+    { title: 'Two halves', events: [table('s3-match', 'match', 'frames', 'The OUI is 00:00:5E. This card is 00:53:10.', { key: MAC_OF.laptop })] },
     {
       title: 'To everyone',
       events: [
         frameMsg('s4-frame', { kind: 'broadcast', from: 'router', to: 'laptop', tag: 'TO ALL', destination: 'ff:ff:ff:ff:ff:ff', info: 'Frame to ff:ff:ff:ff:ff:ff (everyone)' }),
-        heard('s4-heard', 'router', 'Every device hears the router’s frame: the laptop, the phone and the TV.'),
+        heard('s4-heard', 'router', 'Every device hears it: the laptop, phone and TV.'),
         keeps('s4-laptop', 'laptop', 'Keeps it'),
         keeps('s4-phone', 'phone', 'Keeps it'),
         keeps('s4-tv', 'tv', 'Keeps it'),
@@ -199,7 +199,7 @@ const mac: Fixture = {
       title: 'A new frame from the router',
       events: [
         frameMsg('s5-frame', { kind: 'response', from: 'router', to: 'laptop', tag: 'FRAME', destination: MAC_OF.laptop, info: 'Frame to 00:00:5E:00:53:10 (the laptop), carrying example.net’s reply' }),
-        heard('s5-heard', 'router', 'Every device hears the router’s frame: the laptop, the phone and the TV.'),
+        heard('s5-heard', 'router', 'Every device hears it: the laptop, phone and TV.'),
         keeps('s5-laptop', 'laptop', 'Keeps it'),
         keeps('s5-phone', 'phone', 'Ignores it'),
         keeps('s5-tv', 'tv', 'Ignores it'),
