@@ -17,9 +17,9 @@ const reBySlug = Object.fromEntries(Object.entries(rechecks).map(([p, raw]) => [
 const slugs = Object.keys(fullBySlug).sort();
 const sheet = (slug: string) => claimSheet(getLesson(slug)!, SOURCES);
 
-test('there are thirty lesson reports and sixteen re-checks', () => {
+test('there are thirty lesson reports and nineteen re-checks', () => {
   expect(slugs).toHaveLength(30);
-  expect(Object.keys(reBySlug)).toHaveLength(16);
+  expect(Object.keys(reBySlug)).toHaveLength(19);
 });
 
 test('A1.1 each lesson\'s sheet hash equals its re-check\'s hash where there is one, else its report\'s', () => {

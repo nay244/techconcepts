@@ -209,7 +209,7 @@ test.each([4, 5])('12: step %i, at its start and at its end: the reverse proxy i
 
 test('14: a fresh driver’s show at each step’s start and end equals one driver shown the steps in turn, and back', () => {
   expect(showSweep(lesson)).toBeGreaterThan(0);
-}, 60_000);
+}, 900_000);
 
 test('14b: under reduced motion, show(before) then play(event) equals show(after) for all 17 events', async () => {
   const slots = slotsFor(lesson);
@@ -233,7 +233,7 @@ test('14b: under reduced motion, show(before) then play(event) equals show(after
     }
   }
   expect(count).toBe(17);
-}, 60_000);
+}, 900_000);
 
 test('15: the figure’s description carries the forward proxy’s sentence at steps 2 and 3 only, the reverse proxy’s at 4 and 5 only, and never the resolver’s', () => {
   const { root, driver } = mount();

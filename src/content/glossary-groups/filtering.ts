@@ -65,6 +65,8 @@ const PA_BEST_DEFAULT_DENY = vendor('paloalto-firewall-best-practices', '2. Enfo
 const PA_RULES_FIRST_MATCH = vendor('paloalto-firewall-rules', 'Firewall Rules FAQs', 'with the first match applied');
 const MS_AZURE_DENIED = vendor('microsoft-azure-firewall-rule-sets', 'Rules', 'If no rule allows the traffic');
 
+const MS_PUBLIC_IP = vendor('microsoft-azure-public-ip', 'Public IP addresses', 'Public IP addresses allow Internet resources');
+
 const GOOGLE_SHADOWED = vendor('google-cloud-firewall-insights', 'Shadowed rules', 'Shadowed rules share attributes');
 const GOOGLE_MISCONFIG = vendor(
   'google-cloud-firewall-insights',
@@ -316,7 +318,7 @@ export default defineGlossaryGroup({
         {
           id: 'public-address-2',
           text: 'Hosts with public addresses can reach each other across the internet; NAT lets many devices with private addresses share one public address.',
-          cite: [rfc('rfc-1918', '3'), rfc('rfc-4787', '4.4'), rfc('rfc-4787', '3'), NIST_NAT],
+          cite: [rfc('rfc-1918', '3'), MS_PUBLIC_IP, rfc('rfc-4787', '3'), NIST_NAT],
         },
       ],
     },

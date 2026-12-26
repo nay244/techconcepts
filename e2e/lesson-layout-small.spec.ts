@@ -510,7 +510,7 @@ for (const [w, h, order] of [
       await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
       const forward: string[] = [];
       const pinned = w < 900 || h > w;
-      for (let i = 0; i < 90; i += 1) {
+      for (let i = 0; i < 120; i += 1) {
         await page.keyboard.press('Tab');
         // The skip link is in place once any transition on it has run (none does under reduced motion).
         await transitionsDone(page);

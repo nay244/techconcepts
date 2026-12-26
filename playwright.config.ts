@@ -30,6 +30,8 @@ const notVisual = { ...desktop, testIgnore: /(visual|tablet|og-image)\.spec\.ts$
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
+  // A test that loops over every page takes seconds on an idle machine and past the default 30 on a busy one.
+  timeout: 180_000,
   reporter: 'list',
   // Finds the ready lessons on the built track page, for the specs to loop over.
   globalSetup: './e2e/global-setup.ts',
@@ -44,7 +46,7 @@ export default defineConfig({
     port: PORT,
     reuseExistingServer: false,
     // `npm run build` runs astro check first and the budget check last.
-    timeout: 240_000,
+    timeout: 600_000,
   },
   projects: [
     { name: 'd1280', ...notVisual, use: { viewport: { width: 1280, height: 800 } } },

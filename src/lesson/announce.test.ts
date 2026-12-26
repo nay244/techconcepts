@@ -74,7 +74,7 @@ test("DHCP's Acknowledge, once played, says the ACK and then what the lease tabl
   const ack = positionOf(dhcp, 0, 'step', dhcp.units[0]!.steps.findIndex((s) => s.id === 'acknowledge') + 1);
   const all = stepEvents(dhcp, ack).length;
   expect(said(dhcp, ack, all)).toBe(
-    'DHCP Acknowledge. The router confirms: 192.168.1.100 is the laptop’s for 24 hours. ' +
-      'The router writes down that 192.168.1.100 belongs to the laptop for 24 hours.',
+    'DHCP Acknowledge. The router confirms the address for 24 hours. ' +
+      'The router records that 192.168.1.100 is lent to the laptop for 24 hours.',
   );
 });

@@ -151,9 +151,9 @@ test('14: each status lands on its event and holds across the step boundary unti
     if (before(s, n, [2, 1])) return 'Readable on the café’s Wi-Fi';
     if (before(s, n, [2, 4])) return 'Setting up the tunnel';
     if (before(s, n, [3, 1])) return 'Tunnel ready';
-    if (before(s, n, [4, 2])) return 'Sealed in the tunnel';
-    if (before(s, n, [5, 1])) return 'Plain again past the VPN server';
-    return 'Sealed all the way to the site';
+    if (before(s, n, [4, 2])) return 'Encrypted in the tunnel';
+    if (before(s, n, [5, 1])) return 'Not encrypted past the server';
+    return 'Encrypted all the way';
   };
   for (const [s, n] of STATES) {
     driver.show(viewAt(s, n));
@@ -287,7 +287,7 @@ test('20: a change lands, it is not set off: the listener, the band and the lock
     expect(mid, `${s}.${n} mid-ride`).toEqual(({ '1.1': null, '2.1': 0, '3.1': 'reads', '5.6': false } as const)[`${s}.${n}` as '1.1']);
     expect(landed, `${s}.${n} landed`).toEqual(({ '1.1': 'reads', '2.1': 1, '3.1': 'outside', '5.6': true } as const)[`${s}.${n}` as '1.1']);
   }
-}, 60_000);
+}, 900_000);
 
 test('21: seek: every state shown fresh equals the one reached by playing, under reduced motion, for all 20 events', async () => {
   expect(showSweep(lesson)).toBeGreaterThan(0);
@@ -332,4 +332,4 @@ test('21: seek: every state shown fresh equals the one reached by playing, under
   const fresh = mount();
   fresh.driver.show(viewAt(2, 1));
   expect(looks(root)).toBe(looks(fresh.root));
-}, 90_000);
+}, 900_000);

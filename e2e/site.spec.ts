@@ -41,7 +41,7 @@ async function expectHomeAsFirstVisit(page: Page): Promise<void> {
   await expect(main).not.toContainText(/You’re on|lessons done|in progress/i);
 }
 const INTERNET_TRACK = '/how-the-internet-works';
-const INTERNET_PARTS = ['Loading a web page', 'Getting the data there', 'Behind the scenes', 'Email', 'Files and remote control', 'The seal'];
+const INTERNET_PARTS = ['Loading a web page', 'Moving the data', 'Names, addresses and errors', 'Email', 'Files and remote control', 'Encryption'];
 /** The lesson Home shows from the inside, and links into at each of its parts. */
 const OSI_PATH = '/networking/osi-model';
 /** Every lesson the track lists, ready or not, in the order it lists them. */
@@ -724,10 +724,12 @@ test.describe('desktop', () => {
     expect(response?.status()).toBe(404);
     await hydrated(page);
     await expect(page).toHaveTitle('Page not found · TechConcepts');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText("That page isn't here");
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nothing is at this address.');
     const main = page.locator('main');
+    // The address asked for is in the bar, to be fixed.
+    await expect(main.getByRole('textbox', { name: /Address on this site/ })).toHaveValue('/does-not-exist');
     await expect(main.getByRole('link', { name: 'Go to Home', exact: true })).toHaveAttribute('href', '/');
-    await expect(main.getByRole('link', { name: 'See the tracks', exact: true })).toHaveAttribute('href', '/tracks');
+    await expect(main.getByRole('link', { name: 'See the lessons', exact: true })).toHaveAttribute('href', '/tracks');
     // The page says what the number means, and points at the lesson it comes from.
     await expect(main).toContainText('The server is working, but it has nothing at this address.');
     await expect(main.getByRole('link', { name: 'Lesson 1, HTTP', exact: true })).toHaveAttribute('href', START_PATH);

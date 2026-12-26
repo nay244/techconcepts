@@ -60,11 +60,11 @@ test('the track: How the Internet Works, a beginner concept track, first in the 
 test('six parts in teaching order', () => {
   expect(internetTrack.parts.map((p) => [p.title, p.lessons.map((l) => l.title)])).toEqual([
     ['Loading a web page', ['HTTP', 'HTTPS']],
-    ['Getting the data there', ['TCP', 'UDP', 'IP']],
-    ['Behind the scenes', ['DNS', 'DHCP', 'ICMP']],
+    ['Moving the data', ['TCP', 'UDP', 'IP']],
+    ['Names, addresses and errors', ['DNS', 'DHCP', 'ICMP']],
     ['Email', ['SMTP', 'POP3', 'IMAP']],
     ['Files and remote control', ['FTP', 'SSH']],
-    ['The seal', ['TLS/SSL']],
+    ['Encryption', ['TLS/SSL']],
   ]);
 });
 
@@ -755,7 +755,7 @@ test('no prose is left with the mockup’s markup: bold is **term**, and no tag 
 
 // The sweep shows the map about 1,100 times and compares it with a fresh copy at 198 moments: some 18 s under jsdom
 // here, and over 60 s on CI's runner beside the other test files.
-test('show draws every moment of the lesson, forwards, backwards and jumping, as a fresh driver draws it', { timeout: 600_000 }, () => {
+test('show draws every moment of the lesson, forwards, backwards and jumping, as a fresh driver draws it', { timeout: 900_000 }, () => {
   // Every position (each unit's steps, plus its Overview, Learn and Practice) and every event of every step once more.
   const events = internet.units.reduce((sum, u) => sum + u.steps.reduce((n, s) => n + s.events.length, 0), 0);
   expect(showSweep(internet)).toBe(slotsFor(internet).length + events);

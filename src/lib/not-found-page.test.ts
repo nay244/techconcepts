@@ -1,137 +1,134 @@
-// The 404 page in the Card stack look (job 23, D22, B28): what is rendered, what is written, and what the build may not touch.
-// Cases are numbered as in prototypes/d22-cases.md.
-// @ts-expect-error - no @types/node in this project; vitest runs under node
-import { execSync } from 'node:child_process';
-// @ts-expect-error - no @types/node in this project; vitest runs under node
-import { readFileSync } from 'node:fs';
+// The 404 page (job 31, B48c; prototypes/d29-pages.md "404", rulings H1, H14, H15 and H16 of d29-cases.md): where its
+// address bar goes with what is typed, and what the page holds as served. The browser's side is e2e/not-found.spec.ts.
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 // @ts-expect-error - no @types/jsdom in this project; jsdom is already here for the component tests
 import { JSDOM } from 'jsdom';
+// @ts-expect-error - no @types/node in this project; vitest runs under node
+import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, test } from 'vitest';
-import { pageFigure } from '../art/figures/pages';
-import { startLesson } from './start';
 import NotFound from '../pages/404.astro';
+import { enterAddress, onThisSite, SAME_ADDRESS, typedPath } from './not-found';
+import { startLesson } from './start';
 
-/** The commit D22 was approved and frozen at: every "untouched" and "unchanged" below is read against it. */
-const BASE = '1d8e446';
-const run = (cmd: string): string => (execSync(`${cmd} || true`, { encoding: 'utf8' }) as string).trim();
-const source: string = readFileSync('src/pages/404.astro', 'utf8');
-const style = source.slice(source.indexOf('<style>') + 7, source.indexOf('</style>'));
-const stripped = style.replace(/\/\*[\s\S]*?\*\//g, '');
-const ruleOf = (css: string, selector: string): string => {
-  const at = css.indexOf(`${selector} {`);
-  expect(at, `${selector} is in the style text`).toBeGreaterThanOrEqual(0);
-  return css.slice(css.indexOf('{', at) + 1, css.indexOf('}', at));
+const ORIGIN = 'https://techconcepts.app';
+const here = (address = '/how-the-internet-works/what-is-htp') => {
+  const url = new URL(`${ORIGIN}${address}`);
+  return { origin: url.origin, pathname: url.pathname, search: url.search };
 };
 
-// Copied from src/lib/home.test.ts (case 5, H7): a colour value in some CSS or script. Comments are not read.
-const NAMED = ('aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan ' +
-  'darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet ' +
-  'deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender ' +
-  'lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue ' +
-  'lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose ' +
-  'moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue ' +
-  'saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen').split(' ');
-const NAMED_RE = new RegExp(`(?<![\\w-])(${NAMED.join('|')})(?![\\w-])`, 'i');
-const HEX_RE = /#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|hwb\(|lab\(|lch\(|oklab\(|oklch\(/;
+describe('where Enter goes', () => {
+  // N4 and H1: each stays on this site, at this address.
+  test.each([
+    ['//evil.example/x', '/evil.example/x'],
+    ['///evil.example', '/evil.example'],
+    ['/\\evil.example', '/evil.example'],
+    ['\\\\evil.example', '/evil.example'],
+    ['/\t/evil.example/x', '/evil.example/x'],
+    ['/\t\\evil.example', '/evil.example'],
+    ['\t//evil.example', '/evil.example'],
+    ['/\r\n/evil.example', '/evil.example'],
+    ['/\n/evil.example', '/evil.example'],
+    ['  //evil.example  ', '/evil.example'],
+    ['/ //evil.example', '/%20//evil.example'],
+    ['https://evil.example', '/https://evil.example'],
+    ['javascript:alert(1)', '/javascript:alert(1)'],
+    ['/..//evil.example', '//evil.example'],
+    ['@evil.example', '/@evil.example'],
+    ['\u0000//evil.example', '/%00//evil.example'],
+  ])('%j stays on this site', (typed, pathname) => {
+    const to = enterAddress(typed, here())!;
+    expect(to.startsWith(`${ORIGIN}/`), to).toBe(true);
+    expect(new URL(to).origin).toBe(ORIGIN);
+    expect(new URL(to).pathname).toBe(pathname);
+  });
 
-/** The colour values in some CSS or script: a hex, a colour function, or a named colour. Comments are not read. */
-function colourValues(text: string): string[] {
-  const bare = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1');
-  return bare.split('\n').flatMap((line) => [HEX_RE.exec(line)?.[0], NAMED_RE.exec(line)?.[1]].filter((v): v is string => v !== undefined));
-}
+  test('an address that would leave the site is refused, whatever reached it', () => {
+    expect(onThisSite('//evil.example', ORIGIN)).toBeNull();
+    expect(onThisSite('https://evil.example/', ORIGIN)).toBeNull();
+    expect(onThisSite('/glossary', ORIGIN)!.href).toBe(`${ORIGIN}/glossary`);
+  });
 
-const words = (el: Element | null | undefined): string => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
-let html = '';
+  // N7: the nearest things to accept.
+  test.each([
+    ['glossary', `${ORIGIN}/glossary`],
+    [' /glossary ', `${ORIGIN}/glossary`],
+    ['/glossary#arp', `${ORIGIN}/glossary#arp`],
+    ['/about/', `${ORIGIN}/about/`],
+    ['', `${ORIGIN}/`],
+  ])('%j goes to %s', (typed, to) => expect(enterAddress(typed, here())).toBe(to));
+
+  // N8 and H14: the same address is decided on the path and the query, never on the text.
+  test.each([
+    ['/how-the-internet-works/what-is-htp', '/how-the-internet-works/what-is-htp'],
+    ['/how-the-internet-works/what-is-htp', '  how-the-internet-works/what-is-htp '],
+    ['/how-the-internet-works/what-is-htp', '/how-the-internet-works/what-is-htp#x'],
+    ['/caf%C3%A9', '/café'],
+    ['/a%20b', '/a b'],
+    ['//evil.example/x', '//evil.example/x'],
+    ['//evil.example/x', '/evil.example/x'],
+    ['/nope?x=1', '/nope?x=1'],
+  ])('at %s, %j is the same address', (address, typed) => expect(enterAddress(typed, here(address))).toBe('same'));
+
+  test('a query added or dropped is another address', () => {
+    expect(enterAddress('/nope?x=1', here('/nope'))).toBe(`${ORIGIN}/nope?x=1`);
+    expect(enterAddress('/nope', here('/nope?x=1'))).toBe(`${ORIGIN}/nope`);
+  });
+
+  // N5: the encoded path, one letter added, stays here and stays encoded.
+  test.each(['/%09/evil.example', '/%2F%2Fevil.example'])('%s with a letter added', (address) => {
+    expect(enterAddress(`${here(address).pathname}x`, here(address))).toBe(`${ORIGIN}${address}x`);
+  });
+
+  test('what the field is left holding, and the words for an unchanged address', () => {
+    expect(typedPath(' \t\\/glossary\r\n ')).toBe('/glossary');
+    expect(SAME_ADDRESS).toBe('Same address. Change it, then press Enter.');
+  });
+});
+
+const words = (el: Element | null): string => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
+const source: string = readFileSync('src/pages/404.astro', 'utf8');
 let doc: Document;
 beforeAll(async () => {
   const container = await AstroContainer.create();
-  html = await container.renderToString(NotFound);
-  doc = new JSDOM(html).window.document;
+  doc = new JSDOM(await container.renderToString(NotFound)).window.document;
 });
 
-describe('0. what the build may not change', () => {
-  test('3: the page imports card-stack.css on the line after site.css, once, and site.css stays', () => {
-    const lines = source.split('\n');
-    const site = lines.indexOf("import '../components/site.css';");
-    expect(site).toBeGreaterThan(-1);
-    expect(lines[site + 1]).toBe("import '../styles/card-stack.css';");
-    expect(source.match(/^import .*card-stack\.css/gm)).toHaveLength(1);
-    expect(readFileSync('src/layouts/BaseLayout.astro', 'utf8')).not.toContain('card-stack.css');
+describe('the page as served', () => {
+  test('one main, marked for the skip link and lit orange, with no canonical and its own title and description', () => {
+    expect(doc.querySelectorAll('main')).toHaveLength(1);
+    expect(doc.querySelector('main')!.matches('#main.lost[data-light="orange"][tabindex="-1"]')).toBe(true);
+    expect(doc.title).toBe('Page not found · TechConcepts');
+    expect(doc.querySelector('meta[name="description"]')!.getAttribute('content')).toBe('That page does not exist. Head back to the TechConcepts home page or the lessons.');
+    expect(doc.querySelector('link[rel="canonical"]')).toBeNull();
+    expect(doc.querySelector('meta[name="robots"]')).toBeNull();
   });
 
-  test('5: no script, no blue link, no transition or animation, no colour value in the page’s own code (check 14, H7)', () => {
-    expect(source).not.toContain('<script');
-    expect(stripped).not.toContain('var(--link)');
-    expect(stripped).not.toMatch(/transition|animation/);
-    const code = source.slice(0, source.indexOf('<BaseLayout')) + style;
-    expect(colourValues(code)).toEqual([]);
-    // The scan can fail: the same scan on the file with a colour written into the chip finds it.
-    expect(colourValues(code.replace('.notfound__code {', '.notfound__code {\n    color: #fff;'))).toEqual(['#fff']);
-  });
-
-  test('6: pages.ts and its test are untouched (check 31)', () => {
-    expect(run(`git diff --name-only ${BASE} -- src/art/figures/pages.ts src/art/figures/pages.test.ts`)).toBe('');
-  });
-
-});
-
-describe('1. words and structure', () => {
-  const body = (): Element => doc.querySelector('.notfound__words')!;
-
-  test('10: the five children of .notfound__words, in order, with the six strings; the link is built from startLesson()', () => {
-    expect([...body().children].map((c) => `${c.tagName.toLowerCase()}${c.className === '' ? '' : `.${c.className}`}`)).toEqual(['p.notfound__code', 'h1', 'p.notfound__lede', 'p.notfound__actions', 'p.notfound__why']);
+  test('the words, and lesson 1’s link from startLesson()', () => {
     const lesson = startLesson();
-    expect([...body().children].map((c) => (c.matches('.notfound__actions') ? [...c.querySelectorAll('a')].map((a) => words(a)).join(' ') : words(c)))).toEqual([
-      'Error 404',
-      "That page isn't here",
-      'The link may be old, or the address may have a typo.',
-      'Go to Home See the tracks',
-      `The server is working, but it has nothing at this address. That is what the number 404 means. Lesson ${lesson.number}, ${lesson.title} shows where it comes from.`,
-    ]);
-    const link = body().querySelector('.notfound__why a')!;
-    expect(link.getAttribute('href')).toBe(lesson.url);
-    expect(words(link)).toBe(`Lesson ${lesson.number}, ${lesson.title}`);
-    expect([...body().querySelectorAll('.notfound__actions a')].map((a) => a.getAttribute('href'))).toEqual(['/', '/tracks']);
+    expect(words(doc.querySelector('h1'))).toBe('Nothing is at this address.');
+    expect(words(doc.querySelector('.t-lead'))).toBe('The link may be old, or the address may have a typo. Fix it above and press Enter.');
+    expect(words(doc.querySelector('.t-lead .js-only'))).toBe('Fix it above and press Enter.');
+    expect([...doc.querySelectorAll('.lost__do a')].map((a) => [words(a), a.getAttribute('href')])).toEqual([['Go to Home', '/'], ['See the lessons', '/tracks']]);
+    expect(words(doc.querySelector('.lost__why'))).toBe(`The server is working, but it has nothing at this address. That is what the number 404 means. Lesson ${lesson.number}, ${lesson.title} shows where it comes from.`);
+    expect(doc.querySelector('.lost__why a')!.getAttribute('href')).toBe(lesson.url);
   });
 
-  test('14: the figure is the drawing, once, inside div.notfound__art.cs-card, and is its only child (check 4, H5)', () => {
-    const figure = pageFigure('notFound');
-    expect(html.split(figure)).toHaveLength(2);
-    const open = html.search(/<div class="notfound__art cs-card"/);
-    expect(open).toBeGreaterThan(-1);
-    const at = html.indexOf(figure);
-    expect(at).toBeGreaterThan(open);
-    const art = doc.querySelector('div.notfound__art.cs-card')!;
-    expect(art.children).toHaveLength(1);
-    const svg = art.children[0]!;
-    expect(svg.matches('svg.lm-svg.lm-notfound')).toBe(true);
-    expect(svg.getAttribute('role')).toBe('img');
-    expect(svg.getAttribute('aria-label')).toBe(new JSDOM(figure).window.document.querySelector('svg')!.getAttribute('aria-label'));
-    // The text between the card's tag and the figure holds nothing else: no <figure>, no <title>.
-    expect(html.slice(open, at)).not.toMatch(/<figure|<title/);
-  });
-});
-
-describe('5. focus: the root’s rule, as written (case 42)', () => {
-  test('the page’s scroll padding: 80px above and 12px below', () => {
-    const at = stripped.indexOf(':global(html) {');
-    expect(at).toBeGreaterThan(-1);
-    const root = stripped.slice(stripped.indexOf('{', at) + 1, stripped.indexOf('}', at));
-    expect(root).toMatch(/scroll-padding-top:\s*80px/);
-    expect(root).toMatch(/scroll-padding-bottom:\s*12px/);
-    expect(stripped).not.toContain('menu');
-    expect(stripped).not.toContain('scroll-behavior');
+  test('the bar is served empty, named with the domain, and announces in a status of its own', () => {
+    const input = doc.querySelector('input#path')!;
+    expect(input.hasAttribute('value')).toBe(false);
+    expect(words(input.closest('label'))).toBe('Address on this site techconcepts.app');
+    expect(words(doc.querySelector('#again[role="status"]'))).toBe('');
+    expect(doc.querySelector('form#enter button')!.textContent!.trim()).toBe('Enter');
   });
 
-  test('the page’s own rules are the prototype’s Part 2: the frame, the chip, the heading, the buttons’ row, the paragraph and the card', () => {
-    expect(ruleOf(stripped, '.notfound')).toMatch(/gap:\s*clamp\(20px, 4vw, 64px\)/);
-    expect(ruleOf(stripped, '.notfound')).toMatch(/padding-block:\s*clamp\(20px, 5vw, 64px\)/);
-    expect(ruleOf(stripped, '.notfound__code')).toMatch(/border:\s*2px solid var\(--cs-edge\)/);
-    expect(ruleOf(stripped, '.notfound h1')).toMatch(/text-wrap:\s*balance/);
-    expect(ruleOf(stripped, '.notfound__actions')).toMatch(/padding:\s*0 var\(--cs-off\) var\(--cs-off\) 0/);
-    expect(ruleOf(stripped, '.notfound__why')).toMatch(/border-top:\s*1px solid var\(--cs-hair\)/);
-    expect(ruleOf(stripped, '.notfound__art')).toMatch(/overflow:\s*hidden/);
-    expect(stripped).not.toContain('.notfound__why a');
+  test('H15: the address is written only as the field’s value, never as markup', () => {
+    expect(source).toContain('path.value = location.pathname;');
+    expect(source).not.toMatch(/innerHTML|outerHTML|insertAdjacentHTML|document\.write|decodeURI/);
+    expect(source).not.toContain('Astro.url');
+  });
+
+  test('system.css and nothing of the old look', () => {
+    expect(source).toContain("import '../styles/system.css';");
+    expect(source).not.toMatch(/global\.css|card-stack|site\.css|\btokens\b/);
   });
 });

@@ -1,14 +1,14 @@
 ```json fact-check
 {
   "slug": "dhcp",
-  "hash": "16978e2c1273ad858b0d891c34dac682d59b261711846a243f4e49d90f617a0e",
-  "checked": "2026-11-12",
-  "checker": "claude-opus-5-5",
+  "hash": "52c0b641c4a564b39340d2426f9bd3625e73f93323b1ea841dc385765cc4cf43",
+  "checked": "2026-12-25",
+  "checker": "claude-opus-5-6",
   "verdicts": {
     "title": "✅",
     "units[0].name": "✅",
     "units[0].osi": "✅",
-    "backing (the lesson's subtitle and summary)": "✅",
+    "backing (the lesson's subtitle and summary)": "⚠️",
     "units[0].backing (the unit's full name and purpose)": "✅",
     "units[0].scene.backing (the scene)": "✅",
     "units[0].overview.hookBacking (the Overview hook)": "✅",
@@ -35,7 +35,7 @@
     "units[0].steps[2].facts[1] (step \"request\", fact \"Server chosen\")": "✅",
     "units[0].steps[2].facts[2] (step \"request\", fact \"Sent from\")": "✅",
     "units[0].steps[2].events[0] (event \"msg-request\")": "✅",
-    "units[0].steps[3] (step \"acknowledge\")": "✅",
+    "units[0].steps[3] (step \"acknowledge\")": "⚠️",
     "units[0].steps[3].facts[0] (step \"acknowledge\", fact \"Address\")": "✅",
     "units[0].steps[3].facts[1] (step \"acknowledge\", fact \"Lease\")": "✅",
     "units[0].steps[3].facts[2] (step \"acknowledge\", fact \"Lease table row\")": "✅",
@@ -47,7 +47,7 @@
     "units[0].steps[4].facts[2] (step \"renew\", fact \"New expiry\")": "✅",
     "units[0].steps[4].events[0] (event \"msg-renew-request\")": "✅",
     "units[0].steps[4].events[1] (event \"msg-renew-ack\")": "✅",
-    "units[0].steps[4].events[2] (event \"lease-renew\")": "✅",
+    "units[0].steps[4].events[2] (event \"lease-renew\")": "⚠️",
     "units[0].steps[0].deep[0] (step \"discover\", Go deeper)": "✅",
     "units[0].steps[1].deep[0] (step \"offer\", Go deeper)": "✅",
     "units[0].steps[2].deep[0] (step \"request\", Go deeper)": "✅",
@@ -102,104 +102,116 @@
     {
       "id": "canonical-dhcp-concepts",
       "current": true,
-      "checked": "2026-11-12"
+      "checked": "2026-12-25"
     },
     {
       "id": "cisco-dhcp-troubleshoot",
       "current": true,
-      "checked": "2026-11-12"
+      "checked": "2026-12-25"
     },
     {
       "id": "google-nest-lan-ip",
       "current": true,
-      "checked": "2026-11-12"
+      "checked": "2026-12-25"
     },
     {
       "id": "microsoft-dhcp-basics",
       "current": true,
-      "checked": "2026-11-12"
+      "checked": "2026-12-25"
     },
     {
       "id": "microsoft-dhcp-server",
       "current": true,
-      "checked": "2026-11-12"
+      "checked": "2026-12-25"
     },
     {
       "id": "microsoft-dhcp-training",
       "current": true,
-      "checked": "2026-11-12"
+      "checked": "2026-12-25"
     },
     {
       "id": "microsoft-dhcp-troubleshoot",
       "current": true,
-      "checked": "2026-11-12"
+      "checked": "2026-12-25"
     },
     {
       "id": "microsoft-ipconfig",
       "current": true,
-      "checked": "2026-11-12"
+      "checked": "2026-12-25"
     },
     {
       "id": "microsoft-network-settings",
       "current": true,
-      "checked": "2026-11-12"
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "prosec-dhcp",
+      "current": true,
+      "checked": "2026-12-25"
     },
     {
       "id": "rfc-1122",
       "current": true,
-      "checked": "2026-11-12"
+      "checked": "2026-12-25"
     },
     {
       "id": "rfc-2131",
       "current": true,
-      "checked": "2026-11-12"
+      "checked": "2026-12-25"
     },
     {
       "id": "rfc-2132",
       "current": true,
-      "checked": "2026-11-12"
+      "checked": "2026-12-25"
     },
     {
       "id": "rfc-3927",
       "current": true,
-      "checked": "2026-11-12"
+      "checked": "2026-12-25"
     },
     {
       "id": "rfc-5227",
       "current": true,
-      "checked": "2026-11-12"
+      "checked": "2026-12-25"
     },
     {
       "id": "rfc-791",
       "current": true,
-      "checked": "2026-11-12"
+      "checked": "2026-12-25"
     },
     {
       "id": "rfc-894",
       "current": true,
-      "checked": "2026-11-12"
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "splunk-osi-model",
+      "current": true,
+      "checked": "2026-12-25"
     }
   ],
   "overrides": [],
   "quotes": {
-    "checked": "2026-11-12",
-    "count": 177,
-    "digest": "38df6a27c281453a8584f9a38385036b2242ac11a74e9badcb9c3b1a18ac0e14",
+    "checked": "2026-12-25",
+    "count": 159,
+    "digest": "c6c8ff3131db77bc96cdf413b719a4e23f85ff9fded44b706281a9cf1b0b85b0",
     "files": {
+      "splunk-osi-model": "046b99f8b7f48a00454e2ca6f31855ddda69a0e119f3efcd78c46165a7db3c9d",
+      "prosec-dhcp": "c3c78082c180a3097ddd38c5cb759f67fa61422f09fe476f08a9b01431c7d36d",
       "rfc-2131": "a043b705785b81762505ded4cf71d61392b2b1da2b4ce1e32c13bc984de5f4a5",
       "rfc-1122": "9f526e6bebc868324fedb90aebbcf6e5b15c53fd373ca5d5ce1c2cdcd264e04f",
       "rfc-2132": "0cfbedab7cfe859624ae78c07a722bc51bf8ea123a7b43b099fc546ddcf00b90",
-      "cisco-dhcp-troubleshoot": "a0a19050431ed041266e19888996164fba93240c0c7940b3ea177c925cccd197",
-      "microsoft-dhcp-basics": "753b379e6bf66f5797fa20d1c0a419980c2a387b54a79ab8e8c6841a6e91af74",
-      "microsoft-dhcp-troubleshoot": "d03c04a3e7bde9e2d1063e0465dd939698018be89f27c825a8ec93f507a42ba3",
-      "microsoft-ipconfig": "465cb5a0f45fc18f4ba87f621a14b9b9891a7cf8dc7618e55500f4d9c688fbd5",
-      "microsoft-network-settings": "1f07e6d382356fbf80289d7cd5e54dd962339f2c9a7ac5ade0f01f0ef702b05d",
-      "google-nest-lan-ip": "785c113f2f6bc47fce7f5064700ee296a941d660b90c7929a963761f1afe7971",
-      "microsoft-dhcp-server": "f8e81ba8570e0b624102fd3fe30664ec2e9ce9d8a8a639c3c966941992a5cfc1",
+      "cisco-dhcp-troubleshoot": "8f2b685cebff66fa3fef55452600e867e9ab2ad6effab044f180801415747208",
+      "microsoft-dhcp-basics": "92608907da89e7da1d4832dcdf44c18ba08064988c4309aaa6cd9127be945f03",
+      "microsoft-dhcp-troubleshoot": "e40b7d58ff29e5a31330bba50944971efc082a71c75bb30c2dd3184749cf1bd8",
+      "microsoft-ipconfig": "a8c6b951b96374dfb72594279366e6708942ea7bc48cc2691306fe3eab8e9b20",
+      "microsoft-network-settings": "65aaa9ad046eec7c2c432d10ae764a27caa9a80dc48ed94414344b07bbad72cd",
+      "google-nest-lan-ip": "3c152b22e8bc274c8434fb4f1236ffbb860fdc8936f81c8912470b51b6a942fa",
+      "microsoft-dhcp-server": "ab7227b952ff1997d9dfc9ab20ba59791b2cf4ef5ecc334a9625387ab7264cd5",
       "rfc-791": "6cfb387fcecfc1b72f2f69343c5b6951b5d263d708162e2b5c66ab8f394f6265",
-      "canonical-dhcp-concepts": "06ce85db84299ca1902e7ccb0b2f81905391488f0cf653cdece4bbcc66f5e827",
+      "canonical-dhcp-concepts": "fe37138fbf176303bd499f2f31462ba37f633edbd9e6410dba0dc5eaf8387ea8",
       "rfc-5227": "bfe6de915c68fddffa6bee54dd217a377d2c694c4233cef1696c936d4202ecd4",
-      "microsoft-dhcp-training": "18fe9bb45d09a9f5a84f6151c3a38e4750fb3dd113ca423e0eea8c2ded69c859",
+      "microsoft-dhcp-training": "dac0dc937237d7dc5d5e20f331274589ece582e9286dc36814fe46c224b34638",
       "rfc-3927": "8f267f455dc791ca9c63b8a4ff6a9abeb61f6cfbfc288b29483c593fe4cb90e6",
       "rfc-894": "be88b9301e53f986aca3a0e55e488d1d79bae3f88fe3f257640397bc089e7035"
     }
@@ -207,96 +219,96 @@
   "items": {
     "title": "27b33ed0f694e89dafbdb5eb7d9975849988eabed01aeec5cbf964043eb02cda",
     "units[0].name": "73571337af6dbc06d87da831bd0221b5c7df07d4c20ddbba20aeaf983e434ec7",
-    "units[0].osi": "17c8769f2b58beff9273753a44012a077e731b61b24948a7d59567552df0492d",
-    "backing (the lesson's subtitle and summary)": "a8ff073b54a1612a61ab38985f03c69d4c9ce774e761783a5f81bd8e92f84446",
+    "units[0].osi": "a4e7dff1de4db92c14fa8a40b450cec03c58070559b546d48fadf47694154706",
+    "backing (the lesson's subtitle and summary)": "fea7dba80f88fdf471850aaa8e726f2fce920504a71c022cc021ed548846ed0a",
     "units[0].backing (the unit's full name and purpose)": "41398827dfcc0169da47915a6c1b8860ed2753d3f8d7c74b32bfdbd2b8d376be",
     "units[0].scene.backing (the scene)": "d51bf72289950d4f6b34f6bdacb1a6d1896ca425083055a9534942a786def3bf",
-    "units[0].overview.hookBacking (the Overview hook)": "b1e8a53e99088f048a39aaa0ae1a776c4b92c074cd9341e959ce372dab0b70a0",
-    "units[0].overview.backing (the Overview description)": "6cd6c365a999f9dcd059046b46d9f8d624764b8e12137dd0a8e42b815d99cf2d",
+    "units[0].overview.hookBacking (the Overview hook)": "35f94cb4a8dce97736423aac85cde7c1020869349930fea37e68941e827c194f",
+    "units[0].overview.backing (the Overview description)": "7fce32c9bb43ea3edb94b773e1c761564c15bdd11d1d5ba8d1baa56ca9c06568",
     "units[0].overview.facts[0] (Overview fact \"Ports\")": "9262aa7c5c7dd8ad776b271e9c8f5a123d42e2dc41ba390f960a8d19bd043a9f",
     "units[0].overview.facts[1] (Overview fact \"Hands out\")": "d3e95085c8189e111a71109b4ad6b413c18c09bac86c5dc777a4f74c3c9d7ba7",
     "units[0].overview.facts[2] (Overview fact \"Exchange\")": "ed82697f28cb4574b4420e360c7a181e0a645aa1f96300b5b03cf382a02f6e83",
     "units[0].overview.facts[3] (Overview fact \"Lease\")": "5bf1e58d4c41c2416cff03acf8fe80efcdc841fc5d125dd49b2fa4a8952dda80",
     "units[0].overview.facts[4] (Overview fact \"Defined in\")": "1f82133a10744fa46069072011b1ab6bc539cd22a4470e47186f4e1ec3d250f0",
-    "units[0].steps[0] (step \"discover\")": "9f1c02ea2be2bf2900a15c45506e9bc3b67a0f5914d7eed3468662a9a532120e",
+    "units[0].steps[0] (step \"discover\")": "052fbc0a9614094a545b7890f189740479e6075b8fa3964645a5b2605fbc0b3e",
     "units[0].steps[0].facts[0] (step \"discover\", fact \"From\")": "d7c10eb895b11c1eff99f7f2c33f3ab56582cbd957a6078cf7713d836c0f2d66",
     "units[0].steps[0].facts[1] (step \"discover\", fact \"To\")": "752d6bcbc6fedf170fab97d5420dc3d25ab65baa20165bd17162992fbc07c0f3",
-    "units[0].steps[0].facts[2] (step \"discover\", fact \"MAC destination\")": "ad83d8f566765824022daa9bb850d793bcd4ba0c48e86e73842bda2f212608a6",
+    "units[0].steps[0].facts[2] (step \"discover\", fact \"MAC destination\")": "200d8e75caf514f5ceb6de61cbe4586651a56702ede9c25b3d111baf29c3af1f",
     "units[0].steps[0].facts[3] (step \"discover\", fact \"Laptop MAC\")": "18e34b1c071df05e899e3149d141d5d28a7d7a3c731ad721d8b7f7da577ea618",
-    "units[0].steps[0].events[0] (event \"msg-discover\")": "1b88a75566d2fcd632e9ae0d047d250d26880d10618e346ba8b6a909656302af",
-    "units[0].steps[1] (step \"offer\")": "dae2f69e418c916b3282b9ab048111d2f3aa4ecea02dd3844291beac4e65002e",
+    "units[0].steps[0].events[0] (event \"msg-discover\")": "829e77d7667cd1cf78a304628fe8dbe7dba2abe609ef18d9668c9f2bbeb2709e",
+    "units[0].steps[1] (step \"offer\")": "6447a8cc143b6ec84eab57cb2fc7e3a956d2cc5a0de563a5120cb8eceb5f0b43",
     "units[0].steps[1].facts[0] (step \"offer\", fact \"Address offered\")": "f24f76479e5c70a291b81e98dd5eb560a452e40d8f364acb43d8af5bed040a6a",
     "units[0].steps[1].facts[1] (step \"offer\", fact \"Subnet mask\")": "5c885856f43efa1a8082a261e2b029a94c690423dea7298406aad889054183c0",
     "units[0].steps[1].facts[2] (step \"offer\", fact \"Gateway\")": "f21d329a1840aaa506549796dfb10c95b502d8a9a7d05c8bbf474dde4b03c245",
     "units[0].steps[1].facts[3] (step \"offer\", fact \"Lease\")": "2b5a0db8ed6d045513fac6cb283aeafe392c07b8adc8d1a0a085aba0e74c9f85",
-    "units[0].steps[1].events[0] (event \"msg-offer\")": "25003f9c723775c6c5ff94aac845665ed6969635633b6e92d9884d73a89b77e0",
-    "units[0].steps[2] (step \"request\")": "dc729f8e8c93b3ce010b02b2af33ccf91622e6a3df9b11a9671752acf7b85641",
+    "units[0].steps[1].events[0] (event \"msg-offer\")": "2641981917d174c31483f73b3e39431940b0ece6016a6c05c97f14f5eb27c51a",
+    "units[0].steps[2] (step \"request\")": "8063fd01aa0a64432e4d6fb33a21abf58d68d2bb80e135e0b4fc8b834184846e",
     "units[0].steps[2].facts[0] (step \"request\", fact \"Address requested\")": "0ed8c1dd02c2abf2cf74a2dbe98053829f002cd3c7c42e2246b2d2c1feac2abb",
     "units[0].steps[2].facts[1] (step \"request\", fact \"Server chosen\")": "e528b5b198f58436577ea944a420b16e3470e94665d8f1f3c7d43b014990ca84",
     "units[0].steps[2].facts[2] (step \"request\", fact \"Sent from\")": "af4e333920d556cc73d8da16b0c66212fbeb5ff87fac988f271cfa7e547aaa30",
-    "units[0].steps[2].events[0] (event \"msg-request\")": "5f41f9c28c2d296d49f8f6a611316c36c21e07da16997a035e7c97a770d06a59",
-    "units[0].steps[3] (step \"acknowledge\")": "1152bc95e5ff3c59e2b1417ed2b11e1dc2513e5e8f39e629c71c1ab9a233709c",
+    "units[0].steps[2].events[0] (event \"msg-request\")": "7188ff70e4ec84a67139b191d5d7359573484287c74d89c6e7465bc22c43abd5",
+    "units[0].steps[3] (step \"acknowledge\")": "71a4f0479e5f36a8f0e228c50a6ce3087fa20aaa4b23d75b6432d1e306f79722",
     "units[0].steps[3].facts[0] (step \"acknowledge\", fact \"Address\")": "6b6c88529c8b0d4a2258d8e4b3fcddd0ce64eeda704a2ecb6adc53a19768e091",
     "units[0].steps[3].facts[1] (step \"acknowledge\", fact \"Lease\")": "29003594560b0515abf0c47e19f1f97a66e2522f9019aff9126e187f6320f128",
     "units[0].steps[3].facts[2] (step \"acknowledge\", fact \"Lease table row\")": "f4e64a7f4d2781a021089f0e5776ad539a831e9bdd8c60705986d190cecfe69e",
-    "units[0].steps[3].events[0] (event \"msg-ack\")": "fba28bee2ade12a61c31b32dca6e0ce7370791846ecd5eafd5ffaf530eb6ce5e",
-    "units[0].steps[3].events[1] (event \"lease-add\")": "65b59c397ee96de3369a5bb937d5b96919c6c83d21dae39905360397f28d1a8a",
-    "units[0].steps[4] (step \"renew\")": "42bf63482d6b40837372618f937acaffba671c506d651a6eb781a3aae5145b80",
+    "units[0].steps[3].events[0] (event \"msg-ack\")": "417180fff9f18d90a5e85a845c31bc1b3565c95c501d5501fb2c0e69352f300e",
+    "units[0].steps[3].events[1] (event \"lease-add\")": "a171a5bf6731bea97a52363f07548fe5e2b948aab3d2e252cf0dbcf968fce17b",
+    "units[0].steps[4] (step \"renew\")": "fc8b8ade21ef0874f9192d7c354c04d4e202cc1d4b0b66499508b8bdea14da9a",
     "units[0].steps[4].facts[0] (step \"renew\", fact \"Renews at\")": "4b9c58f1ae38fed5856355926a0301f3cde8fad63d0f3181d5a1ccaf537060a0",
     "units[0].steps[4].facts[1] (step \"renew\", fact \"Sent to\")": "018ff2cca2202d1de159306b137e69b1fe32d8f7a6251c0f1140bee0b13b452c",
     "units[0].steps[4].facts[2] (step \"renew\", fact \"New expiry\")": "d626478cf7a723bad7dd3a2da7bec9601f3e1dbd6561c5d5b985b331d47227a9",
-    "units[0].steps[4].events[0] (event \"msg-renew-request\")": "176982c5efedbe1ed0cf26b0df547e73351b568b24bec5701b8f3265729896ef",
-    "units[0].steps[4].events[1] (event \"msg-renew-ack\")": "e47a21bde19b419651dccbf552019f501a51db2fba7f658e64914f0d5cf33059",
+    "units[0].steps[4].events[0] (event \"msg-renew-request\")": "ba90257d86ab278fb9a0812c76a05f403467e65512a45711bbd73f9a0ece9c61",
+    "units[0].steps[4].events[1] (event \"msg-renew-ack\")": "4201e2c21d68358c291144330b45a1052dc05bc7d080d77e37d5c6d179f0e6ff",
     "units[0].steps[4].events[2] (event \"lease-renew\")": "679fda7b1ec9f6ef5c89ff32e8b4604064ec40a3ac84e8c1bbb186c7f093b127",
-    "units[0].steps[0].deep[0] (step \"discover\", Go deeper)": "21fe4f550b54253c3415ea86e6762a434232b0e5925dc15861c2813989811479",
+    "units[0].steps[0].deep[0] (step \"discover\", Go deeper)": "a97e616a92fa53a4a772b3965a5af78a8136944dc37e7b37be34a2698f14e2f9",
     "units[0].steps[1].deep[0] (step \"offer\", Go deeper)": "2d2a7cc354e27ac7cd5d84371d3af000fedac6cb9dd5d6566173e7007ada544f",
     "units[0].steps[2].deep[0] (step \"request\", Go deeper)": "6423ac3ce09f67df44db81150f511cc37752e03163595b0951fb08045dca915c",
     "units[0].steps[3].deep[0] (step \"acknowledge\", Go deeper)": "332456406d8c8c853ec6f6a8e9b8acbf19386723f7a1b07828905bea1dcb1f00",
-    "units[0].steps[4].deep[0] (step \"renew\", Go deeper)": "25b6f435fa44de9371340ce2b0fb3c2fb3f1bbfe0d5bab0d630986c1d08a9b77",
-    "units[0].learn.lead[0] (\"lead-1\")": "a70b82afab4b8eb43d6ebc9ed3bb995150cf5a28e6163a6b4bb4912300eb1ebf",
-    "units[0].learn.terms[0] (\"term-broadcast\")": "a8eb9ac5772b496f206b05626bb417fe8b900a64d43f78ab9e4eb5a8a044e56a",
-    "units[0].learn.terms[1] (\"term-discover\")": "d321b998b5202fc666ac189e0f634f2b98c5da22d7544eea76498ce3251759db",
-    "units[0].learn.terms[2] (\"term-offer\")": "c09da9b0340aec60b39fd9cfb406b15c7723044906fa29e5f083d3987742f4cf",
-    "units[0].learn.terms[3] (\"term-request\")": "0730ee0ab2c1232de586a72f08106bff3724a6f2d57c2333b21201e531468107",
-    "units[0].learn.terms[4] (\"term-ack\")": "c77ecb38d6eab59149d7db8ebdf2be86d6708fda654fe4b870d53ad0ad4176e4",
-    "units[0].learn.terms[5] (\"term-lease-table\")": "8826921cfa2c94a450464aed4731cbc725c2db432850dcc09f99a0ed8b8a59f6",
-    "units[0].learn.terms[6] (\"term-lease\")": "400e34c2600152f37df863ffe973a800b1a517806426c32b7f2114273c762cfb",
-    "units[0].learn.terms[7] (\"term-renew\")": "cf127191b33f1b063cfb66bba94730eac397f947774c9938261a4fb9eaf04bab",
-    "units[0].learn.terms[8] (\"term-ip\")": "20c47ccdcca42b8c62ec2984cdd76a22f661128e81e0f3b51f68d9c4b29ae333",
+    "units[0].steps[4].deep[0] (step \"renew\", Go deeper)": "e51291f26754d80adb5eabfd1d2ea55f33dbeac7f8d9423648aa4353f62da9a6",
+    "units[0].learn.lead[0] (\"lead-1\")": "10c59e45837e90cd2542916d0827cc7b2911df4826af574c7f2431c9c541de3f",
+    "units[0].learn.terms[0] (\"term-broadcast\")": "c397dfe0a564b3b1c6cba8d509178fefcfcf464245a38f06c44eee1b5519e0f0",
+    "units[0].learn.terms[1] (\"term-discover\")": "f2038e4bb8137aa49cd02c1979d0355c39bb37389c5d47949065af8a02a40f44",
+    "units[0].learn.terms[2] (\"term-offer\")": "dd0b2099741cedc5e7dbba8fe222e0a2018d3b3d77c16af0ebda09fae7c6bc7a",
+    "units[0].learn.terms[3] (\"term-request\")": "26b5a4a2dd0ac6297d2d13c1f671dc40807d4b2db4f5d342801fc975987aa2ba",
+    "units[0].learn.terms[4] (\"term-ack\")": "e41f07e88736c175d2802ca0a8aa5c0ab2d80c7a7c50b30a33bf323b24704d7d",
+    "units[0].learn.terms[5] (\"term-lease-table\")": "418bfe28bc514cc33c5f90e2a44703dc4a5f1fedc2367cd86a0f1b5a75413e92",
+    "units[0].learn.terms[6] (\"term-lease\")": "61b45307c312dc20c4fc5e52c8147a9f16b44761496d7b46ee2b93429358137c",
+    "units[0].learn.terms[7] (\"term-renew\")": "b0016c86e75237f92b6f450f8f958ab93cddf3fb5558374c894a822ce6277e0f",
+    "units[0].learn.terms[8] (\"term-ip\")": "377a691be2e6b1790a98cd166c64ef89c0ad0accbf8043ed9ce727b701e2150e",
     "units[0].learn.pattern (\"pattern\")": "2bcc53053ae88a18374f7da4fa24582f79d001c4275f1182a01a1bd592187a6f",
     "units[0].learn.why[0] (\"why-1\")": "4682f0a40ac77c3745f21033ba53c27b4adff1fd022be954b6a8e6609da011a6",
-    "units[0].learn.why[1] (\"why-2\")": "97c06d83347d44c5dc3c73f5c612665a6fb0b332947b5f81ed24ea827af4aaa7",
+    "units[0].learn.why[1] (\"why-2\")": "a6f3e49e5bc7815f64bae60cc39d9ebd52056ad78982e3e556428b4bfeace073",
     "units[0].learn.deep[0] (\"deep-1\", Learn's Go deeper)": "ad2197a6e0a89371017efec2dfc2a07e16b8cb68067de013a626c03b9cf35a39",
-    "units[0].learn.deep[1] (\"deep-2\", Learn's Go deeper)": "f5a29517c3479bccd11287a4d92c0cbbcf07dbf6d9832048521a015a89d9b560",
-    "units[0].learn.deep[2] (\"deep-3\", Learn's Go deeper)": "4dc02220864326f5fb9e25aa701b5e64af9be39b8c277b5761245b134d50bebf",
-    "units[0].learn.deep[3] (\"deep-4\", Learn's Go deeper)": "0663e1c25ed7cd76f9e23ac2fb93dbcb22613c33f4503ae5a26880253f7b4834",
+    "units[0].learn.deep[1] (\"deep-2\", Learn's Go deeper)": "989d8b133d966e7031bbb71e60acdd394f31837afe4a168016786264e1dd663f",
+    "units[0].learn.deep[2] (\"deep-3\", Learn's Go deeper)": "aaff59055636727e66d516849c64a8c6bf12bbaec37b8b7e5be2415945059698",
+    "units[0].learn.deep[3] (\"deep-4\", Learn's Go deeper)": "8880ce153b2978a1cafa9e78dc9deeb2e5fdd62917f5742c9a0c9b4a70682416",
     "units[0].learn.facts[0] (\"fact-ports\")": "d8fd75df765921214d2455556b73aef41a85ff61b2dcfeb9bd35654531b47764",
-    "units[0].learn.facts[1] (\"fact-first\")": "96efed8e815bc4f384d0906977c6c5bdd57c6b12c5cda072e047ec93b5d4c7db",
+    "units[0].learn.facts[1] (\"fact-first\")": "f63b65a990aea9fb6d86aae04028482169c4c313608813c573fd302ba2051382",
     "units[0].learn.facts[2] (\"fact-t1\")": "e7bebca2afcd87fc2498b6a4c3b21f01d650ee8b40f1630860c98d0a1eb0ac52",
     "units[0].learn.facts[3] (\"fact-t2\")": "b5e8ccd937a52cb2e9a5c7031872f997551f294a9f96c3c2005c1615db8a90dc",
-    "units[0].learn.facts[4] (\"fact-no-server\")": "bd03694ec9ec598d30a8a0efac82656f1e41de95e61d2d92db88511fe87288e4",
+    "units[0].learn.facts[4] (\"fact-no-server\")": "9216d18805e256796d7e2f68442e530a9b1d1df43f6011e9d0346e7643e1fa55",
     "units[0].learn.facts[5] (\"fact-defined\")": "60dd1433105d3c55a34e4f25093d282df2d92cdb9f77df7eb8e99929c7658f59",
     "units[0].learn.facts[6] (\"fact-home\")": "24421a9f4b68a1acf7854822c290375cf44e2efc666a7976dec4ffe111ea7868",
     "units[0].learn.facts[7] (\"fact-settings\")": "f819ac501e77df6f1f87c06e745746d0731fdbfc2e59f5f315691d5618af26b8",
-    "units[0].learn.facts[8] (\"fact-mac\")": "b5b59bea2f6d8602cdd6da40b502952aff21482cef39255eff926d8c38008455",
+    "units[0].learn.facts[8] (\"fact-mac\")": "4e720ff62d9e4d0bc5a48986769ce8965c50ef97850aa15c11dce5e83e3aa985",
     "units[0].learn.facts[9] (\"fact-replies\")": "05a1a338f26a985e1377d1cf0ab46d1b2f49bc0fa26269c33ab93521ebd1b593",
     "units[0].learn.facts[10] (\"fact-request\")": "90f222692f349ddc8d5d0dfc0e8cae59d67bd791e6376a4737e970371ad6610e",
     "units[0].learn.facts[11] (\"fact-ack\")": "c5b9ba2bf5d51f3fe8b929239a5fe5051548a112942e9b529e61284a1d3e1bde",
-    "units[0].learn.facts[12] (\"fact-ignore\")": "9e3cfb248386eea717843f3c4163afa69278e65375cd0aba9ac0c65cf4bf3df6",
-    "units[0].learn.facts[13] (\"fact-link\")": "ed53051cabc0335f62e66f0ef34bace6be4fcce564b6b6430bcb72c50de9b46c",
+    "units[0].learn.facts[12] (\"fact-ignore\")": "83e5c2c1e5bf1c5bc5e1217a44247dd204d80b1c2e2ee43ce94fa69030650505",
+    "units[0].learn.facts[13] (\"fact-link\")": "cbbe39d5c92325276bb5d3c882ffd6704a7faa0a830f3ca97c4cd0c857891ea4",
     "units[0].learn.facts[14] (\"fact-name\")": "98a8ef025ebf15adfca014d9841fdae4f9c17252e51afd653cd6571804a42f5a",
-    "units[0].practice[0].options[0] (question \"why-shout\")": "33662331ca26f725253cfd52a0502b356e0e78bd4c4cff5a4255bb330add01bf",
-    "units[0].practice[0].options[1] (question \"why-shout\")": "59dedb997b69a2613bda9246fba2ffe1032f7c71daf24fa93d7a17ecf6d4d127",
-    "units[0].practice[0].options[2] (question \"why-shout\")": "513725adb4bddcf11d9c452ac380e956f486c36ef974b58be0c5679a7688140a",
-    "units[0].practice[1].options[0] (question \"no-repeats\")": "ced9b91e4300cc4bab680a5554449902b8c38083ed1916f2a3b6b9d25fce444c",
-    "units[0].practice[1].options[1] (question \"no-repeats\")": "f75633bcaa77734d9a30540359ec31d8690bc288256dd43dc1afa336dfac8b84",
+    "units[0].practice[0].options[0] (question \"why-shout\")": "e281f6cedd0984297f1f28f23e23ce84e08fd3456dc87de543c11f926f79af74",
+    "units[0].practice[0].options[1] (question \"why-shout\")": "9d57ee39f8f9816a89f67d95a64a529820575d0df111f8642e7ac8a41cf57e2c",
+    "units[0].practice[0].options[2] (question \"why-shout\")": "c074ad8d84db922ebbe550c0d8c5219edaad42716fa795a5af52975ccee9334e",
+    "units[0].practice[1].options[0] (question \"no-repeats\")": "63742582fd94851c307728ee4f8440ea43ee61530ce19bea9592a128b49ce8fc",
+    "units[0].practice[1].options[1] (question \"no-repeats\")": "5d597661ab079e4cf194bee9ced1480717209c86a4c59394f18e11687aa0ae78",
     "units[0].practice[1].options[2] (question \"no-repeats\")": "cf52f50420c35a14ecd5fb1c0949009fe63ffc6da391360aebfbde2e9ce5b7a0",
     "units[0].practice[2].options[0] (question \"when-renew\")": "61cc7b1782897b367635dcd7febc3b1347afd7153aba9bbaa30c081c0a76b21f",
     "units[0].practice[2].options[1] (question \"when-renew\")": "f0d054b94aa23dea0558d6ee2825067dacf26f2ec6d411a84432800f373473bd",
-    "units[0].practice[2].options[2] (question \"when-renew\")": "6f4830362202a99559f31d8b5ce05f1988cf6f1ddd36be43a43f05105fd80d8a",
-    "units[0].practice[0].prompt (question \"why-shout\")": "d2e91b8918da94ebb5efde1e0a44b1bd0110230afb07e5cdb130689647185748",
-    "units[0].practice[1].prompt (question \"no-repeats\")": "9491e589a4fd64f9d87c3d1ee07710570626269c3dca68a5d1caf58c130dc4ff",
-    "units[0].practice[2].prompt (question \"when-renew\")": "9171a2b079d29dce3d05a6479513a334c6c599101c4ee840e04a11ccf7fce88f"
+    "units[0].practice[2].options[2] (question \"when-renew\")": "2fde663c8fceb2d37f4f276bfab2a038a246d29e2fe2df0541fab8bd702c18fd",
+    "units[0].practice[0].prompt (question \"why-shout\")": "cf9e657cbfe0a75585e473f620cc75885864e451a5915621153b100be5602dfb",
+    "units[0].practice[1].prompt (question \"no-repeats\")": "3eb2bf78443ded49bd1a3cf9905d71fd84935940c0e1a8b05a0eb4456271a711",
+    "units[0].practice[2].prompt (question \"when-renew\")": "6115e27b370e9363d817fa153273fa0ae825eb677dcdd45dd71fc562a8c6447b"
   },
   "limits": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
 }
@@ -304,783 +316,918 @@
 
 # Fact-check: dhcp
 
-Full check of every item on the claim sheet, against the sources as fetched on 2026-11-12. Every RFC was read from the RFC Editor's plain-text form, and its status was read from its RFC Editor info page. Every web page was read from the publisher's own site.
+89 of 92 items pass, and 3 are ⚠️. Every source was read on 2026-12-25.
 
 ## Claims
 
 ### units[0].osi — ✅
 
-- Note: the badge says DHCP spans layers, and it cites nothing. I looked for a single-layer placement in every source fetched for this check. None of them places DHCP at one OSI layer. RFC 1122 §1.1.3 lists BOOTP, DHCP's predecessor, among the support protocols of the Internet model's application layer. That is a different protocol and a different layer model, not an OSI placement of DHCP. Cisco's page mentions Layer 3 only to describe a broadcast domain. The lesson itself shows DHCP using link-layer broadcast, IP addresses and UDP ports, so a beginner is not misled by "spans".
+Text: layers: 7
+
+- `splunk-osi-model` §Layer 7: Application Layer
+  > This layer provides the protocols that allow software/apps to transmit data, including:
+  > … DNS Telnet DHCP
+- `prosec-dhcp` §This is DHCP - introduction
+  > This protocol works at Layer 7 (Application Layer) of the OSI model.
+- Note: Two independent community blogs, from different companies and authors, each name DHCP itself at this layer. Community sources only.
+- Note: The badge names one layer, so the rule for a badge that spans layers does not apply. The defining RFCs say only that DHCP runs over UDP and name no OSI layer. No source met in this run puts DHCP at another OSI layer.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].steps[0].deep[0] (step "discover", Go deeper) — ✅
 
+Text: text: It is a broadcast to 255.255.255.255, sent from 0.0.0.0, the source used before the laptop has an address, to UDP port 67, where DHCP servers listen.
+
 - `rfc-2131` §4.1
-  > DHCP uses UDP as its transport protocol.  DHCP messages from a client
-  > to a server are sent to the 'DHCP server' port (67)
-- `rfc-2131` §4.1
-  > DHCP messages broadcast by a client prior to that client obtaining
-  > its IP address must have the source address field in the IP header
-  > set to 0.
+  > DHCP uses UDP as its transport protocol. DHCP messages from a client to a server are
+  > sent to the 'DHCP server' port (67) … DHCP messages broadcast by a client prior to that
+  > client obtaining its IP address must have the source address field in the IP header set
+  > to 0.
 - `rfc-2131` §4.4.1
-  > The client then broadcasts the DHCPDISCOVER on the local hardware
-  > broadcast address to the 0xffffffff IP broadcast address and 'DHCP
-  > server' UDP port.
+  > The client then broadcasts the DHCPDISCOVER on the local hardware broadcast address to
+  > the 0xffffffff IP broadcast address and 'DHCP server' UDP port.
 - `rfc-1122` §3.2.1.3
-  > This host on this network.  MUST NOT be sent, except as
-  > a source address as part of an initialization procedure
-  > by which the host learns its own IP address.
-- Note: RFC 2131 is the defining standard for DHCP's message exchange, its ports and its addressing. It gives the broadcast address in hex (all ones, which is 255.255.255.255) and the source as zero (0.0.0.0). RFC 1122's all-zero address for this host is the same 0.0.0.0, which the lesson glosses in plain words as having no address yet.
-- Note: RFC 2131 (Draft Standard) is not obsoleted. RFC 3396, 4361, 5494 and 6842 update it, and none of them changes the ports or the broadcast addressing. RFC 1122 (STD 3) is not obsoleted, and none of its updates touches the special addresses.
+  > Limited broadcast. … A datagram with this destination address will be received by every
+  > host on the connected physical network but will not be forwarded outside that network.
+- Note: RFC 2131 is the current document defining the DHCP exchange, its ports and its source address before an address is given. RFC 1122 defines the special addresses: all zeros as the source while a host learns its own address, and all ones as the limited broadcast. The hexadecimal value in the RFC is 255.255.255.255.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].steps[1].deep[0] (step "offer", Go deeper) — ✅
 
+Text: text: Along with the address, the Offer carries a subnet mask, a default gateway and a DNS server. It names the laptop’s MAC address, which is how the phone knows the Offer isn’t for it.
+
 - `rfc-2131` §3.1
-  > Each server may respond with a DHCPOFFER message that includes an
-  > available network address in the 'yiaddr' field (and other
-  > configuration parameters in DHCP options).
+  > Each server may respond with a DHCPOFFER message that includes an available network
+  > address in the 'yiaddr' field (and other configuration parameters in DHCP options).
 - `rfc-2132` §3.3
-  > The subnet mask option specifies the client's subnet mask as per RFC
-  > 950 [5].
+  > The subnet mask option specifies the client's subnet mask
 - `rfc-2132` §3.5
-  > The router option specifies a list of IP addresses for routers on the
-  > client's subnet.
+  > The router option specifies a list of IP addresses for routers on the client's subnet.
 - `rfc-2132` §3.8
-  > The domain name server option specifies a list of Domain Name System
-  > (STD 13, RFC 1035 [8]) name servers available to the client.
+  > The domain name server option specifies a list of Domain Name System (STD 13, RFC 1035
+  > [8]) name servers available to the client.
 - `cisco-dhcp-troubleshoot` §DHCPOFFER
-  > The subnet mask and default gateway are specified in the options field, subnet mask and router options, respectively. Other common options in the DHCPOFFER message include IP Address lease time, renewal time, domain name server, and NetBIOS name server (WINS).
+  > The subnet mask and default gateway are specified in the options field, subnet mask and
+  > router options, respectively. Other common options in the DHCPOFFER message include IP
+  > Address lease time, renewal time, domain name server … includes the client hardware
+  > address in the chaddr field of the offer, so the client knows that it is the intended
+  > destination.
 - `rfc-2131` §2
-  > chaddr       16  Client hardware address.
+  > chaddr 16 Client hardware address.
 - `rfc-2131` §4.4.1
-  > The
-  > client MUST include its hardware address in the 'chaddr' field, if
-  > necessary for delivery of DHCP reply messages.
-- `cisco-dhcp-troubleshoot` §DHCPOFFER
-  > The DHCP server sends the DHCPOFFER to the broadcast address but includes the client hardware address in the chaddr field of the offer, so the client knows that it is the intended destination.
+  > The client MUST include its hardware address in the 'chaddr' field, if necessary for
+  > delivery of DHCP reply messages.
 - `microsoft-dhcp-basics` §DHCPOFFER
   > Note the CHADDR field still contains the physical address of the requesting client.
-- Note: RFC 2131 defines the Offer and its chaddr field. RFC 2132 defines the subnet mask, router (default gateway) and DNS server options.
-- Note: Cisco states the purpose from the laptop's side (the hardware address shows it that the Offer is meant for it). The lesson states the same fact from the phone's side. The DNS server is a common option, not a required one, and that is the ordinary home case.
-- Note: RFC 2132 (Draft Standard) is not obsoleted. Its updates (RFC 3442, 3942, 4361, 4833, 5494) add or reclassify options and leave these three unchanged. The Cisco page is live and was recertified in September 2023.
+- Note: RFC 2131 defines the message and its hardware address field; RFC 2132 defines the subnet mask, router and domain name server options.
+- Note: Said more loosely than the sources: the options sent are the ones the server is set up with, and a device also matches the transaction number. The hardware address as the way to tell who an Offer is for is stated by Cisco, and RFC 6842, an update to RFC 2131 read in this run, does not change that for a laptop that sends its hardware address.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].steps[2].deep[0] (step "request", Go deeper) — ✅
 
+Text: text: The Request is still sent from 0.0.0.0, because the address isn’t the laptop’s until the router confirms. A field called the server identifier says whose offer won, so any other DHCP server can free up the address it offered.
+
 - `rfc-2131` §4.1
-  > DHCP messages broadcast by a client prior to that client obtaining
-  > its IP address must have the source address field in the IP header
-  > set to 0.
+  > DHCP messages broadcast by a client prior to that client obtaining its IP address must
+  > have the source address field in the IP header set to 0.
 - `rfc-2131` §3.1
-  > The client broadcasts a DHCPREQUEST message
-  > that MUST include the 'server identifier' option to indicate which
-  > server it has selected
-- `rfc-2131` §3.1
-  > Those servers not selected by the DHCPREQUEST message use the
-  > message as notification that the client has declined that server's
-  > offer.
+  > Those servers not selected by the DHCPREQUEST message use the message as notification
+  > that the client has declined that server's offer.
 - `rfc-2132` §9.7
-  > DHCP clients also
-  > indicate which of several lease offers is being accepted by including
-  > this option in a DHCPREQUEST message.
+  > DHCP clients also indicate which of several lease offers is being accepted by including
+  > this option in a DHCPREQUEST message. The identifier is the IP address of the selected
+  > server. The code for this option is 54, and its length is 4.
 - `microsoft-dhcp-basics` §DHCPREQUEST
-  > The client retains 0.0.0.0 because the client hasn't received verification from the server that it's okay to start using the address offered.
-- `microsoft-dhcp-basics` §DHCPREQUEST
-  > This lets those other DHCP servers know they can release their offered addresses and return them to their available pools.
-- Note: RFC 2131 defines the Request and its source address. RFC 2132 §9.7 defines the server identifier option. Microsoft's page states both the reason for 0.0.0.0 and that the other servers free their offers. The lesson calls the server identifier a field, which is an everyday word for what the RFC calls an option.
-- Note: Microsoft's page is an old knowledge-base article whose product list is legacy Windows. Its packet-level account of the exchange still describes how DHCP works today.
+  > The client retains 0.0.0.0 because the client hasn't received verification from the
+  > server that it's okay to start using the address offered. … This lets those other DHCP
+  > servers know they can release their offered addresses and return them to their available
+  > pools.
+- Note: RFC 2131 defines this message and its source address; RFC 2132 §9.7 defines the server identifier option.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].steps[3].deep[0] (step "acknowledge", Go deeper) — ✅
 
+Text: text: The confirmation is called an ACK.
+
 - `rfc-2131` §3.1
-  > DHCPACK      -  Server to client with configuration parameters,
-  > including committed network address.
-- Note: RFC 2131 defines the DHCP message types, this one among them. It names the message DHCPACK, and the lesson shortens that to ACK.
+  > responds with a DHCPACK message containing the configuration parameters for the
+  > requesting client.
+- Note: RFC 2131 defines the message; the lesson uses the short everyday form of its name.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].steps[4].deep[0] (step "renew", Go deeper) — ✅
 
+Text: text: Renewal happens at half the lease, 43,200 seconds here. If the router doesn’t answer, the laptop asks any server at 87.5% of the lease, and if the lease runs out it starts again with a Discover. On Windows, ipconfig /renew does this on demand.
+
 - `rfc-2131` §4.4.5
-  > At time T1 the client moves to RENEWING state and sends (via unicast)
-  > a DHCPREQUEST message to the server to extend its lease.
-- `rfc-2131` §4.4.5
-  > Times T1 and T2 are configurable by the server through options.  T1
-  > defaults to (0.5 * duration_of_lease).  T2 defaults to (0.875 *
-  > duration_of_lease).
-- `rfc-2131` §4.4.5
-  > If the lease expires before the client receives a DHCPACK, the client
-  > moves to INIT state, MUST immediately stop any other network
-  > processing and requests network initialization parameters as if the
-  > client were uninitialized.
+  > At time T1 the client moves to RENEWING state and sends (via unicast) a DHCPREQUEST
+  > message to the server to extend its lease. … If no DHCPACK arrives before time T2, the
+  > client moves to REBINDING state and sends (via broadcast) a DHCPREQUEST message to
+  > extend its lease. … T1 defaults to (0.5 * duration_of_lease). T2 defaults to (0.875 *
+  > duration_of_lease). … If the lease expires before the client receives a DHCPACK, the
+  > client moves to INIT state, MUST immediately stop any other network processing
 - `rfc-2131` §4.4.1
   > The client begins in INIT state and forms a DHCPDISCOVER message.
 - `cisco-dhcp-troubleshoot` §Renew the Lease
-  > When one half of the lease time has expired (T1=0.5 x LT), the client tries to renew the lease.
+  > When one half of the lease time has expired (T1=0.5 x LT), the client tries to renew the
+  > lease. … it attempts to renew the address from any DHCP server after the original DHCP
+  > server has not responded to the renewal requests within a time T2. The default value of
+  > T2 is ( 7/8 x LT).
 - `microsoft-dhcp-troubleshoot` §More information
-  > These are sent after 87.5 percent of the IP address lease duration because this indicates that the directed unicast request didn’t work.
-- `cisco-dhcp-troubleshoot` §Renew the Lease
-  > If the client is unable to reach the server when it holds the lease for some reason, it attempts to renew the address from any DHCP server after the original DHCP server has not responded to the renewal requests within a time T2.
+  > These are made to any DHCP server within range of the client. These are sent after 87.5
+  > percent of the IP address lease duration
 - `microsoft-ipconfig` §Parameters
-  > Renews DHCP configuration for all adapters (if an adapter is not specified) or for a specific adapter if the adapter parameter is included.
+  > Renews DHCP configuration for all adapters (if an adapter is not specified)
 - `cisco-dhcp-troubleshoot` §C. Verify Issue as a Startup Problem
   > Issue the command ipconfig/renew in the command prompt window.
-- Note: RFC 2131 defines the client's lease timers and states. Half and 87.5% are the defaults, which a server may change; the lesson gives the default, the ordinary case. 43,200 seconds is half of the example's 86,400-second lease.
-- Note: the ipconfig page is live and applies to Windows 10, Windows 11 and current Windows Server.
+- Note: RFC 2131 §4.4.5 defines both times and what happens at expiry. Half of 86,400 seconds is 43,200.
+- Note: The percentages are the defaults; a server may set others, and the standard asks for a little randomness. The Windows command is confirmed by Microsoft and by Cisco, and it asks for a renewal at any time.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.lead[0] ("lead-1") — ✅
 
+Text: text: Your laptop joined the Wi-Fi with no address. Four messages later it had one, lent by the router for 24 hours. These are the terms for each part.
+
 - `rfc-2131` §3.1
-  > DHCPDISCOVER -  Client broadcast to locate available servers.
-- `rfc-2131` §3.1
-  > The server selected in the DHCPREQUEST message commits the
-  > binding for the client to persistent storage and responds with a
-  > DHCPACK message containing the configuration parameters for the
-  > requesting client.
+  > The client broadcasts a DHCPDISCOVER message on its local physical subnet. … Each server
+  > may respond with a DHCPOFFER message that includes an available network address in the
+  > 'yiaddr' field (and other configuration parameters in DHCP options). … The client
+  > broadcasts a DHCPREQUEST message that MUST include the 'server identifier' option to
+  > indicate which server it has selected … responds with a DHCPACK message containing the
+  > configuration parameters for the requesting client.
 - `rfc-2131` §2.2
-  > In this document, the period over which a network address
-  > is allocated to a client is referred to as a "lease" [11].
+  > the period over which a network address is allocated to a client is referred to as a
+  > "lease" [11]. The client may extend its lease with subsequent requests.
 - `microsoft-network-settings` §Change TCP/IP Settings
-  > the IP address settings and DNS server address setting are set automatically by your router or other access point (recommended).
+  > When you select Automatic (DHCP), the IP address settings and DNS server address setting
+  > are set automatically by your router or other access point (recommended).
 - `google-nest-lan-ip` §Set a custom LAN IP
   > Under “DHCP address pool,” customize your starting and ending IP addresses.
-- Note: RFC 2131 defines the four-message exchange (Discover, Offer, Request, ACK) and the lease. The two vendors' pages show the home router doing the job. The 24 hours is the lesson's example lease. "Borrowed" is the everyday word for a lease.
+- Note: RFC 2131 defines the four-message exchange and the lease. The 24 hours is the lesson's example value.
+- Note: The router as the DHCP server is confirmed by Microsoft and by Google, two independent vendors.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.terms[0] ("term-broadcast") — ✅
 
+Text: idea: A message to every device on the network at once | name: Broadcast
+
 - `rfc-1122` §3.2.1.3
-  > Limited broadcast.  It MUST NOT be used as a source
-  > address.
-- `rfc-1122` §3.2.1.3
-  > A datagram with this destination address will be
-  > received by every host on the connected physical
-  > network but will not be forwarded outside that network.
+  > Limited broadcast. … A datagram with this destination address will be received by every
+  > host on the connected physical network but will not be forwarded outside that network.
 - `rfc-2131` §4.4.4
-  > The DHCP client broadcasts DHCPDISCOVER, DHCPREQUEST and DHCPINFORM
-  > messages, unless the client knows the address of a DHCP server.
-- Note: RFC 1122 defines the limited broadcast address and who receives it. RFC 2131 defines when a DHCP client broadcasts.
-- Note: the reason the lesson gives (not knowing whom to ask) is the Discover's. The Request is broadcast for another reason, and the lesson teaches that reason in its own terms and step. The definition does not say this is the only reason to broadcast.
+  > The DHCP client broadcasts DHCPDISCOVER, DHCPREQUEST and DHCPINFORM messages, unless the
+  > client knows the address of a DHCP server.
+- Note: RFC 1122 defines the limited broadcast address and who receives it. RFC 2131 §4.4.4 defines which DHCP messages use broadcast; it is not what the meaning of the word rests on.
+- Note: Leaves out directed broadcasts to another network.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.terms[1] ("term-discover") — ✅
 
+Text: idea: The client’s broadcast asking for an address | name: Discover
+
 - `rfc-2131` §3.1
-  > DHCPDISCOVER -  Client broadcast to locate available servers.
-- Note: RFC 2131 defines the DHCP message types. The lesson puts the Discover's purpose in a beginner's words: ask whoever hands out addresses to answer.
+  > The client broadcasts a DHCPDISCOVER message on its local physical subnet. …
+  > DHCPDISCOVER - Client broadcast to locate available servers.
+- Note: RFC 2131 defines this message. The standard describes it as locating servers; in the ordinary case that is how a device asks for an address.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.terms[2] ("term-offer") — ✅
 
+Text: idea: The server’s answer, with a free address and a time limit | name: Offer
+
 - `rfc-2131` §3.1
-  > DHCPOFFER    -  Server to client in response to DHCPDISCOVER with
-  > offer of configuration parameters.
+  > Each server may respond with a DHCPOFFER message that includes an available network
+  > address in the 'yiaddr' field (and other configuration parameters in DHCP options).
 - `rfc-2132` §9.2
-  > In a
-  > server reply (DHCPOFFER), a DHCP server uses this option to specify
-  > the lease time it is willing to offer.
+  > In a server reply (DHCPOFFER), a DHCP server uses this option to specify the lease time
+  > it is willing to offer.
 - `microsoft-network-settings` §Change TCP/IP Settings
-  > the IP address settings and DNS server address setting are set automatically by your router or other access point (recommended).
+  > When you select Automatic (DHCP), the IP address settings and DNS server address setting
+  > are set automatically by your router or other access point (recommended).
 - `google-nest-lan-ip` §Set a custom LAN IP
   > Under “DHCP address pool,” customize your starting and ending IP addresses.
-- Note: RFC 2131 defines the Offer, and RFC 2132 §9.2 defines its lease-time option. "The router" stands in for the DHCP server, which is the router in a home, as the two vendor pages show.
+- Note: RFC 2131 defines the message and RFC 2132 §9.2 the lease time it carries.
+- Note: The router as the DHCP server is confirmed by Microsoft and by Google, two independent vendors.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.terms[3] ("term-request") — ✅
 
+Text: idea: The client’s message accepting an offer, or asking to keep its address | name: Request
+
 - `rfc-2131` §3.1
-  > DHCPREQUEST  -  Client message to servers either (a) requesting
-  > offered parameters from one server and implicitly
-  > declining offers from all others
+  > DHCPREQUEST - Client message to servers either (a) requesting offered parameters from
+  > one server and implicitly declining offers from all others, … or (c) extending the lease
+  > on a particular network address.
+- `rfc-2131` §4.4.5
+  > At time T1 the client moves to RENEWING state and sends (via unicast) a DHCPREQUEST
+  > message to the server to extend its lease. … T1 defaults to (0.5 * duration_of_lease).
 - `rfc-2132` §9.7
-  > DHCP clients also
-  > indicate which of several lease offers is being accepted by including
-  > this option in a DHCPREQUEST message.
+  > DHCP clients also indicate which of several lease offers is being accepted by including
+  > this option in a DHCPREQUEST message. The identifier is the IP address of the selected
+  > server. The code for this option is 54, and its length is 4.
 - `microsoft-network-settings` §Change TCP/IP Settings
-  > the IP address settings and DNS server address setting are set automatically by your router or other access point (recommended).
+  > When you select Automatic (DHCP), the IP address settings and DNS server address setting
+  > are set automatically by your router or other access point (recommended).
 - `google-nest-lan-ip` §Set a custom LAN IP
   > Under “DHCP address pool,” customize your starting and ending IP addresses.
-- Note: RFC 2131 defines the Request, and RFC 2132 §9.7 defines the server identifier that says which offer was accepted. "Every router" stands in for every DHCP server that heard the Discover, and in a home that is the router. The definition gives the Request's first-time use. The lesson teaches its renewal use, sent directly to the server, in the renew step and Go deeper.
+- Note: RFC 2131 defines the message; RFC 2132 §9.7 defines the option that names the server. Leaves out the use after a restart, to check an earlier address.
+- Note: The router as the DHCP server is confirmed by Microsoft and by Google, two independent vendors.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.terms[4] ("term-ack") — ✅
 
+Text: idea: The server’s confirmation that the client can use the address | name: Acknowledge (ACK)
+
 - `rfc-2131` §3.1
-  > DHCPACK      -  Server to client with configuration parameters,
-  > including committed network address.
+  > responds with a DHCPACK message containing the configuration parameters for the
+  > requesting client. … At this point, the client is configured.
+- `rfc-2131` §4.4.1
+  > Once the DHCPACK message from the server arrives, the client is initialized and moves to
+  > BOUND state.
 - `microsoft-network-settings` §Change TCP/IP Settings
-  > the IP address settings and DNS server address setting are set automatically by your router or other access point (recommended).
+  > When you select Automatic (DHCP), the IP address settings and DNS server address setting
+  > are set automatically by your router or other access point (recommended).
 - `google-nest-lan-ip` §Set a custom LAN IP
   > Under “DHCP address pool,” customize your starting and ending IP addresses.
-- Note: RFC 2131 defines the DHCPACK message, which confirms the address. "Acknowledge" is the spelled-out name used in the DORA mnemonic.
+- Note: RFC 2131 defines the message and what the client does when it arrives.
+- Note: The router as the DHCP server is confirmed by Microsoft and by Google, two independent vendors.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.terms[5] ("term-lease-table") — ✅
 
+Text: idea: The server’s list of which device has which address | name: Lease table
+
 - `rfc-2131` §1.5
-  > A binding is a collection of configuration parameters, including
-  > at least an IP address, associated with or "bound to" a DHCP
-  > client.  Bindings are managed by DHCP servers.
+  > A binding is a collection of configuration parameters, including at least an IP address,
+  > associated with or "bound to" a DHCP client. Bindings are managed by DHCP servers.
 - `rfc-2131` §3.1
-  > The server selected in the DHCPREQUEST message commits the
-  > binding for the client to persistent storage
+  > The server selected in the DHCPREQUEST message commits the binding for the client to
+  > persistent storage
 - `cisco-dhcp-troubleshoot` §DHCPACK
-  > Meanwhile, the DHCP server stores the lease in its database and uniquely identifies it with the client identifier or chaddr, and the associated IP address.
+  > Meanwhile, the DHCP server stores the lease in its database and uniquely identifies it
+  > with the client identifier or chaddr, and the associated IP address.
 - `microsoft-dhcp-server` §Why use DHCP?
-  > The DHCP server stores the configuration information in a database that includes:
+  > The DHCP server stores the configuration information in a database
 - `microsoft-network-settings` §Change TCP/IP Settings
-  > the IP address settings and DNS server address setting are set automatically by your router or other access point (recommended).
+  > When you select Automatic (DHCP), the IP address settings and DNS server address setting
+  > are set automatically by your router or other access point (recommended).
 - `google-nest-lan-ip` §Set a custom LAN IP
   > Under “DHCP address pool,” customize your starting and ending IP addresses.
-- Note: RFC 2131 defines the server's bindings and their storage. The sources call it the server's database or persistent storage. "Lease table" is a plain descriptive name for that record, not the standard's term, and it leaves no false belief.
+- Note: RFC 2131 defines the binding that the server stores. The sources say binding or database; the lesson uses an everyday name for the same record.
+- Note: The router as the DHCP server is confirmed by Microsoft and by Google, two independent vendors.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.terms[6] ("term-lease") — ✅
 
+Text: idea: The set time an address is lent for | name: Lease
+
 - `rfc-2131` §2.2
-  > The basic mechanism for
-  > the dynamic allocation of network addresses is simple: a client
-  > requests the use of an address for some period of time.
-- `rfc-2131` §2.2
-  > In this document, the period over which a network address
-  > is allocated to a client is referred to as a "lease" [11].
-- Note: RFC 2131 defines the lease. The RFC's term names the period itself, and the lesson describes the borrowing, which is a looser wording of the same idea. Infinite leases are a rarer case the lesson leaves out.
+  > the period over which a network address is allocated to a client is referred to as a
+  > "lease" [11]. The client may extend its lease with subsequent requests.
+- Note: RFC 2131 defines the term. Leaves out the endless lease the standard also allows.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.terms[7] ("term-renew") — ✅
 
+Text: idea: Asking to keep the address, halfway through the lease | name: Renew
+
 - `rfc-2131` §4.4.5
-  > At time T1 the client moves to RENEWING state and sends (via unicast)
-  > a DHCPREQUEST message to the server to extend its lease.
-- `rfc-2131` §4.4.5
-  > Times T1 and T2 are configurable by the server through options.  T1
-  > defaults to (0.5 * duration_of_lease).
+  > At time T1 the client moves to RENEWING state and sends (via unicast) a DHCPREQUEST
+  > message to the server to extend its lease. … T1 defaults to (0.5 * duration_of_lease).
 - `rfc-2131` §2.2
-  > The
-  > client may extend its lease with subsequent requests.
-- Note: RFC 2131 defines renewal and the T1 timer. Halfway is the default, the ordinary case.
+  > the period over which a network address is allocated to a client is referred to as a
+  > "lease" [11]. The client may extend its lease with subsequent requests.
+- Note: RFC 2131 §4.4.5 defines when and how a client renews. Half is the default time.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.terms[8] ("term-ip") — ✅
 
+Text: idea: The laptop’s own address on the network, where messages to it are sent | name: IP address
+
 - `rfc-791` §2.3
-  > The datagrams are routed from one
-  > internet module to another through individual networks based on the
-  > interpretation of an internet address.
-- `rfc-791` §2.3
-  > Addresses are fixed length of four octets (32 bits).
+  > The datagrams are routed from one internet module to another through individual networks
+  > based on the interpretation of an internet address. … An address indicates where it is.
 - `rfc-2131` §1.5
-  > A DHCP client is an Internet host using DHCP to obtain
-  > configuration parameters such as a network address.
-- Note: RFC 791 defines the IPv4 address. "Number" is an everyday word for the 32-bit address, and "so messages can find it" restates that datagrams are delivered by address.
-- Note: RFC 791 (STD 5) is not obsoleted. RFC 1349, 2474 and 6864 update it, and none of them changes what an address is.
+  > A binding is a collection of configuration parameters, including at least an IP address,
+  > associated with or "bound to" a DHCP client. Bindings are managed by DHCP servers.
+- Note: RFC 791 is the Internet Standard that defines the IPv4 address; its later updates cover the type of service and identification fields, not addressing. Leaves out devices with more than one address.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.pattern ("pattern") — ✅
 
+Text: names: Discover, Offer, Request, Acknowledge | note: DORA: remember the first four in order: Discover, Offer, Request, Acknowledge.
+
 - `rfc-2131` §3.1
-  > DHCPDISCOVER -  Client broadcast to locate available servers.
+  > The client broadcasts a DHCPDISCOVER message on its local physical subnet. … Each server
+  > may respond with a DHCPOFFER message that includes an available network address in the
+  > 'yiaddr' field (and other configuration parameters in DHCP options). … The client
+  > broadcasts a DHCPREQUEST message that MUST include the 'server identifier' option to
+  > indicate which server it has selected … responds with a DHCPACK message containing the
+  > configuration parameters for the requesting client.
 - `microsoft-dhcp-troubleshoot` §More information
   > Broadcast-based DORA (Discover, Offer, Request, Acknowledgement).
 - `canonical-dhcp-concepts` §The network version of DORA
   > The DHCP negotiation process is known as DORA: Discover, Offer, Request, Acknowledge.
-- Note: RFC 2131 defines the four messages and their order (its timeline in §3.1). Microsoft and Canonical, two independent publishers, each use the DORA name for that order.
+- Note: RFC 2131 defines the four messages and their order. The short name is confirmed by Microsoft and by Canonical, two independent publishers.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.why[0] ("why-1") — ✅
 
+Text: text: Without DHCP you would type an address into every device yourself, and two devices could end up with the same one.
+
 - `rfc-2131` §1.6
-  > Clients should require no manual configuration.
-- `rfc-2131` §1.6
-  > Guarantee that any specific network address will not be in
-  > use by more than one DHCP client at a time
+  > Allow automated assignment of configuration parameters to new clients to avoid hand
+  > configuration for new clients
 - `microsoft-dhcp-server` §Why use DHCP?
-  > Without DHCP, IP addresses for new computers or computers that are moved from one subnet to another must be configured manually; IP addresses for computers that are removed from the network must be manually reclaimed.
+  > Without DHCP, IP addresses for new computers or computers that are moved from one subnet
+  > to another must be configured manually
 - `rfc-5227` §1
-  > Historically, accidentally configuring two Internet hosts with the
-  > same IP address has often been an annoying and hard-to-diagnose
-  > problem.
-- Note: RFC 2131 states DHCP's design goals, and RFC 5227 defines IPv4 address conflict detection and describes the duplicate-address problem. The claim leaves out other ways a device can configure itself, such as the 169.254 link-local fallback (which the lesson teaches as reaching neighbours only), and IPv6 autoconfiguration.
-- Note: RFC 5227 (Proposed Standard) is not obsoleted.
+  > Historically, accidentally configuring two Internet hosts with the same IP address has
+  > often been an annoying and hard-to-diagnose problem.
+- Note: RFC 2131 defines the protocol and its goals; RFC 5227 defines an address conflict and how a host detects one. Leaves out other automatic ways, such as a self-given local address.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.why[1] ("why-2") — ✅
 
+Text: text: DHCP does this automatically. The server keeps a list of which device has which address, so that no two of its clients use the same one at once.
+
+- `rfc-2131` §1.5
+  > A binding is a collection of configuration parameters, including at least an IP address,
+  > associated with or "bound to" a DHCP client. Bindings are managed by DHCP servers.
 - `rfc-2131` §1.6
-  > Guarantee that any specific network address will not be in
-  > use by more than one DHCP client at a time
+  > Guarantee that any specific network address will not be in use by more than one DHCP
+  > client at a time … Allow automated assignment of configuration parameters to new clients
 - `rfc-2131` §2.2
-  > The
-  > allocation mechanism (the collection of DHCP servers) guarantees not
-  > to reallocate that address within the requested time
+  > The allocation mechanism (the collection of DHCP servers) guarantees not to reallocate
+  > that address within the requested time
 - `cisco-dhcp-troubleshoot` §DHCPACK
-  > Meanwhile, the DHCP server stores the lease in its database and uniquely identifies it with the client identifier or chaddr, and the associated IP address.
+  > Meanwhile, the DHCP server stores the lease in its database and uniquely identifies it
+  > with the client identifier or chaddr, and the associated IP address.
 - `microsoft-network-settings` §Change TCP/IP Settings
-  > the IP address settings and DNS server address setting are set automatically by your router or other access point (recommended).
+  > When you select Automatic (DHCP), the IP address settings and DNS server address setting
+  > are set automatically by your router or other access point (recommended).
 - `google-nest-lan-ip` §Set a custom LAN IP
   > Under “DHCP address pool,” customize your starting and ending IP addresses.
-- Note: RFC 2131 states the guarantee itself. "Never" holds among devices that get their address from DHCP, the ordinary case. It leaves out a clash with a device whose address was typed in by hand, which DHCP's own address checks exist to catch.
+- Note: RFC 2131 defines the binding and this guarantee. The lesson limits the promise to the server's own clients, as the standard does.
+- Note: The router as the DHCP server is confirmed by Microsoft and by Google, two independent vendors.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.deep[0] ("deep-1", Learn's Go deeper) — ✅
 
+Text: text: DHCP messages travel over UDP.
+
 - `rfc-2131` §4.1
   > DHCP uses UDP as its transport protocol.
-- Note: RFC 2131 defines DHCP's transport.
+- Note: RFC 2131 defines this.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.deep[1] ("deep-2", Learn's Go deeper) — ✅
 
+Text: text: Before it has an address, a device sends from 0.0.0.0 to 255.255.255.255, the address that means every device on this network.
+
 - `rfc-2131` §4.1
-  > DHCP messages broadcast by a client prior to that client obtaining
-  > its IP address must have the source address field in the IP header
-  > set to 0.
+  > DHCP messages broadcast by a client prior to that client obtaining its IP address must
+  > have the source address field in the IP header set to 0.
 - `rfc-2131` §4.4.1
-  > The client then broadcasts the DHCPDISCOVER on the local hardware
-  > broadcast address to the 0xffffffff IP broadcast address and 'DHCP
-  > server' UDP port.
+  > The client then broadcasts the DHCPDISCOVER on the local hardware broadcast address to
+  > the 0xffffffff IP broadcast address and 'DHCP server' UDP port.
 - `rfc-1122` §3.2.1.3
-  > A datagram with this destination address will be
-  > received by every host on the connected physical
-  > network but will not be forwarded outside that network.
-- Note: RFC 2131 defines the client's source and destination addresses before it has one (0 and all ones, which are 0.0.0.0 and 255.255.255.255). RFC 1122 says who receives the limited broadcast. The claim leaves out the rarer case of a client that already knows its server's address and may send to it directly.
+  > Limited broadcast. … A datagram with this destination address will be received by every
+  > host on the connected physical network but will not be forwarded outside that network.
+- Note: RFC 2131 defines the source and destination for these messages, and RFC 1122 defines what the two addresses mean.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.deep[2] ("deep-3", Learn's Go deeper) — ✅
 
+Text: text: The client renews at half the lease, often called T1, with a Request sent straight to its server, whose address it knows, so it doesn’t broadcast; the server’s ACK starts the lease again.
+
 - `rfc-2131` §4.4.5
-  > At time T1 the client moves to RENEWING state and sends (via unicast)
-  > a DHCPREQUEST message to the server to extend its lease.
-- `rfc-2131` §4.4.5
-  > When the client receives a DHCPACK from the server, the client
-  > computes the lease expiration time as the sum of the time at which
-  > the client sent the DHCPREQUEST message and the duration of the lease
-  > in the DHCPACK message.
+  > At time T1 the client moves to RENEWING state and sends (via unicast) a DHCPREQUEST
+  > message to the server to extend its lease. … the client computes the lease expiration
+  > time as the sum of the time at which the client sent the DHCPREQUEST message and the
+  > duration of the lease in the DHCPACK message. … T1 defaults to (0.5 *
+  > duration_of_lease).
+- `rfc-2131` §4.4.4
+  > The DHCP client broadcasts DHCPDISCOVER, DHCPREQUEST and DHCPINFORM messages, unless the
+  > client knows the address of a DHCP server.
 - `microsoft-dhcp-training` §DHCP lease renewal
-  > To attempt to renew the IP address lease, the client sends a unicast DHCPREQUEST message.
-- `microsoft-dhcp-training` §DHCP lease renewal
-  > If renewal is successful, the lease period resets.
+  > the client sends a unicast DHCPREQUEST message. … If renewal is successful, the lease
+  > period resets.
 - `cisco-dhcp-troubleshoot` §Renew the Lease
-  > When one half of the lease time has expired (T1=0.5 x LT), the client tries to renew the lease.
-- Note: RFC 2131 defines T1, the unicast renewal Request and how the ACK restarts the lease. Half is T1's default.
-- Note: the Microsoft Learn training module is live and describes current Windows Server DHCP.
+  > When one half of the lease time has expired (T1=0.5 x LT), the client tries to renew the
+  > lease.
+- Note: RFC 2131 defines this step. Its §4.4.4 gives the reason the lesson gives, that the client knows the server's address. Microsoft adds a second reason, that the client now has an address of its own; the two do not conflict.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.deep[3] ("deep-4", Learn's Go deeper) — ✅
 
+Text: text: If its own server doesn’t answer, it asks any server at 87.5% of the lease, called T2.
+
 - `rfc-2131` §4.4.5
-  > T2 is the time at which the client enters the
-  > REBINDING state and attempts to contact any server.
-- `rfc-2131` §4.4.5
-  > T2 defaults to (0.875 *
+  > If no DHCPACK arrives before time T2, the client moves to REBINDING state and sends (via
+  > broadcast) a DHCPREQUEST message to extend its lease. … T2 defaults to (0.875 *
   > duration_of_lease).
 - `microsoft-dhcp-troubleshoot` §More information
-  > These are sent after 87.5 percent of the IP address lease duration because this indicates that the directed unicast request didn’t work.
+  > These are made to any DHCP server within range of the client. These are sent after 87.5
+  > percent of the IP address lease duration
 - `cisco-dhcp-troubleshoot` §Renew the Lease
-  > it attempts to renew the address from any DHCP server after the original DHCP server has not responded to the renewal requests within a time T2.
-- Note: RFC 2131 defines T2 and its default. 87.5% is the default, the ordinary case.
+  > it attempts to renew the address from any DHCP server after the original DHCP server has
+  > not responded to the renewal requests within a time T2. The default value of T2 is ( 7/8
+  > x LT).
+- Note: RFC 2131 defines T2. The percentage is the default.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.facts[0] ("fact-ports") — ✅
 
+Text: label: Ports | value: UDP 67 (server), UDP 68 (client)
+
 - `rfc-2131` §4.1
-  > DHCP messages from a client
-  > to a server are sent to the 'DHCP server' port (67), and DHCP
-  > messages from a server to a client are sent to the 'DHCP client' port
-  > (68).
+  > DHCP uses UDP as its transport protocol. DHCP messages from a client to a server are
+  > sent to the 'DHCP server' port (67), and DHCP messages from a server to a client are
+  > sent to the 'DHCP client' port (68).
 - `microsoft-dhcp-troubleshoot` §More information
   > All communication is done on UDP ports 67 and 68.
-- Note: RFC 2131 defines the two ports.
+- Note: RFC 2131 defines both ports.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.facts[1] ("fact-first") — ✅
 
+Text: label: First messages | value: from 0.0.0.0 to 255.255.255.255: the client, the device asking for an address, doesn’t know the server yet
+
+- `rfc-2131` §1.5
+  > A DHCP client is an Internet host using DHCP to obtain configuration parameters such as
+  > a network address.
 - `rfc-2131` §4.1
-  > DHCP messages broadcast by a client prior to that client obtaining
-  > its IP address must have the source address field in the IP header
-  > set to 0.
+  > DHCP messages broadcast by a client prior to that client obtaining its IP address must
+  > have the source address field in the IP header set to 0.
 - `rfc-2131` §4.4.1
-  > The client then broadcasts the DHCPDISCOVER on the local hardware
-  > broadcast address to the 0xffffffff IP broadcast address
+  > The client then broadcasts the DHCPDISCOVER on the local hardware broadcast address to
+  > the 0xffffffff IP broadcast address and 'DHCP server' UDP port.
+- `rfc-2131` §4.4.4
+  > The DHCP client broadcasts DHCPDISCOVER, DHCPREQUEST and DHCPINFORM messages, unless the
+  > client knows the address of a DHCP server.
 - `rfc-1122` §3.2.1.3
-  > and the notation "-1" for a field that contains all 1 bits.
-- `rfc-1122` §3.2.1.3
-  > This host on this network.  MUST NOT be sent, except as
-  > a source address as part of an initialization procedure
-  > by which the host learns its own IP address.
-- Note: RFC 2131 defines the first messages' addresses. In RFC 1122's notation the all-ones address is the limited broadcast 255.255.255.255, and the all-zeros address is 0.0.0.0.
+  > Limited broadcast. … A datagram with this destination address will be received by every
+  > host on the connected physical network but will not be forwarded outside that network.
+- Note: RFC 2131 defines these messages; RFC 1122 defines the two special addresses.
+- Note: Said loosely: by the time of its Request the client has heard from a server, and it broadcasts then so that every server hears its choice. The lesson says so itself in its line on the Request.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.facts[2] ("fact-t1") — ✅
 
+Text: label: Renew (T1) | value: at 50% of the lease
+
 - `rfc-2131` §4.4.5
-  > Times T1 and T2 are configurable by the server through options.  T1
-  > defaults to (0.5 * duration_of_lease).
+  > At time T1 the client moves to RENEWING state and sends (via unicast) a DHCPREQUEST
+  > message to the server to extend its lease. … T1 defaults to (0.5 * duration_of_lease).
 - `rfc-2132` §9.11
-  > This option specifies the time interval from address assignment until
-  > the client transitions to the RENEWING state.
+  > This option specifies the time interval from address assignment until the client
+  > transitions to the RENEWING state.
 - `microsoft-dhcp-troubleshoot` §More information
-  > These are sent directly to the DHCP server from the DHCP client to renew the IP address assignment after 50 percent of the IP address lease time.
-- Note: RFC 2131 defines T1 and its default, and RFC 2132 §9.11 defines the option a server can use to set it otherwise. 50% is the default, the ordinary case.
+  > These are sent directly to the DHCP server from the DHCP client to renew the IP address
+  > assignment after 50 percent of the IP address lease time.
+- Note: RFC 2131 defines T1 and its default; RFC 2132 §9.11 defines the option that can set it.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.facts[3] ("fact-t2") — ✅
 
+Text: label: Rebind (T2) | value: at 87.5% of the lease
+
 - `rfc-2131` §4.4.5
-  > T2 defaults to (0.875 *
+  > If no DHCPACK arrives before time T2, the client moves to REBINDING state and sends (via
+  > broadcast) a DHCPREQUEST message to extend its lease. … T2 defaults to (0.875 *
   > duration_of_lease).
 - `rfc-2132` §9.12
-  > This option specifies the time interval from address assignment until
-  > the client transitions to the REBINDING state.
+  > This option specifies the time interval from address assignment until the client
+  > transitions to the REBINDING state.
 - `microsoft-dhcp-troubleshoot` §More information
-  > These are sent after 87.5 percent of the IP address lease duration
-- Note: RFC 2131 defines T2 and its default, and RFC 2132 §9.12 defines its option. 87.5% is the default.
+  > These are made to any DHCP server within range of the client. These are sent after 87.5
+  > percent of the IP address lease duration
+- Note: RFC 2131 defines T2 and its default; RFC 2132 §9.12 defines the option that can set it.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.facts[4] ("fact-no-server") — ✅
 
+Text: label: No server answers | value: the device may give itself an address that starts with 169.254, which works only on its local network
+
 - `rfc-3927` §Abstract
-  > This document describes how a host may
-  > automatically configure an interface with an IPv4 address within the
-  > 169.254/16 prefix that is valid for communication with other devices
+  > This document describes how a host may automatically configure an interface with an IPv4
+  > address within the 169.254/16 prefix that is valid for communication with other devices
   > connected to the same physical (or logical) link.
 - `rfc-3927` §1
-  > Link-Local communication using IPv4 Link-Local addresses is only
-  > suitable for communication with other devices connected to the same
-  > physical (or logical) link.
-- Note: RFC 3927 defines IPv4 link-local addresses. "Neighbours" is a beginner's word for devices on the same link, and "may" keeps it optional, as it is.
-- Note: RFC 3927 (Proposed Standard) is not obsoleted.
+  > Link-Local communication using IPv4 Link-Local addresses is not suitable for
+  > communication with devices not directly connected to the same physical (or logical)
+  > link.
+- Note: RFC 3927 is the current document defining these addresses; nothing obsoletes or updates it.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.facts[5] ("fact-defined") — ✅
 
+Text: label: Defined in | value: RFC 2131, RFC 2132
+
 - `rfc-2131` §1
-  > The Dynamic Host Configuration Protocol (DHCP) provides configuration
-  > parameters to Internet hosts.
+  > DHCP consists of two components: a protocol for delivering host-specific configuration
+  > parameters from a DHCP server to a host and a mechanism for allocation of network
+  > addresses to hosts.
 - `rfc-2132` §1
-  > This document specifies options for use with both the Dynamic Host
-  > Configuration Protocol and the Bootstrap Protocol.
-- Note: RFC 2131 defines the DHCP protocol and RFC 2132 defines its options. Both are current, not obsoleted, and updated only by later RFCs that leave them the base documents.
+  > This document specifies options for use with both the Dynamic Host Configuration
+  > Protocol and the Bootstrap Protocol.
+- Note: RFC 2131 defines the protocol and RFC 2132 its options. Both are updated by later RFCs and neither is obsoleted. This is the IPv4 version, which is the one the lesson shows.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.facts[6] ("fact-home") — ✅
 
+Text: label: In a home | value: the Wi-Fi router is the DHCP server, with a pool of addresses to lend
+
 - `microsoft-network-settings` §Change TCP/IP Settings
-  > the IP address settings and DNS server address setting are set automatically by your router or other access point (recommended).
+  > When you select Automatic (DHCP), the IP address settings and DNS server address setting
+  > are set automatically by your router or other access point (recommended).
 - `google-nest-lan-ip` §Set a custom LAN IP
   > Under “DHCP address pool,” customize your starting and ending IP addresses.
-- Note: these are two independent vendors (Microsoft and Google). One says the home router sets a device's addresses automatically, and the other shows a home router's DHCP address pool. That is the ordinary home setup. Some homes use another device as the DHCP server, a case the lesson leaves out.
+- Note: Confirmed by two independent vendors: Microsoft says the router sets the address settings, and Google places the address pool among the router's own settings. Leaves out homes where another device does this.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.facts[7] ("fact-settings") — ✅
 
+Text: label: Hands out | value: an IP address, the subnet mask, the default gateway (the router) and the DNS server, with a lease time
+
 - `rfc-2131` §3.1
-  > Each server may respond with a DHCPOFFER message that includes an
-  > available network address in the 'yiaddr' field (and other
-  > configuration parameters in DHCP options).
+  > Each server may respond with a DHCPOFFER message that includes an available network
+  > address in the 'yiaddr' field (and other configuration parameters in DHCP options).
 - `rfc-2132` §3.3
-  > The subnet mask option specifies the client's subnet mask as per RFC
-  > 950 [5].
+  > The subnet mask option specifies the client's subnet mask
 - `rfc-2132` §3.5
-  > The router option specifies a list of IP addresses for routers on the
-  > client's subnet.
+  > The router option specifies a list of IP addresses for routers on the client's subnet.
 - `rfc-2132` §3.8
-  > The domain name server option specifies a list of Domain Name System
-  > (STD 13, RFC 1035 [8]) name servers available to the client.
+  > The domain name server option specifies a list of Domain Name System (STD 13, RFC 1035
+  > [8]) name servers available to the client.
 - `rfc-2132` §9.2
-  > In a
-  > server reply (DHCPOFFER), a DHCP server uses this option to specify
-  > the lease time it is willing to offer.
+  > In a server reply (DHCPOFFER), a DHCP server uses this option to specify the lease time
+  > it is willing to offer.
 - `cisco-dhcp-troubleshoot` §DHCPOFFER
-  > The subnet mask and default gateway are specified in the options field, subnet mask and router options, respectively.
-- Note: RFC 2131 defines the address field, and RFC 2132 defines the subnet mask, router, DNS server and lease time options. The list gives the common set, and a server may send more or fewer.
+  > The subnet mask and default gateway are specified in the options field, subnet mask and
+  > router options, respectively. Other common options in the DHCPOFFER message include IP
+  > Address lease time, renewal time, domain name server
+- Note: RFC 2131 defines the exchange, and RFC 2132 defines each of these options. Leaves out that a server sends the options it is set up with.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.facts[8] ("fact-mac") — ✅
 
+Text: label: MAC address | value: the client’s messages and the server’s replies carry the laptop’s hardware address, so the server can tell clients apart and the laptop knows a reply is for it
+
 - `rfc-2131` §4.4.1
-  > The
-  > client MUST include its hardware address in the 'chaddr' field, if
-  > necessary for delivery of DHCP reply messages.
+  > The client MUST include its hardware address in the 'chaddr' field, if necessary for
+  > delivery of DHCP reply messages.
+- `rfc-2131` §4.3.1
+  > 'chaddr' 'chaddr' from 'chaddr' from 'chaddr' from client DHCPDISCOVER client
+  > DHCPREQUEST client DHCPREQUEST
 - `rfc-2131` §2
-  > 'chaddr' is used both as a hardware address for transmission of BOOTP
-  > reply messages and as a client identifier.
+  > chaddr 16 Client hardware address.
 - `rfc-2131` §3.1
-  > The combination of 'client identifier' or
-  > 'chaddr' and assigned network address constitute a unique
-  > identifier for the client's lease
+  > The combination of 'client identifier' or 'chaddr' and assigned network address
+  > constitute a unique identifier for the client's lease
 - `microsoft-dhcp-basics` §DHCPDISCOVER
-  > The DHCP section identifies the packet as a Discover packet and identifies the client in two places using the physical address of the network card.
+  > identifies the client in two places using the physical address of the network card.
 - `cisco-dhcp-troubleshoot` §DHCPOFFER
-  > includes the client hardware address in the chaddr field of the offer, so the client knows that it is the intended destination.
-- Note: RFC 2131 defines the chaddr field, which holds the client's hardware address, and its use in telling clients apart. A separate client identifier option can also identify a client, a detail the lesson leaves out.
+  > includes the client hardware address in the chaddr field of the offer, so the client
+  > knows that it is the intended destination.
+- Note: RFC 2131 defines the field and copies it from the client's message into the server's reply.
+- Note: RFC 4361, an update read in this run, prefers a separate client identifier and keeps the hardware address for clients that send none. Microsoft's page shows a client whose identifier is its hardware address. The claim stays true in the ordinary case and leaves the identifier out.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.facts[9] ("fact-replies") — ✅
 
+Text: label: Replies | value: from port 67 to port 68, sent straight to the laptop at the offered address, or broadcast
+
 - `rfc-2131` §4.1
-  > messages from a server to a client are sent to the 'DHCP client' port
-  > (68).
-- `rfc-2131` §4.1
-  > If the broadcast bit is not set and 'giaddr' is zero and
-  > 'ciaddr' is zero, then the server unicasts DHCPOFFER and DHCPACK
-  > messages to the client's hardware address and 'yiaddr' address.
-- `rfc-2131` §4.1
-  > If 'giaddr' is zero and 'ciaddr' is zero, and the broadcast bit is
-  > set, then the server broadcasts DHCPOFFER and DHCPACK messages to
-  > 0xffffffff.
+  > DHCP messages from a server to a client are sent to the 'DHCP client' port (68). … If
+  > the broadcast bit is not set and 'giaddr' is zero and 'ciaddr' is zero, then the server
+  > unicasts DHCPOFFER and DHCPACK messages to the client's hardware address and 'yiaddr'
+  > address. … the DHCP message SHOULD be sent as an IP broadcast using an IP broadcast
+  > address
 - `microsoft-dhcp-troubleshoot` §More information
   > All communication is done on UDP ports 67 and 68.
-- Note: RFC 2131 defines how a server addresses its replies. The claim leaves out replies through a relay agent, which is not the home case.
+- Note: RFC 2131 defines the server's port, the client's port and both ways of sending a reply. Leaves out replies that go through a relay agent.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.facts[10] ("fact-request") — ✅
 
+Text: label: The Request | value: is broadcast from 0.0.0.0 and names the chosen server (option 54, server identifier) and the address (option 50); other servers take back their offers
+
 - `rfc-2131` §3.1
-  > The client broadcasts a DHCPREQUEST message
-  > that MUST include the 'server identifier' option to indicate which
-  > server it has selected
-- `rfc-2131` §3.1
-  > The 'requested IP
-  > address' option MUST be set to the value of 'yiaddr' in the
-  > DHCPOFFER message from the server.
+  > The client broadcasts a DHCPREQUEST message that MUST include the 'server identifier'
+  > option to indicate which server it has selected … The 'requested IP address' option MUST
+  > be set to the value of 'yiaddr' in the DHCPOFFER message from the server. … Those
+  > servers not selected by the DHCPREQUEST message use the message as notification that the
+  > client has declined that server's offer.
 - `rfc-2131` §4.1
-  > DHCP messages broadcast by a client prior to that client obtaining
-  > its IP address must have the source address field in the IP header
-  > set to 0.
+  > DHCP messages broadcast by a client prior to that client obtaining its IP address must
+  > have the source address field in the IP header set to 0.
 - `rfc-2132` §9.7
-  > The code for this option is 54, and its length is 4.
-- `rfc-2132` §9.1
-  > 9.1. Requested IP Address
+  > DHCP clients also indicate which of several lease offers is being accepted by including
+  > this option in a DHCPREQUEST message. The identifier is the IP address of the selected
+  > server. The code for this option is 54, and its length is 4.
 - `rfc-2132` §9.1
   > The code for this option is 50, and its length is 4.
-- `rfc-2131` §3.1
-  > Those servers not selected by the DHCPREQUEST message use the
-  > message as notification that the client has declined that server's
-  > offer.
 - `microsoft-dhcp-basics` §DHCPREQUEST
-  > This lets those other DHCP servers know they can release their offered addresses and return them to their available pools.
-- Note: RFC 2131 defines the Request's contents and source address, and RFC 2132 defines options 54 (server identifier) and 50 (requested IP address).
+  > The client retains 0.0.0.0 because the client hasn't received verification from the
+  > server that it's okay to start using the address offered. … This lets those other DHCP
+  > servers know they can release their offered addresses
+- Note: RFC 2131 defines the message; RFC 2132 §9.7 and §9.1 define the two options and their numbers.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.facts[11] ("fact-ack") — ✅
 
+Text: label: After the ACK | value: the client uses the address and settings; not before
+
 - `rfc-2131` §3.1
-  > The client receives the DHCPACK message with configuration
-  > parameters.
-- `rfc-2131` §3.1
-  > At this
-  > …
-  > point, the client is configured.
+  > The client receives the DHCPACK message with configuration parameters. … At this point,
+  > the client is configured.
 - `microsoft-dhcp-basics` §DHCPREQUEST
-  > The client retains 0.0.0.0 because the client hasn't received verification from the server that it's okay to start using the address offered.
-- Note: RFC 2131 defines when the client is configured. It leaves out the client's optional final check that the address is free (an ARP probe), done just after the ACK.
+  > The client retains 0.0.0.0 because the client hasn't received verification from the
+  > server that it's okay to start using the address offered.
+- Note: RFC 2131 defines when the client is configured, and Microsoft states that it waits for the confirmation.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.facts[12] ("fact-ignore") — ✅
 
+Text: label: Who answers | value: only a DHCP server; the other devices that receive a broadcast, like the phone, don’t
+
 - `rfc-2131` §1
-  > A host should not act as a DHCP server unless explicitly configured
-  > to do so by a system administrator.
+  > A host should not act as a DHCP server unless explicitly configured to do so by a system
+  > administrator.
 - `canonical-dhcp-concepts` §The network version of DORA
-  > Every machine on the network will see the packet, but they will ignore it when they look at the payload.
+  > Every machine on the network will see the packet, but they will ignore it when they look
+  > at the payload.
 - `rfc-1122` §3.2.1.3
-  > A datagram with this destination address will be
-  > received by every host on the connected physical
-  > network but will not be forwarded outside that network.
-- Note: RFC 2131 defines which hosts act as DHCP servers, and RFC 1122 says every host on the link receives a limited broadcast. The claim leaves out relay agents, which pass DHCP messages on in larger networks rather than answering in a home.
+  > Limited broadcast. … A datagram with this destination address will be received by every
+  > host on the connected physical network but will not be forwarded outside that network.
+- Note: RFC 2131 defines who answers, and RFC 1122 defines who receives the broadcast. Leaves out relay agents, which pass messages on to a server.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.facts[13] ("fact-link") — ✅
 
+Text: label: On the link | value: the broadcast goes to the hardware address ff:ff:ff:ff:ff:ff, which means every device
+
 - `rfc-2131` §4.4.1
-  > The client then broadcasts the DHCPDISCOVER on the local hardware
-  > broadcast address
+  > The client then broadcasts the DHCPDISCOVER on the local hardware broadcast address to
+  > the 0xffffffff IP broadcast address and 'DHCP server' UDP port.
 - `rfc-894` §Address Mappings
-  > The broadcast Internet address (the address on that network with a
-  > host part of all binary ones) should be mapped to the broadcast
-  > Ethernet address (of all binary ones, FF-FF-FF-FF-FF-FF hex).
-- Note: RFC 2131 defines that the Discover goes to the link's hardware broadcast address. RFC 894 (STD 41, Internet Standard, not obsoleted) defines how the IP broadcast maps to the all-ones Ethernet address. The claim does not name a link type. Wi-Fi uses the same all-ones broadcast hardware address, so the claim is true for the lesson's Wi-Fi scene too.
+  > should be mapped to the broadcast Ethernet address (of all binary ones,
+  > FF-FF-FF-FF-FF-FF hex).
+- Note: RFC 2131 defines that the message uses the hardware broadcast address; RFC 894, an Internet Standard, defines which address that is for IP over Ethernet. Wi-Fi uses the same form of address.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].learn.facts[14] ("fact-name") — ✅
 
+Text: label: Stands for | value: Dynamic Host Configuration Protocol, the way a device gets its address and other settings
+
 - `rfc-2131` §Abstract
-  > The Dynamic Host Configuration Protocol (DHCP) provides a framework
-  > for passing configuration information to hosts on a TCPIP network.
+  > The Dynamic Host Configuration Protocol (DHCP) provides a framework for passing
+  > configuration information to hosts on a TCPIP network.
 - `rfc-2131` §1
-  > DHCP consists of two components: a
-  > protocol for delivering host-specific configuration parameters from a
-  > DHCP server to a host and a mechanism for allocation of network
-  > addresses to hosts.
+  > The Dynamic Host Configuration Protocol (DHCP) provides configuration parameters to
+  > Internet hosts.
 - `rfc-2131` §1.5
-  > A DHCP client is an Internet host using DHCP to obtain
-  > configuration parameters such as a network address.
-- Note: RFC 2131 defines DHCP, its name and its purpose.
+  > A DHCP client is an Internet host using DHCP to obtain configuration parameters such as
+  > a network address.
+- Note: RFC 2131 defines the protocol and gives its full name.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].practice[0].options[0] (question "why-shout") — ✅
 
+Text: text: It doesn’t know yet who hands out addresses. | feedback: Right. It has no address and doesn’t know the DHCP server’s, so it broadcasts to every device. That message is the Discover. | right: True
+
 - `rfc-2131` §4.4.4
-  > The DHCP client broadcasts DHCPDISCOVER, DHCPREQUEST and DHCPINFORM
-  > messages, unless the client knows the address of a DHCP server.
+  > The DHCP client broadcasts DHCPDISCOVER, DHCPREQUEST and DHCPINFORM messages, unless the
+  > client knows the address of a DHCP server.
 - `rfc-2131` §3.1
-  > DHCPDISCOVER -  Client broadcast to locate available servers.
+  > The client broadcasts a DHCPDISCOVER message on its local physical subnet.
 - `rfc-1122` §3.2.1.3
-  > A datagram with this destination address will be
-  > received by every host on the connected physical
-  > network but will not be forwarded outside that network.
+  > Limited broadcast. … A datagram with this destination address will be received by every
+  > host on the connected physical network but will not be forwarded outside that network.
 - `microsoft-network-settings` §Change TCP/IP Settings
-  > the IP address settings and DNS server address setting are set automatically by your router or other access point (recommended).
+  > When you select Automatic (DHCP), the IP address settings and DNS server address setting
+  > are set automatically by your router or other access point (recommended).
 - `google-nest-lan-ip` §Set a custom LAN IP
   > Under “DHCP address pool,” customize your starting and ending IP addresses.
-- Note: RFC 2131 defines why and when the client broadcasts. The option is the right answer and its feedback says so. "The only way" holds for a client that does not know its server's address, which is the case the question sets up.
+- Note: Marked as the answer, and it is. RFC 2131 defines when the client broadcasts, and RFC 1122 defines who receives it.
+- Note: The router as the DHCP server is confirmed by Microsoft and by Google, two independent vendors.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].practice[0].options[1] (question "why-shout") — ✅
 
+Text: text: A broadcast is faster than asking one device. | feedback: Not quite. Speed isn’t the reason. The laptop broadcasts because it doesn’t know yet who hands out addresses. | right: False
+
 - `rfc-2131` §4.4.4
-  > The DHCP client broadcasts DHCPDISCOVER, DHCPREQUEST and DHCPINFORM
-  > messages, unless the client knows the address of a DHCP server.
+  > The DHCP client broadcasts DHCPDISCOVER, DHCPREQUEST and DHCPINFORM messages, unless the
+  > client knows the address of a DHCP server.
 - `rfc-2131` §3.1
-  > DHCPDISCOVER -  Client broadcast to locate available servers.
-- Note: RFC 2131 defines the broadcast's purpose, which is to find a server, not speed. The option is wrong and its feedback correctly says so.
+  > The client broadcasts a DHCPDISCOVER message on its local physical subnet.
+- Note: Not the answer. RFC 2131 defines the reason for broadcasting, an unknown server address, and says nothing of speed.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].practice[0].options[2] (question "why-shout") — ✅
 
+Text: text: So the phone can answer if the router is busy. | feedback: Not quite. The phone doesn’t hand out addresses, so it doesn’t answer the broadcast. The laptop broadcasts because it doesn’t know yet who to ask. | right: False
+
 - `rfc-2131` §1
-  > A host should not act as a DHCP server unless explicitly configured
-  > to do so by a system administrator.
+  > A host should not act as a DHCP server unless explicitly configured to do so by a system
+  > administrator.
 - `canonical-dhcp-concepts` §The network version of DORA
-  > Every machine on the network will see the packet, but they will ignore it when they look at the payload.
+  > Every machine on the network will see the packet, but they will ignore it when they look
+  > at the payload.
 - `rfc-2131` §4.4.4
-  > The DHCP client broadcasts DHCPDISCOVER, DHCPREQUEST and DHCPINFORM
-  > messages, unless the client knows the address of a DHCP server.
-- Note: RFC 2131 defines who answers as a DHCP server. The option is wrong and its feedback correctly says so.
+  > The DHCP client broadcasts DHCPDISCOVER, DHCPREQUEST and DHCPINFORM messages, unless the
+  > client knows the address of a DHCP server.
+- Note: Not the answer. RFC 2131 defines who may answer. Leaves out a phone set up as a hotspot, which is not this network.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].practice[1].options[0] (question "no-repeats") — ✅
 
+Text: text: It gives every device the same address, then changes it later. | feedback: Not quite. Two devices with the same address couldn’t both work properly. The router keeps a list and offers a free address. | right: False
+
 - `rfc-5227` §2.4
-  > then this is a conflicting ARP packet,
-  > indicating some other host also thinks it is validly using this
-  > address.
-- `rfc-5227` §2.4
-  > To resolve the address conflict, a host MUST respond to a
-  > conflicting ARP packet as described in either (a), (b), or (c) below:
+  > It is not possible for two different hosts using the same IP address on the same network
+  > to operate reliably.
 - `rfc-2131` §3.1
-  > Each server may respond with a DHCPOFFER message that includes an
-  > available network address in the 'yiaddr' field
+  > Each server may respond with a DHCPOFFER message that includes an available network
+  > address in the 'yiaddr' field (and other configuration parameters in DHCP options).
 - `rfc-2131` §1.5
-  > Bindings are managed by DHCP servers.
+  > A binding is a collection of configuration parameters, including at least an IP address,
+  > associated with or "bound to" a DHCP client. Bindings are managed by DHCP servers.
 - `microsoft-network-settings` §Change TCP/IP Settings
-  > the IP address settings and DNS server address setting are set automatically by your router or other access point (recommended).
+  > When you select Automatic (DHCP), the IP address settings and DNS server address setting
+  > are set automatically by your router or other access point (recommended).
 - `google-nest-lan-ip` §Set a custom LAN IP
   > Under “DHCP address pool,” customize your starting and ending IP addresses.
-- Note: RFC 5227 defines how a shared address is detected as a conflict that hosts must resolve, which is why two devices could not both work properly. RFC 2131 defines that a server offers an available address from the bindings it manages. The option is wrong and its feedback correctly says so.
+- Note: Not the answer. RFC 5227 defines an address conflict and its effects; RFC 2131 defines the free address and the stored binding.
+- Note: The router as the DHCP server is confirmed by Microsoft and by Google, two independent vendors.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].practice[1].options[1] (question "no-repeats") — ✅
 
+Text: text: It records each lease in its lease table, and offers addresses that are free. | feedback: Right. The lease table is the router’s list of which device has which address. | right: True
+
 - `rfc-2131` §3.1
-  > The server selected in the DHCPREQUEST message commits the
-  > binding for the client to persistent storage
-- `rfc-2131` §3.1
-  > Each server may respond with a DHCPOFFER message that includes an
-  > available network address in the 'yiaddr' field
+  > Each server may respond with a DHCPOFFER message that includes an available network
+  > address in the 'yiaddr' field (and other configuration parameters in DHCP options). …
+  > The server selected in the DHCPREQUEST message commits the binding for the client to
+  > persistent storage
 - `rfc-2131` §1.5
-  > Bindings are managed by DHCP servers.
+  > A binding is a collection of configuration parameters, including at least an IP address,
+  > associated with or "bound to" a DHCP client. Bindings are managed by DHCP servers.
 - `cisco-dhcp-troubleshoot` §DHCPACK
-  > Meanwhile, the DHCP server stores the lease in its database and uniquely identifies it with the client identifier or chaddr, and the associated IP address.
+  > Meanwhile, the DHCP server stores the lease in its database and uniquely identifies it
+  > with the client identifier or chaddr, and the associated IP address.
 - `microsoft-network-settings` §Change TCP/IP Settings
-  > the IP address settings and DNS server address setting are set automatically by your router or other access point (recommended).
+  > When you select Automatic (DHCP), the IP address settings and DNS server address setting
+  > are set automatically by your router or other access point (recommended).
 - `google-nest-lan-ip` §Set a custom LAN IP
   > Under “DHCP address pool,” customize your starting and ending IP addresses.
-- Note: RFC 2131 defines the server's record of bindings and its offer of an available address. "Loan" and "lease table" are everyday words for the lease and that record. The option is the right answer and its feedback says so.
+- Note: The answer. RFC 2131 defines both halves: a free address is offered, and the binding is stored.
+- Note: The router as the DHCP server is confirmed by Microsoft and by Google, two independent vendors.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].practice[1].options[2] (question "no-repeats") — ✅
 
+Text: text: It asks the phone which addresses are taken. | feedback: Not quite. The phone doesn’t keep track of addresses. The router does, in its lease table. | right: False
+
 - `rfc-2131` §1.5
-  > Bindings are managed by DHCP servers.
+  > A binding is a collection of configuration parameters, including at least an IP address,
+  > associated with or "bound to" a DHCP client. Bindings are managed by DHCP servers.
 - `rfc-2131` §1
-  > A host should not act as a DHCP server unless explicitly configured
-  > to do so by a system administrator.
+  > DHCP is built on a client-server model, where designated DHCP server hosts allocate
+  > network addresses and deliver configuration parameters to dynamically configured hosts.
 - `cisco-dhcp-troubleshoot` §DHCPACK
-  > Meanwhile, the DHCP server stores the lease in its database
+  > Meanwhile, the DHCP server stores the lease in its database and uniquely identifies it
+  > with the client identifier or chaddr, and the associated IP address.
 - `microsoft-network-settings` §Change TCP/IP Settings
-  > the IP address settings and DNS server address setting are set automatically by your router or other access point (recommended).
+  > When you select Automatic (DHCP), the IP address settings and DNS server address setting
+  > are set automatically by your router or other access point (recommended).
 - `google-nest-lan-ip` §Set a custom LAN IP
   > Under “DHCP address pool,” customize your starting and ending IP addresses.
-- Note: RFC 2131 defines the server as the one that manages the bindings. The option is wrong and its feedback correctly says so. The server may test an address before offering it (RFC 2131 §3.1), but that is not asking a device for a list of taken addresses, so the feedback still holds.
+- Note: Not the answer. RFC 2131 defines that servers manage the bindings. Leaves out that a server may test an address before it offers it.
+- Note: The router as the DHCP server is confirmed by Microsoft and by Google, two independent vendors.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].practice[2].options[0] (question "when-renew") — ✅
 
+Text: text: After about 12 hours, halfway through. | feedback: Yes. Asking halfway leaves plenty of time if the router doesn’t answer. That’s a Renew. | right: True
+
 - `rfc-2131` §4.4.5
-  > Times T1 and T2 are configurable by the server through options.  T1
-  > defaults to (0.5 * duration_of_lease).
-- `rfc-2131` §4.4.5
-  > T1 MUST be
-  > earlier than T2, which, in turn, MUST be earlier than the time at
-  > which the client's lease will expire.
+  > At time T1 the client moves to RENEWING state and sends (via unicast) a DHCPREQUEST
+  > message to the server to extend its lease. … T1 defaults to (0.5 * duration_of_lease). …
+  > the client SHOULD wait one-half of the remaining time until T2 (in RENEWING state)
 - `microsoft-dhcp-troubleshoot` §More information
-  > These are sent directly to the DHCP server from the DHCP client to renew the IP address assignment after 50 percent of the IP address lease time.
+  > These are sent directly to the DHCP server from the DHCP client to renew the IP address
+  > assignment after 50 percent of the IP address lease time.
 - `microsoft-network-settings` §Change TCP/IP Settings
-  > the IP address settings and DNS server address setting are set automatically by your router or other access point (recommended).
+  > When you select Automatic (DHCP), the IP address settings and DNS server address setting
+  > are set automatically by your router or other access point (recommended).
 - `google-nest-lan-ip` §Set a custom LAN IP
   > Under “DHCP address pool,” customize your starting and ending IP addresses.
-- Note: RFC 2131 defines T1, its default and its place before T2 and the lease's end. The feedback's "plenty of time" is a plain reading of that ordering, which leaves room to retry and to rebind before the lease runs out. Twelve hours is half of the question's 24. The option is the right answer and its feedback says so.
+- Note: The answer: half of 24 hours is 12. RFC 2131 defines the time and the further tries before the lease ends, which is the spare time the feedback speaks of.
+- Note: The router as the DHCP server is confirmed by Microsoft and by Google, two independent vendors.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].practice[2].options[1] (question "when-renew") — ✅
 
+Text: text: Only once the 24 hours have run out. | feedback: Not quite. Waiting until the end could leave the laptop without an address for a while. It asks halfway through. | right: False
+
 - `rfc-2131` §4.4.5
-  > If the lease expires before the client receives a DHCPACK, the client
-  > moves to INIT state, MUST immediately stop any other network
-  > processing
-- `rfc-2131` §4.4.5
-  > At time T1 the client moves to RENEWING state and sends (via unicast)
-  > a DHCPREQUEST message to the server to extend its lease.
+  > At time T1 the client moves to RENEWING state and sends (via unicast) a DHCPREQUEST
+  > message to the server to extend its lease. … T1 defaults to (0.5 * duration_of_lease). …
+  > If the lease expires before the client receives a DHCPACK, the client moves to INIT
+  > state, MUST immediately stop any other network processing
 - `microsoft-dhcp-troubleshoot` §More information
-  > These are sent directly to the DHCP server from the DHCP client to renew the IP address assignment after 50 percent of the IP address lease time.
-- Note: RFC 2131 defines what happens when a lease runs out, which is the reason the feedback gives. The option is wrong and its feedback correctly says so.
+  > These are sent directly to the DHCP server from the DHCP client to renew the IP address
+  > assignment after 50 percent of the IP address lease time.
+- Note: Not the answer. RFC 2131 defines the halfway time and that a client whose lease ends must stop and start again.
+- Note: Every source cited here was found current; see the sources below.
 
 ### units[0].practice[2].options[2] (question "when-renew") — ✅
 
+Text: text: Every time it sends a message. | feedback: Not quite. It first asks halfway through the 24 hours, not with each message. | right: False
+
 - `rfc-2131` §4.4.5
-  > At time T1 the client moves to RENEWING state and sends (via unicast)
-  > a DHCPREQUEST message to the server to extend its lease.
+  > At time T1 the client moves to RENEWING state and sends (via unicast) a DHCPREQUEST
+  > message to the server to extend its lease. … T1 defaults to (0.5 * duration_of_lease).
 - `microsoft-dhcp-troubleshoot` §More information
-  > These are sent directly to the DHCP server from the DHCP client to renew the IP address assignment after 50 percent of the IP address lease time.
-- Note: RFC 2131 defines when renewal happens. The option is wrong and its feedback correctly says so. A client may also renew early, for example at startup or on a network change, which the feedback's "first asks halfway" leaves out for this scenario.
+  > These are sent directly to the DHCP server from the DHCP client to renew the IP address
+  > assignment after 50 percent of the IP address lease time.
+- Note: Not the answer. RFC 2131 defines a time, not a message count, as what starts a renewal.
+- Note: Every source cited here was found current; see the sources below.
 
-## Traced, example, analogy and unbacked parts
+## Traced parts and unbacked items
 
-Each traced part was compared with the Learn parts its Traces line names. The made-up values (MAC addresses 00:00:5E:00:53:10 and :11, which are in the documentation range; 192.168.1.x and 255.255.255.0 on an RFC 1918 network; the 24-hour, 86,400-second lease of the walkthrough; the log times) are the example's data, not claims about how DHCP works.
-
-- `title` — ✅ The lesson's name, DHCP, makes no claim.
-- `units[0].name` — ✅ The unit's name, DHCP, makes no claim.
-- `backing (the lesson's subtitle and summary)` — ✅ An address and the other settings, from the router, in four messages, after which the device goes online: all of this is in term-ip, fact-settings, fact-home, pattern, fact-ack and why-1.
-- `units[0].backing (the unit's full name and purpose)` — ✅ The full name and purpose match fact-name.
-- `units[0].scene.backing (the scene)` — ✅ The router keeps a lease table of address, MAC, device and expiry (term-lease-table, fact-mac, term-lease). Its legend's broadcast, server reply and direct request match term-broadcast, fact-replies and deep-3. All addresses are example data.
-- `units[0].overview.hookBacking (the Overview hook)` — ✅ It is traced to term-ip, fact-home, term-offer and why-1. The hotel front-desk analogy does not mislead: a free address is handed out by the one service that keeps track, just as the lesson teaches.
-- `units[0].overview.backing (the Overview description)` — ✅ It is traced to fact-settings, fact-home, term-lease and term-lease-table.
-- `units[0].overview.facts[0] (Overview fact "Ports")` — ✅ Same as fact-ports.
-- `units[0].overview.facts[1] (Overview fact "Hands out")` — ✅ A subset of fact-settings.
-- `units[0].overview.facts[2] (Overview fact "Exchange")` — ✅ Same as pattern.
-- `units[0].overview.facts[3] (Overview fact "Lease")` — ✅ Renewal at half the lease matches fact-t1.
-- `units[0].overview.facts[4] (Overview fact "Defined in")` — ✅ Same as fact-defined.
-- `units[0].steps[0] (step "discover")` — ✅ A broadcast because the laptop doesn't know whom to ask, which every device hears and the phone ignores: term-discover, term-broadcast, fact-first, fact-ignore and deep-2.
-- `units[0].steps[0].facts[0] (step "discover", fact "From")` — ✅ 0.0.0.0 (fact-first) and the client port 68 (fact-ports).
-- `units[0].steps[0].facts[1] (step "discover", fact "To")` — ✅ 255.255.255.255 (fact-first) and the server port 67 (fact-ports).
-- `units[0].steps[0].facts[2] (step "discover", fact "MAC destination")` — ✅ Matches fact-link.
-- `units[0].steps[0].facts[3] (step "discover", fact "Laptop MAC")` — ✅ Example data. The laptop's hardware address is named in its messages (fact-mac).
-- `units[0].steps[0].events[0] (event "msg-discover")` — ✅ The source, destination and ports match fact-first and fact-ports. The time is example data.
-- `units[0].steps[1] (step "offer")` — ✅ The router offers a free address, other settings and a time limit: term-offer, fact-home, fact-settings and term-lease. The address and the 24 hours are example data.
-- `units[0].steps[1].facts[0] (step "offer", fact "Address offered")` — ✅ Example data.
-- `units[0].steps[1].facts[1] (step "offer", fact "Subnet mask")` — ✅ Example data for a setting in fact-settings.
-- `units[0].steps[1].facts[2] (step "offer", fact "Gateway")` — ✅ The default gateway is the router (fact-settings). The address is example data.
-- `units[0].steps[1].facts[3] (step "offer", fact "Lease")` — ✅ Example data for the lease (term-lease).
-- `units[0].steps[1].events[0] (event "msg-offer")` — ✅ From port 67 to port 68, broadcast, which is one of the two ways fact-replies gives.
-- `units[0].steps[2] (step "request")` — ✅ It is still a broadcast, so a second server learns it wasn't picked: fact-request and term-request.
-- `units[0].steps[2].facts[0] (step "request", fact "Address requested")` — ✅ Matches fact-request.
-- `units[0].steps[2].facts[1] (step "request", fact "Server chosen")` — ✅ Matches fact-request (server identifier).
-- `units[0].steps[2].facts[2] (step "request", fact "Sent from")` — ✅ Matches fact-request and fact-first.
-- `units[0].steps[2].events[0] (event "msg-request")` — ✅ Its addresses and ports match fact-request, fact-first and fact-ports.
-- `units[0].steps[3] (step "acknowledge")` — ✅ The router confirms and records the lease, so there are no duplicates, and then the laptop goes online. DORA is the name for the four messages. All of this is in term-ack, term-lease-table, why-2, fact-ack and pattern.
-- `units[0].steps[3].facts[0] (step "acknowledge", fact "Address")` — ✅ Example data.
-- `units[0].steps[3].facts[1] (step "acknowledge", fact "Lease")` — ✅ Example data.
-- `units[0].steps[3].facts[2] (step "acknowledge", fact "Lease table row")` — ✅ Example data for a row of term-lease-table, keyed by the hardware address (fact-mac).
-- `units[0].steps[3].events[0] (event "msg-ack")` — ✅ From port 67 to port 68, broadcast (fact-replies).
-- `units[0].steps[3].events[1] (event "lease-add")` — ✅ Matches term-lease-table and term-lease.
-- `units[0].steps[4] (step "renew")` — ✅ Halfway through, a Request sent straight to the router, whose yes restarts the clock: term-renew, deep-3 and fact-t1. The hotel-room analogy for a borrowed address does not mislead.
-- `units[0].steps[4].facts[0] (step "renew", fact "Renews at")` — ✅ Half of the example lease (fact-t1).
-- `units[0].steps[4].facts[1] (step "renew", fact "Sent to")` — ✅ Directly to the server on port 67 (deep-3, fact-ports).
-- `units[0].steps[4].facts[2] (step "renew", fact "New expiry")` — ✅ The lease starts again (deep-3).
-- `units[0].steps[4].events[0] (event "msg-renew-request")` — ✅ A unicast Request from the laptop's own address to the server (deep-3, fact-ack, fact-ports).
-- `units[0].steps[4].events[1] (event "msg-renew-ack")` — ✅ Sent straight to the laptop's address (fact-replies), restarting the lease (deep-3).
-- `units[0].steps[4].events[2] (event "lease-renew")` — ✅ The expiry moves forward by a full lease (deep-3).
-- `units[0].practice[0].prompt (question "why-shout")` — ✅ It has no false premise. The first message is a broadcast (term-discover, fact-first).
-- `units[0].practice[1].prompt (question "no-repeats")` — ✅ Its premise is why-2, which passes as the ordinary case for devices that get their address from DHCP.
-- `units[0].practice[2].prompt (question "when-renew")` — ✅ It has no false premise. The 24-hour lease is the lesson's example (lead-1).
+- `title` (unbacked): ✅
+- `units[0].name` (unbacked): ✅
+- `backing (the lesson's subtitle and summary)` (traced): ⚠️ The summary says the laptop needs these settings to go online. No part it traces to says so: they list what is handed out, and say that the client uses the address and settings after the ACK. Being able to go online, and needing the settings for it, is an outcome and a condition that no Learn part states. It is not false (RFC 2131 §1.3 supports it, but no part cites it). Either say it in a cited Learn part, or cut it here.
+- `units[0].backing (the unit's full name and purpose)` (traced): ✅
+- `units[0].scene.backing (the scene)` (traced): ✅
+- `units[0].overview.hookBacking (the Overview hook)` (traced): ✅
+- `units[0].overview.backing (the Overview description)` (traced): ✅
+- `units[0].overview.facts[0] (Overview fact "Ports")` (traced): ✅
+- `units[0].overview.facts[1] (Overview fact "Hands out")` (traced): ✅
+- `units[0].overview.facts[2] (Overview fact "Exchange")` (traced): ✅
+- `units[0].overview.facts[3] (Overview fact "Lease")` (traced): ✅
+- `units[0].overview.facts[4] (Overview fact "Defined in")` (traced): ✅
+- `units[0].steps[0] (step "discover")` (traced): ✅
+- `units[0].steps[0].facts[0] (step "discover", fact "From")` (traced): ✅
+- `units[0].steps[0].facts[1] (step "discover", fact "To")` (traced): ✅
+- `units[0].steps[0].facts[2] (step "discover", fact "MAC destination")` (traced): ✅
+- `units[0].steps[0].facts[3] (step "discover", fact "Laptop MAC")` (traced): ✅
+- `units[0].steps[0].events[0] (event "msg-discover")` (traced): ✅
+- `units[0].steps[1] (step "offer")` (traced): ✅
+- `units[0].steps[1].facts[0] (step "offer", fact "Address offered")` (traced): ✅
+- `units[0].steps[1].facts[1] (step "offer", fact "Subnet mask")` (traced): ✅
+- `units[0].steps[1].facts[2] (step "offer", fact "Gateway")` (traced): ✅
+- `units[0].steps[1].facts[3] (step "offer", fact "Lease")` (traced): ✅
+- `units[0].steps[1].events[0] (event "msg-offer")` (traced): ✅
+- `units[0].steps[2] (step "request")` (traced): ✅
+- `units[0].steps[2].facts[0] (step "request", fact "Address requested")` (traced): ✅
+- `units[0].steps[2].facts[1] (step "request", fact "Server chosen")` (traced): ✅
+- `units[0].steps[2].facts[2] (step "request", fact "Sent from")` (traced): ✅
+- `units[0].steps[2].events[0] (event "msg-request")` (traced): ✅
+- `units[0].steps[3] (step "acknowledge")` (traced): ⚠️ The sentence that the laptop can now go online states an outcome that none of the traced parts, nor any other Learn part, states. The nearest, fact-ack, says only that the client uses the address and settings after the ACK. It is not false (RFC 2131 §1.3 supports it, but no part cites it). Either say it in a cited Learn part, or word it as fact-ack does. The rest of the step traces.
+- `units[0].steps[3].facts[0] (step "acknowledge", fact "Address")` (traced): ✅
+- `units[0].steps[3].facts[1] (step "acknowledge", fact "Lease")` (traced): ✅
+- `units[0].steps[3].facts[2] (step "acknowledge", fact "Lease table row")` (traced): ✅
+- `units[0].steps[3].events[0] (event "msg-ack")` (traced): ✅
+- `units[0].steps[3].events[1] (event "lease-add")` (traced): ✅
+- `units[0].steps[4] (step "renew")` (traced): ✅
+- `units[0].steps[4].facts[0] (step "renew", fact "Renews at")` (traced): ✅
+- `units[0].steps[4].facts[1] (step "renew", fact "Sent to")` (traced): ✅
+- `units[0].steps[4].facts[2] (step "renew", fact "New expiry")` (traced): ✅
+- `units[0].steps[4].events[0] (event "msg-renew-request")` (traced): ✅
+- `units[0].steps[4].events[1] (event "msg-renew-ack")` (traced): ✅
+- `units[0].steps[4].events[2] (event "lease-renew")` (traced): ⚠️ The summary gives the wrong distance. A renewal at 12 hours moves the end of the lease from hour 24 to hour 36, which is half a lease later, not a full one. Moving the end by a full lease would leave 36 hours to run, and the same row says 24. The traced part, deep-3, says that the lease starts again: say that, or that the end is now a full lease away.
+- `units[0].practice[0].prompt (question "why-shout")` (unbacked): ✅
+- `units[0].practice[1].prompt (question "no-repeats")` (unbacked): ✅
+- `units[0].practice[2].prompt (question "when-renew")` (unbacked): ✅
 
 ## Sources
 
-- `rfc-2131`: current (checked 2026-11-12). The RFC Editor info page lists it as a Draft Standard, not obsoleted, updated by RFC 3396, 4361, 5494 and 6842. None of the updates changes what the lesson cites.
-- `rfc-2132`: current (checked 2026-11-12). Draft Standard, not obsoleted, updated by RFC 3442, 3942, 4361, 4833 and 5494. The options the lesson cites are unchanged.
-- `rfc-1122`: current (checked 2026-11-12). STD 3, Internet Standard, not obsoleted. Its updates (RFC 1349, 4379, 5884, 6093, 6298, 6633, 6864, 8029 and 9293) do not touch the 0.0.0.0 or limited-broadcast rules cited.
-- `rfc-791`: current (checked 2026-11-12). STD 5, Internet Standard, not obsoleted, updated by RFC 1349, 2474 and 6864, none of which changes addressing.
-- `rfc-894`: current (checked 2026-11-12). STD 41, Internet Standard, not obsoleted.
-- `rfc-3927`: current (checked 2026-11-12). Proposed Standard, not obsoleted.
-- `rfc-5227`: current (checked 2026-11-12). Proposed Standard, not obsoleted.
-- `cisco-dhcp-troubleshoot`: current (checked 2026-11-12). The page is live on cisco.com and was recertified in September 2023 (revision 2.0). It is vendor documentation.
-- `microsoft-dhcp-basics`: current (checked 2026-11-12). The page is live on learn.microsoft.com. Its product list is legacy Windows, but the packet exchange it describes is current DHCP practice.
-- `microsoft-dhcp-server`: current (checked 2026-11-12). The page is live and applies to Windows Server 2016 to 2025.
-- `microsoft-dhcp-training`: current (checked 2026-11-12). The Microsoft Learn training unit is live and describes current Windows DHCP practice.
-- `microsoft-dhcp-troubleshoot`: current (checked 2026-11-12). The page is live on learn.microsoft.com.
-- `microsoft-ipconfig`: current (checked 2026-11-12). The page is live and applies to Windows 10 and 11 and current Windows Server.
-- `microsoft-network-settings`: current (checked 2026-11-12). The support page is live and applies to Windows 10 and 11.
-- `google-nest-lan-ip`: current (checked 2026-11-12). The Google Home and Nest Help page is live and describes current Nest Wifi settings.
-- `canonical-dhcp-concepts`: current (checked 2026-11-12). This is a community source (Canonical's blog), live and readable without signing in, and it describes the DORA exchange as it still works. Every claim that cites it also rests on RFC 2131.
+The status of each RFC was read from the RFC Editor's own record.
+
+- `canonical-dhcp-concepts`: Live post on Canonical's blog. The exchange it describes is still current practice. Current. Checked 2026-12-25.
+- `cisco-dhcp-troubleshoot`: Live Cisco support document, updated September 2023. Current. Checked 2026-12-25.
+- `google-nest-lan-ip`: Live Google help page for a current product. Current. Checked 2026-12-25.
+- `microsoft-dhcp-basics`: Live Microsoft Learn page, updated January 2023. It lists old Windows versions, but the message exchange it describes is the current one. Current. Checked 2026-12-25.
+- `microsoft-dhcp-server`: Live Microsoft Learn page, updated May 2025, for Windows Server 2016 to 2025. Current. Checked 2026-12-25.
+- `microsoft-dhcp-training`: Live Microsoft Learn training unit. Current. Checked 2026-12-25.
+- `microsoft-dhcp-troubleshoot`: Live Microsoft Learn page, updated December 2022. Current. Checked 2026-12-25.
+- `microsoft-ipconfig`: Live Microsoft Learn command reference. Current. Checked 2026-12-25.
+- `microsoft-network-settings`: Live Microsoft Support page for current Windows. Current. Checked 2026-12-25.
+- `prosec-dhcp`: Live post on ProSec's blog. The layer it gives is current practice. Current. Checked 2026-12-25.
+- `rfc-1122`: Internet Standard, not obsoleted. Its updates cover TCP, ICMP source quench, type of service, the IPv4 identification field and MPLS testing, none of which touches the special addresses. Current. Checked 2026-12-25.
+- `rfc-2131`: Draft Standard, not obsoleted. Updated by RFC 3396, 4361, 5494 and 6842, all read for what they change: long options, client identifiers and registry rules. The claims hold. Current. Checked 2026-12-25.
+- `rfc-2132`: Draft Standard, not obsoleted. Updated by RFC 3442, 3942, 4361, 4833 and 5494. RFC 3442 lets a classless route list replace the router option; the router option stays the ordinary case. The claims hold. Current. Checked 2026-12-25.
+- `rfc-3927`: Proposed Standard, not obsoleted or updated. Current. Checked 2026-12-25.
+- `rfc-5227`: Proposed Standard, not obsoleted or updated. Current. Checked 2026-12-25.
+- `rfc-791`: Internet Standard, not obsoleted. Updated by RFC 1349, 2474 and 6864, on header fields other than the addresses. Current. Checked 2026-12-25.
+- `rfc-894`: Internet Standard, not obsoleted or updated. Current. Checked 2026-12-25.
+- `splunk-osi-model`: Live post on Splunk's blog, dated May 2025. Current. Checked 2026-12-25.
 
 ## Limit overrides
 

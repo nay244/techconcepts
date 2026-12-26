@@ -3562,6 +3562,14 @@ export const SOURCES: SourceRegistry = defineSources([
     publisher: 'freeCodeCamp',
     url: 'https://www.freecodecamp.org/news/osi-model-networking-layers-explained-in-plain-english/',
   },
+  {
+    id: 'microsoft-azure-public-ip',
+    kind: 'vendor',
+    short: 'Microsoft Azure public IP addresses',
+    title: 'Public IP addresses',
+    publisher: 'Microsoft',
+    url: 'https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-addresses',
+  },
 ]);
 
 /**

@@ -75,6 +75,7 @@ Accuracy: lesson words, glossary definitions, numbers and claims are checked, so
 | B49 | build, after the rest | builder | **The sweep.** Card stack and whatever nothing uses goes; `docs/direction.md` sections 6, 9 and 11 and `PRODUCT.md` say what is built | `npm test`, `npm run build`; then CI's end-to-end pass |
 | F31 | found, not started | none yet | **Two lines run off the screen on a phone (375px)**, both there before the redesign and found by the wording session: the quick facts in TLS/SSL's Go deeper, where a long technical name cannot wrap, and a line in Switch's Learn. The first is a fix in the shared lesson styles, so it waits for the wording branch to land | no sideways overflow at 375 and 320 on any lesson |
 | F32 | found, not started | the sweep's builder (B49) | **The header scrolls sideways with enlarged text:** at 125% at 320px and at 150% at 375px (the 404 page's reviewer). Its links should wrap or close up instead | a test at 320 and 375 with the root text at 200% finds no sideways scroll on any page |
+| F33 | after B49 | the orchestrator | **The new pages in Safari's and Firefox's engines:** every end-to-end run so far is Chromium's. Home, Lessons, Glossary, About, the 404 page and one animated lesson, at 375 and 1440, both themes: they draw as in Chromium, Back restores them, the script throws nothing | a WebKit and a Firefox pass over the six pages, looked at |
 
 ### Rulings for the build
 
