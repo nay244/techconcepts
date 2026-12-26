@@ -34,7 +34,7 @@ svg.nm .nm-url { fill: #c4ccd1; }
 .talk.is-request { padding-right: 36px; border-radius: 12px 0 0 12px; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%); }
 .talk.is-reply { padding-left: 36px; border-radius: 0 12px 12px 0; clip-path: polygon(20px 0, 100% 0, 100% 100%, 20px 100%, 0 50%); }
 .talk .sign { margin-right: .3em; } .talk .name { display: block; margin-top: 3px; font-size: .78em; font-weight: 400; }
-.talk.is-open { display: flex; max-width: none; } .talk.is-open .sign { margin-top: .42em; font-size: .92em; } .talk.is-open .name { margin: 0; font-size: .92em; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.talk.is-open { display: flex; max-width: calc(100vw - 24px); } .talk.is-open .sign { margin-top: .42em; font-size: .92em; } .talk.is-open .name { margin: 0; font-size: .92em; font-weight: 700; line-height: 1.5; min-width: 0; overflow-wrap: anywhere; }
 
 @media (max-width: 999px) { .talk { padding-block: 8px 9px; } }
 @media (max-width: 350px) { .stage .talk { font-size: 1rem; } }

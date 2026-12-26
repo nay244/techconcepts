@@ -29,12 +29,13 @@
 
 
 /* The steps as they read with no script: a list. */
-.steps { position: relative; z-index: 4; display: grid; gap: 44px; padding: 20px var(--edge) 70px; }
-.step { max-width: 40em; }
+.steps { position: relative; z-index: 4; display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; padding: 20px var(--edge) 70px; }
+.step { max-width: 40em; min-width: 0; overflow-wrap: anywhere; }
 .step__name { margin-top: 10px; color: var(--act); font-size: 1.0625rem; font-weight: 700; }
 .step__words { margin-top: 14px; font-size: clamp(1.0625rem, 1.32vw, 1.25rem); line-height: 1.5; text-wrap: pretty; }
 .said { display: grid; gap: 8px; margin-top: 18px; }
 .said li { display: flex; gap: 10px; color: var(--ink); }
+.said li > span { min-width: 0; }
 .said .sign { margin-top: .45em; color: var(--msg); }
 .said .name { color: var(--text); font-size: .92em; }
 .stage .ctl { display: none; }
@@ -142,12 +143,17 @@
   .note::before { content: ''; position: absolute; left: 24px; top: 0; width: 2px; height: 34px; background: var(--lead); } .note::after { content: ''; position: absolute; left: 20px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--lead); }
   .cut.a { order: 1; } .note.a { order: 2; } .cut.b { order: 3; } .note.b { order: 4; } .cut.c { order: 5; } .note.c { order: 6; } .cut.d { order: 7; } .note.d { order: 8; }
 }
-/* Enlarged text on a wide page: the board's placed notes would run into each other, so the board becomes two plain columns. */
-@container lesson (max-width: 50em) {
+/* Enlarged text grows the notes and not the board they are placed on, which would leave the last one on the cable. */
+@media (min-width: 1000px) { .lesson { padding-bottom: max(0px, 11rem - 200 * var(--u)); } }
+/* More of it and the placed notes would run into each other, so the board becomes two plain columns: the log's note
+   across both, then the questions beside their own note. Still positioned, so they are painted over the pool's light. */
+@container lesson (max-width: 58em) {
   @media (min-width: 1000px) {
     .lesson__board { left: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px var(--edge); width: auto; height: auto; margin: 0; padding-inline: var(--edge); align-items: center; }
-    .lesson .t-huge, .cut, .note { position: static; width: auto; }
-    .lesson .t-huge, .cut.desk:first-of-type { grid-column: 1 / -1; }
+    .lesson .t-huge { position: static; width: auto; }
+    .cut, .note { position: relative; left: auto; top: auto; width: auto; }
+    .lesson .t-huge, .cut.desk:first-of-type, .note.c { grid-column: 1 / -1; }
+    .cut.desk ~ .cut.desk, .note.d { order: 1; }
     .leads { display: none; }
   }
 }
@@ -165,6 +171,9 @@
 .way1 .pool { inset: 8% -4% -12% -4%; }
 .way1__say { position: relative; max-width: 33rem; }
 .way1__say .t-lead { margin-top: 20px; }
+/* Beside the figure the words stop where it starts: the figure is a share of the window, and does not grow with the text. */
+@media (min-width: 1000px) { .way1__say { max-width: min(33rem, 52.8vw); } }
+@media (min-width: 1241px) { .way1__say { max-width: min(33rem, 42.5vw); } }
 .rows { position: relative; width: min(100%, 27.5rem); margin: 34px 0 34px; }
 .way2 { display: grid; grid-template-columns: 5fr 7fr; gap: 0 5vw; align-items: center; padding: clamp(10px, 3vw, 50px) var(--edge) clamp(8px, 1vw, 16px); }
 .edge--out { --above: var(--field) !important; } .edge--out .ground { fill: var(--ground); }

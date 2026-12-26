@@ -24,7 +24,9 @@ const { lesson, tracks, fact } = page;
 const LAST = page.steps.length;
 
 // Each capture of the lesson page, in both themes; home.css shows the one for the theme and the width. `lazy` keeps the
-// ones it hides from being fetched.
+// ones it hides from being fetched. A browser with scripts off ignores `lazy` and would fetch all of them, so they are
+// held in a <template> that the script under the board opens; with no script a <picture> asks for one width's file in
+// the system's theme (`about:blank` for the other width asks for nothing).
 const shot = (night: ImageMetadata, day: ImageMetadata, alt: string) => [
   { src: night.src, width: night.width, height: night.height, alt, class: 'shot night' },
   { src: day.src, width: day.width, height: day.height, alt, class: 'shot day' },
@@ -117,7 +119,14 @@ const NOTES = [
         <h2 class="t-huge" id="lesson-h">A lesson looks like this.</h2>
         {CUTS.map((cut) => (
           <div class={cut.class} style={cut.style}>
-            {cut.images.map((img) => <img {...img} loading="lazy" decoding="async" />)}
+            <template>{cut.images.map((img) => <img {...img} loading="lazy" decoding="async" />)}</template>
+            <noscript>
+              <picture>
+                <source media={cut.class.includes('desk') ? '(max-width: 999px)' : '(min-width: 1000px)'} srcset="about:blank" />
+                <source media="(prefers-color-scheme: dark)" srcset={cut.images[0]!.src} />
+                <img {...cut.images[1]!} class="shot" />
+              </picture>
+            </noscript>
           </div>
         ))}
         {NOTES.map((n) => (
@@ -128,6 +137,7 @@ const NOTES = [
         ))}
         <svg class="leads" viewBox="0 0 1440 1290" aria-hidden="true"><path d="M684 146H560Q520 146 517 190L484 628"></path><circle cx="484" cy="630" r="5"></circle><path d="M1146 536H1092"></path><circle cx="1088" cy="536" r="5"></circle><path d="M234 1108H190Q160 1108 160 1078V1000"></path><circle cx="160" cy="996" r="5"></circle><path d="M1212 1106H1172"></path><circle cx="1168" cy="1106" r="5"></circle></svg>
       </div>
+      <script is:inline>for (const t of document.querySelectorAll('.lesson template')) t.replaceWith(t.content);</script>
     </section>
   </div>
 
