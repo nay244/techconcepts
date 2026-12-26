@@ -61,7 +61,7 @@ A **lesson** keeps its content in **units**. Every lesson today has exactly one,
 
 1. **Overview**: a short hook and description.
 2. **Watch**: a few steps (each track sets how many; Networking allows 4 to 6). Each step plays a few **events** on the lesson's **figure**, and the log under the figure lists them.
-3. **Learn**: what happened, in plain words first and then by name.
+3. **Learn**: what happened and why, with the name of each part.
 4. **Practice**: a few questions with feedback. Practice is never scored or saved.
 
 Each place a learner can be (an Overview, a step, Learn or Practice) is a **position**, numbered from 0 across every unit. The console never remembers what the scene looked like. For any position, `deriveState` in `src/engine/timeline.ts` applies every event from the start of the unit up to that point and builds the scene's state from scratch. So going back, jumping or pausing always shows exactly what playing forward to that point would.
@@ -90,8 +90,8 @@ Each unit has:
 
 - `id`, `name`, `fullName` and `purpose` (one line on what it is for), and `osi` (the OSI layers shown in the top bar, with a citation, or `'spans'`). Its sources are listed at the foot of Learn, built from its citations, so a cited lesson does not write them; each cited claim shows its sources' numbers.
 - `overview`: a `hook`, a `description` and a few `facts`
-- `steps`: each one has a `title`, a Title Case technical term such as "DHCP Discover", and a `sub` line saying the same thing in plain words. Then a `narrative` (the everyday idea first, then the term), `deep` (Go deeper: exam-level detail, closed by default, each paragraph cited), `facts`, and its `events`. A step may also give a `status` (what the scene says it is doing) and an `idle` line (what the log says while it is still empty at that step).
-- `learn`: a `lead`, `terms` (each an everyday `idea` and its `name`), a `pattern` (the steps' names and a note on the pattern), `why`, `deep` and `facts`. Each part cites a source, or a lead, why or term is flagged as an analogy.
+- `steps`: each one has a `title`, a Title Case technical term such as "DHCP Discover", and a `sub` line saying what happens in it. Then a `narrative` (what each device does, with each term defined where it first appears), `deep` (Go deeper: exam-level detail, closed by default, each paragraph cited), `facts`, and its `events`. A step may also give a `status` (what the scene says it is doing) and an `idle` line (what the log says while it is still empty at that step).
+- `learn`: a `lead`, `terms` (each an `idea`, what the thing is in a few words, and its `name`), a `pattern` (the steps' names and a note on the pattern), `why`, `deep` and `facts`. Each part cites a source, or a lead, why or term is flagged as an analogy.
 - `practice`: questions, each with `options` (`text`, `feedback` and the citation behind the feedback) and the `answer`, counted from 0
 - `scene`: what sits around the figure: a `title`, the `views` (`['network']`, or `['network', 'sequence']` to offer the Sequence view), the `parties` the Sequence view draws as lifelines, the `log` (its title, columns and legend, and an optional `idle` line: what it says while empty, from the Overview on; the console says "Nothing has happened yet. Press Play to start." without one; a column marked `strong` holds the row's main words, in the strongest ink), and a `panel` under the figure (a `table`, a firewall's `rules` with the connections it remembers, the `bits` board, or `null`). On the network map a unit also picks its `layers`, its `labels` and its `start`.
 
@@ -173,7 +173,7 @@ The build fails when a lesson does not fit every track that lists it, and lists 
 
 Example data (launch spec §5): "public" hosts use `192.0.2.0/24`, `198.51.100.0/24` or `203.0.113.0/24`; private networks use RFC 1918 ranges; MAC addresses use `00:00:5E:00:53:xx`; `8.8.8.8` may appear by name.
 
-Voice (launch spec §7.2, and the redesign spec, both in `docs/superpowers/specs/`): second person and warm, beginner first. Give the everyday idea, then the precise term. Teach one new idea per step, and use no gamified words. Exam-level detail goes in Go deeper.
+Voice: `docs/voice.md`. Second person, direct, written for an adult new to IT. Use the real term and define it where it first appears; explain the mechanism itself, not an analogy for it. Teach one new idea per step, and use no gamified words. Exam-level detail goes in Go deeper.
 
 ## Conventions worth knowing
 

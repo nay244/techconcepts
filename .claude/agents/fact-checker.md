@@ -113,7 +113,7 @@ A part is ✅ only if all of these hold for every claim in it:
 
 If a source cannot be fetched or read, no claim that rests on it can be ✅.
 
-**The OSI badge.** An `osi` item with layers is a claim that the topic sits at those layers. It follows every rule above. A document that defines the OSI layers does not, by itself, say which layer a given protocol sits at. For `'spans'`, check that no allowed source you meet puts the topic at a single layer. If one does, it is ⚠️.
+**The OSI badge.** An `osi` item with layers is a claim that the topic sits at those layers. It follows every rule above. A document that defines the OSI layers does not, by itself, say which layer a given protocol sits at. For `'spans'`, check that no two allowed publishers you meet put the topic at the same single OSI layer. If two do, it is ⚠️. One publisher alone, two that name different layers, or a page that uses another layer model does not fail it; say in a `Note:` what you met.
 
 ### Everything else
 

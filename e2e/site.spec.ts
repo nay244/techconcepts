@@ -166,19 +166,19 @@ test.describe('desktop', () => {
       await d.locator('.demo__parts label', { hasText: 'Learn' }).click();
       await expect(page.locator('#demo-learn')).toBeChecked();
       await expect(d.locator('.demo__pane--watch')).toBeHidden();
-      await expect(d.locator('.demo__pane--learn .demo__lead')).toContainText('In HTTP/1.1, getting a web page is a conversation in plain text.');
+      await expect(d.locator('.demo__pane--learn .demo__lead')).toContainText('The browser requests a page or file from a web server');
       await expect(d.locator('.demo__terms dd')).toContainText(['Client', 'URL', 'IP address']);
       // The same exchange with the line sealed is the next lesson.
       const sealed = d.locator('.demo__sealed');
       await expect(sealed).toContainText('And HTTPS?');
-      await expect(sealed).toContainText('HTTPS is HTTP with one extra job before the asking: seal the line.');
+      await expect(sealed).toContainText('HTTPS is HTTP with one step added before the browser requests a page: it sets up encryption with the site.');
       await expect(sealed.getByRole('link')).toHaveText('Lesson 2: HTTPS');
       await expect(sealed.getByRole('link')).toHaveAttribute('href', '/how-the-internet-works/what-is-https');
       // The sources are the block D5 designed (the cases below, in "H1"); here, that the first is the lesson's first.
-      await expect(d.locator('.demo__src .stamp')).toHaveText('Checked 11 Nov 2026, 20 sources');
+      await expect(d.locator('.demo__src .stamp')).toHaveText('Checked 25 Dec 2026, 21 sources');
       const sources = d.locator('.demo__src a:visible');
-      await expect(sources).toHaveText(['RFC 9114', 'RFC 9110', 'RFC 3986']);
-      await expect(sources.first()).toHaveAttribute('href', 'https://www.rfc-editor.org/rfc/rfc9114.html');
+      await expect(sources).toHaveText(['RFC 9110', 'RFC 9114', 'RFC 3986']);
+      await expect(sources.first()).toHaveAttribute('href', 'https://www.rfc-editor.org/rfc/rfc9110.html');
 
       await d.locator('.demo__pane--learn .demo__next').click();
       await expect(page.locator('#demo-practice')).toBeChecked();
@@ -476,7 +476,7 @@ test.describe('desktop', () => {
       }
       await expect(page.locator('main .cs-tab').first()).toHaveText('Start here');
       await expect(internet.locator('.upnext__t')).toHaveText('HTTP');
-      await expect(internet.locator('.upnext__s')).toHaveText('Asking for web pages');
+      await expect(internet.locator('.upnext__s')).toHaveText('Requesting web pages');
       // Nothing on the page offers to go on from somewhere.
       await expect(page.getByRole('link', { name: /continue|resume/i })).toHaveCount(0);
       await expect(page.locator('main')).not.toContainText(/Last opened|Up next|%/);
@@ -618,7 +618,6 @@ test.describe('desktop', () => {
       }
       expect(stuck, 'the button stuck at some step').not.toBeNull();
       await expect(routeStops(page).last()).toBeInViewport();
-      await expect(page.locator('header.site-head')).toBeInViewport();
     });
 
     test("Track page: where the screen is 700px tall the side column sticks; below that it scrolls with the page, and in one column it does not stick", async ({ page }) => {
@@ -674,7 +673,7 @@ test.describe('desktop', () => {
 
   test('About counts a lesson two tracks list once: 30 lessons ready', async ({ page }) => {
     await open(page, '/about');
-    await expect(page.locator('.stats > div', { has: page.locator('dt', { hasText: 'lessons ready' }) }).locator('dd')).toHaveText('30');
+    await expect(page.locator('#what')).toContainText('30 lessons are ready.');
   });
 
   test.describe('lessons Networking shares with the tour', () => {
@@ -774,7 +773,7 @@ test.describe('desktop', () => {
     await open(page, '/about');
     await page.getByRole('button', { name: 'Reset progress' }).click();
     await page.getByRole('button', { name: 'Reset', exact: true }).click();
-    await expect(page.locator('.a-reset [role="status"]')).toHaveText('Progress cleared');
+    await expect(page.locator('#privacy [role="status"]')).toHaveText('Progress cleared');
     await open(page, '/networking');
     await expect(stateOf(card)).toHaveText('Not started');
     await expect(stripWords(page)).toHaveText('0 of 20 lessons done');
@@ -864,11 +863,12 @@ test.describe('desktop', () => {
     await expect(page).toHaveTitle('About · TechConcepts');
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     const privacy = page.locator('#privacy');
-    await expect(privacy).toContainText('saved only in this browser, on this device, and never sent to a server');
-    const saved = privacy.getByRole('table', { name: 'What the site remembers' });
-    await expect(saved.getByRole('row', { name: /Which lessons you started and finished/ })).toContainText('This browser only');
-    await expect(saved.getByRole('row', { name: /Light or dark theme/ })).toContainText('This browser only');
-    await expect(saved.getByRole('row', { name: /Your Practice answers/ })).toContainText('Not saved at all');
+    await expect(privacy).toContainText('on this device only, and never sent to a server. There are no accounts.');
+    await expect(privacy.locator('dl > div')).toHaveText([
+      /Which lessons you started and finished\s*This browser only/,
+      /Light or dark theme\s*This browser only/,
+      /Your Practice answers\s*Not saved at all/,
+    ]);
     // The e2e build has no analytics token, so there is no sentence about analytics.
     await expect(page.locator('main')).not.toContainText('page views');
 
@@ -881,7 +881,7 @@ test.describe('desktop', () => {
     await page.getByRole('button', { name: 'Reset progress' }).click();
     await expect(page.getByRole('group', { name: 'Reset all progress on this device?' })).toBeFocused();
     await page.getByRole('button', { name: 'Reset', exact: true }).click();
-    await expect(page.locator('.a-reset [role="status"]')).toHaveText('Progress cleared');
+    await expect(page.locator('#privacy [role="status"]')).toHaveText('Progress cleared');
     await expect(page.getByRole('button', { name: 'Reset progress' })).toBeFocused();
 
     await open(page, '/');
@@ -1439,7 +1439,7 @@ test.describe('phone', { tag: '@phone' }, () => {
 
 test.describe('H1: Home’s Learn part, the lesson’s stamp and sources, and the page on the laptop', () => {
   const HTTP_PATH = '/how-the-internet-works/what-is-http';
-  const STAMP = 'Checked 11 Nov 2026, 20 sources';
+  const STAMP = 'Checked 25 Dec 2026, 21 sources';
   const sizes = [
     { width: 375, height: 812 },
     { width: 1440, height: 900 },
@@ -1476,18 +1476,18 @@ test.describe('H1: Home’s Learn part, the lesson’s stamp and sources, and th
     }
   }
 
-  /** Case 15: closed, three links; open, twenty; closed again, the block is as tall as it was. */
+  /** Case 15: closed, three links; open, twenty-one; closed again, the block is as tall as it was. */
   async function openAndClose(page: Page): Promise<void> {
     const links = src(page).locator('a:visible');
     await expect(links).toHaveCount(3);
-    await expect(summary(page)).toHaveText('Show the other 17', { useInnerText: true });
+    await expect(summary(page)).toHaveText('Show the other 18', { useInnerText: true });
     const first = await heightOf(src(page));
     await summary(page).click();
-    await expect(links).toHaveCount(20);
-    await expect(summary(page)).toHaveText('Hide the other 17', { useInnerText: true });
+    await expect(links).toHaveCount(21);
+    await expect(summary(page)).toHaveText('Hide the other 18', { useInnerText: true });
     await summary(page).click();
     await expect(links).toHaveCount(3);
-    await expect(summary(page)).toHaveText('Show the other 17', { useInnerText: true });
+    await expect(summary(page)).toHaveText('Show the other 18', { useInnerText: true });
     expect(await heightOf(src(page))).toBe(first);
   }
 
@@ -1498,21 +1498,21 @@ test.describe('H1: Home’s Learn part, the lesson’s stamp and sources, and th
       return { text: el.textContent?.replace(/\s+/g, ' ').trim() ?? '', tag: el.tagName, folded: el.closest('.demo__more > ol, .demo__more > ul') !== null };
     });
     await page.locator('.demo__sealed a').focus();
-    for (const name of ['RFC 9114', 'RFC 9110', 'RFC 3986']) {
+    for (const name of ['RFC 9110', 'RFC 9114', 'RFC 3986']) {
       await page.keyboard.press('Tab');
       expect((await where()).text).toBe(name);
     }
     await page.keyboard.press('Tab');
     expect(await where()).toMatchObject({ tag: 'SUMMARY', folded: false });
     await page.keyboard.press('Enter');
-    await expect(summary(page)).toHaveText('Hide the other 17', { useInnerText: true });
+    await expect(summary(page)).toHaveText('Hide the other 18', { useInnerText: true });
     await page.keyboard.press('Tab');
     expect(await where()).toMatchObject({ tag: 'A', text: 'RFC 791', folded: true });
     expect((await page.evaluate(() => document.activeElement!.getAttribute('title')))!.length).toBeGreaterThan(5);
     await page.keyboard.press('Shift+Tab');
     expect((await where()).tag).toBe('SUMMARY');
     await page.keyboard.press('Space');
-    await expect(summary(page)).toHaveText('Show the other 17', { useInnerText: true });
+    await expect(summary(page)).toHaveText('Show the other 18', { useInnerText: true });
     await page.keyboard.press('Tab');
     expect((await where()).folded).toBe(false);
   }
@@ -1528,7 +1528,7 @@ test.describe('H1: Home’s Learn part, the lesson’s stamp and sources, and th
     expect(await wide()).toBe(0);
     expect(await clipped()).toBe(0);
     await summary(page).click();
-    await expect(summary(page)).toHaveText('Hide the other 17', { useInnerText: true });
+    await expect(summary(page)).toHaveText('Hide the other 18', { useInnerText: true });
     expect(await wide()).toBe(0);
     expect(await clipped()).toBe(0);
   }
@@ -1538,14 +1538,14 @@ test.describe('H1: Home’s Learn part, the lesson’s stamp and sources, and th
       test.describe(`${size.width}x${size.height}, ${colorScheme}, scripts on`, () => {
         test.use({ viewport: size, colorScheme, isMobile: false, hasTouch: false });
 
-        test('the block is the lesson’s stamp, then its sources: 20 in all, 3 shown, the rest behind one control', async ({ page }) => {
+        test('the block is the lesson’s stamp, then its sources: 21 in all, 3 shown, the rest behind one control', async ({ page }) => {
           await learn(page);
           const stamp = src(page).locator('.stamp');
           await expect(stamp).toHaveText(STAMP);
           expect(await stamp.evaluate((el) => el.tagName)).toBe('SPAN');
-          await expect(src(page).locator('a')).toHaveCount(20);
+          await expect(src(page).locator('a')).toHaveCount(21);
           await expect(src(page)).not.toContainText('Sources:');
-          expect(squash(await src(page).innerText())).toBe(`${STAMP} 1 RFC 9114 2 RFC 9110 3 RFC 3986 Show the other 17`);
+          expect(squash(await src(page).innerText())).toBe(`${STAMP} 1 RFC 9110 2 RFC 9114 3 RFC 3986 Show the other 18`);
         });
 
         test('it opens in place and closes to the height it had', async ({ page }) => {
@@ -1553,14 +1553,14 @@ test.describe('H1: Home’s Learn part, the lesson’s stamp and sources, and th
           await openAndClose(page);
         });
 
-        test('open, the numbers run 1 to 20 and the lists say what they are', async ({ page }) => {
+        test('open, the numbers run 1 to 21 and the lists say what they are', async ({ page }) => {
           await learn(page);
           await summary(page).click();
           const nums = await src(page).locator('.demo__num').allTextContents();
-          expect(nums).toEqual(Array.from({ length: 20 }, (_, i) => String(i + 1)));
+          expect(nums).toEqual(Array.from({ length: 21 }, (_, i) => String(i + 1)));
           const lists = src(page).locator('ol.demo__list');
           await expect(lists.nth(0)).toHaveAttribute('aria-label', 'Sources');
-          await expect(lists.nth(1)).toHaveAttribute('aria-label', 'Sources 4 to 20');
+          await expect(lists.nth(1)).toHaveAttribute('aria-label', 'Sources 4 to 21');
           await expect(lists.nth(1)).toHaveAttribute('start', '4');
         });
 
@@ -1570,7 +1570,7 @@ test.describe('H1: Home’s Learn part, the lesson’s stamp and sources, and th
           const links = src(page).locator('a');
           const hrefs = await links.evaluateAll((a) => a.map((el) => (el as HTMLAnchorElement).href));
           expect(hrefs).toEqual(foot.hrefs);
-          expect(hrefs).toHaveLength(20);
+          expect(hrefs).toHaveLength(21);
           expect(await links.evaluateAll((a) => a.map((el) => el.getAttribute('title')))).toEqual(foot.labels);
           expect(await links.last().getAttribute('title')).toMatch(/^RFC 6335: /);
           expect(await links.evaluateAll((a) => a.filter((el) => el.hasAttribute('target')).length)).toBe(0);
@@ -1601,7 +1601,7 @@ test.describe('H1: Home’s Learn part, the lesson’s stamp and sources, and th
           expect(await heightOf(summary(page)), `the control, ${state}`).toBeGreaterThanOrEqual(44);
           if (phone) {
             const heights = await src(page).locator('a:visible').evaluateAll((a) => a.map((el) => el.getBoundingClientRect().height));
-            expect(heights.length).toBe(state === 'open' ? 20 : 3);
+            expect(heights.length).toBe(state === 'open' ? 21 : 3);
             for (const h of heights) expect(h).toBeGreaterThanOrEqual(44);
           }
         }
@@ -1648,7 +1648,7 @@ test.describe('H1: Home’s Learn part, the lesson’s stamp and sources, and th
     const d = demo(page);
     await expect(d.locator('.demo__say:visible')).toContainText('You type http://example.net and press Enter');
     await d.locator('.demo__parts label', { hasText: 'Learn' }).click();
-    await expect(d.locator('.demo__pane--learn .demo__lead')).toContainText('In HTTP/1.1, getting a web page is a conversation in plain text.');
+    await expect(d.locator('.demo__pane--learn .demo__lead')).toContainText('The browser requests a page or file from a web server');
     expect(await page.locator('main .demo').textContent()).not.toContain('HyperText');
     await page.goto(HTTP_PATH);
     await expect(page.locator('body')).toContainText('Hypertext Transfer Protocol');
@@ -1779,39 +1779,7 @@ test.describe('B20: Home in the Card stack look', () => {
     test.describe(`${cfg.width}x${cfg.height}, ${cfg.scheme}`, () => {
       test.use({ viewport: { width: cfg.width, height: cfg.height }, colorScheme: cfg.scheme, isMobile: false, hasTouch: false });
 
-      test('3: the header is the same on Home and on /about, and is the Card stack’s on every page that imports it (job 24): a page’s own .btn rule still does not reach it', async ({ page }) => {
-        const read = async (path: string) => {
-          await page.goto(path);
-          await page.evaluate(() => document.fonts.ready);
-          return page.evaluate(() => {
-            const head = document.querySelector('.site-head')!;
-            const nav = head.querySelector('nav.site-nav')!;
-            const link = nav.querySelector('a[href="/glossary"]')!;
-            const start = head.querySelector('.wrap a.btn--primary')!;
-            const pick = (el: Element, props: string[]) => Object.fromEntries(props.map((p) => [p, getComputedStyle(el).getPropertyValue(p)]));
-            return {
-              head: pick(head, ['background-color', 'border-bottom-width', 'border-bottom-style', 'border-bottom-color']),
-              nav: pick(nav, ['border-top-width', 'border-top-color', 'border-top-left-radius', 'box-shadow', 'background-color']),
-              link: pick(link, ['border-top-left-radius', 'box-shadow', 'background-color', 'border-top-width']),
-              start: pick(start, ['background-color', 'border-top-left-radius', 'box-shadow', 'border-top-width', 'border-top-color', 'transform', 'font-size']),
-              startText: start.textContent,
-              startHeight: Math.round(start.getBoundingClientRect().height),
-            };
-          });
-        };
-        const home = await read('/');
-        const about = await read('/about');
-        expect(home.startText).toBe('Start learning');
-        expect(home).toEqual(about);
-        // With the header in the Card stack look (job 24) the edge and the offset edge are the design, so they no longer tell a
-        // leak from it. What a page's `main .btn`-style rule would still change is the size: 18px type, 48px tall, 22px padding.
-        expect(home.start['box-shadow']).toBe(`${EDGE[cfg.scheme]} 3px 3px 0px 0px`);
-        expect(home.start['border-top-width']).toBe('2px');
-        expect(home.start['font-size']).toBe('17px');
-        if (!phone) expect(home.startHeight).toBe(44);
-      });
-
-      test('4: one ground from the header down: main is clear, and no rule is drawn above the opening', async ({ page }) => {
+      test('4: main is clear, and no rule is drawn above the opening', async ({ page }) => {
         await b20Home(page);
         const r = await page.evaluate(() => {
           const head = document.querySelector('.site-head')!.getBoundingClientRect();
@@ -1821,15 +1789,12 @@ test.describe('B20: Home in the Card stack look', () => {
             return b.height > 0 && b.top >= head.bottom - 0.5 && b.bottom <= h1.top + 0.5;
           });
           return {
-            headGround: getComputedStyle(document.querySelector('.site-head')!).backgroundColor,
-            bodyGround: getComputedStyle(document.body).backgroundColor,
             headBackdrop: getComputedStyle(document.querySelector('.site-head')!).backdropFilter,
             main: getComputedStyle(document.querySelector('main')!).backgroundColor,
             between: between.map((el) => ({ tag: el.className, borders: ['Top', 'Right', 'Bottom', 'Left'].map((s) => getComputedStyle(el).getPropertyValue(`border-${s.toLowerCase()}-width`)), bg: getComputedStyle(el).backgroundColor })),
             tryHead: getComputedStyle(document.querySelector('.try__head')!).borderTopWidth,
           };
         });
-        expect(r.headGround, 'the header’s ground is the page’s, solid: the same string, no alpha').toBe(r.bodyGround);
         expect(r.headBackdrop, 'no blur behind the header').toBe('none');
         expect(r.main).toBe('rgba(0, 0, 0, 0)');
         for (const el of r.between) {

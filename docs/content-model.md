@@ -88,7 +88,7 @@ The cited fixture in `src/content/test-fixtures.ts` (`makeCitedLesson`) shows th
 
 A cited lesson has exactly one unit. Do not write `references`: each unit's source list is built from its citations.
 
-**What must cite.** Learn's lead, terms, pattern, why, Go deeper and facts. Every Go deeper paragraph, in Learn and in Watch steps. Every Practice option (its feedback explains the answer). The unit's OSI badge: `osi: { layers: [7], cite: [...] }`, or `osi: 'spans'` when no source puts the unit at a layer.
+**What must cite.** Learn's lead, terms, pattern, why, Go deeper and facts. Every Go deeper paragraph, in Learn and in Watch steps. Every Practice option (its feedback explains the answer). The unit's OSI badge: `osi: { layers: [7], cite: [...] }`, or `osi: 'spans'` when no two publishers put the unit at the same layer.
 
 **Two sources** (owner, 2026-11-08). Each part that must cite, glossary statements included, needs either:
 - citations to at least two independent sources; or
@@ -112,6 +112,8 @@ A statement is `{ id, text, cite, analogy? }`:
 ```ts
 { id: 'lead-3', text: 'Think of a lease like a library loan: you may keep the book for a while.', analogy: true }
 ```
+
+*Policy:* an analogy is never the only explanation of an idea. At most one a lesson, one sentence, after the direct statement (`docs/voice.md`). An Overview description explains the thing itself, so it traces to Learn parts instead of being backed as an analogy.
 
 **Shapes.** `cite` may be left out only on an analogy. Parts that a trace can name carry an `id`:
 
@@ -137,7 +139,7 @@ backing: { example: true }                  // it is example data
 
 A trace names ids from the same lesson. It may name a Learn lead or why statement, a term, the pattern, a fact, or a paragraph of Learn's Go deeper. It may not name an analogy, an uncited part, a Watch step's Go deeper (it has no id) or a part of another lesson. Learn ids must be unique in the lesson.
 
-Example data is only for made-up values: RFC 5737 and RFC 1918 addresses, `00:00:5E:00:53:xx` MACs. *Policy:* the build does not check that example data uses those ranges, so you must. Everything else traces. *Policy:* keep the voice beginner-first, everyday idea before the term, Go deeper for exam detail; nothing checks it.
+Example data is only for made-up values: RFC 5737 and RFC 1918 addresses, `00:00:5E:00:53:xx` MACs. *Policy:* the build does not check that example data uses those ranges, so you must. Everything else traces. *Policy:* write in the voice of `docs/voice.md`: for an adult new to IT, the real term defined where it first appears, the mechanism explained directly, Go deeper for exam detail; nothing checks it.
 
 **Strict path, in order.** `defineLesson` (`src/content/define.ts` and `cited.ts`) reads the shape first and reports shape problems alone. Then it checks these together and reports every issue in one error:
 

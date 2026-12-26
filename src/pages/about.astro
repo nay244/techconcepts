@@ -1,775 +1,254 @@
 ---
-// About (docs/direction.md §11). A plain opening with the site's three counts, then what it is, how a lesson works,
-// where the facts come from, credits, and where progress is kept. The counts, the tracks still to come and the DHCP
-// lesson's sources are worked out from the content. Only Reset progress runs as an island. The "On this page" list
-// is plain links in the opening, and no script runs on the page but the header's and that island (D21b, Folders).
-import '../styles/global.css';
-import '../art/lumen.css';
+// About (prototypes/d29-pages.md §About, "Press Enter"): what this is, how a lesson is checked, what stays in your
+// browser, who to thank. The lesson count, the first track and the tracks still to come are worked out from the content.
+// Reset progress is an island; the page's own script moves one claim along the cable and draws the wires to the laptop.
+import '../styles/system.css';
+import '../art/scenes/net-map.css';
 import { pageFigure } from '../art/figures/pages';
-import { spot } from '../art/figures/spots';
-import { getLesson } from '../content/registry';
-import type { Lesson } from '../content/schema';
-import { comingSoonTracks, plannedTracks, tracks } from '../content/tracks';
-import { comingTracksSentence, factCheckSentence, sourceRows } from '../lib/about';
-import { lessonCheckCounts } from '../lib/checked';
-import { analyticsToken } from '../lib/analytics';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import { scopeIds } from '../art/ids';
+import { laptopWithPage } from '../art/scenes/net-map';
 import ResetProgress from '../components/ResetProgress';
-import '../components/site.css';
-import '../styles/card-stack.css';
+import { comingSoonTracks, plannedTracks, tracks } from '../content/tracks';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { comingTracksSentence, factCheckSentence } from '../lib/about';
+import { analyticsToken } from '../lib/analytics';
+import { lessonCheckCounts } from '../lib/checked';
 
-// The first track, How the Internet Works, is the one "Who it's for" names: the beginner entry.
+// The first track, How the Internet Works, is the beginner entry.
 const track = tracks[0]!;
-
-/** A ready lesson, by slug, whichever track lists it. */
-function readyLesson(slug: string): Lesson {
-  const lesson = getLesson(slug);
-  if (lesson === undefined) throw new Error(`About needs the ${slug} lesson, and it is not ready.`);
-  return lesson;
-}
-
-// ---------- Hero ----------
-// The tracks with lessons, the one being written (CompTIA A+), and the ones further out.
-const tracksPlanned = tracks.length + plannedTracks.length + comingSoonTracks.length;
-
-// ---------- Body ----------
-// The tracks with no lessons yet, the nearest first: CompTIA A+, then the ones further out.
+// The tracks with no lessons yet, the nearest first.
 const coming = comingTracksSentence([...plannedTracks, ...comingSoonTracks].map((t) => t.title));
-const dhcp = readyLesson('dhcp');
-const sources = sourceRows(dhcp.units.flatMap((u) => u.references));
-// The first three sources show; the rest are behind a native fold (Home's pattern). Six or fewer need no fold.
-const SHOWN = 3;
-const folded = sources.length > 6;
-const shown = folded ? sources.slice(0, SHOWN) : sources;
-const rest = folded ? sources.slice(SHOWN) : [];
-// How many ready lessons have passed the fact-checker (src/lib/checked.ts); Home says the same sentence.
-const checks = lessonCheckCounts();
-// A lesson two tracks list is one lesson, so the ready count is the distinct count, not a sum over tracks.
-const lessonsReady = checks.total;
-const factCheck = factCheckSentence(checks.checked, checks.total);
+// A lesson two tracks list is one lesson, so the count is the distinct count, not a sum over tracks.
+const { checked, total: lessonsReady } = lessonCheckCounts();
+// An author's build may hold a lesson that has not passed yet (`npm run dev` only warns).
+const checkedSentence = checked < lessonsReady ? factCheckSentence(checked, lessonsReady) : `All ${lessonsReady} lessons have been through this.`;
+
+const sourcesFigure = scopeIds(pageFigure('sources'), 'sources');
+const laptop = laptopWithPage('mine');
 ---
 
-<BaseLayout tokens
-  title="About"
-  current="about"
-  description="What TechConcepts is, how its lessons are made, who inspired it, and how it keeps your progress private."
->
-  <section class="wrap a-open" aria-labelledby="about-title">
-    <div class="a-open__main">
-      <nav class="a-crumbs" aria-label="Breadcrumb">
-        <ol>
-          <li><a href="/">Home</a></li>
-          <li><span aria-current="page">About</span></li>
-        </ol>
-      </nav>
-      <h1 id="about-title">Watch it happen, then learn its name.</h1>
-      <p class="a-lede">
-        TechConcepts is a free site of short, visual lessons on how technology works. You watch a real process play out one step at a time, then
-        read what it was, in plain words.
-      </p>
-    </div>
-    <div class="a-open__side">
-      <dl class="stats cs-card">
-        <div><dt>tracks planned</dt><dd>{tracksPlanned}</dd></div>
-        <div><dt>lessons ready</dt><dd>{lessonsReady}</dd></div>
-        <div><dt>accounts needed</dt><dd>0</dd></div>
-      </dl>
-      <nav class="a-toc cs-card" aria-label="On this page">
-        <p class="a-toc__h cs-tab">On this page</p>
-        <ol>
-          <li><a href="#what">What it is</a></li>
-          <li><a href="#lessons">How a lesson works</a></li>
-          <li><a href="#facts">Where the facts come from</a></li>
-          <li><a href="#credits">Credits</a></li>
-          <li><a href="#privacy">Your progress</a></li>
-        </ol>
-      </nav>
-    </div>
-  </section>
+<BaseLayout title="About" current="about" description="What TechConcepts is, how its lessons are made and checked, and what it saves in your browser." main={false}>
+<main id="main" tabindex="-1">
 
-  <div class="wrap a-body">
-    <section class="a-sec cs-card" id="what" aria-labelledby="what-h">
-      <h2 class="cs-tab" id="what-h">What TechConcepts is</h2>
-      <div class="a-cols">
-        <p>
-          TechConcepts teaches how technology works by showing it. Each lesson plays a real process, such as a laptop asking the network for an
-          address, one step at a time, and explains each step in plain words.
-        </p>
-        <p>
-          The first track, {track.title}, is written for anyone starting out, including people studying for entry-level IT certifications. {coming}
-        </p>
-        <p>You don’t need an account, and you can open any lesson in any order.</p>
-      </div>
-    </section>
-
-    <section class="a-sec cs-card" id="lessons" aria-labelledby="lessons-h">
-      <h2 class="cs-tab" id="lessons-h">How a lesson works</h2>
-      <p>Every lesson has the same three parts, so you always know where you are.</p>
-      <ol class="a-steps">
-        <li>
-          <div class="art" set:html={spot('watch')} />
-          <div class="body">
-            <span class="n"><b>1</b> Watch</span>
-            <h3>See it happen</h3>
-            <p>A scene plays the process step by step. Pause it, slow it down, or go back a step whenever you like.</p>
-          </div>
-        </li>
-        <li>
-          <div class="art" set:html={spot('learn')} />
-          <div class="body">
-            <span class="n"><b>2</b> Learn</span>
-            <h3>Get the idea, then the name</h3>
-            <p>Each idea starts with an everyday comparison, then gives you the real term. Exam detail waits under Go deeper, closed until you want it.</p>
-          </div>
-        </li>
-        <li>
-          <div class="art" set:html={spot('practice')} />
-          <div class="body">
-            <span class="n"><b>3</b> Practice</span>
-            <h3>Check yourself</h3>
-            <p>A few questions, just for you. Each answer says why it’s right or not. Nothing is scored or saved.</p>
-          </div>
-        </li>
-      </ol>
-      <div class="a-after">
-        <div class="a-note">
-          <svg class="t" viewBox="0 0 24 24" aria-hidden="true"
-            ><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path
-              d="M12 7v5l3.2 2"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"></path></svg
-          >
-          <p>
-            <b>Lessons are self-paced.</b> Take as long as you need. This browser remembers where you stopped, so you can pick up where you left off.
-          </p>
-        </div>
-        <p>The example networks use addresses set aside for documentation and private use, so nothing in a lesson points at a real machine.</p>
-      </div>
-    </section>
-
-    <section class="a-sec cs-card" id="facts" aria-labelledby="facts-h">
-      <h2 class="cs-tab" id="facts-h">Where the facts come from</h2>
-      <div class="a-facts">
-        <div>
-          <p>
-            Each lesson lists the standards it draws on under Sources at the end of Learn. {factCheck}
-          </p>
-          <div class="a-facts__art" aria-hidden="true" set:html={pageFigure('sources')} />
-        </div>
-        <div class="a-src">
-          <h3>Sources in the {dhcp.title} lesson</h3>
-          <ul>
-            {
-              shown.map((s) => (
-                <li>
-                  <span>{s.standard}</span>
-                  <a href={s.url}>{s.title}</a>
-                </li>
-              ))
-            }
-          </ul>
-          {
-            folded && (
-              <details class="a-src__more">
-                <summary>
-                  <span class="a-src__closed">Show the other {rest.length}</span>
-                  <span class="a-src__open">Hide the other {rest.length}</span>
-                </summary>
-                <ul aria-label={`Sources ${SHOWN + 1} to ${sources.length}`}>
-                  {rest.map((s) => (
-                    <li>
-                      <span>{s.standard}</span>
-                      <a href={s.url}>{s.title}</a>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            )
-          }
-        </div>
-      </div>
-    </section>
-
-    <section class="a-sec cs-card" id="credits" aria-labelledby="credits-h">
-      <h2 class="cs-tab" id="credits-h">Credits</h2>
-      <div class="a-two">
-        <p>
-          Protocol Explorer and TryHackMe inspired TechConcepts: the first for the idea of watching a protocol work, the second for its friendly,
-          guided way of teaching. They are inspiration only. TechConcepts is not affiliated with, endorsed by, or built from either of them.
-        </p>
-        <dl class="a-credits">
-          <dt>Figures</dt>
-          <dd>Drawn for TechConcepts with Anatomy, an open-source isometric kit by wheresryan22, used under the MIT licence.</dd>
-          <dt>Type</dt>
-          <dd>
-            Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono, from the Braille Institute, made to be easy to read. Headings are set in
-            Barlow Semi Condensed, by the Barlow Project Authors.
-          </dd>
-        </dl>
-      </div>
-    </section>
-
-    <section class="a-sec cs-card" id="privacy" aria-labelledby="privacy-h">
-      <h2 class="cs-tab" id="privacy-h">Your progress stays with you</h2>
-      <div class="a-two a-keep">
-        <p>
-          TechConcepts remembers a few things so you can pick up where you left off. They are saved only in this browser, on this device, and
-          never sent to a server. There are no accounts.
-        </p>
-        <div class="a-savedbox">
-          <table class="a-saved">
-            <caption>What the site remembers</caption>
-            <thead>
-              <tr><th scope="col">What</th><th scope="col">Where it’s kept</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Which lessons you started and finished</th>
-                <td><span class="where"><span class="dot" aria-hidden="true"></span>This browser only</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Light or dark theme</th>
-                <td><span class="where"><span class="dot" aria-hidden="true"></span>This browser only</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Your Practice answers</th>
-                <td><span class="where"><span class="dot off" aria-hidden="true"></span>Not saved at all</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        {analyticsToken?.trim() && <p>The site counts page views with privacy-friendly analytics that use no cookies and know nothing about your progress.</p>}
-        <p>To start fresh, reset it here. Clearing your browser data does the same.</p>
-        <ResetProgress client:load />
-      </div>
-    </section>
+<section class="what" id="what" aria-labelledby="what-h">
+  <h1 class="t-huge" id="what-h">TechConcepts is a free site of short, visual lessons on how technology works.</h1>
+  <div class="what__more">
+    <p class="t-lead">You watch a real process play out one step at a time, then read what it was, in plain words. You don’t need an account, and you can open any lesson in any order.</p>
+    <p>{lessonsReady} lessons are ready. The first track, <a class="link" href={`/tracks#${track.id}`}>{track.title}</a>, is written for anyone starting out, including people studying for entry-level IT certifications. {coming}</p>
   </div>
+</section>
+
+<section class="made" id="facts" aria-labelledby="facts-h" data-light="orange">
+  <i class="at" id="how"></i><i class="at" id="lessons"></i>
+  <div class="board">
+    <h2 class="t-huge" id="facts-h">Every claim is checked before a lesson is published.</h2>
+    <div class="art" aria-hidden="true">
+      <svg class="cable run run--wide" viewBox="0 0 1440 930" aria-hidden="true">
+        <path class="c1" d="M1120 525C1300 525 1310 890 1010 890H400C180 890 -20 691 184 555"/><path class="c2" d="M1120 525C1300 525 1310 890 1010 890H400C180 890 -20 691 184 555"/><path class="c3" d="M1120 525C1300 525 1310 890 1010 890H400C180 890 -20 691 184 555"/>
+        <path class="c1" d="M-20 640C150 640 200 470 440 470H800C960 470 1000 525 1120 525C1260 525 1360 440 1460 340"/><path class="c2" d="M-20 640C150 640 200 470 440 470H800C960 470 1000 525 1120 525C1260 525 1360 440 1460 340"/><path class="c3" d="M-20 640C150 640 200 470 440 470H800C960 470 1000 525 1120 525C1260 525 1360 440 1460 340"/>
+        <path class="way" d="M-10-11 4 0-10 11" transform="translate(720 890) rotate(180)"/><path class="way" d="M-10-11 4 0-10 11" transform="translate(1384 411) rotate(-41)"/>
+        <g class="claim"><rect x="-19" y="-11" width="38" height="22" rx="5"/><path d="M-10-3H10M-10 3H4"/><animateMotion dur="4.9s" begin="indefinite" fill="freeze" rotate="auto" path="M-20 640C150 640 200 470 440 470H800C960 470 1000 525 1120 525C1300 525 1310 890 1010 890H400C180 890 -20 691 184 555C262 503 330 470 440 470H800C960 470 1000 525 1120 525C1260 525 1360 440 1460 340"/></g>
+      </svg>
+      <svg class="cable run run--phone" viewBox="0 0 375 360" aria-hidden="true">
+        <path class="c1" d="M345 200C385 200 380 344 290 344H104C30 344 -16 285 39 195"/><path class="c2" d="M345 200C385 200 380 344 290 344H104C30 344 -16 285 39 195"/><path class="c3" d="M345 200C385 200 380 344 290 344H104C30 344 -16 285 39 195"/>
+        <path class="c1" d="M-600 240H-10C40 240 30 150 110 150H280C320 150 310 200 345 200H1000"/><path class="c2" d="M-600 240H-10C40 240 30 150 110 150H280C320 150 310 200 345 200H1000"/><path class="c3" d="M-600 240H-10C40 240 30 150 110 150H280C320 150 310 200 345 200H1000"/>
+        <path class="way" d="M-6-7 3 0-6 7" transform="translate(196 344) rotate(180)"/>
+        <g class="claim"><rect x="-14" y="-8" width="28" height="16" rx="4"/><path d="M-7-2H7M-7 2.500H3"/><animateMotion dur="4.9s" begin="indefinite" fill="freeze" rotate="auto" path="M-10 240C40 240 30 150 110 150H280C320 150 310 200 345 200C385 200 380 344 290 344H104C30 344 -16 285 39 195C58 164 75 150 110 150H280C320 150 310 200 345 200H1000"/></g>
+      </svg>
+      <div class="fig"><div class="pool"></div><Fragment set:html={sourcesFigure} /></div>
+    </div>
+    <svg class="leads" viewBox="0 0 1440 930" aria-hidden="true"><path d="M898 26H870C828 26 818 48 818 88V452"/><circle cx="818" cy="456" r="5"/></svg>
+    <div class="note n1"><h3>It starts with the sources</h3><p>Every claim rests on two independent sources, or on the one standard that defines it. Each lesson lists them under Sources, at the end of Learn.</p></div>
+    <div class="note n2"><h3>A separate checker reads them</h3><p>The checker is an AI agent that had no part in the writing and is given only the lesson’s name. It opens each cited section on the publisher’s own site and copies out the passage behind the claim. A script then confirms that the passage is in the saved copy of that source.</p></div>
+    <div class="note n3"><h3>What fails goes back</h3><p>A claim that is imprecise, out of date, unconfirmed or wrong is reworded, given another source or cut. Then a new checker looks. The report that failed is kept as it was written.</p></div>
+    <div class="note n4"><h3>What passes is published</h3><p>{checkedSentence} If one is changed later, the site can’t be built until the change has been checked and has passed.</p></div>
+  </div>
+</section>
+
+<section class="kept" id="privacy" aria-labelledby="privacy-h" data-light="blue">
+  <i class="at" id="progress"></i>
+  <svg class="edge cable" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path class="ground" d="M0 30C360 190 960 210 1440 60V171H0Z"/><path class="c1" d="M0 30C360 190 960 210 1440 60"/><path class="c2" d="M0 30C360 190 960 210 1440 60"/><path class="c3" d="M0 30C360 190 960 210 1440 60"/></svg>
+  <div class="kept__in">
+    <div class="kept__say">
+      <h2 class="t-huge" id="privacy-h">What the site remembers stays in this browser.</h2>
+      <p class="t-lead">It is saved so you can pick up where you left off, on this device only, and never sent to a server. There are no accounts.</p>
+      <dl class="saved">
+        <div class="here"><dt>Which lessons you started and finished</dt><dd>This browser only</dd></div>
+        <div class="here"><dt>Light or dark theme</dt><dd>This browser only</dd></div>
+        <div class="not"><dt>Your Practice answers</dt><dd>Not saved at all</dd></div>
+      </dl>
+      {analyticsToken?.trim() && <p class="counted">The site counts page views with privacy-friendly analytics that use no cookies and know nothing about your progress.</p>}
+    </div>
+    <svg class="into" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/><path/><path/></svg>
+    <div class="fig" id="mine" data-light="orange"><div class="pool"></div><Fragment set:html={laptop} /></div>
+    <div class="reset">
+      <p id="reset-why">To start fresh, <span class="js-only">reset it here. Clearing</span><span class="no-js">clear</span> your browser data<span class="js-only"> does the same</span>.</p>
+      <ResetProgress client:load />
+    </div>
+  </div>
+  <svg class="edge edge--out cable" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path class="ground" d="M0 110C460 230 1060 130 1440 20V171H0Z"/><path class="c1" d="M0 110C460 230 1060 130 1440 20"/><path class="c2" d="M0 110C460 230 1060 130 1440 20"/><path class="c3" d="M0 110C460 230 1060 130 1440 20"/></svg>
+</section>
+
+<section class="thanks" id="credits" aria-labelledby="credits-h">
+  <h2 class="t-big" id="credits-h">Credits</h2>
+  <div class="thanks__in">
+    <p>Protocol Explorer and TryHackMe inspired TechConcepts: the first for the idea of watching a protocol work, the second for its friendly, guided way of teaching. They are inspiration only. TechConcepts is not affiliated with, endorsed by, or built from either of them.</p>
+    <p>The figures are drawn for TechConcepts with Anatomy, an open-source isometric kit by wheresryan22, used under the MIT licence.</p>
+    <p>The type is Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono, from the Braille Institute, made to be easy to read. Headings in a lesson are set in Barlow Semi Condensed, by the Barlow Project Authors.</p>
+  </div>
+</section>
+</main>
 </BaseLayout>
 
+<script>
+  // One claim goes through, comes back to be fixed, and passes the second time. Once, when the desk is in view.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new IntersectionObserver(
+      (seen, observer) => {
+        if (!seen.some((e) => e.isIntersecting)) return;
+        observer.disconnect();
+        for (const claim of document.querySelectorAll('.claim')) {
+          claim.classList.add('go');
+          claim.querySelector<SVGAnimationElement>('animateMotion')!.beginElement();
+        }
+      },
+      { threshold: 0.6 },
+    ).observe(document.querySelector('.art .fig')!);
+  }
+
+  // The wires from what is saved into the laptop. They are measured, so they are drawn again when the section changes size.
+  const area = document.querySelector('.kept__in')!;
+  const into = document.querySelector<SVGSVGElement>('.into')!;
+  const wires = () => {
+    const o = area.getBoundingClientRect();
+    const f = document.querySelector('#mine svg')!.getBoundingClientRect();
+    into.setAttribute('viewBox', `0 0 ${o.width} ${o.height}`);
+    into.style.cssText = `top:0;left:0;width:${o.width}px;height:${o.height}px`;
+    document.querySelectorAll('.saved dt').forEach((dt, i) => {
+      const range = document.createRange();
+      range.selectNodeContents(dt);
+      const a = range.getBoundingClientRect();
+      const x1 = a.right - o.left + 14;
+      const y1 = a.top + a.height / 2 - o.top;
+      const wire = into.children[i]!;
+      // This one goes nowhere.
+      if (dt.parentElement!.matches('.not')) return wire.setAttribute('d', `M${x1} ${y1}c34 0 44 6 50 30`);
+      if (innerWidth < 1000) {
+        const x = o.width - 8 - i * 14;
+        const y = f.top - o.top + f.height * (0.74 - i * 0.16);
+        // Down the right edge and in: the laptop is narrower than a tablet's window, so the wire ends on it, not 90px in.
+        const end = Math.min(x - 90, f.right - o.left - f.width * 0.2);
+        return wire.setAttribute('d', `M${x1} ${y1}H${x - 20}Q${x} ${y1} ${x} ${y1 + 20}V${y - 20}Q${x} ${y} ${x - 20} ${y}H${end}`);
+      }
+      const x2 = f.left - o.left + f.width * 0.2;
+      const y2 = f.top - o.top + f.height * (0.64 + i * 0.045);
+      const m = Math.max(80, (x2 - x1) * 0.5);
+      wire.setAttribute('d', `M${x1} ${y1}C${x1 + m} ${y1} ${x2 - m} ${y2} ${x2} ${y2}`);
+    });
+  };
+  new ResizeObserver(wires).observe(area);
+  document.fonts.ready.then(wires);
+</script>
+
 <style is:global>
-  html {
-    scroll-behavior: smooth;
-    /* Keyboard focus and every anchor stop 80px under the window's top (as /tracks), and a focus ring clear of the
-       window's foot. */
-    scroll-padding-top: 80px;
-    scroll-padding-bottom: 12px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
+  html:root { scroll-padding-top: 12px; }
+  main { outline: 0; }
+  /* With no script, or with storage blocked, there is nothing to reset here: the sentence says so (H12). */
+  html:not(.js) .js-only, html:not(.js) .reset__do, .js .no-js, .kept.no-store .js-only, .kept.no-store .reset__do { display: none; }
+  .js .kept.no-store .no-js { display: inline; }
+  .at { position: absolute; top: 0; }
 
-  /* ---------- The opening: the line and what the site is at the left; the counts and the list of sections at the right ---------- */
-  .a-open {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 360px;
-    gap: 0 clamp(32px, 5vw, 80px);
-    align-items: start;
-    padding-top: clamp(24px, 4vw, 48px);
-    padding-bottom: clamp(28px, 4vw, 48px);
-  }
-  .a-crumbs ol {
-    display: flex;
-    gap: 8px;
-    margin: 0 0 6px;
-    padding: 0;
-    list-style: none;
-    color: var(--muted);
-    font-size: 15px;
-  }
-  .a-crumbs li {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-  }
-  .a-crumbs li + li::before {
-    content: '/';
-    margin-right: 8px;
-  }
-  .a-crumbs a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: inherit;
-    text-decoration: none;
-  }
-  .a-crumbs a:hover {
-    text-decoration: underline;
-  }
-  .a-crumbs [aria-current] {
-    color: var(--ink-strong);
-  }
-  .a-open h1 {
-    max-width: 13em;
-    margin: 0;
-    font-size: clamp(44px, 6.6vw, 96px);
-    line-height: 0.92;
-    letter-spacing: -0.008em;
-    text-wrap: balance;
-  }
-  .a-lede {
-    max-width: 34em;
-    margin: clamp(20px, 2.4vw, 32px) 0 0;
-    color: var(--ink-strong);
-    font-size: 19px;
-    line-height: 1.5;
-  }
+  .what { padding: clamp(20px, 3vw, 56px) var(--edge) clamp(44px, 5vw, 84px); }
+  .what h1 { max-width: 15.5em; font-size: clamp(2.3rem, 5.3vw, 6rem); }
+  .what__more { display: grid; gap: 18px; margin-top: clamp(22px, 2.8vw, 44px); }
+  .what__more .t-lead { color: var(--ink); }
 
-  /* The counts: one card, a cell a count, the figure over its words. The figure is sized from the card's own width
-     (cqi) and its words stand one over the other at every width, so three cells fit a 256px card whatever the
-     figures are. The card is a size container, so it is given a width (the column's) and never sized by its content. */
-  .stats {
-    container-type: inline-size;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin: 0;
-  }
-  .stats > div {
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
-    gap: 6px;
-    min-width: 0;
-    padding: 14px clamp(8px, 4.5cqi, 18px) 12px;
-  }
-  .stats > div + div {
-    border-left: 2px solid var(--cs-edge);
-  }
-  .stats dd {
-    margin: 0;
-    color: var(--ink-strong);
-    font: 700 clamp(30px, 12cqi, 56px) / 0.9 var(--display);
-    overflow-wrap: anywhere;
-  }
-  .stats dt {
-    width: min-content;
-    color: var(--muted);
-    font: 600 15px/1.2 var(--display);
-    letter-spacing: 0.02em;
-  }
+  /* ---------- The check: one cable through the desk, and a loop back for what fails ---------- */
+  .made { --u: calc(min(100vw, 1800px) / 1440); position: relative; overflow-x: clip; }
+  .run { position: absolute; overflow: visible; }
+  .cable.run path { vector-effect: none; }
+  .way { stroke: var(--ink); stroke-width: 3.5px; }
+  .claim { opacity: 0; } .claim.go { opacity: 1; }
+  .claim rect { fill: var(--key-top); stroke: var(--key-side); stroke-width: 2; }
+  .cable .claim path { stroke: var(--key-ink); stroke-width: 2px; }
+  .note h3 { font-size: clamp(1.4rem, 1.75vw, 1.7rem); letter-spacing: -.03em; line-height: 1.1; }
+  .note p { margin-top: 8px; text-wrap: pretty; }
+  .leads path { fill: none; stroke: var(--key-lo); stroke-width: 2; vector-effect: non-scaling-stroke; } .leads circle { fill: var(--key-lo); }
 
-  /* The list of sections is a card named on its tab, a row a section. */
-  .a-toc {
-    margin-top: 54px;
-  }
-  .a-toc ol {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .a-toc a {
-    display: flex;
-    align-items: center;
-    min-height: 40px;
-    padding: 6px 18px;
-    color: var(--ink-strong);
-    font: 600 17px/1.25 var(--display);
-    letter-spacing: 0.01em;
-    text-decoration: none;
-  }
-  .a-toc li + li a {
-    border-top: 1px solid var(--line);
-  }
-  .a-toc li:last-child a {
-    border-radius: 0 0 8px 8px;
-  }
-  .a-toc a:hover {
-    background: var(--cs-quiet);
-  }
-  .a-toc a:focus-visible {
-    outline-offset: -4px;
-  }
+  /* ---------- What is kept ---------- */
+  .kept { position: relative; overflow-x: clip; }
+  .kept .t-lead, .kept dd, .kept p { color: var(--ink); }
+  .counted { max-width: 36em; margin-top: 12px; }
+  .edge { display: block; position: relative; margin-block: -1px; width: 100%; height: clamp(60px, 9.5vw, 160px); overflow: visible; }
+  .edge .ground { fill: var(--field); }
+  .edge--out { background: var(--field); } .edge--out .ground { fill: var(--ground); }
+  .kept__in { position: relative; background: var(--field); padding: clamp(6px, 1vw, 20px) var(--edge) 0; }
+  .kept__say { position: relative; z-index: 1; }
+  .kept .t-lead { max-width: 27em; margin-top: 18px; }
+  #reset-why { text-wrap: balance; }
+  .saved { margin-top: 26px; }
+  .saved > div { position: relative; padding: 11px 0; }
+  .saved dt { color: var(--ink); font-size: var(--t-row); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+  .saved dd { margin-top: 3px; }
+  [data-theme='light'] .kept .fig { --light: var(--field); }
+  .kept .fig .pool { inset: 10% -16% -8% -16%; opacity: 0; transition: opacity 700ms; }
+  .kept.is-lit .fig .pool { opacity: var(--glow-op); }
+  .kept .nm .nm-px { fill: #ee6a1c; opacity: 0; transition: opacity 500ms; } .kept .nm .nm-px.soft { fill: #e9a878; opacity: 0; } .kept .nm .nm-page-bg { fill: #fff4e9; opacity: 0; } .kept .nm .nm-url { fill: #c4ccd1; } .kept .nm .nm-glow { fill: url(#lm-top); transition: opacity 500ms; } .kept .nm .nm-glow.on { opacity: 0; }
+  .kept.is-lit .nm .nm-px, .kept.is-lit .nm .nm-page-bg { opacity: 1; } .kept.is-lit .nm .nm-glow.on { opacity: .92; }
+  .into { position: absolute; z-index: 0; pointer-events: none; overflow: visible; }
+  .into path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+  .reset { position: relative; z-index: 1; max-width: 30em; }
+  .reset__do { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; min-height: 62px; margin-top: 14px; }
+  .reset__ask { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; outline-offset: 8px; }
+  .reset__ask p { flex-basis: 100%; font-weight: 600; }
+  .reset__did { font-weight: 600; }
 
-  /* ---------- A section: the card, its name on a taller tab. A link lands the tab's top 92px down. ---------- */
-  .a-sec {
-    margin-top: 72px;
-    padding: clamp(20px, 2.6vw, 36px);
-    scroll-margin-top: 54px;
-  }
-  .a-sec > h2.cs-tab {
-    height: auto;
-    min-height: 44px;
-    max-width: calc(100% + 4px);
-    padding: 6px 18px;
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 1.1;
-    white-space: normal;
-  }
-  .a-sec p {
-    max-width: 36em;
-    margin: 0 0 14px;
-    font-size: 18px;
-    line-height: 1.55;
-  }
-  .a-sec p:last-child {
-    margin-bottom: 0;
-  }
-  /* Links in the page are ink with an underline, as on every Card stack page (global.css); no blue. */
-  .a-cols {
-    columns: 2;
-    column-gap: clamp(32px, 5vw, 72px);
-  }
-  .a-cols > * {
-    break-inside: avoid;
-  }
+  /* ---------- Credits ---------- */
+  .thanks { padding: clamp(10px, 1.6vw, 26px) var(--edge) clamp(50px, 5vw, 80px); }
+  .thanks__in { display: grid; gap: 16px; margin-top: 18px; }
 
-  /* How a lesson works: three parts across, a hairline between them; each part's number is a chip. */
-  .a-steps {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin: 22px 0 26px;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--cs-hair);
-    border-bottom: 1px solid var(--cs-hair);
+  @media (min-width: 1000px) {
+    .what__more { grid-template-columns: 5fr 4fr; gap: 6vw; }
+    .kept__in { display: grid; grid-template-columns: 1fr min(39vw, 700px); column-gap: 3vw; }
+    .kept__say h2 { max-width: 11.5em; font-size: clamp(2.5rem, 4.6vw, 5rem); }
+    .kept .fig { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin-right: -2vw; }
+    .saved { width: 100%; }
+    .saved > div { width: fit-content; }
+    .reset { margin-top: 22px; }
+    .thanks { display: grid; grid-template-columns: 1fr 3fr; }
+    .thanks__in { grid-template-columns: 5fr 4fr; gap: 20px 4vw; margin-top: 6px; }
+    .thanks__in p:first-child { grid-row: 1 / span 2; font-size: var(--t-lead); line-height: 1.45; }
   }
-  .a-steps li {
-    padding: 0 0 20px;
+  /* The board needs room for its words round the desk. Below 1160 the picture stands alone and the words follow it. */
+  @media (min-width: 1160px) {
+    .board { position: relative; left: 50%; width: calc(1440 * var(--u)); height: calc(930 * var(--u)); margin-left: calc(-720 * var(--u)); }
+    .board h2 { position: absolute; left: var(--edge); top: 0; width: 11.2em; font-size: calc(70 * var(--u)); }
+    .run--phone { display: none; }
+    .run--wide { inset: 0; width: 100%; height: 100%; }
+    .art .fig { position: absolute; left: calc(380 * var(--u)); top: calc(202 * var(--u)); width: calc(640 * var(--u)); }
+    .art .pool { inset: 4% -10% -10% -14%; }
+    .leads { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; }
+    .note { position: absolute; z-index: 2; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); }
+    .n1 { --x: 64; --y: 262; --w: 290; } .n2 { --x: 912; --y: 10; --w: 464; } .n3 { --x: 420; --y: 716; --w: 600; } .n4 { --x: 1100; --y: 232; --w: 276; }
+    .note { font-size: clamp(.95rem, calc(17 * var(--u)), 1.1rem); line-height: 1.55; }
   }
-  .a-steps li + li {
-    border-left: 1px solid var(--cs-hair);
+  @media (max-width: 1159px) {
+    .run--wide, .leads { display: none; }
+    .board h2 { padding-inline: var(--edge); }
+    .art { position: relative; aspect-ratio: 375 / 360; margin-top: 8px; }
+    .run--phone { inset: 0; width: 100%; height: 100%; }
+    .cable.run--phone .c1 { stroke-width: 7px; } .cable.run--phone .c2 { stroke-width: 5px; } .cable.run--phone .c3 { stroke-width: 2px; } .run--phone .way { stroke-width: 2.5px; }
+    .art .fig { position: absolute; left: 6%; top: 3%; width: 90%; }
+    .art .pool { inset: 0 -14% -10%; }
+    .note { margin: 24px var(--edge) 0; max-width: 36em; }
   }
-  .a-steps .art {
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    background: var(--fig-bg);
+  @media (min-width: 700px) and (max-width: 1159px) {
+    .board { display: grid; grid-template-columns: 1fr 1fr; } .board h2, .art { grid-column: 1 / -1; } .art { justify-self: center; width: min(100%, 640px); }
   }
-  .a-steps .art svg,
-  .a-facts__art svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .a-steps .body {
-    padding: 4px 22px 0;
-  }
-  .a-steps .n {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-    color: var(--ink-strong);
-    font: 600 16px/1 var(--display);
-    letter-spacing: 0.01em;
-  }
-  .a-steps .n b {
-    display: grid;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    border: 2px solid var(--cs-edge);
-    border-radius: 6px;
-    font: 700 15px/1 var(--display);
-  }
-  .a-steps h3 {
-    margin: 0 0 6px;
-    font-size: 24px;
-  }
-  .a-steps p {
-    font-size: 16.5px;
-  }
-  .a-after {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px clamp(32px, 5vw, 72px);
-    align-items: start;
-  }
-  .a-note {
-    display: grid;
-    grid-template-columns: 22px minmax(0, 1fr);
-    gap: 12px;
-    margin: 0;
-    padding: 14px 16px;
-    border-radius: var(--cs-r-in);
-    background: var(--cs-quiet);
-  }
-  .a-note b {
-    color: var(--ink-strong);
-  }
-  .a-note .t {
-    width: 22px;
-    height: 22px;
-    margin-top: 3px;
-    color: var(--ink-strong);
-  }
-  .a-note p {
-    font-size: 17px;
-  }
-
-  /* Where the facts come from: the words and the figure at the left, one lesson's sources at the right. The first
-     three sources show; the rest are behind a native <details> (Home's pattern). */
-  .a-facts {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px clamp(32px, 5vw, 72px);
-    align-items: start;
-  }
-  .a-facts__art {
-    max-width: 300px;
-    margin-top: 8px;
-  }
-  .a-src h3 {
-    margin: 0 0 4px;
-    color: var(--muted);
-    font: 600 15px/1.2 var(--display);
-    letter-spacing: 0.02em;
-  }
-  .a-src ul {
-    display: grid;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .a-src li {
-    display: grid;
-    grid-template-columns: 11rem minmax(0, 1fr);
-    gap: 14px;
-    align-items: baseline;
-    padding: 10px 0;
-    border-top: 1px solid var(--line);
-    font-size: 16.5px;
-  }
-  .a-src > ul > li:first-child {
-    border-top: 0;
-  }
-  .a-src li span {
-    color: var(--ink-strong);
-    font: 500 15px/1.6 var(--mono);
-  }
-  .a-src li a {
-    justify-self: start;
-    overflow-wrap: anywhere;
-  }
-  .a-src__more > summary {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 48px;
-    border-top: 1px solid var(--cs-hair);
-    color: var(--ink-strong);
-    font: 600 16px/1.2 var(--display);
-    letter-spacing: 0.01em;
-    list-style: none;
-    cursor: pointer;
-    -webkit-user-select: none;
-    user-select: none;
-  }
-  .a-src__more > summary::-webkit-details-marker {
-    display: none;
-  }
-  /* Home's marker: a small square with a plus, a minus once open. */
-  .a-src__more > summary::before {
-    content: '';
-    flex: none;
-    width: 16px;
-    height: 16px;
-    border: 2px solid var(--cs-edge);
-    border-radius: 4px;
-    background:
-      linear-gradient(var(--ink-strong), var(--ink-strong)) center / 7px 1.5px no-repeat,
-      linear-gradient(var(--ink-strong), var(--ink-strong)) center / 1.5px 7px no-repeat;
-  }
-  .a-src__more[open] > summary::before {
-    background: linear-gradient(var(--ink-strong), var(--ink-strong)) center / 7px 1.5px no-repeat;
-  }
-  .a-src__more > summary:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .a-src__more > summary:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
-    border-radius: 4px;
-  }
-  .a-src__open,
-  .a-src__more[open] .a-src__closed {
-    display: none;
-  }
-  .a-src__more[open] .a-src__open {
-    display: inline;
-  }
-
-  .a-two {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px clamp(32px, 5vw, 72px);
-    align-items: start;
-  }
-  .a-credits {
-    display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
-    gap: 0 14px;
-    margin: 0;
-  }
-  .a-credits dt,
-  .a-credits dd {
-    margin: 0;
-    padding: 12px 0;
-    border-top: 1px solid var(--line);
-    font-size: 16.5px;
-  }
-  .a-credits dt {
-    color: var(--muted);
-    font: 600 15px/1.7 var(--display);
-    letter-spacing: 0.02em;
-  }
-  .a-credits dt:first-of-type,
-  .a-credits dt:first-of-type + dd {
-    border-top: 0;
-    padding-top: 0;
-  }
-
-  /* Your progress: the words and Reset at the left, the table at the right. The markup keeps its order (the words,
-     the table, the sentences, Reset); the table is placed in the second column across the rows. */
-  .a-keep > * {
-    grid-column: 1;
-  }
-  .a-keep > .a-savedbox {
-    grid-column: 2;
-    grid-row: 1 / span 4;
-  }
-  .a-keep p {
-    margin: 0;
-  }
-  .a-saved {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 16.5px;
-  }
-  .a-saved caption {
-    padding-bottom: 10px;
-    color: var(--muted);
-    font: 600 15px/1.2 var(--display);
-    letter-spacing: 0.02em;
-    text-align: left;
-  }
-  .a-saved th,
-  .a-saved td {
-    padding: 12px 12px 12px 0;
-    border-top: 1px solid var(--line);
-    font-weight: 400;
-    text-align: left;
-    vertical-align: top;
-  }
-  .a-saved thead th {
-    border-top-color: var(--cs-hair);
-    color: var(--muted);
-    font: 600 14px/1.2 var(--display);
-    letter-spacing: 0.02em;
-  }
-  .a-saved tbody th {
-    color: var(--ink-strong);
-  }
-  .a-saved .where {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    white-space: nowrap;
-  }
-  .a-saved .dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 2px;
-    background: var(--ink-strong);
-  }
-  .a-saved .dot.off {
-    background: transparent;
-    box-shadow: inset 0 0 0 1.5px var(--muted);
-  }
-  /* Reset progress: card-stack.css draws the buttons (48px, the offset edge); the row leaves room for that edge. */
-  .a-keep .a-reset {
-    grid-column: 1;
-  }
-  .a-reset {
-    padding: 0 3px 3px 0;
-  }
-  .a-reset .q {
-    flex-basis: 100%;
-    margin: 0 0 10px;
-    color: var(--ink-strong);
-    font-weight: 600;
-  }
-  .a-reset [role='group'] {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-  }
-  .a-reset [role='group']:focus-visible {
-    outline-offset: 6px;
-  }
-  .a-reset [role='status'] {
-    display: block;
-    color: var(--allowed-text);
-    font-size: 16px;
-  }
-  .a-reset [role='status']:not(:empty) {
-    margin-top: 12px;
-  }
-
-  /* ---------- 860px and down: one column ---------- */
-  @media (max-width: 860px) {
-    .a-open {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .a-open__side {
-      margin-top: 24px;
-    }
-    .a-toc a {
-      min-height: 44px;
-    }
-    /* The cards reach 16px past the column on each side, so their words keep the column's width. */
-    .a-sec {
-      margin-inline: -16px;
-      padding: 20px 14px;
-    }
-    .a-sec > h2.cs-tab {
-      padding-inline: 14px;
-      font-size: 21px;
-    }
-    .a-cols {
-      columns: auto;
-    }
-    .a-steps {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .a-steps li {
-      display: grid;
-      grid-template-columns: clamp(96px, 22vw, 180px) minmax(0, 1fr);
-      align-items: start;
-      padding: 14px 0;
-    }
-    .a-steps li + li {
-      border-top: 1px solid var(--cs-hair);
-      border-left: 0;
-    }
-    .a-steps .body {
-      padding: 0 0 0 12px;
-    }
-    .a-after,
-    .a-facts,
-    .a-two {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .a-keep > .a-savedbox {
-      grid-column: 1;
-      grid-row: auto;
-    }
-    .a-src li {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0;
-      padding: 10px 0 2px;
-    }
-    .a-src li a {
-      display: flex;
-      align-items: center;
-      min-height: 44px;
-    }
+  @media (max-width: 999px) {
+    .saved { margin-right: 0; }
+    .saved dt { max-width: 80%; }
+    .kept .fig { width: min(94%, 520px); margin: 14px auto 0; }
+    .reset { margin-top: 18px; }
   }
 </style>

@@ -245,12 +245,12 @@ export default defineGlossaryGroup({
         },
         {
           id: 'padlock-2',
-          text: 'It means the connection uses HTTPS and the site’s certificate is valid, so what is sent can’t be intercepted.',
-          cite: [EDGE_ICON, CF_MIXED, EDGE_HTTP],
+          text: 'It means the connection uses HTTPS and the site’s certificate is valid, so others can’t read what is sent.',
+          cite: [EDGE_ICON, CF_MIXED, EDGE_HTTP, CHROME_SYMBOLS],
         },
         {
           id: 'padlock-3',
-          text: 'It does not prove a site is trustworthy: sites with valid certificates can have a poor reputation.',
+          text: 'It does not prove a site is trustworthy, so take care with what you share.',
           cite: [EDGE_ICON, CHROME_SYMBOLS, rfc('rfc-8555', '1')],
         },
       ],

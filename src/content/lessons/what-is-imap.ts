@@ -4,19 +4,18 @@ import type { Backing, SceneEvent, TableDef } from '../schema';
 import { cite } from '../sources';
 
 /**
- * IMAP, lesson 11 of How the Internet Works’ 14. Your letters are in your mailbox at mail.example.net as the part
+ * IMAP, lesson 11 of How the Internet Works’ 14. Your messages are in your mailbox at mail.example.net as the part
  * starts, and they stay there: its tray is lit throughout (the mockup’s hold0, as the scene’s start). The app logs in
- * over TLS on port 993, opens the inbox, reads Sam’s letter and marks it \Seen on the server, then waits with IDLE
- * until a new letter reaches the server from the internet and the server says so. The internet’s party stands at
- * 198.51.100.88, the address that letter is delivered from, and stands in for the sender’s mail server.
+ * over TLS on port 993, opens the inbox, reads Sam’s message and marks it \Seen on the server, then waits with IDLE
+ * until a new message reaches the server from the internet and the server says so. The internet’s party stands at
+ * 198.51.100.88, the address that message is delivered from, and stands in for the sender’s mail server.
  *
- * The words are the approved mockup's (internet-v2.html, from FIGS/protocols-apps.mjs), changed only where a source
- * does not state them. The addresses (RFC 1918 and RFC 5737), the client's own port, the two letters' sizes (4.2 KB for
+ * The words follow docs/voice.md; the figure and events are the approved mockup's (internet-v2.html). The addresses (RFC 1918 and RFC 5737), the client's own port, the two messages' sizes (4.2 KB for
  * Sam's, whose literal {4203} is the same number, and 1.2 MB for Jo's with photos), the names and subjects, and the
  * times in the log are example data, and the scene's events carry them beside the claims they trace to. No other
- * message size is shown: no source states one. The analogy (the post office box and the filing cabinet) cites nothing.
- * No source places IMAP at an OSI layer, so the badge spans. The page on the laptop's screen is words, because the
- * letter the story fetches is words and the letter with photos is only listed.
+ * message size is shown: no source states one. The lesson uses no analogy. The OSI badge rests on JumpCloud’s and
+ * freeCodeCamp’s pages. The page on the laptop's screen is words, because the message the story fetches is words and the
+ * message with photos is only listed.
  */
 
 // ---------------------------------------------------------------- citations
@@ -110,6 +109,11 @@ const GOOGLE_STORAGE = vendor(
 const LAPTOP = '192.168.1.100:50972';
 const MAIL = '203.0.113.70:993';
 
+/** RFC 1733 has no numbered sections, so it is cited by its page: its models of client/server email, POP3’s and IMAP’s. */
+const MAIL_MODELS = cite('rfc-1733', 'Distributed Electronic Mail Models', { url: 'https://www.rfc-editor.org/rfc/rfc1733.html#page-1' });
+const JUMPCLOUD_OSI = vendor('jumpcloud-layer-7', 'https://jumpcloud.com/it-index/understanding-layer-7-the-application-layer-of-the-osi-model', 'Common Protocols at the Application Layer', 'Internet%20Message%20Access%20Protocol%20(IMAP)');
+const FREECODECAMP_OSI = cite('freecodecamp-osi-model', 'OSI Layer 7', { url: 'https://www.freecodecamp.org/news/osi-model-networking-layers-explained-in-plain-english/#heading-osi-layer-7' });
+
 const inbox: TableDef = {
   id: 'inbox',
   title: 'Your inbox, on the server',
@@ -122,7 +126,7 @@ const inbox: TableDef = {
   ],
   keyColumn: 'number',
   initialRows: [],
-  empty: 'Not opened yet. The app hasn’t looked in the inbox.',
+  empty: 'Not opened yet. The app hasn’t asked for the inbox.',
 };
 
 const mockup = messagesFor(inbox);
@@ -156,7 +160,7 @@ export default defineLesson({
       fullName: 'Internet Message Access Protocol',
       purpose: 'Email kept in sync',
       group: 'app',
-      osi: 'spans',
+      osi: { layers: [7], cite: [JUMPCLOUD_OSI, FREECODECAMP_OSI] },
       backing: { traces: ['term-imap', 'fact-stays', 'fact-name', 'why-2', 'deep-sync'] },
       scene: {
         title: 'Your mail stays on the server, in sync',
@@ -181,8 +185,8 @@ export default defineLesson({
           traces: ['term-imap', 'fact-stays', 'why-2', 'fact-seen'],
         },
         description:
-          'POP3 is like emptying a post office box and carrying everything home. IMAP is like a filing cabinet kept at the post office that you can look into from anywhere: your letters stay in their folders, and any note you make on one, such as “read”, is there for every visit. Here your mail app opens your inbox at mail.example.net.',
-        backing: { analogy: true },
+          'With POP3, your mail usually moves to one device. With IMAP it stays on the server, in its folders, and each mail app shows you what’s there. What you do is saved on the server too: read a message, and every device shows it as read. Here your mail app opens your inbox at mail.example.net.',
+        backing: { traces: ['fact-versus', 'term-imap', 'fact-stays', 'term-folders', 'term-flag', 'fact-seen', 'why-2', 'lead-1'] },
         facts: [
           {
             label: 'Used for',
@@ -215,9 +219,9 @@ export default defineLesson({
         {
           id: 'tls-connection',
           title: 'TLS Connection',
-          sub: 'Connect safely',
+          sub: 'An encrypted connection to your mailbox',
           narrative:
-            'Your mail app connects to your mailbox at mail.example.net, this time with IMAP, on port **993**: IMAP with the seal on from the start. The same TCP hello, the same TLS seal. This time the letters will stay where they are, on the server.',
+            'Your mail app opens a **connection**, an agreed two-way path for data between two computers, to your mailbox at mail.example.net. Three short messages, SYN, SYN-ACK and ACK, known as the **TCP handshake**, set it up. TLS then encrypts the connection, so your password and mail are readable only by the two ends. The app uses **port 993**, where IMAP is encrypted from the very start. A port is the number that says which program a message is for. Unlike with POP3, your messages stay on the server.',
           deep: [
             {
               text: 'IMAP uses port 143 in plain text, upgradable with STARTTLS, or 993 with TLS from the start (implicit TLS).',
@@ -263,7 +267,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: MAIL,
               size: '—',
-              sum: 'Hello, can we talk?',
+              sum: 'Asks to open a connection.',
               info: 'SYN',
             }),
             ...msgOf('fact-rides', 'fact-ports', 'term-imap')({
@@ -278,7 +282,7 @@ export default defineLesson({
               src: MAIL,
               dst: LAPTOP,
               size: '—',
-              sum: 'Yes, I hear you.',
+              sum: 'Accepts the connection.',
               info: 'SYN-ACK',
             }),
             ...msgOf('fact-rides', 'fact-ports', 'term-imap')({
@@ -293,7 +297,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: MAIL,
               size: '—',
-              sum: 'Connected.',
+              sum: 'Confirms. The connection is open.',
               info: 'ACK',
               st: 'Connecting',
               conn: ['open', 'laptop>mail'],
@@ -309,7 +313,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: MAIL,
               size: '—',
-              sum: 'Let’s seal this line. Here’s what I can do.',
+              sum: 'Asks for an encrypted connection to mail.example.net and offers its encryption methods.',
               info: 'TLS ClientHello, SNI mail.example.net',
             }),
             ...msgOf('fact-rides', 'fact-tls', 'fact-ports')({
@@ -323,23 +327,23 @@ export default defineLesson({
               src: MAIL,
               dst: LAPTOP,
               size: '—',
-              sum: 'Agreed. Here’s my certificate, to prove I’m mail.example.net.',
+              sum: 'Picks an encryption method and sends its certificate.',
               info: 'TLS ServerHello, certificate, finished',
-              st: 'Connected, sealed',
+              st: 'Encrypted',
               known: true,
               conn: ['seal', 'laptop>mail'],
             }),
           ],
           backing: {
-            traces: ['fact-ports', 'fact-rides', 'fact-tls', 'term-imap', 'fact-stays'],
+            traces: ['fact-ports', 'fact-rides', 'fact-tls', 'term-imap', 'fact-stays', 'fact-versus'],
           },
         },
         {
           id: 'authentication',
           title: 'Authentication',
-          sub: 'Log in',
+          sub: 'Log in with a name and password',
           narrative:
-            'The server greets you with *** OK**. Your app logs in with **LOGIN**, your name and password, inside the seal. Notice the short label at the start of the command, a1. That’s a **tag**. IMAP lets an app send several commands at once, and each command’s final reply comes back with the matching tag, so the app knows which answer is which.',
+            'Your app has to log in before it can reach your mail. The server greets it with *** OK**, and the app logs in with **LOGIN**, sending your name and password, encrypted inside TLS. The a1 at the start of the command is a **tag**, a label for that one command. An app can send several commands without waiting for each answer. Every command’s final reply carries the same tag, so the app knows which answer is which.',
           deep: [
             {
               text: 'Replies starting with * are untagged: extra information on the way.',
@@ -388,7 +392,7 @@ export default defineLesson({
               src: MAIL,
               dst: LAPTOP,
               size: '—',
-              sum: '* OK: ready when you are.',
+              sum: 'Replies * OK: the server is ready.',
               info: '* OK IMAP4rev2 server ready',
             }),
             ...msgOf('fact-login', 'term-tag', 'fact-rides', 'term-imap')({
@@ -402,7 +406,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: MAIL,
               size: '—',
-              sum: 'a1: log me in as alex@example.net, with my password.',
+              sum: 'a1: logs in as alex@example.net with the password, encrypted.',
               info: 'a1 LOGIN alex@example.net (password, inside TLS)',
             }),
             ...msgOf('fact-replies', 'fact-login', 'term-tag', 'fact-rides', 'term-imap')({
@@ -417,22 +421,22 @@ export default defineLesson({
               src: MAIL,
               dst: LAPTOP,
               size: '—',
-              sum: 'a1 OK: you’re logged in.',
+              sum: 'Replies a1 OK: you’re logged in.',
               info: 'a1 OK LOGIN completed',
               st: 'Logged in',
               known: true,
             }),
           ],
           backing: {
-            traces: ['fact-replies', 'fact-login', 'term-tag', 'pattern'],
+            traces: ['fact-replies', 'fact-login', 'term-tag', 'pattern', 'fact-tls'],
           },
         },
         {
           id: 'folder-selection',
           title: 'Folder Selection',
-          sub: 'Open a folder',
+          sub: 'Open the inbox and list its messages',
           narrative:
-            'Unlike POP3, IMAP knows about **folders**: Inbox, Sent, Archive and any you make. Your app opens the inbox with **SELECT INBOX**. The server answers: 2 letters. Then the app asks for the headers, who each is from and what it’s about, to show the list. The letters themselves stay on the server.',
+            'IMAP has **folders**: Inbox, Sent, Archive and any you make, while POP3 reads just one folder. They’re the same folders on your phone and your laptop. Your app opens the inbox with **SELECT INBOX**, and the server answers that it holds 2 messages. Then the app asks for their flags and headers, such as who each is from and what it’s about, to show you the list. The messages themselves stay on the server.',
           deep: [
             {
               text: 'SELECT also returns the folder’s flags and its UIDVALIDITY.',
@@ -459,7 +463,7 @@ export default defineLesson({
             },
             {
               label: 'Answer',
-              value: '2 letters (* 2 EXISTS)',
+              value: '2 messages (* 2 EXISTS)',
               backing: { traces: ['fact-exists'] },
             },
             {
@@ -485,7 +489,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: MAIL,
               size: '—',
-              sum: 'a2: open the inbox.',
+              sum: 'a2: opens the inbox.',
               info: 'a2 SELECT INBOX',
             }),
             ...msgOf('fact-exists', 'fact-replies', 'term-select', 'term-tag', 'fact-rides', 'term-imap')({
@@ -499,7 +503,7 @@ export default defineLesson({
               src: MAIL,
               dst: LAPTOP,
               size: '—',
-              sum: '* 2 EXISTS: 2 letters in the inbox.',
+              sum: 'Replies * 2 EXISTS: the inbox holds 2 messages.',
               info: '* 2 EXISTS, a2 OK',
             }),
             ...msgOf('term-fetch', 'fact-fetch', 'term-tag', 'fact-rides', 'term-imap')({
@@ -514,7 +518,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: MAIL,
               size: '—',
-              sum: 'a3: for letters 1 and 2, who from, the subject, and the flags.',
+              sum: 'a3: asks who messages 1 and 2 are from, their subjects and flags.',
               info: 'a3 FETCH 1:2 (FLAGS ENVELOPE)',
             }),
             ...msgOf('fact-fetch', 'fact-seen', 'fact-exists', 'fact-replies', 'term-flag', 'term-fetch', 'term-tag', 'fact-rides', 'term-imap')({
@@ -528,9 +532,9 @@ export default defineLesson({
               src: MAIL,
               dst: LAPTOP,
               size: '—',
-              sum: 'Letter 1 from news@example.com, read. Letter 2 from sam@example.org, unread.',
+              sum: 'Sends the details: message 1 from news@example.com, read; message 2 from sam@example.org, unread.',
               info: '* 1 FETCH, * 2 FETCH, a3 OK',
-              st: '2 letters, 1 unread',
+              st: '2 messages, 1 unread',
               known: true,
               rows: [
                 { key: 'm1', cells: ['1', 'news@example.com', 'This week’s tips', '\\Seen'] },
@@ -539,15 +543,15 @@ export default defineLesson({
             }),
           ],
           backing: {
-            traces: ['term-folders', 'term-select', 'fact-exists', 'term-fetch', 'fact-fetch', 'fact-seen', 'fact-replies', 'fact-stays', 'fact-versus'],
+            traces: ['term-folders', 'term-select', 'fact-exists', 'term-fetch', 'fact-fetch', 'fact-seen', 'fact-replies', 'fact-stays', 'fact-versus', 'why-2'],
           },
         },
         {
           id: 'fetch-and-flag',
           title: 'Fetch and Flag',
-          sub: 'Read one, mark it read',
+          sub: 'Read a message and mark it as read',
           narrative:
-            'You click Sam’s letter. The app fetches it with **FETCH** and shows it on your screen, but nothing is moved or deleted: the server still has it. Then the app sets a **flag** on the server, **\\Seen**, meaning read. Because the mark is on the server, your phone will show the letter as read too.',
+            'You click Sam’s message. Your app gets it with **FETCH** and shows it on your screen, and nothing is moved or deleted: the server still has it. Then the app sets a **flag** on the server, **\\Seen**, which means read. Because the flag is kept on the server, your phone shows the message as read too.',
           deep: [
             {
               text: 'BODY.PEEK[] fetches a message without setting \\Seen; BODY[] sets it automatically.',
@@ -578,7 +582,7 @@ export default defineLesson({
               backing: { traces: ['term-store', 'fact-seen', 'term-tag'] },
             },
             {
-              label: 'The letter',
+              label: 'The message',
               value: 'stays on the server',
               backing: { traces: ['fact-stays'] },
             },
@@ -600,11 +604,11 @@ export default defineLesson({
               src: LAPTOP,
               dst: MAIL,
               size: '—',
-              sum: 'a4: send me letter 2, the whole thing.',
+              sum: 'a4: asks for the whole of message 2, without marking it read.',
               info: 'a4 FETCH 2 BODY.PEEK[]',
             }),
             ...msgOf('fact-fetch', 'fact-replies', 'term-fetch', 'term-tag', 'fact-stays', 'fact-rides', 'term-imap')({
-              tag: 'LETTER',
+              tag: 'MESSAGE',
               from: 'mail',
               to: 'laptop',
               proto: 'IMAP',
@@ -614,9 +618,9 @@ export default defineLesson({
               src: MAIL,
               dst: LAPTOP,
               size: '4.2 KB',
-              sum: 'Here’s letter 2: “Re: Saturday?”, from sam@example.org.',
+              sum: 'Sends message 2: “Re: Saturday?”, from sam@example.org.',
               info: '* 2 FETCH BODY[] {4203}, a4 OK',
-              st: 'Reading Sam’s letter',
+              st: 'Reading Sam’s message',
               known: true,
               page: 'text',
             }),
@@ -631,7 +635,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: MAIL,
               size: '—',
-              sum: 'a5: mark letter 2 as read.',
+              sum: 'a5: marks message 2 as read.',
               info: 'a5 STORE 2 +FLAGS (\\Seen)',
             }),
             ...msgOf('fact-seen', 'fact-replies', 'term-flag', 'why-2', 'term-tag', 'fact-rides', 'term-imap')({
@@ -646,7 +650,7 @@ export default defineLesson({
               src: MAIL,
               dst: LAPTOP,
               size: '—',
-              sum: 'a5 OK: letter 2 is marked read, here on the server.',
+              sum: 'Replies a5 OK: message 2 is marked read, here on the server.',
               info: '* 2 FETCH (FLAGS (\\Seen)), a5 OK',
               st: 'Marked read on the server',
               known: true,
@@ -660,12 +664,12 @@ export default defineLesson({
         {
           id: 'idle-push',
           title: 'IDLE Push',
-          sub: 'Wait for new mail',
+          sub: 'The server says when new mail arrives',
           narrative:
-            'Instead of asking “anything new?” every few minutes, your app sends **IDLE**: “tell me when something changes.” The line stays open and quiet. When a new letter reaches the server, the server tells your app straight away: “* 3 EXISTS”, there are now 3. Your app ends the wait with DONE and fetches the new letter’s headers. That’s **push**: new mail shows up within seconds.',
+            'Without **IDLE**, an app has to ask the server for new mail every few minutes. With IDLE, your app tells the server it’s ready to hear about changes, then waits. When a new message reaches the server, the server sends “* 3 EXISTS” straight away: there are now 3 messages. Your app ends the wait with DONE and fetches the new message’s headers. This is called **push**, and it’s why new mail can show up within seconds.',
           deep: [
             {
-              text: 'A server may log off a quiet app after 30 minutes or more, so apps restart IDLE at least every 29 minutes.',
+              text: 'A server may log off an inactive app after 30 minutes or more, so apps restart IDLE at least every 29 minutes.',
               cite: [imap('6.3.13'), imap('5.4')],
             },
             {
@@ -707,7 +711,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: MAIL,
               size: '—',
-              sum: 'a6: tell me when something changes.',
+              sum: 'a6: asks to be told of changes as they happen.',
               info: 'a6 IDLE',
             }),
             ...msgOf('fact-idle', 'term-idle', 'fact-rides', 'term-imap')({
@@ -722,7 +726,7 @@ export default defineLesson({
               src: MAIL,
               dst: LAPTOP,
               size: '—',
-              sum: 'OK, I’ll tell you.',
+              sum: 'Replies +: it will now report changes.',
               info: '+ idling',
               st: 'Waiting for new mail',
               known: true,
@@ -738,7 +742,7 @@ export default defineLesson({
               src: '198.51.100.88:43211',
               dst: '203.0.113.70:25',
               size: '1.2 MB',
-              sum: 'Meanwhile a new letter reaches the server, from jo@example.org.',
+              sum: 'Meanwhile, delivers a new message from jo@example.org to the server.',
               info: 'SMTP delivery: new message for alex@example.net',
             }),
             ...msgOf('fact-idle', 'fact-exists', 'term-idle', 'fact-rides', 'term-imap')({
@@ -752,7 +756,7 @@ export default defineLesson({
               src: MAIL,
               dst: LAPTOP,
               size: '—',
-              sum: '* 3 EXISTS: something changed. There are now 3 letters.',
+              sum: 'Sends * 3 EXISTS: the inbox now holds 3 messages.',
               info: '* 3 EXISTS',
               st: 'New mail',
             }),
@@ -768,7 +772,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: MAIL,
               size: '—',
-              sum: 'Done waiting.',
+              sum: 'Sends DONE to end the wait.',
               info: 'DONE',
             }),
             ...msgOf('fact-idle', 'fact-replies', 'term-idle', 'term-tag', 'fact-rides', 'term-imap')({
@@ -783,7 +787,7 @@ export default defineLesson({
               src: MAIL,
               dst: LAPTOP,
               size: '—',
-              sum: 'a6 OK: stopped waiting.',
+              sum: 'Replies a6 OK: IDLE has ended.',
               info: 'a6 OK IDLE terminated',
             }),
             ...msgOf('term-fetch', 'fact-fetch', 'term-tag', 'fact-rides', 'term-imap')({
@@ -798,7 +802,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: MAIL,
               size: '—',
-              sum: 'a7: who’s letter 3 from, and what’s it about?',
+              sum: 'a7: asks who message 3 is from and what it’s about.',
               info: 'a7 FETCH 3 (FLAGS ENVELOPE)',
             }),
             ...msgOf('fact-fetch', 'fact-seen', 'fact-exists', 'fact-replies', 'term-flag', 'term-fetch', 'term-tag', 'fact-rides', 'term-imap')({
@@ -812,9 +816,9 @@ export default defineLesson({
               src: MAIL,
               dst: LAPTOP,
               size: '—',
-              sum: 'Letter 3 from jo@example.org: “Photos from Saturday”, unread.',
+              sum: 'Sends the details: message 3 from jo@example.org, “Photos from Saturday”, unread.',
               info: '* 3 FETCH, a7 OK',
-              st: '3 letters, 1 unread',
+              st: '3 messages, 1 unread',
               done: true,
               rows: [{ key: 'm3', cells: ['3', 'jo@example.org', 'Photos from Saturday', 'unread'] }],
             }),
@@ -828,7 +832,7 @@ export default defineLesson({
         lead: [
           {
             id: 'lead-1',
-            text: 'IMAP keeps your mailbox on the server and lets your app look into it: open a folder, read a letter, mark it, and hear about new mail the moment it arrives.',
+            text: 'IMAP keeps your mailbox on the server, and your mail app works with it there: it opens a folder, reads a message, marks it, and hears about new mail as soon as it arrives.',
             cite: [IMAP_ABSTRACT, imap('6.3.2'), imap('6.4.5'), imap('6.4.6'), imap('6.3.13')],
           },
         ],
@@ -853,13 +857,13 @@ export default defineLesson({
           },
           {
             id: 'term-select',
-            idea: 'Open a folder',
+            idea: 'The command that opens a folder',
             name: 'SELECT',
             cite: [imap('6.3.2')],
           },
           {
             id: 'term-fetch',
-            idea: 'Get letters, or just their headers',
+            idea: 'The command that gets messages, or just their headers',
             name: 'FETCH',
             cite: [imap('6.4.5')],
           },
@@ -871,13 +875,13 @@ export default defineLesson({
           },
           {
             id: 'term-store',
-            idea: 'Change a flag',
+            idea: 'The command that changes a flag',
             name: 'STORE',
             cite: [imap('6.4.6')],
           },
           {
             id: 'term-idle',
-            idea: '“Tell me when something changes”',
+            idea: 'The command that asks the server to report changes as they happen',
             name: 'IDLE',
             cite: [imap('6.3.13')],
           },
@@ -891,13 +895,13 @@ export default defineLesson({
         why: [
           {
             id: 'why-1',
-            text: 'With IMAP, the server holds the one true copy of your mailbox.',
+            text: 'With IMAP, your mailbox stays on the server, and what you change is changed there.',
             cite: [IMAP_ABSTRACT, imap('2.3.2'), MS_EXCHANGE_STAYS],
           },
           {
             id: 'why-2',
-            text: 'Every device shows the same folders, the same letters and the same read marks, and losing your laptop doesn’t lose your mail.',
-            cite: [IMAP_ABSTRACT, imap('2.3.2'), MS_EXCHANGE_STAYS, MS_IMAPPOP],
+            text: 'Every device shows the same folders, the same messages and the same read marks, and losing your laptop doesn’t lose your mail.',
+            cite: [MAIL_MODELS, IMAP_ABSTRACT, imap('2.3.2'), MS_EXCHANGE_STAYS, MS_IMAPPOP],
           },
         ],
         deep: [
@@ -914,7 +918,7 @@ export default defineLesson({
           {
             id: 'deep-sending',
             text: 'Mail is still sent with SMTP; IMAP can keep a copy in your Sent folder.',
-            cite: [IMAP_ABSTRACT, imap('7.3.1'), imap('6.3.12'), rfc('rfc-6409', '1'), MS_EXCHANGE_SENT, GOOGLE_SENT],
+            cite: [IMAP_ABSTRACT, imap('7.3.1'), imap('6.3.12'), rfc('rfc-6409', '1', true), MS_EXCHANGE_SENT, GOOGLE_SENT],
           },
           {
             id: 'deep-storage',
@@ -926,8 +930,8 @@ export default defineLesson({
           {
             id: 'fact-ports',
             label: 'Ports',
-            value: '143, 993 with TLS',
-            cite: [imap('2.1'), tls('3.2'), IANA_PORTS],
+            value: '143, 993 with TLS; a port is the number that says which program a message is for',
+            cite: [imap('2.1'), tls('3.2'), IANA_PORTS, rfc('rfc-9293', '2.2', true)],
           },
           {
             id: 'fact-commands',
@@ -944,8 +948,9 @@ export default defineLesson({
           {
             id: 'fact-versus',
             label: 'Versus POP3',
-            value: 'many devices, one mailbox; POP3 reads just one folder',
-            cite: [IMAP_ABSTRACT, imap('5.2'), rfc('rfc-1939', '1', true), MS_IMAPPOP, MS_EXCHANGE_FOLDER],
+            value:
+              'many devices, one mailbox; POP3 usually downloads mail to one device and deletes it from the server, and reads just one folder',
+            cite: [IMAP_ABSTRACT, imap('5.2'), rfc('rfc-1939', '1', true), rfc('rfc-1939', '8', true), MAIL_MODELS, MS_IMAPPOP, MS_EXCHANGE_FOLDER],
           },
           {
             id: 'fact-defined',
@@ -957,15 +962,15 @@ export default defineLesson({
             id: 'fact-rides',
             label: 'Rides on',
             value:
-              'TCP, opened with the three-way handshake (SYN, SYN-ACK, ACK); on port 993 TLS seals the line first, and every IMAP message then travels inside TLS on that TCP connection',
-            cite: [imap('2.1'), rfc('rfc-9293', '3.5', true), tls('3.2')],
+              'a TCP connection, an agreed two-way path for data between two computers, opened by three short messages, SYN, SYN-ACK and ACK, known as the TCP handshake; on port 993 TLS encrypts the connection straight away, and every IMAP message then travels inside TLS on that TCP connection',
+            cite: [imap('2.1'), rfc('rfc-9293', '3.5', true), rfc('rfc-9293', '2.2', true), rfc('rfc-9293', '4', true), tls('3.2')],
           },
           {
             id: 'fact-tls',
-            label: 'Sealing the line',
+            label: 'TLS encryption',
             value:
-              'the app’s ClientHello names the server (SNI); the server answers with its ServerHello, its certificate and Finished, and the app checks the certificate is for that name',
-            cite: [tls('3.2'), rfc('rfc-9846', '2', true), rfc('rfc-6066', '3', true), imap('11.1')],
+              'the app’s ClientHello offers the encryption methods it can use and names the server (SNI); the server picks one and answers with its ServerHello, its certificate, which proves who it is, and Finished; the app checks the certificate is for that name; the connection is then encrypted: readable only by the two ends',
+            cite: [tls('3.2'), rfc('rfc-9846', '1', true), rfc('rfc-9846', '2', true), rfc('rfc-6066', '3', true), imap('11.1')],
           },
           {
             id: 'fact-replies',
@@ -977,26 +982,27 @@ export default defineLesson({
           {
             id: 'fact-login',
             label: 'Logging in',
-            value: 'LOGIN sends your name and password, so it is used only inside TLS; AUTHENTICATE is the other way',
-            cite: [imap('6.2.3'), imap('6.2.2'), tls('3.2')],
+            value:
+              'your app has to log in before it can reach your mail: LOGIN sends your name and password, so it is used only inside TLS; AUTHENTICATE is the other way',
+            cite: [imap('3.1'), imap('6.2.3'), imap('6.2.2'), tls('3.2')],
           },
           {
             id: 'fact-exists',
             label: 'EXISTS',
-            value: 'how many letters the open folder holds: sent after SELECT, and again when new mail arrives',
+            value: 'how many messages the open folder holds: sent after SELECT, and again when new mail arrives',
             cite: [imap('7.4.1'), imap('6.3.2')],
           },
           {
             id: 'fact-fetch',
             label: 'FETCH can ask for',
             value:
-              'FLAGS; ENVELOPE (who it’s from, the subject); BODY.PEEK[], the whole letter without marking it read, which comes back as BODY[] with its length in braces',
+              'FLAGS; ENVELOPE (who it’s from, the subject); BODY.PEEK[], the whole message without marking it read, which comes back as BODY[] with its length in braces',
             cite: [imap('6.4.5'), imap('7.5.2'), imap('4.3')],
           },
           {
             id: 'fact-seen',
             label: 'Read mark',
-            value: 'the \\Seen flag; STORE +FLAGS (\\Seen) adds it, and the server answers with the letter’s new flags',
+            value: 'the \\Seen flag; STORE +FLAGS (\\Seen) adds it, and the server answers with the message’s new flags',
             cite: [imap('2.3.2'), imap('6.4.6')],
           },
           {
@@ -1022,28 +1028,28 @@ export default defineLesson({
             id: 'fact-push',
             label: 'Push, not polling',
             value: 'without IDLE an app polls, asking the server for new mail every few minutes; with IDLE the server pushes news to the app as it happens',
-            cite: [imap('6.3.13'), MS_EXCHANGE_POLL, GOOGLE_POLL, rfc('rfc-5550', '5.4.2')],
+            cite: [imap('6.3.13'), MS_EXCHANGE_POLL, GOOGLE_POLL, rfc('rfc-5550', '5.4.2'), rfc('rfc-5465', '1')],
           },
         ],
       },
       practice: [
         {
           id: 'phone-shows',
-          prompt: 'You read a letter on your laptop with IMAP. What does your phone show?',
+          prompt: 'You read a message on your laptop with IMAP. What does your phone show?',
           options: [
             {
-              text: 'The same letter, marked read.',
+              text: 'The same message, marked read.',
               feedback: 'Right. The \\Seen flag is on the server, so every device sees it.',
               cite: [imap('2.3.2')],
             },
             {
-              text: 'Nothing: the letter was downloaded and deleted.',
-              feedback: 'Not quite. That’s POP3. IMAP leaves the letter on the server.',
+              text: 'Nothing: the message was downloaded and deleted.',
+              feedback: 'Not quite. That’s POP3. IMAP leaves the message on the server.',
               cite: [rfc('rfc-1939', '1', true), IMAP_ABSTRACT, MS_EXCHANGE_STAYS],
             },
             {
-              text: 'The letter, still unread.',
-              feedback: 'Not quite. The read mark is kept on the server, so the phone sees it too.',
+              text: 'The message, still unread.',
+              feedback: 'Not quite. The read flag is kept on the server, so the phone sees it too.',
               cite: [imap('2.3.2')],
             },
           ],
@@ -1055,7 +1061,7 @@ export default defineLesson({
           options: [
             {
               text: 'Closes the connection to save power.',
-              feedback: 'Not quite. The connection stays open. IDLE asks the server to speak up when something changes.',
+              feedback: 'Not quite. The connection stays open. IDLE asks the server to report changes as they happen.',
               cite: [imap('6.3.13')],
             },
             {
@@ -1064,7 +1070,7 @@ export default defineLesson({
               cite: [imap('6.3.13'), MS_EXCHANGE_IDLE],
             },
             {
-              text: 'Deletes letters you haven’t opened.',
+              text: 'Deletes messages you haven’t opened.',
               feedback: 'Not quite. IMAP never deletes unless your app asks, with \\Deleted and EXPUNGE.',
               cite: [imap('6.4.3'), imap('2.3.2')],
             },

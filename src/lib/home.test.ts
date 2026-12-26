@@ -85,12 +85,12 @@ test('Learn ends on the sealed version: HTTPS, the next lesson, in that lesson�
   const { sealed } = homeDemo();
   const https = getLesson('what-is-https')!;
   expect(sealed).toEqual({ title: 'HTTPS', lead: https.units[0]!.learn.lead.map((s) => s.text).join(' '), url: '/how-the-internet-works/what-is-https', number: 2 });
-  expect(sealed.lead).toContain('seal the line');
+  expect(sealed.lead).toContain('sets up encryption with the site');
 });
 
 test('the sealed box reads the checked lead, word for word: two statements, one space between', () => {
   expect(homeDemo().sealed.lead).toBe(
-    'HTTPS is HTTP with one extra job before the asking: seal the line. After that the conversation is the same, but only the two ends can read it.',
+    'HTTPS is HTTP with one step added before the browser requests a page: it sets up encryption with the site. After that the requests and responses are the same, but only the two ends can read them, and nobody in between can change them unnoticed.',
   );
 });
 
@@ -202,11 +202,11 @@ test('a source’s name is its label up to the first “: ”, and a label witho
   expect(sourceName('Plain label')).toBe('Plain label');
 });
 
-test('the demo lists all 20 sources of lesson 1 in the lesson’s order, each named as the registry names it', () => {
+test('the demo lists all 21 sources of lesson 1 in the lesson’s order, each named as the registry names it', () => {
   const { sources } = homeDemo().learn;
-  expect(sources).toHaveLength(20);
-  expect(sources.slice(0, 4).map((s) => s.name)).toEqual(['RFC 9114', 'RFC 9110', 'RFC 3986', 'RFC 791']);
-  expect(sources[19]!.name).toBe('RFC 6335');
+  expect(sources).toHaveLength(21);
+  expect(sources.slice(0, 4).map((s) => s.name)).toEqual(['RFC 9110', 'RFC 9114', 'RFC 3986', 'RFC 791']);
+  expect(sources[20]!.name).toBe('RFC 6335');
   const listed = numberedSources(HTTP()).list;
   sources.forEach((s, i) => {
     expect(s.label, s.name).toBe(listed[i]!.label);
@@ -218,7 +218,7 @@ test('the demo lists all 20 sources of lesson 1 in the lesson’s order, each na
 
 test('the demo carries the lesson’s stamp, and says its sources are numbered', () => {
   const { learn } = homeDemo();
-  expect(learn.stamp).toEqual({ checked: '2026-11-11', sources: 20 });
+  expect(learn.stamp).toEqual({ checked: '2026-12-25', sources: 21 });
   expect(learn.numbered).toBe(true);
 });
 
@@ -232,7 +232,7 @@ test('a lesson that cites nothing yet has no numbers on Home either', () => {
 
 test('a stamp that counts differently from the list makes the demo throw, naming the lesson and both counts', () => {
   swapIn('what-is-http', (u) => { u.references[1] = { ...u.references[1]!, url: u.references[0]!.url }; });
-  expect(() => homeDemo()).toThrow(/(?=.*what-is-http)(?=.*\b19\b)(?=.*\b20\b)/);
+  expect(() => homeDemo()).toThrow(/(?=.*what-is-http)(?=.*\b20\b)(?=.*\b21\b)/);
 });
 
 // ---------------------------------------------------------------- the page on the laptop follows the lesson's cues

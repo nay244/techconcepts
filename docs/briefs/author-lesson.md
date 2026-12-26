@@ -49,3 +49,14 @@ Keep your working notes: after the lesson passes its check you will be asked for
 
 - **A scene's legend and every label on the figure is a traced item.** Switch's second check held on its legend "Frame for everyone": the scene's traces did not name the parts that state a broadcast. List every legend and label in the scene's backing and give each a Learn part on its traces.
 - **Each half of a claim, and each item of a list, needs its own two publishers** (or a defining document). The first checks of Packets and Switch each held one half of one claim on one publisher.
+
+## A voice rewrite (2026-12-25, direction 2.157)
+
+When your prompt says **voice rewrite**, the lesson is already cited and checked, and the job is its words. `docs/voice.md` is the guide. For this job, this section replaces "The lesson's words" in your standing instructions and "What must stay" above, where they say to keep the wording.
+
+- **Rewrite every reader-visible sentence that breaks the guide**: purpose line, summary and hook, description, step subtitles, narratives, log lines (`sum`, `plain`), statuses, step facts, Learn's lead, term ideas, why, facts, and Practice. **Leave a sentence that already keeps to it word for word.** Go deeper is mostly right already.
+- **What stays:** the step titles, their order and events, the figure (parties, labels, layers, start), `info` and the other technical log fields, times, addresses, the term `name`s, every `id`, and the questions with their option counts and answers.
+- **Rewrite Learn first**, since the rest traces to it. A Learn statement may say the same thing in better words, or less. It may say more only when a passage of a section it cites states it. The lesson's last fact-check report (`docs/fact-checks/<slug>.md`) quotes the passage behind every cited item: use it before fetching a page.
+- **Then the parts that trace.** Everything a Watch or Overview part says must still be stated by a Learn part on its own `traces`. The Overview description is no longer an analogy, so its `backing` becomes `{ traces: [...] }`.
+- The limits hold: hook 80 words, narrative 120, Go deeper 90.
+- Report every changed sentence, old beside new, in the file your prompt names.

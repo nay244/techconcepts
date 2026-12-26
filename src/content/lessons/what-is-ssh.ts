@@ -5,16 +5,15 @@ import { cite } from '../sources';
 
 /**
  * SSH, lesson 13 of How the Internet Works’ 14. Version lines first, then each side’s lists (KEXINIT), then the key
- * exchange, where the server’s host key is checked and NEWKEYS seals the line. The laptop logs in with a key, opens
- * a session channel and a shell, and each keystroke crosses sealed and comes back as its echo. The line stays open,
- * and sealed, to the end.
+ * exchange, where the server’s host key is checked and NEWKEYS turns encryption on. The laptop logs in with a key, opens
+ * a session channel and a shell, and each keystroke crosses encrypted and comes back as its echo. The connection stays
+ * open, and encrypted, to the end.
  *
  * The words are the approved mockup's (internet-v2.html, from FIGS/protocols-apps.mjs), changed only where a source
  * does not state them. RFC 4251 to 4254 define SSH, so their citations are marked as the defining standard where the
  * claim is about the thing each defines; no vendor page is. The addresses (RFC 1918 and RFC 5737), the example names,
  * the clock times, the laptop’s port, the prompt, the channel number, the file names and OpenSSH’s version are
- * example data. No message size is shown: no source states one. The speaking tube (Overview description) is an
- * analogy and cites nothing. No standard places SSH at an OSI layer; the badge rests on Cloudflare’s and Baeldung’s
+ * example data. No message size is shown: no source states one. No standard places SSH at an OSI layer; the badge rests on Cloudflare’s and Baeldung’s
  * pages.
  */
 
@@ -149,7 +148,7 @@ const agreed: TableDef = {
   ],
   keyColumn: 'item',
   initialRows: [],
-  empty: 'Nothing yet. The two sides haven’t spoken.',
+  empty: 'Nothing yet. The two sides haven’t exchanged any messages.',
 };
 
 const mockup = messagesFor(agreed);
@@ -167,11 +166,11 @@ const msgOf =
 export default defineLesson({
   slug: 'what-is-ssh',
   title: 'SSH',
-  subtitle: 'Remote control, sealed',
+  subtitle: 'Encrypted remote login',
   level: 'beginner',
   certTags: [],
   summary:
-    'SSH lets you type commands on a computer somewhere else as if you were sitting at it, through a sealed line. It’s a standard way to log in to servers from afar.',
+    'SSH gives you a command line on another computer over an encrypted connection. It’s a standard way to log in to servers and manage them from somewhere else.',
   figure: 'net-map',
   backing: { traces: ['fact-purpose', 'lead-1', 'why-3', 'fact-newkeys'] },
   units: [
@@ -179,14 +178,14 @@ export default defineLesson({
       id: 'ssh',
       name: 'SSH',
       fullName: 'Secure Shell',
-      purpose: 'Remote control, sealed',
+      purpose: 'Encrypted remote login',
       group: 'security',
       // No standard puts SSH at an OSI layer (RFC 4251 speaks of its own transport, authentication and connection
       // layers), so the badge rests on two publishers: Cloudflare’s page and Baeldung’s tutorial.
       osi: { layers: [7], cite: [CF_OSI, BAELDUNG_OSI] },
       backing: { traces: ['fact-name', 'fact-purpose'] },
       scene: {
-        title: 'A sealed line for typing on a faraway server',
+        title: 'Running a command on another computer over SSH',
         views: ['network', 'sequence'],
         layers: ['ssh:host'],
         labels: { laptop: 'Opening a terminal', url: 'Terminal' },
@@ -200,11 +199,11 @@ export default defineLesson({
         backing: { traces: ['lead-1', 'fact-purpose', 'term-shell', 'fact-session', 'fact-port'] },
       },
       overview: {
-        hook: 'SSH lets you type commands on a computer somewhere else as if you were sitting at it, through a sealed line. It’s a standard way to log in to servers from afar.',
+        hook: 'SSH gives you a command line on another computer over an encrypted connection. It’s a standard way to log in to servers and manage them from somewhere else.',
         hookBacking: { traces: ['fact-purpose', 'lead-1', 'why-3', 'fact-newkeys'] },
         description:
-          'Picture a long, private speaking tube from your desk to a machine room far away. Whatever you type comes out at the other end and the machine’s answers come back, and nobody can listen in or slip in words of their own. Here you log in to srv.example.net and run a command.',
-        backing: { analogy: true },
+          'What you type goes to the server and its output comes back, and nobody in between can read it or change it unnoticed. Before SSH, people used Telnet, which sent everything as plain text. SSH also checks that the server is the one you meant, and warns you if its key has changed. You can log in with a key instead of a password. Here you log in to srv.example.net and run a command.',
+        backing: { traces: ['fact-typing', 'fact-session', 'fact-purpose', 'why-1', 'why-2', 'fact-hostkey', 'fact-logins', 'fact-command'] },
         facts: [
           { label: 'Used for', value: 'running servers, and copying files (SFTP, scp)', backing: { traces: ['fact-also', 'deep-2', 'why-3'] } },
           { label: 'Port', value: 'TCP 22', backing: { traces: ['fact-port', 'fact-rides'] } },
@@ -217,9 +216,9 @@ export default defineLesson({
         {
           id: 'version-exchange',
           title: 'Version Exchange',
-          sub: 'Swap versions',
+          sub: 'Each side names its version and software',
           narrative:
-            'You type ssh alex@srv.example.net. After the TCP hello on **port 22**, both sides introduce themselves with one line of text: “SSH-2.0”, the protocol version, then the software’s name. That’s the **version exchange**. Nothing is sealed yet; the next two steps build the seal.',
+            'You type ssh alex@srv.example.net. Your laptop first opens a connection, an agreed two-way path for data between two computers, to **port 22**. That takes three short messages, SYN, SYN-ACK and ACK, known as the TCP handshake. Each side then sends one line of text: “SSH-2.0”, the protocol version, then the software’s name and version. This **version exchange** tells each side what the other is running. Nothing is encrypted yet; the next two steps set that up.',
           deep: [
             {
               text: 'The line is SSH-protoversion-softwareversion, here SSH-2.0-OpenSSH_9.9 on both sides.',
@@ -230,15 +229,15 @@ export default defineLesson({
               cite: [d('rfc-4253', '5'), CISCO_V2, cite('nist-ir-7966', '3.1', { url: NIST_IR_URL })],
             },
             {
-              text: 'The line is sent before anything is sealed, so anyone watching can read which software a server runs.',
+              text: 'The line is sent before anything is encrypted, so anyone watching can read which software a server runs.',
               cite: [d('rfc-4253', '4.2'), d('rfc-4253', '6.3'), CISCO_VERSION_LINE],
             },
           ],
           facts: [
             { label: 'To', value: 'srv.example.net, 203.0.113.22', backing: { example: true } },
             { label: 'Port', value: '22', backing: { traces: ['fact-port'] } },
-            { label: 'Both say', value: 'SSH-2.0-OpenSSH_9.9', backing: { traces: ['term-version', 'fact-version'] } },
-            { label: 'Sealed?', value: 'not yet', backing: { traces: ['fact-newkeys'] } },
+            { label: 'Both send', value: 'SSH-2.0-OpenSSH_9.9', backing: { traces: ['term-version', 'fact-version'] } },
+            { label: 'Encrypted?', value: 'not yet', backing: { traces: ['fact-newkeys'] } },
           ],
           events: [
             ...msgOf(
@@ -257,7 +256,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: HOST,
               size: '—',
-              sum: 'Hello, can we talk?',
+              sum: 'Asks to open a connection.',
               info: 'SYN',
             }),
             ...msgOf(
@@ -276,7 +275,7 @@ export default defineLesson({
               src: HOST,
               dst: LAPTOP,
               size: '—',
-              sum: 'Yes, I hear you.',
+              sum: 'Accepts the connection.',
               info: 'SYN-ACK',
             }),
             ...msgOf(
@@ -295,7 +294,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: HOST,
               size: '—',
-              sum: 'Connected.',
+              sum: 'Confirms. The connection is open.',
               info: 'ACK',
               st: 'Connecting',
               conn: ['open', 'laptop>host'],
@@ -316,7 +315,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: HOST,
               size: '—',
-              sum: 'I speak SSH 2.0, with OpenSSH.',
+              sum: 'Gives its SSH version and software: 2.0, OpenSSH.',
               info: 'SSH-2.0-OpenSSH_9.9',
             }),
             ...msgOf(
@@ -336,9 +335,9 @@ export default defineLesson({
               src: HOST,
               dst: LAPTOP,
               size: '—',
-              sum: 'So do I.',
+              sum: 'Gives the same version and software.',
               info: 'SSH-2.0-OpenSSH_9.9',
-              st: 'Connected, not sealed',
+              st: 'Connected, not encrypted',
               known: true,
               rows: [{ key: 'ver', cells: ['Version', 'SSH 2.0'] }],
             }),
@@ -348,9 +347,9 @@ export default defineLesson({
         {
           id: 'algorithm-negotiation',
           title: 'Algorithm Negotiation',
-          sub: 'Pick the tools',
+          sub: 'Both sides choose the same methods',
           narrative:
-            'Next, each side sends a list of everything it can use: ways to make keys, kinds of lock, kinds of ID. This is **KEXINIT**. Each list is in order of preference, and both sides pick the first item on the client’s list that the server also has. Both sides work it out the same way.',
+            'Before the two sides can make keys, they have to agree on how. Each sends a list of the methods it can use: ways to make keys, ciphers (encryption methods) and types of host key. This message is **KEXINIT**. Each list is in order of preference, and both sides pick the first item on the client’s list that the server also has. Both sides work it out the same way.',
           deep: [
             {
               text: 'The main kinds chosen are key exchange (here sntrup761x25519-sha512, which mixes X25519 with a post-quantum method; a newer choice, mlkem768x25519-sha256, pairs X25519 with ML-KEM), host key type (ssh-ed25519), cipher (chacha20-poly1305@openssh.com or aes256-gcm) and MAC, which AES-GCM builds in. Compression is usually none.',
@@ -394,7 +393,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: HOST,
               size: '—',
-              sum: 'Here’s everything I can use, best first.',
+              sum: 'Lists the methods it can use, best first.',
               info: 'SSH_MSG_KEXINIT (client lists)',
             }),
             ...msgOf(
@@ -415,9 +414,9 @@ export default defineLesson({
               src: HOST,
               dst: LAPTOP,
               size: '—',
-              sum: 'And here’s my list.',
+              sum: 'Sends its own list of methods.',
               info: 'SSH_MSG_KEXINIT (server lists)',
-              st: 'Tools agreed',
+              st: 'Methods agreed',
               known: true,
               rows: [
                 { key: 'kex', cells: ['Key exchange', 'sntrup761x25519-sha512'] },
@@ -430,17 +429,17 @@ export default defineLesson({
         {
           id: 'key-exchange-and-host-key-check',
           title: 'Key Exchange and Host Key Check',
-          sub: 'Make shared keys, check the server’s ID',
+          sub: 'Make shared keys and check the server',
           narrative:
-            'Now the clever part. Each side sends the public half of a key it just made. Combining the other side’s public half with its own secret half gives both of them the same **shared secret**, which never crosses the network. The server also signs the exchange with its **host key**, its permanent ID. Your laptop looks that key up in its list of servers it knows, **known_hosts**. The first time, it asks you to check the key’s fingerprint; after that it checks by itself. Then both sides say **NEWKEYS**, and the line is sealed.',
+            'The two sides now need keys that only they have, and your laptop needs to know it has reached the right server. In the **key exchange**, each side sends the public half of a new key and keeps the other half. Both work out the same **shared secret**, which never crosses the network. The server also signs the exchange with its **host key**, the key a server proves its identity with. Your laptop looks for that key in **known_hosts**, its list of servers it knows. The first time, it asks you to check the key’s fingerprint. If the key later changes, ssh warns you. Then each side sends **NEWKEYS**, and everything after it is encrypted.',
           deep: [
             {
               text: 'The exchange works like Diffie-Hellman (here X25519 combined with a post-quantum method).',
               cite: [d('rfc-9941', '3'), d('rfc-9941', '1'), d('rfc-4253', '8')],
             },
             {
-              text: 'If a server’s host key ever changes, ssh warns you loudly, because that’s exactly what an attacker in the middle would look like.',
-              cite: [r('rfc-4251', '9.3.4'), OPENBSD_WARNS],
+              text: 'If a server’s host key ever changes, ssh warns you, because that’s exactly what an attacker in the middle would look like.',
+              cite: [d('rfc-4251', '9.3.4'), OPENBSD_WARNS],
             },
             {
               text: 'Fingerprints look like SHA256: followed by a long string of characters.',
@@ -455,7 +454,7 @@ export default defineLesson({
             { label: 'Shared secret', value: 'made on both sides, never sent', backing: { traces: ['term-kex', 'fact-secret'] } },
             { label: 'Host key', value: 'ssh-ed25519, signs the exchange', backing: { traces: ['term-hostkey', 'fact-hostkey', 'fact-algorithms'] } },
             { label: 'Checked against', value: '~/.ssh/known_hosts', backing: { traces: ['term-knownhosts', 'fact-hostkey'] } },
-            { label: 'Then', value: 'NEWKEYS: sealed', backing: { traces: ['fact-newkeys'] } },
+            { label: 'Then', value: 'NEWKEYS: encrypted', backing: { traces: ['fact-newkeys'] } },
           ],
           events: [
             ...msgOf(
@@ -475,7 +474,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: HOST,
               size: '—',
-              sum: 'Here’s the public half of my key.',
+              sum: 'Sends the public half of a new key.',
               info: 'SSH_MSG_KEX_ECDH_INIT',
             }),
             ...msgOf(
@@ -499,7 +498,7 @@ export default defineLesson({
               src: HOST,
               dst: LAPTOP,
               size: '—',
-              sum: 'Here’s my public half, my host key, and my signature on all of it.',
+              sum: 'Sends its public half, its host key and a signature over the exchange.',
               info: 'SSH_MSG_KEX_ECDH_REPLY, host key ssh-ed25519',
               rows: [{ key: 'host', cells: ['Host key', 'ssh-ed25519, matches known_hosts'] }],
             }),
@@ -521,7 +520,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: HOST,
               size: '—',
-              sum: 'Your ID checks out. My keys are ready.',
+              sum: 'Accepts the host key and switches to the new keys.',
               info: 'SSH_MSG_NEWKEYS',
             }),
             ...msgOf(
@@ -543,9 +542,9 @@ export default defineLesson({
               src: HOST,
               dst: LAPTOP,
               size: '—',
-              sum: 'Mine too. Sealed from here.',
+              sum: 'Switches to the new keys too.',
               info: 'SSH_MSG_NEWKEYS',
-              st: 'Sealed, server checked',
+              st: 'Encrypted, server checked',
               known: true,
               conn: ['seal', 'laptop>host'],
             }),
@@ -557,7 +556,7 @@ export default defineLesson({
           title: 'Public-Key Authentication',
           sub: 'Log in with a key',
           narrative:
-            'Your laptop knows the server is real; now you prove who you are. Instead of a password you use a **key pair**: a private key that never leaves your laptop, and its public half, which you put on the server earlier. Your laptop asks, “May I log in as alex with this public key?” The server says that key is allowed. Your laptop then signs the session with the private key, and the server checks the signature. “Success.” That’s **public-key authentication**, and nothing secret ever crosses.',
+            'Your laptop has checked the server; now the server has to check you. Instead of a password you use a **key pair**: a private key that never leaves your laptop, and its public half, which you put on the server earlier. Your laptop sends the public key and asks whether it’s allowed for alex. When the server says it is, your laptop signs the session with the private key, and the server checks the signature and reports success. This is **public-key authentication**, and no secret ever crosses the network.',
           deep: [
             {
               text: 'First the laptop asks for the login service, and the server accepts.',
@@ -572,7 +571,7 @@ export default defineLesson({
               cite: [d('rfc-4253', '7.2'), d('rfc-4252', '7'), d('rfc-4252', '1')],
             },
             {
-              text: 'Passwords also work, inside the seal, but keys are safer, and a passphrase can protect the private key.',
+              text: 'Passwords also work, over the encrypted connection, but keys are safer, and a passphrase can protect the private key.',
               cite: [d('rfc-4252', '8'), MS_BRUTE_FORCE, r('rfc-4251', '9.4.5'), d('rfc-4252', '7'), r('rfc-4251', '9.4.4')],
             },
             {
@@ -604,7 +603,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: HOST,
               size: '—',
-              sum: 'May I log in as alex, with this public key?',
+              sum: 'Asks to log in as alex with this public key.',
               info: 'SSH_MSG_USERAUTH_REQUEST, publickey, ssh-ed25519',
             }),
             ...msgOf(
@@ -624,7 +623,7 @@ export default defineLesson({
               src: HOST,
               dst: LAPTOP,
               size: '—',
-              sum: 'That key is allowed. Prove it’s yours.',
+              sum: 'Says this public key is allowed.',
               info: 'SSH_MSG_USERAUTH_PK_OK',
             }),
             ...msgOf(
@@ -644,7 +643,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: HOST,
               size: '—',
-              sum: 'Here’s my signature, made with the private key.',
+              sum: 'Sends a signature made with the private key.',
               info: 'SSH_MSG_USERAUTH_REQUEST, with signature',
             }),
             ...msgOf(
@@ -664,7 +663,7 @@ export default defineLesson({
               src: HOST,
               dst: LAPTOP,
               size: '—',
-              sum: 'The signature checks out. Welcome, alex.',
+              sum: 'Checks the signature and logs alex in.',
               info: 'SSH_MSG_USERAUTH_SUCCESS',
               st: 'Logged in as alex',
               known: true,
@@ -678,7 +677,7 @@ export default defineLesson({
           title: 'Channel Open',
           sub: 'Open a session',
           narrative:
-            'One SSH connection can carry several conversations at once, each in its own **channel**. Your laptop opens a channel for a **session**, asks for a terminal of a given size, and asks the server to start a **shell**, the program that reads your commands. The server confirms, and a prompt appears: alex@srv:~$.',
+            'One SSH connection can carry many separate conversations at once, each in its own **channel**. Your laptop opens a channel for a **session**, asks for a terminal of a given size, and asks the server to start a **shell**, the program that reads your commands. The server confirms, and a prompt appears: alex@srv:~$.',
           deep: [
             {
               text: 'Channel types include session (a shell or one command), direct-tcpip (forwarding a port from your side) and forwarded-tcpip (forwarding a port from the server’s side).',
@@ -717,7 +716,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: HOST,
               size: '—',
-              sum: 'Open a session channel, please.',
+              sum: 'Asks to open a channel for a session.',
               info: 'SSH_MSG_CHANNEL_OPEN session',
             }),
             ...msgOf(
@@ -738,7 +737,7 @@ export default defineLesson({
               src: HOST,
               dst: LAPTOP,
               size: '—',
-              sum: 'Channel 0 is open.',
+              sum: 'Confirms that channel 0 is open.',
               info: 'SSH_MSG_CHANNEL_OPEN_CONFIRMATION, channel 0',
             }),
             ...msgOf(
@@ -758,7 +757,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: HOST,
               size: '—',
-              sum: 'A terminal, 80 by 24, and start a shell.',
+              sum: 'Asks for an 80 by 24 terminal, then a shell.',
               info: 'CHANNEL_REQUEST pty-req, then shell',
             }),
             ...msgOf(
@@ -792,12 +791,12 @@ export default defineLesson({
         {
           id: 'interactive-session',
           title: 'Interactive Session',
-          sub: 'Each keystroke is a packet',
+          sub: 'Each keystroke is sent encrypted',
           narrative:
-            'You type ls and press Enter. Each key goes to the server as you type it, in its own small sealed packet, and the server sends the letter back so it appears on your screen. That’s the **echo**. When you press Enter, the server runs the command and sends back what it printed. All of these packets are sealed, so a watcher sees only small bursts of data.',
+            'You type ls and press Enter. Each key goes to the server as you type it, in its own small encrypted packet, and the server sends the letter back so it appears on your screen. That’s the **echo**. When you press Enter, the server runs the command and sends back what it printed. All of these packets are encrypted. A watcher can’t read what’s in them, but can still see their size and timing.',
           deep: [
             {
-              text: 'Each keystroke packet is mostly wrapping: the smallest SSH packet is about 28 bytes.',
+              text: 'Most of a keystroke packet isn’t the keystroke: the smallest SSH packet is about 28 bytes.',
               cite: [d('rfc-4253', '5.3')],
             },
             {
@@ -811,9 +810,9 @@ export default defineLesson({
           ],
           facts: [
             { label: 'You type', value: 'l, s, Enter', backing: { example: true } },
-            { label: 'Each key', value: 'one sealed packet, echoed back', backing: { traces: ['fact-typing'] } },
+            { label: 'Each key', value: 'one encrypted packet, echoed back', backing: { traces: ['fact-typing'] } },
             { label: 'Output', value: 'the list of files', backing: { example: true } },
-            { label: 'A watcher sees', value: 'small sealed bursts only', backing: { traces: ['fact-typing', 'fact-newkeys'] } },
+            { label: 'A watcher sees', value: 'packet sizes and timing, not what you type', backing: { traces: ['fact-typing', 'fact-newkeys'] } },
           ],
           events: [
             ...msgOf(
@@ -835,8 +834,8 @@ export default defineLesson({
               src: LAPTOP,
               dst: HOST,
               size: '—',
-              sum: 'The letter l.',
-              info: 'CHANNEL_DATA: 1 byte (sealed)',
+              sum: 'Sends the letter l.',
+              info: 'CHANNEL_DATA: 1 byte (encrypted)',
             }),
             ...msgOf(
               'fact-typing',
@@ -857,7 +856,7 @@ export default defineLesson({
               src: HOST,
               dst: LAPTOP,
               size: '—',
-              sum: 'l, to show on your screen.',
+              sum: 'Echoes l back to your screen.',
               info: 'CHANNEL_DATA: echo',
             }),
             ...msgOf(
@@ -879,8 +878,8 @@ export default defineLesson({
               src: LAPTOP,
               dst: HOST,
               size: '—',
-              sum: 'The letter s.',
-              info: 'CHANNEL_DATA: 1 byte (sealed)',
+              sum: 'Sends the letter s.',
+              info: 'CHANNEL_DATA: 1 byte (encrypted)',
             }),
             ...msgOf(
               'fact-typing',
@@ -901,7 +900,7 @@ export default defineLesson({
               src: HOST,
               dst: LAPTOP,
               size: '—',
-              sum: 's, to show on your screen.',
+              sum: 'Echoes s back to your screen.',
               info: 'CHANNEL_DATA: echo',
             }),
             ...msgOf(
@@ -924,8 +923,8 @@ export default defineLesson({
               src: LAPTOP,
               dst: HOST,
               size: '—',
-              sum: 'Enter: run it.',
-              info: 'CHANNEL_DATA: 1 byte (sealed)',
+              sum: 'Sends Enter, so the command runs.',
+              info: 'CHANNEL_DATA: 1 byte (encrypted)',
             }),
             ...msgOf(
               'fact-typing',
@@ -945,7 +944,7 @@ export default defineLesson({
               src: HOST,
               dst: LAPTOP,
               size: '—',
-              sum: 'notes.txt   reports   site',
+              sum: 'Sends the output: notes.txt   reports   site',
               info: 'CHANNEL_DATA: the command’s output',
               st: 'Ran ls',
               done: true,
@@ -958,50 +957,50 @@ export default defineLesson({
         lead: [
           {
             id: 'lead-1',
-            text: 'SSH built a sealed line, checked that the server was the right one, let you in with a key, then carried every keystroke across.',
-            cite: [d('rfc-4251', '1'), d('rfc-4252', '7'), d('rfc-4254', '6.6')],
+            text: 'SSH set up an encrypted connection, checked that the server was the one you meant, logged you in with a key, then carried every keystroke to the server.',
+            cite: [d('rfc-4251', '1'), d('rfc-4251', '4.1'), d('rfc-4252', '7'), d('rfc-4254', '6.6')],
           },
         ],
         terms: [
           {
             id: 'term-version',
-            idea: 'Both sides say which version and which software they run',
+            idea: 'Each side says which SSH version and which software it runs',
             name: 'Version exchange',
             cite: [d('rfc-4253', '4.2')],
           },
           {
             id: 'term-kexinit',
-            idea: 'Lists of what each side can use',
+            idea: 'The message where each side lists the methods it can use',
             name: 'Algorithm negotiation (KEXINIT)',
             cite: [d('rfc-4253', '7.1')],
           },
           {
             id: 'term-kex',
-            idea: 'The same secret, made on both sides, never sent',
+            idea: 'How both sides work out the same secret without sending it',
             name: 'Key exchange',
             cite: [d('rfc-4253', '8'), d('rfc-9941', '3'), r('rfc-7748', '6.1')],
           },
           {
             id: 'term-hostkey',
-            idea: 'The server’s permanent ID',
+            idea: 'The key a server proves its identity with',
             name: 'Host key',
             cite: [d('rfc-4251', '4.1'), d('rfc-4253', '8')],
           },
           {
             id: 'term-knownhosts',
-            idea: 'Your list of servers you’ve checked',
+            idea: 'Your list of servers and their saved host keys',
             name: 'known_hosts',
             cite: [d('rfc-4251', '4.1'), MS_KNOWN, CISCO_KNOWN],
           },
           {
             id: 'term-keypair',
-            idea: 'A private key that stays home, and its public half on the server',
+            idea: 'A private key that stays on your computer, and a public half that goes on the server',
             name: 'Key pair',
             cite: [d('rfc-4252', '7'), MS_PRIVATE_HOME, MS_PUBLIC_HALF],
           },
           {
             id: 'term-channel',
-            idea: 'One conversation inside the connection',
+            idea: 'One separate conversation inside the connection',
             name: 'Channel',
             cite: [d('rfc-4254', '5')],
           },
@@ -1015,7 +1014,7 @@ export default defineLesson({
         pattern: {
           id: 'pattern',
           names: ['Version Exchange', 'Negotiation', 'Key Exchange', 'Authentication', 'Channel'],
-          note: 'Every SSH login goes this way. The seal is on from the key exchange onward.',
+          note: 'Every SSH login goes this way. Everything after the key exchange is encrypted.',
           cite: [d('rfc-4253', '4.2'), d('rfc-4253', '7.1'), d('rfc-4253', '8'), d('rfc-4252', '1'), d('rfc-4254', '5'), d('rfc-4251', '1'), d('rfc-4253', '7.3')],
         },
         why: [
@@ -1026,12 +1025,12 @@ export default defineLesson({
           },
           {
             id: 'why-2',
-            text: 'SSH gave the same remote control with a seal, a check that the server is real, and logins that need no password at all.',
+            text: 'SSH does the same job over an encrypted connection, checks that you’ve reached the right server, and lets you log in with a key instead of a password.',
             cite: [d('rfc-4251', '1'), d('rfc-4251', '4.1'), d('rfc-4252', '7')],
           },
           {
             id: 'why-3',
-            text: 'Administrators use it to manage remote machines, from servers to routers.',
+            text: 'Administrators use it as a standard way to log in to and manage remote machines, from servers to routers.',
             cite: [MS_ADMINS, NIST_IR_BASICS, CISCO_INTRO],
           },
         ],
@@ -1071,8 +1070,8 @@ export default defineLesson({
           {
             id: 'fact-tcp',
             label: 'TCP connection',
-            value: 'opened by a handshake of three messages (SYN, SYN-ACK, ACK)',
-            cite: [d('rfc-9293', '3.5')],
+            value: 'an agreed two-way path for data between two computers, opened by the TCP handshake of three short messages (SYN, SYN-ACK, ACK)',
+            cite: [d('rfc-9293', '3.5'), d('rfc-9293', '2.2'), d('rfc-9293', '4')],
           },
           {
             id: 'fact-rides',
@@ -1082,7 +1081,7 @@ export default defineLesson({
           },
           {
             id: 'fact-choice',
-            label: 'Choosing tools',
+            label: 'Choosing methods',
             value: 'each side sends its list of what it can use, best first, as key exchange begins; both then take the first item on the client’s list that the server also has',
             cite: [d('rfc-4253', '7.1'), d('rfc-4253', '4.2')],
           },
@@ -1096,12 +1095,12 @@ export default defineLesson({
             id: 'fact-hostkey',
             label: 'Host key',
             value:
-              'the server sends it in its key exchange reply and signs the exchange with it; your laptop checks it against its list of known servers (~/.ssh/known_hosts), and the first time asks you to check the key’s fingerprint',
-            cite: [d('rfc-4253', '8'), d('rfc-4251', '4.1'), MS_FINGERPRINT, MS_KNOWN, CISCO_KNOWN],
+              'the server sends it in its key exchange reply and signs the exchange with it; your laptop checks it against its list of known servers (~/.ssh/known_hosts), and the first time asks you to check the key’s fingerprint; if the key later differs from the saved one, ssh warns you',
+            cite: [d('rfc-4253', '8'), d('rfc-4251', '4.1'), d('rfc-4251', '9.3.4'), OPENBSD_WARNS, MS_FINGERPRINT, MS_KNOWN, CISCO_KNOWN],
           },
           {
             id: 'fact-newkeys',
-            label: 'Seal starts',
+            label: 'Encryption starts',
             value: 'when both sides have sent NEWKEYS, at the end of the key exchange; from then on every message is encrypted and checked with the new keys',
             cite: [d('rfc-4253', '7.3'), d('rfc-4253', '6.3'), d('rfc-4253', '6.4'), d('rfc-4253', '4.2')],
           },
@@ -1116,14 +1115,14 @@ export default defineLesson({
             id: 'fact-session',
             label: 'Session',
             value:
-              'opened as a channel, which each side knows by a number, here 0 (one connection carries many channels at once); pty-req asks for a terminal (such as 80 by 24), then shell starts one; output comes back as CHANNEL_DATA',
+              'opened as a channel, which each side knows by a number, here 0 (one connection carries many channels at once); pty-req asks for a terminal (such as 80 by 24), then the shell request starts the shell; output comes back as CHANNEL_DATA',
             cite: [d('rfc-4254', '5'), d('rfc-4254', '6.1'), d('rfc-4254', '6.2'), d('rfc-4254', '6.5'), d('rfc-4254', '6.6')],
           },
           {
             id: 'fact-typing',
             label: 'Typing',
             value:
-              'each key goes as you type, as one byte in its own small sealed packet, and the server’s terminal echoes it back; a watcher can see only the size and timing of the packets',
+              'each key goes as you type, as one byte in its own small encrypted packet, and the server’s terminal echoes it back; a watcher can’t read what is typed, but can still see the size and timing of the packets',
             cite: [d('rfc-4253', '5.3'), d('rfc-4254', '8'), d('rfc-4254', '6.2'), r('rfc-4251', '9.3.9'), OPENBSD_OBSCURE, d('rfc-4253', '6.3')],
           },
           {
@@ -1146,14 +1145,14 @@ export default defineLesson({
           {
             id: 'fact-purpose',
             label: 'Purpose',
-            value: 'secure remote login: typing commands on another computer over a line that others on the way can’t read or change',
+            value: 'secure remote login: a command line on another computer, over an encrypted connection that others on the way can’t read or change unnoticed',
             cite: [d('rfc-4251', '1'), d('rfc-4254', '1'), NIST_IR_BASICS],
           },
           {
             id: 'fact-secret',
             label: 'Shared secret',
-            value: 'each side combines the other’s public key with its own private one and gets the same secret, which never crosses the network',
-            cite: [d('rfc-4253', '8'), d('rfc-9941', '3'), r('rfc-7748', '6.1')],
+            value: 'each side combines the other’s public key with its own private one and gets the same secret, which never crosses the network; the keys that encrypt the connection are made from it',
+            cite: [d('rfc-4253', '8'), d('rfc-4253', '7.2'), d('rfc-9941', '3'), r('rfc-7748', '6.1')],
           },
           {
             id: 'fact-command',
@@ -1182,7 +1181,7 @@ export default defineLesson({
             },
             {
               text: 'Your password has expired.',
-              feedback: 'Not quite. The host key is the server’s ID, not your login.',
+              feedback: 'Not quite. The host key identifies the server; it has nothing to do with your password.',
               cite: [d('rfc-4251', '4.1'), d('rfc-4252', '8')],
             },
             {
@@ -1208,7 +1207,7 @@ export default defineLesson({
               cite: [d('rfc-4252', '7'), OPENBSD_AGENT],
             },
             {
-              text: 'Your password, sealed.',
+              text: 'Your password, encrypted.',
               feedback: 'Not quite. With a key, no password is sent at all.',
               cite: [d('rfc-4252', '7'), d('rfc-4252', '8')],
             },
