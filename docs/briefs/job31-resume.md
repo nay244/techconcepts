@@ -1,5 +1,7 @@
 # Job 31: where it stopped on 2026-12-26, and how to go on
 
+Resumed the same morning: both open units went back to their builders from the tips below.
+
 Read this first, then `plan.md`. Nothing is pushed, merged to `main` or deployed. Delete this file when the job is done.
 
 ## In `redesign` (tip before these notes: `e5cfed5`)
