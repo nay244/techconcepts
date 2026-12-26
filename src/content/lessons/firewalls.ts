@@ -11,8 +11,8 @@ import { cite, SOURCES } from '../sources';
  * connections it let in, so their replies get back out. Step 6 moves the
  * catch-all to the top and shows a shadowed rule.
  *
- * The words are the approved mockup's (FIGS/firewall-lesson.mjs, built into
- * firewalls-v1.html), changed only where a source does not state them. Every
+ * The words are written in the lessons' voice (`docs/voice.md`), for an adult
+ * who is new to IT, and say only what a cited source states. Every
  * decision is the engine's: the helpers work each visit out with
  * `evaluateRules`, and `checkResults`, at the end of this file, works them out
  * again from what the lesson shows, so a decision that changes stops the build
@@ -24,9 +24,8 @@ import { cite, SOURCES } from '../sources';
  * of Go deeper (step 4) is about. The addresses (RFC 5737 and RFC 1918), the
  * clients' ports, the rule list (its three rules, their order and what each is
  * for) and the story (the next day's tidy-up) are example data. No message size
- * is shown: the log has no size column. The guard at the gate (Overview hook)
- * is an analogy. No standard places a firewall at an OSI layer; the badge rests
- * on three vendors' pages.
+ * is shown: the log has no size column. The lesson uses no analogy. No standard
+ * places a firewall at an OSI layer; the badge rests on three vendors' pages.
  */
 
 // ---------------------------------------------------------------- citations
@@ -101,6 +100,7 @@ const MS_ADDRESSES_CHANGE = vendor('microsoft-azure-network-best-practices', 'Lo
 const MS_VPN = vendor('microsoft-azure-network-best-practices', 'Disable RDP and SSH access to virtual machines', 'Point-to-site VPN is more secure than direct RDP or SSH connections');
 
 // Palo Alto Networks
+const PA_WHAT = vendor('paloalto-firewall', 'What Is a Firewall?', 'Firewalls act as barriers between private and external networks');
 const PA_STATEFUL_TYPE = vendor('paloalto-firewall-types', 'Stateful Inspection Firewall', 'Located at Layers 3 and 4 of the Open Systems Interconnection');
 const PA_STATEFUL_WORKS = vendor('paloalto-stateful-firewall', 'How Does Stateful Inspection Work?', 'If a packet does not match an existing connection');
 const PA_STATELESS = vendor('paloalto-stateful-firewall', 'Stateful vs. Stateless Firewalls', 'Stateless firewalls inspect each data packet independently');
@@ -161,7 +161,7 @@ const firewalls = defineLesson({
       id: 'firewalls',
       name: 'Firewall',
       fullName: 'Network firewall',
-      purpose: 'A guard for your network',
+      purpose: 'Deciding which connections get in',
       osi: { layers: [3, 4], cite: [PA_STATEFUL_TYPE, MS_AZURE_NETWORK_RULES, CLOUDFLARE_HISTORY] },
       backing: { traces: ['term-firewall', 'deep-where'] },
       scene: {
@@ -199,7 +199,7 @@ const firewalls = defineLesson({
             keyColumn: 'key',
             hiddenKey: true,
             initialRows: [],
-            empty: 'None yet. Each allowed visit is remembered here.',
+            empty: 'None yet. Each allowed connection is remembered here.',
           },
         },
         log: {
@@ -214,7 +214,7 @@ const firewalls = defineLesson({
             { key: 'plain', label: 'In plain words', prose: true },
           ],
           legend: [
-            { kind: 'request', label: 'Visit' },
+            { kind: 'request', label: 'New connection' },
             { kind: 'response', label: 'Reply' },
             { kind: 'blocked', label: 'Blocked' },
             { kind: 'change', label: 'Rule change' },
@@ -231,10 +231,10 @@ const firewalls = defineLesson({
         },
       },
       overview: {
-        hook: 'Picture a guard at the gate of an office. Before anyone comes in, the guard checks a list: visitors may come to the front desk, the IT team may use the back door, and everyone else stays outside. A firewall is that guard for a network. Every visit that tries to reach a computer is checked against a list of rules, then let in or turned away.',
-        hookBacking: { traces: ['term-firewall', 'term-rule', 'term-first-match', 'fact-order', 'term-default-deny', 'term-source'] },
+        hook: 'A firewall checks each connection that tries to enter a network against a list of rules, then allows it or blocks it. Without one, every service on a computer the internet can reach is open to anyone, including services nobody meant to share. One rule might let everyone reach the website; another might let only the administrator log in.',
+        hookBacking: { traces: ['term-firewall', 'term-rule', 'term-first-match', 'fact-order', 'term-source', 'pattern', 'why-1', 'fact-ports', 'fact-logins'] },
         description:
-          'A firewall stands between a network and the outside world and decides what may pass. It reads its rules from the top, and the first rule that fits decides. The rules in this lesson look at where a visit comes from and which door, called a port, it asks for.',
+          'A firewall stands between a network and the outside world. It reads its rules from the top, and the first rule that fits decides. The rules in this lesson look at two things: the address a connection comes from, called its source, and its port, the number that says which service it is for.',
         backing: { traces: ['term-firewall', 'term-first-match', 'fact-order', 'term-source', 'term-port'] },
         facts: [
           { label: 'Works with', value: 'Addresses and ports (layers 3 and 4)', backing: { traces: ['deep-types', 'fact-reads'] } },
@@ -250,10 +250,10 @@ const firewalls = defineLesson({
           title: 'Rule Evaluation',
           sub: 'The firewall reads its list from the top',
           narrative:
-            'A visitor out on the internet asks for the office website. Before the visit goes in, the firewall checks it against its **rule list**, starting at rule 1. Each rule says **allow** or **deny** for one kind of visit. Rule 1 says anyone may reach the website, which answers at door number 443. Door numbers like this are called **ports**. The visit fits, so the arms lift and it goes through. Rules 2 and 3 are never read.',
+            'A visitor out on the internet asks for the office website, so it tries to open a connection, an agreed two-way path for data between two computers. The firewall checks that connection against its **rule list** before letting it in, starting at rule 1. Each rule says **allow** or **deny** for one kind of traffic. Rule 1 allows anyone to reach the website, at port 443. A **port** is the number that says which service a connection is for. The connection fits rule 1, so the firewall allows it. Rules 2 and 3 are never read.',
           deep: [
             {
-              text: 'The visit is the first packet of a TCP connection, called a SYN.',
+              text: 'This connection attempt starts with a SYN, the first packet of a TCP connection.',
               cite: [d('rfc-9293', '3.5'), d('rfc-9293', '3.1')],
             },
             {
@@ -265,12 +265,12 @@ const firewalls = defineLesson({
               cite: [d('rfc-9110', '4.2.2'), IANA_PORTS],
             },
             {
-              text: 'The web server’s address, 10.0.0.10, is private, so in real life the visit reaches it through NAT.',
+              text: 'The web server’s address, 10.0.0.10, is private, so in real life the connection reaches it through NAT.',
               cite: [d('rfc-1918', '3'), NIST_NAT, d('rfc-3022', '2.2')],
             },
           ],
           facts: [
-            { label: 'Visit', value: 'TCP port 443 from 203.0.113.50', backing: { traces: ['fact-ports', 'term-source'] } },
+            { label: 'Connection', value: 'TCP port 443 from 203.0.113.50', backing: { traces: ['fact-ports', 'term-source'] } },
             { label: 'Rule 1', value: 'ALLOW TCP 443, any source', backing: { traces: ['term-rule', 'fact-ports', 'term-source'] } },
             { label: 'Result', value: 'Allowed by rule 1', backing: { traces: ['term-first-match', 'term-rule'] } },
             { label: 'Rules read', value: '1 of 3', backing: { traces: ['term-first-match'] } },
@@ -283,16 +283,16 @@ const firewalls = defineLesson({
             svc: 'HTTPS',
             sport: 50432,
             rules: 'base',
-            plain: 'The visitor asks for the website.',
+            plain: 'Asks for the website.',
           }),
-          backing: { traces: ['term-firewall', 'term-rule', 'term-port', 'term-first-match', 'fact-ports', 'fact-default', 'term-default-deny', 'term-stateful', 'fact-stateful'] },
+          backing: { traces: ['lead-1', 'term-firewall', 'term-rule', 'term-port', 'term-source', 'term-first-match', 'fact-ports', 'fact-default', 'term-default-deny', 'term-stateful', 'fact-stateful'] },
         },
         {
           id: 'first-match',
           title: 'First-Match Rule',
           sub: 'The first rule that fits decides',
           narrative:
-            'Now the visitor knocks on a different door: port 22, used to log in to a server and control it from far away. The firewall starts at the top again. Rule 1 is for port 443, so it doesn’t fit. Rule 2 is for port 22, but only from the admin’s address, so it doesn’t fit either. Rule 3 fits everything, and it says deny. The **first rule that fits** decides, so the visit is turned away.',
+            'Now the visitor tries to connect to a different port: port 22, used to log in to a server and control it from far away. The firewall starts at the top again. Rule 1 is for port 443, so it doesn’t fit. Rule 2 is for port 22, but only from the admin’s address, so it doesn’t fit either. Rule 3 fits everything, and it says deny. The **first rule that fits** decides, so the firewall blocks the connection.',
           deep: [
             {
               text: 'Port 22 is SSH, a secure way to log in to a computer over the network.',
@@ -307,12 +307,12 @@ const firewalls = defineLesson({
               cite: [NIST_CONFIG, MS_WF_PRECEDENCE],
             },
             {
-              text: 'A blocked visit can be dropped without a word or refused with a reply.',
+              text: 'A blocked connection attempt can be dropped with no answer, or refused with a reply.',
               cite: [PA_DENY_ACTION, CISCO_FMC_BLOCK],
             },
           ],
           facts: [
-            { label: 'Visit', value: 'TCP port 22 from 203.0.113.50', backing: { traces: ['fact-ports', 'term-source'] } },
+            { label: 'Connection', value: 'TCP port 22 from 203.0.113.50', backing: { traces: ['fact-ports', 'term-source'] } },
             { label: 'Rule 1', value: 'Doesn’t fit: wrong port', backing: { traces: ['term-first-match', 'term-port'] } },
             { label: 'Rule 2', value: 'Doesn’t fit: wrong source', backing: { traces: ['term-first-match', 'term-source'] } },
             { label: 'Result', value: 'Denied by rule 3', backing: { traces: ['term-first-match', 'term-default-deny'] } },
@@ -325,16 +325,16 @@ const firewalls = defineLesson({
             svc: 'SSH',
             sport: 50433,
             rules: 'base',
-            plain: 'The visitor tries the login door.',
+            plain: 'Tries to log in, on port 22.',
           }),
-          backing: { traces: ['term-first-match', 'term-source', 'term-port', 'term-default-deny', 'fact-default', 'fact-ports', 'fact-logins'] },
+          backing: { traces: ['term-first-match', 'term-rule', 'term-source', 'term-port', 'term-default-deny', 'fact-default', 'fact-ports', 'fact-logins'] },
         },
         {
           id: 'source-filtering',
           title: 'Source Filtering',
-          sub: 'One trusted address gets in',
+          sub: 'Only the admin’s address may log in',
           narrative:
-            'The admin looks after the server and needs to log in to it on port 22 too. Rule 2 opens that door, but only for one address: the admin’s, 198.51.100.7. The address a visit comes from is called its **source**. The admin’s visit doesn’t fit rule 1, but it fits rule 2, so it goes through. The door that stayed shut for the visitor opens for the admin.',
+            'The admin looks after the server and needs to log in to it on port 22 too. Rule 2 allows port 22, but only from one address: the admin’s, 198.51.100.7. The address a connection comes from is called its **source**. The admin’s connection doesn’t fit rule 1, but it fits rule 2, so the firewall lets it through. The port that was blocked for the visitor is open to the admin.',
           deep: [
             {
               text: '198.51.100.7/32 means exactly one address: all 32 bits must match (the Subnetting lesson covers the slash).',
@@ -350,7 +350,7 @@ const firewalls = defineLesson({
             },
           ],
           facts: [
-            { label: 'Visit', value: 'TCP port 22 from 198.51.100.7', backing: { traces: ['fact-ports', 'term-source'] } },
+            { label: 'Connection', value: 'TCP port 22 from 198.51.100.7', backing: { traces: ['fact-ports', 'term-source'] } },
             { label: 'Rule 2', value: 'ALLOW TCP 22, source 198.51.100.7/32', backing: { traces: ['term-rule', 'fact-ports', 'term-source'] } },
             { label: 'Result', value: 'Allowed by rule 2', backing: { traces: ['term-first-match', 'term-rule'] } },
           ],
@@ -362,16 +362,16 @@ const firewalls = defineLesson({
             svc: 'SSH',
             sport: 51876,
             rules: 'base',
-            plain: 'The admin logs in from a named address.',
+            plain: 'Logs in, from the address rule 2 names.',
           }),
-          backing: { traces: ['term-source', 'term-first-match', 'fact-ports', 'fact-logins', 'term-stateful', 'fact-stateful'] },
+          backing: { traces: ['term-source', 'term-rule', 'term-port', 'term-first-match', 'fact-ports', 'fact-logins', 'term-stateful', 'fact-stateful'] },
         },
         {
           id: 'default-deny',
           title: 'Default Deny',
-          sub: 'Whatever nothing allows is blocked',
+          sub: 'Whatever no rule allows is blocked',
           narrative:
-            'The visitor tries port 23, an old way to log in that sends everything as plain text. Nobody wrote a rule about port 23. It doesn’t fit rule 1 or rule 2, so it falls to the last rule, Block everything else, and it’s turned away. Allowing only what you need and blocking the rest is called **default deny**. If someone forgets to write a rule, that door stays shut.',
+            'The visitor tries port 23, used by Telnet, an old way to log in that sends everything as plain text. Nobody wrote a rule about port 23. It doesn’t fit rule 1 or rule 2, so it falls to the last rule, Block everything else, and it’s blocked. Allowing only what you need and blocking the rest is called **default deny**. If someone forgets to write a rule that allows a port, that port stays blocked.',
           deep: [
             {
               text: 'Port 23 is Telnet.',
@@ -387,7 +387,7 @@ const firewalls = defineLesson({
             },
           ],
           facts: [
-            { label: 'Visit', value: 'TCP port 23 (Telnet) from 203.0.113.50', backing: { traces: ['fact-ports', 'term-source'] } },
+            { label: 'Connection', value: 'TCP port 23 (Telnet) from 203.0.113.50', backing: { traces: ['fact-ports', 'term-source'] } },
             { label: 'Rules that fit', value: 'Rule 3 only', backing: { traces: ['term-first-match', 'term-default-deny'] } },
             { label: 'Result', value: 'Denied by rule 3', backing: { traces: ['term-first-match', 'term-default-deny'] } },
           ],
@@ -399,16 +399,16 @@ const firewalls = defineLesson({
             svc: 'Telnet',
             sport: 50434,
             rules: 'base',
-            plain: 'The visitor tries an old, unsafe door.',
+            plain: 'Tries Telnet, on port 23.',
           }),
           backing: { traces: ['term-default-deny', 'fact-default', 'term-first-match', 'fact-ports', 'fact-logins', 'why-2'] },
         },
         {
           id: 'stateful',
           title: 'Stateful Inspection',
-          sub: 'Replies to allowed visits get back out',
+          sub: 'Replies to allowed connections get back out',
           narrative:
-            'The web server answers the visitor’s website visit, and that reply has to cross the firewall too. No rule allows anything going out to the visitor. But the firewall keeps a list of the **connections** it let in, and this reply belongs to one of them, so it passes without a rule of its own. A firewall that remembers connections like this is called **stateful**.',
+            'The web server answers the visitor’s connection to the website, and that reply has to cross the firewall too. No rule allows anything going out to the visitor. But the firewall keeps a list of the **connections** it let in, and this reply belongs to one of them, so it passes without a rule of its own. A firewall that remembers connections like this is called **stateful**.',
           deep: [
             {
               text: 'The connection table records each allowed connection’s addresses and ports, here 203.0.113.50:50432 to 10.0.0.10:443, and drops the entry when the connection closes or goes quiet.',
@@ -432,7 +432,7 @@ const firewalls = defineLesson({
             id: 'reply-website',
             of: 'visit-website',
             tag: 'REPLY 443',
-            plain: 'The server answers a known connection.',
+            plain: 'Answers, on a connection the firewall knows.',
           }),
           backing: { traces: ['term-stateful', 'fact-stateful', 'fact-ports'] },
         },
@@ -441,7 +441,7 @@ const firewalls = defineLesson({
           title: 'Rule Shadowing',
           sub: 'A catch-all at the top blocks everything',
           narrative:
-            'The next day, someone tidies the list and moves Block everything else to the top. The visitor comes back to the website. The firewall reads rule 1 first, and it now fits everything and says deny. The visit is blocked, and the allow rules below never get a turn. A rule that can never be reached is called **shadowed**. That’s why the catch-all always goes last.',
+            'The next day, someone tidies the list and moves Block everything else to the top. The visitor asks for the website again. The firewall reads rule 1 first, and it now fits everything and says deny. The connection is blocked, and the allow rules below are never read. A rule that can never be reached is called **shadowed**. That’s why the catch-all, the rule that fits everything, goes last.',
           deep: [
             {
               text: 'Rule audits look for shadowed rules: rules hidden by a broader one above them.',
@@ -452,13 +452,13 @@ const firewalls = defineLesson({
               cite: [PA_SPECIFIC_FIRST, PA_RULES_ORDER, CISCO_FMC_SPECIFIC],
             },
             {
-              text: 'Yesterday’s connections have closed, so today’s visit is a new connection and the rules are read again.',
+              text: 'Yesterday’s connections have closed, so today’s connection is a new one and the rules are read again.',
               cite: [NIST_STATE_TABLE, NIST_STATE_TIMEOUT, PA_STATEFUL_WORKS],
             },
           ],
           facts: [
             { label: 'Change', value: 'Block everything else moved to rule 1', backing: { traces: ['term-rule', 'term-shadowed'] } },
-            { label: 'Visit', value: 'TCP port 443 from 203.0.113.50', backing: { traces: ['fact-ports', 'term-source'] } },
+            { label: 'Connection', value: 'TCP port 443 from 203.0.113.50', backing: { traces: ['fact-ports', 'term-source'] } },
             { label: 'Result', value: 'Denied by the new rule 1', backing: { traces: ['term-first-match', 'term-shadowed'] } },
             { label: 'Never read', value: 'The allow rules, now 2 and 3', backing: { traces: ['term-first-match', 'term-shadowed'] } },
           ],
@@ -472,7 +472,7 @@ const firewalls = defineLesson({
               svc: 'HTTPS',
               sport: 50511,
               rules: 'shadow',
-              plain: 'The visitor comes back to the website.',
+              plain: 'Asks for the website again, a day later.',
             }),
           ],
           backing: { traces: ['term-shadowed', 'term-first-match', 'fact-order', 'term-rule', 'fact-stateful', 'fact-ports', 'fact-catch-all'] },
@@ -482,32 +482,32 @@ const firewalls = defineLesson({
         lead: [
           {
             id: 'lead-1',
-            text: 'Five visits and one reply reached the firewall. For each visit, it read its list from the top and stopped at the first rule that fit. Here is what each part was, and what it’s called.',
-            cite: [NIST_CONFIG, PA_RULEBASE, CISCO_ASA_ORDER],
+            text: 'Five connection attempts and one reply reached the firewall. A connection is an agreed two-way path for data between two computers. For each attempt, the firewall read its list from the top and stopped at the first rule that fit. Here is what each part was, and what it’s called.',
+            cite: [NIST_CONFIG, PA_RULEBASE, CISCO_ASA_ORDER, d('rfc-9293', '2.2'), d('rfc-9293', '3.5'), d('rfc-9293', '4')],
           },
         ],
         terms: [
           {
             id: 'term-firewall',
-            idea: 'A guard that decides what may pass between a network and the outside',
+            idea: 'A device or program that decides which traffic may pass between a network and the outside',
             name: 'Firewall',
-            cite: [NIST_OVERVIEW, CISCO_DEFINITION, CISCO_DECIDES],
+            cite: [NIST_OVERVIEW, CISCO_DEFINITION, CISCO_DECIDES, PA_WHAT, MS_WF_HOST],
           },
           {
             id: 'term-rule',
-            idea: 'One line on the list: allow or block one kind of visit',
+            idea: 'One entry in the list: allow or block one kind of traffic',
             name: 'Rule',
             cite: [NIST_CONFIG, CISCO_DECIDES, PA_RULES_ACL],
           },
           {
             id: 'term-port',
-            idea: 'The door number a service answers at, like 443 for websites',
+            idea: 'The number that says which service a connection is for, like 443 for websites',
             name: 'Port',
             cite: [NIST_OVERVIEW, d('rfc-9110', '4.2.2'), IANA_PORTS],
           },
           {
             id: 'term-source',
-            idea: 'The address a visit comes from (a rule can name one exact address, written /32)',
+            idea: 'The address a connection comes from (a rule can name one exact address, written /32)',
             name: 'Source',
             cite: [NIST_FILTER, MS_WF_CRITERIA, d('rfc-791', '3.1'), d('rfc-4632', '3.1')],
           },
@@ -525,13 +525,13 @@ const firewalls = defineLesson({
           },
           {
             id: 'term-stateful',
-            idea: 'Remembering the connections it let in, so their replies get back out',
+            idea: 'Remembering the connections it allowed, so their replies get back out',
             name: 'Stateful',
             cite: [NIST_STATE_TABLE, CISCO_ASA_RETURNING, MS_NSG_STATEFUL],
           },
           {
             id: 'term-shadowed',
-            idea: 'A rule that never gets a turn, because one above it catches all its traffic first',
+            idea: 'A rule that never takes effect, because one above it matches all its traffic first',
             name: 'Shadowed rule',
             cite: [PA_SHADOWING, GOOGLE_SHADOWED, CISCO_FMC_PREEMPTION],
           },
@@ -539,7 +539,7 @@ const firewalls = defineLesson({
         pattern: {
           id: 'pattern',
           names: ['Rule Evaluation', 'First-Match Rule', 'Default Deny', 'Stateful Inspection'],
-          note: 'Every visit: read from the top, stop at the first rule that fits, block whatever nothing allows, and let replies to allowed connections back out.',
+          note: 'Every new connection: read the rules from the top, stop at the first rule that fits, block whatever no rule allows, and let replies to allowed connections back out.',
           cite: [NIST_CONFIG, NIST_POLICY, NIST_GLOSSARY, PA_RULEBASE, CISCO_ASA_ORDER, CISCO_ASA_RETURNING],
         },
         why: [
@@ -550,7 +550,7 @@ const firewalls = defineLesson({
           },
           {
             id: 'why-2',
-            text: 'A short list, read from the top, opens only the doors you need.',
+            text: 'A short list, read from the top, opens only the ports you need.',
             cite: [NIST_POLICY, NIST_CONFIG, PA_RULEBASE],
           },
         ],
@@ -611,16 +611,16 @@ const firewalls = defineLesson({
       practice: [
         {
           id: 'port-8080',
-          prompt: 'Using the list from the start of the lesson, the visitor tries port 8080. No rule mentions it. What happens to the visit?',
+          prompt: 'Using the list from the start of the lesson, the visitor tries port 8080. No rule mentions it. What happens to the connection?',
           options: [
             {
-              text: 'It’s blocked by Block everything else, because nothing above it allows the visit.',
+              text: 'It’s blocked by Block everything else, because nothing above it allows the connection.',
               feedback: 'Right. It doesn’t fit Website or Admin login, so it falls through to Block everything else. That’s default deny.',
               cite: [NIST_POLICY, NIST_CONFIG, PA_RULEBASE, CISCO_ASA_ORDER],
             },
             {
               text: 'It gets through, because no rule mentions port 8080.',
-              feedback: 'Not quite. With default deny, a door nobody opened stays shut. Block everything else stops it.',
+              feedback: 'Not quite. With default deny, a port that no rule allows is blocked. Block everything else stops it.',
               cite: [NIST_POLICY, PA_RULEBASE, CISCO_ASA_IMPLICIT],
             },
             {
@@ -637,7 +637,7 @@ const firewalls = defineLesson({
           options: [
             {
               text: 'Yes. Rule 1 fits first, so rule 2 is never read.',
-              feedback: 'That’s it. The first rule that fits decides. Swap the two rules and the login would be blocked.',
+              feedback: 'Right. The first rule that fits decides. Swap the two rules and the login would be blocked.',
               cite: [NIST_CONFIG, CISCO_ASA_ORDER, PA_RULEBASE],
             },
             {
@@ -669,7 +669,7 @@ const firewalls = defineLesson({
             },
             {
               text: 'The Website rule allows everything to and from port 443.',
-              feedback: 'Not quite. The Website rule is for visits coming in. The reply passed because it belonged to a connection the firewall remembered.',
+              feedback: 'Not quite. The Website rule is for connections coming in. The reply passed because it belonged to a connection the firewall remembered.',
               cite: [NIST_STATE_TABLE, CISCO_ASA_RETURNING, MS_NSG_STATEFUL],
             },
           ],
