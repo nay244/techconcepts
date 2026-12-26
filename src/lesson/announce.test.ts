@@ -1,5 +1,7 @@
 import { expect, test } from 'vitest';
 import dhcp from '../content/lessons/dhcp';
+import whatIsImap from '../content/lessons/what-is-imap';
+import router from '../content/lessons/router';
 import type { Lesson } from '../content/schema';
 import { liftedFixture, makeLesson, makeUnitWithTwoTableChanges } from '../content/test-fixtures';
 import { createPlaybackReducer, type PlaybackState } from '../engine/playback';
@@ -15,7 +17,8 @@ const TWO: Lesson = liftedFixture(makeLesson({ units: [makeUnitWithTwoTableChang
 function said(lesson: Lesson, position: Position, played: number): string {
   const derived = deriveState(lesson, position, played);
   if (derived.slot.kind !== 'step') throw new Error(`Position ${position} is not a step.`);
-  return stepAnnouncement(lesson.units[derived.unit]!.steps[derived.slot.step - 1]!.title, derived);
+  const unit = lesson.units[derived.unit]!;
+  return stepAnnouncement(unit.steps[derived.slot.step - 1]!.title, derived, lesson);
 }
 
 test('before any event plays, a step says its title alone', () => {
@@ -77,4 +80,24 @@ test("DHCP's Acknowledge, once played, says the ACK and then what the lease tabl
     'DHCP Acknowledge. The router confirms the address for 24 hours. ' +
       'The router records that 192.168.1.100 is lent to the laptop for 24 hours.',
   );
+});
+
+/** What the live region says at a step of `lesson`, by the step's id, after its first `played` events (all of them by default). */
+function saidAt(lesson: Lesson, id: string, played?: number): string {
+  const at = positionOf(lesson, 0, 'step', lesson.units[0]!.steps.findIndex((s) => s.id === id) + 1);
+  return said(lesson, at, played ?? stepEvents(lesson, at).length);
+}
+
+test('a message whose words do not name its sender is said with it, as the log shows it beside them', () => {
+  expect(saidAt(router, 'no-route')).toBe('No Route. From Router a: Sends a destination unreachable message back.');
+});
+
+test('a message whose words begin with its sender does not say it twice', () => {
+  expect(saidAt(router, 'hop-by-hop')).toBe('Hop by Hop. Router c passes it straight to the server.');
+  expect(saidAt(router, 'one-way-out')).toBe('One Way Out. Your router swaps in its own public address.');
+  expect(saidAt(router, 'most-specific')).toBe('Most Specific Route. The provider’s router passes it to router b.');
+});
+
+test('a reply says who it is from too', () => {
+  expect(saidAt(whatIsImap, 'folder-selection', 2)).toBe('Folder Selection. From Your mailbox: Replies * 2 EXISTS: the inbox holds 2 messages.');
 });
