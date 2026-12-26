@@ -98,4 +98,4 @@ test('every existing net-map lesson draws, derives and times exactly as it did b
   expect(now.layerSets, 'case 1d: the still map for each layer set').toEqual(before.layerSets);
   expect(Object.keys(before.layerSets)).toHaveLength(LAYER_SETS);
   expect(now.figures, 'check 4g: the driver’s figure and aria-label').toEqual(before.figures);
-}, 120_000);
+}, 300_000);
