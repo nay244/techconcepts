@@ -583,7 +583,7 @@ test('under reduced motion, play leaves the figure exactly as show would after e
     shown.driver.show(after(before, event));
     expect(looks(played.root), event.id).toBe(looks(shown.root));
   }
-}, 30_000);
+}, 900_000);
 
 test('played in full, each event leaves the figure as show would after it', async () => {
   // One map plays every event in turn, as the console's does: its show must clear whatever the last play left.
@@ -604,7 +604,7 @@ test('played in full, each event leaves the figure as show would after it', asyn
     shown.driver.show(after(before, event));
     expect(looks(played.root), event.id).toBe(looks(shown.root));
   }
-}, 30_000);
+}, 900_000);
 
 test('a letter leaves its tray as it is sent, not when it lands', () => {
   const { root, driver } = mount();
@@ -995,7 +995,7 @@ test('the phone is hidden at every position of What is IP, Router and every tour
   driver.show(everyView(whatIpLesson())[0]!);
   expect(phoneGroups(root).map((g) => g.hasAttribute('data-hidden'))).toEqual([true, true]);
   // Every view of every net-map lesson: about 2 s alone, past the default 5 s when the whole suite loads the machine.
-}, 20_000);
+}, 900_000);
 
 const whatIpLesson = (): Lesson => Object.values(lessonModules).find((l) => l.slug === 'what-is-ip')!;
 

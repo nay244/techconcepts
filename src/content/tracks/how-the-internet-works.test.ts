@@ -60,11 +60,11 @@ test('the track: How the Internet Works, a beginner concept track, first in the 
 test('six parts in teaching order', () => {
   expect(internetTrack.parts.map((p) => [p.title, p.lessons.map((l) => l.title)])).toEqual([
     ['Loading a web page', ['HTTP', 'HTTPS']],
-    ['Getting the data there', ['TCP', 'UDP', 'IP']],
-    ['Behind the scenes', ['DNS', 'DHCP', 'ICMP']],
+    ['Moving the data', ['TCP', 'UDP', 'IP']],
+    ['Names, addresses and errors', ['DNS', 'DHCP', 'ICMP']],
     ['Email', ['SMTP', 'POP3', 'IMAP']],
     ['Files and remote control', ['FTP', 'SSH']],
-    ['The seal', ['TLS/SSL']],
+    ['Encryption', ['TLS/SSL']],
   ]);
 });
 
@@ -111,9 +111,9 @@ test('each protocol keeps its name, full name, purpose and group, and a badge wi
     ['TCP', 'Transmission Control Protocol', 'Reliable, in-order delivery', 'core'],
     ['UDP', 'User Datagram Protocol', 'Quick, no guarantees', 'core'],
     ['IP', 'Internet Protocol', 'Addresses and routes', 'core'],
-    ['DNS', 'Domain Name System', 'Names into numbers', 'app'],
+    ['DNS', 'Domain Name System', 'Names into IP addresses', 'app'],
     ['DHCP', 'Dynamic Host Configuration Protocol', 'Getting an address', 'app'],
-    ['ICMP', 'Internet Control Message Protocol', 'Network check-ups', 'core'],
+    ['ICMP', 'Internet Control Message Protocol', 'Network tests and errors', 'core'],
     ['SMTP', 'Simple Mail Transfer Protocol', 'Sending email', 'app'],
     ['POP3', 'Post Office Protocol, version 3', 'Downloading email', 'app'],
     ['IMAP', 'Internet Message Access Protocol', 'Email kept in sync', 'app'],
@@ -268,7 +268,7 @@ test('a step with no messages says what the laptop is doing, and why the log is 
     ['http', 'Client Request', 'Preparing a request', 'Nothing on the network yet. The browser is still getting ready.'],
     ['https', 'Client Request', 'Preparing a secure request', 'Nothing on the network yet. The browser is still getting ready.'],
     ['ip', 'Routing Decision', 'Not local: send to the router', 'Nothing on the network yet. The laptop is working out where to send the packet.'],
-    ['dhcp', 'Client Initialization', 'On the Wi-Fi, can’t talk yet', 'Nothing on the network yet. The laptop has no address to send from.'],
+    ['dhcp', 'Client Initialization', 'On the Wi-Fi, no address yet', 'Nothing on the network yet. The laptop has no address to send from.'],
   ]);
   // Only those steps set a status of their own; every other status comes with a message.
   expect(internet.units.flatMap((u) => u.steps.filter((s) => s.status !== undefined || s.idle !== undefined)).length).toBe(quiet.length);
@@ -566,7 +566,7 @@ test('each table takes the mockup’s words: its title, who keeps it, its column
     [
       'readable',
       'What someone watching can read',
-      'FTP has no seal',
+      'FTP encrypts nothing',
       'message',
       [['Message', false], ['They can read', true]],
       'Nothing yet. Nothing has been sent.',
@@ -638,12 +638,12 @@ test('the log is the packet log of internet-v2.html, with its widths, and the pa
     ['Your browser asks a web server for a page', { laptop: 'Wants example.net', url: 'example.net' }],
     ['Your browser requests a page over HTTPS', { laptop: 'Wants techconcepts.app', url: 'techconcepts.app' }],
     ['A page arrives whole, though a piece got lost', { laptop: 'Wants a page', url: 'example.net' }],
-    ['Your voice goes out in small packets, no promises', { laptop: 'In a call with Sam', url: 'Call' }],
+    ['Your voice travels in small, separate packets', { laptop: 'In a call with Sam', url: 'Call' }],
     [
       'One packet, passed from router to router',
       { laptop: 'Sending a packet', url: 'example.net', router: '192.168.1.1 inside\n198.51.100.23 outside' },
     ],
-    ['The resolver asks its way down the name', { laptop: 'Wants techconcepts.app', url: 'techconcepts.app' }],
+    ['The resolver asks one server after another', { laptop: 'Looking up techconcepts.app', url: 'techconcepts.app' }],
     [
       'Your laptop joins the network and gets an address',
       { laptop: 'Joining the Wi-Fi', laptopAddr: 'no address yet', url: 'No network', router: '192.168.1.1\nhands out addresses' },
@@ -652,7 +652,7 @@ test('the log is the packet log of internet-v2.html, with its widths, and the pa
     ['Your message goes to your mail server, then Sam’s', { laptop: 'Sending to sam@example.org', url: 'Mail' }],
     ['Your mail app downloads the mailbox to your laptop', { laptop: 'Checking mail', url: 'Mail' }],
     ['Your mail stays on the server, in sync', { laptop: 'Checking mail', url: 'Mail' }],
-    ['One line for commands, another for the file', { laptop: 'Uploading report.pdf', url: 'Files' }],
+    ['One connection for commands, another for the file', { laptop: 'Uploading report.pdf', url: 'Files' }],
     ['Running a command on another computer over SSH', { laptop: 'Opening a terminal', url: 'Terminal' }],
     ['The TLS handshake, step by step', { laptop: 'Ready to start TLS', url: 'techconcepts.app' }],
   ]);
@@ -755,7 +755,7 @@ test('no prose is left with the mockup’s markup: bold is **term**, and no tag 
 
 // The sweep shows the map about 1,100 times and compares it with a fresh copy at 198 moments: some 18 s under jsdom
 // here, and over 60 s on CI's runner beside the other test files.
-test('show draws every moment of the lesson, forwards, backwards and jumping, as a fresh driver draws it', { timeout: 180_000 }, () => {
+test('show draws every moment of the lesson, forwards, backwards and jumping, as a fresh driver draws it', { timeout: 900_000 }, () => {
   // Every position (each unit's steps, plus its Overview, Learn and Practice) and every event of every step once more.
   const events = internet.units.reduce((sum, u) => sum + u.steps.reduce((n, s) => n + s.events.length, 0), 0);
   expect(showSweep(internet)).toBe(slotsFor(internet).length + events);

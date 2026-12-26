@@ -4,16 +4,16 @@ import type { Backing, SceneEvent, TableDef } from '../schema';
 import { cite } from '../sources';
 
 /**
- * ICMP, lesson 8 of How the Internet Works’ 14. Ping asks example.net whether it is there. Traceroute sends probes
+ * ICMP, lesson 8 of How the Internet Works’ 14. Ping asks example.net for a reply. Traceroute sends probes
  * with a TTL of 1, 2, 3 and so on, and the router where each runs out sends back “time exceeded”, so the probes stop
- * on the routers one hop further each time, and light them. Last, a ping to an address where nobody is comes back
- * unreachable.
+ * on the routers one hop further each time, and light them. Last, a ping to an address where there is no computer
+ * comes back unreachable.
  *
- * The words are the approved mockup's (internet-v2.html, from FIGS/protocols-core.mjs), changed only where a source
- * does not state them. RFC 792 defines ICMP, so its citations are marked as the defining standard; no vendor page is.
+ * The words are the approved mockup's (internet-v2.html, from FIGS/protocols-core.mjs), rewritten on 2026-12-25 in
+ * the voice of docs/voice.md. RFC 792 defines ICMP, so its citations are marked as the defining standard; no vendor page is.
  * The addresses (RFC 1918 and RFC 5737), example.net, the clock times, the round-trip times and the ping's id and
- * sequence numbers are example data. No message size is shown: no source states one. The doctor’s check-up
- * (Overview description) is an analogy and cites nothing. The probes of steps 3 to 5 are echo requests, as Windows’
+ * sequence numbers are example data. No message size is shown: no source states one. The probes of steps 3 to 5 are
+ * echo requests, as Windows’
  * tracert sends them, so the last hop answers with an echo reply.
  */
 
@@ -74,6 +74,7 @@ const MS_PING = cite('microsoft-ping', 'Introduction', { url: `${MSP}#:~:text=Ve
 const MS_PING_OUT = cite('microsoft-ping', 'Example of the ping command output', { url: `${MSP}#example-of-the-ping-command-output` });
 const MST = 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert';
 const MS_TRACERT = cite('microsoft-tracert', 'Introduction', { url: `${MST}#:~:text=This%20diagnostic%20tool%20determines%20the%20path` });
+const MS_TRACERT_EXAMPLES = cite('microsoft-tracert', 'Examples', { url: `${MST}#examples` });
 const MS_TRACERT_PARAMS = cite('microsoft-tracert', 'Parameters', { url: `${MST}#parameters` });
 const AZURE_TUNING = 'https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-tcpip-performance-tuning';
 const AZURE_PING = cite('microsoft-azure-tcpip-tuning', 'Measure round-trip time and packet loss', {
@@ -136,19 +137,19 @@ const msgOf =
 export default defineLesson({
   slug: 'what-is-icmp',
   title: 'ICMP',
-  subtitle: 'Network check-ups',
+  subtitle: 'Network tests and errors',
   level: 'beginner',
   certTags: [],
   summary:
-    'ICMP is how the network reports problems and answers check-ups. Ping uses it to ask “are you there?”, and traceroute uses it to find every router on the way.',
+    'ICMP carries a network’s test and error messages. Routers use it to tell a sender that a packet couldn’t be delivered. Ping uses it to check that a computer can be reached, and traceroute uses it to find the routers on the way.',
   figure: 'net-map',
-  backing: { traces: ['lead-1', 'lead-2', 'term-ping', 'term-echo-request', 'term-traceroute', 'fact-used'] },
+  backing: { traces: ['lead-1', 'lead-2', 'term-ping', 'term-echo-request', 'term-traceroute', 'why-1', 'fact-used'] },
   units: [
     {
       id: 'icmp',
       name: 'ICMP',
       fullName: 'Internet Control Message Protocol',
-      purpose: 'Network check-ups',
+      purpose: 'Network tests and errors',
       group: 'core',
       // No standard puts ICMP at an OSI layer (RFC 792 and RFC 1812 use the internet's own layers), so the badge rests
       // on two vendors' own pages.
@@ -173,20 +174,20 @@ export default defineLesson({
         backing: { traces: ['term-ping', 'term-traceroute', 'fact-traceroute'] },
       },
       overview: {
-        hook: 'ICMP is how the network reports problems and answers check-ups. Ping uses it to ask “are you there?”, and traceroute uses it to find every router on the way.',
-        hookBacking: { traces: ['lead-1', 'lead-2', 'term-ping', 'term-echo-request', 'term-traceroute'] },
+        hook: 'ICMP carries a network’s test and error messages. Routers use it to tell a sender that a packet couldn’t be delivered. Ping uses it to check that a computer can be reached, and traceroute uses it to find the routers on the way.',
+        hookBacking: { traces: ['lead-1', 'lead-2', 'term-ping', 'term-echo-request', 'term-traceroute', 'why-1'] },
         description:
-          'It’s like a doctor’s check-up for the network. Ping taps on a door and times how long the answer takes. Traceroute walks the corridor, knocking on every door on the way. And when a packet can’t be delivered, ICMP is how the network can send back a note to say why. Here you check the way from your laptop to example.net.',
-        backing: { analogy: true },
+          'The two tools help when a site is slow or doesn’t answer. Ping shows whether it can be reached and how long the round trip takes. Traceroute shows which routers the packets pass through. Here you test the way from your laptop to example.net, then ping an address where there is no computer.',
+        backing: { traces: ['why-1', 'term-ping', 'term-latency', 'term-traceroute', 'fact-unreachable'] },
         facts: [
-          { label: 'Used for', value: 'tests and error notes', backing: { traces: ['fact-used', 'lead-1'] } },
+          { label: 'Used for', value: 'tests and error messages', backing: { traces: ['fact-used', 'lead-1'] } },
           { label: 'Tools', value: 'ping, traceroute', backing: { traces: ['fact-tools'] } },
           {
             label: 'Messages here',
             value: 'echo request and reply, time exceeded, unreachable',
             backing: { traces: ['term-echo-request', 'term-echo-reply', 'term-time-exceeded', 'term-unreachable', 'fact-types'] },
           },
-          { label: 'Ports', value: 'none: it rides on IP', backing: { traces: ['fact-ports', 'fact-rides'] } },
+          { label: 'Ports', value: 'none: it runs directly on IP', backing: { traces: ['fact-ports', 'fact-rides'] } },
           { label: 'OSI layer', value: '3, network', backing: { traces: ['fact-osi'] } },
           { label: 'This example', value: 'the way to example.net', backing: { example: true } },
         ],
@@ -195,9 +196,9 @@ export default defineLesson({
         {
           id: 'echo-request',
           title: 'Echo Request',
-          sub: 'Are you there?',
+          sub: 'Check that example.net can be reached',
           narrative:
-            'You want to know if example.net can be reached, so you type ping example.net in a terminal. Ping sends a tiny message that only says “are you there?” It isn’t asking for a page. It’s a check-up, an **ICMP echo request**. ICMP is the network’s own messaging system, for tests and for reporting problems.',
+            'You want to know whether example.net can be reached, so you type ping example.net in a terminal. Ping sends an **ICMP echo request**, a message that asks a device to reply. It isn’t asking for a page, only testing whether an answer comes back. ICMP carries a network’s test and error messages.',
           deep: [
             {
               text: 'Ping first finds the name’s address.',
@@ -219,7 +220,7 @@ export default defineLesson({
           facts: [
             { label: 'Command', value: 'ping example.net', backing: { traces: ['term-ping', 'fact-tools'] } },
             { label: 'Message', value: 'ICMP echo request, type 8', backing: { traces: ['term-echo-request', 'fact-echo', 'fact-types', 'fact-rides'] } },
-            { label: 'Ports', value: 'none: ICMP rides on IP', backing: { traces: ['fact-ports', 'fact-rides'] } },
+            { label: 'Ports', value: 'none: it runs directly on IP', backing: { traces: ['fact-ports', 'fact-rides'] } },
             { label: 'To', value: '203.0.113.80', backing: { example: true } },
           ],
           events: [
@@ -239,19 +240,19 @@ export default defineLesson({
               src: LAPTOP,
               dst: EXAMPLE,
               size: '—',
-              sum: 'Are you there?',
+              sum: 'Asks example.net for a reply.',
               info: 'Echo request, id 1, seq 1',
               st: 'Pinging example.net',
             }),
           ],
-          backing: { traces: ['lead-1', 'fact-used', 'term-ping', 'term-echo-request', 'fact-echo'] },
+          backing: { traces: ['lead-1', 'fact-used', 'term-ping', 'term-echo-request', 'fact-echo', 'why-1'] },
         },
         {
           id: 'echo-reply',
           title: 'Echo Reply',
-          sub: 'Yes, and how long it took',
+          sub: 'The reply shows how long the round trip took',
           narrative:
-            'example.net answers straight back with an **echo reply**: “Yes, I’m here,” carrying back the same data it was sent. Ping times the round trip: 31 milliseconds there and back. That time is the **latency**. A few pings in a row also show whether any go missing, which is **packet loss**.',
+            'example.net answers with an **echo reply**, which carries back the same data it was sent. Ping measures how long that took. The time a message and its reply take, there and back, is the **latency**: here, 31 milliseconds. If you send several pings and some never come back, that is **packet loss**.',
           deep: [
             {
               text: 'An echo reply is type 0.',
@@ -290,7 +291,7 @@ export default defineLesson({
               src: EXAMPLE,
               dst: LAPTOP,
               size: '—',
-              sum: 'Yes, I’m here.',
+              sum: 'Replies, and sends the same data back.',
               info: 'Echo reply, seq 1, TTL 60, 31 ms',
               st: 'Reply in 31 ms',
               known: true,
@@ -302,9 +303,9 @@ export default defineLesson({
         {
           id: 'time-exceeded-hop-1',
           title: 'Time Exceeded, Hop 1',
-          sub: 'Stop after one hop',
+          sub: 'Traceroute finds the first router',
           narrative:
-            'Ping says the server is there, but not how the packets get there. For that there’s **traceroute**, and it uses a trick with the **TTL**, the hop counter on every packet. It sends a probe with a TTL of just 1. The first router takes 1 off, reaches 0, and has to drop it. Routers are polite about it: they send back a note, “**time exceeded**”, from their own address. Now we know hop 1: your router.',
+            'Ping says whether the server can be reached, but not which way the packets go. **Traceroute**, the tool that lists the routers on the way, shows that. It uses the **TTL**, a hop counter on every packet: each router takes 1 off, and at 0 the packet is dropped. Traceroute sends a **probe**, a test message, with a TTL of 1. Your router has to drop it, and sends back a **time exceeded** message from its own address. That identifies hop 1.',
           deep: [
             {
               text: 'Time exceeded is ICMP type 11, code 0, and it carries the start of the dropped packet so the sender can match it up.',
@@ -343,7 +344,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: EXAMPLE,
               size: '—',
-              sum: 'To example.net, with a TTL of 1.',
+              sum: 'Sends a probe to example.net with a TTL of 1.',
               info: 'Echo request, TTL 1',
               st: 'Tracing the route',
             }),
@@ -364,29 +365,29 @@ export default defineLesson({
               src: '192.168.1.1',
               dst: LAPTOP,
               size: '—',
-              sum: 'Your TTL ran out here, at 192.168.1.1.',
+              sum: 'Drops the probe and reports that its TTL ran out.',
               info: 'Time exceeded (TTL 0 in transit), from 192.168.1.1',
               st: 'Hop 1: your router',
               known: true,
               rows: [{ key: 'h1', cells: ['TTL 1', '192.168.1.1', 'Time exceeded', '1 ms'] }],
             }),
           ],
-          backing: { traces: ['term-echo-reply', 'term-traceroute', 'term-ttl', 'fact-ttl', 'fact-traceroute', 'term-time-exceeded'] },
+          backing: { traces: ['term-echo-reply', 'term-traceroute', 'term-ttl', 'fact-ttl', 'fact-traceroute', 'term-time-exceeded', 'why-1'] },
         },
         {
           id: 'time-exceeded-hop-2',
           title: 'Time Exceeded, Hop 2',
-          sub: 'Stop after two',
+          sub: 'A TTL of 2 finds the second router',
           narrative:
-            'Next probe: TTL 2. Your router takes 1 off and passes it on. The next router, your provider’s, takes off the last one and sends back its own time exceeded note. Hop 2 found. Each probe gets one router further than the last.',
+            'The next probe has a TTL of 2. Your router takes 1 off and passes it on. The next router, your provider’s, takes off the last one, drops the probe and sends back its own time exceeded message. That identifies hop 2. Each probe gets one router further than the last.',
           deep: [
             {
-              text: 'Each time is a round trip to that hop: a rough idea of the delay.',
+              text: 'Each time is the round-trip delay to that hop.',
               cite: [CISCO_PERF, rfc2151('3.4')],
             },
             {
-              text: 'A router set not to send ICMP shows as * * * in traceroute, but the hops after it still appear.',
-              cite: [MS_TRACERT, CISCO_CHARS, rfc1812('5.2.7.3')],
+              text: 'A router set not to send time exceeded messages shows as * * * in traceroute.',
+              cite: [MS_TRACERT, CISCO_CHARS, rfc1812('5.2.7.3', true)],
             },
           ],
           facts: [
@@ -413,7 +414,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: EXAMPLE,
               size: '—',
-              sum: 'To example.net, with a TTL of 2.',
+              sum: 'Sends a probe to example.net with a TTL of 2.',
               info: 'Echo request, TTL 2',
             }),
             ...msgOf(
@@ -433,7 +434,7 @@ export default defineLesson({
               src: '198.51.100.1',
               dst: LAPTOP,
               size: '—',
-              sum: 'Your TTL ran out here, at 198.51.100.1.',
+              sum: 'Drops the probe and reports that its TTL ran out.',
               info: 'Time exceeded (TTL 0 in transit), from 198.51.100.1',
               st: 'Hop 2: your provider',
               known: true,
@@ -445,9 +446,9 @@ export default defineLesson({
         {
           id: 'traceroute',
           title: 'Traceroute',
-          sub: 'Every router on the way',
+          sub: 'Find the other routers, up to example.net',
           narrative:
-            'Traceroute keeps going: TTL 3, TTL 4, each probe stopping one router further along. The TTL 5 probe has hops to spare, so it reaches example.net itself, which answers with an echo reply instead. That’s the whole path, router by router, with how long each took. When a site is slow, its times give a rough idea of the delay on the way.',
+            'Traceroute keeps going with a TTL of 3, then 4, each probe stopping one router further along. A TTL of 5 is enough to reach example.net itself, which answers with an echo reply instead. That’s the whole path, router by router, with how long each one took to answer. When a site is slow, those times help you find where the trouble is.',
           deep: [
             {
               text: 'Each line of output is one hop: its address (and name, if it has one) and three round-trip times.',
@@ -479,7 +480,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: EXAMPLE,
               size: '—',
-              sum: 'To example.net, with a TTL of 3.',
+              sum: 'Sends a probe to example.net with a TTL of 3.',
               info: 'Echo request, TTL 3',
             }),
             ...msgOf(
@@ -500,7 +501,7 @@ export default defineLesson({
               src: '198.51.100.129',
               dst: LAPTOP,
               size: '—',
-              sum: 'Your TTL ran out here, at 198.51.100.129.',
+              sum: 'Drops the probe and reports that its TTL ran out.',
               info: 'Time exceeded (TTL 0 in transit), from 198.51.100.129',
               rows: [{ key: 'h3', cells: ['TTL 3', '198.51.100.129', 'Time exceeded', '18 ms'] }],
             }),
@@ -522,7 +523,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: EXAMPLE,
               size: '—',
-              sum: 'To example.net, with a TTL of 4.',
+              sum: 'Sends a probe to example.net with a TTL of 4.',
               info: 'Echo request, TTL 4',
             }),
             ...msgOf(
@@ -543,7 +544,7 @@ export default defineLesson({
               src: '203.0.113.1',
               dst: LAPTOP,
               size: '—',
-              sum: 'Your TTL ran out here, at 203.0.113.1.',
+              sum: 'Drops the probe and reports that its TTL ran out.',
               info: 'Time exceeded (TTL 0 in transit), from 203.0.113.1',
               rows: [{ key: 'h4', cells: ['TTL 4', '203.0.113.1', 'Time exceeded', '27 ms'] }],
             }),
@@ -565,7 +566,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: EXAMPLE,
               size: '—',
-              sum: 'To example.net, with a TTL of 5.',
+              sum: 'Sends a probe to example.net with a TTL of 5.',
               info: 'Echo request, TTL 5',
             }),
             ...msgOf(
@@ -585,7 +586,7 @@ export default defineLesson({
               src: EXAMPLE,
               dst: LAPTOP,
               size: '—',
-              sum: 'Yes, I’m here: you’ve reached example.net.',
+              sum: 'Replies: the probe has reached example.net.',
               info: 'Echo reply, from 203.0.113.80',
               st: 'Route found: 5 hops',
               done: true,
@@ -597,9 +598,9 @@ export default defineLesson({
         {
           id: 'destination-unreachable',
           title: 'Destination Unreachable',
-          sub: 'Nobody’s listening',
+          sub: 'A router reports that an address can’t be reached',
           narrative:
-            'Last, you ping an address where nothing exists: 203.0.113.99. The packet gets as far as the router in front of that network, which looks for the machine, can’t find it, and sends back a **destination unreachable** note. That’s ICMP’s other job: when something goes wrong, the network can tell the sender, though some packets are still lost without a note.',
+            'Last, you ping 203.0.113.99, an address where there is no computer. The request gets as far as the router in front of that network, which looks for the computer, gets no answer, and sends back a **destination unreachable** message. That’s ICMP’s other job: telling a sender that a packet can’t be delivered. Some packets are still lost without an error message.',
           deep: [
             {
               text: 'Destination unreachable is type 3, with a code for why: 0 network unreachable, 1 host unreachable, 3 port unreachable (nothing listening on that UDP port), 4 fragmentation needed (used to find the largest packet a path can carry).',
@@ -610,12 +611,12 @@ export default defineLesson({
               cite: [rfc1812('3.3.2', true), rfc1812('5.2.7.1', true)],
             },
             {
-              text: 'Firewalls often block ICMP, but blocking type 3 code 4 breaks path MTU discovery.',
+              text: 'Firewalls can block ICMP, but blocking type 3 code 4 breaks path MTU discovery.',
               cite: [rfc2923('3'), AZURE_PMTUD, rfc1191('2')],
             },
           ],
           facts: [
-            { label: 'Pinged', value: '203.0.113.99, nobody there', backing: { traces: ['term-ping', 'fact-unreachable'] } },
+            { label: 'Pinged', value: '203.0.113.99, no computer there', backing: { traces: ['term-ping', 'fact-unreachable'] } },
             { label: 'Answer from', value: 'example.net’s router, 203.0.113.1', backing: { traces: ['fact-unreachable'] } },
             { label: 'Message', value: 'type 3, host unreachable', backing: { traces: ['fact-types', 'fact-unreachable'] } },
             { label: 'Other codes', value: 'network, port, fragmentation needed', backing: { traces: ['fact-unreachable'] } },
@@ -637,7 +638,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: '203.0.113.99',
               size: '—',
-              sum: 'To 203.0.113.99. Is anyone there?',
+              sum: 'Asks 203.0.113.99 for a reply.',
               info: 'Echo request to 203.0.113.99',
               st: 'Pinging 203.0.113.99',
             }),
@@ -657,7 +658,7 @@ export default defineLesson({
               src: '203.0.113.1',
               dst: LAPTOP,
               size: '—',
-              sum: 'Nobody is at 203.0.113.99. I can’t deliver this.',
+              sum: 'Reports that 203.0.113.99 can’t be reached.',
               info: 'Destination unreachable (host unreachable), from 203.0.113.1',
               st: '203.0.113.99 unreachable',
               known: true,
@@ -671,24 +672,24 @@ export default defineLesson({
         lead: [
           {
             id: 'lead-1',
-            text: 'ICMP is how the network talks about itself: “are you there?”, “yes”, “your packet ran out of hops here”, “I can’t deliver this”.',
-            cite: [R792_INTRO, rfc1812('4.3.1')],
+            text: 'ICMP carries a network’s test and error messages.',
+            cite: [R792_INTRO, R792_ECHO, rfc1812('4.3.1'), PALO_USE],
           },
           {
             id: 'lead-2',
-            text: 'When something goes wrong, the network can tell the sender, though some packets are still lost without a note.',
-            cite: [R792_INTRO],
+            text: 'Routers use it to tell a sender that a packet couldn’t be delivered, though some packets are still lost without an error message.',
+            cite: [R792_INTRO, R792_DU, rfc1812('5.2.7.1', true)],
           },
         ],
         terms: [
-          { id: 'term-echo-request', idea: '“Are you there?”', name: 'Echo request', cite: [R1122_ECHO, R792_ECHO] },
-          { id: 'term-echo-reply', idea: '“Yes, I’m here”', name: 'Echo reply', cite: [R1122_ECHO, R792_ECHO_DATA] },
-          { id: 'term-ping', idea: 'The tool that sends those', name: 'Ping', cite: [MS_PING, rfc2151('3.2'), CISCO_PING] },
-          { id: 'term-latency', idea: 'How long there and back', name: 'Latency (round-trip time)', cite: [AZURE_PING, CISCO_PERF, MS_PING] },
+          { id: 'term-echo-request', idea: 'A message that asks a device to reply', name: 'Echo request', cite: [R1122_ECHO, R792_ECHO, R792_ECHO_DATA] },
+          { id: 'term-echo-reply', idea: 'The answer to an echo request, with the same data', name: 'Echo reply', cite: [R1122_ECHO, R792_ECHO_DATA] },
+          { id: 'term-ping', idea: 'The tool that sends echo requests and times the replies', name: 'Ping', cite: [MS_PING, rfc2151('3.2'), CISCO_PING] },
+          { id: 'term-latency', idea: 'The time a message and its reply take, there and back', name: 'Latency (round-trip time)', cite: [AZURE_PING, CISCO_PERF, MS_PING] },
           { id: 'term-ttl', idea: 'The hop counter on every packet', name: 'TTL', cite: [RFC791_TTL, rfc1812('5.3.1', true)] },
-          { id: 'term-time-exceeded', idea: '“Your packet ran out of hops here”', name: 'Time exceeded', cite: [R792_TE, rfc1812('5.3.1', true)] },
-          { id: 'term-traceroute', idea: 'Listing every router on the way', name: 'Traceroute', cite: [rfc2151('3.4'), MS_TRACERT, CISCO_TRACE] },
-          { id: 'term-unreachable', idea: '“I can’t deliver this”', name: 'Destination unreachable', cite: [rfc1812('5.2.7.1', true), R792_DU_HOST] },
+          { id: 'term-time-exceeded', idea: 'A router’s message that a packet’s TTL ran out', name: 'Time exceeded', cite: [R792_TE, rfc1812('5.3.1', true)] },
+          { id: 'term-traceroute', idea: 'The tool that lists the routers on the way', name: 'Traceroute', cite: [rfc2151('3.4'), MS_TRACERT, CISCO_TRACE] },
+          { id: 'term-unreachable', idea: 'A message that a packet can’t be delivered', name: 'Destination unreachable', cite: [rfc1812('5.2.7.1', true), R792_DU_HOST] },
           { id: 'term-loss', idea: 'Pings that never come back', name: 'Packet loss', cite: [CISCO_PING, rfc2151('3.2'), AZURE_PING] },
         ],
         pattern: {
@@ -700,8 +701,8 @@ export default defineLesson({
         why: [
           {
             id: 'why-1',
-            text: 'When something on the network fails, you need to find where. Ping answers “can I reach it, and how fast?”, traceroute answers “which way, and where does it slow down?”, and the error notes tell senders why a packet didn’t arrive.',
-            cite: [MS_PING, rfc2151('3.2'), MS_TRACERT, rfc2151('3.4'), CISCO_PERF, rfc1812('5.2.7.1', true)],
+            text: 'When a site is slow or doesn’t answer, you need to find where the trouble is. Ping shows whether it can be reached and how long the round trip takes. Traceroute shows which routers the packets pass through and how long each one takes to answer. ICMP’s error messages tell a sender why a packet didn’t arrive.',
+            cite: [MS_PING, CISCO_PING, rfc2151('3.2'), MS_TRACERT, MS_TRACERT_EXAMPLES, rfc2151('3.4'), CISCO_PERF, rfc1812('5.2.7.1', true)],
           },
         ],
         deep: [
@@ -717,8 +718,8 @@ export default defineLesson({
           },
           {
             id: 'deep-firewalls',
-            text: 'Because it can be used to map a network, many firewalls limit it.',
-            cite: [rfc4890('3.2'), rfc4890('3'), rfc9099('2.1.4'), PALO_DROP],
+            text: 'ICMP can be used to map a network, and firewalls can limit it.',
+            cite: [rfc4890('3.2'), rfc4890('3'), rfc9099('2.1.4'), rfc2923('3'), PALO_DROP],
           },
           {
             id: 'deep-ipv6',
@@ -739,12 +740,12 @@ export default defineLesson({
             value: 'none of its own; an echo’s identifier is used like one',
             cite: [R792_FORMAT, R792_ECHO_DATA],
           },
-          { id: 'fact-rides', label: 'Rides on', value: 'IP, protocol 1', cite: [R792_FORMAT, IANA_PROTO] },
+          { id: 'fact-rides', label: 'Runs on', value: 'IP, protocol 1', cite: [R792_FORMAT, IANA_PROTO] },
           {
             id: 'fact-tools',
             label: 'Tools',
             value: 'ping, traceroute, tracert',
-            cite: [MS_PING, MS_TRACERT, rfc2151('3.2'), rfc2151('3.4'), CISCO_TRACE],
+            cite: [MS_PING, MS_TRACERT, rfc2151('3.2'), rfc2151('3.4'), CISCO_TRACE, CISCO_OS_WIN],
           },
           { id: 'fact-defined', label: 'Defined in', value: 'RFC 792', cite: [R792_INTRO, IANA_PROTO] },
           {
@@ -780,7 +781,7 @@ export default defineLesson({
             cite: [R792_DU, rfc1812('5.2.7.1', true), rfc1812('4.3.3.1', true), rfc1812('3.3.2', true)],
           },
           { id: 'fact-osi', label: 'OSI layer', value: '3, network', cite: [PALO_LAYER, CF_LAYER] },
-          { id: 'fact-used', label: 'Used for', value: 'tests and error notes', cite: [rfc1812('4.3.1'), PALO_USE] },
+          { id: 'fact-used', label: 'Used for', value: 'tests and error messages', cite: [R792_INTRO, R792_ECHO, rfc1812('4.3.1'), PALO_USE] },
         ],
       },
       practice: [
@@ -795,12 +796,12 @@ export default defineLesson({
             },
             {
               text: 'It sends probes with TTL 1, 2, 3 and so on, and each router where one runs out replies.',
-              feedback: 'Right. Each time exceeded note comes from the next router along.',
+              feedback: 'Right. Each probe’s TTL runs out one router further along, and that router sends back a time exceeded message.',
               cite: [MS_TRACERT, CISCO_TRACE, rfc2151('3.4'), rfc1812('5.3.1', true)],
             },
             {
               text: 'Each router adds its name to the ping.',
-              feedback: 'Not quite. Traceroute learns each router from the time exceeded note it sends back when a probe’s TTL runs out there.',
+              feedback: 'Not quite. Traceroute learns each router from the time exceeded message it sends back when a probe’s TTL runs out there.',
               cite: [MS_TRACERT, CISCO_TRACE, rfc1812('5.3.1', true)],
             },
           ],
@@ -818,7 +819,7 @@ export default defineLesson({
             {
               text: 'Your internet is down.',
               feedback: 'Not quite. Other sites might answer fine. One silent ping doesn’t tell you that.',
-              cite: [CISCO_DOWN, MS_PING],
+              cite: [CISCO_DOWN, MS_PING, rfc2923('3'), rfc1812('4.3.3.6')],
             },
             {
               text: 'Only that no reply came back. It could be one of several things.',

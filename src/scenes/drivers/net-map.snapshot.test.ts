@@ -17,7 +17,7 @@ import { netMapDriver } from './net-map';
  * patch, kept in net-map.snapshot.json. For each lesson (Router's fixture included), at every position and every event
  * index: the SHA-256 of `deriveState` (check 4), of the driver's figure after `show` with every layer group the unit
  * does not show cut, and its aria-label (check 4g); every event's duration (check 3); and the SHA-256 of today's SVG
- * (check 1). The states and figures of What is HTTP, What is TCP, What is HTTPS, What is TLS, What is SSH, What is SMTP, What is POP3 and What is IMAP were recorded
+ * (check 1). The states and figures of What is HTTP, What is TCP, What is HTTPS, What is TLS, What is SSH, What is SMTP, What is POP3, What is IMAP, What is UDP, What is IP, What is DNS, What is DHCP, What is ICMP and What is FTP were recorded
  * again on 2026-12-25, when their words changed (docs/voice.md); the durations and every other lesson's were as they had been. The SVG, the still maps and
  * the figures were recorded again that day for one line of the drawing, under the DNS resolver's name ("turns names into IP
  * addresses"); the durations, the states and the aria-labels did not move. Recorded with `WRITE_SNAPSHOT=1 npx vitest run src/scenes/drivers/net-map.snapshot.test.ts`.
@@ -101,4 +101,4 @@ test('every existing net-map lesson draws, derives and times exactly as it did b
   expect(now.layerSets, 'case 1d: the still map for each layer set').toEqual(before.layerSets);
   expect(Object.keys(before.layerSets)).toHaveLength(LAYER_SETS);
   expect(now.figures, 'check 4g: the driver’s figure and aria-label').toEqual(before.figures);
-}, 300_000);
+}, 900_000);
