@@ -58,6 +58,8 @@ g.lm-svg { --anatomy-paper: inherit; --anatomy-face: inherit; --anatomy-top: inh
 .pkt .iso-fill, .pkt .iso-top { fill: var(--msg); } .pkt .iso-shade { fill: color-mix(in srgb, var(--msg) 62%, #000); } .pkt .iso-line { stroke: color-mix(in srgb, var(--msg) 45%, #000); }
 
 @media (min-width: 1000px) {
+  /* `anywhere` lets the count's column shrink to one letter in large text; below this width it is needed. */
+  .jumps { overflow-wrap: break-word; }
   .walk { display: grid; grid-template-columns: 52% 1fr; }
   .pane { position: sticky; top: var(--bar); z-index: 1; display: block; height: calc(100vh - var(--bar)); pointer-events: none; }
   .pane__ground { position: absolute; inset: 0 -52px 0 0; width: calc(100% + 52px); height: 100%; overflow: visible; }

@@ -612,6 +612,22 @@ const spilled = (page: Page): Promise<string[]> =>
     return [...new Set(out)];
   });
 
+/** Words of the bar that are broken over more than one line. */
+const brokenInBar = (page: Page): Promise<string[]> =>
+  page.locator('.jumps').evaluate((bar) => {
+    const out: string[] = [];
+    const walker = document.createTreeWalker(bar, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      for (const word of node.textContent!.matchAll(/\S+/g)) {
+        const range = document.createRange();
+        range.setStart(node, word.index);
+        range.setEnd(node, word.index + word[0].length);
+        if (new Set([...range.getClientRects()].map((box) => Math.round(box.top))).size > 1) out.push(`broken in the bar: ${word[0]}`);
+      }
+    }
+    return out;
+  });
+
 test('text at 150% and 200%: nothing is cut, overlapped or off the side, and what stays put clears the bar as it grew', async ({ page }) => {
   test.setTimeout(300_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -627,6 +643,7 @@ test('text at 150% and 200%: nothing is cut, overlapped or off the side, and wha
       await settledFrame(page);
       await settledFrame(page);
       bad.push(...(await spilled(page)).map((w) => `${width} at ${percent}: ${w}`));
+      if (width >= 768) bad.push(...(await brokenInBar(page)).map((w) => `${width} at ${percent}: ${w}`));
       // The drawing's name too, on the lesson with the longest one, and a focused row under the bar as it now is.
       await lessonRow(page, 'what-is-tls', 'how-the-internet-works').focus();
       await page.keyboard.press('Shift+Tab');
@@ -641,6 +658,20 @@ test('text at 150% and 200%: nothing is cut, overlapped or off the side, and wha
       if (at.row < -0.5) bad.push(`${width} at ${percent}: the focused row is ${-at.row}px under the bar`);
       if (at.pane < -0.5) bad.push(`${width} at ${percent}: the drawing starts ${-at.pane}px under the bar`);
     }
+  }
+  // With a lesson done in each track the counts are at their widest, and the bar must not grow down the page.
+  const done = Object.fromEntries((await tracksOf(page)).map((t) => [t.lessons[0]!.slug, 'done' as const]));
+  for (const width of [1000, 1040, 1100, 1160, 1440]) {
+    await visit(page, { width, height: 812 });
+    await write(page, done);
+    await page.reload();
+    await page.addStyleTag({ content: ':root { font-size: 200% !important; }' });
+    await page.evaluate(() => document.fonts.ready);
+    await settledFrame(page);
+    await settledFrame(page);
+    const height = await page.locator('.jumps').evaluate((bar) => bar.getBoundingClientRect().height);
+    if (height > 200) bad.push(`${width} at 200: the bar is ${height}px tall`);
+    bad.push(...(await brokenInBar(page)).map((w) => `${width} at 200: ${w}`));
   }
   expect(bad.slice(0, 20), `${bad.length} faults`).toEqual([]);
 });
