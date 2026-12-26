@@ -9,7 +9,7 @@ import { sceneViewOf, type PanelMark, type PlayOptions, type SceneDriver, type S
 import { DRIVERS } from '../scenes/drivers';
 import { SequenceView } from '../scenes/SequenceView';
 import { UnitPanel } from './panels/UnitPanel';
-import { backOf, SceneBeats, tagAt, TIGHT, useFit } from './SceneBeats';
+import { backOf, SceneBeats, tagAt, TIGHT, TINY, useFit } from './SceneBeats';
 
 export interface ScenePanelProps {
   unit: Unit;
@@ -302,10 +302,11 @@ export function ScenePanel({ unit, figure, figureData, derived, playback, reduce
                 'data-over': fit.over ? '' : undefined,
                 'data-tight': fit.deep && !fit.alone && fit.scale < TIGHT ? '' : undefined,
                 'data-small': fit.scale < 0.64 ? '' : undefined,
+                'data-tiny': fit.scale < TINY ? '' : undefined,
                 'data-room': fit.room,
                 'data-close': fit.close ? '' : undefined,
                 'data-back': backOf(unit, derived),
-                style: { '--fig-top': `${fit.top}px`, '--fig-shift': `${fit.shift}px`, '--fig-height': `${fit.height}px`, '--per-px': 1 / fit.scale, '--name-l': `${fit.nameShift.laptop / fit.scale}px`, '--name-d': `${fit.nameShift.down / fit.scale}px`, '--name-s': `${fit.nameShift.server / fit.scale}px` } as CSSProperties,
+                style: { '--fig-top': `${fit.top}px`, '--fig-shift': `${fit.shift}px`, '--fig-height': `${fit.height}px`, '--per-px': 1 / fit.scale, '--name-l': `${fit.nameShift.laptop / fit.scale}px`, '--name-d': `${fit.nameShift.down / fit.scale}px`, '--name-s': `${fit.nameShift.server / fit.scale}px`, '--name-r': `${fit.spare / fit.scale}px` } as CSSProperties,
               })}
         >
           {figure}

@@ -174,8 +174,8 @@ function lengthOf(points: Point[]): number {
 
 const paceOf = (e: MessageEvent) => (e.fast === true ? FAST : SLOW);
 const travelOf = (e: MessageEvent, length: number): number => paceOf(e).ms + paceOf(e).perUnit * length;
-/** A message that goes from one place to another, or is lost on the way: the kinds the beats play. Any other plays as it always has. */
-const inBeats = (e: MessageEvent): boolean => e.kind !== 'broadcast' && !e.cues?.some((c) => c.cue === 'park');
+/** A message that goes from one place to another, to every device at home, or is lost on the way: the kinds the beats play. A parked one plays as it always has. */
+const inBeats = (e: MessageEvent): boolean => !e.cues?.some((c) => c.cue === 'park');
 
 function dropAtOf(e: MessageEvent): number {
   if (e.dropAt === undefined) throw new Error(`The dropped message "${e.id}" needs "dropAt".`);
@@ -707,6 +707,17 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
       if (k > LET_GO_AT && event.from !== 'laptop') light(busies.get(event.from), false);
     };
 
+    /** A broadcast's ring, `k` of the way through its ride. */
+    const spread = (k: number): void => {
+      ring.setAttribute('transform', ringAt(RING.start + RING.grow * easeOut(k)));
+      fade(ring, RING.opacity * (1 - k * k));
+    };
+    // Under reduced motion the ring never spreads: it shows still, part of the way out, while the message rests.
+    const still = (): void => {
+      ring.setAttribute('transform', ringAt(RING.still));
+      fade(ring, RING.stillOpacity);
+    };
+
     if (view.beats !== undefined && inBeats(event)) {
       const beat = beatOf(event);
       // Every part at the message's own pace in its step.
@@ -717,6 +728,7 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
         ride(f, k);
         const [x, y] = onScreen(pointAt(r, f));
         o.onSeat?.(map.O[0] + x, map.O[1] + y);
+        if (broadcast) spread(k);
         // One end is lit at a time: the sender until its message has left, the laptop too, then the receiver.
         if (k > LET_GO_AT) light(busies.get(event.from), false);
       };
@@ -752,6 +764,7 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
       else await animate(ms(ride1x), (k) => place(easeInOut(k), k), o);
       if (o.signal.aborted) return;
       place(1, 1);
+      if (broadcast && o.reducedMotion) still();
       light(busies.get(event.to), true);
       await wait(ms(beat.take), o.signal);
       if (o.signal.aborted) return;
@@ -794,18 +807,12 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
       travel,
       (k) => {
         ride(easeInOut(k), k);
-        if (!broadcast) return;
-        ring.setAttribute('transform', ringAt(RING.start + RING.grow * easeOut(k)));
-        fade(ring, RING.opacity * (1 - k * k));
+        if (broadcast) spread(k);
       },
       o,
     );
     if (o.signal.aborted) return;
-    // Under reduced motion the ring never spreads: it shows still, part of the way out, while the message rests.
-    if (broadcast && o.reducedMotion) {
-      ring.setAttribute('transform', ringAt(RING.still));
-      fade(ring, RING.stillOpacity);
-    }
+    if (broadcast && o.reducedMotion) still();
     if (event.to !== 'laptop') light(busies.get(event.to), true);
     // A tag that parks itself where it lands slides into its bay over the first part of the rest, and the map then
     // shows it parked: the moving tag, its trail and its lights are taken away as it does.

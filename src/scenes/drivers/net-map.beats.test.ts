@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { drawNetMap, type NetMapData } from '../../art/scenes/net-map';
+import dhcp from '../../content/lessons/what-is-dhcp';
 import http from '../../content/lessons/what-is-http';
 import tcp from '../../content/lessons/what-is-tcp';
 import type { Lesson, MessageEvent } from '../../content/schema';
@@ -9,7 +10,7 @@ import { playsInBeats } from '../beats';
 import { sceneViewOf, type PlayOptions } from '../driver';
 import { netMapDriver } from './net-map';
 
-/** D31 and D32: a unit in src/scenes/beats.ts plays one beat at a time. */
+/** D31, D32 and D33: a unit in src/scenes/beats.ts plays one beat at a time. */
 const lessons = Object.values(import.meta.glob<Lesson>(['../../content/lessons/*.ts', '!../../content/lessons/*.test.ts'], { import: 'default', eager: true }));
 const drawn = drawNetMap();
 const data = drawn.data as NetMapData;
@@ -36,7 +37,9 @@ function playing(step: number, index: number, beats: boolean, reducedMotion = fa
 }
 
 test('the lessons whose words have passed play in beats, and only their scene views say so', () => {
-  expect(lessons.filter((l) => l.units.some((u) => playsInBeats(u))).map((l) => l.slug)).toEqual(['http', 'https', 'imap', 'pop3', 'smtp', 'ssh', 'tcp', 'tls'].map((s) => `what-is-${s}`));
+  expect(lessons.filter((l) => l.units.some((u) => playsInBeats(u))).map((l) => l.slug)).toEqual(['dhcp', 'dns', 'ftp', 'http', 'https', 'icmp', 'imap', 'ip', 'pop3', 'smtp', 'ssh', 'tcp', 'tls', 'udp'].map((s) => `what-is-${s}`));
+  // Networking's DHCP has the same unit id, and a figure of its own: it plays as it always has.
+  expect(lessons.filter((l) => l.units.some((u) => u.id === 'dhcp')).map((l) => [l.slug, l.figure, playsInBeats(l.units[0]!)])).toEqual([['dhcp', 'dhcp', false], ['what-is-dhcp', 'net-map', true]]);
   expect(sceneViewOf(unit, deriveState(http, 2, 0)).beats).toBe(unit.steps[1]!.events);
   expect(sceneViewOf({ ...unit, id: 'other' }, deriveState(http, 1, 0))).not.toHaveProperty('beats');
 });
@@ -177,4 +180,23 @@ test.each([0.5, 1, 2] as const)('at %s× every beat takes its share of the time'
   expect(over).not.toHaveBeenCalled();
   await vi.advanceTimersByTimeAsync(1350 / speed + 40);
   expect(over).toHaveBeenCalledTimes(1);
+});
+
+test.each([false, true])('a broadcast’s ring spreads as its message rides, and it is gone by the end (reduced motion %s)', async (rm) => {
+  const { root, over } = playing(2, 0, true, rm, dhcp);
+  const ring = root.querySelector<SVGElement>('#nm-ring')!;
+  const at = () => [ring.getAttribute('transform')!, Number(ring.style.opacity)] as const;
+  await vi.advanceTimersByTimeAsync(900);
+  const start = at();
+  await vi.advanceTimersByTimeAsync(400);
+  // It goes with the ride; with reduced motion it does not spread, and shows still once the message is there.
+  if (!rm) expect(at()[0]).not.toBe(start[0]);
+  await vi.advanceTimersByTimeAsync(rm ? 500 : 0);
+  expect(at()[1]).toBeGreaterThan(0.1);
+  const seen = at()[0];
+  await vi.advanceTimersByTimeAsync(100);
+  if (rm) expect(at()[0]).toBe(seen);
+  await vi.advanceTimersByTimeAsync(5000);
+  expect(over).toHaveBeenCalled();
+  expect(at()[1]).toBe(0);
 });

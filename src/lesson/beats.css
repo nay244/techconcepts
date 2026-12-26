@@ -19,14 +19,21 @@
 .stage__figure[data-beats]:has(.beats) #nm-lapState { display: none; }
 /* On a small map the web server's name stands over it, as the laptop's and the resolver's do, and leaves the moving words their lane. */
 .stage__figure[data-beats='names'] [data-layer] .nm-name { text-anchor: middle; transform: translate(47px, -192px); }
-/* "Your mailbox" is longer: it ends where its plate does, so it stays in the pane. */
-.stage__figure[data-beats='names'] [data-layer$=':mail'] .nm-name { text-anchor: end; transform: translate(127px, -192px); }
+/* "Your mailbox" is longer, as three more servers' names are: it ends where its plate does, so it stays in the pane. */
+.stage__figure[data-beats='names'] :is([data-layer$=':mail'], [data-layer='udp:call'], [data-layer='dns:names'], [data-layer='ftp:files']) .nm-name { text-anchor: end; transform: translate(127px, -192px); }
+/* It is wider than its plate on the smaller maps, and there it goes on past the plate's end, as far as the pane has room, rather than over the resolver, whose plate ends 106 units left of here. */
+.stage__figure[data-beats='names']:not([data-over]) :is([data-layer='udp:call'], [data-layer='dns:names'], [data-layer='ftp:files']) .nm-name { transform: translate(max(127px, min(127px + var(--name-r), 100px * var(--per-px) - 106px)), -192px); }
 /* SMTP's two servers: your own has its name over it too, and Sam's, which stands lower, has it under it. */
 .stage__figure[data-beats='names'] [data-layer='smtp:out'] .nm-name { text-anchor: end; transform: translate(146px, 70px); }
 .stage__figure[data-beats='names'] [data-layer='smtp:in'] .nm-name { text-anchor: end; transform: translate(303px, 20px); }
 .stage__figure[data-beats='names'] [data-layer] .nm-call :is(.nm-lead, .nm-lead-dot) { display: none; }
+/* Your router's, where the lesson gives it one, stands over it too; on a map too small for that under the laptop's, it goes. */
+.stage__figure[data-beats='names'] #nm-router .nm-name { text-anchor: middle; transform: translate(124px, -190px); }
+.stage__figure[data-beats='names'] #nm-router :is(.nm-lead, .nm-lead-dot), .stage__figure[data-tiny] #nm-router { display: none; }
+/* Under the laptop's, it stands where the laptop's line would go. */
+.stage__figure[data-small]:not([data-tiny]):has(#nm-router:not([display='none'])) .nm-call:has(#nm-lapAddr) :is(.nm-lead, .nm-lead-dot) { display: none; }
 /* And on the smallest the internet has the name on its plate alone. */
-.stage__figure[data-low] .nm-call:not(:has(#nm-lapAddr), [data-base] *, [data-layer] *) { display: none; }
+.stage__figure[data-low] .nm-call:not(:has(#nm-lapAddr), [data-base] *, [data-layer] *, #nm-router *) { display: none; }
 
 /* SMTP's five names do not fit the narrowest phone's map, nor a small one (TIGHT): there it names the places its step touches. */
 .stage__figure:is([data-low][data-room='narrow'], [data-tight]):is([data-back~='in'], [data-back~='out'], [data-back~='laptop'])[data-back~='resolver'] [data-base='resolver'] .nm-call,
@@ -49,6 +56,10 @@
 .stage__figure[data-back~='site'] [data-layer]:not(:has(.nm-call)),
 .stage__figure[data-back~='out'] [data-layer='smtp:out']:not(:has(.nm-call)),
 .stage__figure[data-back~='in'] [data-layer='smtp:in']:not(:has(.nm-call)) { opacity: .38; }
+/* The three name servers share a plate and its callout: of them, the towers a step does not ask. */
+.stage__figure[data-back~='root'] [data-layer='dns:names'] > :is(.iso-solid:has(+ g > #nm-dns-busy-root), g:has(> #nm-dns-busy-root)),
+.stage__figure[data-back~='tld'] [data-layer='dns:names'] > :is(.iso-solid:has(+ g > #nm-dns-busy-tld), g:has(> #nm-dns-busy-tld)),
+.stage__figure[data-back~='auth'] [data-layer='dns:names'] > :is(.iso-solid:has(+ g > #nm-dns-busy-auth), g:has(> #nm-dns-busy-auth)) { opacity: .38; }
 .stage__figure[data-back~='resolver'] [data-base='resolver'] :is(.nm-name, .nm-addr),
 .stage__figure[data-back~='site'] [data-layer] :is(.nm-name, .nm-addr),
 .stage__figure[data-back~='out'] [data-layer='smtp:out'] :is(.nm-name, .nm-addr),
@@ -123,6 +134,7 @@
 .beats__chips span { flex: none; padding: 0 4px; border: 1px solid var(--line-strong); border-radius: 3px; background: var(--tile); color: var(--ink-strong); font: 700 12px/13px var(--mono); }
 .beats__chips i { margin-inline-start: 4px; font: 500 12px/13px var(--sans); }
 .beats__chips [data-state='missing'] { border-color: var(--ink); border-style: dashed; background: none; }
+.beats__chips [data-state='lost'] { border-color: var(--blocked); border-style: dashed; background: none; }
 .beats__chips :is([data-state='held'], [data-state='marked']) { background: none; }
 .beats__chips [data-state='unread'] { border-color: var(--ink-strong); background: var(--ink-strong); color: var(--card); }
 .beats__chips [data-state='marked'] { text-decoration: line-through; text-decoration-thickness: 2px; }
@@ -177,6 +189,7 @@
 .beats__kind[data-kind='request'] { color: var(--request); }
 .beats__kind[data-kind='response'] { color: var(--response); }
 .beats__kind[data-kind='dropped'] { color: var(--blocked); }
+.beats__kind[data-kind='broadcast'] { color: var(--broadcast); }
 .beats__count { margin-inline-start: auto; }
 .beats__say { margin: 0; color: var(--ink-strong); font: 500 16px/22px var(--sans); }
 
@@ -200,6 +213,7 @@
 }
 .beats__tag[data-kind='request'] { border-color: var(--request); }
 .beats__tag[data-kind='response'] { border-color: var(--response); }
+.beats__tag[data-kind='broadcast'] { border-color: var(--broadcast); }
 .beats__tag[data-taken] { opacity: 0; transition: opacity calc(250ms * var(--beat)) ease; }
 
 /* What has just arrived: the browser's edge lights for a moment, then rests. */
@@ -304,7 +318,7 @@
   &[data-over] {
     &[data-low][data-room] .nm-call:has(#nm-lapAddr) .nm-name { text-anchor: middle; transform: translate(calc(60px + var(--name-l)), var(--name-d)); }
     [data-layer] .nm-name { transform: translate(calc(47px + var(--name-s)), -192px); }
-    [data-layer$=':mail'] .nm-name { text-anchor: middle; transform: translate(calc(50px + var(--name-s)), -192px); }
+    :is([data-layer$=':mail'], [data-layer='udp:call'], [data-layer='dns:names'], [data-layer='ftp:files']) .nm-name { text-anchor: middle; transform: translate(calc(50px + var(--name-s)), -192px); }
     [data-layer='smtp:out'] .nm-name { transform: translate(calc(-25px + var(--name-s)), 70px); }
     [data-layer='smtp:in'] .nm-name { text-anchor: end; transform: translate(303px, 20px); }
   }
