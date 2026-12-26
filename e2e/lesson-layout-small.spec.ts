@@ -635,3 +635,27 @@ test('E27 at its edges: OSI Model’s bar is the full width while watching up to
     }
   }
 });
+
+// ---------------------------------------------------------------- Learn's pattern box (F31)
+
+test('F31: at 375 and 320 wide, no name in a lesson’s pattern box passes the panel’s edge, on any lesson', async ({ page }) => {
+  const out: string[] = [];
+  for (const { slug, path } of LESSONS) {
+    await at(page, 375, 812, path);
+    await stopNamed(page, /^Learn/).click();
+    const names = page.locator('.explain__pattern-names span');
+    await expect(names.first()).toBeAttached();
+    for (const width of [375, 320]) {
+      await page.setViewportSize({ width, height: 812 });
+      await settledFrame(page);
+      out.push(
+        ...(await names.evaluateAll((spans, where) => {
+          const box = spans[0]!.closest('.explain__pattern')!;
+          const edge = box.getBoundingClientRect().right - parseFloat(getComputedStyle(box).paddingRight);
+          return spans.filter((s) => s.getBoundingClientRect().right > edge + 0.5).map((s) => `${where}: ${s.textContent}`);
+        }, `${slug} at ${width}`)),
+      );
+    }
+  }
+  expect(out).toEqual([]);
+});

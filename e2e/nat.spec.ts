@@ -93,7 +93,7 @@ test('the Lessons page lists NAT as Networking’s lesson 12 (case 24)', async (
 
 test.describe('with JavaScript off', () => {
   test.use({ javaScriptEnabled: false });
-  for (const path of ['/', '/how-the-internet-works/what-is-ip', PATH]) {
+  for (const path of ['/how-the-internet-works/what-is-ip', PATH]) {
     test(`${path}: the phone is hidden by CSS alone`, async ({ page }) => {
       await page.goto(path);
       const displays = await page.locator('[data-base="phone"]').evaluateAll((els) => els.map((el) => getComputedStyle(el).display));

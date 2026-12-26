@@ -1,9 +1,9 @@
 ```json fact-check
 {
   "slug": "mac-address",
-  "hash": "7d5139870ace289a9c46bda91abddbf810637c6ef7a6bcb1e9b282558992fc92",
-  "checked": "2026-11-15",
-  "checker": "claude-opus-5-5",
+  "hash": "312ce96121d1c1c627144c811bee71a12a5ac247ccefddd813ddbc456ebbe46f",
+  "checked": "2026-12-26",
+  "checker": "claude-opus-5-6",
   "verdicts": {
     "title": "✅",
     "units[0].name": "✅",
@@ -19,13 +19,13 @@
     "units[0].overview.facts[3] (Overview fact \"Reaches\")": "✅",
     "units[0].overview.facts[4] (Overview fact \"OSI layer\")": "✅",
     "units[0].overview.facts[5] (Overview fact \"Defined in\")": "✅",
-    "units[0].steps[0] (step \"everyone-hears\")": "✅",
+    "units[0].steps[0] (step \"everyone-hears\")": "⚠️",
     "units[0].steps[0].facts[0] (step \"everyone-hears\", fact \"To\")": "✅",
     "units[0].steps[0].facts[1] (step \"everyone-hears\", fact \"From\")": "✅",
     "units[0].steps[0].facts[2] (step \"everyone-hears\", fact \"Heard by\")": "✅",
     "units[0].steps[0].events[0] (event \"s1-frame\")": "✅",
     "units[0].steps[0].events[1] (event \"s1-heard\")": "✅",
-    "units[0].steps[1] (step \"only-the-match\")": "✅",
+    "units[0].steps[1] (step \"only-the-match\")": "⚠️",
     "units[0].steps[1].facts[0] (step \"only-the-match\", fact \"Router\")": "✅",
     "units[0].steps[1].facts[1] (step \"only-the-match\", fact \"Phone and TV\")": "✅",
     "units[0].steps[1].facts[2] (step \"only-the-match\", fact \"Kept by\")": "✅",
@@ -61,16 +61,15 @@
     "units[0].steps[3].deep[0] (step \"to-everyone\", Go deeper)": "✅",
     "units[0].steps[4].deep[0] (step \"new-frame\", Go deeper)": "✅",
     "units[0].learn.lead[0] (\"lead-1\")": "✅",
-    "units[0].learn.lead[1] (\"lead-2\")": "✅",
     "units[0].learn.terms[0] (\"term-mac\")": "✅",
     "units[0].learn.terms[1] (\"term-frame\")": "✅",
     "units[0].learn.terms[2] (\"term-broadcast\")": "✅",
     "units[0].learn.terms[3] (\"term-oui\")": "✅",
-    "units[0].learn.terms[4] (\"term-ra\")": "✅",
+    "units[0].learn.terms[4] (\"term-ra\")": "⚠️",
     "units[0].learn.terms[5] (\"term-random\")": "✅",
     "units[0].learn.terms[6] (\"term-local\")": "✅",
     "units[0].learn.pattern (\"pattern\")": "✅",
-    "units[0].learn.why[0] (\"why-1\")": "⚠️",
+    "units[0].learn.why[0] (\"why-1\")": "✅",
     "units[0].learn.why[1] (\"why-2\")": "✅",
     "units[0].learn.deep[0] (\"deep-random\", Learn's Go deeper)": "✅",
     "units[0].learn.deep[1] (\"deep-blocks\", Learn's Go deeper)": "✅",
@@ -95,114 +94,50 @@
     "units[0].practice[1].options[2] (question \"everyone\")": "✅",
     "units[0].practice[2].options[0] (question \"first-half\")": "✅",
     "units[0].practice[2].options[1] (question \"first-half\")": "✅",
-    "units[0].practice[2].options[2] (question \"first-half\")": "⚠️",
+    "units[0].practice[2].options[2] (question \"first-half\")": "✅",
     "units[0].practice[0].prompt (question \"one-device\")": "✅",
     "units[0].practice[1].prompt (question \"everyone\")": "✅",
     "units[0].practice[2].prompt (question \"first-half\")": "✅"
   },
   "sources": [
-    {
-      "id": "canonical-dhcp-concepts",
-      "current": true,
-      "checked": "2026-11-15"
-    },
-    {
-      "id": "cisco-arp-config",
-      "current": true,
-      "checked": "2026-11-15"
-    },
-    {
-      "id": "ieee-802-2024",
-      "current": true,
-      "checked": "2026-11-15"
-    },
-    {
-      "id": "ieee-eui-guidelines",
-      "current": true,
-      "checked": "2026-11-15"
-    },
-    {
-      "id": "ieee-ra-faq",
-      "current": true,
-      "checked": "2026-11-15"
-    },
-    {
-      "id": "microsoft-ndis-packet-filter",
-      "current": true,
-      "checked": "2026-11-15"
-    },
-    {
-      "id": "microsoft-wifi-connect",
-      "current": true,
-      "checked": "2026-11-15"
-    },
-    {
-      "id": "openbsd-man-bpf-4",
-      "current": true,
-      "checked": "2026-11-15"
-    },
-    {
-      "id": "openbsd-man-ifconfig-8",
-      "current": true,
-      "checked": "2026-11-15"
-    },
-    {
-      "id": "paloalto-layer-7",
-      "current": true,
-      "checked": "2026-11-15"
-    },
-    {
-      "id": "rfc-1122",
-      "current": true,
-      "checked": "2026-11-15"
-    },
-    {
-      "id": "rfc-1812",
-      "current": true,
-      "checked": "2026-11-15"
-    },
-    {
-      "id": "rfc-894",
-      "current": true,
-      "checked": "2026-11-15"
-    },
-    {
-      "id": "rfc-919",
-      "current": true,
-      "checked": "2026-11-15"
-    },
-    {
-      "id": "rfc-9542",
-      "current": true,
-      "checked": "2026-11-15"
-    },
-    {
-      "id": "rfc-9724",
-      "current": true,
-      "checked": "2026-11-15"
-    }
+    { "id": "canonical-dhcp-concepts", "current": true, "checked": "2026-12-26" },
+    { "id": "cisco-arp-config", "current": true, "checked": "2026-12-26" },
+    { "id": "ieee-802-2024", "current": true, "checked": "2026-12-26" },
+    { "id": "ieee-eui-guidelines", "current": true, "checked": "2026-12-26" },
+    { "id": "ieee-ra-faq", "current": true, "checked": "2026-12-26" },
+    { "id": "microsoft-ndis-packet-filter", "current": true, "checked": "2026-12-26" },
+    { "id": "microsoft-wifi-connect", "current": true, "checked": "2026-12-26" },
+    { "id": "openbsd-man-bpf-4", "current": true, "checked": "2026-12-26" },
+    { "id": "openbsd-man-ifconfig-8", "current": true, "checked": "2026-12-26" },
+    { "id": "paloalto-layer-7", "current": true, "checked": "2026-12-26" },
+    { "id": "rfc-1122", "current": true, "checked": "2026-12-26" },
+    { "id": "rfc-1812", "current": true, "checked": "2026-12-26" },
+    { "id": "rfc-894", "current": true, "checked": "2026-12-26" },
+    { "id": "rfc-919", "current": true, "checked": "2026-12-26" },
+    { "id": "rfc-9542", "current": true, "checked": "2026-12-26" },
+    { "id": "rfc-9724", "current": true, "checked": "2026-12-26" }
   ],
   "overrides": [],
   "quotes": {
-    "checked": "2026-11-15",
-    "count": 134,
-    "digest": "85384e2b8f1608134becf7b24fe225247c920ac89980405f13a679895db84f74",
+    "checked": "2026-12-26",
+    "count": 136,
+    "digest": "76e6f4a6376726a3548f4b65a67933dd035280d496c0f1b159b0e3868e51c402",
     "files": {
-      "cisco-arp-config": "1d488b11849079a31214035ccfcac76225e83f548b5772c8c6d499bae3041b5d",
-      "paloalto-layer-7": "d8d249582cf58b630e0f6ee273dfc9fc0d1a852c3102696d10170754e0de8597",
+      "cisco-arp-config": "e0497c0c6ebb813d4b177c34c0a093440024c5061e81729ff73e8d9f4ed3043d",
+      "paloalto-layer-7": "af772b1168c9bfcf5817fd9e88ef36726c9da6afc415c2250e25486b1b0d0245",
       "rfc-9724": "b0ad27b88fe2c18981558885cff56b523539a5d69784a5188887ab0fbb06095e",
-      "microsoft-wifi-connect": "0ffce9638e7457627fa7be9013a81e84aa67d31f3a32b96013720c003857d66f",
+      "microsoft-wifi-connect": "0d8616e1750005390fa19d44a404e82f5e1638bece6e8e12bf437a92f71fa7b5",
       "openbsd-man-bpf-4": "dd3de46dfe24267579feb2f1d9968c4b444ac36f4c19aaa1ecf341d53cb1d209",
-      "microsoft-ndis-packet-filter": "aa5a72fd08c543643b6f9b62e7214dff13e82374d841ca85c153ff0e0e76dff4",
+      "microsoft-ndis-packet-filter": "1dea30787acf20a73de8464f885f5d5367916e20d4e5d006e08d5aad039fd5ec",
       "rfc-9542": "5c52f6cb6aacb1dea947a206bc8775ec8aaed52d74b92c600f1b1166d5c3c0f1",
-      "ieee-ra-faq": "2949c345225c64e2ed8fe59be2b90e1d497fe5f1790d1f48bdab06583984cb30",
+      "ieee-ra-faq": "7a204e36ef58d0928083000334ade083dfa9888869fea835305edf7ea931875a",
       "ieee-eui-guidelines": "2f0e6101d18f1e8bdaef5ccba8dd7f764843e4a9f275ecb93853a0d3f7f76da1",
       "rfc-1812": "72c2c27fecd3eef085f978a8c0ee5f364877708bfc0251af1c8437b56ad2f56d",
       "rfc-894": "be88b9301e53f986aca3a0e55e488d1d79bae3f88fe3f257640397bc089e7035",
-      "openbsd-man-ifconfig-8": "93242cab3a4e0ca1d61b1783c36c6b1739acf12ae5854f6724e49c9e86e35f90",
-      "ieee-802-2024": "9f147ae2d34e3e1388fbd70c6f327d9b4e3e588da4429e7b3d45476901ad1a33",
+      "openbsd-man-ifconfig-8": "83e76af516c5686327627beefa44fc362c242c30efdda5d4d9ac8f7a3656b832",
+      "ieee-802-2024": "7b442371d548deb229497e457877e506c4e2613ae23606d0f3586d86b06748c1",
       "rfc-919": "37d6bdb202cd4336e0922b862dbcff0516cd0d7cfa5219d0109e16545b1df64e",
-      "canonical-dhcp-concepts": "314a15d5c01d14865758e3383f98a5c4a665e4fef672e4e88ee1baeb4ab6d764",
+      "canonical-dhcp-concepts": "85b11963f215dfb2f3bd7ef04bc5a86c6b89c2ae07714b651f1ddd4d57cf2823",
       "rfc-1122": "9f526e6bebc868324fedb90aebbcf6e5b15c53fd373ca5d5ce1c2cdcd264e04f"
     }
   },
@@ -213,7 +148,7 @@
     "backing (the lesson's subtitle and summary)": "8ef026c8129757ac5ccda5dce30d88276c8717c967501e632c31df5b55e51730",
     "units[0].backing (the unit's full name and purpose)": "7e849e275d90092d2543be2f7b5ac973fa17cf5a2772d27cf0e57a44deed3ae9",
     "units[0].scene.backing (the scene)": "7d80536f13c95e56b9908ec9170ccd9787205b8cba8b7c7a42ba187c6396f1d2",
-    "units[0].overview.hookBacking (the Overview hook)": "650f67b5c900de178e71933f31b3b1c9d7117141432f6bf2bc95c9af2f63433a",
+    "units[0].overview.hookBacking (the Overview hook)": "e48d31279a10a03763e55993cae027c00f50bf21859b3689a634e902853f3af6",
     "units[0].overview.backing (the Overview description)": "772ba80b214f79165752d76fbab5d8ff9b35f66cc1c0d8b1336b3b104c1787e4",
     "units[0].overview.facts[0] (Overview fact \"Length\")": "2590995d4b1ea8e0499701e5a5ae80246093d6ddcc9e11dcff9d56fdcdd0810a",
     "units[0].overview.facts[1] (Overview fact \"First half\")": "d4209bfef8ea5e41ca47f092dc0f6232d4bcad978d1be1b9171e471ab236b5b8",
@@ -225,45 +160,44 @@
     "units[0].steps[0].facts[0] (step \"everyone-hears\", fact \"To\")": "94cf144c1e3276447881f697b2a5eebb662b1ddb52187f95d4231595a3e07eea",
     "units[0].steps[0].facts[1] (step \"everyone-hears\", fact \"From\")": "be51a918868b57fd815cc49da0d91a810ba5953e74deb7e806f597a70d3f7a93",
     "units[0].steps[0].facts[2] (step \"everyone-hears\", fact \"Heard by\")": "27f312dd8104e2f137f3a164d7496732962d2ccdcf9323a7e37948e0206e4187",
-    "units[0].steps[0].events[0] (event \"s1-frame\")": "f82f2dd19671ae636b80e057ead47db122fb5fc86e25b6a6a4f4b4e7df2a93c4",
-    "units[0].steps[0].events[1] (event \"s1-heard\")": "9973033779df8e971209a7dfcc01d544290848afff77d868970cc28043c4dfb5",
-    "units[0].steps[1] (step \"only-the-match\")": "ffd4d6a14599b09c36369ff458023d9a5db021231a4c98defa9b215c98439e59",
+    "units[0].steps[0].events[0] (event \"s1-frame\")": "204f31f23c5fbf2db95cf5cfc8a3ee01670d51a056f1b4f2de3b6a9562f72558",
+    "units[0].steps[0].events[1] (event \"s1-heard\")": "b972fd9f8d42de4839f03965d0321ff404b3441c72ad3b2028cc335e769b3ac0",
+    "units[0].steps[1] (step \"only-the-match\")": "7935bd0f866e98580b72451181a18a0715267ff124cdc60c8609b85b0392a197",
     "units[0].steps[1].facts[0] (step \"only-the-match\", fact \"Router\")": "230791353513df33d10d4de7fca40708ce958f12f82547a8816a089747e2c2ef",
     "units[0].steps[1].facts[1] (step \"only-the-match\", fact \"Phone and TV\")": "4e3e87929bc5110147bbf94a93fc894e9522e52c6c625cb53df6c1383c24cc87",
     "units[0].steps[1].facts[2] (step \"only-the-match\", fact \"Kept by\")": "4456633fd15d15329d79b4969bd970e648342d41542d9f06b06efe8a5c750db6",
-    "units[0].steps[1].events[0] (event \"s2-router\")": "408f391306f3b60615815c8183c1761ba3deacb7e7d403abd75e6bfa4b571147",
-    "units[0].steps[1].events[1] (event \"s2-phone\")": "eee38790c55b77b9b8fa4ad81e515a70bc509ce78f81c6ea46f95638d0d34fc0",
-    "units[0].steps[1].events[2] (event \"s2-tv\")": "147712c637c85bec7919d195143cbbf00f01e35ecdd1a7e3bdb6c7d7cf9f625f",
-    "units[0].steps[2] (step \"two-halves\")": "3c6f0551a0bae06d37684c4ed350ce060dc1d923ca0ac6e378da06c59425c265",
+    "units[0].steps[1].events[0] (event \"s2-router\")": "9c4c8703b7e37a7146505ce4c13938a0e0a81698d11379ef226bf82ad15dbd83",
+    "units[0].steps[1].events[1] (event \"s2-phone\")": "89e55f5f22f88b627fa288575cfe8b15a60d62534cf0f32c088d4e90f531f763",
+    "units[0].steps[1].events[2] (event \"s2-tv\")": "7107fb6e0ac716098f9e4978b03652dea70238da5ccf29fb1a8be0abba5637e2",
+    "units[0].steps[2] (step \"two-halves\")": "10cda0469b57ef5ec800b3307ccc2649cd4969d3afed8d4f08bb19597bc40c52",
     "units[0].steps[2].facts[0] (step \"two-halves\", fact \"First half\")": "3cc59dfd8fff1a38a482c15d3e90f5aa1364e06ab0e6fb798a99eb346c4c3332",
     "units[0].steps[2].facts[1] (step \"two-halves\", fact \"Second half\")": "8e8da0cfd8d56ab687a144634cca621d93c0421c99c79fc2e08263020a844c00",
     "units[0].steps[2].facts[2] (step \"two-halves\", fact \"Length\")": "46755edf5402a71ed36daab028b57f594bb9bf859dccded806cddaa76c258970",
-    "units[0].steps[2].events[0] (event \"s3-match\")": "97a2b35acf7c0ad38dcdb4f862878ca03a5db5a3968959d3c63a261f7abc1854",
-    "units[0].steps[3] (step \"to-everyone\")": "cb0e425a892dc383ae657d18294c68ca54a6b2be92badb4f5036683af0eb2879",
+    "units[0].steps[2].events[0] (event \"s3-match\")": "f84b3d4728f875105a5a3f66cc7dedd6cbd3e257caba0a3de6c834aa6722cb0f",
+    "units[0].steps[3] (step \"to-everyone\")": "9cab4b93eb597f7c7f9b12eaa5618c9bd1f4b42f8aa020944f8995719a0c02aa",
     "units[0].steps[3].facts[0] (step \"to-everyone\", fact \"Sent to\")": "d95c329d341f3fc5570cd0ed710f2dc00f1dba9677d60ceed734d79c3a3d3cf6",
     "units[0].steps[3].facts[1] (step \"to-everyone\", fact \"Kept by\")": "8baf6cc4952ce3257304f4e87bcb4cf393f4ff557f9f51e688f4f58de27a45cb",
     "units[0].steps[3].facts[2] (step \"to-everyone\", fact \"Then\")": "f51574915e23fe50fceea87fe7cbcabbe70dcd7262f2838375759941f9c642a3",
-    "units[0].steps[3].events[0] (event \"s4-frame\")": "ed39e30cc16465e277ddbb87bd0220652fc2045940ddd213e31141a5acea84db",
-    "units[0].steps[3].events[1] (event \"s4-heard\")": "e492e54a821a4ac8e3311eb6d5a95f3e7af3c3812f9b14ad13899f80f1468799",
-    "units[0].steps[3].events[2] (event \"s4-laptop\")": "ea2644da0f57e43b761f76d2f0372715ab8569a9abb4072285fa1eecbe6004ad",
-    "units[0].steps[3].events[3] (event \"s4-phone\")": "9ab6f37c11383a2c6ee3871754579525827cee91be3a13855966832136112916",
-    "units[0].steps[3].events[4] (event \"s4-tv\")": "1a94c1ea5010cc3f116f4c0cdcd26db8e682cb82baf87f6225049883a4b51e41",
-    "units[0].steps[4] (step \"new-frame\")": "da727a52f6e1e00bb46ab1fb7ae964ae4536358fbd35e598976dec5d3a6e3c0d",
+    "units[0].steps[3].events[0] (event \"s4-frame\")": "494f02ca5f0d65a7a3f8b40b65de210167fa694371f792f32f927c20cc88490f",
+    "units[0].steps[3].events[1] (event \"s4-heard\")": "6802efc111f07435670c6af2fe352c29ca4e23ea9c25912ab56edcf5a1891c1b",
+    "units[0].steps[3].events[2] (event \"s4-laptop\")": "e9328b44ae29bc7c1e2e48004de2697908b32cf93ba2fd1deab434685f36648c",
+    "units[0].steps[3].events[3] (event \"s4-phone\")": "feed5c283a44021dbc948b66328294a284933d57d9337b26bff860110d6e97df",
+    "units[0].steps[3].events[4] (event \"s4-tv\")": "743c16f263d070e0e2c13c3bedfe9fc5d1e9c5abfbc68b0c6dcf38c52925309c",
+    "units[0].steps[4] (step \"new-frame\")": "4375aac66bf3a8a4d070229be8e179d472d46662a579aa9e0f85d0b360949dbd",
     "units[0].steps[4].facts[0] (step \"new-frame\", fact \"From\")": "a76e2c828c48f58fc62a514351cd92d8f4a3ab763e69a698b741495b03b1075b",
     "units[0].steps[4].facts[1] (step \"new-frame\", fact \"To\")": "9588407477d4d2649978ea5c1e5909977c0b6834d86a1472af46998ec521e2f7",
     "units[0].steps[4].facts[2] (step \"new-frame\", fact \"example.net’s MAC address\")": "a969a2854f7634a1b3179558c148a1a1e0924d8ffd957e7f74fe0a99d1b2fe85",
-    "units[0].steps[4].events[0] (event \"s5-frame\")": "61d5d7ffc6ac54643f914054f418e15460d2e8d477cf1f7ba01cee56105115e5",
-    "units[0].steps[4].events[1] (event \"s5-heard\")": "e492e54a821a4ac8e3311eb6d5a95f3e7af3c3812f9b14ad13899f80f1468799",
-    "units[0].steps[4].events[2] (event \"s5-laptop\")": "0e2cd9e816f50df9ca3eb91d90b259fd7a8e35488a1c6ac6b65b31693014d101",
-    "units[0].steps[4].events[3] (event \"s5-phone\")": "eee38790c55b77b9b8fa4ad81e515a70bc509ce78f81c6ea46f95638d0d34fc0",
-    "units[0].steps[4].events[4] (event \"s5-tv\")": "147712c637c85bec7919d195143cbbf00f01e35ecdd1a7e3bdb6c7d7cf9f625f",
+    "units[0].steps[4].events[0] (event \"s5-frame\")": "26e984e30cdc5c87750c239751cf86633e877507b6914839387c791aa5b9741e",
+    "units[0].steps[4].events[1] (event \"s5-heard\")": "6802efc111f07435670c6af2fe352c29ca4e23ea9c25912ab56edcf5a1891c1b",
+    "units[0].steps[4].events[2] (event \"s5-laptop\")": "f76c881de4f4ca5fc365fd6c8286447456855b9bc2aab03a4a463b65e26eaf2b",
+    "units[0].steps[4].events[3] (event \"s5-phone\")": "89e55f5f22f88b627fa288575cfe8b15a60d62534cf0f32c088d4e90f531f763",
+    "units[0].steps[4].events[4] (event \"s5-tv\")": "7107fb6e0ac716098f9e4978b03652dea70238da5ccf29fb1a8be0abba5637e2",
     "units[0].steps[0].deep[0] (step \"everyone-hears\", Go deeper)": "cdd87340d4e8fd7036275774f10aaee4946e311bc2c36d5297cc9d2545c495ac",
     "units[0].steps[1].deep[0] (step \"only-the-match\", Go deeper)": "998bc49349d364807e955a86655ebd0bdb561b96a8d0419eafc8b38fa88db57b",
     "units[0].steps[2].deep[0] (step \"two-halves\", Go deeper)": "a8c43189a7b8b7349f836d7108c80e5f95730eb59d29e5e7ddd6d604d69d469e",
     "units[0].steps[3].deep[0] (step \"to-everyone\", Go deeper)": "2d9a83ea543cf359b492624a5beb770610abde16725dde4caaa2325763ac1757",
     "units[0].steps[4].deep[0] (step \"new-frame\", Go deeper)": "e17b56c9f3394b892f890827bff70281184fb77028d6473a3d8d92ceac2e86bb",
     "units[0].learn.lead[0] (\"lead-1\")": "c87e5a10bdd6999e3e11c25061f91e04f42c7ab1b6b9e691247aab60ef74401a",
-    "units[0].learn.lead[1] (\"lead-2\")": "d37974e718af05f3e71783dfc47f277679dd8642a9b5ba81cf089ec7e3c32d4b",
     "units[0].learn.terms[0] (\"term-mac\")": "da1a99c52227aed77eac9f4d3ae9a6a405277fd698d550c86812ddba8234ab71",
     "units[0].learn.terms[1] (\"term-frame\")": "bc90e7344e22b5802808d0f55a0dfe2a1a4d28e65d537d087e412c305eb22654",
     "units[0].learn.terms[2] (\"term-broadcast\")": "d5ac315d412d371f5fadd87ea24942e7c8c8b301cdf976325e5b587883a326c9",
@@ -271,8 +205,8 @@
     "units[0].learn.terms[4] (\"term-ra\")": "a20bdb9cb9cf9f14d6962c4e42e7255da2b51fa7591617e3af422795e332efcf",
     "units[0].learn.terms[5] (\"term-random\")": "9c111b051be3fa11f21a7b5e9e5800e2c40b18b1905851a01a41eb30ca90db02",
     "units[0].learn.terms[6] (\"term-local\")": "07f1200de4b0bd34365dd8bf63956e0c5173266fbda41caad54551670a441ef0",
-    "units[0].learn.pattern (\"pattern\")": "b767084b298ccf97ccb642897b96e2f5c30844eb95280b255b6fa6beef20058c",
-    "units[0].learn.why[0] (\"why-1\")": "3c7d5178677c80ca172588c47dcdb55f92f3a6e75ba5d6ca75372327c902e1e2",
+    "units[0].learn.pattern (\"pattern\")": "4b1779743c5c3421dd5b536aa8011e60756701ed8d462c230d44df0f2343a414",
+    "units[0].learn.why[0] (\"why-1\")": "10793e493f09edea18d47823a0213df1617edce1272e8d65935715a17beef864",
     "units[0].learn.why[1] (\"why-2\")": "de1cfc7671b143ba47438e0e152cb3b067930414a0d785a1a52ea6fe0936f3bd",
     "units[0].learn.deep[0] (\"deep-random\", Learn's Go deeper)": "e331ce6c2ced3f3e9ee4301946a2e1a505328079c5818bd47f46fb60294928d3",
     "units[0].learn.deep[1] (\"deep-blocks\", Learn's Go deeper)": "a8c43189a7b8b7349f836d7108c80e5f95730eb59d29e5e7ddd6d604d69d469e",
@@ -297,7 +231,7 @@
     "units[0].practice[1].options[2] (question \"everyone\")": "95ed984345491374094b0869d3c4d471dd4b9b2910e00483bb0d5b90748fcf84",
     "units[0].practice[2].options[0] (question \"first-half\")": "14c918b56f2838a9e36f56fb8ce2645082a54b1ff8b7c80851e0b96d9b16bba1",
     "units[0].practice[2].options[1] (question \"first-half\")": "2fd75b2eecf8a0905496df446ba879e5df8aaf9f64722b68ae27b4675571017f",
-    "units[0].practice[2].options[2] (question \"first-half\")": "2757e4d3e55bbadd3638e67f2c5979442c1effa49f08ccce16825d5d4e4182e6",
+    "units[0].practice[2].options[2] (question \"first-half\")": "9918bde149569b9661f223fe50d52f76ad6dbd16ecd5318cdd090d8965e45b7a",
     "units[0].practice[0].prompt (question \"one-device\")": "6def7c566f20d5fea6943c9f6610a2f8ae833c0432011d6c700bb7ddb23b3876",
     "units[0].practice[1].prompt (question \"everyone\")": "e2186bf3face82d6896bbdb42c7e9a299597f80e7b0af5e426fa6667cc162a5f",
     "units[0].practice[2].prompt (question \"first-half\")": "0e905f808d46fb3014c7f7ba324279217a02d4368cb1d6792b19bee49a49debb"
@@ -308,701 +242,742 @@
 
 # Fact-check: mac-address
 
-A full check of every item on the claim sheet, against the sources fetched on 2026-11-15 from their publishers' own sites. 92 items pass; 2 are ⚠️, both for a claim that only one of the part's citations states (the two-source rule), not for anything false.
+Every source was fetched from its publisher on 2026-12-26. The currency of each is set out once, under "The sources"; all sixteen are current.
 
 ## Claims
 
 ### units[0].osi — ✅
 
+Claim: a MAC address sits at OSI layer 2.
+
 - `cisco-arp-config` §Layer 2 and Layer 3 Addressing
   > Layer 2 addresses are used for local transmissions between devices that are directly connected.
-  > … use media access control (MAC) addresses that are “burned in” to the network interface card (NIC).
+  > … use media access control (MAC) addresses that are “burned in” to the
+  > network interface card (NIC).
 - `paloalto-layer-7` §Meet the Layers of the OSI Model
-  > Layer 2 - The Data Link Layer: This layer structures raw bits from the physical layer into data frames and manages node-to-node communication through physical addresses (MAC addresses).
-- Note: No standard places the MAC address at an OSI layer; two independent vendors (Cisco and Palo Alto Networks) each put MAC addresses at Layer 2, the data link layer. Both pages are live and describe current practice (checked 2026-11-15).
+  > This layer structures raw bits from the physical layer into data frames and manages node-to-node communication through physical addresses (MAC addresses).
+- Note: two vendors place it at the same layer, the data link layer.
 
 ### units[0].steps[0].deep[0] (step "everyone-hears", Go deeper) — ✅
 
+Claim: Anybody in radio range can see a Wi-Fi device’s MAC address, and some places might use it to track movement.
+
 - `rfc-9724` §2.1
-  > Wi-Fi interfaces have an L2 address (also referred to as a MAC address) that can be seen by anybody who can receive the radio signal transmitted by the network interface.
+  > Wi-Fi interfaces have an L2 address
+  > (also referred to as a MAC address) that can be seen by anybody who
+  > can receive the radio signal transmitted by the network interface.
 - `rfc-9724` §2.2
-  > when a device uses this MAC address over a shared medium to transmit data -- especially over the air -- it is relatively easy to track this device by simple medium observation.
+  > when a device uses this MAC address over a shared
+  > medium to transmit data -- especially over the air -- it is
+  > relatively easy to track this device by simple medium observation.
 - `microsoft-wifi-connect` §Random hardware addresses
   > The signal contains the unique physical hardware (MAC) address for your device.
   > Some places, for example shopping malls, stores, or other public areas, might use this unique address to track your movement in that area.
-- Note: RFC 9724 (Informational, March 2025) is not obsoleted. The Microsoft page is live and describes current Windows settings. Two independent sources state both halves of the claim.
+- Note: the address seen may be a randomized one, which another part of the lesson covers.
 
 ### units[0].steps[1].deep[0] (step "only-the-match", Go deeper) — ✅
+
+Claim: A card can be set to keep every frame it hears, not just those for it.
 
 - `openbsd-man-bpf-4` §BIOCPROMISC
   > Forces the interface into promiscuous mode. All packets, not just those destined for the local host, are processed.
 - `microsoft-ndis-packet-filter` §Remarks
-  > If promiscuous mode is enabled with the NDIS_PACKET_TYPE_PROMISCUOUS bit, the protocol driver continues to receive packets even if the sending network node does not direct them to it.
-  > NDIS then sends the protocol driver all packets the NIC receives.
-- Note: The claim leaves out that on Wi-Fi a card may need a separate monitor mode to pass every frame up; "can be set to" is true in the ordinary sense. Both pages are live, current documentation.
+  > If promiscuous mode is enabled with the NDIS_PACKET_TYPE_PROMISCUOUS bit, the protocol driver continues to receive packets even if the sending network node does not direct them to it. NDIS then sends the protocol driver all packets the NIC receives.
+- Note: the claim leaves out the mode's name, and that not every card and driver offers it.
 
 ### units[0].steps[2].deep[0] (step "two-halves", Go deeper) — ✅
 
+Claim: Some organizations get a smaller block of addresses, with a longer first part and a shorter second one.
+
 - `rfc-9542` §2.1
-  > For example, the IEEE assigns MAC Address Block Small (MA-S), where the first four and a half octets (36 bits) are assigned, giving the holder of the MA-S one and a half octets (12 bits) they can control in constructing 48-bit MAC addresses
+  > the IEEE assigns MAC Address Block Small (MA-S), where the first four
+  > and a half octets (36 bits) are assigned, giving the holder of the
+  > MA-S one and a half octets (12 bits) they can control in constructing
+  > 48-bit MAC addresses
 - `ieee-ra-faq` §How can I obtain a universally unique MAC/Ethernet address?
   > The RA makes these assignments to customers in three (3) block sizes: (MA-L = ~16 Million addresses, MA-M = ~1 Million addresses, MA-S = 4,096 addresses).
 - `ieee-eui-guidelines` §EUI Structure and Representation
-  > MA-S assignment with the OUI-36 AC-DE-48-23-4, and an entity assignment of the extension identifier of 5-67.
-- Note: RFC 9542 (BCP 141) and the IEEE RA tutorial are independent and each state the longer prefix and shorter remainder; the FAQ gives the smaller block sizes.
+  > an MA-M assignment with the base AC-DE-
+  > 48-2, and an entity assignment of the extension identifier of 3-45-67; and an
+  > MA-S assignment with the OUI-36 AC-DE-48-23-4, and an entity assignment
+  > of the extension identifier of 5-67.
+- Note: the one erratum held against this RFC section changes a word about octets to bits, and does not touch the claim.
 
 ### units[0].steps[3].deep[0] (step "to-everyone", Go deeper) — ✅
 
+Claim: One bit in the first byte marks a group address, such as the broadcast address.
+
 - `rfc-9542` §2.1.1
-  > There are bits within the initial octet of an IEEE MAC address that have special significance
-  > … This bit is frequently referred to as the "group" or "multicast" bit. If it is zero, the MAC address is unicast. If it is a one, the address is groupcast (multicast or broadcast).
+  > If it is zero, the MAC address is unicast. If
+  > it is a one, the address is groupcast (multicast or broadcast).
 - `ieee-eui-guidelines` §Extended Unique Identifiers
-  > The least significant bit of Octet 0 (the I/G bit) indicates either an individual address (I/G=0) or group address (I/G=1)
+  > The least significant bit of Octet 0 (the I/G bit) indicates
+  > either an individual address (I/G=0) or group address (I/G=1)
 - `ieee-eui-guidelines` §Unassigned and NULL EUI values
-  > are IEEE 802 multicast (group) MAC addresses indicating all stations on a network.
-- Note: Two independent sources (an IETF BCP and the IEEE RA tutorial) state the group bit in the first byte and that the broadcast address is a group address.
+  > are IEEE 802 multicast (group)
+  > MAC addresses indicating all stations on a network.
 
 ### units[0].steps[4].deep[0] (step "new-frame", Go deeper) — ✅
 
+Claim: At each hop, a router finds the link-layer address of the next hop and puts the packet in a new frame for that link.
+
 - `rfc-1812` §5.2.1.2
-  > (10) The forwarder determines the Link Layer address of the packet's next hop.
-  > … (11) The forwarder encapsulates the IP datagram (or each of the fragments thereof) in an appropriate Link Layer frame and queues it for output on the interface selected in step 5.
+  > The forwarder determines the Link Layer address of the packet's
+  > next hop.
+  > … The forwarder encapsulates the IP datagram (or each of the
+  > fragments thereof) in an appropriate Link Layer frame and queues
+  > it for output on the interface selected in step 5.
 - `cisco-arp-config` §ARP Caching
-  > Because the mapping of IP addresses to media access control (MAC) addresses occurs at each hop (Layer 3 device) on the network for every datagram sent over an internetwork
-- Note: RFC 1812 is the defining standard for how an IPv4 router forwards a packet, step by step. It is a Proposed Standard and not obsoleted; its updates (RFC 2644, RFC 6633) concern directed broadcasts and Source Quench and leave this procedure as it is. IPv6 routers work the same way, which the claim, in saying "a router", loosely covers.
+  > Because the mapping of IP addresses to media access control (MAC) addresses occurs at each hop (Layer 3 device) on the network
+  > for every datagram sent over an internetwork
+- Note: RFC 1812 is the current standard that defines how an IPv4 router forwards a packet, step by step, so the marker is right. Its two updates change directed broadcasts and source quench, not these steps.
 
 ### units[0].learn.lead[0] ("lead-1") — ✅
 
+Claim: On your home network, every frame names the MAC address it’s for. Every device in range hears it. The device with that address keeps it, every device keeps it when it’s sent to the broadcast address, and the rest ignore it.
+
 - `rfc-9542` §3
-  > Figure 2 shows the simplest case where the EtherType of the protocol data in the frame appears immediately after the destination and source MAC addresses.
+  > the EtherType of the protocol data in the
+  > frame appears immediately after the destination and source MAC
+  > addresses.
 - `rfc-9724` §2.1
-  > Wi-Fi interfaces have an L2 address (also referred to as a MAC address) that can be seen by anybody who can receive the radio signal transmitted by the network interface.
+  > can be seen by anybody who
+  > can receive the radio signal transmitted by the network interface.
 - `microsoft-ndis-packet-filter` §Remarks
   > Directed packets contain a destination address equal to the station address of the NIC.
-  > … NDIS_PACKET_TYPE_BROADCAST Broadcast packets.
+  > … Broadcast packets.
   > … the protocol driver continues to receive packets even if the sending network node does not direct them to it.
 - `openbsd-man-bpf-4` §BIOCPROMISC
   > All packets, not just those destined for the local host, are processed.
 - `rfc-894` §Address Mappings
-  > should be mapped to the broadcast Ethernet address (of all binary ones, FF-FF-FF-FF-FF-FF hex).
-- Note: "Every device in range hears it" is scoped by "in range" to the lesson's Wi-Fi; on a switched wired network a frame for one device does not reach every port, which the lesson does not teach. The claim also leaves out multicast frames, which a device keeps if it has joined the group; for a beginner the ordinary cases are a frame for one device and a broadcast.
-- Note: Hearing rests on RFC 9724 and on Microsoft's and OpenBSD's pages, which say a card receives frames not directed to it; keeping one's own frames and broadcasts rests on Microsoft and OpenBSD, with RFC 894 naming the all-ones broadcast address.
+  > should be mapped to the broadcast
+  > Ethernet address (of all binary ones, FF-FF-FF-FF-FF-FF hex).
+- Note: the words about range make this about the wireless part of a home network. It leaves out devices on a cable behind a switch, multicast frames, and a card set to keep everything.
 
 ### units[0].learn.terms[0] ("term-mac") — ✅
 
+Claim: MAC address: the hardware number of a network card.
+
 - `rfc-9724` §2.1
-  > A universally administered address is uniquely assigned to a device by its manufacturer.
+  > Like any other kind of network interface based on IEEE 802 such as
+  > Ethernet (i.e., IEEE 802.3), Wi-Fi interfaces have an L2 address
+  > (also referred to as a MAC address)
 - `cisco-arp-config` §Address Resolution Protocol
-  > ARP finds the hardware address, also known as Media Access Control (MAC) address, of a host from its known IP address.
+  > ARP finds the hardware address,
+  > also known as Media Access Control (MAC) address, of a host from its known IP address.
 - `ieee-ra-faq` §What is an Organizationally Unique Identifier (OUI)?
-  > For example, the Ethernet MAC Address is an EUI-48, unique to one particular Ethernet interface.
-- Note: "Network card" is the everyday word for a network interface, including one built into a phone or laptop.
+  > the Ethernet MAC Address is an EUI-48, unique to one particular Ethernet interface.
+- Note: it leaves out virtual interfaces and addresses set in software, which other parts of the lesson cover.
 
 ### units[0].learn.terms[1] ("term-frame") — ✅
 
+Claim: Frame: what a packet travels in across your own network, with the MAC address it’s for and the one it’s from at the front.
+
 - `rfc-9542` §3
-  > Figure 2 shows the simplest case where the EtherType of the protocol data in the frame appears immediately after the destination and source MAC addresses.
+  > appears immediately after the destination and source MAC
+  > addresses.
 - `rfc-894` §Frame Format
   > IP datagrams are transmitted in standard Ethernet frames.
 - `paloalto-layer-7` §Encapsulation Process (Data Flow Downwards)
   > The data link layer (Layer 2) encapsulates this packet in a frame, adding MAC addresses in its header
-- Note: A Wi-Fi frame has a few control fields before its addresses and can hold more than two; "at the front" is true loosely.
+- Note: some frames carry no packet, such as those a Wi-Fi network uses to manage itself; the term leaves them out.
 
 ### units[0].learn.terms[2] ("term-broadcast") — ✅
 
+Claim: Broadcast address: the address that means every device on the network, ff:ff:ff:ff:ff:ff.
+
 - `rfc-894` §Address Mappings
-  > should be mapped to the broadcast Ethernet address (of all binary ones, FF-FF-FF-FF-FF-FF hex).
+  > The broadcast Internet address (the address on that network with a
+  > host part of all binary ones) should be mapped to the broadcast
+  > Ethernet address (of all binary ones, FF-FF-FF-FF-FF-FF hex).
 - `ieee-eui-guidelines` §Unassigned and NULL EUI values
-  > are IEEE 802 multicast (group) MAC addresses indicating all stations on a network.
-- Note: RFC 894 (STD 41) is an Internet Standard and not obsoleted.
+  > The all-ones 48-bit value (FF-FF-FF-FF-FF-FF)
+  > and 64-bit value (FF-FF-FF-FF-FF-FF-FF-FF) are IEEE 802 multicast (group)
+  > MAC addresses indicating all stations on a network.
 
 ### units[0].learn.terms[3] ("term-oui") — ✅
 
+Claim: OUI (organizationally unique identifier): the first half, the number the IEEE Registration Authority gives an organization, such as a card’s maker.
+
 - `rfc-9724` §2.1
-  > Organizationally Unique Identifier (OUI): The first three octets in transmission order, which identify the organization that issued the identifier.
+  > The first three octets in
+  > transmission order, which identify the organization that issued
+  > the identifier.
 - `rfc-9542` §2.1
-  > An EUI-48 is structured into an initial prefix assigned by the IEEE Registration Authority and additional bits assigned by the prefix owner.
+  > An EUI-48 is structured
+  > into an initial prefix assigned by the IEEE Registration Authority
+  > and additional bits assigned by the prefix owner.
 - `ieee-ra-faq` §What is an Organizationally Unique Identifier (OUI)?
   > An OUI is a 24-bit globally unique assigned number referenced by various standards.
   > … It can be used to identify an organization/company where a globally unique identifier is needed.
 - `ieee-eui-guidelines` §IEEE-Administered organizational identifiers: OUI and CID
-  > The IEEE Registration Authority (IEEE RA) assigns globally unique identifiers to organizations.
-  > … An OUI or a CID may be used for identification of a company, organization, entity, manufacturer, vendor, etc.
-- Note: The full name is given by RFC 9724 and the IEEE RA tutorial.
+  > The IEEE Registration Authority (IEEE RA) assigns globally unique identifiers to
+  > organizations.
+  > … may be used for identification of a company, organization,
+  > entity, manufacturer, vendor, etc.
+- Note: 24 of the 48 bits is half. The longer prefixes of the smaller blocks are left to Go deeper.
 
-### units[0].learn.terms[4] ("term-ra") — ✅
+### units[0].learn.terms[4] ("term-ra") — ⚠️
+
+Claim: IEEE Registration Authority: who hands out the first halves, in blocks.
 
 - `rfc-9542` §1.2
-  > the registration authority for Ethernet parameters since 1986 has been the IEEE Registration Authority
-  > … Anyone may apply to that authority for parameter assignments.
+  > the
+  > registration authority for Ethernet parameters since 1986 has been
+  > the IEEE Registration Authority
 - `ieee-ra-faq` §How can I obtain a universally unique MAC/Ethernet address?
   > Blocks of universally unique MAC addresses/Ethernet addresses are assigned by the IEEE Registration Authority (RA).
-- Note: The FAQ states the blocks; RFC 9542 states that this authority makes Ethernet parameter assignments. A block is given as its prefix, the "first half" of the lesson's words.
+- Note: both sources are current, and both confirm that this body does the handing out.
+
+What is wrong: what comes in blocks is addresses, not first halves. The line reads as if an organization were given a batch of first halves, while the lesson's own "why-2" says each organization gets its own first half. The FAQ passage is the only cited one that mentions blocks, and it says blocks of addresses; neither cited section mentions the first half or the OUI. A line such as "Who gives organizations their first halves, each with a block of addresses", citing also RFC 9542 §2.1 and the FAQ's OUI answer, would hold.
 
 ### units[0].learn.terms[5] ("term-random") — ✅
 
+Claim: Randomized MAC address: an address a device makes up and uses instead of its card’s own, so it’s harder to track.
+
 - `rfc-9724` §2.2
-  > One way to address this privacy concern is by using randomly generated MAC addresses.
-  > … This feature can be used to generate random addresses, which decouple the globally unique identifier from the device and therefore make it more difficult to track a user device from its MAC/L2 address
+  > This feature can be used to
+  > generate random addresses, which decouple the globally unique
+  > identifier from the device and therefore make it more difficult to
+  > track a user device from its MAC/L2 address
 - `microsoft-wifi-connect` §Random hardware addresses
-  > If your Wi-Fi hardware supports it, you can turn on random hardware addresses to make it harder for people to track you when your device scans for networks and connects.
+  > you can turn on random hardware addresses to make it harder for people to track you when your device scans for networks and connects.
 - `openbsd-man-ifconfig-8` §lladdr
-  > Change the link layer address (MAC address) of the interface. This should be specified as six colon-separated hex values, or can be chosen randomly.
+  > This should be specified as six colon-separated hex values, or can be chosen randomly.
 
 ### units[0].learn.terms[6] ("term-local") — ✅
 
+Claim: Locally administered address: an address set by the device or the network, not by a maker; one bit in the first byte says so.
+
 - `rfc-9724` §2.1
-  > Universally and locally administered addresses are distinguished by setting the second least significant bit of the most significant byte of the address (the U/L bit).
-  > … Locally administered addresses override the burned-in address, and they can be set up by either the network administrator or the Operating System (OS) of the device to which the address pertains.
+  > Universally and locally administered addresses are distinguished by
+  > setting the second least significant bit of the most significant byte
+  > of the address (the U/L bit).
+  > … Locally administered addresses override the burned-in address, and
+  > they can be set up by either the network administrator or the
+  > Operating System (OS) of the device to which the address pertains.
 - `rfc-9542` §2.1.1
-  > This bit is also called the "universal/local" bit (formerly called the Local/Global bit).
-  > … Previously, if it was a one, the MAC address was considered "local" and under the assignment and control of the local network operator
+  > There are bits within the initial octet of an IEEE MAC address that
+  > have special significance
+  > … a local network administrator can assign any addresses with the
+  > X bit a one
 - `ieee-eui-guidelines` §Extended Unique Identifiers
-  > the second least significant bit of Octet 0 (the U/L bit) indicates universal (U/L=0) or local (U/L=1) administration of the address.
-- Note: The claim leaves out the optional IEEE local address plan (SLAP), under which one quadrant of local addresses goes to organizations holding a CID; the ordinary local address is set by the device or the network.
+  > the
+  > second least significant bit of Octet 0 (the U/L bit) indicates universal (U/L=0)
+  > or local (U/L=1) administration of the address.
+- Note: it leaves out the optional plan that lets organizations with a company identifier, and some protocols, use part of the local space.
 
 ### units[0].learn.pattern ("pattern") — ✅
 
+Claim: Hear the frame; read the destination; for this device or everyone, keep it; for another device, ignore it. What every device on the Wi-Fi does with each frame it hears.
+
 - `rfc-9724` §2.1
-  > Wi-Fi interfaces have an L2 address (also referred to as a MAC address) that can be seen by anybody who can receive the radio signal transmitted by the network interface.
+  > can be seen by anybody who
+  > can receive the radio signal transmitted by the network interface.
 - `microsoft-ndis-packet-filter` §Remarks
   > Directed packets contain a destination address equal to the station address of the NIC.
-  > … NDIS_PACKET_TYPE_BROADCAST Broadcast packets.
+  > … Broadcast packets.
+  > … if the miniport driver does not set a bit for a particular packet type in response to this query, the protocol driver will not receive packets of that type.
 - `openbsd-man-bpf-4` §BIOCPROMISC
   > All packets, not just those destined for the local host, are processed.
 - `rfc-894` §Address Mappings
-  > should be mapped to the broadcast Ethernet address (of all binary ones, FF-FF-FF-FF-FF-FF hex).
+  > should be mapped to the broadcast
+  > Ethernet address (of all binary ones, FF-FF-FF-FF-FF-FF hex).
 - `ieee-eui-guidelines` §Unassigned and NULL EUI values
-  > are IEEE 802 multicast (group) MAC addresses indicating all stations on a network.
-- Note: "Every device" describes the default; the lesson's own Go deeper says a card can be set to keep every frame, and multicast frames for a joined group are kept too. Both are options or rarer cases left out, not contradicted.
+  > MAC addresses indicating all stations on a network.
+- Note: the ordinary case. It leaves out multicast, and a card set to keep everything, which Go deeper teaches.
 
-### units[0].learn.why[0] ("why-1") — ⚠️
+### units[0].learn.why[0] ("why-1") — ✅
+
+Claim: Many devices share one Wi-Fi and hear every frame, so each frame has to say which device it’s for.
 
 - `rfc-9724` §2.1
-  > Wi-Fi interfaces have an L2 address (also referred to as a MAC address) that can be seen by anybody who can receive the radio signal transmitted by the network interface.
+  > can be seen by anybody who
+  > can receive the radio signal transmitted by the network interface.
 - `rfc-9724` §2.2
-  > MAC addresses can be easily observed by a third party, such as a passive device listening to communications in the same L2 network.
+  > the MAC address is
+  > used in frame transmission and reception, as one of the addresses
+  > used in the unicast address fields of an IEEE 802.11 frame.
 - `rfc-9542` §3
-  > Figure 2 shows the simplest case where the EtherType of the protocol data in the frame appears immediately after the destination and source MAC addresses.
+  > appears immediately after the destination and source MAC
+  > addresses.
 - `paloalto-layer-7` §Meet the Layers of the OSI Model
   > manages node-to-node communication through physical addresses (MAC addresses).
 - `cisco-arp-config` §Layer 2 and Layer 3 Addressing
-  > Layer 2 addresses are used for local transmissions between devices that are directly connected.
-- Note: The claim is true, and "each frame has to say which device it is for" is confirmed by RFC 9542, Palo Alto and Cisco.
-- Note: What is wrong: "many devices share one Wi-Fi and hear every frame" is stated only by RFC 9724 (its §2.1 and §2.2 are one document); none of the other four citations says that devices hear frames not meant for them. It needs a second independent source, such as the NDIS page's Remarks that this lesson already cites elsewhere.
+  > Each network uses addressing to identify and group devices
+  > so that transmissions can be sent and received.
+- `microsoft-ndis-packet-filter` §Remarks
+  > the protocol driver continues to receive packets even if the sending network node does not direct them to it.
+- Note: "hear every frame" is the ordinary case for devices in range on the same radio.
 
 ### units[0].learn.why[1] ("why-2") — ✅
 
+Claim: The IEEE gives each organization its own first half, and the organization numbers each card once, so no two cards should end up with the same address.
+
 - `rfc-9724` §2.1
-  > Network Interface Controller (NIC) Specific: The following three octets, which are assigned by the organization that manufactured the NIC, in such a way that the resulting MAC address is globally unique.
+  > The following three
+  > octets, which are assigned by the organization that manufactured
+  > the NIC, in such a way that the resulting MAC address is globally
+  > unique.
 - `ieee-ra-faq` §What is an Organizationally Unique Identifier (OUI)?
   > The OUI is usually concatenated with other bits that are assigned by that organization in order to make a globally unique EUI-48 or EUI-64.
 - `ieee-eui-guidelines` §Extended Unique Identifiers
-  > each EUI is intended to be globally unique and bound to a hardware device instance or other object that requires unique identification.
-- Note: "Should" matches the sources, which aim at uniqueness rather than guarantee it.
+  > each EUI is
+  > intended to be globally unique and bound to a hardware device instance or
+  > other object that requires unique identification.
+- Note: the claim says "should", as the sources allow for mistakes. It leaves out large makers with several first halves, and the smaller blocks, whose own part is longer than half.
 
 ### units[0].learn.deep[0] ("deep-random", Learn's Go deeper) — ✅
 
+Claim: Many phones and laptops now use a randomized address on each Wi-Fi network, so they’re harder to track. It has the local bit set, the second-lowest bit of the first byte.
+
 - `rfc-9724` §2.1
-  > Universally and locally administered addresses are distinguished by setting the second least significant bit of the most significant byte of the address (the U/L bit).
+  > setting the second least significant bit of the most significant byte
+  > of the address (the U/L bit).
 - `rfc-9724` §2.2
-  > IEEE 802 addressing includes one bit to specify if the hardware address is locally or globally administered.
-  > … This feature can be used to generate random addresses, which decouple the globally unique identifier from the device and therefore make it more difficult to track a user device from its MAC/L2 address
+  > This allows local addresses to be generated without the need for any
+  > global coordination mechanism
+  > … therefore make it more difficult to
+  > track a user device from its MAC/L2 address
 - `rfc-9724` §7
-  > By default, most modern OSes (especially mobile ones) do implement some MAC address randomization policies.
+  > By default, most modern OSes (especially mobile ones) do implement
+  > some MAC address randomization policies.
 - `rfc-9542` §2.1.1
-  > This bit is also called the "universal/local" bit (formerly called the Local/Global bit).
-  > … This is intended for arbitrary local assignment, such as random assignment
+  > This is intended
+  > for arbitrary local assignment, such as random assignment
 - `microsoft-wifi-connect` §Random hardware addresses
-  > If your Wi-Fi hardware supports it, you can turn on random hardware addresses to make it harder for people to track you when your device scans for networks and connects.
-- Note: How common randomization is comes from RFC 9724's survey; Microsoft independently states that Windows laptops use random addresses, per network or for all networks, to be harder to track. The local bit's position is given by RFC 9724 and by RFC 9542's figure of the first octet.
+  > you can turn on random hardware addresses to make it harder for people to track you when your device scans for networks and connects.
+  > … When it's turned on for a specific network you choose, random hardware addresses are used the next time you connect to that network.
+- Note: on a Windows laptop the reader has to turn it on, while phones do it by default; the claim says "many", so it stays true. The RFC's second table lists per-network randomizing for Linux, Android, Windows and iOS.
 
 ### units[0].learn.deep[1] ("deep-blocks", Learn's Go deeper) — ✅
 
+Claim: Some organizations get a smaller block of addresses, with a longer first part and a shorter second one.
+
 - `rfc-9542` §2.1
-  > For example, the IEEE assigns MAC Address Block Small (MA-S), where the first four and a half octets (36 bits) are assigned, giving the holder of the MA-S one and a half octets (12 bits) they can control in constructing 48-bit MAC addresses
+  > As of 2024, there
+  > are three lengths of prefixes assigned
 - `ieee-ra-faq` §How can I obtain a universally unique MAC/Ethernet address?
-  > The RA makes these assignments to customers in three (3) block sizes: (MA-L = ~16 Million addresses, MA-M = ~1 Million addresses, MA-S = 4,096 addresses).
+  > The RA makes these assignments to customers in three (3) block sizes
 - `ieee-eui-guidelines` §EUI Structure and Representation
-  > MA-S assignment with the OUI-36 AC-DE-48-23-4, and an entity assignment of the extension identifier of 5-67.
+  > MA-S assignment with the OUI-36 AC-DE-48-23-4, and an entity assignment
+  > of the extension identifier of 5-67.
+- Note: the RFC's table gives 24, 28 and 36 assigned bits, leaving 24, 20 and 12.
 
 ### units[0].learn.deep[2] ("deep-spoof", Learn's Go deeper) — ✅
 
+Claim: A MAC address can be changed with a setting, so it isn’t proof of which device sent a frame.
+
 - `rfc-9542` §6
-  > On certain devices, MAC addresses are not static and can be configured. The network should exercise caution when using these addresses to enforce policy because addresses can be spoofed
+  > On certain devices, MAC addresses are not static and can be
+  > configured. The network should exercise caution when using these
+  > addresses to enforce policy because addresses can be spoofed
 - `openbsd-man-ifconfig-8` §lladdr
   > Change the link layer address (MAC address) of the interface.
+- Note: it leaves out that some devices do not offer the setting.
 
 ### units[0].learn.facts[0] ("fact-defined") — ✅
+
+Claim: Defined in IEEE Std 802 (now IEEE 802-2024), which sets out how MAC addresses are built.
 
 - `ieee-802-2024` §IEEE 802-2024
   > it specifies the structure of IEEE 802 MAC addresses
 - `rfc-9542` §2
-  > This section includes information summarized from [IEEE802_OandA] that is being provided for context. The definitive information, which prevails in case of any discrepancy, is in [IEEE802_OandA].
+  > The definitive information,
+  > which prevails in case of any discrepancy, is in [IEEE802_OandA].
 - `ieee-ra-faq` §What standards are involved with EUI-48, EUI-64, OUI and CID assignments?
   > IEEE Std 802® provides general descriptions on use of EUI-48 and EUI-64 for universally unique MAC addresses
-- Note: The IEEE SA page lists IEEE 802-2024 as an Active Standard (board approval 2024-12-11). RFC 9542 refers to the 2014 edition of the same standard, which 802-2024 replaces.
+- Note: IEEE's page shows the 2024 edition as active, superseding the 2014 one.
 
 ### units[0].learn.facts[1] ("fact-osi") — ✅
 
+Claim: OSI layer 2, data link.
+
 - `cisco-arp-config` §Layer 2 and Layer 3 Addressing
-  > Layer 2 addresses are used for local transmissions between devices that are directly connected.
-  > … use media access control (MAC) addresses that are “burned in” to the network interface card (NIC).
+  > IP addressing occurs at Layer 2 (data link) and Layer 3 (network) of the Open System Interconnection (OSI) reference model.
+  > … Layer 2 addresses are used for local transmissions between devices that are directly connected.
 - `paloalto-layer-7` §Meet the Layers of the OSI Model
   > Layer 2 - The Data Link Layer: This layer structures raw bits from the physical layer into data frames and manages node-to-node communication through physical addresses (MAC addresses).
-- Note: The same two vendors as the OSI badge, each placing MAC addresses at layer 2.
 
 ### units[0].learn.facts[2] ("fact-name") — ✅
+
+Claim: Stands for Media Access Control.
 
 - `rfc-9542` §1.1
   > Media Access Control, not Message Authentication Code.
 - `cisco-arp-config` §Address Resolution Protocol
-  > ARP finds the hardware address, also known as Media Access Control (MAC) address, of a host from its known IP address.
-- Note: IEEE documents also write "Medium Access Control"; both expansions are in use, and the lesson's is the one both sources give.
+  > also known as Media Access Control (MAC) address
 
 ### units[0].learn.facts[3] ("fact-size") — ✅
 
+Claim: 48 bits, written as six pairs of hex digits, such as 00:00:5E:00:53:10, with colons or hyphens between them.
+
 - `rfc-9542` §1.1
-  > Each octet (that is, 8-bit byte) is represented by two hexadecimal digits giving the value of the octet as an unsigned integer. Successive octets are separated by a hyphen.
+  > Each octet (that is, 8-bit
+  > byte) is represented by two hexadecimal digits giving the value of
+  > the octet as an unsigned integer. Successive octets are separated by
+  > a hyphen.
 - `rfc-9542` §2.1
-  > 48-bit MAC "addresses" are the most commonly used Ethernet interface identifiers.
+  > 48-bit MAC "addresses" are the most commonly used Ethernet interface
+  > identifiers.
 - `ieee-eui-guidelines` §EUI Structure and Representation
   > An EUI-48 is a string of six octets
+  > … can be represented in the IEEE RA hexadecimal (hex) form with the
+  > octets separated by hyphens
 - `openbsd-man-ifconfig-8` §lladdr
   > This should be specified as six colon-separated hex values
 - `ieee-ra-faq` §What is an Individual Address Block (IAB)?
-  > between 2007 and September 2012, the OUI value 00:50:C2 was used for IAB assignments.
-- Note: The claim leaves out 64-bit identifiers and other ways of writing the address (no separators, or dots); it does not say colons and hyphens are the only forms.
+  > the OUI value 00:50:C2 was used for IAB assignments.
+- Note: it leaves out 64-bit identifiers and other ways of writing an address, such as dotted groups of four.
 
 ### units[0].learn.facts[4] ("fact-halves") — ✅
 
+Claim: The first three pairs: the organization’s number (OUI) from the IEEE Registration Authority, on a card usually its maker’s; the last three: that organization’s number for the card.
+
 - `rfc-9724` §2.1
-  > Organizationally Unique Identifier (OUI): The first three octets in transmission order, which identify the organization that issued the identifier.
-  > Network Interface Controller (NIC) Specific: The following three octets, which are assigned by the organization that manufactured the NIC, in such a way that the resulting MAC address is globally unique.
+  > The first three octets in
+  > transmission order, which identify the organization that issued
+  > the identifier.
+  > … The following three
+  > octets, which are assigned by the organization that manufactured
+  > the NIC
 - `ieee-ra-faq` §What is an Organizationally Unique Identifier (OUI)?
-  > The OUI is usually concatenated with other bits that are assigned by that organization in order to make a globally unique EUI-48 or EUI-64.
+  > The OUI is usually concatenated with other bits that are assigned by that organization
 - `ieee-eui-guidelines` §IEEE-Administered organizational identifiers: OUI and CID
-  > The IEEE Registration Authority (IEEE RA) assigns globally unique identifiers to organizations.
+  > The OUI is a 24-bit (three octet) sequence.
 - `ieee-eui-guidelines` §Extended Unique Identifiers
-  > In an EUI created by extending an OUI, the OUI is the initial (most significant) three octets.
+  > In an EUI created by extending an OUI, the OUI is the initial (most significant)
+  > three octets.
 - `cisco-arp-config` §Layer 2 and Layer 3 Addressing
-  > use media access control (MAC) addresses that are “burned in” to the network interface card (NIC).
-- Note: The claim leaves out the smaller MA-M and MA-S blocks with longer prefixes, which the lesson's Go deeper covers; "usually its maker's" is hedged as the sources allow.
+  > use media access control (MAC) addresses that are “burned in” to the
+  > network interface card (NIC).
+- Note: the ordinary split. The smaller blocks, with a longer first part, are in Go deeper.
 
 ### units[0].learn.facts[5] ("fact-frame") — ✅
 
+Claim: On your network, each packet travels in a frame, such as a Wi-Fi or Ethernet frame, that names the MAC address it’s for and the one it’s from.
+
 - `rfc-9542` §3
-  > Figure 2 shows the simplest case where the EtherType of the protocol data in the frame appears immediately after the destination and source MAC addresses.
+  > appears immediately after the destination and source MAC
+  > addresses.
 - `rfc-894` §Frame Format
   > IP datagrams are transmitted in standard Ethernet frames.
 - `rfc-9724` §2.2
-  > Once associated to a given Access Point (AP), the MAC address is used in frame transmission and reception, as one of the addresses used in the unicast address fields of an IEEE 802.11 frame.
+  > used in frame transmission and reception, as one of the addresses
+  > used in the unicast address fields of an IEEE 802.11 frame.
 - `paloalto-layer-7` §Encapsulation Process (Data Flow Downwards)
-  > The data link layer (Layer 2) encapsulates this packet in a frame, adding MAC addresses in its header
+  > encapsulates this packet in a frame, adding MAC addresses in its header
+- Note: a Wi-Fi frame can name a third address as well; the claim leaves it out.
 
 ### units[0].learn.facts[6] ("fact-hear") — ✅
 
+Claim: On Wi-Fi, every device in range hears each frame, and can read its MAC addresses.
+
 - `rfc-9724` §2.1
-  > Wi-Fi interfaces have an L2 address (also referred to as a MAC address) that can be seen by anybody who can receive the radio signal transmitted by the network interface.
+  > can be seen by anybody who
+  > can receive the radio signal transmitted by the network interface.
 - `rfc-9724` §2.2
-  > MAC addresses can be easily observed by a third party, such as a passive device listening to communications in the same L2 network.
+  > MAC addresses can be easily observed by a third party, such as a
+  > passive device listening to communications in the same L2 network.
 - `microsoft-ndis-packet-filter` §Remarks
-  > Directed packets contain a destination address equal to the station address of the NIC.
-  > … the protocol driver continues to receive packets even if the sending network node does not direct them to it.
-- Note: Microsoft's page independently states that a card receives frames not directed to it and checks each one's destination address; RFC 9724 states it for Wi-Fi radio. "Every device in range" leaves out devices on another channel.
+  > the protocol driver continues to receive packets even if the sending network node does not direct them to it. NDIS then sends the protocol driver all packets the NIC receives.
+  > … When enabled, these standard packet filters are only applicable to 802.11 data packets.
+- Note: the RFC gives the range and the readable addresses; the vendor page shows a Wi-Fi card receiving packets sent to others. It leaves out devices listening on another band or channel, and cards that are asleep.
 
 ### units[0].learn.facts[7] ("fact-keep") — ✅
 
+Claim: Kept by the device whose MAC address is the frame’s destination; the others ignore it.
+
 - `microsoft-ndis-packet-filter` §Remarks
   > Directed packets contain a destination address equal to the station address of the NIC.
-  > … If promiscuous mode is enabled with the NDIS_PACKET_TYPE_PROMISCUOUS bit, the protocol driver continues to receive packets even if the sending network node does not direct them to it.
+  > … if the miniport driver does not set a bit for a particular packet type in response to this query, the protocol driver will not receive packets of that type.
 - `openbsd-man-bpf-4` §BIOCPROMISC
   > All packets, not just those destined for the local host, are processed.
 - `rfc-919` §3
-  > packets are broadcast at the hardware level, but filtering software in the receiving hosts gives the effect of multicasting.
-- Note: The two vendor pages state the default (only frames for the card's own address are passed up) and the exception. The claim leaves out multicast and the promiscuous setting, which the lesson teaches as an option.
+  > packets are broadcast at the hardware level, but
+  > filtering software in the receiving hosts gives the effect of
+  > multicasting.
+- Note: the manual page describes the special mode, and so says the ordinary one handles only what is meant for that host. The broadcast case is the next fact in the lesson.
 
 ### units[0].learn.facts[8] ("fact-broadcast") — ✅
 
+Claim: Sent to everyone: ff:ff:ff:ff:ff:ff, the broadcast address: every device on the network keeps it and reads it, and what it does next depends on what’s inside.
+
 - `rfc-894` §Address Mappings
-  > should be mapped to the broadcast Ethernet address (of all binary ones, FF-FF-FF-FF-FF-FF hex).
+  > broadcast
+  > Ethernet address (of all binary ones, FF-FF-FF-FF-FF-FF hex).
 - `ieee-eui-guidelines` §Unassigned and NULL EUI values
-  > are IEEE 802 multicast (group) MAC addresses indicating all stations on a network.
+  > MAC addresses indicating all stations on a network.
 - `rfc-919` §1
-  > since every host on the network devotes at least some effort to every broadcast, they are costly.
+  > since every host on the network devotes
+  > at least some effort to every broadcast, they are costly.
 - `rfc-919` §4
-  > a host should discard datagrams not meant for it without becoming flustered
+  > a host should discard
+  > datagrams not meant for it without becoming flustered
 - `canonical-dhcp-concepts` §The network version of DORA
   > Every machine on the network will see the packet, but they will ignore it when they look at the payload.
-- Note: RFC 919 (STD 5) is an Internet Standard and not obsoleted. The Canonical post (2021) is live and still describes DHCP's broadcasts. The hex case (ff vs FF) is the same value.
+- Note: it leaves out a broadcast that is lost on the way, which the RFC allows for.
 
 ### units[0].learn.facts[9] ("fact-local") — ✅
 
+Claim: Reaches only your own network: a packet for anywhere farther goes to your router in a frame for the router’s MAC address, and each router on the way sends it on in a new frame.
+
 - `rfc-1122` §3.3.1
-  > If the destination is on a connected network, the datagram is sent directly to the destination host; otherwise, it has to be routed to a gateway on a connected network.
+  > If the destination is on a connected network, the
+  > datagram is sent directly to the destination host; otherwise,
+  > it has to be routed to a gateway on a connected network.
 - `rfc-1812` §5.2.1.2
-  > (10) The forwarder determines the Link Layer address of the packet's next hop.
-  > … (11) The forwarder encapsulates the IP datagram (or each of the fragments thereof) in an appropriate Link Layer frame and queues it for output on the interface selected in step 5.
+  > The forwarder determines the Link Layer address of the packet's
+  > next hop.
+  > … The forwarder encapsulates the IP datagram (or each of the
+  > fragments thereof) in an appropriate Link Layer frame
 - `cisco-arp-config` §Overview of the Address Resolution Protocol
-  > When the destination device lies on a remote network, one beyond another Layer 3 device, the process is the same except that the sending device sends an ARP request for the MAC address of the default gateway.
+  > When the destination device lies on a remote network, one beyond another Layer 3 device, the process is the same except that
+  > the sending device sends an ARP request for the MAC address of the default gateway.
 - `cisco-arp-config` §ARP Caching
-  > Because the mapping of IP addresses to media access control (MAC) addresses occurs at each hop (Layer 3 device) on the network for every datagram sent over an internetwork
+  > the mapping of IP addresses to media access control (MAC) addresses occurs at each hop (Layer 3 device) on the network
 - `paloalto-layer-7` §De-Encapsulation Process (Data Flow Upwards)
   > The data link layer checks the FCS for errors, removes the MAC addresses and passes the packet to the network layer.
-- Note: RFC 1122 (STD 3) is the defining standard for a host's choice of next hop (send direct on the local network, otherwise to a gateway); it is not obsoleted, and its updates (RFC 1349, 4379, 5884, 6093, 6298, 6633, 6864, 8029, 9293) leave §3.3.1 as it is. RFC 1812 defines the router's forwarding step, as above. Cisco independently names the router's MAC address as the frame's destination.
+- Note: RFC 1122 is the Internet Standard that defines how a host picks where to send a packet next, and RFC 1812 is the standard that defines how an IPv4 router forwards one, so both markers are right. Neither RFC's updates change these passages.
+- Note: it leaves out links between routers that use other kinds of link-layer address.
 
 ### units[0].learn.facts[10] ("fact-random") — ✅
 
+Claim: Not always the card’s own: a device can use another address instead, often a randomized one for each Wi-Fi network.
+
 - `rfc-9724` §2.1
-  > Locally administered addresses override the burned-in address, and they can be set up by either the network administrator or the Operating System (OS) of the device to which the address pertains.
+  > Locally administered addresses override the burned-in address
 - `rfc-9724` §2.2
-  > One way to address this privacy concern is by using randomly generated MAC addresses.
+  > This feature can be used to
+  > generate random addresses
 - `rfc-9724` §7
-  > By default, most modern OSes (especially mobile ones) do implement some MAC address randomization policies.
+  > By default, most modern OSes (especially mobile ones) do implement
+  > some MAC address randomization policies.
 - `microsoft-wifi-connect` §Random hardware addresses
-  > When you turn it on for all networks, random hardware addresses are used while your PC scans for networks and connects to any network.
+  > There are two controls for using random hardware addresses—one is for all Wi-Fi networks and the other is for the specific Wi-Fi network you choose.
 - `openbsd-man-ifconfig-8` §lladdr
-  > Change the link layer address (MAC address) of the interface. This should be specified as six colon-separated hex values, or can be chosen randomly.
+  > Change the link layer address (MAC address) of the interface.
 
 ### units[0].learn.facts[11] ("fact-example") — ✅
 
+Claim: This lesson’s addresses are made up: 00:00:5E:00:53:00 to 00:00:5E:00:53:FF are set aside for examples, under IANA’s OUI, 00:00:5E.
+
 - `rfc-9542` §1.3
-  > The Organizationally Unique Identifier (OUI) 00-00-5E has been assigned to IANA by the IEEE Registration Authority.
+  > The Organizationally Unique Identifier (OUI) 00-00-5E has been
+  > assigned to IANA by the IEEE Registration Authority.
 - `rfc-9542` §2.1.4
   > The following values have been assigned for use in documentation:
-  > … 00-00-5E-00-53-00 through 00-00-5E-00-53-FF for unicast and
-- Note: RFC 9542 (BCP 141, April 2024, not obsoleted) is the defining standard for the MAC address values set aside for documentation under IANA's OUI; it assigns them itself.
+  > … 00-00-5E-00-53-00 through 00-00-5E-00-53-FF for unicast
+- Note: RFC 9542 is the current Best Current Practice that defines how addresses under IANA's OUI are assigned, this documentation range among them, so both markers are right. It obsoletes RFC 7042 and nothing obsoletes it.
 
 ### units[0].practice[0].options[0] (question "one-device") — ✅
 
+Claim (the right answer): Hears it, and ignores it. Every device in range hears the frame, but it’s addressed to the phone, so the TV ignores it.
+
 - `rfc-9724` §2.1
-  > Wi-Fi interfaces have an L2 address (also referred to as a MAC address) that can be seen by anybody who can receive the radio signal transmitted by the network interface.
+  > can be seen by anybody who
+  > can receive the radio signal transmitted by the network interface.
 - `microsoft-ndis-packet-filter` §Remarks
   > Directed packets contain a destination address equal to the station address of the NIC.
   > … the protocol driver continues to receive packets even if the sending network node does not direct them to it.
 - `openbsd-man-bpf-4` §BIOCPROMISC
   > All packets, not just those destined for the local host, are processed.
-- Note: The right answer, with feedback that matches the sources.
 
 ### units[0].practice[0].options[1] (question "one-device") — ✅
 
+Claim (a wrong answer): Keeps it and reads it. A device keeps a frame sent to its own MAC address or to the broadcast address. This one is the phone’s.
+
 - `microsoft-ndis-packet-filter` §Remarks
   > Directed packets contain a destination address equal to the station address of the NIC.
-  > … NDIS_PACKET_TYPE_BROADCAST Broadcast packets.
+  > … Broadcast packets.
 - `openbsd-man-bpf-4` §BIOCPROMISC
   > All packets, not just those destined for the local host, are processed.
 - `rfc-894` §Address Mappings
-  > should be mapped to the broadcast Ethernet address (of all binary ones, FF-FF-FF-FF-FF-FF hex).
-- Note: A wrong option, and the feedback correctly says why. It does not say "only", so leaving out multicast misleads no one.
+  > broadcast
+  > Ethernet address (of all binary ones, FF-FF-FF-FF-FF-FF hex).
+- Note: it leaves out multicast frames. It does not say "only", so it rules nothing out.
 
 ### units[0].practice[0].options[2] (question "one-device") — ✅
 
+Claim (a wrong answer): Never hears it: the frame goes only to the phone. Wi-Fi is radio, so every device in range hears the frame. The TV just doesn’t keep it.
+
 - `rfc-9724` §2.1
-  > Wi-Fi interfaces have an L2 address (also referred to as a MAC address) that can be seen by anybody who can receive the radio signal transmitted by the network interface.
+  > can be seen by anybody who
+  > can receive the radio signal transmitted by the network interface.
 - `rfc-9724` §2.2
-  > MAC addresses can be easily observed by a third party, such as a passive device listening to communications in the same L2 network.
+  > MAC addresses can be easily observed by a third party, such as a
+  > passive device listening to communications in the same L2 network.
 - `microsoft-ndis-packet-filter` §Remarks
   > the protocol driver continues to receive packets even if the sending network node does not direct them to it.
-- Note: A wrong option; the feedback is correct. The feedback's reason, that Wi-Fi travels by radio, is what RFC 9724 says in plainer words.
 
 ### units[0].practice[1].options[0] (question "everyone") — ✅
 
+Claim (the right answer): Every device on the network. ff:ff:ff:ff:ff:ff is the broadcast address: it means everyone.
+
 - `rfc-894` §Address Mappings
-  > should be mapped to the broadcast Ethernet address (of all binary ones, FF-FF-FF-FF-FF-FF hex).
+  > broadcast
+  > Ethernet address (of all binary ones, FF-FF-FF-FF-FF-FF hex).
 - `ieee-eui-guidelines` §Unassigned and NULL EUI values
-  > are IEEE 802 multicast (group) MAC addresses indicating all stations on a network.
-- Note: The right answer.
+  > MAC addresses indicating all stations on a network.
 
 ### units[0].practice[1].options[1] (question "everyone") — ✅
 
+Claim (a wrong answer): Only the device that answers it. Every device keeps a broadcast and reads it. Whether any of them answers depends on what’s inside.
+
 - `rfc-894` §Address Mappings
-  > should be mapped to the broadcast Ethernet address (of all binary ones, FF-FF-FF-FF-FF-FF hex).
+  > broadcast
+  > Ethernet address (of all binary ones, FF-FF-FF-FF-FF-FF hex).
 - `ieee-eui-guidelines` §Unassigned and NULL EUI values
-  > are IEEE 802 multicast (group) MAC addresses indicating all stations on a network.
+  > MAC addresses indicating all stations on a network.
 - `rfc-919` §1
-  > since every host on the network devotes at least some effort to every broadcast, they are costly.
+  > since every host on the network devotes
+  > at least some effort to every broadcast, they are costly.
 - `rfc-919` §4
-  > a host should discard datagrams not meant for it without becoming flustered
+  > a host should discard
+  > datagrams not meant for it without becoming flustered
 - `canonical-dhcp-concepts` §The network version of DORA
   > Every machine on the network will see the packet, but they will ignore it when they look at the payload.
-- Note: A wrong option; the feedback is correct.
 
 ### units[0].practice[1].options[2] (question "everyone") — ✅
 
+Claim (a wrong answer): None: no device has that address. No device has it as its own, but it means everyone, so every device keeps it.
+
 - `ieee-eui-guidelines` §Unassigned and NULL EUI values
-  > are IEEE 802 multicast (group) MAC addresses indicating all stations on a network. These all-ones values are not valid EUIs.
+  > MAC addresses indicating all stations on a network. These all-ones values are
+  > not valid EUIs.
 - `rfc-894` §Address Mappings
-  > should be mapped to the broadcast Ethernet address (of all binary ones, FF-FF-FF-FF-FF-FF hex).
+  > broadcast
+  > Ethernet address (of all binary ones, FF-FF-FF-FF-FF-FF hex).
 - `microsoft-ndis-packet-filter` §Remarks
-  > NDIS_PACKET_TYPE_BROADCAST Broadcast packets.
-- Note: A wrong option; the feedback is correct. The IEEE tutorial says the all-ones value is no device's identifier; RFC 894 and Microsoft treat it as the broadcast address, apart from a card's own.
+  > Directed packets contain a destination address equal to the station address of the NIC.
+  > … Broadcast packets.
+- Note: the driver page lists broadcast as a type of its own, apart from packets sent to the card's own address.
 
 ### units[0].practice[2].options[0] (question "first-half") — ✅
 
+Claim (the right answer): Which organization the IEEE Registration Authority gave that block of addresses to. It’s an OUI. On a real card it’s usually the maker’s; this one is IANA’s, which sets some of its addresses aside for examples.
+
 - `rfc-9724` §2.1
-  > A universally administered address is uniquely assigned to a device by its manufacturer.
-  > … Organizationally Unique Identifier (OUI): The first three octets in transmission order, which identify the organization that issued the identifier.
+  > which identify the organization that issued
+  > the identifier.
+  > … assigned by the organization that manufactured
+  > the NIC
 - `ieee-ra-faq` §What is an Organizationally Unique Identifier (OUI)?
-  > (An OUI is assigned with a MA-L identifier block.) It can be used to identify an organization/company where a globally unique identifier is needed.
+  > An OUI is assigned with a MA-L identifier block.
+  > … It can be used to identify an organization/company where a globally unique identifier is needed.
 - `rfc-9542` §1.3
-  > The Organizationally Unique Identifier (OUI) 00-00-5E has been assigned to IANA by the IEEE Registration Authority.
-  > … there are documentation code points under the IANA OUI specified below.
-- Note: RFC 9542 is the defining standard for IANA's use of the OUI 00-00-5E and its documentation values. The right answer.
+  > The Organizationally Unique Identifier (OUI) 00-00-5E has been
+  > assigned to IANA by the IEEE Registration Authority.
+  > … there are documentation code points under the IANA OUI
+- Note: RFC 9542 defines the uses of IANA's OUI, so the marker is right.
 
 ### units[0].practice[2].options[1] (question "first-half") — ✅
 
+Claim (a wrong answer): Which Wi-Fi network the laptop is on. The first half is an organization’s number from the IEEE.
+
 - `rfc-9724` §2.1
-  > Organizationally Unique Identifier (OUI): The first three octets in transmission order, which identify the organization that issued the identifier.
+  > which identify the organization that issued
+  > the identifier.
 - `ieee-ra-faq` §What is an Organizationally Unique Identifier (OUI)?
-  > An OUI is a 24-bit globally unique assigned number referenced by various standards.
-- Note: A wrong option; the feedback is correct.
+  > It can be used to identify an organization/company where a globally unique identifier is needed.
 
-### units[0].practice[2].options[2] (question "first-half") — ⚠️
+### units[0].practice[2].options[2] (question "first-half") — ✅
+
+Claim (a wrong answer): Nothing: the whole address is random. A card’s own address has two halves, the organization’s and the card’s. A device can use a randomized one instead, but this is the card’s own.
 
 - `rfc-9724` §2.1
-  > Most physical devices are provided with a universally administered address, which is composed of two parts:
+  > Most physical devices are provided with a
+  > universally administered address, which is composed of two parts
 - `rfc-9724` §2.2
-  > One way to address this privacy concern is by using randomly generated MAC addresses.
+  > This feature can be used to
+  > generate random addresses
 - `microsoft-wifi-connect` §Random hardware addresses
-  > If your Wi-Fi hardware supports it, you can turn on random hardware addresses to make it harder for people to track you when your device scans for networks and connects.
-- Note: A wrong option, and the feedback is true: 00:00:5E has its local bit clear, so it is an assigned address, not a randomized one, and the randomized-address part is confirmed by RFC 9724 and Microsoft.
-- Note: What is wrong: "a card's own address has two halves, the organization's and the card's" is stated only by RFC 9724 (§2.1 and §2.2 are one document); the Microsoft page says nothing of halves. It needs a second independent source, such as the IEEE RA FAQ's OUI answer that the next-door options already cite.
-
-## Traced, example and analogy parts, and unbacked items
-
-### title — ✅
-
-- Note: "MAC Address" names the lesson's topic and claims nothing beyond it.
-
-### units[0].name — ✅
-
-- Note: Names the topic only.
-
-### units[0].practice[0].prompt (question "one-device") — ✅
-
-- Note: No false premise; the addresses are documentation values, and the TV on the same Wi-Fi is the lesson's own scene.
-
-### units[0].practice[1].prompt (question "everyone") — ✅
-
-- Note: No false premise.
-
-### units[0].practice[2].prompt (question "first-half") — ✅
-
-- Note: No false premise; 00:00:5E:00:53:10 is a documentation value with the local bit clear, so it has an OUI half.
-
-### units[0].learn.lead[1] ("lead-2") — ✅
-
-- Note: Analogy. The shared hallway matches hearing every frame, the named envelope matches keeping only one's own, and the letter to all residents matches the broadcast. It does not mislead.
-
-### backing (the lesson's subtitle and summary) — ✅
-
-- Note: Repeats lead-1, fact-hear, fact-keep and fact-halves.
-
-### units[0].backing (the unit's full name and purpose) — ✅
-
-- Note: The full name is fact-name's; the purpose restates why-1.
-
-### units[0].scene.backing (the scene) — ✅
-
-- Note: The scene's table, legend and labels repeat fact-hear, fact-keep and term-broadcast; every MAC address in it is in the documentation range 00:00:5E:00:53:00 to 00:00:5E:00:53:FF.
-
-### units[0].overview.hookBacking (the Overview hook) — ✅
-
-- Note: Repeats fact-hear, fact-keep, term-mac, term-broadcast and why-1.
-
-### units[0].overview.backing (the Overview description) — ✅
-
-- Note: Repeats fact-size, fact-halves and fact-local ("only matters on your own network" is fact-local's "reaches only your own network").
-
-### units[0].overview.facts[0] (Overview fact "Length") — ✅
-
-- Note: fact-size.
-
-### units[0].overview.facts[1] (Overview fact "First half") — ✅
-
-- Note: term-oui and fact-halves.
-
-### units[0].overview.facts[2] (Overview fact "Everyone") — ✅
-
-- Note: term-broadcast.
-
-### units[0].overview.facts[3] (Overview fact "Reaches") — ✅
-
-- Note: fact-local.
-
-### units[0].overview.facts[4] (Overview fact "OSI layer") — ✅
-
-- Note: fact-osi.
-
-### units[0].overview.facts[5] (Overview fact "Defined in") — ✅
-
-- Note: fact-defined.
-
-### units[0].steps[0] (step "everyone-hears") — ✅
-
-- Note: Repeats fact-local (beyond the home network, so to the router), term-frame and fact-frame (both addresses at the front) and fact-hear. "Wi-Fi is radio" is the everyday reason behind fact-hear's "in range", not a new claim.
-
-### units[0].steps[0].facts[0] (step "everyone-hears", fact "To") — ✅
-
-- Note: fact-frame, with documentation addresses.
-
-### units[0].steps[0].facts[1] (step "everyone-hears", fact "From") — ✅
-
-- Note: fact-frame, with documentation addresses.
-
-### units[0].steps[0].facts[2] (step "everyone-hears", fact "Heard by") — ✅
-
-- Note: fact-hear.
-
-### units[0].steps[0].events[0] (event "s1-frame") — ✅
-
-- Note: A frame from the laptop's address to the router's, carrying a packet for example.net; fact-frame and fact-local.
-
-### units[0].steps[0].events[1] (event "s1-heard") — ✅
-
-- Note: fact-hear.
-
-### units[0].steps[1] (step "only-the-match") — ✅
-
-- Note: Repeats the pattern and fact-keep. The router reading the packet inside is what keeping the frame means in lead-1.
-
-### units[0].steps[1].facts[0] (step "only-the-match", fact "Router") — ✅
-
-- Note: fact-keep.
-
-### units[0].steps[1].facts[1] (step "only-the-match", fact "Phone and TV") — ✅
-
-- Note: fact-keep.
-
-### units[0].steps[1].facts[2] (step "only-the-match", fact "Kept by") — ✅
-
-- Note: fact-keep, word for word.
-
-### units[0].steps[1].events[0] (event "s2-router") — ✅
-
-- Note: fact-keep.
-
-### units[0].steps[1].events[1] (event "s2-phone") — ✅
-
-- Note: fact-keep.
-
-### units[0].steps[1].events[2] (event "s2-tv") — ✅
-
-- Note: fact-keep.
-
-### units[0].steps[2] (step "two-halves") — ✅
-
-- Note: Repeats fact-size, term-oui, term-ra, fact-halves, why-2 ("meant to be unique") and fact-example.
-
-### units[0].steps[2].facts[0] (step "two-halves", fact "First half") — ✅
-
-- Note: term-oui and fact-example.
-
-### units[0].steps[2].facts[1] (step "two-halves", fact "Second half") — ✅
-
-- Note: fact-halves.
-
-### units[0].steps[2].facts[2] (step "two-halves", fact "Length") — ✅
-
-- Note: fact-size.
-
-### units[0].steps[2].events[0] (event "s3-match") — ✅
-
-- Note: fact-halves.
-
-### units[0].steps[3] (step "to-everyone") — ✅
-
-- Note: Repeats term-broadcast and fact-broadcast; "a device can read it and find nothing for it" is fact-broadcast's "what it does next depends on what's inside".
-
-### units[0].steps[3].facts[0] (step "to-everyone", fact "Sent to") — ✅
-
-- Note: term-broadcast.
-
-### units[0].steps[3].facts[1] (step "to-everyone", fact "Kept by") — ✅
-
-- Note: fact-broadcast.
-
-### units[0].steps[3].facts[2] (step "to-everyone", fact "Then") — ✅
-
-- Note: fact-broadcast.
-
-### units[0].steps[3].events[0] (event "s4-frame") — ✅
-
-- Note: A frame to ff:ff:ff:ff:ff:ff; term-broadcast and fact-frame. The log row and the table that follows show every device hearing it.
-
-### units[0].steps[3].events[1] (event "s4-heard") — ✅
-
-- Note: fact-hear.
-
-### units[0].steps[3].events[2] (event "s4-laptop") — ✅
-
-- Note: fact-broadcast.
-
-### units[0].steps[3].events[3] (event "s4-phone") — ✅
-
-- Note: fact-broadcast.
-
-### units[0].steps[3].events[4] (event "s4-tv") — ✅
-
-- Note: fact-broadcast.
-
-### units[0].steps[4] (step "new-frame") — ✅
-
-- Note: Repeats fact-local (each router sends the packet on in a new frame, so example.net's address is not on it), fact-frame (the frame names the address it is for), fact-hear and fact-keep.
-
-### units[0].steps[4].facts[0] (step "new-frame", fact "From") — ✅
-
-- Note: fact-frame.
-
-### units[0].steps[4].facts[1] (step "new-frame", fact "To") — ✅
-
-- Note: fact-frame.
-
-### units[0].steps[4].facts[2] (step "new-frame", fact "example.net’s MAC address") — ✅
-
-- Note: fact-local.
-
-### units[0].steps[4].events[0] (event "s5-frame") — ✅
-
-- Note: fact-frame and fact-local.
-
-### units[0].steps[4].events[1] (event "s5-heard") — ✅
-
-- Note: fact-hear.
-
-### units[0].steps[4].events[2] (event "s5-laptop") — ✅
-
-- Note: fact-keep.
-
-### units[0].steps[4].events[3] (event "s5-phone") — ✅
-
-- Note: fact-keep.
-
-### units[0].steps[4].events[4] (event "s5-tv") — ✅
-
-- Note: fact-keep.
-
-## Sources
-
-All checked on 2026-11-15.
-
-- `canonical-dhcp-concepts`: Canonical's blog post (Bill Wear, 17 June 2021), a community source; live, and DHCP still works this way.
-- `cisco-arp-config`: Cisco IOS XE 17.x IP Addressing Configuration Guide, ARP chapter (updated 2022-11-15); live, current product line.
-- `ieee-802-2024`: IEEE SA page; lists IEEE 802-2024 as an Active Standard.
-- `ieee-eui-guidelines`: IEEE RA tutorial (2017-08-03, figure corrected 2019); live, and still linked from the IEEE RA FAQ.
-- `ieee-ra-faq`: IEEE RA FAQs; live.
-- `microsoft-ndis-packet-filter`: Microsoft Learn (last updated 2023-02-18); live, current Windows driver documentation.
-- `microsoft-wifi-connect`: Microsoft Support page for Windows Wi-Fi; live, current.
-- `openbsd-man-bpf-4`: OpenBSD-current manual (November 21, 2025); live.
-- `openbsd-man-ifconfig-8`: OpenBSD-current manual (May 28, 2026); live.
-- `paloalto-layer-7`: Palo Alto Networks Cyberpedia explainer; live, current practice.
-- `rfc-1122`: RFC Editor info page: Internet Standard (STD 3), not obsoleted; updated by RFCs that leave §3.3.1 as it is.
-- `rfc-1812`: Proposed Standard, not obsoleted; updated by RFC 2644 and RFC 6633, which leave §5.2.1.2 as it is.
-- `rfc-894`: Internet Standard (STD 41), not obsoleted or updated.
-- `rfc-919`: Internet Standard (STD 5), not obsoleted or updated.
-- `rfc-9542`: Best Current Practice (BCP 141), April 2024, not obsoleted.
-- `rfc-9724`: Informational, March 2025, not obsoleted.
-
-## Limit overrides
+  > When you turn it on for all networks, random hardware addresses are used while your PC scans for networks and connects to any network.
+- `ieee-ra-faq` §What is an Organizationally Unique Identifier (OUI)?
+  > The OUI is usually concatenated with other bits that are assigned by that organization
+- Note: the first byte of the address in the question is 00, so its local bit is off. That fits a card's own address and not a randomized one.
+
+## Traced parts
+
+- `backing (the lesson's subtitle and summary)`: ✅. The sender's address is on the frame too, but the sentence is about the devices that hear it.
+- `units[0].backing (the unit's full name and purpose)`: ✅
+- `units[0].scene.backing (the scene)`: ✅. All four addresses are in the documentation range.
+- `units[0].overview.hookBacking (the Overview hook)`: ✅
+- `units[0].overview.backing (the Overview description)`: ✅. "It only matters on your own network" says fact-local's reach in plainer words.
+- `units[0].overview.facts[0] (Overview fact "Length")`: ✅
+- `units[0].overview.facts[1] (Overview fact "First half")`: ✅
+- `units[0].overview.facts[2] (Overview fact "Everyone")`: ✅
+- `units[0].overview.facts[3] (Overview fact "Reaches")`: ✅
+- `units[0].overview.facts[4] (Overview fact "OSI layer")`: ✅
+- `units[0].overview.facts[5] (Overview fact "Defined in")`: ✅
+- `units[0].steps[0] (step "everyone-hears")`: ⚠️. It says "Wi-Fi is radio, so every device in range hears the frame". None of the parts it traces to (fact-local, term-frame, term-mac, fact-frame, fact-hear) says that Wi-Fi is radio, so the step adds a fact, and a cause, of its own. The fact is true, and RFC 9724 §2.1, which fact-hear already cites, supports it. Saying it in fact-hear, or leaving it out of the step, settles this.
+- `units[0].steps[0].facts[0] (step "everyone-hears", fact "To")`: ✅
+- `units[0].steps[0].facts[1] (step "everyone-hears", fact "From")`: ✅
+- `units[0].steps[0].facts[2] (step "everyone-hears", fact "Heard by")`: ✅
+- `units[0].steps[0].events[0] (event "s1-frame")`: ✅
+- `units[0].steps[0].events[1] (event "s1-heard")`: ✅
+- `units[0].steps[1] (step "only-the-match")`: ⚠️. It says the router "reads the packet inside". The parts it traces to (pattern, fact-keep, lead-1) say only that the device keeps the frame. They mention neither a packet nor reading it, and fact-broadcast says "reads it" only of a broadcast, as a thing apart from keeping it. So the step adds an outcome. It is true. Saying in fact-keep that the device keeps the frame and reads the packet inside, with a source for it, or ending the step's sentence at "keeps the frame", settles this.
+- `units[0].steps[1].facts[0] (step "only-the-match", fact "Router")`: ✅
+- `units[0].steps[1].facts[1] (step "only-the-match", fact "Phone and TV")`: ✅
+- `units[0].steps[1].facts[2] (step "only-the-match", fact "Kept by")`: ✅
+- `units[0].steps[1].events[0] (event "s2-router")`: ✅
+- `units[0].steps[1].events[1] (event "s2-phone")`: ✅
+- `units[0].steps[1].events[2] (event "s2-tv")`: ✅
+- `units[0].steps[2] (step "two-halves")`: ✅
+- `units[0].steps[2].facts[0] (step "two-halves", fact "First half")`: ✅
+- `units[0].steps[2].facts[1] (step "two-halves", fact "Second half")`: ✅
+- `units[0].steps[2].facts[2] (step "two-halves", fact "Length")`: ✅
+- `units[0].steps[2].events[0] (event "s3-match")`: ✅
+- `units[0].steps[3] (step "to-everyone")`: ✅. That a device can read a broadcast and find nothing for it is one case of what fact-broadcast states: each reads it, and what comes next depends on the contents.
+- `units[0].steps[3].facts[0] (step "to-everyone", fact "Sent to")`: ✅
+- `units[0].steps[3].facts[1] (step "to-everyone", fact "Kept by")`: ✅
+- `units[0].steps[3].facts[2] (step "to-everyone", fact "Then")`: ✅
+- `units[0].steps[3].events[0] (event "s4-frame")`: ✅
+- `units[0].steps[3].events[1] (event "s4-heard")`: ✅
+- `units[0].steps[3].events[2] (event "s4-laptop")`: ✅
+- `units[0].steps[3].events[3] (event "s4-phone")`: ✅
+- `units[0].steps[3].events[4] (event "s4-tv")`: ✅
+- `units[0].steps[4] (step "new-frame")`: ✅. That each new frame is addressed to the next device follows from fact-local (a new frame at each router) and fact-frame (a frame names the address it is for).
+- `units[0].steps[4].facts[0] (step "new-frame", fact "From")`: ✅
+- `units[0].steps[4].facts[1] (step "new-frame", fact "To")`: ✅
+- `units[0].steps[4].facts[2] (step "new-frame", fact "example.net’s MAC address")`: ✅
+- `units[0].steps[4].events[0] (event "s5-frame")`: ✅
+- `units[0].steps[4].events[1] (event "s5-heard")`: ✅
+- `units[0].steps[4].events[2] (event "s5-laptop")`: ✅
+- `units[0].steps[4].events[3] (event "s5-phone")`: ✅
+- `units[0].steps[4].events[4] (event "s5-tv")`: ✅
+
+## Unbacked items
+
+- `title`: ✅
+- `units[0].name`: ✅
+- `units[0].practice[0].prompt (question "one-device")`: ✅. No false premise; the address is in the documentation range.
+- `units[0].practice[1].prompt (question "everyone")`: ✅
+- `units[0].practice[2].prompt (question "first-half")`: ✅
+
+The sheet has no example or analogy parts.
+
+## The sources
+
+All checked on 2026-12-26.
+
+- `canonical-dhcp-concepts`: current. A community source, live on Canonical's own blog, by a named author, dated 2021; a broadcast is still handled this way.
+- `cisco-arp-config`: current. Live, for IOS XE 17.x, a current product.
+- `ieee-802-2024`: current. IEEE's page shows it as an active standard, published in 2025, superseding the 2014 edition.
+- `ieee-eui-guidelines`: current. The registration authority's own tutorial, dated 2017 with a figure corrected in 2019; its live FAQ page still links to this file.
+- `ieee-ra-faq`: current. Live on the IEEE Standards Association's site.
+- `microsoft-ndis-packet-filter`: current. Live in Microsoft's driver documentation, with no notice that it is retired.
+- `microsoft-wifi-connect`: current. Live, and covers Windows 11.
+- `openbsd-man-bpf-4`: current. The live manual page of the current system.
+- `openbsd-man-ifconfig-8`: current. The live manual page of the current system.
+- `paloalto-layer-7`: current. A live explainer page on the vendor's own site.
+- `rfc-1122`: current. The RFC Editor lists it as an Internet Standard, not obsoleted. I looked in its updates for changes to §3.3.1 and found none that touch the claim.
+- `rfc-1812`: current. A Proposed Standard, not obsoleted. Its updates, RFC 2644 and RFC 6633, concern directed broadcasts and source quench.
+- `rfc-894`: current. An Internet Standard, not obsoleted or updated.
+- `rfc-919`: current. An Internet Standard, not obsoleted or updated.
+- `rfc-9542`: current. A Best Current Practice of April 2024, not obsoleted or updated.
+- `rfc-9724`: current. An Informational RFC of March 2025, not obsoleted or updated.
+
+## The limit overrides
 
 None.

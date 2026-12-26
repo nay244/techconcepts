@@ -40,7 +40,6 @@ const EUI_ALL = eui('Unassigned and NULL EUI values', 11);
 const FAQ = 'ieee-ra-faq';
 const FAQ_OUI = vendor(FAQ, 'What is an Organizationally Unique Identifier (OUI)?', 'An OUI is a 24-bit');
 const FAQ_MAC = vendor(FAQ, 'What is an Organizationally Unique Identifier (OUI)?', 'the Ethernet MAC Address is an EUI-48');
-const FAQ_BLOCKS = vendor(FAQ, 'How can I obtain a universally unique MAC/Ethernet address?', 'Blocks of universally unique MAC addresses');
 const FAQ_SINGLE = vendor(FAQ, 'How can I obtain a universally unique MAC/Ethernet address?', 'Individual (i.e., single) addresses');
 const FAQ_STD = vendor(FAQ, 'What standards are involved with EUI-48, EUI-64, OUI and CID assignments?', 'provides general descriptions on use of EUI-48');
 const FAQ_COLON = vendor(FAQ, 'What is an Individual Address Block (IAB)?', 'the OUI value 00:50:C2');
@@ -104,7 +103,7 @@ const traced = (...traces: string[]): Backing => ({ traces });
 
 const frameMsg = (
   id: string,
-  m: { kind: MessageEvent['kind']; from: Device; to: Device; tag: string; destination: string; info: string; backing: Backing },
+  m: { kind: MessageEvent['kind']; from: Device; to: Device; tag: string; destination: string; info: string; plain: string; backing: Backing },
 ): MessageEvent => ({
   type: 'message',
   id,
@@ -113,7 +112,7 @@ const frameMsg = (
   tag: m.tag,
   kind: m.kind,
   log: { time: DASH, source: MAC[m.from], destination: m.destination, protocol: 'Wi-Fi', info: m.info, size: DASH },
-  plain: m.info,
+  plain: m.plain,
   backing: m.backing,
 });
 const table = (id: string, op: TableEvent['op'], summary: string, backing: Backing, o: Partial<TableEvent> = {}): TableEvent => ({
@@ -127,7 +126,7 @@ const table = (id: string, op: TableEvent['op'], summary: string, backing: Backi
 });
 /** One word in one device's "This frame" cell. */
 const keeps = (id: string, who: Device, word: 'Keeps it' | 'Ignores it', backing: Backing): TableEvent =>
-  table(id, 'update', `The ${who === 'tv' ? 'TV' : who} says: ${word}.`, backing, { key: MAC[who], row: { frame: word } });
+  table(id, 'update', `The ${who === 'tv' ? 'TV' : who} ${word === 'Keeps it' ? 'keeps' : 'ignores'} the frame.`, backing, { key: MAC[who], row: { frame: word } });
 /** After each frame, one replace: the sender "Sent it", every other row "Hears it". */
 const heard = (id: string, sender: Device, summary: string): TableEvent =>
   table(id, 'replace', summary, traced('fact-hear', 'fact-frame'), {
@@ -142,9 +141,10 @@ const step1: SceneEvent[] = [
     tag: 'FRAME',
     destination: MAC.router,
     info: `Frame to ${MAC.router} (the router), carrying a packet for example.net`,
+    plain: 'Sends a frame to the router, over the Wi-Fi.',
     backing: traced('term-frame', 'term-mac', 'fact-frame', 'fact-local'),
   }),
-  heard('s1-heard', 'laptop', 'Every device hears the frame: the router, the phone and the TV.'),
+  heard('s1-heard', 'laptop', 'Every device hears it: the router, phone and TV.'),
 ];
 const step2: SceneEvent[] = [
   keeps('s2-router', 'router', 'Keeps it', traced('fact-keep', 'pattern')),
@@ -152,7 +152,7 @@ const step2: SceneEvent[] = [
   keeps('s2-tv', 'tv', 'Ignores it', traced('fact-keep', 'pattern')),
 ];
 const step3: SceneEvent[] = [
-  table('s3-match', 'match', 'The laptop’s address: 00:00:5E, the OUI, then 00:53:10, this card.', traced('term-oui', 'fact-halves', 'fact-size'), { key: MAC.laptop }),
+  table('s3-match', 'match', 'The OUI is 00:00:5E. This card is 00:53:10.', traced('term-oui', 'fact-halves', 'fact-size'), { key: MAC.laptop }),
 ];
 const step4: SceneEvent[] = [
   frameMsg('s4-frame', {
@@ -162,9 +162,10 @@ const step4: SceneEvent[] = [
     tag: 'TO ALL',
     destination: 'ff:ff:ff:ff:ff:ff',
     info: 'Frame to ff:ff:ff:ff:ff:ff (everyone)',
+    plain: 'Sends a frame to every device.',
     backing: traced('term-frame', 'term-mac', 'term-broadcast', 'fact-broadcast', 'fact-frame'),
   }),
-  heard('s4-heard', 'router', 'Every device hears the router’s frame: the laptop, the phone and the TV.'),
+  heard('s4-heard', 'router', 'Every device hears it: the laptop, phone and TV.'),
   keeps('s4-laptop', 'laptop', 'Keeps it', traced('fact-broadcast', 'fact-keep')),
   keeps('s4-phone', 'phone', 'Keeps it', traced('fact-broadcast', 'fact-keep')),
   keeps('s4-tv', 'tv', 'Keeps it', traced('fact-broadcast', 'fact-keep')),
@@ -177,9 +178,10 @@ const step5: SceneEvent[] = [
     tag: 'FRAME',
     destination: MAC.laptop,
     info: `Frame to ${MAC.laptop} (the laptop), carrying example.net’s reply`,
+    plain: 'Sends the reply to the laptop, in a new frame.',
     backing: traced('term-frame', 'term-mac', 'fact-frame', 'fact-local'),
   }),
-  heard('s5-heard', 'router', 'Every device hears the router’s frame: the laptop, the phone and the TV.'),
+  heard('s5-heard', 'router', 'Every device hears it: the laptop, phone and TV.'),
   keeps('s5-laptop', 'laptop', 'Keeps it', traced('fact-keep', 'pattern')),
   keeps('s5-phone', 'phone', 'Ignores it', traced('fact-keep', 'pattern')),
   keeps('s5-tv', 'tv', 'Ignores it', traced('fact-keep', 'pattern')),
@@ -232,8 +234,8 @@ export default defineLesson({
         backing: { traces: ['term-mac', 'term-frame', 'term-broadcast', 'fact-hear', 'fact-keep'] },
       },
       overview: {
-        hook: 'Your phone, your laptop and your TV share one Wi-Fi, and every device in range hears every frame sent on it. So each frame names the device it’s for by its MAC address, the hardware number of its network card. The device whose address is on it keeps it, and the others ignore it, unless it’s sent to everyone.',
-        hookBacking: { traces: ['fact-hear', 'fact-keep', 'term-mac', 'term-frame', 'term-broadcast', 'why-1'] },
+        hook: 'Your phone, your laptop and your TV share one Wi-Fi. What they send travels in frames, and every device in range hears every one. So each frame names the device it’s for by its MAC address, the hardware number of its network card. The device whose address is on it keeps it, and the others ignore it, unless it’s sent to everyone.',
+        hookBacking: { traces: ['fact-hear', 'fact-frame', 'fact-keep', 'term-mac', 'term-frame', 'term-broadcast', 'fact-broadcast', 'why-1'] },
         description:
           'A MAC address is 48 bits: an organization’s number from the IEEE, then that organization’s number for one card. It only matters on your own network.',
         backing: { traces: ['fact-size', 'fact-halves', 'fact-local'] },
@@ -252,7 +254,7 @@ export default defineLesson({
           title: 'Everyone hears it',
           sub: 'A frame for the router',
           narrative:
-            'Your laptop has a packet for example.net. That’s beyond your home network, so it goes to your router first, in a **frame**. On the front of the frame are two **MAC addresses**: the router’s, 00:00:5E:00:53:01, where it’s going, and the laptop’s own, 00:00:5E:00:53:10, where it’s from. The laptop sends it over the Wi-Fi. Wi-Fi is radio, so every device in range hears the frame: the router, the phone and the TV.',
+            'Your laptop has a packet for example.net. That’s beyond your home network, so it goes to your router first, in a **frame**. On the front of the frame are two **MAC addresses**: the router’s, 00:00:5E:00:53:01, where it’s going, and the laptop’s own, 00:00:5E:00:53:10, where it’s from. The laptop sends it over the Wi-Fi. Every device in range hears the frame: the router, the phone and the TV.',
           deep: [
             {
               text: 'Anybody in radio range can see a Wi-Fi device’s MAC address, and some places might use it to track movement.',
@@ -270,9 +272,9 @@ export default defineLesson({
         {
           id: 'only-the-match',
           title: 'Only the match keeps it',
-          sub: 'Is it mine?',
+          sub: 'Each device compares addresses',
           narrative:
-            'Each device reads the frame’s destination and compares it with its own MAC address. The router’s matches, so the router keeps the frame and reads the packet inside. The phone’s and the TV’s don’t match, so they ignore it. A frame sent to one device’s address is kept by that device alone.',
+            'Each device reads the frame’s destination and compares it with its own MAC address. The router’s matches, so the router keeps the frame. The phone’s and the TV’s don’t match, so they ignore it. A frame sent to one device’s address is kept by that device alone.',
           deep: [
             {
               text: 'A card can be set to keep every frame it hears, not just those for it.',
@@ -290,7 +292,7 @@ export default defineLesson({
         {
           id: 'two-halves',
           title: 'Two halves',
-          sub: 'Reading an address',
+          sub: 'The organization’s number, then the card’s',
           narrative:
             'Look at the laptop’s address, 00:00:5E:00:53:10. It’s 48 bits, written as six pairs of hex digits. The first half, 00:00:5E, is an **OUI**: a number the **IEEE Registration Authority** gives an organization, on a real card usually its maker. The second half, 00:53:10, is the number that organization gave this one card. Together they make an address meant to be unique. These addresses are made up: 00:00:5E is IANA’s, which sets some aside for examples.',
           deep: [
@@ -310,7 +312,7 @@ export default defineLesson({
         {
           id: 'to-everyone',
           title: 'To everyone',
-          sub: 'ff:ff:ff:ff:ff:ff',
+          sub: 'The router sends a broadcast',
           narrative:
             'Sometimes a device has something for everyone on the network. It sends one frame to the **broadcast address**, ff:ff:ff:ff:ff:ff, which means everyone. Here your router does. Every device hears it, and this time every device keeps it and reads it. What each one does next depends on what’s inside: a device can read it and find nothing for it.',
           deep: [
@@ -330,7 +332,7 @@ export default defineLesson({
         {
           id: 'new-frame',
           title: 'A new frame from the router',
-          sub: 'MAC addresses stay home',
+          sub: 'MAC addresses stay on the local network',
           narrative:
             'example.net’s reply reaches your router. The router puts it in a new frame for your laptop: to 00:00:5E:00:53:10, from the router’s own 00:00:5E:00:53:01. example.net’s MAC address isn’t on it: each router on the way puts the packet in a new frame, addressed to the next device’s MAC address. The phone and the TV hear this frame too, and ignore it. The laptop keeps it.',
           deep: [
@@ -354,11 +356,6 @@ export default defineLesson({
             id: 'lead-1',
             text: 'On your home network, every frame names the MAC address it’s for. Every device in range hears it. The device with that address keeps it, every device keeps it when it’s sent to the broadcast address, and the rest ignore it.',
             cite: [rfc('rfc-9542', '3'), rfc('rfc-9724', '2.1'), MS_FILTER, BPF, ETHERNET_BROADCAST_CITED],
-          },
-          {
-            id: 'lead-2',
-            text: 'Like post dropped in a shared hallway: everyone sees each envelope, only the person named on it takes it in, and a letter to all residents goes in with everyone.',
-            analogy: true,
           },
         ],
         terms: [
@@ -388,9 +385,9 @@ export default defineLesson({
           },
           {
             id: 'term-ra',
-            idea: 'Who hands out the first halves, in blocks',
+            idea: 'The body that gives each organization its own first half',
             name: 'IEEE Registration Authority',
-            cite: [rfc('rfc-9542', '1.2'), FAQ_BLOCKS],
+            cite: [rfc('rfc-9542', '1.2'), rfc('rfc-9542', '2.1'), FAQ_OUI, EUI_OUI],
           },
           {
             id: 'term-random',
@@ -407,7 +404,7 @@ export default defineLesson({
         ],
         pattern: {
           id: 'pattern',
-          names: ['Hear the frame', 'Read the destination', 'Mine or everyone’s? Keep it', 'Not mine? Ignore it'],
+          names: ['Hear the frame', 'Read the destination', 'For this device or everyone: keep it', 'For another device: ignore it'],
           note: 'What every device on the Wi-Fi does with each frame it hears.',
           cite: [rfc('rfc-9724', '2.1'), MS_FILTER, BPF, ETHERNET_BROADCAST_CITED, EUI_ALL],
         },

@@ -249,12 +249,12 @@ const nat: Fixture = {
       title: 'Out: a new address and port',
       events: [
         natOut('s1-out', 'laptop', `${LAPTOP}:50422`, {}),
-        table('s1-add', 'add', 'nat-table', 'Written: 192.168.1.100:50422 goes out as port 61023.', { row: LAPTOP_ROW }),
+        table('s1-add', 'add', 'nat-table', 'Added: 192.168.1.100:50422 goes out as port 61023.', { row: LAPTOP_ROW }),
         msg('s1-onward', { from: 'router', to: 'web', tag: 'PACKET', protocol: 'TCP', source: `${PUBLIC}:61023`, destination: `${WEB}:80`, info: `NAT: ${LAPTOP}:50422 → ${PUBLIC}:61023`, cues: status('Router swapped the address and port') }),
       ],
     },
     {
-      title: 'Back: the table knows',
+      title: 'Back: found in the table',
       events: [
         natReply('s2-in', 'router', `${PUBLIC}:61023`, 'Reply to the router’s public address, port 61023'),
         natMatch('s2-match', '61023', 'Port 61023 is the laptop’s: 192.168.1.100:50422.'),
@@ -265,7 +265,7 @@ const nat: Fixture = {
       title: 'A second device, same site',
       events: [
         natOut('s3-out', 'phone', '192.168.1.101:50613', {}),
-        table('s3-add', 'add', 'nat-table', 'Written: 192.168.1.101:50613 goes out as port 63847.', { row: PHONE_ROW }),
+        table('s3-add', 'add', 'nat-table', 'Added: 192.168.1.101:50613 goes out as port 63847.', { row: PHONE_ROW }),
         msg('s3-onward', { from: 'router', to: 'web', tag: 'PACKET', protocol: 'TCP', source: `${PUBLIC}:63847`, destination: `${WEB}:80`, info: `NAT: 192.168.1.101:50613 → ${PUBLIC}:63847` }),
       ],
     },
@@ -281,10 +281,10 @@ const nat: Fixture = {
       ],
     },
     {
-      title: 'Nobody asked: no row, nowhere to go',
+      title: 'From outside: no row',
       events: [
         msg('s5-stranger', { from: 'stranger', to: 'router', tag: 'PACKET', protocol: 'TCP', source: `${STRANGER}:51200`, destination: `${PUBLIC}:80`, info: 'No row for port 80: not passed in' }),
-        table('s5-nomatch', 'match', 'nat-table', 'No row for port 80: nothing at home asked for this.', { key: '' }),
+        table('s5-nomatch', 'match', 'nat-table', 'No row for port 80, so it goes to no device.', { key: '' }),
       ],
     },
   ],

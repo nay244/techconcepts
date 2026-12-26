@@ -118,7 +118,7 @@ const check = (id: string, s: Server, fast = false): MessageEvent => ({
   kind: 'control',
   ...(fast ? { fast: true } : {}),
   log: { time: DASH, source: DASH, destination: `${ADDR[s]}:80`, protocol: 'HTTP', info: 'Health check: answer OK, in time', size: DASH },
-  plain: `The balancer checks server ${s}.`,
+  plain: `Checks server ${s}.`,
   backing: traced('term-health-check', 'fact-checks', 'lead-2', 'fact-private', 'fact-here'),
 });
 const ok = (id: string, s: Server): MessageEvent => ({
@@ -129,7 +129,7 @@ const ok = (id: string, s: Server): MessageEvent => ({
   tag: 'OK',
   kind: 'response',
   log: { time: DASH, source: `${ADDR[s]}:80`, destination: DASH, protocol: 'HTTP', info: `Server ${s}: OK`, size: DASH },
-  plain: `Server ${s} answers OK, in time.`,
+  plain: 'Answers OK, in time.',
   backing: traced('term-health-check', 'fact-checks', 'fact-private', 'fact-here'),
 });
 const silent = (id: string, s: Server, info: string, backing: Backing): NoteEvent => ({
@@ -171,14 +171,14 @@ const pool: TableDef = {
 };
 
 const step1: SceneEvent[] = [
-  request('s1-req', 'laptop', 'a', '198.51.100.23:61023', 'Your request, passed to server A', 'You ask example.net for its page; the balancer passes it to server A.', traced(...REQ)),
+  request('s1-req', 'laptop', 'a', '198.51.100.23:61023', 'Your request, passed to server A', 'Asks for the page. Passed to server A.', traced(...REQ)),
   row('s1-a', 'A', 'Healthy', 1, 'Server A has one request.', COUNT),
 ];
 
 const step2: SceneEvent[] = [
-  request('s2-req-b', 'reader2', 'b', '198.51.100.41:50100', 'Reader 2’s request, passed to server B', 'Reader 2 asks for the page; the balancer passes it to server B.', traced(...REQ, 'term-round-robin')),
+  request('s2-req-b', 'reader2', 'b', '198.51.100.41:50100', 'Reader 2’s request, passed to server B', 'Asks for the page. Passed to server B.', traced(...REQ, 'term-round-robin')),
   row('s2-b', 'B', 'Healthy', 1, 'Server B has one request.', COUNT),
-  request('s2-req-c', 'reader3', 'c', '192.0.2.25:52317', 'Reader 3’s request, passed to server C', 'Reader 3 asks for the page; the balancer passes it to server C.', traced(...REQ, 'term-round-robin')),
+  request('s2-req-c', 'reader3', 'c', '192.0.2.25:52317', 'Reader 3’s request, passed to server C', 'Asks for the page. Passed to server C.', traced(...REQ, 'term-round-robin')),
   row('s2-c', 'C', 'Healthy', 1, 'Server C has one request.', COUNT),
 ];
 
@@ -194,7 +194,7 @@ const step3: SceneEvent[] = [
 ];
 
 const step4: SceneEvent[] = [
-  request('s4-req-a', 'laptop', 'a', '198.51.100.23:61024', 'Your next request, passed to server A', 'You ask for the page again; the balancer passes it to server A.', traced(...REQ, 'term-round-robin')),
+  request('s4-req-a', 'laptop', 'a', '198.51.100.23:61024', 'Your next request, passed to server A', 'Asks for the page again. Passed to server A.', traced(...REQ, 'term-round-robin')),
   row('s4-a2', 'A', 'Healthy', 2, 'Server A has two requests.', COUNT),
   request(
     's4-req-c',
@@ -202,12 +202,12 @@ const step4: SceneEvent[] = [
     'c',
     '198.51.100.41:50101',
     'B’s turn: B is unhealthy, so to server C',
-    'It’s B’s turn, but B is unhealthy, so the balancer passes Reader 2’s request to server C.',
+    'B’s turn, but B is unhealthy. Passed to server C.',
     traced(...REQ, 'term-round-robin', 'term-unhealthy', 'fact-unhealthy'),
     [{ cue: 'skip', arg: 'b' }],
   ),
   row('s4-c2', 'C', 'Healthy', 2, 'Server C has two requests.', COUNT),
-  request('s4-req-a3', 'reader3', 'a', '192.0.2.25:52318', 'Reader 3’s request, passed to server A', 'Reader 3 asks again; the balancer passes it to server A.', traced(...REQ, 'term-round-robin')),
+  request('s4-req-a3', 'reader3', 'a', '192.0.2.25:52318', 'Reader 3’s request, passed to server A', 'Asks again. Passed to server A.', traced(...REQ, 'term-round-robin')),
   row('s4-a3', 'A', 'Healthy', 3, 'Server A has three requests.', COUNT),
   check('s4-chk-b', 'B', true),
   silent('s4-quiet', 'B', 'No answer from B', traced('fact-checks', 'fact-back')),
@@ -216,11 +216,11 @@ const step4: SceneEvent[] = [
 const step5: SceneEvent[] = [
   check('s5-chk-1', 'B'),
   ok('s5-ok-1', 'B'),
-  row('s5-b1', 'B', '1 check passed', 1, 'Server B passed one check; it is still unhealthy.', traced('fact-back', 'term-unhealthy', 'fact-private', 'lead-1'), true),
+  row('s5-b1', 'B', '1 check passed', 1, 'Server B passed one check, but is still unhealthy.', traced('fact-back', 'term-unhealthy', 'fact-private', 'lead-1'), true),
   check('s5-chk-2', 'B'),
   ok('s5-ok-2', 'B'),
   row('s5-b2', 'B', 'Healthy', 1, 'Server B is healthy again.', traced('fact-back', 'fact-private', 'lead-1')),
-  request('s5-req-b', 'reader2', 'b', '198.51.100.41:50102', 'B’s turn: passed to server B', 'It’s B’s turn again; the balancer passes Reader 2’s request to server B.', traced(...REQ, 'term-round-robin', 'fact-back')),
+  request('s5-req-b', 'reader2', 'b', '198.51.100.41:50102', 'B’s turn: passed to server B', 'B’s turn again. Passed to server B.', traced(...REQ, 'term-round-robin', 'fact-back')),
   row('s5-b3', 'B', 'Healthy', 2, 'Server B has two requests.', COUNT),
 ];
 
@@ -266,8 +266,8 @@ export default defineLesson({
       overview: {
         hook: 'One server can only take so many readers at once, and any server can fail. So example.net puts a load balancer in front of three servers. Readers use one address, the balancer passes each request to a server, and it checks every server again and again. Watch one fail its checks, get skipped, and come back.',
         hookBacking: { traces: ['lead-1', 'lead-2', 'why-1', 'why-2', 'fact-unhealthy', 'fact-back'] },
-        description: 'Think of a supermarket with one person at the front pointing each shopper to a till. A till whose light is off is skipped until it comes back on.',
-        backing: { analogy: true },
+        description: 'With a load balancer, a site can serve more readers by adding servers to the pool. If one server fails, the others keep serving, so readers still reach the site.',
+        backing: { traces: ['why-1', 'why-2'] },
         facts: [
           { label: 'Does', value: 'passes each new request to a server in its pool', backing: { traces: ['fact-what'] } },
           { label: 'Readers use', value: 'one address, the balancer’s', backing: { traces: ['fact-address'] } },
@@ -282,7 +282,7 @@ export default defineLesson({
           title: 'One Address, Three Servers',
           sub: 'You reach the balancer, not a server',
           narrative:
-            'You ask example.net for its page. Its address, 203.0.113.80, belongs to a **load balancer**, not to a server. Behind it are three servers, A, B and C: its **pool**. They have private addresses, so readers only ever use the balancer’s. The balancer passes your request on to server A, and A sends you the page.',
+            'You ask example.net for its page. Its address, 203.0.113.80, belongs to a **load balancer**, not to a server. Behind it are three servers, A, B and C: its **pool**. Readers use the balancer’s address, so the servers can have private ones. The balancer passes your request on to server A, and A sends you the page.',
           deep: [
             {
               text: 'The balancer’s address is called its frontend. The servers behind it don’t need public addresses of their own, because readers use the frontend’s.',
@@ -303,7 +303,7 @@ export default defineLesson({
           title: 'Spread Across the Pool',
           sub: 'Each new request to the next server',
           narrative:
-            'Two more readers ask for the page. This balancer takes the servers in turn, called **round robin**: the next request goes to B, the one after to C. That’s one way to spread the load. Other balancers favour the servers with fewer requests in progress, or pick by a hash of each connection. Either way, no one server gets every reader.',
+            'Two more readers ask for the page. This balancer takes the servers in turn, called **round robin**: the next request goes to B, the one after to C. That’s one way to spread the load. Other balancers favour the servers with fewer requests in progress, or pick by a hash, a number worked out from each connection’s addresses and ports. Either way, no one server gets every reader.',
           deep: [
             {
               text: 'With a hash, the balancer mixes a connection’s five values (both addresses, both ports and the protocol) into a number that picks the server. The same five values give the same server, so the whole connection stays there.',
@@ -393,11 +393,6 @@ export default defineLesson({
             text: 'It also checks every server again and again. A server that fails its checks gets no new requests until it passes them again.',
             cite: [AZP_INTRO, AZP_BACK, G_HEALTH_STATE, CF_MONITORS, CF_MAINT_NOTE],
           },
-          {
-            id: 'lead-3',
-            text: 'Think of a supermarket with one person at the front pointing each shopper to a till. A till whose light is off is skipped until it comes back on.',
-            analogy: true,
-          },
         ],
         terms: [
           {
@@ -438,7 +433,7 @@ export default defineLesson({
           },
           {
             id: 'term-hash',
-            idea: 'Picking the server from a hash of the connection’s addresses, ports and protocol, so the whole connection goes to one server',
+            idea: 'Picking the server from a hash, a number worked out from the connection’s addresses, ports and protocol, so the whole connection goes to one server',
             name: 'Five-tuple hash',
             cite: [AZ_HASH, G_AFFINITY],
           },
