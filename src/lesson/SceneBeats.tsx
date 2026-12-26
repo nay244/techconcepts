@@ -226,7 +226,7 @@ function bandOf(w: number, h: number, kind: Kind) {
   const has = room === 'narrow' ? (phone?.narrow ?? 148) : room === 'phone' ? Math.max(phone?.has ?? 177, 0.44 * width) : Math.min(0.46 * width, 308);
   const window = WHOLE.under[!three ? 'two' : room === 'narrow' ? 'narrow' : 'three'];
   const least = Math.min(BAND.px, BAND.share * h);
-  if (!three) return { width, room, has, window, high: window, need: least, line: 'full' as const };
+  if (!three) return { width, room, has, window, high: window, need: least, line: 'full' as Fit['line'] };
   const column = width - has - (room === 'wide' ? 16 : room === 'phone' ? 10 : 8);
   const high = (line: Fit['line']) => Math.max(window, highUnder(kind, room, column, line));
   const need = (line: Fit['line']) => Math.max(least, high(line) + BAND.edges);

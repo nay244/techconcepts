@@ -11,12 +11,12 @@ A lesson is a list of changes keyed by message (`src/lesson/beats-windows.ts`): 
 | Lesson | Window | What it shows, step by step |
 |---|---|---|
 | TCP | Your browser, example.net: Connection, Request, Page | 1 connection asked for, open. 2 request sent, all arrived. 3 piece 1; piece 2 is lost on the way and changes nothing; piece 3 is held, and 2 is missing. 4 the missing piece is outlined as it is asked for. 5 pieces 1 2 3, then complete. 6 closing, both closing, closed |
-| HTTPS | Your browser, techconcepts.app: IP address, Connection, Watcher sees | 2 the address; a watcher sees the name, then the name and address. 3 open, not encrypted; both addresses. 4 certificate received, checked; encrypted; the watcher sees encrypted data. 5 page asked for, received. 6 the page, with a padlock and what the watcher still sees |
+| HTTPS | Your browser, techconcepts.app: IP address, Connection, Watcher sees | 2 the address; a watcher sees the name, then the name and address. 3 open, not encrypted; both addresses. 4 certificate received, checked; encrypted; the watcher sees which site, not the page. 5 page asked for, received. 6 the page, with a padlock and what the watcher still sees |
 | TLS/SSL | Your browser: Connection, Shared keys, Server | 1 public half sent. 2 keys made. 3 certificate checked, server checked. 4 encrypted. 5 page asked for, received. 6 closing, closed |
 | SSH | Your terminal, srv.example.net: Connection, Server, Login | 1 open, not encrypted. 2 methods agreed. 3 making keys, host key matches, checked, encrypted. 4 asked as alex, key allowed, signature sent, alex with a key. 5 session, then the prompt. 6 the terminal itself: `l`, `s`, and the list of files |
-| SMTP | Your message, “Saturday?”: Message, Connection, Login | 1 encrypted; the message is on your laptop. 2 password sent, accepted. 3 From, To; on its way; on your server. 4 next stop: being looked up, mx.example.org. 5 the new connection, encryption asked for, encrypted. 6 on its way, on Sam's server. The line to the laptop goes once the message has left it |
+| SMTP | Your message, “Saturday?”: Message, Connection, Login | 1 encrypted; the message is on your laptop. 2 password sent, accepted. 3 From, To; on its way; on your server. 4 next stop: being looked up, mx.example.org. 5 the new connection, encryption asked for, encrypted. 6 on its way, on Sam's server, where it has no next stop. The line to the laptop goes once the message has left it |
 | POP3 | Your mail app: Connection, Login, On the server | 1, 2 as SMTP. 3 two messages on the server. 4 on this laptop 1, then 1 2. 5 each struck out on the server as it is marked; then the server is empty and the laptop has both |
-| IMAP | Your mail app: Connection, Login, On the server | 1, 2 as SMTP. 3 the list on screen, message 2 unread. 4 message 2 on screen, then read on the server. 5 waiting for new mail; message 3 on the server; new mail; the list |
+| IMAP | Your mail app: Connection, Login, On the server | 1, 2 as SMTP. 3 the list on screen, message 2 unread. 4 message 2 on screen, then read on the server. 5 still encrypted, and waiting; message 3 on the server; new mail; the list |
 
 **A lost message** (TCP step 3) rides to where the driver has always dropped it, and stops. Until then the line gives its sentence as far as the comma, "Sends bytes 1461 to 2920."; then the whole sentence, and its mark reads "Lost on the way", as the log's legend does.
 
@@ -28,11 +28,16 @@ A lesson is a list of changes keyed by message (`src/lesson/beats-windows.ts`): 
 
 ## A pane too short for the window
 
-The window is whole or it is not there. Where a pane cannot hold it (HTTP under 150px or so; SMTP, whose map is lower, sooner), the pane has the line and the map and nothing else: the line stands beside the map, or under it in a narrow pane, and its mark is followed by the message's own word ("Request SYN"). The message rides the map without its words, since the line has them. Places that step back lose their names there, so none meets the line. At 1440×900 and 1280×720 zoomed to 200% (720×450, 640×360) every lesson is shown this way; at 844×390 the window is back.
+**The sentence is the lesson; the window helps.** The window is whole, with every sentence of the lesson whole beside it, or it is not there, for the whole lesson at that size. No sentence ends in "…" at any size, and each has its count.
+
+- With the window the band under the map takes what the lesson's longest sentence needs, and at most half the pane (0.54 of it in a phone's width), and leaves a map of at least a quarter of its drawn size (three tenths beside it). Where that cannot be, the window goes.
+- Without it the pane has the line and the map and nothing else. The line stands beside the map, or under it in a narrow pane, at 13px, or at 12px where the pane is lower still. Its mark is followed by the message's own word ("SYN"), by who sent it to whom where every one of the lesson's fits, and by the count. The message rides the map without its words, since the line has them. Places that step back lose their names there, so none meets the line.
+- **Phones.** At 320×568 all seven are without it; at 320×640 HTTPS, SMTP, POP3 and IMAP; at 360×640 SMTP, POP3 and IMAP; at 375×667 SMTP. At 360×740, 375×812 and larger phones held upright every lesson has it.
+- **At 200% zoom** of 1440×900 and 1280×720 (720×450, 640×360) no lesson has it.
 
 ## Pace, at 1×
 
-A message has HTTP's beats. One the lesson marks as routine (`fast`) has shorter ones. No beat gives less than the time to read the sentence, 450 ms and 240 ms a word. In a step that would pass 20 s, every message gives up the same share of what it has over its reading time. The speed control divides every part.
+A message has HTTP's beats: 1.0 s to be read, its ride, 0.65 s at the receiver, 0.25 s fading, then 1.1 s to see what it changed, or 0.4 s where it changed nothing. One the lesson marks as routine (`fast`) has shorter ones: 0.5, its ride, 0.35, 0.2, then 0.7 or 0.3 s. No beat gives less than the time to read the sentence, 450 ms and 240 ms a word. In a step that would pass 20 s, every message gives up the same share of what it has over its reading time, the time to see its change with the rest: so in the longest steps a change gets less than those 1.1 or 0.7 s. The speed control divides every part.
 
 Seconds a step, now (before):
 
@@ -54,10 +59,11 @@ IMAP step 5 is the one over 20 s: its eight sentences need that long to be read.
 - **8px of clear space** over the resolver's name, in these seven. HTTP keeps the 2px it was approved with.
 - **Beside the map** the column is 224 to 300px: the line over a window 70px high. The sentence is 14px in up to three lines, 13px where the pane is too low for that, and in the lowest who, whom and count share one row (`data-line` `full`, `short`, `row`). The size is set by the lesson's longest sentence, so it holds through the lesson.
 - **At the DNS resolver** the moving words keep 6px left of your mail server's name and come back under their message as they pass below it (SMTP step 4).
-- **A phone:** each lesson's window is as wide as its widest row (177 to 200px at 375, 146 to 166 at 320), and the band under the map as high as its longest sentence (four lines, or five in HTTPS, SMTP and IMAP), so no sentence is cut from 360px up. Three rows at 12px; at 320 the values are in the page's own type. A long sentence, or a long "who to whom", is set at 12px with the count after it.
+- **Under the map** the sentence is 16px where the map keeps its size for it, 14px where it does not (`data-line` `short`), and only then is the map smaller. The size is set by the lesson's longest sentence. The lines a sentence takes are worked out from the widths of the type's characters (`linesOf`), never fewer than the browser gives.
+- **A phone:** each lesson's window is as wide as its widest row (177 to 200px at 375, 146 to 166 at 320), and the band as high as its longest sentence. Three rows at 12px; under 364px the values are in the page's own type. A long sentence, or a long "who to whom", is set at 12px with the count after it.
 - **Where SMTP's map is under a third of its size** (320 wide, 360×640, 375×667) it names only the places its step touches: five names do not fit.
-- **"Your mailbox"** ends where its plate does, or it would leave a narrow pane. On a small map the moving words keep over "The internet".
-- **To and from Sam's server** the moving words stay over his name. His name has no lead: it ran through the letters.
+- **"Your mailbox"** ends where its plate does, or it would leave a narrow pane; without the window, over a line under the map, it stands in the middle of its plate, clear of "Your laptop". Its callout has a third line, the port, and the band starts under that. On a small map the moving words keep over "The internet".
+- **To and from Sam's server** the moving words keep to their level, close behind the message as it goes down his cable, so they cover neither "The internet" nor its second line, and end left of your mail server. On the smallest maps they stay over his name. His name has no lead: it ran through the letters.
 - The map's callout under the DNS resolver now reads "turns names into IP addresses", everywhere the map is drawn with its second lines, Home's demo included.
 
 ## Reduced motion and screen readers
@@ -68,15 +74,15 @@ As D31. The window is one image with a name: "Your mail app, at mail.example.net
 
 Every one is in `src/lesson/beats-windows.ts`, beside the message that brings it; short forms are for a phone.
 
-- **Shared:** Connection: "not open yet", "asked for", "open, not encrypted" ("not encrypted"), "setting up encryption" ("encrypting"), "encrypted", "closing", "closed". Login: "not yet", "password sent", "accepted".
+- **Shared:** Connection: "not open yet", "asked for", "open, not encrypted" ("not encrypted"), "setting up encryption" ("setting up"), "encrypted", "closing", "closed". Login: "not yet", "password sent", "accepted".
 - **"encrypted"** appears as the message with the lesson's own seal cue lands, never before; a unit test holds each lesson to that. HTTPS FINISHED, TLS FINISHED, SSH's second NEWKEYS, and the server's TLS HELLO in SMTP (steps 1 and 5), POP3 and IMAP. In the three mail lessons that is the server's reply, because the lesson's status says "Encrypted" there; strictly, the client has still to check the certificate and send its own Finished. **Please check that one.**
 - **TCP:** Request "not sent yet", "sent, 120 bytes", "all arrived". Page "nothing yet", "missing", "held", "complete". Connection "open", "both closing".
-- **HTTPS:** IP address "not known yet", "198.51.100.7". "Watcher sees": "nothing yet", "the name", "name and address" ("name, IP"), "both addresses" ("addresses"), "encrypted data" ("encrypted"). Certificate "received", "checked". Page "asked for", "received".
+- **HTTPS:** IP address "not known yet", "198.51.100.7". "Watcher sees": "nothing yet", "the name", "name and address" ("name, IP"), "both addresses" ("addresses"), "which site, not the page" ("which site"). Certificate "received", "checked". Page "asked for", "received".
 - **TLS/SSL:** Shared keys "not made yet", "public half sent", "made". Server "not checked yet", "certificate checked" ("cert. checked"), "checked". Page "asked for", "received".
 - **SSH:** Connection "methods agreed", "making keys". Server "not checked yet", "host key matches" ("key matches"), "checked". Login "asked, as alex", "key allowed", "signature sent", "alex, with a key" ("alex"). Session "asked for", "open", "shell asked for". The terminal: `alex@srv:~$ ls`, `notes.txt   reports   site`.
-- **SMTP:** "Your message", "“Saturday?”". Message "on your laptop", "on its way", "on your server", "on Sam’s server". "From", "To". Next stop "being looked up", "mx.example.org". Connection "encryption asked for" ("TLS asked for").
+- **SMTP:** "Your message", "“Saturday?”". Message "on your laptop", "on its way", "on your server", "on Sam’s server". "From", "To". Next stop "being looked up", "mx.example.org", gone once Sam's server has the message. To a screen reader the window is "Your message, “Saturday?”: Message on your laptop, …". Connection "encryption asked for" ("TLS asked for").
 - **POP3:** Login "name sent". On the server "not checked yet" ("not checked"), "2 messages", "marked", "empty". On this laptop "none yet".
-- **IMAP:** On the server "not opened yet" ("not opened"), "2 messages", "unread". On screen "the list", "message 2", "new mail". Connection "waiting for new mail" ("waiting").
+- **IMAP:** On the server "not opened yet" ("not opened"), "2 messages", "unread". On screen "the list", "message 2", "new mail". Connection "encrypted, waiting" (in a phone's width, "encrypted"): the connection never stops being encrypted, so the end of the wait is not shown as news.
 - **The map:** "turns names into IP addresses".
 
 **Moments to check, beside the words:** "open" as the SYN-ACK lands (RFC 9293 §3.5); "encrypted" as above; TCP's "closed" as the laptop's last ACK lands, where the side that closed first waits in TIME-WAIT before its connection is gone (§3.6); "2 missing" as piece 3 lands; "on its way" as MESSAGE sets off.
@@ -89,14 +95,15 @@ Every one is in `src/lesson/beats-windows.ts`, beside the message that brings it
 
 ## Errata to D31
 
+- D31 says a change gets 1.1 s. That is HTTP's; here a routine message's gets 0.7 s, and in a step held to 20 s each gets less (Pace, above).
 - `backOf` names the laptop too when no message of the step touches it (SMTP steps 4 to 6). Nothing of HTTP's changes.
 - `duration` is given the step's events, not a flag, because a step's length sets its pace.
 - `net-map.snapshot.json` was recorded again for the callout's words: the drawing, the still maps and the figures. The durations, states and screen-reader texts did not change. Its test has 300 s, for a busy machine, and `WRITE_SNAPSHOT=1` now records only the lessons on file: it had failed on VPN, which came later.
 
 ## Still weak
 
-- **SMTP on the smallest phones** (320×568, and 360×640 to a degree): the map is small. **At 320 wide** the longest sentences of HTTPS and SMTP end in "…"; the Log tab has them whole.
-- **At 200% zoom** (720×450, 640×360) there is no window, so a step is only its line and its map.
+- **On the smallest phones** a step is only its line and its map, and SMTP's map is small (80px high at 320×568).
+- **At 200% zoom** (720×450, 640×360) there is no window either.
 - **The map is smaller than before D32** where the column stands beside it, and in the early steps of HTTPS, TLS and SSH it is smaller than the pane would allow, because it keeps the size of the fullest step.
 - **"Watcher sees"** is short for "someone watching"; the table under it has the long form.
 - **IMAP step 5** shows message 3 "on the server" before the app has been told of it: the row is what is there, not what the app knows.
