@@ -151,6 +151,8 @@ test.describe('the row at 1440', () => {
   });
 
   test('12 and 13: nothing moves on unasked; replay refills the log one message at a time and stays on the step', async ({ page }) => {
+    // Step 3 plays twice, 13 s each time since D31.
+    test.setTimeout(90_000);
     await open(page, HTTP);
     await hydrated(page);
     await nextButton(page).click();

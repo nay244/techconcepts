@@ -5,19 +5,23 @@ import { kicker, nextButton, nodeEnv, open, readyLessons, requireLessons, settle
  * D19 case 9 (E17): the drawing is never smaller than it was. Each ready page's drawing at its last Watch step, measured
  * on `revamp` at 210a9a5 before B22 changed anything (1440×900 and 1280×800: the figure's `svg[data-figure]` scaled by its
  * viewBox, "meet"). The test requires every page's drawing, now, to be at least that wide and that tall.
+ *
+ * HTTP at 1280×800 has a floor of its own since D31: its map used to open the step at 603.7 and shrink to 495 as the table
+ * got its rows; it now holds 506 from the step's start to its end. TCP, SMTP, POP3 and IMAP have theirs since D32, for the same
+ * reason: what the reader has stands beside the map there, and the map keeps one size through the lesson, with each of its sentences whole.
  */
 const FLOOR: Record<string, { d1440: [number, number]; d1280: [number, number] }> = {
-  '/how-the-internet-works/what-is-http': { d1440: [733.2, 404.6], d1280: [603.7, 333.1] },
+  '/how-the-internet-works/what-is-http': { d1440: [733.2, 404.6], d1280: [506, 279.2] },
   '/how-the-internet-works/what-is-https': { d1440: [466.9, 257.7], d1280: [381.8, 210.7] },
-  '/how-the-internet-works/what-is-tcp': { d1440: [629.4, 347.3], d1280: [495.3, 273.3] },
+  '/how-the-internet-works/what-is-tcp': { d1440: [629.4, 347.3], d1280: [454.9, 251] },
   '/how-the-internet-works/what-is-udp': { d1440: [455.6, 251.4], d1280: [381.8, 210.7] },
   '/how-the-internet-works/what-is-ip': { d1440: [636.8, 351.4], d1280: [502.7, 277.4] },
   '/how-the-internet-works/what-is-dns': { d1440: [629.4, 347.3], d1280: [495.3, 273.3] },
   '/how-the-internet-works/what-is-dhcp': { d1440: [521.1, 287.6], d1280: [387, 213.6] },
   '/how-the-internet-works/what-is-icmp': { d1440: [466.9, 257.7], d1280: [381.8, 210.7] },
-  '/how-the-internet-works/what-is-smtp': { d1440: [683.6, 377.2], d1280: [549.5, 303.2] },
-  '/how-the-internet-works/what-is-pop3': { d1440: [683.6, 377.2], d1280: [549.5, 303.2] },
-  '/how-the-internet-works/what-is-imap': { d1440: [683.6, 377.2], d1280: [549.5, 303.2] },
+  '/how-the-internet-works/what-is-smtp': { d1440: [683.6, 377.2], d1280: [451.3, 249] },
+  '/how-the-internet-works/what-is-pop3': { d1440: [683.6, 377.2], d1280: [507.2, 279.9] },
+  '/how-the-internet-works/what-is-imap': { d1440: [683.6, 377.2], d1280: [451.3, 249] },
   '/how-the-internet-works/what-is-ftp': { d1440: [466.9, 257.7], d1280: [381.8, 210.7] },
   '/how-the-internet-works/what-is-ssh': { d1440: [481.6, 265.7], d1280: [381.8, 210.7] },
   '/how-the-internet-works/what-is-tls': { d1440: [455.6, 251.4], d1280: [381.8, 210.7] },
@@ -34,7 +38,7 @@ const FLOOR: Record<string, { d1440: [number, number]; d1280: [number, number] }
   '/networking/tcp-udp': { d1440: [629.4, 347.3], d1280: [495.3, 273.3] },
   '/networking/nat': { d1440: [688.5, 379.9], d1280: [554.4, 305.9] },
   '/networking/what-is-dns': { d1440: [629.4, 347.3], d1280: [495.3, 273.3] },
-  '/networking/what-is-http': { d1440: [733.2, 404.6], d1280: [603.7, 333.1] },
+  '/networking/what-is-http': { d1440: [733.2, 404.6], d1280: [506, 279.2] },
   '/networking/what-is-https': { d1440: [466.9, 257.7], d1280: [381.8, 210.7] },
   '/networking/what-is-tls': { d1440: [455.6, 251.4], d1280: [381.8, 210.7] },
   '/networking/firewalls': { d1440: [640.9, 313.6], d1280: [489.7, 239.6] },

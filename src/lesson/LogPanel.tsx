@@ -3,7 +3,7 @@ import type { LogDef } from '../content/schema';
 import type { LogRow } from '../engine/timeline';
 
 /** What a glyph can stand for: a message's kind, an outcome that did not get through, a change or a note. */
-type GlyphKind = LogDef['legend'][number]['kind'];
+export type GlyphKind = LogDef['legend'][number]['kind'];
 
 /** Drawn in a 14 × 14 box, each in its own colour, which a word in the legend always explains. */
 const SHAPES: Record<GlyphKind, ReactNode> = {
@@ -55,7 +55,7 @@ const SHAPES: Record<GlyphKind, ReactNode> = {
   ),
 };
 
-function Glyph({ kind }: { kind: GlyphKind }) {
+export function Glyph({ kind }: { kind: GlyphKind }) {
   return (
     <svg className="log__glyph" viewBox="0 0 14 14" aria-hidden="true" focusable="false" data-glyph={kind}>
       {SHAPES[kind]}
