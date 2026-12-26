@@ -54,10 +54,10 @@ Then a second review (cases `prototypes/d31-cases.md`; the first review's script
 
 ## The wording session
 
-Branch `claude/lesson-voice-audit-66c317`, `16c5fda`, merged. It waits for the owner on two things:
+Branch `claude/lesson-voice-audit-66c317`, `16c5fda`, merged. It waits for the owner on batch 7:
 
 - **Batch 7** (Ports, ARP, Subnetting, OSI Model), about 2.1 to 3.6 million tokens; then batch 8 (NAT, Switch, MAC Address, Packets, Load Balancers), 1.2 to 2.2 million. The owner's standing word: a batch that has passed is merged into `redesign` without asking.
-- **The two rule files**, `CLAUDE.md` and `.claude/agents/author.md`, still say to keep a lesson's old words.
+- The rule files follow the new voice since 2026-12-26 (direction 2.171), on `redesign`; the wording branch takes them when it next merges `redesign`.
 
 ## Tools
 
