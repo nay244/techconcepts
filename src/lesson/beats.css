@@ -224,7 +224,7 @@
 .stage__figure[data-room='narrow'] .beats[data-three] .beats__facts dd { font-family: var(--sans); }
 .stage__figure[data-room='narrow'] .beats[data-three] {
   .beats__facts { padding-top: 1px; :is(dt, dd) { line-height: 14px; } }
-  .beats__say { -webkit-line-clamp: 4; }
+  .beats__say { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
   [data-long='way'] .beats__way { flex: 1; white-space: normal; }
   [data-long='way'] .beats__say { -webkit-line-clamp: 3; }
 }
@@ -252,7 +252,7 @@
   .beats__kind span { display: none; }
   .beats__way { flex: none; order: 0; }
   .beats__count { display: none; }
-  .beats__say { display: -webkit-box; overflow: hidden; font-size: 12px; font-weight: 400; line-height: 14px; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .beats__say { font-size: 12px; font-weight: 400; line-height: 14px; }
   .beats__say::after { content: '  ' attr(data-count); color: var(--muted); }
 }
 /* Beside the map: the line over the window, each with a height of its own, so nothing shifts as their words change. */
