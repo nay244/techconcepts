@@ -1,7 +1,7 @@
 ```json fact-check
 {
   "slug": "ports",
-  "hash": "f6109266c3d014721de4a255841575703f5258313a14b1d02636248038066928",
+  "hash": "b4f914b61b6de7476e7a739c77f1194e1f2e8c0ff5eb5e3f0029ef5c737a8198",
   "checked": "2026-12-26",
   "checker": "claude-opus-5-6",
   "verdicts": {
@@ -69,7 +69,7 @@
     "units[0].learn.terms[5] (\"term-open\")": "✅",
     "units[0].learn.terms[6] (\"term-closed\")": "✅",
     "units[0].learn.terms[7] (\"term-reset\")": "✅",
-    "units[0].learn.pattern (\"pattern\")": "⚠️",
+    "units[0].learn.pattern (\"pattern\")": "✅",
     "units[0].learn.why[0] (\"why-1\")": "✅",
     "units[0].learn.why[1] (\"why-2\")": "✅",
     "units[0].learn.deep[0] (\"deep-firewall\", Learn's Go deeper)": "✅",
@@ -78,7 +78,7 @@
     "units[0].learn.facts[0] (\"fact-defined\")": "✅",
     "units[0].learn.facts[1] (\"fact-osi\")": "✅",
     "units[0].learn.facts[2] (\"fact-numbers\")": "✅",
-    "units[0].learn.facts[3] (\"fact-two-ports\")": "⚠️",
+    "units[0].learn.facts[3] (\"fact-two-ports\")": "✅",
     "units[0].learn.facts[4] (\"fact-common\")": "✅",
     "units[0].learn.facts[5] (\"fact-ranges\")": "✅",
     "units[0].learn.facts[6] (\"fact-temporary\")": "✅",
@@ -131,10 +131,10 @@
   "overrides": [],
   "quotes": {
     "checked": "2026-12-26",
-    "count": 125,
-    "digest": "b6beeda7efda2b093918d878688ec166d192f5acffc41e5e5fc36d9a0ecbaacc",
+    "count": 127,
+    "digest": "3f2f396ad1e6751f6fdd6c36a58b921f368de0da238028eeb86b6542d2668095",
     "files": {
-      "paloalto-layer-3-vs-7": "198918a0693c2c8a2fef424ab957c524b526e85423dbb384463f86088e839613",
+      "paloalto-layer-3-vs-7": "1cccec03aa924f30228a415f5d635acd25da217a4c3a40c84cd101146f2a5bc2",
       "microsoft-windows-firewall": "859dfbe63c98c04cc3012ecc93e38df34859b1f4c5400126a53749403aba3527",
       "rfc-9293": "6d9ac8be4b0286f8c3d337addf442b2eb6a9b14e1366594ea7fbc273f93dc2d9",
       "rfc-6335": "a78d74017b69a480034b81a8951f05ea35841ae4769ab4fe9787ecc689fb783a",
@@ -144,13 +144,13 @@
       "rfc-791": "6cfb387fcecfc1b72f2f69343c5b6951b5d263d708162e2b5c66ab8f394f6265",
       "iana-ports": "7bc8490f009edb82b7bc40610cadcc5ad655f68882d27cfc1b8905de479ac4a8",
       "microsoft-netstat": "29f3a371839fd8de3d633ab7ae9e4bc736e29ccd5eae9bfe03807a3062ca93b6",
-      "paloalto-port-scan": "8f9585b205e7afa766dd41c4c52b7f1220a3e38a3a2d2c1bc7af933266aff880",
+      "paloalto-port-scan": "cdb292a75512a1891dafe46d8e815c7ae8342ea0cb2b310cb7eddcb46cec91a2",
       "rfc-6056": "2d899269f777944a49b7bcd5373a53284b4b6425a5e957bee90959e976ad26bb",
       "microsoft-dynamic-ports": "92e3b3511db6d9be6f16c4e7fee3a8abb978220624314cbd2e82bb9c46bbdd50",
       "rfc-768": "7dc8880e1ecef9c3f9da0db4b876a16e96bfa4f0953cc9d977d414f8f680c2f0",
       "microsoft-rdp-enable": "25b371dc23f6d6dbec1a7553fa0f1518c3297caca03e3a3114cede78fcc905e0",
       "microsoft-winsock-errors": "05ed3c409d63390165ee2b85ce929c4795780a99cbd7f32d183d767e09262d1a",
-      "cisco-fmc-access-rules": "8e7e60d8ac3f260507010f2031749e2077b0db122ee48bf91f05371f713cf5b9",
+      "cisco-fmc-access-rules": "74bfc1af6e5b09900f5395d23b3e38032bff85bf450cd04b3eceb064b1ba7c19",
       "rfc-1122": "9f526e6bebc868324fedb90aebbcf6e5b15c53fd373ca5d5ce1c2cdcd264e04f",
       "rfc-792": "58714393ded142bacf188d7e8977eef98f4110c4c87ac94595f750df5664c2c6",
       "rfc-3022": "c57fe60c46eff630d4d82eece5bf624ba3ac80f16711e7acdb44a28e01331d86",
@@ -228,7 +228,7 @@
     "units[0].learn.terms[5] (\"term-open\")": "f3c55c727930ad0eb081698ecf1c6647f7da1a32fea73667ade1274cf28a13d0",
     "units[0].learn.terms[6] (\"term-closed\")": "2b08a57710b34e40a1519abee3cba883c25f9999abd51931f588a887fb20905f",
     "units[0].learn.terms[7] (\"term-reset\")": "ad85759ffc30d31d1871ce495977c9087ccdc364d301a16c34115a0ba828a71a",
-    "units[0].learn.pattern (\"pattern\")": "0f8d423fbec7fae3a2077f5132ff0d3364d75bb11d15cb93f77ecf89797f9132",
+    "units[0].learn.pattern (\"pattern\")": "b034274b6af27b3b172c971936f6ceaf478db53ab2b60aeb2a2ee0aeafcc27a9",
     "units[0].learn.why[0] (\"why-1\")": "15a22abb88ab3c1bbb39988c95a02a52f954fb578ec8987abcbb0931274aeeda",
     "units[0].learn.why[1] (\"why-2\")": "e8442b8bc783fa8d1e96b057a74b768fcca0f23e11620b69e4b8a7a656a4f8b9",
     "units[0].learn.deep[0] (\"deep-firewall\", Learn's Go deeper)": "a8778151d0b1bcf03da2e879fa5e56de3906ba744b06968ecd9b2cbf2d05ad73",
@@ -237,7 +237,7 @@
     "units[0].learn.facts[0] (\"fact-defined\")": "7ac852d249ed91c159841f88bf624470563a646ade7c18ebac0c91d552b695a8",
     "units[0].learn.facts[1] (\"fact-osi\")": "bbaea6c5506cc073736e2f20f65ed49bde6ab116a362e76d432519e5ee7d34f9",
     "units[0].learn.facts[2] (\"fact-numbers\")": "1463ced71b49efa8006a1234d0c42e0bedad2e9a102cde8276ed5876267e4a17",
-    "units[0].learn.facts[3] (\"fact-two-ports\")": "50ce38a9a562889b410d493242be7005038fced16f86d576200bbc0143698b04",
+    "units[0].learn.facts[3] (\"fact-two-ports\")": "05a3d255dc06e6f2b863c9dfaf09af5adcf9bdfbf4ed5a3305959c05c0371d57",
     "units[0].learn.facts[4] (\"fact-common\")": "61748d3dd5c243e8f2b07299a6e302738b15870c16550250c4f5d9b9371788eb",
     "units[0].learn.facts[5] (\"fact-ranges\")": "72fb3a63eb217e132ba88353c4423b2fcc931eaf198e7ce832f3e9ca2864b2b7",
     "units[0].learn.facts[6] (\"fact-temporary\")": "9a3d6a5e8ab553b94dd935d73c48661a34469347a2736f7407cefa0264cd7e70",
@@ -264,7 +264,7 @@
 
 # Fact-check: ports
 
-91 of 93 items pass. Two are ⚠️, for the same reason: one of their statements is made by a single cited source.
+93 items: 93 ✅, 0 ⚠️, 0 ❌.
 
 ## Claims
 
@@ -276,13 +276,13 @@ Claim: the topic sits at OSI layer 4.
   > whereas layer 4 firewalls filter traffic based on transport layer information like TCP/UDP ports without inspecting packet content.
 - `microsoft-windows-firewall` §Firewall rules
   > For transport layer protocols, TCP and UDP, you can specify ports or port ranges.
-- Note: two vendors' own pages. Palo Alto gives the layer's number and its name; Microsoft gives the name only, and ties ports to it. No standard among the sources places ports in the OSI model.
-- Note: another answer on the Palo Alto page says a layer 3 firewall also looks at port numbers. That describes what such a product inspects, not where ports belong.
-- Note: both pages are live and current on 2026-12-26.
+- Note: Palo Alto gives both the number and the layer's name. Microsoft gives the name only, and ties ports to it. The name and the number are the same layer, so I count both.
+- Note: the Palo Alto page also says that a layer 3 firewall can filter on ports. That is about what the product inspects; the page still calls ports transport layer information.
+- Note: both pages are live; Microsoft's was updated in November 2026.
 
 ### units[0].steps[0].deep[0] (step "port-80", Go deeper) — ✅
 
-Claim: A port is not a plug on the back of a computer. It is only a number in the message.
+Claim: a port is not a plug on the back of a computer; it is only a number in the message.
 
 - `rfc-9293` §3.1
   > Source Port: 16 bits
@@ -291,24 +291,22 @@ Claim: A port is not a plug on the back of a computer. It is only a number in th
   > The destination port number.
 - `rfc-6335` §3
   > They have relied on the concept of "ports" as logical entities for Internet communication.
-  > …
-  > Ports are 16-bit numbers
-- Note: RFC 9293 defines the TCP header and its two port fields. It is an Internet Standard and is not obsoleted.
-- Note: the other everyday meaning of the word, a socket on a device, is set aside here on purpose. The sentence is about the port this lesson teaches.
+  > … Ports are 16-bit numbers
+- Note: RFC 9293 is the current document that defines the TCP header and its two port fields.
+- Note: the claim leaves out that the word is also used for a physical socket. In this lesson's sense it is true.
+- Note: neither RFC is obsoleted.
 
 ### units[0].steps[1].deep[0] (step "port-443", Go deeper) — ✅
 
-Claim: One server port can carry many connections at once. Each is told apart by the other end's address and port.
+Claim: one server port can carry many connections at once, each told apart by the other end's address and port.
 
 - `rfc-9293` §4
   > A logical communication path identified by a pair of sockets.
-  > …
-  > The portion of a connection identifier used for demultiplexing connections at an endpoint.
-  > …
-  > An address that specifically includes a port identifier, that is, the concatenation of an Internet Address with a TCP port.
+  > … The portion of a connection identifier used for demultiplexing connections at an endpoint.
+  > … An address that specifically includes a port identifier, that is, the concatenation of an Internet Address with a TCP port.
 - `rfc-6335` §3
   > the combination of source and destination port numbers together with the IP addresses of the communicating end systems uniquely identifies a session of a given transport protocol.
-- Note: RFC 9293 defines what identifies a TCP connection. With the server's own address and port fixed, only the other end's differ, which is what the claim says.
+- Note: RFC 9293 is the current document that defines a TCP connection and what identifies it. On one server port the server's half is the same, so the other end's half tells connections apart.
 - Note: neither RFC is obsoleted.
 
 ### units[0].steps[2].deep[0] (step "port-22", Go deeper) — ✅
@@ -316,37 +314,37 @@ Claim: One server port can carry many connections at once. Each is told apart by
 Claim: SSH's port, 22, is registered with IANA and officially assigned for SSH.
 
 - `rfc-4253` §4.1
-  > This port number has been registered with the IANA, and has been officially assigned for SSH.
-- Note: RFC 4253 defines SSH's transport and its use over TCP, port included. It is updated by seven RFCs, on algorithms and extension negotiation; none changes the port.
-- Note: the live IANA registry, last updated 2026-12-24, lists 22 for SSH.
+  > When used over TCP/IP, the server normally listens for connections on port 22. This port number has been registered with the IANA, and has been officially assigned for SSH.
+- Note: RFC 4253 defines SSH's transport protocol, including the port it uses over TCP.
+- Note: not obsoleted. I searched the seven RFCs that update it, and none changes the port. The live IANA registry still lists 22 for SSH.
 
 ### units[0].steps[3].deep[0] (step "port-3389", Go deeper) — ✅
 
-Claim: TCP's standard says a reset is sent whenever a segment arrives that apparently is not intended for the current connection. That is how a SYN to a port with nothing listening on it is rejected.
+Claim: TCP's standard says a reset is sent whenever a segment arrives that apparently is not intended for the current connection, and that is how a SYN to a port with nothing listening is rejected.
 
 - `rfc-9293` §3.5.2
   > As a general rule, reset (RST) is sent whenever a segment arrives that apparently is not intended for the current connection.
-  > …
-  > If the connection does not exist (CLOSED), then a reset is sent in response to any incoming segment except another reset. A SYN segment that does not match an existing connection is rejected by this means.
-- Note: RFC 9293 defines when TCP generates a reset. It is current.
-- Note: the claim leaves out that this is a general rule, and that a reset is never answered with a reset.
+  > … If the connection does not exist (CLOSED), then a reset is sent in response to any incoming segment except another reset. A SYN segment that does not match an existing connection is rejected by this means.
+- Note: RFC 9293 is the current document that defines when TCP generates a reset.
+- Note: the claim leaves out that this is a general rule with an exception for an incoming reset.
 
 ### units[0].steps[4].deep[0] (step "open-port", Go deeper) — ✅
 
-Claim: A port number is an agreement, not a rule. Remote Desktop can be moved off 3389, and then clients must name the new port when they connect.
+Claim: a port number is an agreement, not a rule; Remote Desktop can be moved off 3389, and then clients must name the new port when they connect.
 
 - `microsoft-rdp-port` §Test the new Remote Desktop listening port
-  > The next time you connect to this computer by using the Remote Desktop Connection or other client, enter the hostname along with the new port. For example, if you changed the port to use 3390
+  > The next time you connect to this computer by using the Remote Desktop Connection or other client, enter the hostname along with the new port.
 - `rfc-6335` §3
-  > need to agree on which service corresponds to a particular destination port. Although this is ultimately a local decision with meaning only between the endpoints of a connection, it is common for many services to have a default port upon which those servers usually listen, when possible
+  > need to agree on which service corresponds to a particular destination port. Although this is ultimately a local decision with meaning only between the endpoints of a connection, it is common for many services to have a default port
 - `rfc-6335` §9
   > the fact that network traffic is flowing to or from an assigned port number does not mean that it is "good" traffic, or even that it is used by the assigned service.
-- Note: Microsoft states it for Remote Desktop. RFC 6335 states the general case that covers it: the port is a default and a local decision, and both sides have to agree on it.
-- Note: RFC 6335 is a Best Current Practice and is not obsoleted. Microsoft's page covers Windows 11 and Windows Server 2025.
+- Note: RFC 6335 states the point for every service: both ends must agree on the port, and the choice is a local one. Microsoft states the same point for Remote Desktop by name. The details about Remote Desktop come from its own maker's page alone; I count the RFC's general statement as covering this case.
+- Note: the claim leaves out that the firewall must be told about the new port as well.
+- Note: the Microsoft page is live and applies to Windows 11 and Windows Server 2025. RFC 6335 is not obsoleted.
 
 ### units[0].learn.lead[0] ("lead-1") — ✅
 
-Claim: An IP address gets a message to the right computer. A port number says which program on that computer the message is for.
+Claim: an IP address gets a message to the right computer; a port number says which program on that computer it is for.
 
 - `rfc-9293` §2.2
   > TCP uses port numbers to identify application services and to multiplex distinct flows between hosts.
@@ -354,12 +352,13 @@ Claim: An IP address gets a message to the right computer. A port number says wh
   > a destination port number generally identifies a service listening on the destination host
 - `rfc-791` §1.1
   > The internet protocol provides for transmitting blocks of data called datagrams from sources to destinations, where sources and destinations are hosts identified by fixed length addresses.
-- Note: RFC 791 defines the Internet Protocol and its addressing; RFC 9293 defines TCP and its use of ports. Both are Internet Standards and neither is obsoleted. RFC 791's three updates concern the service-type and identification fields.
-- Note: the claim says program where the sources say service, which is the plainer word for the same thing.
+- Note: RFC 9293 defines TCP's use of port numbers; RFC 791 defines the Internet Protocol and its addresses.
+- Note: the sources say service where the lesson says program. For a beginner that is the same thing.
+- Note: RFC 791 has updates (service bits and the identification field); none touches addressing. No cited RFC here is obsoleted.
 
 ### units[0].learn.terms[0] ("term-port") — ✅
 
-Claim: Port: the number that says which program or service on a computer a message is for.
+Claim: a port is the number that says which program or service on a computer a message is for.
 
 - `rfc-9293` §2.2
   > TCP uses port numbers to identify application services and to multiplex distinct flows between hosts.
@@ -369,40 +368,39 @@ Claim: Port: the number that says which program or service on a computer a messa
   > a destination port number generally identifies a service listening on the destination host
 - `iana-ports` §Note
   > Service names and port numbers are used to distinguish between different services that run over transport protocols such as TCP, UDP, DCCP, and SCTP.
-- Note: RFC 9293 defines how TCP uses port numbers. All four sources are current.
-- Note: the claim leaves out the second job of a port, telling apart several sessions between the same two computers. The lesson teaches that elsewhere.
+- Note: RFC 9293 is the current document that defines what TCP uses port numbers for.
+- Note: the idea describes the destination port; the source port's job is taught in its own fact.
 
 ### units[0].learn.terms[1] ("term-listen") — ✅
 
-Claim: Listening: a program waiting for connections on its port.
+Claim: listening is a program waiting for connections on its port.
 
 - `rfc-9293` §3.3.2
   > LISTEN - represents waiting for a connection request from any remote TCP peer and port.
-  > …
-  > A passive OPEN request means that the process wants to accept incoming connection requests
+  > … A passive OPEN request means that the process wants to accept incoming connection requests
 - `nist-sp800-41r1` §2
   > a destination port number generally identifies a service listening on the destination host
 - `microsoft-netstat` §netstat
   > Displays active TCP connections, ports on which the computer is listening
-- Note: RFC 9293 defines the LISTEN state. It is current.
-- Note: UDP programs listen too, without connections. The claim describes the TCP case that the lesson shows.
+- Note: RFC 9293 defines TCP's LISTEN state.
+- Note: the idea speaks of connections, so it leaves out UDP, where a program waits for messages instead.
 
 ### units[0].learn.terms[2] ("term-well-known") — ✅
 
-Claim: Well-known ports: the standard ports, 0 to 1023, that IANA assigns to common services.
+Claim: well-known ports are the standard ports, 0 to 1023, that IANA assigns to common services.
 
 - `rfc-6335` §6
   > the System Ports, also known as the Well Known Ports, from 0-1023 (assigned by IANA)
 - `iana-ports` §Note
-  > System Ports (0-1023) are assigned using the
+  > System Ports (0-1023) are assigned using the IETF Review or IESG Approval procedures.
 - `paloalto-port-scan` §What is a Port Scan?
   > Ports 0 to 1023 are identified as the “well-known ports” or standard ports and have been assigned services by the Internet Assigned Numbers Authority (IANA).
-- Note: RFC 6335 defines the three port ranges and their names. It is current.
-- Note: common is a describing word. Some of the services in the range are rare, and some of its numbers are unassigned.
+- Note: RFC 6335 defines the three ranges and their names.
+- Note: the claim leaves out that some numbers in the range are unassigned or reserved, and the word common is the lesson's own.
 
 ### units[0].learn.terms[3] ("term-temporary") — ✅
 
-Claim: Temporary (ephemeral) port: the port your device picks for its own side of a connection, so answers can come back to it.
+Claim: a temporary (ephemeral) port is the port your device picks for its own side of a connection, so answers can come back to it.
 
 - `rfc-6056` §1
   > The IP address and port number of the client are normally left unspecified by the client application and thus are chosen automatically by the client networking stack. Ports chosen automatically by the networking stack are known as ephemeral ports
@@ -413,15 +411,16 @@ Claim: Temporary (ephemeral) port: the port your device picks for its own side o
 - `nist-sp800-41r1` §2
   > a source port usually identifies the port number on the source host that the destination host should reply to.
 - `rfc-9293` §4
-  > The portion of a connection identifier used for demultiplexing connections at an endpoint.
+  > A logical communication path identified by a pair of sockets.
 - `rfc-768` §Fields
   > it indicates the port of the sending process, and may be assumed to be the port to which a reply should be addressed in the absence of any other information.
-- Note: RFC 9293 defines the port's part in identifying a connection, and RFC 768 defines the UDP source port. Both are Internet Standards and not obsoleted; RFC 9868 adds options to UDP and leaves its port fields as they were.
-- Note: the claim leaves out that a program can also ask for a particular port of its own.
+- Note: RFC 9293 defines a TCP connection as a pair of address-and-port ends; RFC 768 defines UDP's source port field and its use for replies.
+- Note: temporary is the lesson's everyday word for the standard term, which it also gives.
+- Note: RFC 768 is updated by RFC 9868, which adds options after the data and leaves the ports alone.
 
 ### units[0].learn.terms[4] ("term-connection") — ✅
 
-Claim: Connection: an agreed two-way path for data, known by both addresses and both ports.
+Claim: a connection is an agreed two-way path for data, known by both addresses and both ports.
 
 - `rfc-9293` §2.2
   > Data flow is supported bidirectionally over TCP connections
@@ -433,25 +432,24 @@ Claim: Connection: an agreed two-way path for data, known by both addresses and 
   > the combination of source and destination port numbers together with the IP addresses of the communicating end systems uniquely identifies a session of a given transport protocol.
 - `nist-sp800-41r1` §2
   > source IP address and port with destination IP address and port helps define the session.
-- Note: RFC 9293 defines the TCP connection, how it is opened and what identifies it. It is current.
-- Note: agreed is the plain word for a path both ends set up by the handshake.
+- Note: RFC 9293 is the current document that defines a TCP connection, how it is set up and what identifies it.
 
 ### units[0].learn.terms[5] ("term-open") — ✅
 
-Claim: Open port: a port with a program listening on it.
+Claim: an open port is a port with a program listening on it.
 
 - `rfc-9293` §3.9.1.1
-  > If the active/passive flag is set to passive, then this is a call to LISTEN for an incoming connection.
+  > MUST provide an OPEN call that will functionally allow an application to LISTEN on a port
 - `microsoft-rdp-enable` §Enable Remote Desktop on your PC
   > Enabling Remote Desktop opens a port on your PC, making it accessible to devices on your local network.
 - `paloalto-port-scan` §What is a Port Scan?
-  > Running a port scan on a network or server reveals which ports are open and listening
-- Note: Palo Alto ties the name to listening, and Microsoft shows a port opening when its service is turned on. All three sources are current.
-- Note: people also call a port open when a firewall lets it through. The claim gives the sense the lesson uses.
+  > Running a port scan on a network or server reveals which ports are open and listening (receiving information)
+- Note: Palo Alto uses open and listening together, and Microsoft calls it opening a port when a program is turned on to accept connections. RFC 9293 gives the listening itself.
+- Note: the idea leaves out a port blocked by a firewall, which Learn's firewall paragraph covers.
 
 ### units[0].learn.terms[6] ("term-closed") — ✅
 
-Claim: Closed port: a port with nothing listening on it: a connection to it is refused.
+Claim: a closed port has nothing listening on it, and a connection to it is refused.
 
 - `rfc-9293` §3.5.2
   > If the connection does not exist (CLOSED), then a reset is sent in response to any incoming segment except another reset. A SYN segment that does not match an existing connection is rejected by this means.
@@ -459,40 +457,43 @@ Claim: Closed port: a port with nothing listening on it: a connection to it is r
   > The target network/server has received the request, but no service is listening
 - `microsoft-winsock-errors` §WSAECONNREFUSED
   > No connection could be made because the target computer actively refused it. This usually results from trying to connect to a service that is inactive on the foreign host—that is, one with no server application running.
-- Note: three independent sources, all current. The claim leaves out the case where a firewall drops the request first, which the lesson teaches in its own part.
+- Note: Palo Alto gives the name with its meaning; the other two give the refusal.
+- Note: all three are current. The Winsock page is live and describes today's Windows errors.
 
 ### units[0].learn.terms[7] ("term-reset") — ✅
 
-Claim: Reset (RST): the TCP message a closed port sends back.
+Claim: a reset (RST) is the TCP message a closed port sends back.
 
 - `rfc-9293` §3.5.2
   > If the connection does not exist (CLOSED), then a reset is sent in response to any incoming segment except another reset.
 - `rfc-9293` §3.10.7.1
   > An incoming segment not containing a RST causes a RST to be sent in response.
 - `paloalto-port-scan` §Types of Port Scans
-  > a closed port that receives an unsolicited FIN packet, will respond with an RST
-- Note: RFC 9293 defines the reset and when it is sent. It is current.
-- Note: the claim leaves out the reset's other uses, such as aborting a connection that is already open.
+  > a closed port that receives an unsolicited FIN packet, will respond with an RST (an instantaneous abort) packet
+- Note: RFC 9293 defines the reset and when it is sent.
+- Note: the idea leaves out a reset's other uses, such as ending a connection abruptly.
 
-### units[0].learn.pattern ("pattern") — ⚠️
+### units[0].learn.pattern ("pattern") — ✅
 
-Claim: Read the destination port; Find the program listening; Listening: send SYN-ACK; Not listening: send RST. What a server's TCP does with each new connection request, in outline.
+Claim: for each new connection request, a server's TCP reads the destination port, finds the program listening, and sends a SYN-ACK if there is one or an RST if there is not.
 
+- `rfc-9293` §2.2
+  > TCP uses port numbers to identify application services and to multiplex distinct flows between hosts.
 - `rfc-9293` §3.3.2
   > LISTEN - represents waiting for a connection request from any remote TCP peer and port.
 - `rfc-9293` §3.10.7.1
   > An incoming segment not containing a RST causes a RST to be sent in response.
 - `rfc-9293` §3.10.7.2
-  > ISS should be selected and a SYN segment sent of the form: <SEQ=ISS><ACK=RCV.NXT><CTL=SYN,ACK>
+  > ISS should be selected and a SYN segment sent of the form:
+  > <SEQ=ISS><ACK=RCV.NXT><CTL=SYN,ACK>
 - `nist-sp800-41r1` §2
   > a destination port number generally identifies a service listening on the destination host
-- Note: RFC 9293 defines how TCP handles an arriving segment, and it is current. Its cited sections fully support the last two steps, SYN-ACK when listening and RST when not.
-
-What is wrong: not confirmed. The first two steps, that the destination port is what picks out the listening program, are stated only by NIST. None of the three cited RFC 9293 sections says so. Nothing in the item is false. RFC 9293 §2.2, already cited elsewhere in this lesson, states what port numbers are for and would be the second source.
+- Note: RFC 9293 defines how TCP processes an arriving segment in the closed and listening states.
+- Note: the note says it is an outline. It leaves out a full queue, a firewall and the security checks.
 
 ### units[0].learn.why[0] ("why-1") — ✅
 
-Claim: One computer can run many services at the same address. Each listens on its own port, and the port number in a message says which one it is for.
+Claim: one computer can run many services at the same address; each listens on its own port, and the port number in a message says which one it is for.
 
 - `rfc-6335` §3
   > it is common for many services to have a default port upon which those servers usually listen
@@ -502,137 +503,126 @@ Claim: One computer can run many services at the same address. Each listens on i
   > a destination port number generally identifies a service listening on the destination host
 - `iana-ports` §Note
   > Service names and port numbers are used to distinguish between different services that run over transport protocols such as TCP, UDP, DCCP, and SCTP.
-- Note: RFC 9293 defines TCP's use of port numbers. All four sources are current.
-- Note: one program may listen on more than one port, as the lesson's web server does. The claim does not rule that out.
+- Note: RFC 9293 defines TCP's use of port numbers.
+- Note: the claim leaves out that one program may listen on more than one port, which the lesson's web server shows.
 
 ### units[0].learn.why[1] ("why-2") — ✅
 
-Claim: Services usually sit on fixed, well-known ports, so a client knows which port to connect to. The client's side usually needs no fixed number: its system picks a free temporary port, and the answer comes back to it.
+Claim: services usually sit on fixed, well-known ports, so a client knows where to connect; the client's system picks a free temporary port, and the answer comes back to it.
 
 - `rfc-6056` §1
   > Services are usually located at fixed, "well-known" ports [IANA] at the host supplying the service (the server). Client applications connecting to any such service will contact the server by specifying the server IP address and service port number. The IP address and port number of the client are normally left unspecified by the client application and thus are chosen automatically by the client networking stack.
 - `rfc-6335` §8.1.2
   > Application software may simply use any dynamic port that is available on the local host, without any sort of assignment.
-  > …
-  > a port number in that range hence MUST NOT be used as a service identifier.
-  > …
-  > are available for assignment through IANA, and MAY be used as service identifiers upon successful assignment.
 - `nist-sp800-41r1` §2
-  > a destination port number generally identifies a service listening on the destination host, and a source port usually identifies the port number on the source host that the destination host should reply to.
+  > a source port usually identifies the port number on the source host that the destination host should reply to.
 - `microsoft-dynamic-ports` §The default dynamic port range for TCP/IP has changed since Windows Vista and in Windows Server 2008
-  > Microsoft has increased the dynamic client port range for outgoing connections
+  > This range is in addition to well-known ports that are used by services and applications.
 - `rfc-9293` §4
-  > The portion of a connection identifier used for demultiplexing connections at an endpoint.
+  > A logical communication path identified by a pair of sockets.
 - `rfc-768` §Fields
   > may be assumed to be the port to which a reply should be addressed in the absence of any other information.
-- Note: RFC 6056 states the first sentence outright. RFC 6335 and NIST support it by treating assigned port numbers as what identifies a service.
-- Note: RFC 9293 and RFC 768 define the port's part in a TCP connection and the UDP source port. No cited RFC is obsoleted.
-- Note: well-known is used loosely, for any port a service is known by. A registered port such as 3389 counts too.
+- Note: RFC 9293 defines a TCP connection by its two address-and-port ends; RFC 768 defines UDP's source port field.
+- Note: well-known is used here in its everyday sense, as RFC 6056 does. Some services sit above 1023, Remote Desktop among them.
 
 ### units[0].learn.deep[0] ("deep-firewall", Learn's Go deeper) — ✅
 
-Claim: A firewall can block a port even while a program listens on it. Then there is often no answer at all, not a reset.
+Claim: a firewall can block a port even while a program listens on it, and then there is often no answer at all, not a reset.
 
 - `microsoft-rdp-enable` §Prerequisites
-  > Remote Desktop connections are allowed through the remote PC’s firewall.
+  > Remote Desktop is enabled on the remote PC.
+  > … Remote Desktop connections are allowed through the remote PC’s firewall.
 - `paloalto-port-scan` §Port Scanning Results
   > Typically, packets sent to filtered ports will not receive a response
 - `cisco-fmc-access-rules` §Access control rule blocking actions
-  > Block and Block with reset actions immediately stop traffic from entering the network. Block with reset rules reset the connection except for web requests met with an HTTP response page.
+  > Block and Block with reset actions immediately stop traffic from entering the network. Block with reset rules reset the connection
 - `paloalto-port-scan` §Port Scanning Results
   > blocking open ports with firewalls
-- Note: Microsoft lists the firewall as a condition separate from Remote Desktop being on, and Palo Alto speaks of blocking ports that are open. Those are two sources for the first sentence.
-- Note: Palo Alto states the silence. Cisco has a separate action for sending a reset, so its plain block stops the traffic without one. The word often leaves room for that second action.
-- Note: all three pages are live. Cisco's guide is for release 7.7, updated in March 2025.
+- Note: Microsoft lists the program being on and the firewall letting it through as two separate needs. Cisco has a plain block apart from a block that resets, which is why the lesson's often is right.
+- Note: all three pages are live. The Cisco guide is for release 7.7 of a product still documented.
 
 ### units[0].learn.deep[1] ("deep-udp", Learn's Go deeper) — ✅
 
-Claim: UDP has ports too. A message to a UDP port that nothing is listening on may get an ICMP "port unreachable" message back.
+Claim: UDP has ports too, and a message to a UDP port with nothing listening may get an ICMP "port unreachable" message back.
 
 - `rfc-1122` §4.1.3.1
   > If a datagram arrives addressed to a UDP port for which there is no pending LISTEN call, UDP SHOULD send an ICMP Port Unreachable message.
 - `rfc-792` §Destination Unreachable Message, page 4
   > 3 = port unreachable;
-  > …
-  > because the indicated protocol module or process port is not active, the destination host may send a destination unreachable message to the source host.
-- Note: RFC 1122 sets the requirement on a host's UDP, and RFC 792 defines the ICMP message and its code. Both are Internet Standards and neither is obsoleted. Their updates do not touch this behaviour.
+- Note: RFC 1122 defines what a host's UDP does in this case; RFC 792 defines the ICMP message and its code.
+- Note: neither is obsoleted. Of the RFCs that update them, none removes this message or this rule.
 
 ### units[0].learn.deep[2] ("deep-nat", Learn's Go deeper) — ✅
 
-Claim: On the way out, your home router swaps your laptop's address, and often its port, for its own, so the server sees the router's address. The NAT lesson shows how.
+Claim: on the way out, your home router swaps your laptop's address, and often its port, for its own, so the server sees the router's address.
 
 - `rfc-3022` §2.2
-  > NAPT would allow mapping of tuples of the type (local IP addresses, local TU port number) to tuples of the type (registered IP address, assigned TU port number). This model fits the requirements of most Small Office Home Office (SOHO) groups
+  > NAPT would allow mapping of tuples of the type (local IP addresses, local TU port number) to tuples of the type (registered IP address, assigned TU port number).
+  > This model fits the requirements of most Small Office Home Office (SOHO) groups
 - `rfc-4787` §3
-  > NAPT is by far the most commonly deployed NAT device. NAPT allows multiple internal hosts to share a single public IP address simultaneously. When an internal host opens an outgoing TCP or UDP session through a NAPT, the NAPT assigns the session a public IP
-  > …
-  > address and port number, so that subsequent response packets from the external endpoint can be received by the NAPT, translated, and forwarded to the internal host.
-- Note: neither RFC is obsoleted. RFC 6888 and RFC 7857 update RFC 4787 with requirements for provider NAT and clarifications, and the claim still holds.
-- Note: this is the ordinary IPv4 home. The claim leaves out IPv6, where a home router usually does not translate, and a provider's second translation.
+  > NAPT is by far the most commonly deployed NAT device. NAPT allows multiple internal hosts to share a single public IP address simultaneously.
+  > … The effect is that the NAPT establishes a NAT session to translate the (private IP address, private port number) tuple to a (public IP address, public port number) tuple
+- Note: the claim leaves out IPv6, where this swap is not usual, and a second swap inside some providers' networks. The lesson's own addresses are IPv4 and private, so it is the ordinary case.
+- Note: neither RFC is obsoleted. RFC 6888 and RFC 7857 update RFC 4787 for carrier networks and operating details, and do not change this.
 
 ### units[0].learn.facts[0] ("fact-defined") — ✅
 
-Claim: Defined in: RFC 9293 (TCP) and RFC 768 (UDP); IANA keeps the list of port numbers (RFC 6335).
+Claim: ports are defined in RFC 9293 (TCP) and RFC 768 (UDP); IANA keeps the list of port numbers (RFC 6335).
 
 - `rfc-9293` §2.2
   > TCP uses port numbers to identify application services and to multiplex distinct flows between hosts.
 - `rfc-768` §Fields
   > Source Port is an optional field, when meaningful, it indicates the port of the sending process
-  > …
-  > Destination Port has a meaning within the context of a particular internet destination address.
 - `rfc-6335` §Abstract
   > This document defines the procedures that the Internet Assigned Numbers Authority (IANA) uses when handling assignment and other requests related to the Service Name and Transport Protocol Port Number registry.
 - `iana-ports` §Note
-  > Port numbers are divided into three ranges, with their uses and assignment procedures specified in
-- Note: RFC 9293 defines TCP and RFC 768 defines UDP, ports included. RFC 6335 defines how the registry is run. None is obsoleted.
+  > Assigned ports both System and User ports SHOULD NOT be used without or prior to IANA registration.
+- Note: RFC 9293 defines TCP, RFC 768 defines UDP, and RFC 6335 defines how IANA runs the port registry. All three are current.
 
 ### units[0].learn.facts[1] ("fact-osi") — ✅
 
-Claim: OSI layer: 4, transport.
+Claim: OSI layer 4, transport.
 
 - `paloalto-layer-3-vs-7` §What is the difference between Layer 7 and Layer 4 firewall?
   > whereas layer 4 firewalls filter traffic based on transport layer information like TCP/UDP ports without inspecting packet content.
 - `microsoft-windows-firewall` §Firewall rules
   > For transport layer protocols, TCP and UDP, you can specify ports or port ranges.
-- Note: two vendors' own pages, both live. Palo Alto gives the number and the name, Microsoft the name.
+- Note: as for the badge, Palo Alto gives the number and the name, and Microsoft gives the name.
 
 ### units[0].learn.facts[2] ("fact-numbers") — ✅
 
-Claim: Port numbers: 0 to 65535.
+Claim: port numbers run from 0 to 65535.
 
 - `rfc-9293` §3.1
-  > Source Port: 16 bits
-  > The source port number.
+  > Destination Port: 16 bits
 - `rfc-6335` §3
   > Ports are 16-bit numbers
 - `paloalto-port-scan` §What is a Port Scan?
-  > They are numbered from 0 to 65535, but certain ranges are more frequently used.
-- Note: RFC 9293 defines the width of the port field, and 16 bits count from 0 to 65535. It is current.
-- Note: the claim leaves out that port 0 is reserved.
+  > They are numbered from 0 to 65535
+- Note: RFC 9293 defines the size of TCP's port fields; 16 bits give exactly this range.
+- Note: the fact leaves out that 0 is reserved.
 
-### units[0].learn.facts[3] ("fact-two-ports") — ⚠️
+### units[0].learn.facts[3] ("fact-two-ports") — ✅
 
-Claim: Every TCP or UDP message carries two port numbers: a destination port, which says which service it is for, and a source port, which says where answers should go.
+Claim: every TCP or UDP message carries two port numbers: a destination port, which says which program or service it is for, and a source port, which says where answers should go.
 
 - `rfc-9293` §3.1
   > Source Port: 16 bits
   > The source port number.
   > Destination Port: 16 bits
   > The destination port number.
+- `rfc-9293` §2.2
+  > TCP uses port numbers to identify application services and to multiplex distinct flows between hosts.
 - `rfc-768` §Fields
   > Source Port is an optional field, when meaningful, it indicates the port of the sending process, and may be assumed to be the port to which a reply should be addressed in the absence of any other information. If not used, a value of zero is inserted.
-  > …
-  > Destination Port has a meaning within the context of a particular internet destination address.
 - `nist-sp800-41r1` §2
   > a destination port number generally identifies a service listening on the destination host, and a source port usually identifies the port number on the source host that the destination host should reply to.
-- Note: RFC 9293 and RFC 768 define the two header fields and are current. They confirm that both numbers are carried, and RFC 768 with NIST confirms what the source port is for.
-- Note: in UDP the source port may be left unused, and the field then holds zero. The field is still there, so that part passes as a simplification.
-
-What is wrong: not confirmed. That the destination port says which service the message is for is stated only by NIST. The two cited RFC sections name the field and do not say it identifies a service. RFC 9293 §2.2, already cited elsewhere in this lesson, does. The wording is also a little tight: the label speaks of every message, but in an answer the destination port is the asking program's temporary port, as this lesson's steps show, and not a service's. NIST says generally. The words program or service, as in the lesson's own definition of a port, would cover both directions.
+- Note: RFC 9293 defines the TCP header and RFC 768 the UDP header; both hold the two fields.
+- Note: the fact leaves out that a UDP sender that wants no reply may put zero in the source port. The field is there all the same, and it is rare.
 
 ### units[0].learn.facts[4] ("fact-common") — ✅
 
-Claim: Common ports: 22 SSH (secure remote login), 80 HTTP (the web), 443 HTTPS (the secure web), 3389 Remote Desktop (connecting to a Windows computer).
+Claim: 22 is SSH (secure remote login), 80 HTTP (the web), 443 HTTPS (the secure web) and 3389 Remote Desktop (connecting to a Windows computer).
 
 - `rfc-4253` §4.1
   > When used over TCP/IP, the server normally listens for connections on port 22.
@@ -646,95 +636,91 @@ Claim: Common ports: 22 SSH (secure remote login), 80 HTTP (the web), 443 HTTPS 
   > Remote Desktop allows remote connections to computers running Windows or Windows Server over the Remote Desktop Protocol (RDP), listening on port 3389 by default.
 - `cloudflare-rdp-browser` §4. Create an Access application
   > enter the RDP listening port
-  > …
-  > of your server. It will likely be port 3389
+  > … of your server. It will likely be port 3389.
 - `paloalto-port-scan` §What is a Port Scan?
   > Port 80 (TCP) — World Wide Web HTTP
 - `cloudflare-network-ports` §Network ports compatible with Cloudflare’s proxy
-  > By default, Cloudflare proxies traffic destined for the HTTP/HTTPS ports listed below.
+  > HTTPS ports supported by Cloudflare
+  > 443
 - `cloudflare-network-ports` §How to enable Cloudflare’s proxy for additional ports
   > you have an SSH server that listens for incoming connections on port 22
-- Note: RFC 4253 defines SSH's port, RFC 4251 defines what SSH is, and RFC 9110 defines the default ports of http and https. None is obsoleted.
-- Note: 3389 rests on Microsoft and Cloudflare, which are independent. The Cloudflare page also describes the far end as a Windows machine throughout.
-- Note: these are default ports. The lesson says elsewhere that one can be changed.
+- Note: RFC 4251 and RFC 4253 define SSH and its port; RFC 9110 defines the http and https schemes and their default ports. Remote Desktop rests on Microsoft and Cloudflare, two publishers; Cloudflare's page is likewise about reaching Windows machines.
+- Note: the fact leaves out that these are defaults and can be changed, which the lesson says elsewhere.
+- Note: no RFC here is obsoleted, and the web pages were updated in 2025 and 2026.
 
 ### units[0].learn.facts[5] ("fact-ranges") — ✅
 
-Claim: Number ranges: 0-1023 well-known, 1024-49151 registered, 49152-65535 dynamic (never assigned).
+Claim: 0-1023 well-known, 1024-49151 registered, 49152-65535 dynamic (never assigned).
 
 - `rfc-6335` §6
   > the System Ports, also known as the Well Known Ports, from 0-1023 (assigned by IANA)
-  > …
-  > the User Ports, also known as the Registered Ports, from 1024- 49151 (assigned by IANA)
-  > …
-  > the Dynamic Ports, also known as the Private or Ephemeral Ports, from 49152-65535 (never assigned)
+  > … the User Ports, also known as the Registered Ports, from 1024- 49151 (assigned by IANA)
+  > … the Dynamic Ports, also known as the Private or Ephemeral Ports, from 49152-65535 (never assigned)
 - `iana-ports` §Note
   > Dynamic and/or Private Ports (49152-65535) are not assigned.
 - `paloalto-port-scan` §What is a Port Scan?
   > Ports 0 to 1023 are identified as the “well-known ports” or standard ports
-- Note: RFC 6335 defines the three ranges. It is current, and the live registry shows the same numbers.
+- Note: RFC 6335 defines the three ranges. The live registry gives the same numbers.
 
 ### units[0].learn.facts[6] ("fact-temporary") — ✅
 
-Claim: Temporary ports: picked by your device for each new connection, often from 49152-65535; some systems use other ranges.
+Claim: temporary ports are picked by your device for each new connection, often from 49152-65535; some systems use other ranges.
 
 - `rfc-6056` §1
-  > The IP address and port number of the client are normally left unspecified by the client application and thus are chosen automatically by the client networking stack.
+  > thus are chosen automatically by the client networking stack. Ports chosen automatically by the networking stack are known as ephemeral ports
 - `rfc-6056` §2.1
   > The dynamic port range defined by IANA consists of the 49152-65535 range, and is meant for the selection of ephemeral ports.
 - `rfc-6056` §3.2
-  > ephemeral port selection algorithms should use the whole range 1024-65535.
+  > However, ephemeral port selection algorithms should use the whole range 1024-65535.
 - `microsoft-dynamic-ports` §The default dynamic port range for TCP/IP has changed since Windows Vista and in Windows Server 2008
-  > Microsoft has increased the dynamic client port range for outgoing connections in Windows Vista and Windows Server 2008. The new default start port is 49152, and the new default end port is 65535.
+  > The new default start port is 49152, and the new default end port is 65535.
 - `microsoft-dynamic-ports` §The default dynamic port range for TCP/IP has changed since Windows Vista and in Windows Server 2008
   > This is a change from the configuration of earlier versions of Windows that used a default port range of 1025 through 5000.
-- Note: the last clause rests on RFC 6056, which advises systems to use a wider range, and on Microsoft, which gives an older Windows range. The claim names no system, so it says no more than they do.
-- Note: RFC 6056 is a Best Current Practice and is not updated or obsoleted. Microsoft's page was updated in February 2026.
+- Note: for other ranges, Microsoft gives an older default and shows how to set a different one today, and RFC 6056 advises a wider range. Neither names a present-day system by name; the statement is general and holds.
+- Note: RFC 6056 is not obsoleted, and the Microsoft page was updated in February 2026.
 
 ### units[0].learn.facts[7] ("fact-handshake") — ✅
 
-Claim: Opening a TCP connection: SYN, SYN-ACK, ACK.
+Claim: opening a TCP connection takes SYN, SYN-ACK, ACK.
 
 - `rfc-9293` §3.5
   > In line 2 of Figure 6, TCP Peer A begins by sending a SYN segment
-  > …
-  > In line 3, TCP Peer B sends a SYN and acknowledges the SYN it received from TCP Peer A.
-  > …
-  > At line 4, TCP Peer A responds with an empty segment containing an ACK for TCP Peer B's SYN
+  > … In line 3, TCP Peer B sends a SYN and acknowledges the SYN it received from TCP Peer A.
+  > … At line 4, TCP Peer A responds with an empty segment containing an ACK for TCP Peer B's SYN
 - `paloalto-port-scan` §Types of Port Scans
   > This SYN, SYN-ACK, ACK exchange comprises a TCP handshake.
-- Note: RFC 9293 defines the three-way handshake. It is current.
-- Note: the claim leaves out the rare case where both ends open at the same moment.
+- Note: RFC 9293 defines the three-way handshake.
 
 ### units[0].learn.facts[8] ("fact-closed") — ✅
 
-Claim: Nothing listening (TCP): the server answers with a reset (RST), and your app reports the connection refused.
+Claim: with nothing listening (TCP), the server answers with a reset (RST), and your app reports the connection refused.
 
 - `rfc-9293` §3.5.2
-  > If the connection does not exist (CLOSED), then a reset is sent in response to any incoming segment except another reset. A SYN segment that does not match an existing connection is rejected by this means.
+  > A SYN segment that does not match an existing connection is rejected by this means.
 - `rfc-9293` §3.10.7.1
   > An incoming segment not containing a RST causes a RST to be sent in response.
 - `microsoft-winsock-errors` §WSAECONNREFUSED
-  > Connection refused. No connection could be made because the target computer actively refused it. This usually results from trying to connect to a service that is inactive on the foreign host—that is, one with no server application running.
+  > Connection refused.
+  > No connection could be made because the target computer actively refused it. This usually results from trying to connect to a service that is inactive on the foreign host
 - `openbsd-man-connect` §ERRORS
   > The attempt to connect was forcefully rejected.
-- Note: RFC 9293 defines the reset's cause. Microsoft and OpenBSD, which are independent, state the error the app is given.
-- Note: how an app words the error varies. The claim gives the error's usual name.
+- Note: RFC 9293 defines when a reset is sent. The refused error is what two operating systems hand to an app.
+- Note: the fact leaves out that some apps show wording of their own in place of the system's error, and that a firewall may keep the SYN from arriving.
 
 ### units[0].learn.facts[9] ("fact-see") — ✅
 
-Claim: See your own: the netstat command can list the ports your computer is listening on.
+Claim: the netstat command can list the ports your computer is listening on.
 
 - `microsoft-netstat` §Parameters
   > Displays all active TCP connections and the TCP and UDP ports on which the computer is listening.
 - `openbsd-man-netstat` §DESCRIPTION
   > With the default display, show only listening sockets.
-- Note: two independent system makers' own documentation, both live and for current releases.
-- Note: the claim leaves out that an option is needed, and that some Linux systems ship another command instead.
+- Note: two makers' manuals for two systems. The fact leaves out that an option is needed and that some Linux systems come with another tool.
+- Note: both pages are live, dated 2026.
 
 ### units[0].practice[0].options[0] (question "closed-port") — ✅
 
-Claim: A reset (RST): the connection is refused. Right. With nothing listening, the server's TCP answers with a reset, and your app reports the connection refused.
+Claim: a reset (RST) comes back and the connection is refused; the server's TCP answers with a reset, and your app reports the connection refused. Marked right.
 
 - `rfc-9293` §3.5.2
   > If the connection does not exist (CLOSED), then a reset is sent in response to any incoming segment except another reset. A SYN segment that does not match an existing connection is rejected by this means.
@@ -742,11 +728,11 @@ Claim: A reset (RST): the connection is refused. Right. With nothing listening, 
   > No connection could be made because the target computer actively refused it.
 - `openbsd-man-connect` §ERRORS
   > The attempt to connect was forcefully rejected.
-- Note: RFC 9293 defines when a reset is sent. It is current. This is the right answer to the prompt.
+- Note: RFC 9293 defines when a reset is sent. It is the right answer to the prompt.
 
 ### units[0].practice[0].options[1] (question "closed-port") — ✅
 
-Claim: Nothing at all. Not quite. A closed port answers with a reset. Silence is what you often get when a firewall blocks the port.
+Claim: "Nothing at all" is wrong; a closed port answers with a reset, and silence is what you often get when a firewall blocks the port.
 
 - `rfc-9293` §3.5.2
   > If the connection does not exist (CLOSED), then a reset is sent in response to any incoming segment except another reset.
@@ -754,12 +740,11 @@ Claim: Nothing at all. Not quite. A closed port answers with a reset. Silence is
   > Typically, packets sent to filtered ports will not receive a response
 - `cisco-fmc-access-rules` §Access control rule blocking actions
   > Block and Block with reset actions immediately stop traffic from entering the network. Block with reset rules reset the connection
-- Note: RFC 9293 defines when a reset is sent. It is current.
-- Note: Palo Alto states the silence, and Cisco keeps the reset for a separate action, so its plain block sends none. This is a wrong answer to the prompt, which mentions no firewall.
+- Note: RFC 9293 defines when a reset is sent. Cisco's plain block, the one without a reset, agrees with Palo Alto on the silence.
 
 ### units[0].practice[0].options[2] (question "closed-port") — ✅
 
-Claim: The web server on port 80 answers instead. Not quite. The port says which program a message is for, and a message for 3389 is not for the program on port 80.
+Claim: the web server on port 80 does not answer instead; the port says which program a message is for, and a message for 3389 is not for the program on port 80.
 
 - `rfc-9293` §2.2
   > TCP uses port numbers to identify application services and to multiplex distinct flows between hosts.
@@ -767,33 +752,33 @@ Claim: The web server on port 80 answers instead. Not quite. The port says which
   > a destination port number generally identifies a service listening on the destination host
 - `rfc-9110` §4.2.1
   > TCP port 80 (the reserved port for WWW services) is the default.
-- Note: RFC 9293 defines TCP's use of ports and RFC 9110 defines port 80 as http's default. Both are current. This is a wrong answer to the prompt.
+- Note: RFC 9293 defines TCP's use of port numbers; RFC 9110 defines HTTP's default port.
 
 ### units[0].practice[1].options[0] (question "reply-port") — ✅
 
-Claim: 50423, the port it came from. Yes. The answer goes from the server's port, 443, back to your temporary port, so your laptop knows it is for the browser.
+Claim: the answer goes to 50423, the port it came from; it goes from the server's port, 443, back to your temporary port, so your laptop knows it is for the browser. Marked right.
 
 - `rfc-9293` §4
   > A logical communication path identified by a pair of sockets.
-  > …
-  > The portion of a connection identifier used for demultiplexing connections at an endpoint.
+  > … The portion of a connection identifier used for demultiplexing connections at an endpoint.
 - `nist-sp800-41r1` §2
   > a source port usually identifies the port number on the source host that the destination host should reply to.
-- Note: RFC 9293 defines a connection by its two address-and-port pairs, and the port as what sorts connections at each end. It is current. This is the right answer to the prompt.
+- Note: RFC 9293 defines a TCP connection by its two address-and-port ends.
+- Note: the feedback leaves out that a home router may swap the port on the way and swap it back, which Learn's NAT paragraph covers.
 
 ### units[0].practice[1].options[1] (question "reply-port") — ✅
 
-Claim: 443. Not quite. 443 is the server's own port. The answer goes to the other end of the connection: your port, 50423.
+Claim: 443 is the server's own port; the answer goes to the other end of the connection, your port, 50423.
 
 - `rfc-9293` §4
   > A logical communication path identified by a pair of sockets.
 - `nist-sp800-41r1` §2
   > a source port usually identifies the port number on the source host that the destination host should reply to.
-- Note: RFC 9293 defines what identifies the two ends of a connection. It is current. The prompt itself gives 443 as the server's port, and this is a wrong answer to it.
+- Note: RFC 9293 defines a TCP connection by its two address-and-port ends.
 
 ### units[0].practice[1].options[2] (question "reply-port") — ✅
 
-Claim: 80, the web's usual port. Not quite. This connection is to 443, and the answer goes back to the port it came from, 50423.
+Claim: 80, the web's usual port, is wrong here; this connection is to 443, and the answer goes back to the port it came from, 50423.
 
 - `rfc-9293` §4
   > A logical communication path identified by a pair of sockets.
@@ -801,137 +786,140 @@ Claim: 80, the web's usual port. Not quite. This connection is to 443, and the a
   > a source port usually identifies the port number on the source host that the destination host should reply to.
 - `rfc-9110` §4.2.1
   > TCP port 80 (the reserved port for WWW services) is the default.
-- Note: RFC 9293 defines the two ends of a connection and RFC 9110 defines http's default port. Both are current. This is a wrong answer to the prompt.
+- Note: RFC 9293 defines a TCP connection by its two ends; RFC 9110 defines HTTP's default port.
+- Note: calling 80 the web's usual port is loose, since most sites today use 443. It is the wording of a wrong option, and the lesson gives 443 as the secure web's port.
 
 ### units[0].practice[2].options[0] (question "which-port") — ✅
 
-Claim: 443. Right. 443 is the standard port for HTTPS.
+Claim: 443 is the standard port for HTTPS. Marked right.
 
 - `rfc-9110` §4.2.2
-  > If the port subcomponent is empty or not given, TCP port 443 (the reserved port for HTTP over TLS) is the default.
-- Note: RFC 9110 defines the https scheme and its default port. It is an Internet Standard and is not obsoleted. This is the right answer to the prompt.
+  > TCP port 443 (the reserved port for HTTP over TLS) is the default.
+- Note: RFC 9110 is the current document that defines the https scheme and its default port.
 
 ### units[0].practice[2].options[1] (question "which-port") — ✅
 
-Claim: 80. Not quite. 80 is for plain HTTP; HTTPS uses 443.
+Claim: 80 is for plain HTTP; HTTPS uses 443.
 
 - `rfc-9110` §4.2.1
-  > If the port subcomponent is empty or not given, TCP port 80 (the reserved port for WWW services) is the default.
+  > TCP port 80 (the reserved port for WWW services) is the default.
 - `rfc-9110` §4.2.2
-  > If the port subcomponent is empty or not given, TCP port 443 (the reserved port for HTTP over TLS) is the default.
-- Note: RFC 9110 defines both schemes and their default ports. It is current. This is a wrong answer to the prompt.
+  > TCP port 443 (the reserved port for HTTP over TLS) is the default.
+- Note: RFC 9110 is the current document that defines both schemes and their default ports.
 
 ### units[0].practice[2].options[2] (question "which-port") — ✅
 
-Claim: 22. Not quite. 22 is SSH's port.
+Claim: 22 is SSH's port.
 
 - `rfc-4253` §4.1
-  > This port number has been registered with the IANA, and has been officially assigned for SSH.
-- Note: RFC 4253 defines SSH's use over TCP and its port. It is not obsoleted. This is a wrong answer to the prompt.
+  > the server normally listens for connections on port 22. This port number has been registered with the IANA, and has been officially assigned for SSH.
+- Note: RFC 4253 defines SSH's transport protocol and the port it uses over TCP. Not obsoleted.
 
 ### units[0].practice[2].options[3] (question "which-port") — ✅
 
-Claim: 3389. Not quite. 3389 is Remote Desktop's port.
+Claim: 3389 is Remote Desktop's port.
 
 - `microsoft-rdp-port` §Change the Remote Desktop listening port on your computer
   > Remote Desktop allows remote connections to computers running Windows or Windows Server over the Remote Desktop Protocol (RDP), listening on port 3389 by default.
 - `cloudflare-rdp-browser` §4. Create an Access application
-  > It will likely be port 3389
-- Note: two independent vendors, both pages live. 3389 is the default and can be changed, which the lesson says elsewhere. This is a wrong answer to the prompt.
+  > of your server. It will likely be port 3389.
+- Note: two publishers, both pages live. The feedback leaves out that it is a default.
 
 ## Traced parts
 
-Each was read against the Learn parts on its `Traces:` line.
+Each was read against the Learn parts its Traces line names.
 
-- backing (the lesson's subtitle and summary) — ✅ Many services at one address, and three answers then a refusal, follow from the parts named.
-- units[0].backing (the unit's full name and purpose) — ✅
-- units[0].scene.backing (the scene) — ✅ The three rows match the common ports. The addresses and the name are example data.
-- units[0].overview.hookBacking (the Overview hook) — ✅
-- units[0].overview.backing (the Overview description) — ✅ It keeps the reset to TCP, as Learn does.
-- units[0].overview.facts[0] (Overview fact "Port numbers") — ✅
-- units[0].overview.facts[1] (Overview fact "Common ports") — ✅
-- units[0].overview.facts[2] (Overview fact "Nothing listening (TCP)") — ✅
-- units[0].overview.facts[3] (Overview fact "OSI layer") — ✅
-- units[0].overview.facts[4] (Overview fact "Defined in") — ✅
-- units[0].steps[0] (step "port-80") — ✅ The final ACK is left out of the story; Learn gives it.
-- units[0].steps[0].facts[0] (step "port-80", fact "Laptop’s port") — ✅ 50422 is inside the range Learn gives.
-- units[0].steps[0].facts[1] (step "port-80", fact "Server’s port") — ✅
-- units[0].steps[0].facts[2] (step "port-80", fact "The answer goes to") — ✅
-- units[0].steps[0].events[0] (event "s1-syn") — ✅ The log shows the laptop's private address, and Learn's NAT part says what the server sees instead.
-- units[0].steps[0].events[1] (event "s1-match") — ✅
-- units[0].steps[0].events[2] (event "s1-synack") — ✅ Addresses and ports are the SYN's, swapped.
-- units[0].steps[1] (step "port-443") — ✅ The two connections differ in both ports, as the text says.
-- units[0].steps[1].facts[0] (step "port-443", fact "New connection") — ✅
-- units[0].steps[1].facts[1] (step "port-443", fact "Two connections") — ✅
-- units[0].steps[1].facts[2] (step "port-443", fact "Port 443") — ✅
-- units[0].steps[1].events[0] (event "s2-syn") — ✅
-- units[0].steps[1].events[1] (event "s2-match") — ✅
-- units[0].steps[1].events[2] (event "s2-synack") — ✅
-- units[0].steps[2] (step "port-22") — ✅
-- units[0].steps[2].facts[0] (step "port-22", fact "Laptop’s port") — ✅
-- units[0].steps[2].facts[1] (step "port-22", fact "Server’s port") — ✅
-- units[0].steps[2].facts[2] (step "port-22", fact "Not the web server") — ✅
-- units[0].steps[2].events[0] (event "s3-syn") — ✅
-- units[0].steps[2].events[1] (event "s3-match") — ✅
-- units[0].steps[2].events[2] (event "s3-synack") — ✅
-- units[0].steps[3] (step "port-3389") — ✅ The reset and the refusal are both in Learn.
-- units[0].steps[3].facts[0] (step "port-3389", fact "Server’s port") — ✅
-- units[0].steps[3].facts[1] (step "port-3389", fact "Listening on 3389") — ✅
-- units[0].steps[3].facts[2] (step "port-3389", fact "The answer") — ✅
-- units[0].steps[3].facts[3] (step "port-3389", fact "Your app reports") — ✅
-- units[0].steps[3].events[0] (event "s4-syn") — ✅
-- units[0].steps[3].events[1] (event "s4-nomatch") — ✅
-- units[0].steps[3].events[2] (event "s4-rst") — ✅
-- units[0].steps[4] (step "open-port") — ✅ Turning the service on, listening and open are Learn's own sense of an open port.
-- units[0].steps[4].facts[0] (step "open-port", fact "Remote Desktop") — ✅
-- units[0].steps[4].facts[1] (step "open-port", fact "Port 3389") — ✅
-- units[0].steps[4].facts[2] (step "open-port", fact "The answer") — ✅
-- units[0].steps[4].events[0] (event "s5-add") — ✅
-- units[0].steps[4].events[1] (event "s5-syn") — ✅
-- units[0].steps[4].events[2] (event "s5-match") — ✅
-- units[0].steps[4].events[3] (event "s5-synack") — ✅
+- backing (the lesson's subtitle and summary): ✅
+- units[0].backing (the unit's full name and purpose): ✅
+- units[0].scene.backing (the scene): ✅ The addresses and the name are example data (RFC 5737, RFC 1918 and example.net).
+- units[0].overview.hookBacking (the Overview hook): ✅
+- units[0].overview.backing (the Overview description): ✅
+- units[0].overview.facts[0] (Overview fact "Port numbers"): ✅
+- units[0].overview.facts[1] (Overview fact "Common ports"): ✅
+- units[0].overview.facts[2] (Overview fact "Nothing listening (TCP)"): ✅
+- units[0].overview.facts[3] (Overview fact "OSI layer"): ✅
+- units[0].overview.facts[4] (Overview fact "Defined in"): ✅
+- units[0].steps[0] (step "port-80"): ✅
+- units[0].steps[0].facts[0] (step "port-80", fact "Laptop’s port"): ✅
+- units[0].steps[0].facts[1] (step "port-80", fact "Server’s port"): ✅
+- units[0].steps[0].facts[2] (step "port-80", fact "The answer goes to"): ✅
+- units[0].steps[0].events[0] (event "s1-syn"): ✅
+- units[0].steps[0].events[1] (event "s1-match"): ✅
+- units[0].steps[0].events[2] (event "s1-synack"): ✅ The log shows the laptop's own view of the addresses; Learn's NAT paragraph says what the router changes on the way.
+- units[0].steps[1] (step "port-443"): ✅
+- units[0].steps[1].facts[0] (step "port-443", fact "New connection"): ✅
+- units[0].steps[1].facts[1] (step "port-443", fact "Two connections"): ✅
+- units[0].steps[1].facts[2] (step "port-443", fact "Port 443"): ✅
+- units[0].steps[1].events[0] (event "s2-syn"): ✅
+- units[0].steps[1].events[1] (event "s2-match"): ✅
+- units[0].steps[1].events[2] (event "s2-synack"): ✅
+- units[0].steps[2] (step "port-22"): ✅
+- units[0].steps[2].facts[0] (step "port-22", fact "Laptop’s port"): ✅
+- units[0].steps[2].facts[1] (step "port-22", fact "Server’s port"): ✅
+- units[0].steps[2].facts[2] (step "port-22", fact "Not the web server"): ✅
+- units[0].steps[2].events[0] (event "s3-syn"): ✅
+- units[0].steps[2].events[1] (event "s3-match"): ✅
+- units[0].steps[2].events[2] (event "s3-synack"): ✅
+- units[0].steps[3] (step "port-3389"): ✅
+- units[0].steps[3].facts[0] (step "port-3389", fact "Server’s port"): ✅
+- units[0].steps[3].facts[1] (step "port-3389", fact "Listening on 3389"): ✅
+- units[0].steps[3].facts[2] (step "port-3389", fact "The answer"): ✅
+- units[0].steps[3].facts[3] (step "port-3389", fact "Your app reports"): ✅
+- units[0].steps[3].events[0] (event "s4-syn"): ✅
+- units[0].steps[3].events[1] (event "s4-nomatch"): ✅
+- units[0].steps[3].events[2] (event "s4-rst"): ✅
+- units[0].steps[4] (step "open-port"): ✅
+- units[0].steps[4].facts[0] (step "open-port", fact "Remote Desktop"): ✅
+- units[0].steps[4].facts[1] (step "open-port", fact "Port 3389"): ✅
+- units[0].steps[4].facts[2] (step "open-port", fact "The answer"): ✅
+- units[0].steps[4].events[0] (event "s5-add"): ✅
+- units[0].steps[4].events[1] (event "s5-syn"): ✅
+- units[0].steps[4].events[2] (event "s5-match"): ✅
+- units[0].steps[4].events[3] (event "s5-synack"): ✅
+
+## Example and analogy parts
+
+None on the sheet.
 
 ## Unbacked items
 
-- title — ✅ It names the topic and claims nothing.
-- units[0].name — ✅ It names the topic and claims nothing.
-- units[0].practice[0].prompt (question "closed-port") — ✅ The premise, nothing listening on 3389, is one the lesson teaches, and one option is right.
-- units[0].practice[1].prompt (question "reply-port") — ✅ The ports fit the lesson, and one option is right.
-- units[0].practice[2].prompt (question "which-port") — ✅ It asks for the default, so a changed port does not spoil the answer.
-
-The sheet has no example and no analogy parts.
+- title: ✅
+- units[0].name: ✅
+- units[0].practice[0].prompt (question "closed-port"): ✅ No false premise.
+- units[0].practice[1].prompt (question "reply-port"): ✅ No false premise.
+- units[0].practice[2].prompt (question "which-port"): ✅ It says by default, so 443 is the one right answer.
 
 ## Sources
 
-All were fetched and read on 2026-12-26. The RFCs' status was read from the RFC Editor's own record and info page for each.
+All fetched from the publisher's own site and checked on 2026-12-26.
 
-- `cisco-fmc-access-rules`: live on Cisco's site, for release 7.7, updated 5 March 2025, with no retirement notice on the page. Current.
-- `cloudflare-network-ports`: live, last updated 4 December 2026. Current.
-- `cloudflare-rdp-browser`: live documentation of a current product. Current.
-- `iana-ports`: the live registry, last updated 2026-12-24. Current.
-- `microsoft-dynamic-ports`: live, updated in February 2026. The range it calls new is still the Windows default it documents. Current.
-- `microsoft-netstat`: live, covering Windows 11 and Windows Server 2025. Current.
-- `microsoft-rdp-enable`: live, updated in February 2026. Current.
-- `microsoft-rdp-port`: live, covering Windows 11 and Windows Server 2025. Current.
-- `microsoft-windows-firewall`: live, updated in November 2026. Current.
-- `microsoft-winsock-errors`: live reference page with no retirement notice. Current.
-- `nist-sp800-41r1`: NIST's publication page lists it as final, replacing the 2002 edition, with no withdrawal and no later revision. Current.
-- `openbsd-man-connect`: live manual page, served for OpenBSD's current version. Current.
-- `openbsd-man-netstat`: live manual page, served for OpenBSD's current version. Current.
-- `paloalto-layer-3-vs-7`: live explainer on the vendor's own site. Current.
-- `paloalto-port-scan`: live explainer on the vendor's own site. Current.
-- `rfc-1122`: Internet Standard, not obsoleted. Its nine updates leave the UDP port rule as it is. Current.
-- `rfc-3022`: Informational, no updates, not obsoleted. Current.
-- `rfc-4251`: Proposed Standard, not obsoleted, updated by RFC 8308 and RFC 9141. Current.
-- `rfc-4253`: Proposed Standard, not obsoleted, updated by seven RFCs that leave the port as it is. Current.
-- `rfc-4787`: Best Current Practice, not obsoleted, updated by RFC 6888 and RFC 7857. Current.
-- `rfc-6056`: Best Current Practice, no updates, not obsoleted. Current.
-- `rfc-6335`: Best Current Practice, no updates, not obsoleted. Current.
-- `rfc-768`: Internet Standard, not obsoleted, updated by RFC 9868, which adds options after the data and leaves the header alone. Current.
-- `rfc-791`: Internet Standard, not obsoleted, updated by RFC 1349, RFC 2474 and RFC 6864. Current.
-- `rfc-792`: Internet Standard, not obsoleted, updated by RFC 950, RFC 4884, RFC 6633 and RFC 6918. Current.
-- `rfc-9110`: Internet Standard, no updates, not obsoleted. Current.
-- `rfc-9293`: Internet Standard, no updates, not obsoleted. Current.
+- cisco-fmc-access-rules: live; Cisco's own guide for release 7.7, updated March 2025, with no retirement notice on the page.
+- cloudflare-network-ports: live; updated December 2026.
+- cloudflare-rdp-browser: live; updated December 2026.
+- iana-ports: the live registry (its XML form), updated 24 December 2026.
+- microsoft-dynamic-ports: live; applies to supported versions of Windows Server; updated February 2026.
+- microsoft-netstat: live; applies to Windows 11 and Windows Server 2025; updated September 2026.
+- microsoft-rdp-enable: live; applies to Windows 11 and Windows Server 2025; updated June 2025.
+- microsoft-rdp-port: live; applies to Windows 11 and Windows Server 2025; updated June 2025.
+- microsoft-windows-firewall: live; updated November 2026.
+- microsoft-winsock-errors: live; updated August 2021; still the reference for Windows socket errors.
+- nist-sp800-41r1: NIST's publication page lists Revision 1 as final, with no withdrawal and no later revision.
+- openbsd-man-connect: live manual page for OpenBSD-current, dated September 2026.
+- openbsd-man-netstat: live manual page for OpenBSD-current, dated July 2026.
+- paloalto-layer-3-vs-7: live explainer page by the publisher.
+- paloalto-port-scan: live explainer page by the publisher.
+- rfc-1122: Internet Standard, not obsoleted; updated by nine RFCs, none of which changes the UDP rule used here.
+- rfc-3022: Informational, not obsoleted, no updates.
+- rfc-4251: Proposed Standard, not obsoleted; its updates do not touch what is cited.
+- rfc-4253: Proposed Standard, not obsoleted; its updates do not touch the port.
+- rfc-4787: Best Current Practice, not obsoleted; updated by RFC 6888 and RFC 7857, which do not change what is cited.
+- rfc-6056: Best Current Practice, not obsoleted, no updates.
+- rfc-6335: Best Current Practice, not obsoleted, no updates.
+- rfc-768: Internet Standard, not obsoleted; updated by RFC 9868, which adds options and leaves the ports alone.
+- rfc-791: Internet Standard, not obsoleted; its updates do not touch addressing.
+- rfc-792: Internet Standard, not obsoleted; its updates keep the port unreachable code.
+- rfc-9110: Internet Standard, not obsoleted, no updates.
+- rfc-9293: Internet Standard, not obsoleted, no updates.
 
 ## Limit overrides
 
