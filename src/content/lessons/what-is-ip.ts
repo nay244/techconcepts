@@ -5,7 +5,7 @@ import { cite } from '../sources';
 
 /**
  * IP, lesson 5 of How the Internet Works’ 14. One packet to example.net: the laptop sees it isn’t local, finds the
- * router’s hardware address with ARP, labels the packet and hands it over. The router swaps the private source for
+ * router’s hardware address with ARP, adds the header and sends it to the router. The router swaps the private source for
  * its public address (NAT), the routers on the way pass it along, and the reply comes back the same way.
  *
  * The words are the approved mockup's (internet-v2.html, from FIGS/protocols-core.mjs), changed only where a source
@@ -13,7 +13,7 @@ import { cite } from '../sources';
  * 00:00:5E:00:53:01, from the documentation range of RFC 9542, which obsoletes RFC 7042), example.net, 2001:db8::80
  * (RFC 3849) and the clock times are example data. No message size is shown: no source states one. The provider's
  * router has no address in IP's own messages; the Sequence view gives it 198.51.100.1, as ICMP finds it at hop 2 on
- * the same map. The analogy (the parcel) cites nothing.
+ * the same map.
  */
 
 // ---------------------------------------------------------------- citations
@@ -50,6 +50,9 @@ const ETHERNET_BROADCAST = cite('rfc-894', 'Address Mappings', { url: 'https://w
 const ICMP_DF = textFragment('rfc-792', 'rfc792', 'Destination Unreachable Message', 'Another%20case%20is%20when%20a%20datagram%20must%20be%20fragmented');
 
 const NAT_ABSTRACT = cite('rfc-3022', 'Abstract', { url: 'https://www.rfc-editor.org/rfc/rfc3022.html#abstract' });
+
+/** RFC 4864's section 2.2 says that a home’s NAT may need port mapping rules before anything outside can reach a local application. */
+const NAT_PORT_RULES = cite('rfc-4864', '2.2', { url: 'https://www.rfc-editor.org/rfc/rfc4864.html#section-2.2' });
 
 const IANA_TTL = cite('iana-ip-parameters', 'IP Time to Live Parameter', {
   url: 'https://www.iana.org/assignments/ip-parameters/ip-parameters.xhtml#ip-parameters-2',
@@ -129,7 +132,7 @@ export default defineLesson({
   level: 'beginner',
   certTags: [],
   summary:
-    'IP puts an address on every packet and lets routers pass it along, hop by hop, toward where it’s going. It’s what makes many separate networks act like one internet.',
+    'IP is how data gets from one network to another. It puts a source and a destination address on every packet. Routers read the destination and pass the packet on, one router to the next, until it arrives. That’s what lets many separate networks work as one internet.',
   figure: 'net-map',
   backing: { traces: ['term-ip', ...HOOK_TRACES] },
   units: [
@@ -160,16 +163,16 @@ export default defineLesson({
         },
       },
       overview: {
-        hook: 'IP puts an address on every packet and lets routers pass it along, hop by hop, toward where it’s going. It’s what makes many separate networks act like one internet.',
+        hook: 'IP is how data gets from one network to another. It puts a source and a destination address on every packet. Routers read the destination and pass the packet on, one router to the next, until it arrives. That’s what lets many separate networks work as one internet.',
         hookBacking: { traces: ['term-ip', ...HOOK_TRACES] },
         description:
-          'It works like posting a parcel. You write the address on it and hand it to your local post office, which passes it to a bigger sorting office, and so on. Nobody on the way knows the whole route; each one only knows which way to send it next. Here your laptop sends one packet to example.net and gets a reply.',
-        backing: { analogy: true },
+          'Each router on the way decides only where to send the packet next. If a packet is lost, IP doesn’t send it again: that is left to protocols such as TCP. Here your laptop, on a home network, sends one packet to example.net and gets a reply.',
+        backing: { traces: ['fact-hop', 'pattern', 'deep-1', 'fact-reply'] },
         facts: [
           { label: 'Used for', value: 'every packet on the internet', backing: { traces: ['why-1', 'why-2'] } },
           { label: 'Addresses', value: 'IPv4 (like 203.0.113.80) and IPv6', backing: { traces: ['fact-ipv4', 'fact-ipv6'] } },
           { label: 'Each hop', value: 'a router picks the next one', backing: { traces: ['fact-hop'] } },
-          { label: 'Promises', value: 'none: best effort', backing: { traces: ['deep-1'] } },
+          { label: 'Guarantees', value: 'none: best effort', backing: { traces: ['deep-1'] } },
           { label: 'OSI layer', value: '3, network', backing: { traces: ['fact-osi'] } },
           { label: 'This example', value: '192.168.1.100 to 203.0.113.80', backing: { example: true } },
         ],
@@ -178,9 +181,9 @@ export default defineLesson({
         {
           id: 'routing-decision',
           title: 'Routing Decision',
-          sub: 'Near or far?',
+          sub: 'Is the address on this network?',
           narrative:
-            'Your laptop has a packet for 203.0.113.80. First question: is that address on my own network? The laptop’s network is your home, 192.168.1.something. 203.0.113.80 isn’t, so the laptop can’t deliver it itself. The rule for anything outside is simple: send it to the **default gateway**, your router. Making that choice is the **routing decision**.',
+            'Your laptop has a **packet**, a piece of data with addresses at its front, to send to 203.0.113.80. First it checks whether that address is on its own network, here your home network, where addresses start with 192.168.1. It isn’t, so the laptop can’t deliver the packet itself. Anything for outside the network goes to the **default gateway**, which is your router. Making this choice is the **routing decision**.',
           deep: [
             {
               text: 'The laptop compares the destination with its own address and subnet mask: 192.168.1.100/24 covers 192.168.1.0 to 192.168.1.255. Anything outside matches only the default route, 0.0.0.0/0, whose next hop is the gateway, 192.168.1.1. You can see the table with route print on Windows.',
@@ -203,14 +206,14 @@ export default defineLesson({
           status: 'Not local: send to the router',
           idle: 'Nothing on the network yet. The laptop is working out where to send the packet.',
           events: [],
-          backing: { traces: ['term-routing', 'term-gateway', 'deep-4'] },
+          backing: { traces: ['term-header', 'term-routing', 'term-gateway', 'deep-4'] },
         },
         {
           id: 'arp-resolution',
           title: 'ARP Resolution',
-          sub: 'Find the router’s hardware address',
+          sub: 'Find the router’s MAC address',
           narrative:
-            'On your home network, devices don’t deliver by IP address. They use each other’s **MAC address**, a hardware number built into every network card. The laptop knows the router is 192.168.1.1, but not its MAC. So it calls out to the whole house, “Who has 192.168.1.1?”, and the router answers, “That’s me, at 00:00:5E:00:53:01.” That’s **ARP**, and a call to everyone is a **broadcast**.',
+            'On your home network, data is delivered to a **MAC address**, the hardware number of a network card. The laptop knows the router’s IP address, 192.168.1.1, but not its MAC address. So it sends a **broadcast**, a message to every device on the network at once, asking who has 192.168.1.1. The router replies with its MAC address, 00:00:5E:00:53:01. This exchange is **ARP**.',
           deep: [
             {
               text: 'The ARP request goes to the broadcast MAC address ff:ff:ff:ff:ff:ff, so every device on the network reads it, and only the owner of 192.168.1.1 replies, directly. The laptop keeps the answer in its ARP cache for a short while. IPv6 does the same job with Neighbor Discovery. Forged ARP replies (ARP spoofing) can trick devices into sending their traffic to an attacker.',
@@ -230,7 +233,7 @@ export default defineLesson({
           ],
           facts: [
             { label: 'Asks', value: 'who has 192.168.1.1?', backing: { traces: ['fact-arp'] } },
-            { label: 'Sent to', value: 'everyone: ff:ff:ff:ff:ff:ff', backing: { traces: ['fact-arp'] } },
+            { label: 'Sent to', value: 'every device: ff:ff:ff:ff:ff:ff', backing: { traces: ['fact-arp'] } },
             { label: 'Answer', value: '00:00:5E:00:53:01', backing: { traces: ['fact-arp'] } },
             { label: 'Kept in', value: 'the ARP cache, for a short while', backing: { traces: ['fact-arp'] } },
           ],
@@ -251,7 +254,7 @@ export default defineLesson({
               src: LAPTOP_MAC,
               dst: 'ff:ff:ff:ff:ff:ff',
               size: '—',
-              sum: 'Everyone: who has 192.168.1.1?',
+              sum: 'Broadcasts a request: who has 192.168.1.1?',
               info: 'ARP: who has 192.168.1.1? Tell 192.168.1.100',
               st: 'Finding the router',
             }),
@@ -270,7 +273,7 @@ export default defineLesson({
               src: ROUTER_MAC,
               dst: LAPTOP_MAC,
               size: '—',
-              sum: 'That’s me. My hardware address is 00:00:5E:00:53:01.',
+              sum: 'Replies with its MAC address.',
               info: 'ARP: 192.168.1.1 is at 00:00:5E:00:53:01',
               st: 'Found the router',
               known: true,
@@ -281,18 +284,19 @@ export default defineLesson({
         {
           id: 'ip-encapsulation',
           title: 'IP Encapsulation',
-          sub: 'Label the packet',
+          sub: 'Add the addresses, then wrap the packet in a frame',
           narrative:
-            'The packet carries an **IP header** on the front, a label with the **source address** (192.168.1.100), the **destination address** (203.0.113.80) and a **TTL**, a hop counter that starts at 64. Now the laptop wraps all that in a frame addressed to the router’s MAC, and sends it. Wrapping one layer inside another like this is **encapsulation**.',
+            'The packet has an **IP header** at its front, which carries the **source address** (192.168.1.100), the **destination address** (203.0.113.80) and a **TTL**, a hop counter that starts at 64. Routers read the destination from this header. Next, the laptop puts the packet inside a **frame**, the wrapper that carries it over one link, addresses the frame to the router’s MAC address and sends it. Wrapping one layer inside another like this is **encapsulation**.',
           deep: [
             {
-              text: 'An IPv4 header is 20 bytes: version, header length, total length, an ID and fragment fields, TTL, the protocol inside (6 TCP, 17 UDP, 1 ICMP), a checksum, and the two addresses. The Ethernet frame around it carries MAC addresses, which change at every hop; the IP addresses inside stay the same end to end, unless NAT changes them. A packet too big for a link is split up (fragmented), or dropped with an ICMP note if it’s marked Don’t Fragment.',
+              text: 'An IPv4 header is 20 bytes: version, header length, total length, an ID and fragment fields, TTL, the protocol inside (6 TCP, 17 UDP, 1 ICMP), a checksum, and the two addresses. The Ethernet frame around it carries MAC addresses, which change at every hop; the IP addresses inside stay the same end to end, unless NAT changes them. A packet too big for a link is split up (fragmented), or dropped with an ICMP message if it’s marked Don’t Fragment.',
               cite: [
                 ip4('3.1'),
                 IANA_PROTOCOLS,
                 ip4('2.2'),
                 router('5.2.1.2'),
                 rfc3022('1'),
+                rfc4787('3'),
                 ip4('1.1'),
                 ip4('2.3'),
                 ICMP_DF,
@@ -324,21 +328,21 @@ export default defineLesson({
               src: '192.168.1.100',
               dst: EXAMPLE,
               size: '—',
-              sum: 'To 203.0.113.80, from 192.168.1.100, TTL 64. Handed to the router.',
+              sum: 'Sends the packet to the router, with TTL 64.',
               info: 'IPv4, TTL 64, protocol TCP',
               st: 'Packet sent to the router',
               known: true,
               rows: [{ key: '1', cells: ['Leaving the laptop', '192.168.1.100', EXAMPLE, '64'] }],
             }),
           ],
-          backing: { traces: ['term-header', 'term-ttl', 'fact-label', 'fact-ttl', 'fact-frame', 'term-encapsulation'] },
+          backing: { traces: ['term-header', 'term-ttl', 'fact-label', 'fact-ttl', 'fact-hop', 'fact-frame', 'term-encapsulation'] },
         },
         {
           id: 'nat-and-forwarding',
           title: 'NAT and Forwarding',
-          sub: 'Swap the address, pass it on',
+          sub: 'Replace the private address and pass the packet on',
           narrative:
-            'Your router has a problem: 192.168.1.100 is a **private address**. Many homes use the same numbers, so the internet couldn’t send anything back to it. The router swaps it for its own **public address**, 198.51.100.23, and notes the swap so the reply can find its way home. That’s **NAT**. It takes 1 off the TTL and passes the packet on. Every router after it does the same: read the destination, pick the next router, pass it on. That’s **forwarding**.',
+            'The laptop’s address, 192.168.1.100, is a **private address**, one the internet doesn’t carry. Many homes use the same ones, so a reply sent to it couldn’t reach your laptop. Your router replaces it with its own **public address**, 198.51.100.23, which the internet can reach, and records the change for the reply. This is **NAT**. The router also takes 1 off the TTL and passes the packet on. Each router after it reads the destination, picks the next router and passes the packet on. That’s **forwarding**.',
           deep: [
             {
               text: 'The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. Home routers use port address translation: many devices share one public address and are told apart by port numbers in the NAT table. Each router picks the next hop by the longest matching prefix in its routing table; between providers, routes are learned with BGP. A packet whose TTL reaches 0 is dropped, which stops it looping for ever.',
@@ -358,7 +362,7 @@ export default defineLesson({
           ],
           facts: [
             { label: 'Private source', value: '192.168.1.100', backing: { traces: ['fact-private', 'fact-nat'] } },
-            { label: 'Swapped for', value: '198.51.100.23, the router’s public address', backing: { traces: ['fact-nat'] } },
+            { label: 'Replaced with', value: '198.51.100.23, the router’s public address', backing: { traces: ['fact-nat'] } },
             { label: 'Each hop', value: 'TTL − 1, then pass it on', backing: { traces: ['fact-ttl', 'fact-hop'] } },
             { label: 'Arrives with', value: 'TTL 60', backing: { traces: ['fact-ttl'] } },
           ],
@@ -379,9 +383,9 @@ export default defineLesson({
               src: PUBLIC,
               dst: EXAMPLE,
               size: '—',
-              sum: 'Same packet, new source: 198.51.100.23. TTL now 63.',
+              sum: 'Replaces the source address. The TTL is now 63.',
               info: 'NAT: 192.168.1.100 → 198.51.100.23, TTL 63',
-              st: 'Router swapped the address',
+              st: 'Router replaced the address',
               known: true,
               rows: [{ key: '2', cells: ['Leaving your router', PUBLIC, EXAMPLE, '63'] }],
             }),
@@ -401,21 +405,21 @@ export default defineLesson({
               src: PUBLIC,
               dst: EXAMPLE,
               size: '—',
-              sum: 'Router by router to example.net. Each one takes 1 off the TTL.',
+              sum: 'Each router takes 1 off the TTL and passes it on.',
               info: 'Forwarded 3 more hops, arrives with TTL 60',
               st: 'Delivered to example.net',
               known: true,
               rows: [{ key: '3', cells: ['Arriving at example.net', PUBLIC, EXAMPLE, '60'] }],
             }),
           ],
-          backing: { traces: ['fact-private', 'term-nat', 'fact-nat', 'fact-ttl', 'fact-hop', 'term-forwarding'] },
+          backing: { traces: ['fact-private', 'term-nat', 'fact-nat', 'fact-reply', 'why-2', 'fact-ttl', 'fact-hop', 'term-forwarding'] },
         },
         {
           id: 'return-routing',
           title: 'Return Routing',
-          sub: 'Back, hop by hop',
+          sub: 'The reply comes back to your laptop',
           narrative:
-            'example.net replies to the address it saw, 198.51.100.23, which is your router. The routers pass the reply back hop by hop. When it reaches your router, the router checks its notes, sees this reply belongs to your laptop, and swaps the destination back to 192.168.1.100. The laptop gets its answer.',
+            'example.net replies to the address it saw, 198.51.100.23, which is your router’s public address. Routers pass the reply on, one to the next. When it arrives, your router uses the change it recorded to see that the reply is for your laptop, and changes the destination back to 192.168.1.100. The laptop gets its answer.',
           deep: [
             {
               text: 'The reply’s TTL starts fresh, at the server’s own default (often 64). The way back doesn’t have to match the way out: each direction is routed on its own. NAT is also why a device at home can’t easily be reached from outside, unless the router forwards a port to it.',
@@ -427,14 +431,15 @@ export default defineLesson({
                 rfc3022('2'),
                 rfc3022('2.2'),
                 rfc('rfc-4864', '5.3'),
+                NAT_PORT_RULES,
               ],
             },
           ],
           facts: [
             { label: 'Reply to', value: '198.51.100.23', backing: { traces: ['fact-reply'] } },
-            { label: 'Router swaps it to', value: '192.168.1.100', backing: { traces: ['fact-nat'] } },
+            { label: 'Router changes it to', value: '192.168.1.100', backing: { traces: ['fact-nat'] } },
             { label: 'Path back', value: 'can differ from the way out', backing: { traces: ['fact-reply'] } },
-            { label: 'From outside', value: 'can’t start a conversation, unless a port is forwarded', backing: { traces: ['fact-outside'] } },
+            { label: 'From outside', value: 'can’t start a connection, unless a port is forwarded', backing: { traces: ['fact-outside'] } },
           ],
           events: [
             ...msgOf(
@@ -453,7 +458,7 @@ export default defineLesson({
               src: EXAMPLE,
               dst: PUBLIC,
               size: '—',
-              sum: 'A reply for 198.51.100.23, passed back router by router.',
+              sum: 'Sends a reply to 198.51.100.23, your router.',
               info: 'IPv4 reply, reaches your router with TTL 61',
               rows: [{ key: '4', cells: ['Reply, at your router', EXAMPLE, PUBLIC, '61'] }],
             }),
@@ -474,7 +479,7 @@ export default defineLesson({
               src: EXAMPLE,
               dst: '192.168.1.100',
               size: '—',
-              sum: 'The router swaps the address back: this is for 192.168.1.100.',
+              sum: 'Changes the destination back to 192.168.1.100.',
               info: 'NAT: 198.51.100.23 → 192.168.1.100, TTL 60',
               st: 'Reply received',
               done: true,
@@ -489,7 +494,7 @@ export default defineLesson({
           { id: 'lead-1', text: 'One packet left your laptop with two addresses on it.', cite: [ip4('3.1')] },
           {
             id: 'lead-2',
-            text: 'Your router relabelled it once, and every router on the way passed it along.',
+            text: 'Your router replaced its source address once, and every router on the way passed it along.',
             cite: [rfc3022('2.1'), rfc4787('3'), router('5.2.1.2')],
           },
         ],
@@ -497,7 +502,7 @@ export default defineLesson({
           { id: 'term-ip', idea: 'The number that says where a device is', name: 'IP address', cite: [ip4('2.3')] },
           {
             id: 'term-routing',
-            idea: 'Is it on my network, or do I send it out?',
+            idea: 'Choosing where to send a packet: straight to a device on this network, or to the router',
             name: 'Routing decision',
             cite: [host('3.3.1.1', 47), ip4('1.4')],
           },
@@ -513,8 +518,8 @@ export default defineLesson({
             name: 'MAC address',
             cite: [rfc('rfc-9724', '2.1'), cite('rfc-826', 'Abstract', { url: 'https://www.rfc-editor.org/rfc/rfc826.html#:~:text=Presented%20here%20is%20a%20protocol' })],
           },
-          { id: 'term-arp', idea: '“Who has this address?”', name: 'ARP', cite: [ARP_ABSTRACT, ARP_GENERATION] },
-          { id: 'term-header', idea: 'The label on the front of the packet', name: 'IP header', cite: [ip4('2.2'), ip4('1.4')] },
+          { id: 'term-arp', idea: 'The protocol that finds the MAC address for an IP address on your network', name: 'ARP', cite: [ARP_ABSTRACT, ARP_GENERATION] },
+          { id: 'term-header', idea: 'The information at the front of a packet, addresses included', name: 'IP header', cite: [ip4('2.2'), ip4('1.4')] },
           {
             id: 'term-ttl',
             idea: 'The hop counter that stops loops',
@@ -550,7 +555,7 @@ export default defineLesson({
           {
             id: 'why-1',
             text: 'IP is the one thing every network on the internet agrees on.',
-            cite: [hostOverview('1.1.3', 10), ip4('1.4'), hostOverview('1.1.2', 7)],
+            cite: [hostOverview('1.1.3', 10), ip4('1.4'), hostOverview('1.1.2', 7), rfc('rfc-1812', '2.1')],
           },
           {
             id: 'why-2',
@@ -569,17 +574,17 @@ export default defineLesson({
         deep: [
           {
             id: 'deep-1',
-            text: 'IP is best effort: it promises neither delivery nor order; TCP adds those.',
+            text: 'IP is best effort: it guarantees neither delivery nor order, and it doesn’t send a lost packet again. Protocols such as TCP add that.',
             cite: [ip4('1.4'), rfc('rfc-6250', '2'), hostOverview('1.1.3', 10), rfc('rfc-9293', '2.2', true)],
           },
           {
             id: 'deep-2',
-            text: 'IPv4 has about 4.3 billion addresses, not enough for every device, which is why NAT exists.',
-            cite: [ip4('2.3'), rfc('rfc-4632', '3.1', true), rfc('rfc-4864', '2.6'), rfc('rfc-4864', '1'), rfc1918('4')],
+            text: 'IPv4 has about 4.3 billion addresses, not enough for every device. NAT lets many devices share one public address.',
+            cite: [ip4('2.3'), rfc('rfc-4632', '3.1', true), rfc('rfc-4864', '2.6'), rfc('rfc-4864', '1'), rfc1918('4'), rfc3022('2.2'), rfc4787('3')],
           },
           {
             id: 'deep-3',
-            text: 'IPv6 uses 128-bit addresses (like 2001:db8::80), enough for every device to have its own public address, with no ARP and usually no NAT.',
+            text: 'IPv6 uses 128-bit addresses (like 2001:db8::80), enough for every device to have its own public address, and it doesn’t use ARP.',
             cite: [ip6('1'), rfc('rfc-4864', '4.6'), rfc('rfc-4864', '1'), rfc('rfc-4861', '3.1', true)],
           },
           {
@@ -597,7 +602,7 @@ export default defineLesson({
           { id: 'fact-osi', label: 'OSI layer', value: '3, network', cite: OSI_L3 },
           {
             id: 'fact-label',
-            label: 'On the label',
+            label: 'In the header',
             value: 'the source address, the destination address, a TTL, and the protocol inside, such as TCP (6), UDP (17) or ICMP (1)',
             cite: [ip4('3.1'), IANA_PROTOCOLS],
           },
@@ -611,7 +616,7 @@ export default defineLesson({
             id: 'fact-arp',
             label: 'ARP',
             value:
-              'asks everyone on the home network at once, at the broadcast address ff:ff:ff:ff:ff:ff, “who has this address?”, and gives its own; only the owner replies with its MAC address, straight back, and the answer is kept in the ARP cache for a short while',
+              'a broadcast, sent to ff:ff:ff:ff:ff:ff so that every device on the home network receives it, asks “who has this address?” and gives the asker’s own; only the owner replies, straight back, with its MAC address, and the answer is kept in the ARP cache for a short while',
             cite: [ARP_GENERATION, ARP_RECEPTION, ARP_EXAMPLE, ETHERNET_BROADCAST, host('2.3.2.1', 22), host('2.3.2.1', 24), MS_ARP, CISCO_DAI],
           },
           {
@@ -630,7 +635,7 @@ export default defineLesson({
             id: 'fact-nat',
             label: 'NAT at home',
             value:
-              'many homes use the same private addresses, which the internet doesn’t carry, so your router puts its own public address on each packet going out, notes the swap, and swaps it back on the reply',
+              'many homes use the same private addresses, which the internet doesn’t carry, so your router puts its own public address on each packet going out, records the change, and changes it back on the reply',
             cite: [rfc1918('3'), rfc3022('2.1'), rfc3022('2.2'), rfc4787('3')],
           },
           {
@@ -643,7 +648,7 @@ export default defineLesson({
             id: 'fact-outside',
             label: 'From outside',
             value: 'a device at home can’t be reached first, unless the router forwards a port to it',
-            cite: [rfc3022('2'), rfc3022('2.2'), rfc('rfc-6250', '3.1.1')],
+            cite: [rfc3022('2'), rfc3022('2.2'), rfc('rfc-6250', '3.1.1'), NAT_PORT_RULES],
           },
         ],
       },
@@ -654,17 +659,17 @@ export default defineLesson({
           options: [
             {
               text: 'To hide what’s inside the packet.',
-              feedback: 'Not quite. NAT doesn’t encrypt anything. It swaps a private address for a public one.',
+              feedback: 'Not quite. NAT doesn’t encrypt anything. It replaces a private address with a public one.',
               cite: [NAT_ABSTRACT, rfc3022('2.1'), rfc4787('3'), cite('rfc-4864', '2.4', { url: 'https://www.rfc-editor.org/rfc/rfc4864.html#section-2.4' })],
             },
             {
-              text: 'Private addresses can’t be reached from the internet, so it puts its public one on.',
-              feedback: 'Right. That’s NAT, and the router remembers the swap for the reply.',
+              text: 'Private addresses can’t be reached from the internet, so the router puts its public one on the packet.',
+              feedback: 'Right. That’s NAT, and the router records the change for the reply.',
               cite: [rfc1918('3'), rfc3022('2.1'), rfc3022('2.2'), rfc4787('3')],
             },
             {
               text: 'Every router changes it at every hop.',
-              feedback: 'Not quite. Routers on the way leave the addresses alone; they change the TTL, and the checksum that covers it. Your router swaps it once.',
+              feedback: 'Not quite. Routers on the way leave the addresses alone; they change the TTL, and the checksum that covers it. Your router replaces the source address once.',
               cite: [rfc3022('1'), ip4('2.2'), ip4('3.1'), router('5.3.1'), rfc3022('2.1'), rfc4787('3')],
             },
           ],
@@ -686,7 +691,7 @@ export default defineLesson({
             },
             {
               text: 'ARP.',
-              feedback: 'Not quite. ARP only finds hardware addresses on your own network. The TTL stops loops.',
+              feedback: 'Not quite. ARP only finds MAC addresses on your own network. The TTL stops loops.',
               cite: [ARP_ABSTRACT, ARP_GENERATION, host('3.2.1.7', 34)],
             },
           ],

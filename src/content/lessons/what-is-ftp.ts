@@ -6,15 +6,13 @@ import { cite } from '../sources';
 /**
  * FTP, lesson 12 of How the Internet Works’ 14. Commands go on the control connection to port 21, in plain text,
  * password included. After PASV the laptop opens a second, data connection to port 50000, drawn dashed just above
- * the first; report.pdf crosses on it, and closing it marks the end of the file. QUIT closes the control line too.
+ * the first; report.pdf crosses on it, and closing it marks the end of the file. QUIT closes the control connection too.
  * The table marks the password and the file, as the mockup does: look here. Its mark says "exposed".
  *
- * The words are the approved mockup's (internet-v2.html, from FIGS/protocols-apps.mjs), changed only where a source
- * does not state them. RFC 959 defines FTP, and the other RFCs its extensions, so their citations are marked as the
+ * The words follow docs/voice.md. RFC 959 defines FTP, and the other RFCs its extensions, so their citations are marked as the
  * defining standard where the claim is about the thing each defines; no vendor page is. The addresses (RFC 1918 and
  * RFC 5737), the example names, the user name and password, the clock times, the clients’ own ports, the server’s
- * data port and the file’s size are example data. No protocol message size is shown: no source states one. The
- * warehouse comparison (Overview description) is an analogy and cites nothing.
+ * data port and the file’s size are example data. No protocol message size is shown: no source states one.
  */
 
 // ---------------------------------------------------------------- citations
@@ -54,7 +52,6 @@ const MS_FW_ACTIVE = MS_FW('Active%20Data%20Connections');
 const MS_FW_PASSIVE = MS_FW('Passive%20Data%20Connections');
 const MS_FW_HARD = MS_FW('It%20is%20often%20challenging');
 const MS_FW_FILTERS = MS_FW('Some%20firewalls%20try%20to%20remedy');
-const MS_FW_RANGE = vendor('microsoft-iis-ftp-firewall', MS_FW_URL, 'Step 1: Configure the Passive Port Range for the FTP Service', 'The%20valid%20range%20for%20ports');
 const MS_AZURE_SFTP = vendor(
   'microsoft-azure-sftp',
   'https://learn.microsoft.com/en-us/azure/storage/blobs/secure-file-transfer-protocol-support',
@@ -114,6 +111,7 @@ const R1579_NEW = rfcText('rfc-1579', 1579, 'The Gory Details', 'A%20new%20conne
 const R1579_PASV = rfcText('rfc-1579', 1579, 'Overview and Rational', 'If%2C%20on%20the%20other%20hand%2C%20clients%20use%20the%20PASV');
 const R1579_ACTIVE = rfcText('rfc-1579', 1579, 'Overview and Rational', 'By%20default%2C%20this%20connection%20is%20set%20up%20by%20an');
 const R1579_TCP = rfcText('rfc-1579', 1579, 'Overview and Rational', 'uses%20a%20secondary%20TCP%20connection');
+const R1579_ROUTERS = rfcText('rfc-1579', 1579, 'The Gory Details', 'If%20a%20packet%20filter%20is%20used');
 const R1579_OPEN = rfcText('rfc-1579', 1579, 'The Gory Details', 'If%20the%20client%20sends%20a%20PASV%20command');
 
 const PALO_URL = 'https://www.paloaltonetworks.com/cyberpedia/what-is-layer-7';
@@ -136,7 +134,7 @@ const FILES_DATA = '203.0.113.21:50000';
 const readable: TableDef = {
   id: 'readable',
   title: 'What someone watching can read',
-  by: 'FTP has no seal',
+  by: 'FTP encrypts nothing',
   columns: [
     { key: 'message', label: 'Message' },
     { key: 'reads', label: 'They can read', prose: true },
@@ -166,9 +164,9 @@ export default defineLesson({
   level: 'beginner',
   certTags: [],
   summary:
-    'FTP is one of the oldest internet protocols, made for moving files between computers. It uses two lines, one for commands and one for the file, and it sends everything as plain text, passwords included.',
+    'FTP moves files between computers. It is one of the oldest internet protocols, and it uses separate connections: one for commands and another for each file. It encrypts none of them, so anyone on the way can read the files and the password. SFTP and FTPS do the same job with encryption.',
   figure: 'net-map',
-  backing: { traces: ['why-1', 'lead-1', 'term-plain'] },
+  backing: { traces: ['why-1', 'lead-1', 'term-plain', 'fact-each-file', 'fact-safer', 'term-sftp'] },
   units: [
     {
       id: 'ftp',
@@ -180,7 +178,7 @@ export default defineLesson({
       osi: { layers: [7], cite: [PALO_L7_FTP, PALO_L7_DEF, CF_SSH_L7] },
       backing: { traces: ['fact-name', 'fact-defined', 'why-1', 'lead-1'] },
       scene: {
-        title: 'One line for commands, another for the file',
+        title: 'One connection for commands, another for the file',
         views: ['network', 'sequence'],
         layers: ['ftp:files'],
         labels: { laptop: 'Uploading report.pdf', url: 'Files' },
@@ -191,18 +189,18 @@ export default defineLesson({
           { place: 'laptop', label: 'Laptop', addr: '192.168.1.100' },
           { place: 'files', label: 'File server', addr: '203.0.113.21' },
         ],
-        backing: { traces: ['lead-1', 'term-control', 'term-data', 'term-port', 'term-plain'] },
+        backing: { traces: ['lead-1', 'term-control', 'term-data', 'term-port', 'term-plain', 'fact-each-file', 'fact-encrypted'] },
       },
       overview: {
-        hook: 'FTP is one of the oldest internet protocols, made for moving files between computers. It uses two lines, one for commands and one for the file, and it sends everything as plain text, passwords included.',
-        hookBacking: { traces: ['why-1', 'lead-1', 'term-plain'] },
+        hook: 'FTP moves files between computers. It is one of the oldest internet protocols, and it uses separate connections: one for commands and another for each file. It encrypts none of them, so anyone on the way can read the files and the password. SFTP and FTPS do the same job with encryption.',
+        hookBacking: { traces: ['why-1', 'lead-1', 'term-plain', 'fact-each-file', 'fact-safer', 'term-sftp'] },
         description:
-          'It’s like phoning a warehouse to arrange a delivery. You talk on the phone, “I’m sending a box, which door?”, and the box goes in through a separate loading door. FTP works the same way: one connection for talking and another for each file. Here you upload report.pdf to files.example.net.',
-        backing: { analogy: true },
+          'The commands are short lines of text, and the server answers with three-digit codes. Here a file app on your laptop logs in to files.example.net and uploads report.pdf. The table shows what someone on the way could read.',
+        backing: { traces: ['lead-1', 'fact-codes', 'term-login', 'term-stor', 'term-plain'] },
         facts: [
           { label: 'Used for', value: 'moving files to and from servers', backing: { traces: ['why-1', 'term-stor'] } },
           { label: 'Ports', value: '21 for commands, another for each file', backing: { traces: ['term-port', 'fact-each-file'] } },
-          { label: 'Modes', value: 'passive (usual) and active', backing: { traces: ['fact-modes'] } },
+          { label: 'Modes', value: 'passive (recommended) and active', backing: { traces: ['fact-modes'] } },
           { label: 'Encrypted?', value: 'no; use SFTP or FTPS', backing: { traces: ['fact-encrypted', 'fact-safer'] } },
           { label: 'OSI layer', value: '7, application', backing: { traces: ['fact-osi'] } },
           { label: 'This example', value: 'report.pdf to files.example.net', backing: { example: true } },
@@ -212,13 +210,13 @@ export default defineLesson({
         {
           id: 'control-connection',
           title: 'Control Connection',
-          sub: 'Open the command line',
+          sub: 'Connect to port 21 on the file server',
           narrative:
-            'Your file app connects to the file server on **port 21**. After the usual TCP hello, the server greets you: “220, ready.” This first connection is the **control connection**. Commands and replies travel on it as short lines of plain text, but no files ever do.',
+            'Your file app connects to the file server on **port 21**; a port number says which program the data is for. TCP opens the connection with three short messages, SYN, SYN-ACK and ACK, known as the TCP handshake. The server then greets you with 220, the code for ready. This first connection is the **control connection**: it carries your commands and the server’s replies, as short lines of **plain text**, which means not encrypted. Files never cross it.',
           deep: [
             {
               text: 'FTP replies use three-digit codes like SMTP’s: 1xx started, 2xx done, 3xx need more, 4xx try later, 5xx failed.',
-              cite: [d959('4.2', 37), r('rfc-5321', '4.2.1')],
+              cite: [d959('4.2', 37), d('rfc-5321', '4.2.1')],
             },
             {
               text: 'The control connection stays open for the whole session.',
@@ -244,7 +242,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: FILES,
               size: '—',
-              sum: 'Hello, can we talk?',
+              sum: 'Asks to open a connection.',
               info: 'SYN',
             }),
             ...msgOf('fact-tcp', 'term-port')({
@@ -259,7 +257,7 @@ export default defineLesson({
               src: FILES,
               dst: LAPTOP,
               size: '—',
-              sum: 'Yes, I hear you.',
+              sum: 'Accepts the connection.',
               info: 'SYN-ACK',
             }),
             ...msgOf('fact-tcp', 'term-port', 'term-control')({
@@ -274,7 +272,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: FILES,
               size: '—',
-              sum: 'Connected.',
+              sum: 'Confirms. The connection is open.',
               info: 'ACK',
               st: 'Connecting',
               conn: ['open', 'laptop>files'],
@@ -290,7 +288,7 @@ export default defineLesson({
               src: FILES,
               dst: LAPTOP,
               size: '—',
-              sum: '220: files.example.net, ready.',
+              sum: 'Says it is ready for commands.',
               info: '220 files.example.net FTP server ready',
               st: 'Connected',
               known: true,
@@ -302,9 +300,9 @@ export default defineLesson({
         {
           id: 'plaintext-login',
           title: 'Plaintext Login',
-          sub: 'Log in, in plain sight',
+          sub: 'The user name and password are not encrypted',
           narrative:
-            'Your app logs in: **USER** alex, then **PASS** and the password. The server replies 230, you’re in. The trouble is that FTP has no seal. Your name and password cross the network as **plain text**, readable by anyone on the way. Look at the table under the map.',
+            'To log in, your app sends **USER** alex, then **PASS** and the password, and the server’s reply, 230, says you’re logged in. Encrypted data is readable only by the two ends, but FTP encrypts none of this. Your name and password cross the network as plain text, so anyone on the way can read them. The table under the map shows what they would see.',
           deep: [
             {
               text: '331 means “user name OK, now the password”; 230 means logged in; 530 means the login failed.',
@@ -326,7 +324,7 @@ export default defineLesson({
           facts: [
             { label: 'Commands', value: 'USER alex, PASS sunflower7', backing: { traces: ['term-login'] } },
             { label: 'Replies', value: '331 need password, 230 logged in', backing: { traces: ['deep-1'] } },
-            { label: 'Sealed?', value: 'no: plain text', backing: { traces: ['fact-encrypted', 'term-plain'] } },
+            { label: 'Encrypted?', value: 'no: plain text', backing: { traces: ['fact-encrypted', 'term-plain'] } },
             { label: 'Safer', value: 'SFTP or FTPS', backing: { traces: ['fact-safer'] } },
           ],
           events: [
@@ -341,7 +339,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: FILES,
               size: '—',
-              sum: 'USER alex.',
+              sum: 'Sends the user name, alex, not encrypted.',
               info: 'USER alex',
               rows: [{ key: 'user', cells: ['USER', 'your user name: alex'] }],
             }),
@@ -357,7 +355,7 @@ export default defineLesson({
               src: FILES,
               dst: LAPTOP,
               size: '—',
-              sum: '331: OK, now your password.',
+              sum: 'Asks for the password.',
               info: '331 Password required for alex',
             }),
             ...msgOf('term-login', 'term-plain', 'term-port', 'fact-tcp')({
@@ -371,7 +369,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: FILES,
               size: '—',
-              sum: 'PASS sunflower7. In plain text, for anyone on the way to read.',
+              sum: 'Sends the password, not encrypted.',
               info: 'PASS sunflower7',
               rows: [{ key: 'pass', cells: ['PASS', 'your password: sunflower7'], miss: true }],
             }),
@@ -386,9 +384,9 @@ export default defineLesson({
               src: FILES,
               dst: LAPTOP,
               size: '—',
-              sum: '230: you’re logged in.',
+              sum: 'Accepts the login.',
               info: '230 User alex logged in',
-              st: 'Logged in, not sealed',
+              st: 'Logged in, not encrypted',
               known: true,
             }),
           ],
@@ -397,9 +395,9 @@ export default defineLesson({
         {
           id: 'passive-mode',
           title: 'Passive Mode',
-          sub: '“Connect to me here”',
+          sub: 'The server says where to connect for the file',
           narrative:
-            'Files don’t travel on the command line: each one gets a line of its own. Your app sends **PASV**: “passive mode, please. Tell me where to connect for the data.” The server answers with an address and a port: 203.0.113.21, port 50000. That’s **passive mode**. The laptop makes the second connection itself, which works through home routers.',
+            'A file doesn’t cross the control connection. It gets a **data connection**, a separate connection of its own. Home routers and firewalls usually block a connection coming in, so your app opens this one too. It sends **PASV** to ask for **passive mode**, where the server waits for the connection and says where to make it. Here the answer is 203.0.113.21, port 50000.',
           deep: [
             {
               text: 'The 227 reply spells the port as two numbers: (203,0,113,21,195,80) means port 195 × 256 + 80 = 50000.',
@@ -407,7 +405,7 @@ export default defineLesson({
             },
             {
               text: 'In active mode (the PORT command), the server connects back to the client instead, which NAT and firewalls usually block.',
-              cite: [d959('3.2', 18), R1579_ACTIVE, CF_FTP_OPERATES],
+              cite: [d959('3.2', 18), R1579_ACTIVE, CF_FTP_OPERATES, d('rfc-3022', '2')],
             },
             {
               text: 'EPSV is the modern form, and works with IPv6.',
@@ -432,7 +430,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: FILES,
               size: '—',
-              sum: 'Passive mode, please. Where do I connect for the data?',
+              sum: 'Asks where to connect for the file.',
               info: 'PASV',
             }),
             ...msgOf('deep-1', 'fact-codes', 'term-pasv', 'term-port', 'fact-tcp')({
@@ -446,7 +444,7 @@ export default defineLesson({
               src: FILES,
               dst: LAPTOP,
               size: '—',
-              sum: '227: connect to me at 203.0.113.21, port 50000.',
+              sum: 'Gives its own address and port 50000.',
               info: '227 Entering Passive Mode (203,0,113,21,195,80)',
               st: 'Data port 50000',
               known: true,
@@ -458,9 +456,9 @@ export default defineLesson({
         {
           id: 'data-connection',
           title: 'Data Connection',
-          sub: 'A second line for the file',
+          sub: 'Open a second connection for the file',
           narrative:
-            'The laptop opens a second TCP connection, this time to port 50000: the **data connection**. Now there are two lines between you and the server, one for talking and one for the file. Then, on the command line, your app says **STOR report.pdf**, store this file, and the server answers 150: ready, send it.',
+            'Your app opens a second TCP connection, this time to port 50000: the data connection. Now two connections are open, one for commands and one for the file. Then, on the control connection, your app sends **STOR report.pdf**, which asks the server to store a file under that name. The server answers 150: it is ready for the file.',
           deep: [
             {
               text: 'Each file, and each directory listing (LIST), gets a data connection of its own, opened and closed every time.',
@@ -476,10 +474,10 @@ export default defineLesson({
             },
           ],
           facts: [
-            { label: 'Data line', value: '192.168.1.100:50962 to 203.0.113.21:50000', backing: { traces: ['term-data', 'fact-tcp', 'fact-codes'] } },
+            { label: 'Data connection', value: '192.168.1.100:50962 to 203.0.113.21:50000', backing: { traces: ['term-data', 'fact-tcp', 'fact-codes'] } },
             { label: 'Command', value: 'STOR report.pdf', backing: { traces: ['term-stor'] } },
             { label: 'Reply', value: '150: opening the data connection', backing: { traces: ['deep-1'] } },
-            { label: 'Lines open', value: 'two', backing: { traces: ['lead-1', 'term-data'] } },
+            { label: 'Connections open', value: 'two', backing: { traces: ['lead-1', 'term-data'] } },
           ],
           events: [
             ...msgOf('fact-tcp', 'term-data', 'fact-codes')({
@@ -494,7 +492,7 @@ export default defineLesson({
               src: LAPTOP_DATA,
               dst: FILES_DATA,
               size: '—',
-              sum: 'Hello, can we talk?',
+              sum: 'Asks to open a second connection.',
               info: 'SYN',
             }),
             ...msgOf('fact-tcp', 'term-data', 'fact-codes')({
@@ -509,7 +507,7 @@ export default defineLesson({
               src: FILES_DATA,
               dst: LAPTOP_DATA,
               size: '—',
-              sum: 'Yes, I hear you.',
+              sum: 'Accepts the connection.',
               info: 'SYN-ACK',
             }),
             ...msgOf('fact-tcp', 'term-data', 'fact-codes', 'lead-1')({
@@ -524,9 +522,9 @@ export default defineLesson({
               src: LAPTOP_DATA,
               dst: FILES_DATA,
               size: '—',
-              sum: 'Connected.',
+              sum: 'Confirms. The data connection is open.',
               info: 'ACK',
-              st: 'Two lines open',
+              st: 'Two connections open',
               known: true,
               conn: ['open', 'laptop>files', 'data'],
             }),
@@ -541,7 +539,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: FILES,
               size: '—',
-              sum: 'STOR report.pdf: here comes a file.',
+              sum: 'Asks to store a file named report.pdf.',
               info: 'STOR report.pdf',
               rows: [{ key: 'stor', cells: ['STOR', 'the file’s name: report.pdf'] }],
             }),
@@ -556,7 +554,7 @@ export default defineLesson({
               src: FILES,
               dst: LAPTOP,
               size: '—',
-              sum: '150: OK, send it on the data line.',
+              sum: 'Says it is ready for the file.',
               info: '150 Opening data connection for report.pdf',
               st: 'Ready to send',
             }),
@@ -566,9 +564,9 @@ export default defineLesson({
         {
           id: 'file-transfer',
           title: 'File Transfer',
-          sub: 'The file comes across',
+          sub: 'Send the file, then close its connection',
           narrative:
-            'The file goes over the data connection: 2.4 MB, in many TCP pieces, shown on the map as one tag. When the last byte is sent, the laptop closes the data connection, and that closing is how the server knows the file is complete. On the command line the server confirms: “226, transfer complete.” Like the password, the whole file crossed as readable data.',
+            'The file crosses the data connection: 2.4 MB, in many TCP pieces, shown on the map as one tag. When the last byte is sent, your app closes that connection, which is how the server knows the file is complete. The control connection has stayed open, and the server confirms on it: 226, transfer complete. Like the password, the whole file crossed unencrypted.',
           deep: [
             {
               text: 'In stream mode, closing the data connection marks the end of the file.',
@@ -601,7 +599,7 @@ export default defineLesson({
               src: LAPTOP_DATA,
               dst: FILES_DATA,
               size: '2.4 MB',
-              sum: 'report.pdf, all 2.4 MB of it, on the data line.',
+              sum: 'Sends report.pdf over the data connection.',
               info: 'Data connection: report.pdf, 2.4 MB',
               st: 'Uploading',
               rows: [{ key: 'file', cells: ['The file', 'all of report.pdf'], miss: true }],
@@ -618,7 +616,7 @@ export default defineLesson({
               src: LAPTOP_DATA,
               dst: FILES_DATA,
               size: '—',
-              sum: 'That’s everything: closing the data line.',
+              sum: 'Closes the data connection: the file is complete.',
               info: 'FIN: data connection closed',
               conn: ['close', 'laptop>files', 'data'],
             }),
@@ -633,7 +631,7 @@ export default defineLesson({
               src: FILES,
               dst: LAPTOP,
               size: '—',
-              sum: '226: transfer complete.',
+              sum: 'Confirms that the transfer is complete.',
               info: '226 Transfer complete',
               st: 'report.pdf uploaded',
               known: true,
@@ -644,9 +642,9 @@ export default defineLesson({
         {
           id: 'session-close',
           title: 'Session Close',
-          sub: 'Hang up',
+          sub: 'End the session',
           narrative:
-            'Your app says **QUIT**, the server replies 221, goodbye, and the control connection closes too. A safer choice today is **SFTP**, which does the same job inside a sealed SSH connection. Where FTP is still used, the advice is to switch to FTPS or SFTP, so nothing crosses in plain text.',
+            'The upload is done, so your app sends **QUIT**. The server replies 221 and closes the control connection. Where FTP is still used, the advice is to switch to **SFTP** or **FTPS**, which do the same job with encryption. SFTP transfers files over an encrypted SSH connection, and FTPS is FTP with TLS encryption added.',
           deep: [
             {
               text: 'SFTP (the SSH File Transfer Protocol, port 22) is a separate protocol from FTP, built on SSH.',
@@ -657,7 +655,7 @@ export default defineLesson({
               cite: [d('rfc-4217', '4'), d('rfc-4217', '16'), IANA_PORTS, MS_FTPS_PORTS],
             },
             {
-              text: 'TFTP (UDP 69) is a tiny protocol of its own, with no login, used to load software onto devices over the network.',
+              text: 'TFTP (UDP 69) is a small protocol of its own, with no login, used to load software onto devices over the network.',
               cite: [d('rfc-1350', '1'), d('rfc-1350', '4'), IANA_PORTS, CISCO_TFTP, MS_PXE],
             },
           ],
@@ -665,7 +663,7 @@ export default defineLesson({
             { label: 'Command', value: 'QUIT', backing: { traces: ['pattern', 'deep-1'] } },
             { label: 'Reply', value: '221 goodbye', backing: { traces: ['deep-1'] } },
             { label: 'Use instead', value: 'SFTP (port 22) or FTPS', backing: { traces: ['fact-safer', 'term-sftp'] } },
-            { label: 'Cousin', value: 'TFTP, UDP 69', backing: { traces: ['fact-tftp'] } },
+            { label: 'Related', value: 'TFTP, UDP 69', backing: { traces: ['fact-tftp'] } },
           ],
           events: [
             ...msgOf('pattern', 'deep-1', 'term-control', 'term-port', 'fact-tcp')({
@@ -679,7 +677,7 @@ export default defineLesson({
               src: LAPTOP,
               dst: FILES,
               size: '—',
-              sum: 'Goodbye.',
+              sum: 'Asks to end the session.',
               info: 'QUIT',
             }),
             ...msgOf('deep-1', 'term-control', 'term-port', 'fact-tcp')({
@@ -693,7 +691,7 @@ export default defineLesson({
               src: FILES,
               dst: LAPTOP,
               size: '—',
-              sum: '221: goodbye.',
+              sum: 'Closes the control connection.',
               info: '221 Goodbye',
               st: 'Done',
               done: true,
@@ -707,26 +705,26 @@ export default defineLesson({
         lead: [
           {
             id: 'lead-1',
-            text: 'FTP talks on one line and moves files on another, and everything on both, the password included, is plain text.',
-            cite: [d959('2.2', 4), R2577_PLAIN, R2228_PLAIN, MS_FTPS],
+            text: 'FTP moves files between computers over separate connections: one carries the commands, short lines of text, and each file gets another. It encrypts none of them, so anyone on the way can read the files and the password.',
+            cite: [d959('2.2', 4), d959('3.3', 19), d959('5.3', 45), R1579_NEW, CISCO_CHANNELS, R2577_PLAIN, R2228_PLAIN, MS_FTPS],
           },
         ],
         terms: [
-          { id: 'term-control', idea: 'The line for commands and replies', name: 'Control connection', cite: [d959('2.2', 4)] },
-          { id: 'term-port', idea: 'The door for commands', name: 'Port 21', cite: [d959s('8'), IANA_PORTS] },
-          { id: 'term-login', idea: 'Log in', name: 'USER, PASS', cite: [d959('4.1.1', 25), d959('4.1.1', 26)] },
+          { id: 'term-control', idea: 'The connection for commands and replies', name: 'Control connection', cite: [d959('2.2', 4)] },
+          { id: 'term-port', idea: 'The port on the server that commands are sent to', name: 'Port 21', cite: [d959s('8'), IANA_PORTS] },
+          { id: 'term-login', idea: 'The commands that send your user name and password', name: 'USER, PASS', cite: [d959('4.1.1', 25), d959('4.1.1', 26)] },
           {
             id: 'term-pasv',
-            idea: '“Tell me where to connect for the data”',
+            idea: 'The client asks the server where to connect for the data',
             name: 'Passive mode (PASV)',
             cite: [d959('4.1.2', 28)],
           },
-          { id: 'term-data', idea: 'The separate line for a file', name: 'Data connection', cite: [d959('2.2', 4), d959('4.1.3', 29)] },
+          { id: 'term-data', idea: 'The separate connection for a file', name: 'Data connection', cite: [d959('2.2', 4), d959('4.1.3', 29)] },
           { id: 'term-stor', idea: 'Upload a file, or download one', name: 'STOR, RETR', cite: [d959('4.1.3', 30)] },
           { id: 'term-plain', idea: 'Readable by anyone on the way', name: 'Plain text', cite: [R2577_PLAIN, R2577_PASS, R2228_PLAIN, MS_FTPS] },
           {
             id: 'term-sftp',
-            idea: 'File transfer inside a sealed SSH connection',
+            idea: 'File transfer over an encrypted SSH connection',
             name: 'SFTP',
             cite: [MS_SFTP_CONNECTOR, CF_GLOSSARY_SFTP, GOOGLE_SFTP],
           },
@@ -734,7 +732,7 @@ export default defineLesson({
         pattern: {
           id: 'pattern',
           names: ['Control Connection', 'Login', 'PASV', 'Data Connection', 'Transfer', 'QUIT'],
-          note: 'Every FTP transfer goes this way: commands on one line, the file on a second.',
+          note: 'The order in passive mode. Every FTP transfer uses two connections: one for commands, a second for the file.',
           cite: [d959('2.2', 4), d959('4.1.1', 25), d959('4.1.2', 28), d959('4.1.3', 29), d959('4.1.3', 30), d959('4.1.1', 27)],
         },
         why: [
@@ -745,7 +743,7 @@ export default defineLesson({
           },
           {
             id: 'why-2',
-            text: 'It’s worth knowing for two reasons: its two-line design, and as the classic lesson in why plain text and passwords don’t mix.',
+            text: 'It’s worth knowing for two reasons: it uses separate connections for commands and files, and it shows the risk of sending a password unencrypted.',
             cite: [d959('2.2', 4), R2228_PLAIN, R2577_PASS],
           },
         ],
@@ -763,52 +761,57 @@ export default defineLesson({
           {
             id: 'deep-3',
             text: 'FTP’s extra data connections are hard for firewalls, which need FTP helpers to open the right ports.',
-            cite: [MS_FW_HARD, MS_FW_FILTERS, CISCO_ENGINES],
+            cite: [MS_FW_HARD, MS_FW_FILTERS, CISCO_ENGINES, CISCO_CHANNELS],
           },
         ],
         facts: [
           {
             id: 'fact-ports',
             label: 'Ports',
-            value: '21 control, 20 active data, a high port for passive',
-            cite: [d959s('8'), d959('5.2', 44), IANA_PORTS, MS_FW_RANGE, R1579_OPEN],
+            value: '21 control, 20 active data, a port the server picks for passive',
+            cite: [d959s('8'), d959('5.2', 44), IANA_PORTS, d959('4.1.2', 28), R1579_OPEN],
           },
           {
             id: 'fact-codes',
             label: 'Codes',
-            value: '220, 331, 230, 227, 150, 226, 221; in 227 the port is the fifth number × 256 + the sixth',
-            cite: [d959('4.2.1', 40), d959('4.2.1', 41), d959('4.1.2', 28)],
+            value: 'the server answers with three-digit codes, such as 220, 331, 230, 227, 150, 226, 221; 227 gives the server’s address and a port, the fifth number × 256 + the sixth',
+            cite: [d959('4.2', 35), d959('4.2.1', 40), d959('4.2.1', 41), d959('4.1.2', 28)],
           },
-          { id: 'fact-encrypted', label: 'Encrypted?', value: 'no', cite: [R2577_PLAIN, R2228_PLAIN, MS_FTPS] },
+          {
+            id: 'fact-encrypted',
+            label: 'Encrypted?',
+            value: 'no: encrypted data is readable only by the two ends, and FTP’s is not',
+            cite: [d('rfc-9846', '1'), R2577_PLAIN, R2228_PLAIN, MS_FTPS],
+          },
           {
             id: 'fact-safer',
             label: 'Safer',
-            value: 'SFTP (22), FTPS (21 with AUTH TLS, or 990)',
+            value: 'SFTP or FTPS do the same job with encryption: SFTP (22), or FTPS, which is FTP with TLS (21 with AUTH TLS, or 990)',
             cite: [MS_FTPS, MS_FTPS_PORTS, GOOGLE_SFTP, MS_AZURE_SFTP, CF_FTP_SFTP, IANA_PORTS, d('rfc-4217', '3'), d('rfc-4217', '4.1'), d('rfc-4217', '16')],
           },
           { id: 'fact-defined', label: 'Defined in', value: 'RFC 959', cite: [d959s('1')] },
           {
             id: 'fact-tcp',
             label: 'Runs on',
-            value: 'TCP, inside IP: each connection opens with a handshake of three messages (SYN, SYN-ACK, ACK), carries the data in pieces, and closes with FIN',
-            cite: [d959s('8'), R1579_TCP, d('rfc-9293', '3.5'), d('rfc-9293', '2.2'), d('rfc-9293', '3.1')],
+            value: 'TCP, inside IP: each connection, an agreed two-way path for data between two computers, opens with three short messages, SYN, SYN-ACK and ACK, known as the TCP handshake, carries the data in pieces, and closes with FIN; a port number says which program the data is for',
+            cite: [d959s('8'), d959('2.2', 4), d959('3.3', 19), R1579_TCP, d('rfc-9293', '3.5'), d('rfc-9293', '2.2'), d('rfc-9293', '3.1')],
           },
           {
             id: 'fact-modes',
             label: 'Modes',
-            value: 'passive (usual): the client opens the data connection, which gets through home routers; active: the server connects back from port 20, often blocked',
-            cite: [d959('4.1.2', 28), d959('5.2', 44), d959s('8'), R1579_PASV, R1579_ACTIVE, MS_FW_PASSIVE, MS_FW_ACTIVE, CF_FTP_OPERATES],
+            value: 'passive (recommended): the server waits and the client opens the data connection, because home routers and firewalls usually block a connection coming in; active: the server connects back from port 20, often blocked',
+            cite: [d('rfc-3022', '1'), d('rfc-3022', '2'), R1579_ROUTERS, d959('4.1.2', 28), d959('5.2', 44), d959s('8'), R1579_PASV, R1579_ACTIVE, MS_FW_PASSIVE, MS_FW_ACTIVE, CF_FTP_OPERATES],
           },
           {
             id: 'fact-each-file',
             label: 'Each file',
-            value: 'gets a data connection of its own, and the sender closes it to mark the end of the file',
-            cite: [d959('3.3', 19), d959('3.4.1', 21), R1579_NEW, CISCO_CHANNELS],
+            value: 'gets a data connection of its own, while the control connection stays open; the sender closes the data connection to mark the end of the file',
+            cite: [d959('2.3', 9), d959('3.3', 19), d959('3.4.1', 21), R1579_NEW, CISCO_CHANNELS],
           },
           {
             id: 'fact-tftp',
-            label: 'Cousin',
-            value: 'TFTP: a tiny separate protocol on UDP port 69, with no login',
+            label: 'Related',
+            value: 'TFTP: a small separate protocol on UDP port 69, with no login',
             cite: [d('rfc-1350', '1'), d('rfc-1350', '4'), IANA_PORTS],
           },
           { id: 'fact-osi', label: 'OSI layer', value: '7, application', cite: [PALO_L7_FTP, PALO_L7_DEF, CF_SSH_L7] },
@@ -822,17 +825,17 @@ export default defineLesson({
           options: [
             {
               text: 'In case the first one fails.',
-              feedback: 'Not quite. The second one isn’t a spare. It carries the file, while the first carries the commands.',
+              feedback: 'Not quite. The second one isn’t a backup. It carries the file, while the first carries the commands.',
               cite: [d959('2.2', 4), d959('4.1.3', 29)],
             },
             {
-              text: 'Commands go on one line and each file on another.',
-              feedback: 'Right. The control connection talks; the data connection carries the file.',
+              text: 'Commands go on one connection and each file on another.',
+              feedback: 'Right. The control connection carries the commands; the data connection carries the file.',
               cite: [d959('2.2', 4), d959('3.3', 19), R1579_NEW],
             },
             {
               text: 'To encrypt the file.',
-              feedback: 'Not quite. Neither FTP line is encrypted.',
+              feedback: 'Not quite. Neither FTP connection is encrypted.',
               cite: [R2577_PLAIN, R2228_PLAIN, MS_FTPS],
             },
           ],
@@ -845,11 +848,11 @@ export default defineLesson({
             {
               text: 'Your user name and your password.',
               feedback: 'Yes. FTP sends both as plain text. That’s why SFTP and FTPS are the safer choices.',
-              cite: [R2577_PASS, R2228_PLAIN, R2577_PLAIN, MS_FTPS, GOOGLE_SFTP],
+              cite: [R2577_PASS, R2228_PLAIN, R2577_PLAIN, MS_FTPS, GOOGLE_SFTP, MS_SFTP_CONNECTOR, d('rfc-4217', '1')],
             },
             {
               text: 'Only that you used FTP.',
-              feedback: 'Not quite. With no seal, they can read everything, the password included.',
+              feedback: 'Not quite. FTP isn’t encrypted, so they can read everything, the password included.',
               cite: [R2577_PLAIN, R2228_PLAIN, MS_FTPS],
             },
             {

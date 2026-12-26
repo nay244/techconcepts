@@ -1,110 +1,76 @@
 ```json fact-check
 {
   "slug": "what-is-udp",
-  "base": "338e66ef8078428738a4828c3c5bd6791f3e867803571ba8ad090613a06e8bd0",
-  "hash": "f7c8ad1916f094d100a6ca0c98838e5fc738a48bd1faeaf6d2dda62a31425992",
-  "checked": "2026-11-11",
-  "checker": "claude-opus-5-5",
+  "base": "04c3dc4b3deb1f3c3370b8f90ec1e2c9ce595c3c387650b95cbf0be65b328051",
+  "hash": "2d6d350f403c7e257a764943811d49c978ceacbb965af200235572aab5b4a9d9",
+  "checked": "2026-12-25",
+  "checker": "claude-opus-5-6",
   "verdicts": {
-    "units[0].steps[3].deep[0] (step \"two-way-datagrams\", Go deeper)": "✅"
+    "title": "✅",
+    "units[0].name": "✅",
+    "units[0].overview.facts[0] (Overview fact \"Used for\")": "✅",
+    "units[0].learn.facts[7] (\"fact-8\")": "✅",
+    "units[0].practice[0].prompt (question \"lost-packet\")": "✅",
+    "units[0].practice[1].prompt (question \"why-udp\")": "✅"
   },
   "sources": [
-    { "id": "rfc-4787", "current": true, "checked": "2026-11-11" },
-    { "id": "rfc-4961", "current": true, "checked": "2026-11-11" },
-    { "id": "rfc-768", "current": true, "checked": "2026-11-11" },
-    { "id": "rfc-8085", "current": true, "checked": "2026-11-11" },
-    { "id": "rfc-8445", "current": true, "checked": "2026-11-11" }
+    { "id": "iana-ports", "current": true, "checked": "2026-12-25" },
+    { "id": "microsoft-gdk-udp", "current": true, "checked": "2026-12-25" }
   ],
   "quotes": {
-    "checked": "2026-11-11",
-    "count": 12,
-    "digest": "73c6e05d544f07c03dc0fc04fe951eb87ee2a9dde862c0ab1fed902302de5499",
+    "checked": "2026-12-25",
+    "count": 3,
+    "digest": "9c39e15a275f649ac7560292a409a0e37444bdda1573aa7cb99160be4e64a68f",
     "files": {
-      "rfc-4961": "96746d264f4d9dd4aa410a08905e91bb5897b7784147a55d0da08945862880a3",
-      "rfc-768": "7dc8880e1ecef9c3f9da0db4b876a16e96bfa4f0953cc9d977d414f8f680c2f0",
-      "rfc-8085": "9fc8fa172098ef296040c6e3708d56ff5941fdeda3faf4071c58c68059629f3c",
-      "rfc-4787": "5db82ec5f0d6b9b0fc0a37ce7d5b40592e4e6f41562ba8fbc55f1daa52648405",
-      "rfc-8445": "60bb913e8c8b2007f284105eef2faa2ea7e359dd4b73d7992557b3b11180065e"
+      "microsoft-gdk-udp": "63ac537cccba929c019c6c107debfd186676fb1c645e2193409e880fe92b89d6",
+      "iana-ports": "7bc8490f009edb82b7bc40610cadcc5ad655f68882d27cfc1b8905de479ac4a8"
     }
   }
 }
 ```
 
-# Re-check: What is UDP
+# Re-check: what-is-udp
 
-One item judged, in its place under the step "Two-Way Datagrams", whose narrative (each side sends to the other's address and port and listens on its own) the paragraph extends without contradiction.
+## The claim
 
-### units[0].steps[3].deep[0] (step "two-way-datagrams", Go deeper) — ✅
+### units[0].learn.facts[7] ("fact-8") — ✅
 
-The paragraph makes four claims, each checked against the cited sections in this run.
+Claim: "Online games: Xbox multiplayer has used UDP 3074".
 
-Claim 1: The server can reply from the port it was sent to, back to the port the packets came from, as symmetric RTP recommends, and UDP does not require it.
+- `microsoft-gdk-udp` §Preferred UDP multiplayer port
+  > All iterations of XBOX consoles have allowed you to use UDP 3074. It’s a publicly registered, well-known port for multiplayer network traffic.
+- `microsoft-gdk-udp` §Preferred UDP multiplayer port
+  > Historically, the port has been confined to UDP 3074. However, in recent years, fallback logic has been introduced to increase the reliability of this port.
+- `iana-ports` §Registry
+  > xbox udp Xbox game port 3074
+- Note: defining standard. The IANA registry is the record that assigns service names and port numbers; its entry assigns UDP 3074 to the service named xbox. The same registry also lists TCP 3074 for it, which the claim does not deny.
+- Note: the claim leaves out that a console can now fall back to another port, or be set to one by its user, so a current game asks the console which port to use. The claim's past wording ("has used") does not say that 3074 is the only port today, so a beginner is not misled.
+- Note: the two sources are from different publishers. The Microsoft page is live in the current Xbox developer documentation, and the registry is the live one, last updated 2026-12-24.
+- Note: read in its place, after the OSI layer and before a router's memory, the fact stands on its own and contradicts neither neighbour.
 
-- `rfc-4961` §3
-  > A device supports symmetric RTP if it selects, communicates, and uses
-  > IP addresses and port numbers such that, when receiving a
-  > bidirectional RTP media stream on UDP port "A" and IP address "a", it
-  > also transmits RTP media for that stream from the same source UDP
-  > port "A" and IP address "a".
-- Note: RFC 4961 is the document that defines symmetric RTP and symmetric RTCP; it is a Best Current Practice and is neither obsoleted nor updated. When both ends follow it, the server sends from the port it receives on (16384) and the laptop receives on the port it sends from (50900), which is exactly the reply path the lesson describes.
-- `rfc-4961` §4
-  > For these reasons, it is RECOMMENDED that symmetric RTP and symmetric
-  > RTCP always be used for bidirectional RTP media streams.
-- `rfc-4961` §1
-  > However, UDP is not inherently bidirectional and UDP does not require
-  > using the same port for sending and receiving bidirectional traffic.
-- `rfc-768` §Fields
-  > Source Port is an optional field, when meaningful, it indicates the port
-  > of the sending process, and may be assumed to be the port to which a
-  > reply should be addressed in the absence of any other information.
-- Note: RFC 768 defines the UDP header fields; its wording ("may be assumed", "optional") agrees that replying to the source port is permitted, not required. A second independent document (RFC 768) confirms the reply-to-source-port point alongside RFC 4961.
+## The traced and unbacked items
 
-Claim 2: The home router keeps state for the pair for a while, which lets replies back in through NAT.
+### title — ✅
 
-- `rfc-8085` §3.5
-  > Per-flow state is typically created when the first packet
-  > crosses from the interior to the exterior, and while the state is
-  > present, NATs and firewalls will forward return traffic.
-- `rfc-4787` §4.3
-  > The mapping timer is defined as the time a mapping will stay active
-  > without packets traversing the NAT.
+- Note: it names the subject of every Learn part and claims nothing more.
 
-Claim 3: The standard says at least two minutes, except for some well-known destination ports.
+### units[0].name — ✅
 
-- `rfc-4787` §4.3
-  > REQ-5: A NAT UDP mapping timer MUST NOT expire in less than two
-  > minutes, unless REQ-5a applies.
-- `rfc-4787` §4.3
-  > For specific destination ports in the well-known port range
-  > (ports 0-1023), a NAT MAY have shorter UDP mapping timers that
-  > are specific to the IANA-registered application running over
-  > that specific destination port.
-- `rfc-8085` §3.5
-  > NATs
-  > require a state timeout of 2 minutes or longer [RFC4787].
-- Note: the exception is worded as the source words it (shorter timers permitted only for certain well-known destination ports), so no condition is dropped. RFC 4787's updates (RFC 6888, RFC 7857) were read for its timer requirement; neither changes the two-minute minimum.
+- Note: the same name as the title, with no further claim.
 
-Claim 4: During silences a call app may send small keep-alive packets to keep the path open.
+### units[0].overview.facts[0] (Overview fact "Used for") — ✅
 
-- `rfc-8085` §3.5
-  > Such specialized applications MAY
-  > send periodic keep-alive messages to attempt to refresh middlebox
-  > state (e.g., [RFC7675]).
-- `rfc-8445` §11
-  > An agent MUST send a keepalive on each candidate pair that is used
-  > for sending data if no packet has been sent on that pair in the last
-  > Tr seconds.
-- `rfc-8445` §11
-  > It SHOULD contain the FINGERPRINT attribute to aid in
-  > demultiplexing, but it SHOULD NOT contain any other attributes.
-- Note: RFC 8085 limits keep-alives to specialized applications such as media, and RFC 8445 sends them only when a pair has been quiet, so "during silences" and "may" match the sources; a STUN Binding Indication carrying at most one attribute supports "small".
+- Note: calls trace to why-1 (with why-2, which adds lookups to that use), online games to fact-8, DNS to why-2 and fact-3, and DHCP to deep-2 and fact-3. Nothing goes beyond them.
 
-- Note: currency, checked 2026-11-11 on each RFC Editor info page. RFC 768 is not obsoleted (updated by RFC 9868, transport options, which does not touch the source-port meaning); RFC 4961 is not obsoleted or updated; RFC 8085 is not obsoleted (updated by RFC 8899, PMTU discovery, unrelated to keep-alives or NAT state); RFC 4787 is not obsoleted (updated by RFC 6888 and RFC 7857, neither changing REQ-5); RFC 8445 is not obsoleted (updated by RFC 8863, ICE PAC, which does not change keepalives).
+### units[0].practice[0].prompt (question "lost-packet") — ✅
 
-## Sources
+- Note: the premise, a lost packet in a voice call over UDP, is the case lead-2 describes. It has no false premise.
 
-- `rfc-4787`: RFC Editor info page lists it as a Best Current Practice, not obsoleted; updates RFC 6888 and RFC 7857 read for the mapping timer. Checked 2026-11-11.
-- `rfc-4961`: RFC Editor info page lists it as a Best Current Practice, not obsoleted or updated. Checked 2026-11-11.
-- `rfc-768`: RFC Editor info page lists it as an Internet Standard, not obsoleted; updated only by RFC 9868. Checked 2026-11-11.
-- `rfc-8085`: RFC Editor info page lists it as a Best Current Practice, not obsoleted; updated only by RFC 8899. Checked 2026-11-11.
-- `rfc-8445`: RFC Editor info page lists it as Standards Track, not obsoleted; updated only by RFC 8863. Checked 2026-11-11.
+### units[0].practice[1].prompt (question "why-udp") — ✅
+
+- Note: the premise that calls use UDP is in lead-1, lead-3 and why-1, and the comparison with TCP is in lead-2 and why-4. Some calls fall back to TCP, but the ordinary case is plainly what is meant.
+
+## The sources
+
+- `iana-ports`: the live IANA registry, read in its XML form from iana.org on 2026-12-25. The registry's own date is 2026-12-24.
+- `microsoft-gdk-udp`: live on Microsoft's own Xbox documentation site, read on 2026-12-25 with no redirect and no archived or retired mark. It describes the current Game Development Kit.

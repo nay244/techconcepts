@@ -57,12 +57,15 @@ export const SOURCE_HOSTS: Record<SourceKind, readonly string[]> = {
   // Baeldung's computer-science tutorials joined with What is SSH: with Cloudflare's page, its "Introduction to SSH" is the second publisher that places SSH at an OSI layer.
   // Red Hat's blog joined with What is TLS: it puts SSL encryption at layer 6.
   // freeCodeCamp's article on the OSI model joined with IMAP's badge.
-  community: ['canonical.com', 'www.baeldung.com', 'www.redhat.com', 'www.freecodecamp.org'],
+  // Splunk's and ProSec's blogs joined with What is DHCP's badge: each puts DHCP at OSI layer 7.
+  community: ['canonical.com', 'www.baeldung.com', 'www.redhat.com', 'www.freecodecamp.org', 'www.splunk.com', 'www.prosec-networks.com'],
   // Three joined with What is HTTPS: what a browser shows and tries first is in its maker's own help pages
   // (Microsoft's and Google's), and what Let's Encrypt issues is in its own documentation.
   vendor: [
     'learn.microsoft.com', 'www.cisco.com', 'developers.cloudflare.com', 'docs.paloaltonetworks.com',
     'support.microsoft.com', 'support.google.com', 'letsencrypt.org',
+    // Microsoft's Xbox developer documentation moved here from learn.microsoft.com, whose copy is now an archive.
+    'docs.xbox.com',
     // Cloudflare's own explainer pages joined with What is ICMP: no other allowed host has a second vendor that places
     // ICMP at a layer. The site refuses a command-line read; the page reads in a browser.
     'www.cloudflare.com',    // Two joined with batch 3's mail lessons. Palo Alto's own explainer pages: with Cloudflare's, its "What Is Layer 7?"
@@ -473,9 +476,9 @@ export const SOURCES: SourceRegistry = defineSources([
     id: 'microsoft-gdk-udp',
     kind: 'vendor',
     short: 'Microsoft GDK',
-    title: 'Preferred local UDP multiplayer port networking APIs',
+    title: 'Preferred UDP multiplayer port',
     publisher: 'Microsoft',
-    url: 'https://learn.microsoft.com/en-us/gaming/gdk/docs/features/console/networking/game-mesh/preferred-local-udp-multiplayer-port-networking',
+    url: 'https://docs.xbox.com/build/console-features/networking/game-mesh/preferred-local-udp-multiplayer-port-networking',
   },
   {
     id: 'rfc-3611',
@@ -3499,6 +3502,22 @@ export const SOURCES: SourceRegistry = defineSources([
     title: 'Decyphering the OSI model of networking: 7 layers of bean dip',
     publisher: 'Red Hat',
     url: 'https://www.redhat.com/en/blog/osi-model-bean-dip',
+  },
+  {
+    id: 'splunk-osi-model',
+    kind: 'community',
+    short: 'Splunk blog',
+    title: 'The OSI Model: Understanding the Layered Approach to Network Communication',
+    publisher: 'Splunk',
+    url: 'https://www.splunk.com/en_us/blog/learn/osi-model.html',
+  },
+  {
+    id: 'prosec-dhcp',
+    kind: 'community',
+    short: 'ProSec blog',
+    title: 'DHCP: Dynamic Host Configuration Protocol explained',
+    publisher: 'ProSec',
+    url: 'https://www.prosec-networks.com/en/blog/dhcp/',
   },
   {
     id: 'rfc-5465',
