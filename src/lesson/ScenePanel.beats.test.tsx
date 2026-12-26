@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { act, fireEvent, render, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import tcpUdp from '../content/lessons/tcp-udp';
 import http from '../content/lessons/what-is-http';
 import tcp from '../content/lessons/what-is-tcp';
-import udp from '../content/lessons/what-is-udp';
 import { buildEntries, type AvailableSummary } from '../content/registry';
 import type { Lesson } from '../content/schema';
 import { internetTrack as track } from '../content/tracks';
@@ -75,7 +75,7 @@ test('going on to a lesson that plays as it always has leaves nothing of the bea
   const { container, rerender } = render(panel(tcp));
   const figure = container.querySelector('.stage__figure')!;
   expect(figure.getAttributeNames()).toContain('data-beats');
-  rerender(panel(udp));
+  rerender(panel(tcpUdp));
   expect(figure.getAttributeNames()).toEqual(['class']);
 });
 

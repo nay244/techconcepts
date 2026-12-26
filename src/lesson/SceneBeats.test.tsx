@@ -2,10 +2,14 @@
 import { act, render, renderHook } from '@testing-library/react';
 import { createRef } from 'react';
 import { expect, test, vi } from 'vitest';
+import dhcp from '../content/lessons/what-is-dhcp';
+import dns from '../content/lessons/what-is-dns';
 import http from '../content/lessons/what-is-http';
 import imap from '../content/lessons/what-is-imap';
+import ip from '../content/lessons/what-is-ip';
 import smtp from '../content/lessons/what-is-smtp';
 import tcp from '../content/lessons/what-is-tcp';
+import udp from '../content/lessons/what-is-udp';
 import type { Lesson, MessageEvent, SceneEvent } from '../content/schema';
 import { deriveState } from '../engine/timeline';
 import { playsInBeats } from '../scenes/beats';
@@ -226,8 +230,8 @@ test('in a pane of any height from 80 to 220px the window is whole, with the lin
         }
         const [three, narrow] = [kind.three, fit.room === 'narrow'];
         expect(hasHeight(fit), at).toBeGreaterThanOrEqual(fit.side ? WHOLE.side[three ? 'three' : 'two'] : WHOLE.under[!three ? 'two' : narrow ? 'narrow' : 'three']);
-        // Beside the map the line stands over it: who sent it to whom, and one line of the sentence at the least.
-        if (fit.side) expect(band.height - hasHeight(fit), at).toBeGreaterThanOrEqual(33 + 16);
+        // Beside the map the line stands over it: who sent it to whom, on two rows or on one, and one line of the sentence at the least.
+        if (fit.side) expect(band.height - hasHeight(fit), at).toBeGreaterThanOrEqual((fit.line === 'row' ? 17 : 33) + 16);
       }
   }
   expect(without).toBeGreaterThan(0);
@@ -275,10 +279,12 @@ test('SMTP: to and from Sam’s server the words keep over his name, wherever th
   }
 });
 
+/** The servers' names that are longer than "Web server", each letter 8.06px wide. */
+const LONGER: Record<string, [string, number]> = { pop3: ['Your mailbox', 96.7], imap: ['Your mailbox', 96.7], udp: ['Voice server', 96.7], dns: ['Name servers', 96.7], ftp: ['File server', 88.7] };
 /** The width of each place's name at 12px, and where its two ends are: `at` in the figure's units and `px` from there, as the browser had them for beats.css. */
 const nameEnds = (own: string, { alone, over, side, low, nameShift: { laptop, server } }: Fit): [name: string, wide: number, at: number, px: number][] => {
   const middle = alone && over;
-  const far: [string, number, number, number] = own === 'pop3' || own === 'imap' ? ['Your mailbox', 96.7, middle ? 446 : 523, middle ? server - 48.3 : -96.7] : ['Web server', 80.7, 443, server - 40.3];
+  const far: [string, number, number, number] = own in LONGER ? [...LONGER[own]!, middle ? 446 : 523, middle ? server - LONGER[own]![1] / 2 : -LONGER[own]![1]] : ['Web server', 80.7, 443, server - 40.3];
   return [
     ['Your laptop', 88.7, alone ? (over ? -4 : 160) : side || !low ? -64 : -4, alone ? (over ? laptop - 44.4 : -88.7) : side || !low ? 0 : -44.4],
     ...(own === 'smtp' ? ([['Your mail server', 129, over ? 355 : 380, server], ['Sam’s mail server', 137, over ? 523 : 495, over ? -137 : 0]] as [string, number, number, number][]) : [far]),
@@ -377,8 +383,8 @@ test('every sentence of every lesson stands whole in its place, at every size, w
   }
 });
 
-test('under the map the additions start below its last name: a mailbox has its port on a third line', () => {
-  for (const [id, last] of [['what-is-tcp', 250], ['what-is-pop3', 266], ['what-is-imap', 266], ['what-is-smtp', 300]] as const)
+test('under the map the additions start below its last name: a mailbox has its port on a third line, the name servers four, and your router its own under the laptop', () => {
+  for (const [id, last] of [['what-is-tcp', 250], ['what-is-pop3', 266], ['what-is-imap', 266], ['what-is-smtp', 300], ['what-is-udp', 250], ['what-is-dns', 282], ['what-is-ip', 294], ['what-is-dhcp', 294]] as const)
     for (const [w, h, least] of PANES) {
       const fit = fitOf(w, h, least, false, kindOf(others.get(id)!.units[0]!));
       if (fit.side || fit.names) continue;
@@ -406,8 +412,8 @@ test('SMTP: to and from Sam’s server the words keep off the internet’s name,
 });
 
 /** What the window's names and words take at 12px, in px, as Chromium measured them: in the page's type, and in its bold. A mono character is 0.632 of its size. */
-const SANS: Record<string, number> = { IP: 12.8, 'IP address': 56.7, 'not known yet': 73.1, Connection: 60.2, 'not open yet': 65.7, Request: 43.1, 'not sent yet': 61.7, Page: 26.6, 'nothing yet': 58.8, 'asked for': 48.2, 'sent, 120 bytes': 78.9, closing: 37.6, 'both closing': 64.7, 'Watcher sees': 71.1, 'open, not encrypted': 105, 'not encrypted': 72.6, 'setting up encryption': 111.8, 'setting up': 52.9, Certificate: 54.9, received: 44.3, 'Shared keys': 63.7, 'not made yet': 68.9, Server: 34.1, 'not checked yet': 83.3, 'public half sent': 81.1, 'certificate checked': 100.2, 'cert. checked': 70.5, Login: 29.3, 'not yet': 35.9, 'methods agreed': 86.2, 'making keys': 65, 'host key matches': 91.7, 'key matches': 65.7, 'asked, as alex': 73.4, 'key allowed': 61.1, 'signature sent': 74.8, Session: 41.1, 'shell asked for': 76.5, Message: 47.1, 'password sent': 75.4, From: 27.4, To: 12.3, 'on its way': 52.2, 'Next stop': 50.6, 'being looked up': 84.8, 'encryption asked for': 107.1, 'TLS asked for': 71.8, 'On the server': 71.4, 'not checked': 64.3, 'name sent': 55.2, 'On this laptop': 74.5, 'none yet': 45.2, 'not opened yet': 79, 'not opened': 60, 'On screen': 53.5, ', waiting': 43.5 };
-const BOLD: Record<string, number> = { '203.0.113.80': 72.6, open: 27.7, 'all arrived': 57.5, complete: 52.1, closed: 36.9, 'the name': 52.7, '198.51.100.7': 68.9, 'name and address': 103.1, 'name, IP': 50.4, 'both addresses': 86.2, addresses: 57, checked: 46.5, encrypted: 56, 'which site, not the page': 135.4, 'which site': 57, received: 47.4, made: 31, 'alex, with a key': 87.7, alex: 23.5, 'on your laptop': 81.6, accepted: 50.5, 'alex@example.net': 102.2, 'sam@example.org': 102.2, 'on your server': 80.4, 'mx.example.org': 89.7, 'on Sam’s server': 89.1, '2 messages': 66.8, empty: 35.2, 'the list': 39.6, 'message 2': 60.7, 'new mail': 50.6 };
+const SANS: Record<string, number> = { IP: 12.8, 'IP address': 56.7, 'not known yet': 73.1, Connection: 60.2, 'not open yet': 65.7, Request: 43.1, 'not sent yet': 61.7, Page: 26.6, 'nothing yet': 58.8, 'asked for': 48.2, 'sent, 120 bytes': 78.9, closing: 37.6, 'both closing': 64.7, 'Watcher sees': 71.1, 'open, not encrypted': 105, 'not encrypted': 72.6, 'setting up encryption': 111.8, 'setting up': 52.9, Certificate: 54.9, received: 44.3, 'Shared keys': 63.7, 'not made yet': 68.9, Server: 34.1, 'not checked yet': 83.3, 'public half sent': 81.1, 'certificate checked': 100.2, 'cert. checked': 70.5, Login: 29.3, 'not yet': 35.9, 'methods agreed': 86.2, 'making keys': 65, 'host key matches': 91.7, 'key matches': 65.7, 'asked, as alex': 73.4, 'key allowed': 61.1, 'signature sent': 74.8, Session: 41.1, 'shell asked for': 76.5, Message: 47.1, 'password sent': 75.4, From: 27.4, To: 12.3, 'on its way': 52.2, 'Next stop': 50.6, 'being looked up': 84.8, 'encryption asked for': 107.1, 'TLS asked for': 71.8, 'On the server': 71.4, 'not checked': 64.3, 'name sent': 55.2, 'On this laptop': 74.5, 'none yet': 45.2, 'not opened yet': 79, 'not opened': 60, 'On screen': 53.5, ', waiting': 43.5, 'Your voice': 53.6, 'nothing sent yet': 84.5, Acknowledged: 76.9, none: 26.2, 'Packet 5': 45.8, 'Sam’s voice': 61.3, Report: 35.5, Encoding: 48.8, 'being worked out': 91, 'MAC address asked for': 121.4, 'MAC asked for': 76.5, TTL: 20.1, 'your router': 57.2, 'starts fresh': 59.8, '.app': 22.4, 'techconcepts.app': 92.5, 'Your laptop': 60, 'hasn’t asked yet': 84.4, 'not asked': 51, 'waiting for the address': 120.2, waiting: 37.7, 'ask 192.0.2.20': 75.7, 'ask ns1, 198.51.100.40': 118, 'ask ns1': 38.2, Address: 42.7, Router: 34.7, DNS: 23.5, '192.168.1.100 offered': 110.4, offered: 37.4, '192.168.1.100 requested': 125.9, requested: 52.9, Lease: 31.2, 'asked to renew': 79.5, 'Ping to': 37.4, 'example.net': 64.5, Answer: 38.4, 'Round trip': 55.3, 'waiting for it': 65.2, 'Route to': 44.2, 'Hops found': 60.5, 'Hop 1': 30, 'probe sent': 56.4, ', 1 ms': 29.9, 'Hop 2': 31.6, ', 9 ms': 32.2, 'Hop 3': 32, ', 18 ms': 37.3, 'Hop 4': 32.4, ', 27 ms': 37.7, 'Hop 5': 32.1, ', 31 ms': 36.8, '203.0.113.99': 67.2, 'Answer from': 66.1, 'nobody yet': 57.5, 'For commands': 78.4, 'no connection yet': 93.6, 'For the file': 57.3, 'Watcher reads': 75.8, 'port 50000, not open': 116, 'port 50000': 63.3, 'sending report.pdf': 97.3, 'sending it': 52.1, 'not known': 53.7 };
+const BOLD: Record<string, number> = { '203.0.113.80': 72.6, open: 27.7, 'all arrived': 57.5, complete: 52.1, closed: 36.9, 'the name': 52.7, '198.51.100.7': 68.9, 'name and address': 103.1, 'name, IP': 50.4, 'both addresses': 86.2, addresses: 57, checked: 46.5, encrypted: 56, 'which site, not the page': 135.4, 'which site': 57, received: 47.4, made: 31, 'alex, with a key': 87.7, alex: 23.5, 'on your laptop': 81.6, accepted: 50.5, 'alex@example.net': 102.2, 'sam@example.org': 102.2, 'on your server': 80.4, 'mx.example.org': 89.7, 'on Sam’s server': 89.1, '2 messages': 66.8, empty: 35.2, 'the list': 39.6, 'message 2': 60.7, 'new mail': 50.6, '60': 15.4, '61': 12.5, '63': 14.7, '64': 15, none: 27.4, lost: 21.1, 'not sent again': 80.6, 'not resent': 57.3, '1 of 6 lost': 56.4, adapted: 45.7, '192.168.1.100': 74.2, '00:00:5E:00:53:01': 105.7, '198.51.100.23': 76.6, 'has the address': 89.2, 'has it': 31.4, '192.168.1.1': 58.4, '192.0.2.53': 57.7, '24 hours, renewed': 103.4, renewed: 47.1, 'a reply': 38.5, '31 ms': 32.9, '198.51.100.1': 67.4, '198.51.100.129': 81.2, '203.0.113.1': 62.1, 'example.net': 69.3, 'can’t be reached': 93.3, unreachable: 68.7, 'the greeting': 68.9, 'your user name': 86.3, 'name and password': 111.8, 'your password': 80.6, 'report.pdf sent': 84.4, 'file sent': 46.4, 'password and file': 99.5, 'the file too': 62.3, 'user name': 57.5 };
 
 test('the window’s words fit it, at every size', () => {
   const own = imap.units[0]!;
@@ -430,8 +436,16 @@ test('the window’s words fit it, at every size', () => {
         if (screen !== null) return;
         for (const row of rows) {
           const words = wordsOf(row, rows, fit);
-          if (words === null || Array.isArray(row.value)) continue;
           const narrow = fit.room === 'narrow';
+          if (Array.isArray(row.value)) {
+            // Each chip's mono, its edges and the 3px between two; its word under a map only where there is width for it (beats.css).
+            const word = fit.side || fit.room === 'wide' ? { missing: 42.1, held: 23.6, unread: 37.4, lost: 20 } : {};
+            const wide = row.value.reduce((sum, c) => sum + 3 + 10 + c.n.length * 0.632 * 12 + (c.word !== undefined && c.word in word ? 4 + word[c.word as keyof typeof word]! : 0), -3);
+            const label = Math.max(...(narrow ? [row] : rows).map((r) => (SANS[r.label]! / 12) * (fit.room === 'wide' && !fit.close ? 13 : 12)));
+            expect(wide + label + (narrow ? 5 + 12 : fit.room === 'phone' ? 6 + 16 : (fit.close ? 10 : 12) + 18), `${unit.id} ${key} ${w}×${h}: ${row.label}`).toBeLessThanOrEqual(fit.has);
+            continue;
+          }
+          if (words === null) continue;
           const size = fit.room === 'wide' && !fit.close ? 13 : 12;
           const type = (text: string, table: Record<string, number> = SANS) => (table[text]! / 12) * size;
           const wide = (row.value.tone !== 'is' ? type(words.text) : narrow ? type(words.text, BOLD) : words.text.length * 0.632 * size) + (words.then === '' ? 0 : type(words.then));
@@ -472,4 +486,48 @@ test('TCP: the piece asked for again is marked until it is taken in, and not aft
     [...render(<SceneBeats unit={own} step={own.steps[step]!} derived={deriveState(tcp, step + 1, index)} flight={own.steps[step]!.events[index]!} taken={taken} speed={1} fit={fitOf(769, 498)} tag={createRef()} />).container.querySelectorAll('[data-asked]')].map((el) => el.firstChild!.textContent);
   expect(asked(false)).toEqual(['2']);
   expect(asked(true)).toEqual([]);
+});
+
+/** D33 (prototypes/d33-beats.md): a message of a lesson, by its id, on its way or taken in. */
+const during = (lesson: Lesson, id: string, taken: boolean, size: [number, number] = [769, 498]) => {
+  const own = lesson.units[0]!;
+  const step = own.steps.findIndex((s) => s.events.some((e) => e.id === id));
+  const index = own.steps[step]!.events.findIndex((e) => e.id === id);
+  return render(<SceneBeats unit={own} step={own.steps[step]!} derived={deriveState(lesson, step + 1, index)} flight={own.steps[step]!.events[index]!} taken={taken} speed={1} fit={fitOf(...size, size[1], false, kindOf(own))} tag={createRef()} />).container;
+};
+const news = (box: Element) => [...box.querySelectorAll('dd[data-fresh]')].map((el) => el.textContent);
+
+test('UDP: the packet is not said to be lost before it is, and then nothing asks for it', () => {
+  expect(line(during(udp, 'm5', false)).slice(0, 4)).toEqual(['Request', 'Laptop to Voice server', '1 of 2', 'Sends the next 20 milliseconds.']);
+  expect(has(during(udp, 'm5', false))).not.toContain('lost');
+  expect(line(during(udp, 'm5', true))).toEqual(['Lost on the way', 'Laptop to Voice server', '1 of 2', 'Sends the next 20 milliseconds. This one is lost.']);
+  expect(has(during(udp, 'm5', true))).toContain('Packet 5 lost');
+  expect(has(during(udp, 'm6', false))).toContain('Packet 5 lost');
+  expect(has(during(udp, 'm6', true))).toContain('Packet 5 not sent again');
+});
+
+test('IP: what a router writes shows as it sends the packet on, and is not told again as it lands', () => {
+  expect(news(during(ip, 'm4', false))).toEqual(['198.51.100.23', '63']);
+  // The provider's router takes nothing of it away by landing: what is new stays new.
+  expect(news(during(ip, 'm4', true))).toEqual(['198.51.100.23', '63']);
+  // At the web server only the TTL is.
+  expect(news(during(ip, 'm5', true))).toEqual(['60']);
+  const reply = during(ip, 'm6', false);
+  expect([reply.querySelector('.beats__bar')!.textContent, ...news(reply)]).toEqual(['The reply', '203.0.113.80', '198.51.100.23', 'starts fresh']);
+  // The laptop does not have the reply until it lands.
+  expect([false, true].map((taken) => during(ip, 'm7', taken, [543, 330]).querySelector('.beats__lead') !== null)).toEqual([false, true]);
+});
+
+test('a broadcast goes to every device, in a word and in the line', () => {
+  for (const [lesson, id] of [[dhcp, 'm1'], [dhcp, 'm3'], [ip, 'm1']] as const) {
+    const box = during(lesson, id, false);
+    expect(line(box).slice(0, 2)).toEqual(['Broadcast', 'Laptop to every device']);
+    expect(box.querySelector('.beats__tag')).toHaveAttribute('data-kind', 'broadcast');
+  }
+});
+
+test('the name servers step back while the resolver talks to the laptop, then the two it does not ask; a router on the way is no server', () => {
+  expect([1, 2, 3, 4, 5].map((p) => backOf(dns.units[0]!, deriveState(dns, p, 0)))).toEqual(['site', 'tld auth laptop', 'root auth laptop', 'root tld laptop', 'site']);
+  expect(backOf(ip.units[0]!, deriveState(ip, 2, 0)).split(' ')).toContain('site');
+  expect(backOf(ip.units[0]!, deriveState(ip, 4, 0)).split(' ')).not.toContain('site');
 });

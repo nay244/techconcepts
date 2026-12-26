@@ -54,6 +54,8 @@ function lessonOf(f: Fixture): Lesson {
   const unit = lesson.units[0]!;
   const template = unit.steps[0]!;
   lesson.slug = f.slug;
+  // An id of its own: What is IP's is one of those that play in beats (src/scenes/beats.ts).
+  unit.id = f.slug;
   unit.scene = structuredClone(f.scene);
   unit.steps = f.steps.map((s, i) => ({ ...structuredClone(template), id: `step-${i + 1}`, title: s.title, events: structuredClone(s.events) }));
   for (const step of unit.steps) delete step.status;

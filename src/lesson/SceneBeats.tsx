@@ -1,4 +1,5 @@
 import { Fragment, useLayoutEffect, useMemo, useState, type CSSProperties, type RefObject } from 'react';
+import { NET_MAP_BASE_PLACES, NET_MAP_LAYERS } from '../art/scenes/net-map-layers';
 import type { MessageEvent, SceneEvent, Step, Unit } from '../content/schema';
 import { applyTableEvent, initialTables, tablesOf } from '../engine/tables';
 import type { DerivedState } from '../engine/timeline';
@@ -61,8 +62,8 @@ const FRAME = { x: -98, y: -60, w: 685, h: 378 };
 const PLATES = { from: -75, to: 523, bottom: 206 };
 const FIRST = -30;
 const LAST = { full: 250, names: 232 };
-/** Your mailbox has a third line in its callout: its port. */
-const MAIL = { full: 266, names: 232 };
+/** A server's callout begins here, and your router's, where the lesson gives it one, lower: a line takes 16 (net-map.ts). So your mailbox's three lines end at 266. */
+const CALL = { server: 234, router: 262, line: 16 };
 /** The same where a second server stands in front of the internet (SMTP's, `smtp:in`): its plate, and its name under that. */
 const DEEP = { full: 300, names: 300 };
 /** Over the first callout's baseline: its letters and 2px, as HTTP has it, or 8px of clear space. */
@@ -98,7 +99,10 @@ export type Said = { plain: string; way: string; tag: string; mark: string; coun
 /** What a unit asks of the fit: where its map ends, a window of three rows, and room for each of its sentences. */
 export interface Kind {
   deep: boolean;
+  /** The server's name is longer than "Web server", as "Your mailbox" is: on a small map it ends where its plate does. */
   mail: boolean;
+  /** The last baselines of the map's callouts, with all their lines and with their names alone. */
+  last: { full: number; names: number };
   far: boolean;
   three: boolean;
   phone?: { has: number; narrow: number };
@@ -107,18 +111,27 @@ export interface Kind {
 const PLAIN: Kind = {
   deep: false,
   mail: false,
+  last: LAST,
   far: false,
   three: false,
   says: [{ plain: 'Answers that example.net is at 203.0.113.80.', way: 'DNS resolver to Laptop', tag: 'ANSWER', mark: 'Reply', count: '2\u00a0of\u00a02' }],
 };
-const wayOf = (unit: Unit, { from, to }: MessageEvent): string => [from, to].map((place) => unit.scene.parties.find((p) => p.place === place)?.label ?? place).join(' to ');
+const wayOf = (unit: Unit, { from, to, kind }: MessageEvent): string =>
+  [from, to].map((place) => (kind === 'broadcast' && place === to ? 'every device' : (unit.scene.parties.find((p) => p.place === place)?.label ?? place))).join(' to ');
+/** The word by the mark: the log's own; a broadcast's is short, for who it goes to stands beside it. */
+const markOf = (unit: Unit, mark: MessageEvent['kind'] | 'dropped'): string => (mark === 'broadcast' ? 'Broadcast' : (unit.scene.log.legend.find((l) => l.kind === mark)?.label ?? ''));
 const kinds = new WeakMap<Unit, Kind>();
 export function kindOf(unit: Unit): Kind {
   const known = kinds.get(unit);
   if (known !== undefined) return known;
+  const deep = unit.scene.layers.includes('smtp:in');
+  const servers = unit.scene.layers.map((l) => NET_MAP_LAYERS[l]!.lines);
+  const lines = unit.scene.labels.router?.split('\n').length;
+  const full = Math.max(LAST.full, ...servers.map((s) => CALL.server + CALL.line * (s.length - 1)), ...(lines === undefined ? [] : [CALL.router + CALL.line * lines]));
   const kind: Kind = {
-    deep: unit.scene.layers.includes('smtp:in'),
-    mail: unit.scene.layers.some((l) => l.endsWith(':mail')),
+    deep,
+    mail: !deep && servers.some(([name]) => name!.text.length > 'Web server'.length),
+    last: deep ? DEEP : { full, names: LAST.names },
     far: unit.scene.layers.some((l) => FAR.includes(l)),
     three: Object.keys(windowOf(unit).rows).length > 2,
     phone: windowOf(unit).phone,
@@ -126,7 +139,7 @@ export function kindOf(unit: Unit): Kind {
       const messages = s.events.filter((e): e is MessageEvent => e.type === 'message');
       return messages.map((m, i) => {
         const mark = m.outcome === 'dropped' ? 'dropped' : m.kind;
-        return { plain: m.plain, way: wayOf(unit, m), tag: m.tag, mark: unit.scene.log.legend.find((l) => l.kind === mark)?.label ?? '', count: `${i + 1}\u00a0of\u00a0${messages.length}` };
+        return { plain: m.plain, way: wayOf(unit, m), tag: m.tag, mark: markOf(unit, mark), count: `${i + 1}\u00a0of\u00a0${messages.length}` };
       });
     }),
   };
@@ -216,11 +229,11 @@ function highUnder({ says }: Kind, room: Fit['room'], column: number, line: Fit[
 type Map = Pick<Fit, 'scale' | 'x' | 'y' | 'names' | 'low'> & { foot: number };
 
 /** The map with its additions under it, which need `need`: where it always stood if they fit there; in a lower pane it gives up its empty edges first, then a little size. */
-function over(w: number, h: number, { deep, mail, far, three }: Kind, need: number): Map {
+function over(w: number, h: number, { deep, last: ends, far, three }: Kind, need: number): Map {
   const most = Math.min(w / FRAME.w, h / FRAME.h, LARGEST);
   const head = HEAD[three ? 'three' : 'two'];
   const names = h < NAMES_UNDER.h || most < NAMES_UNDER[far ? 'far' : 'scale'];
-  const last = (deep ? DEEP : mail ? MAIL : LAST)[names ? 'names' : 'full'];
+  const last = ends[names ? 'names' : 'full'];
   const x = (scale: number) => (w - FRAME.w * scale) / 2 - FRAME.x * scale;
   const top = (h - FRAME.h * most) / 2;
   const foot = top + (last - FRAME.y) * most + 4;
@@ -409,6 +422,8 @@ const NAME = { y: 76, from: 380, to: 526, w: 130 };
 const SAM = 300;
 /** On a smaller map than this SMTP's five names run into each other, so it names the places its step touches. */
 export const TIGHT = 0.34;
+/** On a smaller one your router's name, 42 units under the laptop's, touches it. */
+export const TINY = 0.3;
 
 /**
  * Where a message's words stand: inside the pane, and clear of the column beside the map. To and from a server they keep to one
@@ -504,7 +519,7 @@ export function useFit(box: RefObject<HTMLElement | null>, on: boolean, unit: Un
 export function backOf(unit: Unit, derived: DerivedState): string {
   if (derived.slot.kind !== 'step') return '';
   const touched = new Set(derived.events.flatMap((e) => (e.type === 'message' ? [e.from, e.to] : [])));
-  const servers = unit.scene.parties.map((p) => p.place).filter((p) => p !== 'laptop' && p !== 'resolver');
+  const servers = unit.scene.parties.map((p) => p.place).filter((p) => !NET_MAP_BASE_PLACES.includes(p));
   // Of several servers (SMTP's two), each steps back on its own.
   const still = servers.filter((p) => !touched.has(p));
   return [...(touched.has('resolver') ? [] : ['resolver']), ...(still.length === servers.length ? ['site'] : still), ...(touched.has('laptop') || touched.size === 0 ? [] : ['laptop'])].join(' ');
@@ -613,31 +628,35 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
   const landed = messages.findLast((m) => derived.log.some((r) => r.eventId === m.id)) ?? null;
   // Back from the Sequence view while the step's first message is on its way: it is not replayed, and the line still says what it is.
   const now = moving ?? landed ?? messages[0] ?? null;
-  // A lost message is lost only once it is: until then the line is its sentence as far as the comma, and its mark a reply's or a request's.
+  // A lost message is lost only once it is: until then the line is its sentence as far as the comma or the first full stop, and its mark a reply's or a request's.
   const lost = now?.outcome === 'dropped' && (now !== moving || taken);
-  const plain = now?.outcome === 'dropped' && !lost ? now.plain.replace(/, .*$/, '.') : now?.plain;
+  const plain = now?.outcome === 'dropped' && !lost ? now.plain.replace(/[,.] .*$/, '.') : now?.plain;
   const way = now === null ? '' : wayOf(unit, now);
   const mark = lost ? ('dropped' as const) : now?.kind;
   const count = now === null ? '' : `${messages.indexOf(now) + 1}\u00a0of\u00a0${messages.length}`;
   const window = windowOf(unit);
   const key = moving === null ? '' : `${moving.id} ${moving.tag}`;
-  const before = lookOf(window, keysOf(derived));
-  const shown = taken || (window.leaves?.includes(key) ?? false);
-  const look = shown ? lookOf(window, [...keysOf(derived), key]) : before;
+  const keys = keysOf(derived);
+  const shown = taken || Object.hasOwn(window.off ?? {}, key);
+  const look = taken ? lookOf(window, [...keys, key]) : lookOf(window, keys, key);
+  // What it is compared with: what the message changed as it set off is no longer news once it changes something more by landing.
+  const before = lookOf(window, keys, taken && Object.hasOwn(window.changes, key) ? key : undefined);
   const isNew = (row: Row) => shown && !same(row, look.rows, before.rows, fit);
-  const fresh = shown && (JSON.stringify(look.screen) !== JSON.stringify(before.screen) || look.here !== before.here || look.lock !== before.lock || look.rows.some(isNew));
+  const fresh = shown && (JSON.stringify(look.screen) !== JSON.stringify(before.screen) || look.here !== before.here || look.name !== before.name || look.lock !== before.lock || look.rows.some(isNew));
   const asked = taken && moving?.kind === 'response' ? null : (window.asks?.[key] ?? null);
   const { band } = fit;
   // From the laptop's near corner on the map, straight to what the browser has: down, or across to the column beside it.
   const lead = { x: fit.x - 58.5 * fit.scale, y: fit.y + 131 * fit.scale };
 
   const { three } = kindOf(unit);
+  // Where your router has all its lines they stand between the laptop and the window, and the line would run through them.
+  const routed = unit.scene.labels.router !== undefined;
   const long = three && now !== null ? longOf({ plain: now.plain, way }) : undefined;
   const both = fit.has >= 240;
 
   return (
     <div className="beats" data-three={three ? '' : undefined} style={{ '--beat': 1 / speed } as CSSProperties}>
-      {look.here && !fit.alone ? (
+      {look.here && !fit.alone && !(routed && !fit.names) ? (
         <svg className="beats__lead" aria-hidden="true" focusable="false">
           <path d={`M${lead.x} ${lead.y}${fit.side ? `H${band.left + band.width}` : `V${band.top}`}`} />
           <circle cx={lead.x} cy={lead.y} r={2} />
@@ -645,10 +664,10 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
       ) : null}
       <div className="beats__band" style={{ left: band.left, top: band.top, width: band.width, height: band.height }}>
         {fit.alone ? null : (
-          <div className="beats__has" role="img" style={{ width: fit.has, height: fit.hasHeight }} aria-label={`${window.spoken ?? `${window.name}, at ${window.address}`}: ${describe(look)}.`} data-new={fresh ? '' : undefined}>
+          <div className="beats__has" role="img" style={{ width: fit.has, height: fit.hasHeight }} aria-label={`${window.spoken ?? `${look.name}${window.address === undefined ? '' : `, at ${window.address}`}`}: ${describe(look)}.`} data-new={fresh ? '' : undefined}>
             <p className="beats__bar">
-              {both || window.alone === 'name' ? <b>{window.name}</b> : null}
-              {both || window.alone === 'address' ? <span>{look.lock ? <Padlock /> : null}{window.address}</span> : null}
+              {both || window.alone === 'name' ? <b>{look.name}</b> : null}
+              {window.address !== undefined && (both || window.alone === 'address') ? <span>{look.lock ? <Padlock /> : null}{window.address}</span> : null}
             </p>
             {look.screen === null ? null : 'terminal' in look.screen ? (
               <pre className="beats__term">{look.screen.terminal}{look.screen.terminal.includes('\n') ? null : <i />}</pre>
@@ -698,7 +717,7 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
               <p className="beats__who">
                 <span className="beats__kind" data-kind={mark}>
                   <Glyph kind={mark!} />
-                  {fit.alone ? <b>{now.tag}</b> : <span>{unit.scene.log.legend.find((l) => l.kind === mark)?.label}</span>}
+                  {fit.alone ? <b>{now.tag}</b> : <span>{markOf(unit, mark!)}</span>}
                 </span>
                 {fit.way ? <span className="beats__way">{way}</span> : null}
                 <span className="beats__count">{count}</span>

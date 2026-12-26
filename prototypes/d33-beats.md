@@ -1,0 +1,185 @@
+# D33: the Network pane, one beat at a time, for the last six lessons
+
+UDP, IP, DNS, DHCP, ICMP and FTP of How the Internet Works take D31's approved design ([d31-network-pane.md](d31-network-pane.md)) as D32 carried it ([d32-beats.md](d32-beats.md)): the same small window, the same line, the same pace rules, the same map. Designed in the page itself, `/how-the-internet-works/what-is-<lesson>?step=1…`. All fourteen lessons of the track now play this way. The eight finished ones do not move, nor does Networking's own DHCP lesson, whose unit has the same id and a figure of its own.
+
+## The six windows
+
+Every row is keyed to the message that changes it, in `src/lesson/beats-windows.ts`. "Off" is what shows as a message sets off; everything else shows once its message has been taken in.
+
+### UDP: "Your call", with Sam
+
+Rows: Connection, Your voice, Acknowledged.
+
+| Step | What changes |
+|---|---|
+| 1 | Connection is "none" from the start and stays so. Your voice: 1 |
+| 2 | Your voice: 1 2 3 4. Acknowledged stays "none" |
+| 3 | Packet 5 is lost on the way: "Packet 5: lost" takes Connection's row, and Your voice reads 1–4, then 5 in a dashed red box. As packet 6 lands: "not sent again" |
+| 4 | Sam's voice 1 2 3 takes Packet 5's row |
+| 5 | Report "1 of 6 lost" takes Acknowledged's row; then Encoding "adapted", and Your voice has 7 |
+
+The absence is seen three ways: "Acknowledged: none" stands through four steps while packets land; the lost box is never filled, where TCP's is; and "lost" becomes "not sent again" while nothing comes back on the map.
+
+### IP: "Your packet", then "The reply"
+
+Rows: From, To, and Next stop, which becomes TTL.
+
+| Step | What changes |
+|---|---|
+| 1 | From 192.168.1.100, To 203.0.113.80, Next stop "being worked out" |
+| 2 | Off: Next stop "your router"; then "MAC address asked for"; then 00:00:5E:00:53:01 |
+| 3 | Off: TTL 64 |
+| 4 | Off, at your router: From becomes 198.51.100.23 and TTL 63, and both light. To does not. At example.net: TTL 60 |
+| 5 | Off, at example.net: the window is "The reply", From 203.0.113.80, To 198.51.100.23, TTL "starts fresh". At your router: 61. Off, at your router: To becomes 192.168.1.100, TTL 60 |
+
+The line that joins the window to the laptop is there while the laptop has the packet, and again when it has the reply.
+
+### DNS: "DNS resolver", 192.0.2.53
+
+Rows: .app, techconcepts.app, Your laptop. It is the resolver's window, so no line joins it to the laptop.
+
+| Step | What changes |
+|---|---|
+| 1 | Your laptop: "hasn't asked yet", then "waiting for the address", which stands until step 5 |
+| 2 | .app: "ask 192.0.2.20" |
+| 3 | techconcepts.app: "ask ns1, 198.51.100.40" |
+| 4 | techconcepts.app: 198.51.100.7, in bold: the answer, where the two before were referrals |
+| 5 | Your laptop: "has the address" |
+
+On the map the two name servers a step does not ask step back, so the one being asked is seen.
+
+### DHCP: "Your laptop's settings"
+
+Rows: Address, Router, DNS.
+
+| Step | What changes |
+|---|---|
+| 1 | All three "none yet" |
+| 2 | Address "asked for" |
+| 3 | Address "192.168.1.100 offered", Router and DNS "offered" |
+| 4 | Address "192.168.1.100 requested" |
+| 5 | All three fill in, in bold, at once: only now are they the laptop's |
+| 6 | Lease takes DNS's row: "asked to renew", then "24 hours, renewed" |
+
+### ICMP: "Your terminal", ping, traceroute
+
+Rows: Ping to, Answer, Round trip; then Route to, Hops found, and the hop being looked for.
+
+| Step | What changes |
+|---|---|
+| 1 | Answer "waiting for it" |
+| 2 | Answer "a reply", Round trip "31 ms" |
+| 3 | Route to example.net; Hop 1 "probe sent", then 192.168.1.1, 1 ms, and Hops found: 1 |
+| 4 | Hop 2, the same way; Hops found: 1 2 |
+| 5 | Hops 3, 4 and 5; Route to turns bold as example.net answers |
+| 6 | Ping to 203.0.113.99, Answer "waiting for it", then "can't be reached", Answer from 203.0.113.1 |
+
+### FTP: "Your file app", files.example.net
+
+Rows: For commands, For the file, Watcher reads.
+
+| Step | What changes |
+|---|---|
+| 1 | For commands "asked for", "open". Watcher reads "the greeting" |
+| 2 | Watcher reads "your user name", then "name and password" |
+| 3 | For the file "port 50000, not open" |
+| 4 | For the file "asked for", "open" |
+| 5 | Off: For the file "sending report.pdf"; then "report.pdf sent", and Watcher reads "password and file"; then For the file "closed" |
+| 6 | For commands "closed" |
+
+## What is new in the system, and why
+
+Each is one general means that any lesson may use.
+
+1. **A change as a message sets off** (`off`). SMTP's "on its way" was a list of two exceptions; IP needs a router to write on the packet before it sends it on. One map holds both, and SMTP's behaviour is the same.
+2. **The window's name may change, it may have no address, and it may be another's** (`name`, `address`, `here`). A packet has no address of its own beside its name, a reply is another packet, and the resolver's window is not the laptop's.
+3. **Broadcasts play in beats.** The ring spreads during the ride. The line says "Broadcast" and "Laptop to every device"; the moving words have the log's pink and its mark. With reduced motion the ring stands still, as it did.
+4. **A numbered box may be lost** (`lost`): dashed, in the red of "Lost on the way", and never filled.
+5. **A sentence about a lost message is cut at its first full stop as well as at a comma**, so UDP's "This one is lost." comes when it is.
+6. **Longer names of servers** ("Voice server", "Name servers", "File server") stand as "Your mailbox" does on a small map. The last line under the map is worked out from each lesson's callouts instead of being named lesson by lesson.
+7. **"Your router" has a callout of its own** in IP and DHCP. With all its lines it stands over the window, and the line from the laptop, which would run through it, is not drawn there. On a small map its name stands over the router; on a map under 0.3 of its size it goes (`data-tiny`).
+8. **Of several servers each steps back by itself**, now DNS's three towers too.
+9. **The switch looks at the map as well as the unit's id**: Networking's DHCP shares `dhcp`.
+
+## Pace, at 1×
+
+D32's rules, unchanged. Seconds a step, now (before):
+
+| Lesson | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| UDP | 3.9 (2.0) | 7.1 (3.6) | 5.5 (2.7) | 9.9 (4.4) | 8.4 (4.0) | |
+| IP | still | 6.6 (2.2) | 3.0 (1.1) | 6.5 (2.8) | 7.4 (3.0) | |
+| DNS | 3.8 (1.9) | 7.5 (3.8) | 7.7 (4.0) | 7.9 (4.2) | 4.5 (1.9) | |
+| DHCP | still | 3.0 (1.1) | 3.7 (1.1) | 3.0 (1.1) | 3.7 (1.1) | 6.6 (2.2) |
+| ICMP | 3.9 (2.0) | 4.6 (2.0) | 6.6 (2.2) | 7.2 (2.8) | 18.8 (7.2) | 7.8 (3.4) |
+| FTP | 12.1 (5.6) | 14.9 (7.2) | 8.4 (4.0) | 16.0 (7.6) | 11.1 (5.2) | 8.4 (4.0) |
+
+## Sizes
+
+- D32's rules hold: the window is whole with every sentence whole, or it is not there.
+- Each window's width on a phone: UDP 184 (170 on the narrowest), IP 204 (184), DNS 206 (180), DHCP 177 (162), ICMP 190 (178), FTP 200 (174).
+- A phone's short forms are in brackets in the list below. On a phone a box has no word in it, so a lost packet's row says "lost".
+
+## Strings written here, for a fact-check
+
+Short forms are in brackets. Each is followed by what it rests on in the lesson.
+
+- **Shared:** "Broadcast", "Laptop to every device": IP step 2 and DHCP's hook, "a message to every device on the network at once".
+- **UDP**
+  - "Your call", "with Sam": the scene's "In a call with Sam".
+  - Connection "none": step 1, "it sends without setting up a connection".
+  - Your voice "nothing sent yet"; boxes 1 to 7: the packets' own numbers in the table.
+  - Acknowledged "none": step 2, "UDP sends no acknowledgment for them".
+  - "lost"; Packet 5 "lost", "not sent again" ("not resent"): step 3, "A lost packet is not sent again".
+  - Sam's voice: step 4.
+  - Report "1 of 6 lost": step 5's message.
+  - Encoding "adapted": step 5, "here it adapts its encoding".
+- **IP**
+  - "Your packet", "The reply"; From, To and TTL with their values: the lesson's table, row by row.
+  - Next stop "being worked out": step 1's line. "your router": step 1, "Anything for outside the network goes to the default gateway, which is your router". "MAC address asked for" ("MAC asked for") and 00:00:5E:00:53:01: step 2.
+  - TTL "starts fresh": the reply is a new packet, and the lesson's facts say the TTL is "set by the sender".
+- **DNS**
+  - "DNS resolver", 192.0.2.53: the scene's parties.
+  - ".app" and "techconcepts.app" "not known yet" ("not known"): step 1, "It finds nothing for this name".
+  - "ask 192.0.2.20", "ask ns1, 198.51.100.40" ("ask ns1"), 198.51.100.7: the lesson's table.
+  - Your laptop "hasn't asked yet" ("not asked"), "waiting for the address" ("waiting"), "has the address" ("has it"): steps 1 and 5.
+- **DHCP**
+  - "Your laptop's settings": the table's title. Address, Router, DNS "none yet": step 1.
+  - "asked for": step 2. "192.168.1.100 offered" ("offered"), "192.168.1.100 requested" ("requested"): the table's Offered and Requested.
+  - The three values: the table's In use, step 5, "only now does the laptop use the address".
+  - Lease "asked to renew", "24 hours, renewed" ("renewed"): step 6.
+- **ICMP**
+  - "Your terminal", "ping, traceroute": step 1, "in a terminal"; step 3.
+  - Ping to example.net and 203.0.113.99; Answer "none yet", "waiting for it" ("waiting"), "a reply"; Round trip "not known yet", "31 ms": steps 1, 2 and 6.
+  - Route to; Hops found "none yet" and 1 to 5; Hop 1 to Hop 5 "probe sent", then the addresses and times of the table: steps 3 to 5. "Hops : 5, counting example.net" is step 5's.
+  - Answer "can't be reached" ("unreachable"), Answer from "nobody yet", 203.0.113.1: step 6.
+- **FTP**
+  - "Your file app", files.example.net: step 1.
+  - For commands, For the file: the scene's title. "no connection yet" ("none yet"), "asked for", "open", "closed": steps 1, 4, 5 and 6.
+  - "port 50000, not open" ("port 50000"): step 3. "sending report.pdf" ("sending it"), "report.pdf sent" ("file sent"): step 5.
+  - Watcher reads "nothing yet", "the greeting", "your user name" ("user name"), "name and password" ("your password"), "password and file" ("the file too"): the table's rows.
+
+**Moments to check, beside the words:**
+
+- UDP: "lost" shows when packet 5 is lost. It is what happened, not what the laptop knows: the laptop hears of it from step 5's report.
+- UDP: a voice box shows when its packet reaches the server.
+- FTP: "open" shows as each SYN-ACK lands, as in D32 (RFC 9293 §3.5). The map draws its line one message later, at the ACK, as it does in the eight.
+- FTP: "closed" for the file shows as the laptop's FIN lands, where the lesson's own cue closes the line.
+- FTP: "what a watcher reads" grows as each message arrives.
+- IP: TTL 60 shows as the packet arrives at example.net: the line says "Each router takes 1 off".
+
+## Still weak
+
+- **UDP's window knows more than the laptop** at step 3 (above).
+- **On a phone** "Address: offered" leaves the address to the line beside it, and a lost box has its word only in its row.
+- **A change seen away from the laptop lights for 1.3 s**, not 2, by D32's rule. It then stays in the window, unlit.
+- **DHCP's map** has no right-hand plate, so that side of the pane is empty, as it was.
+- **IP and DHCP at full size** have no line from the laptop to the window: the router's three lines stand there.
+- D32's own list holds: the smallest phones, 200% zoom, and panes under 300px high.
+
+## Checks
+
+- `src/lesson/beats-windows.test.ts`: each of the six, row by row; UDP's gap is never filled; IP's destination never changes on the way out; no DHCP setting is bold before the ACK; ICMP's list grows only as an answer lands; FTP's two connections open and close by themselves.
+- `src/lesson/SceneBeats.test.tsx`: D32's measures over all fourteen, and the numbered boxes in their window; UDP's line before and after the loss; what a router writes, and that it is not told twice; the broadcast's line; which places step back.
+- `src/scenes/drivers/net-map.beats.test.ts`: every message of the fourteen ends on what `show` draws; the broadcast's ring, with and without motion; Networking's DHCP is not in beats.
+- `e2e/beats.spec.ts`: every text whole and clear of every other, in every step. The six share the second list of sizes out, half each. Contrast in UDP and DHCP, for the red and the pink.

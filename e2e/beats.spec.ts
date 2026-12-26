@@ -3,7 +3,7 @@ import { paneText } from './pane-text';
 import { figureSnapshot } from './support';
 
 /**
- * The Network pane one beat at a time, in the built page (D31 and D32; prototypes/d31-cases.md, attack cases 3, 6, 8, 10,
+ * The Network pane one beat at a time, in the built page (D31 to D33; prototypes/d31-cases.md, attack cases 3, 6, 8, 10,
  * 11 and 13). The page's clock is the test's, so a step is looked at moment by moment. Every size is set here.
  */
 test.beforeEach(({}, info) => test.skip(info.project.name !== 'd1440-dark', 'sizes and themes are set in the test'));
@@ -70,20 +70,24 @@ const faults = (page: Page): Promise<string[]> =>
 /** What is wrong with a text of the pane, as `paneText` found it, in words. */
 const textFaults = async (page: Page): Promise<string[]> => (await page.evaluate(paneText)).map(({ is, text, by, px }) => `${is}: "${text}", ${by}, ${px}px`);
 
-/** Phones held upright and on their side, a tablet, and desktops: `paneText` was run on many more when it was written (prototypes/d32-beats.md). */
+/** Phones held upright and on their side, a tablet, and desktops: `paneText` was run on many more when it was written (prototypes/d32-beats.md, d33-beats.md). */
 const SIZES = [[320, 568], [360, 640], [375, 667], [390, 664], [393, 852], [412, 915], [430, 932], [667, 331], [844, 390], [768, 1024], [1280, 720], [1440, 900]] as const;
 /** And sizes where one was at fault: the narrowest names and windows, the smallest maps, and the rows and the page in the lowest windows. */
 const ONCE = [[320, 478], [320, 640], [320, 720], [320, 800], [360, 650], [360, 800], [375, 570], [375, 812], [480, 600], [640, 360], [720, 450], [1100, 600], [1173, 719], [1180, 820], [1280, 800]] as const;
 const ALL = [...SIZES, ...ONCE];
-const LESSONS = { http: 5, tcp: 6, https: 6, tls: 6, ssh: 6, smtp: 6, pop3: 5, imap: 5 };
-for (const [lesson, steps] of Object.entries(LESSONS))
+const LESSONS = { http: 5, tcp: 6, https: 6, tls: 6, ssh: 6, smtp: 6, pop3: 5, imap: 5, udp: 5, ip: 5, dns: 5, dhcp: 6, icmp: 6, ftp: 6 };
+/** The last six share the second list out, a half to every other lesson, to keep the run short. */
+const LAST_SIX = ['udp', 'ip', 'dns', 'dhcp', 'icmp', 'ftp'];
+for (const [lesson, steps] of Object.entries(LESSONS)) {
+  const turn = LAST_SIX.indexOf(lesson);
+  const sizes = turn < 0 ? ALL : [...SIZES, ...ONCE.filter((_, i) => i % 2 === turn % 2)];
   for (const half of [0, 1])
-    test(`${lesson}: every text of the pane is whole and clear of every other, at ${ALL.length} sizes, ${half === 0 ? 'on the Overview and in the first steps' : 'in the last steps'}`, async ({ page }) => {
+    test(`${lesson}: every text of the pane is whole and clear of every other, at ${sizes.length} sizes, ${half === 0 ? 'on the Overview and in the first steps' : 'in the last steps'}`, async ({ page }) => {
       await stopClock(page);
       const found: string[] = [];
       // The step stands where the clock is, and the window goes through its sizes.
-      const look = async (at: string, sizes: readonly (readonly [number, number])[]) => {
-        for (const [width, height] of sizes) {
+      const look = async (at: string, these: readonly (readonly [number, number])[]) => {
+        for (const [width, height] of these) {
           await page.setViewportSize({ width, height });
           // The pane hears of its new size before this does, and is drawn again before the message comes round.
           await page.evaluate(
@@ -116,20 +120,21 @@ for (const [lesson, steps] of Object.entries(LESSONS))
         await expect(page.locator('.stage__figure[data-beats]')).toHaveCount(1, { timeout: 60_000 });
         await still();
         await expect(page.locator('.stage__figure .nm-call text:visible').first()).toBeVisible();
-        await look('Overview', ALL);
+        await look('Overview', sizes);
       }
       for (let step = 1 + half * 3; step <= (half === 0 ? 3 : steps); step += 1) {
         await start(page, lesson, step, SIZES[0]);
         await still();
         // Along the step, which is 21 s at the most, the sizes take turns, so the words are looked at all along their ways; then all at its end.
         for (let ms = 0, i = 0; ms < 21_000; ms += 700, i += 1) {
-          await look(`step ${step}, ${ms} ms`, [0, 7, 14, 21].map((n) => ALL[(n + i) % ALL.length]!));
+          await look(`step ${step}, ${ms} ms`, [0, 7, 14, 21].map((n) => sizes[(n + i) % sizes.length]!));
           await page.clock.runFor(700);
         }
-        await look(`step ${step}, its end`, ALL);
+        await look(`step ${step}, its end`, sizes);
       }
       expect(found).toEqual([]);
     });
+}
 
 test('HTTP, the connection: the words ride, the window takes the reply in before the log has it, and it never contradicts the line', async ({ page }) => {
   await stopClock(page);
@@ -219,7 +224,7 @@ for (const theme of ['dark', 'light'] as const)
     await page.emulateMedia({ colorScheme: theme });
     await stopClock(page);
     const low = new Set<string>();
-    for (const [lesson, steps] of [['http', 5], ['tcp', 6], ['imap', 5]] as const)
+    for (const [lesson, steps] of [['http', 5], ['tcp', 6], ['imap', 5], ['udp', 5], ['dhcp', 6]] as const)
       for (let step = 1; step <= steps; step += 1) {
         await start(page, lesson, step, [1280, 720]);
         for (let ms = 0; ms < 21_000; ms += 3000) {
