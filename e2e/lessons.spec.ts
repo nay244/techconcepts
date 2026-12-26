@@ -548,17 +548,25 @@ test('53: under reduced motion nothing animates, and a map’s message is at the
 
 test('a map’s message crosses once when motion is allowed, and stays at the end', async ({ page }) => {
   await visit(page);
-  await lessonRow(page, 'ports').evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 400));
-  await scrollSettled(page);
-  await lessonRow(page, 'ports').hover();
+  // Every place the message of the Ports drawing is put, noted as it happens: a slow machine cannot miss the crossing.
+  await page.evaluate(() => {
+    const seen: string[] = [];
+    (window as unknown as { __at: string[] }).__at = seen;
+    new MutationObserver((list) => {
+      for (const m of list) {
+        const el = m.target as Element;
+        if (el.matches('.pkt') && el.closest('svg[data-slug="ports"]')) seen.push(el.getAttribute('transform')!);
+      }
+    }).observe(document.querySelector('.pane__fig')!, { subtree: true, attributes: true, attributeFilter: ['transform'] });
+  });
+  const at = () => page.evaluate(() => (window as unknown as { __at: string[] }).__at);
+  await lessonRow(page, 'ports').focus();
   await expect.poll(() => drawn(page)).toBe('ports');
-  const at = () => page.locator('.pane__fig .pkt').last().getAttribute('transform');
-  const start = await at();
-  await page.waitForTimeout(2600);
-  const end = await at();
-  expect(end).not.toBe(start);
-  await page.waitForTimeout(500);
-  expect(await at()).toBe(end);
+  await page.waitForTimeout(3000);
+  const first = await at();
+  expect(new Set(first).size, 'places on the way').toBeGreaterThan(3);
+  await page.waitForTimeout(1500);
+  expect((await at()).length, 'moves after it arrived').toBe(first.length);
 });
 
 // ---------------------------------------------------------------- larger text, turning the screen, a scroll mid-rest
