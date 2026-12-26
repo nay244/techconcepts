@@ -91,7 +91,7 @@ const arpAnswer = (id: string, time: string): MessageEvent =>
 const arp: Fixture = {
   slug: 'arp-fixture',
   scene: {
-    title: 'Finding the router’s hardware address',
+    title: 'Finding the router’s MAC address',
     views: ['network'],
     layers: ['ip:web'],
     labels: { laptop: 'Has a packet for example.net', router: '192.168.1.1\n00:00:5E:00:53:01' },
@@ -121,12 +121,12 @@ const arp: Fixture = {
       title: 'Send again: the cache answers',
       events: [
         table('s4-hit', 'match', 'arp-cache', `In the cache: 192.168.1.1 is at ${R_MAC}.`, { key: '192.168.1.1' }),
-        msg('s4-packet', { from: 'laptop', to: 'router', tag: 'PACKET', protocol: 'IP', over: 'Ethernet', source: L_MAC, destination: R_MAC, info: `Cache hit: straight to ${R_MAC}, no ARP needed`, cues: status('Sent: no question needed') }),
+        msg('s4-packet', { from: 'laptop', to: 'router', tag: 'PACKET', protocol: 'IP', over: 'Ethernet', source: L_MAC, destination: R_MAC, info: `Cache hit: straight to ${R_MAC}, no ARP needed`, cues: status('Sent: no request needed') }),
       ],
     },
     {
       title: 'The entry runs out: ask again',
-      events: [table('s5-remove', 'remove', 'arp-cache', 'The entry ran out and is removed.', { key: '192.168.1.1' }), arpMiss('s5-miss'), arpAsk('s5-ask', '—'), arpAnswer('s5-answer', '—'), arpAdd('s5-add')],
+      events: [table('s5-remove', 'remove', 'arp-cache', 'The entry has expired and is removed.', { key: '192.168.1.1' }), arpMiss('s5-miss'), arpAsk('s5-ask', '—'), arpAnswer('s5-answer', '—'), arpAdd('s5-add')],
     },
   ],
 };
@@ -176,11 +176,11 @@ const ports: Fixture = {
     parties: [],
   },
   steps: [
-    { title: 'Port 80: the web’s door', events: [syn('s1-syn', 50422, 80), listens('s1-match', 'TCP 80', 'The web server is listening on port 80.'), synAck('s1-synack', 50422, 80, 'Connected to port 80')] },
-    { title: 'Port 443: same server, another door', events: [syn('s2-syn', 50423, 443), listens('s2-match', 'TCP 443', 'The web server is listening on port 443 too.'), synAck('s2-synack', 50423, 443, 'Connected to port 443')] },
+    { title: 'Port 80: the web server', events: [syn('s1-syn', 50422, 80), listens('s1-match', 'TCP 80', 'The web server is listening on port 80.'), synAck('s1-synack', 50422, 80, 'Connected to port 80')] },
+    { title: 'Port 443: the same server, a second port', events: [syn('s2-syn', 50423, 443), listens('s2-match', 'TCP 443', 'The web server is listening on port 443 too.'), synAck('s2-synack', 50423, 443, 'Connected to port 443')] },
     { title: 'Port 22: a different program', events: [syn('s3-syn', 50431, 22), listens('s3-match', 'TCP 22', 'The SSH server is listening on port 22.'), synAck('s3-synack', 50431, 22, 'SSH app: connected to port 22')] },
     {
-      title: 'Port 3389: nobody home',
+      title: 'Port 3389: nothing is listening',
       events: [
         syn('s4-syn', 50440, 3389),
         table('s4-nomatch', 'match', 'listening-ports', 'Nothing is listening on 3389.', { key: '' }),

@@ -162,7 +162,7 @@ test('a note that names its own glyph draws it, and a strong column’s cells ar
     to: null,
     tag: null,
     cells: { worked: 'Broadcast address', value: '192.168.1.255', prefix: '/24' },
-    plain: 'Host bits all 1: the whole floor hears it',
+    plain: 'Host bits all 1: it reaches every device',
     ...(glyph === undefined ? {} : { glyph }),
   });
   render(<LogPanel log={log} rows={[note(1, 'request'), note(2, 'response'), note(3, 'broadcast')]} idle="Nothing yet." />);
