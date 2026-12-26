@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { paneText } from './pane-text';
 import { figureSnapshot } from './support';
 
 /**
@@ -66,48 +67,68 @@ const faults = (page: Page): Promise<string[]> =>
     return out;
   });
 
-const SHORT = [[720, 450], [640, 360], [844, 390], [1280, 720]] as const;
-const PHONES = [[375, 812], [375, 667]] as const;
-/** The map at its full size, with the callouts' second lines; the longest sentences under it, on a tablet and on small laptops; and the smallest phone. */
-const WHOLE = [[1440, 900], [768, 1024], [1280, 800], [1180, 820], [320, 568]] as const;
-// SMTP names the most places, IMAP has the longest name and sentence, a mailbox has its port on a third line, and 1173×719 has one of the smallest maps with a window.
-const SIZES = [
-  // 360×800 is a tall phone of the narrowest kind: its map is large, and its names close to the edges.
-  ['http', 5, [...SHORT, [360, 800], [375, 570]]],
-  ['tcp', 6, [...SHORT, ...WHOLE]],
-  // Its address makes the widest window of the narrowest phones', and HTTPS has the widest row beside the map.
-  ['tls', 6, [[320, 640], [360, 800]]],
-  ['https', 6, [[1280, 720], [320, 568]]],
-  // At 320×720 it has no window and its largest map without one, and at 360×650 the mailboxes have their smallest with one.
-  ['smtp', 6, [...SHORT, ...PHONES, [320, 720], [320, 800], [1173, 719], ...WHOLE]],
-  ['pop3', 5, [[360, 650], [320, 800], [1173, 719], ...WHOLE]],
-  ['imap', 5, [[640, 360], [360, 640], ...PHONES, [1173, 719], ...WHOLE]],
-] as const;
-for (const [lesson, steps, sizes] of SIZES)
-  for (const size of sizes)
-    test(`${lesson} at ${size.join('×')}: at every moment nothing in the pane overlaps, and nothing is cut`, async ({ page }) => {
+/** What is wrong with a text of the pane, as `paneText` found it, in words. */
+const textFaults = async (page: Page): Promise<string[]> => (await page.evaluate(paneText)).map(({ is, text, by, px }) => `${is}: "${text}", ${by}, ${px}px`);
+
+/** Phones held upright and on their side, a tablet, and desktops: `paneText` was run on many more when it was written (prototypes/d32-beats.md). */
+const SIZES = [[320, 568], [360, 640], [375, 667], [390, 664], [393, 852], [412, 915], [430, 932], [667, 331], [844, 390], [768, 1024], [1280, 720], [1440, 900]] as const;
+/** And sizes where one was at fault: the narrowest names and windows, the smallest maps, and the rows and the page in the lowest windows. */
+const ONCE = [[320, 478], [320, 720], [360, 650], [360, 800], [375, 570], [480, 600], [640, 360], [720, 450], [1100, 600], [1173, 719], [1180, 820], [1280, 800]] as const;
+const LESSONS = { http: 5, tcp: 6, https: 6, tls: 6, ssh: 6, smtp: 6, pop3: 5, imap: 5 };
+for (const [lesson, steps] of Object.entries(LESSONS))
+  for (const half of [0, 1])
+    test(`${lesson}: every text of the pane is whole and clear of every other, at 24 sizes, ${half === 0 ? 'on the Overview and in the first steps' : 'in the last steps'}`, async ({ page }) => {
       await stopClock(page);
-      for (let step = 1; step <= steps; step += 1) {
-        await start(page, lesson, step, size);
-        // The longest step is 20 s. The words stand still for a second or more at each end of a ride.
-        for (let ms = 0; ms <= 21_000; ms += 700) {
-          expect(await faults(page), `step ${step}, ${ms} ms`).toEqual([]);
+      const found: string[] = [];
+      // The step stands where the clock is, and the window goes through its sizes.
+      const look = async (at: string, sizes: readonly (readonly [number, number])[]) => {
+        for (const [width, height] of sizes) {
+          await page.setViewportSize({ width, height });
+          // The pane hears of its new size before this does, and is drawn again before the message comes round.
+          await page.evaluate(
+            () =>
+              new Promise<void>((done) => {
+                const { port1, port2 } = new MessageChannel();
+                port1.onmessage = () => done();
+                const size = new ResizeObserver(() => {
+                  size.disconnect();
+                  port2.postMessage(0);
+                });
+                size.observe(document.querySelector('.stage__figure')!);
+              }),
+          );
+          const wrong = async () => [...(await textFaults(page)), ...(await faults(page))];
+          let now = await wrong();
+          // A busy machine may draw it a moment later.
+          for (let i = 0; i < 4 && now.length > 0; i += 1) {
+            await new Promise((go) => setTimeout(go, 100));
+            now = await wrong();
+          }
+          found.push(...now.map((fault) => `${at}, ${width}×${height}: ${fault}`));
+        }
+      };
+      const still = () => page.addStyleTag({ content: '*, *::before, *::after { animation: none !important; transition: none !important; }' });
+      if (half === 0) {
+        await page.setViewportSize({ width: 1440, height: 900 });
+        await page.goto(`${TOUR}${lesson}`);
+        await page.evaluate(() => document.fonts.ready);
+        await expect(page.locator('.stage__figure[data-beats]')).toHaveCount(1, { timeout: 60_000 });
+        await still();
+        await expect(page.locator('.stage__figure .nm-call text:visible').first()).toBeVisible();
+        await look('Overview', [...SIZES, ...ONCE]);
+      }
+      for (let step = 1 + half * 3; step <= (half === 0 ? 3 : steps); step += 1) {
+        await start(page, lesson, step, SIZES[0]);
+        await still();
+        // Along the step, which is 21 s at the most, the sizes take turns, so the words are looked at all along their ways; then all at its end.
+        for (let ms = 0, i = 0; ms < 21_000; ms += 700, i += 1) {
+          await look(`step ${step}, ${ms} ms`, [0, 6, 12, 18].map((n) => [...SIZES, ...ONCE][(n + i) % 24]!));
           await page.clock.runFor(700);
         }
+        await look(`step ${step}, its end`, [...SIZES, ...ONCE]);
       }
+      expect(found).toEqual([]);
     });
-
-for (const size of [[320, 568], [320, 720]] as const)
-  test(`the Overview of all eight lessons at ${size.join('×')}: every place has its name whole in the pane, and none runs into another`, async ({ page }) => {
-    await page.setViewportSize({ width: size[0], height: size[1] });
-    for (const lesson of ['http', 'tcp', 'https', 'tls', 'ssh', 'smtp', 'pop3', 'imap']) {
-      await page.goto(`${TOUR}${lesson}`);
-      await page.evaluate(() => document.fonts.ready);
-      await expect(page.locator('.stage__figure[data-beats]')).toHaveCount(1, { timeout: 60_000 });
-      await expect(page.locator('.stage__figure .nm-call text:visible')).toHaveCount(lesson === 'smtp' ? 4 : 3);
-      expect(await faults(page), lesson).toEqual([]);
-    }
-  });
 
 test('HTTP, the connection: the words ride, the window takes the reply in before the log has it, and it never contradicts the line', async ({ page }) => {
   await stopClock(page);

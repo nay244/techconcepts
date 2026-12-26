@@ -220,6 +220,8 @@
   .beats__logo, .beats__logo svg { width: 28px; height: 28px; }
   .beats__term { padding-block: 1px; font-size: 12px; line-height: 15px; }
 }
+/* Rows too wide for a phone's window at 13px. */
+.beats__facts[data-snug], .beats__facts[data-snug] :is(dt, dd, dd[data-known] i) { font-size: 12px; }
 /* A phone's width: who sent it to whom has a line of its own. */
 .stage__figure:is([data-room='phone'], [data-room='narrow']) {
   .beats__band { gap: 10px; }
@@ -297,10 +299,15 @@
   [data-base='resolver'] .nm-name { text-anchor: middle; transform: translate(38px, 0); }
   [data-layer='smtp:out'] .nm-name { text-anchor: start; transform: translate(0px, 70px); }
   [data-layer='smtp:in'] .nm-name { text-anchor: start; transform: translate(275px, -25px); }
-  /* Over the line, where the map is narrower than its names: the mailbox's in the middle of its plate, your mail server's in from the pane's end, Sam's under his. */
-  &:not([data-side]) [data-layer$=':mail'] .nm-name { text-anchor: middle; transform: translate(50px, -192px); }
-  &:not([data-side]) [data-layer='smtp:out'] .nm-name { transform: translate(calc(-25px - var(--name-in)), 70px); }
-  &:not([data-side]) [data-layer='smtp:in'] .nm-name { text-anchor: end; transform: translate(303px, 20px); }
+  /* Over the line, or where the map is smaller than its names: each over the middle of its plate, your mail server's in from the pane's end, Sam's under his;
+     and as far from there as `fitOf` says, to stand in the pane and clear of the next. */
+  &[data-over] {
+    &[data-low][data-room] .nm-call:has(#nm-lapAddr) .nm-name { text-anchor: middle; transform: translate(calc(60px + var(--name-l)), var(--name-d)); }
+    [data-layer] .nm-name { transform: translate(calc(47px + var(--name-s)), -192px); }
+    [data-layer$=':mail'] .nm-name { text-anchor: middle; transform: translate(calc(50px + var(--name-s)), -192px); }
+    [data-layer='smtp:out'] .nm-name { transform: translate(calc(-25px + var(--name-s)), 70px); }
+    [data-layer='smtp:in'] .nm-name { text-anchor: end; transform: translate(303px, 20px); }
+  }
   &[data-back~='resolver'] [data-base='resolver'] .nm-call,
   &[data-back~='site'] [data-layer] .nm-call,
   &[data-back~='in'] [data-layer='smtp:in'] .nm-call,

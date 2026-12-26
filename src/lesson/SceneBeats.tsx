@@ -50,8 +50,10 @@ export interface Fit {
   alone: boolean;
   /** Without the window: there is room by the mark for who sent it to whom. */
   way: boolean;
-  /** Without the window, over the line: how far in from its own place your mail server's name stands, in px, where it would leave the pane. */
-  nameIn: number;
+  /** Without the window: each name stands over the middle of its place, as it does over the line. Beside the line only where the map is too small for the names to stand between the places. */
+  over: boolean;
+  /** Then: how far from there the laptop's name and the server's stand, in px, to be in the pane and clear of each other; and how much lower the laptop's is, to be clear of the resolver's. */
+  nameShift: { laptop: number; server: number; down: number };
 }
 
 /** The figure's frame, what stands in it (the plates' two ends), and the first and last baselines of its callouts (net-map.ts). */
@@ -144,10 +146,18 @@ const ALONE_LINES = [
 const ALONE = { band: 58, column: 200, name: { left: 88, right: 40, deep: 134 } };
 /**
  * The outermost names without the window (beats.css), each by a place on the map in the figure's units and what it takes from there at
- * 12px: beside the line, or in the Overview, the laptop's to the left and a server's to the right; over the line, your mail server's,
- * the only one there that can reach the pane's end. One that would leave its room stands `edge` in from the end of it.
+ * 12px: beside the line, or in the Overview, the laptop's to the left and a server's to the right. One that would leave its room stands `edge` in from the end of it.
  */
-const ENDS = { laptop: { at: 160, w: 88.7 }, web: { at: 443, w: 41 }, mail: { at: 523, w: 0 }, deep: { at: 495, w: 137 }, out: { at: 355, w: 129 }, edge: 4 };
+const ENDS = { laptop: { at: 160, w: 88.7 }, web: { at: 443, w: 41 }, mail: { at: 523, w: 0 }, deep: { at: 495, w: 137 }, edge: 4 };
+/** And of the two that share a row, the laptop's and a server's (SMTP's own): where the server's begins, beside the line, and both where they stand over the middle of their places. */
+const ROW_OF_NAMES = {
+  beside: { web: { at: 443, px: -40.4 }, mail: { at: 523, px: -96.7 }, deep: { at: 380, px: 0 } },
+  over: { laptop: { at: -4, px: -44.4 }, web: { at: 443, px: -40.4, w: 80.8 }, mail: { at: 446, px: -48.4, w: 96.8 }, deep: { at: 355, px: 0, w: 129 } },
+  /** Two that come closer than `least` read as one word: they are set `apart`. The laptop's baseline is `under` the resolver's, and a letter is 9px high. */
+  least: 3, apart: 6, under: 60, row: 10,
+};
+/** On a map smaller than this without its window the names are as large as the map: it gives them no room of their own. */
+const SMALLEST = 0.15;
 
 /**
  * The most a line of the page's own type takes, in px: each character as wide as the widest of its class, in hundredths of the
@@ -284,27 +294,56 @@ function withoutWindow(w: number, h: number, bare: boolean, kind: Kind): Fit {
     return { set, column, room, scale: Math.min(tall, room / wide) };
   });
   const beside = sides.reduce((best, next) => (next.scale > best.scale * 1.25 || best.scale <= 0 ? next : best));
-  const box = (at: number, x: number, y: number, set: (typeof ALONE_LINES)[number], column: number, nameIn = 0) => ({
-    nameIn, scale: at, x, y, top: y + FRAME.y * at, height: FRAME.h * at, shift: x + (FRAME.x + FRAME.w / 2) * at - w / 2, names: true, low: true, deep, close: true, line: set.line as Fit['line'], alone: true, has: 0,
+  const server = deep ? 'deep' : kind.mail ? 'mail' : 'web';
+  // The names over the middle of their places, moved as far as they must to stand between `from` and the pane's end, and apart.
+  const named = (at: number, x: number, from: number) => {
+    const { laptop, [server]: far, least, apart, under, row } = { ...ROW_OF_NAMES.over, ...ROW_OF_NAMES };
+    const [a, b] = [x + laptop.at * at + laptop.px, x + far.at * at + far.px];
+    let [l, s] = [a < from - 0.5 ? from + ENDS.edge : a, b + far.w > w + 0.5 ? w - ENDS.edge - far.w : b];
+    const close = l + ENDS.laptop.w + apart - s;
+    if (close > apart - least) {
+      s = Math.min(s + close / 2, w - ENDS.edge - far.w);
+      l = Math.max(Math.min(l, s - apart - ENDS.laptop.w), from + 1);
+      s = Math.max(s, l + ENDS.laptop.w + apart);
+    }
+    return { over: true, nameShift: { laptop: l - a, server: s - b, down: Math.max(0, row - under * at) } };
+  };
+  const box = (at: number, x: number, y: number, set: (typeof ALONE_LINES)[number], column: number) => ({
+    over: false, nameShift: { laptop: 0, server: 0, down: 0 }, scale: at, x, y, top: y + FRAME.y * at, height: FRAME.h * at, shift: x + (FRAME.x + FRAME.w / 2) * at - w / 2, names: true, low: true, deep, close: true, line: set.line as Fit['line'], alone: true, has: 0,
     way: set.who === WHO.two || most(says, (m) => inRow(m, true)) <= column, room: 'phone' as const,
   });
   const width = w - 24;
   const set = ALONE_LINES[high(ALONE_LINES[1], width) + BAND.edges <= BAND.share * h ? 1 : 2];
   const band = Math.max(ALONE.band, high(set, width) + BAND.edges);
   const under = over(w, h, kind, band);
-  const past = deep ? under.x + ENDS.out.at * under.scale + ENDS.out.w - w : 0;
-  if (!bare && under.scale > beside.scale) return { ...box(under.scale, under.x, under.y, set, width, past > 0.5 ? past + ENDS.edge : 0), side: false, band: { left: 12, top: h - band + 6, width, height: band - BAND.edges } };
+  const overLine = (): Fit => ({ ...box(under.scale, under.x, under.y, set, width), ...named(under.scale, under.x, 0), side: false, band: { left: 12, top: h - band + 6, width, height: band - BAND.edges } });
+  if (!bare && under.scale > beside.scale) return overLine();
   const { column, room } = beside;
   const left = SIDE.edge + (room - wide * beside.scale) / 2;
   let scale = beside.scale;
   let x = left + column + (bare ? 0 : SIDE.gap) + before - PLATES.from * scale;
   // The room at the ends is worked out for the tallest map, and a narrow pane's is smaller. Where a name still leaves it, the map is the one whose names just fit.
-  const { laptop, edge } = ENDS;
-  const server = ENDS[deep ? 'deep' : kind.mail ? 'mail' : 'web'];
-  const from = bare ? 0 : left + column;
-  if (x + laptop.at * scale - laptop.w < from - 0.5 || x + server.at * scale + server.w > w + 0.5) {
-    scale = Math.min(scale, (w - from - 2 * edge - laptop.w - server.w) / (server.at - laptop.at));
-    x = (from + w + laptop.w - server.w - (laptop.at + server.at) * scale) / 2;
+  const { laptop, [server]: far, edge } = ENDS;
+  // The line's count ends where the column does: a name keeps 3px from it.
+  const from = bare ? 0 : left + column + 3;
+  if (x + laptop.at * scale - laptop.w < from - 0.5 || x + far.at * scale + far.w > w + 0.5) {
+    scale = Math.min(scale, (w - from - 2 * edge - laptop.w - far.w) / (far.at - laptop.at));
+    x = (from + w + laptop.w - far.w - (laptop.at + far.at) * scale) / 2;
+  }
+  const near = ROW_OF_NAMES.beside[server];
+  if (scale < SMALLEST || (near.at - laptop.at) * scale + near.px < ROW_OF_NAMES.least) {
+    // The map has all the room there is, and the names stand over it.
+    const all = w - 2 * SIDE.edge - (bare ? 0 : SIDE.gap + column);
+    const lowest = deep ? DEEP.names : last;
+    scale = Math.min((h - HEAD.two - 4) / (lowest - FIRST), LARGEST, all / wide);
+    // The names of a row need this much from the column to the pane's end. Where it is not there, the line goes under the map.
+    const spare = w - column - SIDE.edge - (laptop.w + ROW_OF_NAMES.apart + ROW_OF_NAMES.over[server].w + 8 + 2 * edge);
+    if (!bare && spare < 0) return overLine();
+    const start = SIDE.edge + Math.min((all - wide * scale) / 2, bare ? Infinity : spare);
+    const end = start + column;
+    x = end + (bare ? 0 : SIDE.gap) - PLATES.from * scale;
+    const top = (h - HEAD.two - 4 - (lowest - FIRST) * scale) / 2 + HEAD.two - FIRST * scale;
+    return { ...box(scale, x, top, beside.set, column), ...named(scale, x, bare ? 0 : end + 8), side: true, band: { left: start, top: 6, width: column, height: h - BAND.edges }, hasHeight: 0 };
   }
   const y = (h - HEAD.two - 4 - (last - FIRST) * scale) / 2 + HEAD.two - FIRST * scale;
   return { ...box(scale, x, y, beside.set, column), side: true, band: { left, top: 6, width: column, height: h - BAND.edges }, hasHeight: 0 };
@@ -336,7 +375,7 @@ export function fitOf(w: number, h: number, least = h, bare = false, kind = PLAI
   const down = (h - set) / 2;
   const { scale, x, names } = map;
   const y = map.y + down;
-  const box = { scale, x, y, top: y + FRAME.y * scale, height: FRAME.h * scale, shift: x + (FRAME.x + FRAME.w / 2) * scale - w / 2, side, names, low: map.low, deep, alone: false, way: true, nameIn: 0 };
+  const box = { scale, x, y, top: y + FRAME.y * scale, height: FRAME.h * scale, shift: x + (FRAME.x + FRAME.w / 2) * scale - w / 2, side, names, low: map.low, deep, alone: false, way: true, over: false, nameShift: { laptop: 0, server: 0, down: 0 } };
   if ('column' in map) {
     const { left, column } = map as ReturnType<typeof beside>;
     const height = high(set);
@@ -472,8 +511,8 @@ const REST = ['<img src=/logo.png>', '<h1>example.net</h1>'];
 export function htmlFor(fit: Fit): string[] {
   const link = fit.has - 18 >= 12 * MONO * LINK.join('').length ? [LINK.join('')] : LINK;
   const lines = [...link, ...REST];
-  // The bar and the edges take 23px, or 19px where the lines are close.
-  return (fit.close ? 19 + 14 * lines.length : 23 + 17 * lines.length) > hasHeight(fit) ? lines.slice(0, -1) : lines;
+  // The bar and the edges take 23px, or 19px where the lines are close, and 21px beside the map, whose bar is higher.
+  return (fit.close ? (fit.side ? 21 : 19) + 14 * lines.length : 23 + 17 * lines.length) > hasHeight(fit) ? lines.slice(0, -1) : lines;
 }
 
 /** The window's height: in the column beside the map the line over it takes 69px, with a sentence of two lines, and 6px stand between. */
@@ -510,6 +549,19 @@ export function wordsOf(row: Row, rows: readonly Row[], fit: Fit): { text: strin
   const text = has >= 240 && wide(value.text) <= free ? value.text : (value.short ?? value.text);
   return { text, then: value.then !== undefined && wide(text) + widthOf(value.then, size) <= free ? value.then : '' };
 }
+/**
+ * A window under the map of a phone's width, high enough for rows of 13px: whether the widest row of the lesson fits it at that size,
+ * its value in mono beside the widest name. Where it does not, every row of the lesson is 12px, as it is in a lower window.
+ */
+export function rowsFit(unit: Unit, { has, room, close, side }: Fit): boolean {
+  if (room !== 'phone' || side || close) return true;
+  const { rows, changes } = windowOf(unit);
+  const all = [rows, ...Object.values(changes).map((c) => c.rows ?? {})].flatMap((r) => Object.entries(r));
+  const value = (v: Row['value'] | null) => (v === null || Array.isArray(v) ? 0 : v.tone === 'is' ? 13 * MONO * v.text.length : widthOf(v.text, 13));
+  // The edges take 16px, and 8px stand between the two.
+  return Math.max(...all.map(([label]) => widthOf(label, 13))) + 8 + Math.max(...all.map(([, v]) => value(v))) <= has - 16;
+}
+
 /** A row whose words were there before says nothing new: not when it is the same, nor when only what followed them has gone. */
 const same = (row: Row, rows: readonly Row[], was: readonly Row[], fit: Fit): boolean =>
   was.some((b) => {
@@ -620,7 +672,7 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
               </pre>
             )}
             {look.rows.length === 0 ? null : (
-              <dl className="beats__facts" data-rows={look.rows.length}>
+              <dl className="beats__facts" data-rows={look.rows.length} data-snug={three || rowsFit(unit, fit) ? undefined : ''}>
                 {look.rows.map((r) => (
                   <Fragment key={r.label}>
                     <dt>{labelOf(r, fit)}</dt>

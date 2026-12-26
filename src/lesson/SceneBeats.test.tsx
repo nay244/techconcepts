@@ -10,7 +10,7 @@ import type { Lesson, MessageEvent, SceneEvent } from '../content/schema';
 import { deriveState } from '../engine/timeline';
 import { playsInBeats } from '../scenes/beats';
 import { lookOf, windowOf } from './beats-windows';
-import { backOf, fitOf, hasHeight, htmlFor, kindOf, LANE, linesOf, SceneBeats, tagAt, useFit, WHOLE, widthOf, wordsOf, type Fit } from './SceneBeats';
+import { backOf, fitOf, hasHeight, htmlFor, kindOf, LANE, linesOf, rowsFit, SceneBeats, tagAt, useFit, WHOLE, widthOf, wordsOf, type Fit } from './SceneBeats';
 
 /** Every lesson that plays in beats, by its unit. */
 const others = new Map(Object.values(import.meta.glob<Lesson>(['../content/lessons/*.ts', '!../content/lessons/*.test.ts'], { import: 'default', eager: true })).filter((l) => l.units.some(playsInBeats)).map((l) => [l.slug, l]));
@@ -275,33 +275,54 @@ test('SMTP: to and from Sam’s server the words keep over his name, wherever th
   }
 });
 
-/** The width of a place's name at 12px, and where its two ends are: `at` in the figure's units and `px` from there, as the browser had them for beats.css. */
-const nameEnds = (own: string, { alone, side, low, nameIn }: Fit): [name: string, wide: number, at: number, px: number][] => {
-  const deep = own === 'smtp';
-  const server: [string, number, number, number] = own === 'pop3' || own === 'imap' ? ['Your mailbox', 96.7, alone && !side ? 446 : 523, alone && !side ? -48.3 : -96.7] : ['Web server', 80.7, 443, -40.3];
+/** The width of each place's name at 12px, and where its two ends are: `at` in the figure's units and `px` from there, as the browser had them for beats.css. */
+const nameEnds = (own: string, { alone, over, side, low, nameShift: { laptop, server } }: Fit): [name: string, wide: number, at: number, px: number][] => {
+  const middle = alone && over;
+  const far: [string, number, number, number] = own === 'pop3' || own === 'imap' ? ['Your mailbox', 96.7, middle ? 446 : 523, middle ? server - 48.3 : -96.7] : ['Web server', 80.7, 443, server - 40.3];
   return [
-    ['Your laptop', 88.7, alone ? (side ? 160 : -4) : side || !low ? -64 : -4, alone ? (side ? -88.7 : -44.4) : side || !low ? 0 : -44.4],
-    ...(deep ? ([['Your mail server', 129, side ? 380 : 355, -nameIn], ['Sam’s mail server', 137, side ? 495 : 523, side ? 0 : -137]] as [string, number, number, number][]) : [server]),
+    ['Your laptop', 88.7, alone ? (over ? -4 : 160) : side || !low ? -64 : -4, alone ? (over ? laptop - 44.4 : -88.7) : side || !low ? 0 : -44.4],
+    ...(own === 'smtp' ? ([['Your mail server', 129, over ? 355 : 380, server], ['Sam’s mail server', 137, over ? 523 : 495, over ? -137 : 0]] as [string, number, number, number][]) : [far]),
   ];
 };
 
-test('on every phone from 320 to 375 wide each place’s name stands in the pane, and clear of the next, in the Overview and in the steps', () => {
+test('each place’s name stands in the pane, and clear of the next and of the line beside the map: every phone, both ways up, and low panes', () => {
   const out: string[] = [];
   for (const l of others.values()) {
     const own = l.units[0]!;
-    for (const w of [320, 325, 330, 335, 340, 345, 350, 355, 360, 365, 370, 375])
-      // The pane at 560 to 800px high.
-      for (let h = 149; h <= 232; h += 2)
-        for (const bare of [true, false]) {
-          const fit = fitOf(w, h, h, bare, kindOf(own));
-          // SMTP with its window has names and places of its own (`NAME`, above).
-          if (own.id === 'smtp' && !fit.alone) continue;
-          const ends = nameEnds(own.id, fit).map(([name, wide, at, px]) => ({ name, l: fit.x + at * fit.scale + px, r: fit.x + at * fit.scale + px + wide }));
-          for (const { name, l, r } of ends) if (l < -0.5 || r > w + 0.5) out.push(`${own.id} ${bare ? 'Overview' : 'step'} ${w}×${h}: ${name} ${l.toFixed(1)} to ${r.toFixed(1)}`);
-          if (ends[1]!.l < ends[0]!.r - 0.5) out.push(`${own.id} ${bare ? 'Overview' : 'step'} ${w}×${h}: ${ends[0]!.name} and ${ends[1]!.name}`);
-        }
+    // Phones held upright, 480 to 800px high; low, wide panes; and phones on their side.
+    for (const [ws, from, to] of [[[320, 335, 345, 360, 375], 120, 232], [[412, 430, 470, 480, 540], 104, 260], [[568, 640, 667, 740, 844, 932], 64, 130]] as const)
+      for (const w of ws)
+        for (let h = from; h <= to; h += 3)
+          for (const bare of [true, false]) {
+            const fit = fitOf(w, h, h, bare, kindOf(own));
+            // SMTP with its window has names and places of its own (`NAME`, above).
+            if (own.id === 'smtp' && !fit.alone) continue;
+            const left = fit.side && !bare ? fit.band.left + fit.band.width : 0;
+            const ends = nameEnds(own.id, fit).map(([name, wide, at, px]) => ({ name, l: fit.x + at * fit.scale + px, r: fit.x + at * fit.scale + px + wide }));
+            const at = `${own.id} ${bare ? 'Overview' : 'step'} ${w}×${h}`;
+            for (const { name, l, r } of ends) if (l < left + (left > 0 && fit.alone ? 2 : -0.6) || r > w + 0.6) out.push(`${at}: ${name} ${l.toFixed(1)} to ${r.toFixed(1)}`);
+            if (ends[1]!.l < ends[0]!.r + (fit.alone ? 2.5 : -0.5)) out.push(`${at}: ${ends[0]!.name} and ${ends[1]!.name}`);
+          }
   }
   expect(out).toEqual([]);
+});
+
+test('HTTP’s address fits its window in every phone’s width, and its page stands whole', () => {
+  const own = http.units[0]!;
+  for (let w = 364; w <= 523; w += 1)
+    for (const h of [250, 330]) {
+      const fit = fitOf(w, h, h, false, kindOf(own));
+      if (fit.alone || fit.side) continue;
+      // "Connection" beside the address, as the browser had them: 62.2px and 65px at 13px, and 0.632 of the type's size a character.
+      const size = fit.close || !rowsFit(own, fit) ? 12 : 13;
+      expect((65 / 13) * size + 8 + 12 * 0.632 * size + 16, `${w}×${h}`).toBeLessThanOrEqual(fit.has);
+    }
+  for (const [w, least] of [[470, 100], [650, 120]] as const)
+    for (let h = least; h <= 260; h += 1) {
+      const fit = fitOf(w, h, h, false, kindOf(own));
+      // The bar, its line, the edges and the lines of 14px, which may pass their own box by a pixel at each end: a letter is lower.
+      if (fit.side && !fit.alone) expect(19 + 1 + 1 + 14 * htmlFor(fit).length, `${w}×${h}`).toBeLessThanOrEqual(hasHeight(fit));
+    }
 });
 
 test('once a pane holds the window, a higher one does too', () => {
