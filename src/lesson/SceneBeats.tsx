@@ -43,6 +43,10 @@ export interface Fit {
   /** How the additions are set: on one line, in a phone's width or a column's, or in the narrowest phone's; and close, where they are low. */
   room: 'wide' | 'phone' | 'narrow';
   close: boolean;
+  /** In a column, how the line is set so that it and the window both fit: 14px, 13px, or 13px with who sent it to whom beside the mark. */
+  line: 'full' | 'short' | 'row';
+  /** The pane cannot hold the window whole in every step, so it is not there: the line has the message's words, and the map its names over the places. */
+  alone: boolean;
 }
 
 /** The figure's frame, what stands in it (the plates' two ends), and the first and last baselines of its callouts (net-map.ts). */
@@ -77,19 +81,37 @@ export interface Kind {
   deep: boolean;
   three: boolean;
   phone?: { has: number; narrow: number; lines: number };
+  /** The characters of the unit's longest sentence. */
+  say: number;
 }
-const PLAIN: Kind = { deep: false, three: false };
-export const kindOf = (unit: Unit): Kind => ({ deep: unit.scene.layers.includes('smtp:in'), three: Object.keys(windowOf(unit).rows).length > 2, phone: windowOf(unit).phone });
+const PLAIN: Kind = { deep: false, three: false, say: 44 };
+export const kindOf = (unit: Unit): Kind => ({
+  deep: unit.scene.layers.includes('smtp:in'),
+  three: Object.keys(windowOf(unit).rows).length > 2,
+  phone: windowOf(unit).phone,
+  say: Math.max(...unit.steps.flatMap((s) => s.events.map((e) => (e.type === 'message' ? e.plain.length : 0)))),
+});
 /** In the column: a window of three rows at 15px, the least width it needs, and the room for a sentence of four lines over it. */
 export const THREE = { has: 70, least: 224, column: 184 };
+/** What a window needs to show all it ever holds: in the column, three rows or the page's HTML in three lines, and under the map. */
+export const WHOLE = { side: { three: THREE.has, two: 65 }, under: { three: 66, narrow: 62, two: 61 } };
+/** The height of HTTP's line in the column, with the room under it. */
+const LINE = 75;
+/** Who sent it to whom, on two rows or on one, over the sentence in a column. */
+const WHO = { two: 33, one: 17 };
+/** The lines a sentence of `n` characters takes in a column. The page's 500 weight, set in lines, is 0.532 of its size a character at
+ * most: true of the longest sentence of each lesson at 13px and 14px, in every column from 224px to 360px. */
+const linesOf = (n: number, size: number, column: number): number => Math.ceil((n * size * 0.532) / column);
+/** Without the window: the band under the map, the column's widths, and what the names over the laptop and a server take past the map's ends. */
+const ALONE = { band: 58, column: [200, 220, 240, 260, 280, 300, 320, 340, 360], name: { left: 88, right: 40, deep: 134 } };
 
 type Map = Pick<Fit, 'scale' | 'x' | 'y' | 'names' | 'low'> & { foot: number };
 
 /** The map with its additions under it: where it always stood if they fit there; in a lower pane it gives up its empty edges first, then a little size. */
-function over(w: number, h: number, { deep, three, phone }: Kind): Map {
+function over(w: number, h: number, { deep, three, phone }: Kind, alone = false): Map {
   const most = Math.min(w / FRAME.w, h / FRAME.h, LARGEST);
   const head = HEAD[three ? 'three' : 'two'];
-  const need = Math.min(phone && w < 524 ? 28 + 14 * phone.lines : BAND.px, BAND.share * h);
+  const need = alone ? ALONE.band : Math.min(phone && w < 524 ? 28 + 14 * phone.lines : BAND.px, BAND.share * h);
   const names = h < NAMES_UNDER.h || most < NAMES_UNDER.scale;
   const last = (deep ? DEEP : LAST)[names ? 'names' : 'full'];
   const x = (scale: number) => (w - FRAME.w * scale) / 2 - FRAME.x * scale;
@@ -118,30 +140,74 @@ function beside(w: number, h: number, bare: boolean, { deep, three }: Kind): Map
   return { scale, x: left + column + (bare ? 0 : SIDE.gap) - PLATES.from * scale, y: top + head - FIRST * scale, names: true, low: deep, foot: h, column, left };
 }
 
+/** How the line is set over the window in a column this high and wide, or null where the two do not both fit. */
+function lineIn(height: number, column: number, { three, say }: Kind): Fit['line'] | null {
+  const full = WHO.two + 18 * linesOf(say, 14, column);
+  // HTTP's line has its height, and the window the rest of it.
+  if (!three) return height - LINE >= WHOLE.side.two && full <= LINE ? 'full' : null;
+  const rest = height - WHOLE.side.three - 4;
+  if (full <= rest) return 'full';
+  const small = 16 * linesOf(say, 13, column);
+  return WHO.two + small <= rest ? 'short' : WHO.one + small <= rest ? 'row' : null;
+}
+
+/** The map with the line alone beside it or under it, where the pane is too low for the window. The names stand over their places, so it keeps room for them at its ends. */
+function withoutWindow(w: number, h: number, bare: boolean, kind: Kind): Fit {
+  const { deep, say } = kind;
+  const last = deep ? 293 : PLATES.bottom;
+  const tall = Math.min((h - HEAD.two - 4) / (last - FIRST), LARGEST);
+  const wide = PLATES.to - PLATES.from;
+  // The laptop's name ends 160 units along the map; a server's is over it, and of SMTP's two one begins over its server and the other beside it.
+  const ends = (scale: number) => [Math.max(0, ALONE.name.left - 235 * scale), Math.max(0, deep ? ALONE.name.deep - 28 * scale : ALONE.name.right - 53 * scale)] as const;
+  const [before, after] = ends(tall);
+  const column = bare ? 0 : (ALONE.column.find((c) => WHO.two + 16 * linesOf(say, 13, c) <= h - 12) ?? ALONE.column.at(-1)!);
+  const room = w - 2 * SIDE.edge - (bare ? 0 : SIDE.gap + column) - before - after;
+  const scale = Math.min(tall, room / wide);
+  const box = (at: number, x: number, y: number) => ({ scale: at, x, y, top: y + FRAME.y * at, height: FRAME.h * at, shift: x + (FRAME.x + FRAME.w / 2) * at - w / 2, names: true, low: true, deep, close: true, line: 'short' as const, alone: true, has: 0 });
+  const under = over(w, h, kind, true);
+  if (!bare && under.scale > scale) {
+    const width = w - 24;
+    const top = h - ALONE.band + 6;
+    return { ...box(under.scale, under.x, under.y), side: false, band: { left: 12, top, width, height: h - 6 - top }, room: width < 340 ? 'narrow' : 'phone' };
+  }
+  const left = SIDE.edge + (room - wide * scale) / 2;
+  const y = (h - HEAD.two - 4 - (last - FIRST) * scale) / 2 + HEAD.two - FIRST * scale;
+  const x = left + column + (bare ? 0 : SIDE.gap) + before - PLATES.from * scale;
+  return { ...box(scale, x, y), side: true, band: { left, top: 6, width: column, height: h - 12 }, hasHeight: 0, room: 'phone' };
+}
+
 /**
  * Where everything stands in a pane `w` by `h`. `least` is the lowest the pane gets in the whole lesson: it alone picks between
- * under and beside, so the additions never change sides, and with a window of three rows it sets the map's size and the
- * window's too: they are the same in every step, in the middle of what the step has. `bare` is the Overview, whose map has nothing beside it.
+ * under and beside, and whether the window is there, so the additions never change sides, and with a window of three rows it sets
+ * the map's size and the window's too: they are the same in every step, in the middle of what the step has. `bare` is the Overview,
+ * whose map has nothing beside it. The window is whole or it is not there.
  */
 export function fitOf(w: number, h: number, least = h, bare = false, kind = PLAIN): Fit {
   const { deep, three, phone } = kind;
+  const low = Math.min(least, h);
   const side = beside(w, least, false, kind).scale > over(w, least, kind).scale;
-  const set = three && !bare ? Math.min(least, h) : h;
+  const set = three && !bare ? low : h;
   const map = side ? beside(w, set, bare, kind) : over(w, set, kind);
   const down = (h - set) / 2;
-  const { scale, x, names, low } = map;
+  const { scale, x, names } = map;
   const y = map.y + down;
-  const box = { scale, x, y, top: y + FRAME.y * scale, height: FRAME.h * scale, shift: x + (FRAME.x + FRAME.w / 2) * scale - w / 2, side, names, low, deep };
+  const box = { scale, x, y, top: y + FRAME.y * scale, height: FRAME.h * scale, shift: x + (FRAME.x + FRAME.w / 2) * scale - w / 2, side, names, low: map.low, deep, alone: false };
   if ('column' in map) {
-    const { column, left } = map as ReturnType<typeof beside>;
-    const height = Math.min(set - 12, three ? THREE.column : 176);
-    return { ...box, band: { left, top: (h - height) / 2, width: column, height }, has: column, hasHeight: three ? THREE.has : Math.min(height - 75, 88), room: 'phone', close: true };
+    const { left } = map as ReturnType<typeof beside>;
+    const high = (of: number) => Math.min(of - 12, three ? THREE.column : 176);
+    const line = lineIn(high(low), beside(w, low, false, kind).column, kind);
+    if (line === null) return withoutWindow(w, h, bare, kind);
+    const column = (map as ReturnType<typeof beside>).column;
+    const height = high(set);
+    return { ...box, band: { left, top: (h - height) / 2, width: column, height }, has: column, hasHeight: three ? THREE.has : Math.min(height - LINE, 88), room: 'phone', close: true, line };
   }
   const width = Math.min(w - 24, 720);
-  const height = Math.min(set - map.foot - 12, 92);
   const room = width < 340 ? 'narrow' : width < 500 ? 'phone' : 'wide';
+  const height = Math.min(set - map.foot - 12, 92);
+  const lowest = Math.min(low - over(w, low, kind).foot - 12, 92);
+  if (lowest < WHOLE.under[!three ? 'two' : room === 'narrow' ? 'narrow' : 'three']) return withoutWindow(w, h, bare, kind);
   const has = room === 'narrow' ? (phone?.narrow ?? 148) : room === 'phone' ? Math.max(phone?.has ?? 177, 0.44 * width) : Math.min(0.46 * width, 308);
-  return { ...box, band: { left: (w - width) / 2, top: map.foot + down + 6, width, height }, has, room, close: height < 80 };
+  return { ...box, band: { left: (w - width) / 2, top: map.foot + down + 6, width, height }, has, room, close: height < 80, line: 'full' };
 }
 
 /** Where the laptop ends on the map, and how far under a message's own place its words clear it and the resolver, in the figure's units. */
@@ -344,57 +410,59 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
 
   return (
     <div className="beats" data-three={three ? '' : undefined} style={{ '--beat': 1 / speed } as CSSProperties}>
-      {look.here ? (
+      {look.here && !fit.alone ? (
         <svg className="beats__lead" aria-hidden="true" focusable="false">
           <path d={`M${lead.x} ${lead.y}${fit.side ? `H${band.left + band.width}` : `V${band.top}`}`} />
           <circle cx={lead.x} cy={lead.y} r={2} />
         </svg>
       ) : null}
-      <div className="beats__band" style={{ left: band.left, top: band.top, width: band.width, height: band.height, '--lines': Math.floor(band.height / 14) - (long === 'way' ? 2 : 1) } as CSSProperties}>
-        <div className="beats__has" role="img" style={{ width: fit.has, height: fit.hasHeight }} aria-label={`${window.name}, at ${window.address}: ${describe(look)}.`} data-new={fresh ? '' : undefined}>
-          <p className="beats__bar">
-            {both || window.alone === 'name' ? <b>{window.name}</b> : null}
-            {both || window.alone === 'address' ? <span>{look.lock ? <Padlock /> : null}{window.address}</span> : null}
-          </p>
-          {look.screen === null ? null : 'terminal' in look.screen ? (
-            <pre className="beats__term">{look.screen.terminal}{look.screen.terminal.includes('\n') ? null : <i />}</pre>
-          ) : 'page' in look.screen ? (
-            <div className="beats__page">
-              {look.screen.page === 'plain' ? null : (
-                <span className="beats__logo" data-asked={asked === '/logo.png' ? '' : undefined}>
-                  {look.screen.page === 'full' ? (
-                    <svg viewBox="0 0 32 32">
-                      <path d="M16 3L28 10V22L16 29L4 22V10Z" />
-                      <circle cx="16" cy="16" r="5" />
-                    </svg>
-                  ) : null}
+      <div className="beats__band" style={{ left: band.left, top: band.top, width: band.width, height: band.height, '--lines': fit.alone ? Math.floor((band.height - (fit.side ? WHO.two : WHO.one)) / 16) : Math.floor(band.height / 14) - (long === 'way' ? 2 : 1) } as CSSProperties}>
+        {fit.alone ? null : (
+          <div className="beats__has" role="img" style={{ width: fit.has, height: fit.hasHeight }} aria-label={`${window.name}, at ${window.address}: ${describe(look)}.`} data-new={fresh ? '' : undefined}>
+            <p className="beats__bar">
+              {both || window.alone === 'name' ? <b>{window.name}</b> : null}
+              {both || window.alone === 'address' ? <span>{look.lock ? <Padlock /> : null}{window.address}</span> : null}
+            </p>
+            {look.screen === null ? null : 'terminal' in look.screen ? (
+              <pre className="beats__term">{look.screen.terminal}{look.screen.terminal.includes('\n') ? null : <i />}</pre>
+            ) : 'page' in look.screen ? (
+              <div className="beats__page">
+                {look.screen.page === 'plain' ? null : (
+                  <span className="beats__logo" data-asked={asked === '/logo.png' ? '' : undefined}>
+                    {look.screen.page === 'full' ? (
+                      <svg viewBox="0 0 32 32">
+                        <path d="M16 3L28 10V22L16 29L4 22V10Z" />
+                        <circle cx="16" cy="16" r="5" />
+                      </svg>
+                    ) : null}
+                  </span>
+                )}
+                <span className="beats__words">
+                  <b>{unit.scene.labels.url}</b>
+                  <i />
+                  <i />
                 </span>
-              )}
-              <span className="beats__words">
-                <b>{unit.scene.labels.url}</b>
-                <i />
-                <i />
-              </span>
-            </div>
-          ) : (
-            <pre className="beats__html">
-              {htmlFor(fit).map((line) => {
-                const at = asked === null ? -1 : line.indexOf(asked);
-                return <span key={line}>{at < 0 ? line : <>{line.slice(0, at)}<mark>{asked}</mark>{line.slice(at + asked!.length)}</>}</span>;
-              })}
-            </pre>
-          )}
-          {look.rows.length === 0 ? null : (
-            <dl className="beats__facts" data-rows={look.rows.length}>
-              {look.rows.map((r) => (
-                <Fragment key={r.label}>
-                  <dt>{fit.room === 'narrow' && r.label === 'IP address' ? 'IP' : r.label}</dt>
-                  <Has row={r} asked={asked} short={!both} fresh={fresh && !before.rows.some((b) => said(b) === said(r))} />
-                </Fragment>
-              ))}
-            </dl>
-          )}
-        </div>
+              </div>
+            ) : (
+              <pre className="beats__html">
+                {htmlFor(fit).map((line) => {
+                  const at = asked === null ? -1 : line.indexOf(asked);
+                  return <span key={line}>{at < 0 ? line : <>{line.slice(0, at)}<mark>{asked}</mark>{line.slice(at + asked!.length)}</>}</span>;
+                })}
+              </pre>
+            )}
+            {look.rows.length === 0 ? null : (
+              <dl className="beats__facts" data-rows={look.rows.length}>
+                {look.rows.map((r) => (
+                  <Fragment key={r.label}>
+                    <dt>{fit.room === 'narrow' && r.label === 'IP address' ? 'IP' : r.label}</dt>
+                    <Has row={r} asked={asked} short={!both} fresh={fresh && !before.rows.some((b) => said(b) === said(r))} />
+                  </Fragment>
+                ))}
+              </dl>
+            )}
+          </div>
+        )}
         <div className="beats__line" aria-hidden="true" data-long={long}>
           {now === null ? (
             <p className="beats__say">{step.idle}</p>
@@ -403,7 +471,7 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
               <p className="beats__who">
                 <span className="beats__kind" data-kind={mark}>
                   <Glyph kind={mark!} />
-                  <span>{unit.scene.log.legend.find((l) => l.kind === mark)?.label}</span>
+                  {fit.alone ? <b>{now.tag}</b> : <span>{unit.scene.log.legend.find((l) => l.kind === mark)?.label}</span>}
                 </span>
                 <span className="beats__way">{way}</span>
                 <span className="beats__count">{count}</span>
@@ -415,7 +483,7 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
           )}
         </div>
       </div>
-      {moving === null ? null : (
+      {moving === null || fit.alone ? null : (
         <div ref={tag} className="beats__tag" data-kind={moving.kind} data-taken={taken ? '' : undefined} aria-hidden="true">
           <Glyph kind={moving.kind} />
           {moving.tag}

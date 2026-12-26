@@ -5,9 +5,13 @@ import { expect, test, vi } from 'vitest';
 import http from '../content/lessons/what-is-http';
 import smtp from '../content/lessons/what-is-smtp';
 import tcp from '../content/lessons/what-is-tcp';
-import type { MessageEvent, SceneEvent } from '../content/schema';
+import type { Lesson, MessageEvent, SceneEvent } from '../content/schema';
 import { deriveState } from '../engine/timeline';
-import { backOf, fitOf, hasHeight, htmlFor, LANE, SceneBeats, tagAt, useFit } from './SceneBeats';
+import { playsInBeats } from '../scenes/beats';
+import { backOf, fitOf, hasHeight, htmlFor, kindOf, LANE, SceneBeats, tagAt, useFit, WHOLE } from './SceneBeats';
+
+/** Every lesson that plays in beats, by its unit. */
+const others = new Map(Object.values(import.meta.glob<Lesson>(['../content/lessons/*.ts', '!../content/lessons/*.test.ts'], { import: 'default', eager: true })).filter((l) => l.units.some(playsInBeats)).map((l) => [l.slug, l]));
 
 /** D31 (prototypes/d31-network-pane.md): the Network pane one beat at a time. */
 const unit = http.units[0]!;
@@ -133,8 +137,8 @@ test('the map is set for the lowest the pane gets in the step, so the table’s 
 });
 
 /** D32 (prototypes/d32-beats.md): the lessons with three rows in the window, and SMTP's lower map. */
-const THREE_ROWS = { deep: false, three: true };
-const SMTP = { deep: true, three: true };
+const THREE_ROWS = kindOf(tcp.units[0]!);
+const SMTP = kindOf(smtp.units[0]!);
 
 test('a window of three rows has its height, and a sentence of three lines room over it, down to the owner’s own window', () => {
   for (const [w, h] of [[650, 252], [650, 201], [650, 171], [602, 195], [602, 151]] as const) {
@@ -199,4 +203,36 @@ test('with three rows the map’s size and the window’s are the same however m
         expect(y - 30 * scale - 9, `${w}×${h}`).toBeGreaterThanOrEqual(7.5);
       }
     }
+});
+
+test('in a pane of any height from 80 to 220px the window is whole, with the line clear of it, or it is not there', () => {
+  let without = 0;
+  for (const own of [...others.values()].map((l) => l.units[0]!)) {
+    const kind = kindOf(own);
+    for (const w of [296, 320, 351, 375, 543, 602, 640, 650, 720, 803])
+      for (let h = 80; h <= 220; h += 1) {
+        const fit = fitOf(w, h, h, false, kind);
+        const at = `${own.id} ${w}×${h}`;
+        const { band } = fit;
+        expect(band.top + band.height, at).toBeLessThanOrEqual(h - 5.9);
+        expect(band.left + band.width, at).toBeLessThanOrEqual(w - 9.9);
+        if (fit.side) expect(fit.x - 75 * fit.scale, at).toBeGreaterThanOrEqual(band.left + band.width + 11.9);
+        if (fit.alone) {
+          without += 1;
+          continue;
+        }
+        const [three, narrow] = [kind.three, fit.room === 'narrow'];
+        expect(hasHeight(fit), at).toBeGreaterThanOrEqual(fit.side ? WHOLE.side[three ? 'three' : 'two'] : WHOLE.under[!three ? 'two' : narrow ? 'narrow' : 'three']);
+        // Beside the map the line stands over it: who sent it to whom, and one line of the sentence at the least.
+        if (fit.side) expect(band.height - hasHeight(fit), at).toBeGreaterThanOrEqual(33 + 16);
+      }
+  }
+  expect(without).toBeGreaterThan(0);
+});
+
+test('without its window the pane has the line, with the message’s words in it, and no moving words', () => {
+  const box = render(<SceneBeats unit={unit} step={unit.steps[2]!} derived={deriveState(http, 3, 1)} flight={unit.steps[2]!.events[1]!} taken={false} speed={1} fit={fitOf(720, 112)} tag={createRef()} />).container;
+  expect(box.querySelector('.beats__has, .beats__tag, .beats__lead')).toBeNull();
+  expect(box.querySelector('.beats__kind')!.textContent).toBe('SYN-ACK');
+  expect(box.querySelector('.beats__say')!.textContent).toBe('Accepts the connection.');
 });

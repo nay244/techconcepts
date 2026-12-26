@@ -89,3 +89,15 @@ test('SMTP: where the message is, in one form every time', () => {
   expect(where).toEqual(['on your laptop', 'on your laptop', 'on its way', 'on your server', 'on your server', 'on its way', 'on Sam’s server'].map((s) => `Message: ${s}`));
   expect(after('smtp', 19)[1]).toBe('Next stop: being looked up');
 });
+
+test('a connection is open for the side that asked as the SYN-ACK arrives, not before and not only at its own ACK', () => {
+  for (const [id, w] of Object.entries(WINDOWS)) {
+    const now = [undefined, ...keys(id).map((_, i) => lookOf(w, keys(id).slice(0, i + 1)).rows.find((r) => r.label === 'Connection')?.value)];
+    messages(id).forEach((m, i) => {
+      if (m.tag !== 'SYN-ACK') return;
+      expect(now[i], `${id} ${m.id}`).toMatchObject({ text: expect.stringMatching(/^(not open yet|asked for)$/) });
+      expect(now[i + 1], `${id} ${m.id}`).toMatchObject({ text: expect.stringMatching(/^open/) });
+      expect(now[i + 2], `${id} ${m.id}`).toEqual(now[i + 1]);
+    });
+  }
+});

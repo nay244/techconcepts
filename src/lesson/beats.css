@@ -265,12 +265,38 @@
   .beats__html { padding-bottom: 1px; }
   .beats__who { gap: 0 8px; font-size: 12px; line-height: 16px; }
   .beats__say { font-size: 14px; line-height: 18px; }
-  &[data-short] .beats__say { font-size: 13px; line-height: 16px; }
+  &[data-line] .beats__say { font-size: 13px; line-height: 16px; }
+  /* The mark alone says request or reply, and who sent it to whom stands by it. */
+  &[data-line='row'] {
+    .beats__who { flex-wrap: nowrap; white-space: nowrap; }
+    .beats__kind span { display: none; }
+    .beats__way { flex: 0 1 auto; order: 0; }
+  }
 }
 .stage__figure[data-small] .beats__tag { padding-block: 2px; font-size: 12px; line-height: 14px; }
 /* On a map this small the laptop's name stands over the laptop, clear of the resolver, and needs no line to it. */
 .stage__figure[data-low]:not([data-side]) .nm-call:has(#nm-lapAddr) .nm-name { text-anchor: middle; }
 .stage__figure[data-low]:not([data-side]) .nm-call:has(#nm-lapAddr) :is(.nm-lead, .nm-lead-dot) { display: none; }
+
+/* A pane too low for the window: the line has the message's words, and each place its name over it, those the step does not touch without one. */
+.stage__figure[data-alone] {
+  .beats__kind b { color: var(--ink-strong); font: 700 13px/16px var(--mono); }
+  .beats__say { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines); }
+  &[data-side] .beats__band { justify-content: center; }
+  .nm-call :is(.nm-lead, .nm-lead-dot) { display: none; }
+  .nm-call:has(#nm-lapAddr) .nm-name { text-anchor: end; transform: translate(224px, 0); }
+  [data-base='resolver'] .nm-name { text-anchor: middle; transform: translate(38px, 0); }
+  [data-layer='smtp:out'] .nm-name { text-anchor: start; transform: translate(0px, 70px); }
+  [data-layer='smtp:in'] .nm-name { text-anchor: start; transform: translate(275px, -25px); }
+  &[data-back~='resolver'] [data-base='resolver'] .nm-call,
+  &[data-back~='site'] [data-layer] .nm-call,
+  &[data-back~='in'] [data-layer='smtp:in'] .nm-call,
+  &[data-back~='out'] [data-layer='smtp:out'] .nm-call,
+  &[data-back~='laptop'] .nm-call:has(#nm-lapAddr) { display: none; }
+}
+/* Under the map: one row for the words, who sent it to whom, and which message it is. */
+.stage__figure[data-alone]:not([data-side]) .beats__who { flex-wrap: nowrap; gap: 8px; white-space: nowrap; }
+.stage__figure[data-alone]:not([data-side]) .beats__way { flex: 0 1 auto; order: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .beats__has[data-new], .beats__facts dd[data-fresh] { animation: none; }

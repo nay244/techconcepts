@@ -58,7 +58,9 @@ const way = (text: string, short?: string): Words => ({ tone: 'way', text, ...(s
 const is = (text: string, short?: string): Words => ({ tone: 'is', text, ...(short === undefined ? {} : { short }) });
 const row = (label: string, value: Row['value'] | null, more: Record<string, Row['value'] | null> = {}): Change => ({ rows: { [label]: value, ...more } });
 
-const OPENING = { syn: row('Connection', way('asked for')), synAck: row('Connection', way('accepted')), plain: way('open, not encrypted', 'not encrypted'), tls: way('setting up encryption', 'encrypting') };
+const PLAIN = way('open, not encrypted', 'not encrypted');
+/** The side that asked has its connection open as the SYN-ACK arrives, before its own ACK leaves (RFC 9293 §3.5, figure 6): the ACK changes nothing here. */
+const OPENING = { syn: row('Connection', way('asked for')), synAck: row('Connection', PLAIN), tls: way('setting up encryption', 'encrypting') };
 const WATCHER = 'Watcher sees';
 
 export const WINDOWS: Record<string, Window> = {
@@ -69,7 +71,7 @@ export const WINDOWS: Record<string, Window> = {
     rows: { 'IP address': not('not known yet'), Connection: not('not open yet') },
     changes: {
       'm2 ANSWER': row('IP address', is('203.0.113.80')),
-      'm5 ACK': row('Connection', is('open')),
+      'm4 SYN-ACK': row('Connection', is('open')),
       'm7 200 OK': { rows: { 'IP address': null, Connection: null }, screen: { html: true } },
       'm9 200 OK': { screen: { page: 'text' } },
       'm11 200 OK': { screen: { page: 'full' } },
@@ -84,8 +86,7 @@ export const WINDOWS: Record<string, Window> = {
     rows: { Connection: not('not open yet'), Request: not('not sent yet'), Page: not('nothing yet') },
     changes: {
       'm1 SYN': OPENING.syn,
-      'm2 SYN-ACK': OPENING.synAck,
-      'm3 ACK': row('Connection', is('open')),
+      'm2 SYN-ACK': row('Connection', is('open')),
       'm4 BYTES 1–120': row('Request', way('sent, 120 bytes')),
       'm5 ACK 121': row('Request', is('all arrived')),
       'm6 PIECE 1': row('Page', [{ n: '1' }]),
@@ -109,7 +110,6 @@ export const WINDOWS: Record<string, Window> = {
       'm2 ANSWER': row('IP address', is('198.51.100.7')),
       'm3 SYN': row('Connection', way('asked for'), { [WATCHER]: is('both addresses', 'addresses') }),
       'm4 SYN-ACK': OPENING.synAck,
-      'm5 ACK': row('Connection', OPENING.plain),
       'm6 CLIENT HELLO': row('Connection', OPENING.tls, { [WATCHER]: is('the name') }),
       'm7 SERVER HELLO': { rows: { 'IP address': null, Certificate: way('received') } },
       'm8 FINISHED': { rows: { Certificate: is('checked'), Connection: is('encrypted'), [WATCHER]: is('encrypted data', 'encrypted') } },
@@ -123,7 +123,7 @@ export const WINDOWS: Record<string, Window> = {
     address: 'techconcepts.app',
     alone: 'address',
     phone: { has: 177, narrow: 164, lines: 4 },
-    rows: { Connection: OPENING.plain, 'Shared keys': not('not made yet'), Server: not('not checked yet') },
+    rows: { Connection: PLAIN, 'Shared keys': not('not made yet'), Server: not('not checked yet') },
     changes: {
       'm1 CLIENT HELLO': row('Connection', OPENING.tls, { 'Shared keys': way('public half sent') }),
       'm2 SERVER HELLO': row('Shared keys', is('made')),
@@ -145,7 +145,6 @@ export const WINDOWS: Record<string, Window> = {
     changes: {
       'm1 SYN': OPENING.syn,
       'm2 SYN-ACK': OPENING.synAck,
-      'm3 ACK': row('Connection', OPENING.plain),
       'm7 KEXINIT': row('Connection', way('methods agreed')),
       'm8 KEX INIT': row('Connection', way('making keys')),
       'm9 KEX REPLY': row('Server', way('host key matches', 'key matches')),
@@ -173,7 +172,6 @@ export const WINDOWS: Record<string, Window> = {
     changes: {
       'm1 SYN': OPENING.syn,
       'm2 SYN-ACK': OPENING.synAck,
-      'm3 ACK': row('Connection', OPENING.plain),
       'm4 TLS HELLO': row('Connection', OPENING.tls),
       'm5 TLS HELLO': row('Connection', is('encrypted')),
       'm9 AUTH': row('Login', way('password sent')),
@@ -186,7 +184,6 @@ export const WINDOWS: Record<string, Window> = {
       'm20 MX ANSWER': row('Next stop', is('mx.example.org')),
       'm21 SYN': { rows: { To: null, Connection: way('asked for') } },
       'm22 SYN-ACK': OPENING.synAck,
-      'm23 ACK': row('Connection', OPENING.plain),
       'm27 STARTTLS': row('Connection', way('encryption asked for', 'TLS asked for')),
       'm29 TLS HELLO': row('Connection', OPENING.tls),
       'm30 TLS HELLO': row('Connection', is('encrypted')),
@@ -203,7 +200,6 @@ export const WINDOWS: Record<string, Window> = {
     changes: {
       'm1 SYN': OPENING.syn,
       'm2 SYN-ACK': OPENING.synAck,
-      'm3 ACK': row('Connection', OPENING.plain),
       'm4 TLS HELLO': row('Connection', OPENING.tls),
       'm5 TLS HELLO': row('Connection', is('encrypted')),
       'm7 USER': row('Login', way('name sent')),
@@ -228,7 +224,6 @@ export const WINDOWS: Record<string, Window> = {
     changes: {
       'm1 SYN': OPENING.syn,
       'm2 SYN-ACK': OPENING.synAck,
-      'm3 ACK': row('Connection', OPENING.plain),
       'm4 TLS HELLO': row('Connection', OPENING.tls),
       'm5 TLS HELLO': row('Connection', is('encrypted')),
       'm7 LOGIN': row('Login', way('password sent')),
