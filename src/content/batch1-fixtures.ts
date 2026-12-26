@@ -177,10 +177,10 @@ const ports: Fixture = {
   },
   steps: [
     { title: 'Port 80: the web server', events: [syn('s1-syn', 50422, 80), listens('s1-match', 'TCP 80', 'The web server is listening on port 80.'), synAck('s1-synack', 50422, 80, 'Connected to port 80')] },
-    { title: 'Port 443: the same server, a second port', events: [syn('s2-syn', 50423, 443), listens('s2-match', 'TCP 443', 'The web server is listening on port 443 too.'), synAck('s2-synack', 50423, 443, 'Connected to port 443')] },
+    { title: 'Port 443: a second port', events: [syn('s2-syn', 50423, 443), listens('s2-match', 'TCP 443', 'The web server is listening on port 443 too.'), synAck('s2-synack', 50423, 443, 'Connected to port 443')] },
     { title: 'Port 22: a different program', events: [syn('s3-syn', 50431, 22), listens('s3-match', 'TCP 22', 'The SSH server is listening on port 22.'), synAck('s3-synack', 50431, 22, 'SSH app: connected to port 22')] },
     {
-      title: 'Port 3389: nothing is listening',
+      title: 'Port 3389: a closed port',
       events: [
         syn('s4-syn', 50440, 3389),
         table('s4-nomatch', 'match', 'listening-ports', 'Nothing is listening on 3389.', { key: '' }),

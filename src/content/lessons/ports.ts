@@ -277,7 +277,7 @@ export default defineLesson({
         },
         {
           id: 'port-443',
-          title: 'Port 443: the same server, a second port',
+          title: 'Port 443: a second port',
           sub: 'A second connection, told apart by its ports',
           narrative:
             'You open the secure version of the site. Your browser starts a second connection, from a new temporary port, 50423, to port 443. A connection is known by both addresses and both ports, so the server can tell your two connections apart: their ports differ. The web server is listening on 443 too, so it answers with a SYN-ACK.',
@@ -317,7 +317,7 @@ export default defineLesson({
         },
         {
           id: 'port-3389',
-          title: 'Port 3389: nothing is listening',
+          title: 'Port 3389: a closed port',
           sub: 'The server refuses the connection',
           narrative:
             'Now you try Remote Desktop, which connects you to a Windows computer from another one. Its port is 3389. Your laptop sends a SYN to port 3389, from temporary port 50440. The SYN arrives, but nothing is listening on 3389: the table has no row for it, so it is a **closed port**. The server answers with a **reset**, RST, instead of a SYN-ACK. Your Remote Desktop app reports that the connection was refused.',
