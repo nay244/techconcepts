@@ -46,7 +46,7 @@ The same thing is said the same way in every lesson. A definition here is wordin
 
 ## Log lines
 
-The row's main line says what the sending device does, in the present tense, without naming it when the row already shows it: "Asks for the IP address of example.net." The technical column keeps the protocol's own words (`SYN-ACK, seq 0, ack 1`). A status says what is happening: "Opening a connection".
+The row's main line says what the sending device does, in the present tense, without naming it when the row already shows it: "Asks for the IP address of example.net." The technical column keeps the protocol's own words (`SYN-ACK, seq 0, ack 1`). A status says what is happening: "Opening a connection". A screen reader hears the line without the row, so the page says the sender first, "From Router a: Sends a destination unreachable message back.", unless the line begins with it (`src/lesson/announce.ts`): a line never has to name the sender for that reason alone.
 
 ## Do and don't
 
