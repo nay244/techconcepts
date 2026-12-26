@@ -706,7 +706,7 @@ export default defineLesson({
             {
               text: 'No. It sends again whatever is lost, but if the other end stops answering, it gives up and tells the app.',
               feedback: 'Right. The app gets every byte in order, or is told that the connection failed.',
-              cite: [tcp('3.8.3'), MS_SOCKET_REMARKS, BSD_SOCKET],
+              cite: [tcp('2.2'), tcp('3.8.3'), MS_SOCKET_REMARKS, BSD_SOCKET],
             },
             {
               text: 'Yes, always.',
