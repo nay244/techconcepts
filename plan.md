@@ -2,6 +2,8 @@
 
 Started 2026-12-25. The last plan (job 30) is in git history. **Status: the owner approved D27, D28 and D29 on 2026-12-25 ("Build it"), after one change: the track switcher's sagging, dotted lines became two equal, straight bars. The design is frozen. The build is on the branch `redesign`, cut from `revamp`.**
 
+**Paused on 2026-12-26.** What is done, what is open and what comes next: [docs/briefs/job31-resume.md](docs/briefs/job31-resume.md).
+
 ## What the owner asked for
 
 2026-12-25, with a screenshot of the HTTP lesson page: "Currently the only tab I really like is the track lesson's page attached. Overall I think the current design feels too blocky and kind of dull. I want you to do a complete redesign in your own style of how you would design this project if starting from the beginning based on its overall concept. Change the presentation, wording, layouts, pretty much everything. Keep the user experience in mind as you design."
