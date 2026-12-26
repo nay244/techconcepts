@@ -351,13 +351,13 @@ describe('D21, G-11 and G-12: the page’s style text', () => {
 });
 
 describe('D21, G-1: what main holds, counted', () => {
-  test('105 terms, 110 definitions, 48 pointers, 153 names, 408 sources, 20 live keys and 6 empty, one stamp, no layout-2 key', () => {
+  test('105 terms, 110 definitions, 48 pointers, 153 names, 409 sources, 20 live keys and 6 empty, one stamp, no layout-2 key', () => {
     const main = doc.querySelector('main')!;
     expect(main.querySelectorAll('.gl-entry:not(.gl-entry--see)')).toHaveLength(105);
     expect(main.querySelectorAll('.gl-def')).toHaveLength(110);
     expect(main.querySelectorAll('.gl-entry--see')).toHaveLength(48);
     expect(main.querySelectorAll('dt')).toHaveLength(153);
-    expect(main.querySelectorAll('a.gl-src')).toHaveLength(408);
+    expect(main.querySelectorAll('a.gl-src')).toHaveLength(409);
     expect(main.querySelectorAll('a.gl-key')).toHaveLength(20);
     expect([...main.querySelectorAll('span.gl-key--none')].map((k) => words(k.querySelector('.sr-only')))).toEqual(['G, no terms', 'Q, no terms', 'V, no terms', 'X, no terms', 'Y, no terms', 'Z, no terms']);
     expect(main.querySelectorAll('a.stamp[href="/about#facts"]')).toHaveLength(1);
