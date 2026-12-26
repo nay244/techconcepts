@@ -409,7 +409,7 @@ export default defineLesson({
         pattern: {
           id: 'pattern',
           names: ['Look in the cache', 'Broadcast a request', 'The owner replies', 'Keep the answer', 'Send the frame'],
-          note: 'What a device does when the MAC address it needs isn’t in its cache yet, in outline.',
+          note: 'What a device does when the MAC address it needs isn’t in its cache, in outline.',
           cite: [ARP_GENERATION, ARP_RECEPTION, ARP_EXAMPLE, CISCO_OVERVIEW, OPENBSD_4],
         },
         why: [
