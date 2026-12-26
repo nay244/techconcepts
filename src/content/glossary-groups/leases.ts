@@ -83,6 +83,10 @@ const MS_ROUTE = cite('microsoft-route', 'Parameters', {
 const MS_ARP = cite('microsoft-arp', 'Introduction', {
   url: 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/arp#:~:text=The%20arp%20command%20displays%20and%20modifies',
 });
+/** What a maker does with an address: Cisco's "burned in" to the card, and the IEEE Registration Authority's guide and FAQ. */
+const CISCO_BURNED = vendor('cisco-arp-config', 'https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_arp-config-arp-0.html', 'Layer 2 and Layer 3 Addressing', 'burned%20in');
+const IEEE_EUI = cite('ieee-eui-guidelines', 'Extended Unique Identifiers', { url: 'https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf#page=6' });
+const IEEE_OUI = vendor('ieee-ra-faq', 'https://standards.ieee.org/faqs/regauth/', 'What is an Organizationally Unique Identifier (OUI)?', 'An%20OUI%20is%20a%2024%2Dbit');
 const MS_WIFI_RANDOM = cite('microsoft-wifi-connect', 'Random hardware addresses', {
   url: 'https://support.microsoft.com/en-us/windows/experience/connectivity-networking/connect-to-a-wi-fi-network-in-windows#random-hardware-addresses',
 });
@@ -271,8 +275,8 @@ export default defineGlossaryGroup({
         },
         {
           id: 'mac-address-3',
-          text: 'Most come with one set by the maker that is unique worldwide, but a device can use a random one instead, for privacy.',
-          cite: [rfc('rfc-9724', '2.1'), rfc('rfc-9724', '2.2'), MS_WIFI_RANDOM],
+          text: 'Most devices come with one set by the maker, meant to be unique worldwide, but can use a random one instead, for privacy.',
+          cite: [rfc('rfc-9724', '2.1'), IEEE_EUI, IEEE_OUI, CISCO_BURNED, rfc('rfc-9724', '2.2'), MS_WIFI_RANDOM],
         },
       ],
       lessons: [{ lesson: 'what-is-ip', term: 'term-mac' }],

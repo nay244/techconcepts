@@ -1,32 +1,27 @@
 ```json fact-check
 {
   "slug": "glossary/pilot",
-  "base": "37e6cb9b69fb73bb9e40b074e14b6bd4e4b56e7dba5b4a7119c98c3b4b7b8edd",
-  "hash": "a15db07fc35e5329b5604ab3461edb2e3564a9b64ff4a9a53c84ff61ceb4dabf",
+  "base": "9a981466631b00566aaae3a58118a77465b8a970e7538f78d95dd73127077a37",
+  "hash": "b4ab3ceda28097c8b7e156c9db42c7bb6d4fa4367c1b826c6fc50773a9b670fc",
   "checked": "2026-12-25",
   "checker": "claude-opus-5-6",
   "verdicts": {
-    "entry \"ip-address\": names": "✅",
-    "entry \"ip-address\": statement \"ip-address-1\"": "✅",
-    "entry \"ip-address\": statement \"ip-address-2\"": "✅",
-    "entry \"ip-address\": statement \"ip-address-3\"": "✅",
-    "entry \"ip-address\": lessons": "✅"
+    "entry \"destination-unreachable\": names": "✅",
+    "entry \"destination-unreachable\": statement \"destination-unreachable-1\"": "✅",
+    "entry \"destination-unreachable\": statement \"destination-unreachable-2\"": "✅",
+    "entry \"destination-unreachable\": lessons": "✅"
   },
   "sources": [
-    { "id": "microsoft-tcpip-subnetting", "current": true, "checked": "2026-12-25" },
-    { "id": "rfc-1918", "current": true, "checked": "2026-12-25" },
-    { "id": "rfc-791", "current": true, "checked": "2026-12-25" },
-    { "id": "rfc-8200", "current": true, "checked": "2026-12-25" }
+    { "id": "rfc-1812", "current": true, "checked": "2026-12-25" },
+    { "id": "rfc-792", "current": true, "checked": "2026-12-25" }
   ],
   "quotes": {
     "checked": "2026-12-25",
-    "count": 10,
-    "digest": "81ae6b00ef3b70a78170f1bb5e2166dbe892670786fa159b3289c10a1fe53d2f",
+    "count": 5,
+    "digest": "42a4cd081bf1208c6c8008bccc3201790673d1137a6b6630705d588ff37c5f50",
     "files": {
-      "rfc-791": "6cfb387fcecfc1b72f2f69343c5b6951b5d263d708162e2b5c66ab8f394f6265",
-      "microsoft-tcpip-subnetting": "5e1698ee44b04d507ec13a5926e35486aadf7c274d2273e8d7e6647169ba2f6e",
-      "rfc-8200": "371ae3f133d562db5d6385e6def4ca9914c4f831be228ea7779fd28799c2f490",
-      "rfc-1918": "56c43465298772bc4d899923f1785b7b7bf8dd2c9f2f9a53422800ddc5cf9337"
+      "rfc-1812": "72c2c27fecd3eef085f978a8c0ee5f364877708bfc0251af1c8437b56ad2f56d",
+      "rfc-792": "58714393ded142bacf188d7e8977eef98f4110c4c87ac94595f750df5664c2c6"
     }
   }
 }
@@ -36,71 +31,58 @@
 
 ## Items judged
 
-### entry "ip-address": names — ✅
+### entry "destination-unreachable": names — ✅
 
-- Note: the one name shown is the term itself. The Microsoft page cited by statements 1 and 3 uses it for this thing, and so does RFC 1918 §3, cited by statement 3.
+- Note: The one name shown is the term itself. The entry's first statement uses it for the message, and both cited RFCs give the message that name.
 
-### entry "ip-address": statement "ip-address-1" — ✅
+### entry "destination-unreachable": statement "destination-unreachable-1" — ✅
 
-Claim: An IP address is the number the Internet Protocol uses to say where a device is on a network, so packets can be delivered to it.
+Destination unreachable is the ICMP message sent back to a packet’s sender when the packet cannot be delivered.
 
-- `rfc-791` §2.3
-  > The datagrams are routed from one
-  > internet module to another through individual networks based on the
-  > interpretation of an internet address. Thus, one important mechanism
-  > of the internet protocol is the internet address.
-- `rfc-791` §2.3
-  > An address indicates where it is.
-- `rfc-791` §1.4
-  > The internet modules use the addresses carried in the internet header
-  > to transmit internet datagrams toward their destinations.
-- `microsoft-tcpip-subnetting` §IP addresses: Networks and hosts
-  > An IP address is a 32-bit number. It uniquely identifies a host (computer or other device, such as a printer or router) on a TCP/IP network.
-- Note: RFC 791 is the defining standard for the Internet Protocol (version 4) and for the internet address, its format and its use in delivery. The Microsoft page independently gives the number and the device it identifies.
-- Note: the claim says packets where the RFC says datagrams, and does not give the length of the number, which differs between IPv4 and IPv6.
-- Note: RFC 791 is an Internet Standard and is not obsoleted. Its updates (RFC 1349, 2474 and 6864) change the type of service and identification fields, not addressing.
+- `rfc-1812` §5.2.7.1
+  > The ICMP Destination Unreachable message is sent by a router in
+  > response to a packet which it cannot forward because the destination
+  > (or next hop) is unreachable or a service is unavailable.
+- `rfc-792` §Destination Unreachable Message, page 5
+  > If, in the destination host, the IP module cannot deliver the
+  > datagram because the indicated protocol module or process port is
+  > not active, the destination host may send a destination
+  > unreachable message to the source host.
+- Note: RFC 792 defines this ICMP message: its format, its type and its first codes. RFC 1812 defines when an IPv4 router generates it, and adds further codes. Both markers are right.
+- Note: The statement is looser than the sources. Sending is not guaranteed, and a packet dropped for another reason, such as an expired time to live, gets a different ICMP message. It does not say otherwise, so a beginner is not misled.
+- Note: Neither RFC is obsoleted. RFC 4884, which updates RFC 792, adds a length field to this message and leaves its meaning alone; the other updates do not touch it.
 
-### entry "ip-address": statement "ip-address-2" — ✅
+### entry "destination-unreachable": statement "destination-unreachable-2" — ✅
 
-Claim: It is given to a network connection, so a device with several connections has several addresses.
+A router sends it when it has no route to the destination; the destination itself can send it when nothing there is using the packet’s protocol, or the UDP port it was for.
 
-- `rfc-8200` §2
-  > interface a node's attachment to a link.
-- `rfc-8200` §2
-  > address an IPv6-layer identifier for an interface or a set of
-  > interfaces.
-- `rfc-791` §2.3
-  > Some hosts will also have several physical
-  > interfaces (multi-homing).
-- `rfc-791` §2.3
-  > provision must be made for a host to have several physical
-  > interfaces to the network with each having several logical internet
-  > addresses.
-- Note: RFC 8200 is the defining standard for IPv6 and defines its terms interface and address. RFC 791 is the defining standard for IPv4 and its addressing, including hosts with more than one interface.
-- Note: "network connection" is the everyday wording for an interface, a device's attachment to a link. The claim leaves out that one interface can hold several addresses, and that one address can be shared by a set of interfaces.
-- Note: RFC 8200 is an Internet Standard and is not obsoleted. Its update, RFC 9673, changes only how Hop-by-Hop options are processed.
+- `rfc-792` §Destination Unreachable Message, page 4
+  > 2 = protocol unreachable;
+  > 
+  > 3 = port unreachable;
+- `rfc-792` §Destination Unreachable Message, page 5
+  > If, in the destination host, the IP module cannot deliver the
+  > datagram because the indicated protocol module or process port is
+  > not active, the destination host may send a destination
+  > unreachable message to the source host.
+- `rfc-1812` §5.2.7.1
+  > 0 = Network Unreachable - generated by a router if a forwarding path
+  > (route) to the destination network is not available;
+  > …
+  > 3 = Port Unreachable - generated if the designated transport protocol
+  > (e.g., UDP) is unable to demultiplex the datagram in the
+  > transport layer of the final destination but has no protocol
+  > mechanism to inform the sender;
+- Note: RFC 792 defines the message's codes and who sends each one. RFC 1812 defines the conditions for each code, the router's no-route case included. Both markers are right.
+- Note: Naming UDP for the port case agrees with RFC 1812, which keeps that code for a transport protocol that cannot tell the sender itself and gives UDP as its example.
+- Note: It leaves out the rarer causes, such as a needed fragmentation that is not allowed, a filter, or a last-hop host that does not answer. It rules none of them out.
+- Note: Neither RFC is obsoleted, and no update changes these conditions.
 
-### entry "ip-address": statement "ip-address-3" — ✅
+### entry "destination-unreachable": lessons — ✅
 
-Claim: It is unique within its own network; private addresses are reused on other networks.
-
-- `microsoft-tcpip-subnetting` §IP addresses: Networks and hosts
-  > It uniquely identifies a host (computer or other device, such as a printer or router) on a TCP/IP network.
-- `rfc-1918` §3
-  > The address space can thus be used
-  > by many enterprises. Addresses within this private address space will
-  > only be unique within the enterprise
-- Note: RFC 1918 is the defining document for private address space: the three reserved blocks and the scope in which an address from them is unique.
-- Note: the claim says network where the RFC says enterprise. It leaves out that public addresses are unique across the whole Internet, which it does not deny: it names only private addresses as reused. It also leaves out an address deliberately shared by several interfaces.
-- Note: RFC 1918 is a Best Current Practice and is not obsoleted. Its update, RFC 6761, adds rules for reverse-lookup domain names and does not change the addresses.
-
-### entry "ip-address": lessons — ✅
-
-- Note: all four lesson terms name the same thing, the number that locates a device for delivery. None of the idea lines contradicts the definition. The two DHCP lines describe one laptop with one address, which fits a device with one connection.
+- Note: The lesson term names the same ICMP message, in the same sense. Its idea line is plainer than the definition and agrees with it.
 
 ## Sources
 
-- `microsoft-tcpip-subnetting`: live on Microsoft Learn, dated February 2026, and applies to supported versions of Windows. No archive or retirement notice on the page. Checked 2026-12-25.
-- `rfc-1918`: the RFC Editor lists it as a Best Current Practice, not obsoleted, updated by RFC 6761. Checked 2026-12-25.
-- `rfc-791`: the RFC Editor lists it as an Internet Standard, not obsoleted, updated by RFC 1349, RFC 2474 and RFC 6864. Checked 2026-12-25.
-- `rfc-8200`: the RFC Editor lists it as an Internet Standard, not obsoleted, updated by RFC 9673. Checked 2026-12-25.
+- `rfc-1812`: read from the RFC Editor on 2026-12-25. Its RFC Editor record shows a Proposed Standard, not obsoleted, updated by RFC 2644 (directed broadcasts) and RFC 6633 (Source Quench). Neither changes this message.
+- `rfc-792`: read from the RFC Editor on 2026-12-25. Its RFC Editor record shows an Internet Standard, not obsoleted, updated by RFC 950, RFC 4884, RFC 6633 and RFC 6918. All four were searched for this message; only RFC 4884 touches it, and it keeps the meaning of the existing fields.
