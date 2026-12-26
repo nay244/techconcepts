@@ -165,6 +165,18 @@ test('the pane is set for the lowest it gets in the step and in the lesson, what
   vi.unstubAllGlobals();
 });
 
+test('the keyboard stays on the table while the pane is measured: the table never leaves the page, which would lose its scroll too', () => {
+  const { section, hold, unmount } = paneOver(tcp, () => 61);
+  const table = section.querySelector<HTMLElement>('.tpanel')!;
+  table.tabIndex = 0;
+  table.focus();
+  hold('<tr><td>a row</td></tr>');
+  expect(document.activeElement === table).toBe(true);
+  unmount();
+  section.remove();
+  vi.unstubAllGlobals();
+});
+
 test('the rows that are measured are the rows the table shows, at every moment of every lesson', () => {
   for (const l of others.values()) {
     const { panel } = l.units[0]!.scene;
