@@ -419,7 +419,7 @@ export default defineLesson({
           id: 'pattern',
           names: ['Read the destination port', 'Find the program listening', 'Listening: send SYN-ACK', 'Not listening: send RST'],
           note: 'What a server’s TCP does with each new connection request, in outline.',
-          cite: [tcp('3.3.2'), tcp('3.10.7.1'), tcp('3.10.7.2'), NIST_PORTS],
+          cite: [tcp('2.2'), tcp('3.3.2'), tcp('3.10.7.1'), tcp('3.10.7.2'), NIST_PORTS],
         },
         why: [
           {
@@ -462,8 +462,8 @@ export default defineLesson({
           {
             id: 'fact-two-ports',
             label: 'Every TCP or UDP message',
-            value: 'carries two port numbers: a destination port, which says which service it is for, and a source port, which says where answers should go',
-            cite: [tcp('3.1'), RFC768_FIELDS, NIST_PORTS],
+            value: 'carries two port numbers: a destination port, which says which program or service it is for, and a source port, which says where answers should go',
+            cite: [tcp('3.1'), tcp('2.2'), RFC768_FIELDS, NIST_PORTS],
           },
           {
             id: 'fact-common',
