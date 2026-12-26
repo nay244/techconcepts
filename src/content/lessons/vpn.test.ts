@@ -27,7 +27,7 @@ test('the events are the built fixture’s, each step’s in order, with backing
   // One plain line is the author's: the fixture's placeholder names the café's router, which no Learn part states.
   const fixture = structuredClone(vpnSteps.map((s) => s.events));
   const nat = fixture[1]!.find((e) => e.id === 's2-init-back') as MessageEvent;
-  nat.plain = 'Agrees. Both find a NAT in the way.';
+  nat.plain = 'Agrees. A NAT is found in the way.';
   expect(unit.steps.map((s) => s.events.map(bare))).toEqual(fixture);
   expect(messages.length).toBe(14);
   expect(tables.length).toBe(6);

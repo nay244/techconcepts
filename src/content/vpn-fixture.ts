@@ -72,7 +72,7 @@ export const vpnSteps: { events: SceneEvent[] }[] = [
     events: [
       msg('s2-init', 'laptop', 'vpn', 'IKE_SA_INIT', 'request', { proto: 'IKE', source: `${LAPTOP}:500`, destination: `${VPN}:500`, info: 'Starts the key exchange', plain: 'Asks the VPN server to agree on keys.', cues: [{ cue: 'conn', arg: 'open laptop>vpn tunnel' }, status('Setting up the tunnel')] }),
       msg('s2-init-back', 'vpn', 'laptop', 'IKE_SA_INIT', 'response', { proto: 'IKE', source: `${VPN}:500`, destination: `${LAPTOP}:500`, info: 'Finishes the key exchange; there’s a NAT in the way, so carry on at port 4500', plain: 'The server agrees, and both see the café’s router in the way.' }),
-      msg('s2-auth', 'laptop', 'vpn', 'IKE_AUTH', 'request', { proto: 'IKE', source: `${LAPTOP}:4500`, destination: `${VPN}:4500`, info: 'Encrypted: its identity, and a request for an address', plain: 'Proves who it is, and asks for an address.' }),
+      msg('s2-auth', 'laptop', 'vpn', 'IKE_AUTH', 'request', { proto: 'IKE', source: `${LAPTOP}:4500`, destination: `${VPN}:4500`, info: 'Encrypted: its identity', plain: 'Proves who it is, encrypted.' }),
       msg('s2-auth-back', 'vpn', 'laptop', 'IKE_AUTH', 'response', { proto: 'IKE', source: `${VPN}:4500`, destination: `${LAPTOP}:4500`, info: 'Encrypted: its identity, and the address 203.0.113.41', plain: 'Proves who it is, and gives 203.0.113.41.', cues: [{ cue: 'conn', arg: 'seal laptop>vpn tunnel' }, status('Tunnel ready')] }),
     ],
   },
