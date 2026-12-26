@@ -123,10 +123,10 @@ test('the fold’s summary holds exactly its two sets of words, and its list is 
   const doc = await about();
   const summary = doc.querySelector('details.a-src__more > summary')!;
   expect([...summary.children].map((c) => [c.className, words(c)])).toEqual([
-    ['a-src__closed', 'Show the other 13'],
-    ['a-src__open', 'Hide the other 13'],
+    ['a-src__closed', 'Show the other 15'],
+    ['a-src__open', 'Hide the other 15'],
   ]);
-  expect(doc.querySelector('details.a-src__more > ul')?.getAttribute('aria-label')).toBe('Sources 4 to 16');
+  expect(doc.querySelector('details.a-src__more > ul')?.getAttribute('aria-label')).toBe('Sources 4 to 18');
 });
 
 test('one h1, five h2 that are their sections’ tabs, three h3 in the parts, and the sources’ h3 (check 2)', async () => {
@@ -180,7 +180,7 @@ test('the sources show three rows and fold the rest, the same sources in the sam
   const shown = [...facts.querySelectorAll(':scope > ul > li')];
   const folded = [...facts.querySelectorAll('details.a-src__more > ul > li')];
   expect(shown).toHaveLength(3);
-  expect(folded).toHaveLength(13);
+  expect(folded).toHaveLength(15);
   expect(doc.querySelector('details.a-src__more')?.hasAttribute('open')).toBe(false);
   const today = [...facts.querySelectorAll('a')].map((a) => [a.getAttribute('href'), words(a)]);
   const dhcp = getLesson('dhcp')!;

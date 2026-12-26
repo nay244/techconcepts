@@ -46,6 +46,8 @@ describe('sourceRows', () => {
   test('splits each source into its standard and its title, as About lists the DHCP lesson’s', () => {
     const dhcp = getLesson('dhcp')!;
     expect(sourceRows(dhcp.units.flatMap((u) => u.references))).toEqual([
+      { standard: 'Splunk blog', title: 'The OSI Model: Understanding the Layered Approach to Network Communication', url: 'https://www.splunk.com/en_us/blog/learn/osi-model.html' },
+      { standard: 'ProSec blog', title: 'DHCP: Dynamic Host Configuration Protocol explained', url: 'https://www.prosec-networks.com/en/blog/dhcp/' },
       { standard: 'RFC 2131', title: 'Dynamic Host Configuration Protocol', url: 'https://www.rfc-editor.org/rfc/rfc2131.html' },
       { standard: 'RFC 1122', title: 'Requirements for Internet Hosts – Communication Layers', url: 'https://www.rfc-editor.org/rfc/rfc1122.html' },
       { standard: 'RFC 2132', title: 'DHCP Options and BOOTP Vendor Extensions', url: 'https://www.rfc-editor.org/rfc/rfc2132.html' },

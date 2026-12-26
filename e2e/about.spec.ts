@@ -549,14 +549,14 @@ test.describe('the sources fold, the links and the targets', () => {
       expect(await visibleCount(page)).toBe(3);
       expect(await page.locator('.a-src a').count()).toBe(16);
       await expect(page.locator('.a-src__more')).not.toHaveAttribute('open', '');
-      expect((await summary.innerText()).trim()).toBe('Show the other 13');
-      await expect(summary).toHaveAccessibleName('Show the other 13');
+      expect((await summary.innerText()).trim()).toBe('Show the other 15');
+      await expect(summary).toHaveAccessibleName('Show the other 15');
       expect(await summary.evaluate((el) => getComputedStyle(el, '::before').backgroundImage.split('linear-gradient').length - 1), 'a plus: two gradient layers').toBe(2);
       await summary.click();
       await settle(page);
       await expect(page.locator('.a-src__more')).toHaveAttribute('open', '');
       expect(await visibleCount(page)).toBe(16);
-      expect((await summary.innerText()).trim()).toBe('Hide the other 13');
+      expect((await summary.innerText()).trim()).toBe('Hide the other 15');
       expect(await summary.evaluate((el) => getComputedStyle(el, '::before').backgroundImage.split('linear-gradient').length - 1), 'a minus: one layer').toBe(1);
       await summary.click();
       await settle(page);
@@ -877,7 +877,7 @@ const NAMES = [
   'Dynamic Host Configuration Protocol',
   'Requirements for Internet Hosts – Communication Layers',
   'DHCP Options and BOOTP Vendor Extensions',
-  'Show the other 13Hide the other 13',
+  'Show the other 15Hide the other 15',
   'Reset progress',
 ];
 
