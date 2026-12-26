@@ -65,6 +65,7 @@ const CF_RDP_PORT = vendor('cloudflare-rdp-browser', '4. Create an Access applic
 const MS_DYNAMIC = vendor('microsoft-dynamic-ports', 'The default dynamic port range for TCP/IP has changed since Windows Vista and in Windows Server 2008', 'Microsoft has increased the dynamic client port range for outgoing connections');
 const MS_DYNAMIC_OLD = vendor('microsoft-dynamic-ports', 'The default dynamic port range for TCP/IP has changed since Windows Vista and in Windows Server 2008', 'This is a change from the configuration of earlier versions of Windows');
 const MS_REFUSED = vendor('microsoft-winsock-errors', 'WSAECONNREFUSED', 'No connection could be made because the target computer actively refused it');
+const BSD_REFUSED = cite('openbsd-man-connect', 'ERRORS', { url: 'https://man.openbsd.org/connect#ECONNREFUSED' });
 const PALO_RANGE = vendor('paloalto-port-scan', 'What is a Port Scan?', 'They are numbered from 0 to 65535');
 const PALO_WELL_KNOWN = vendor('paloalto-port-scan', 'What is a Port Scan?', 'Ports 0 to 1023 are identified as the');
 const PALO_OPEN = vendor('paloalto-port-scan', 'What is a Port Scan?', 'Running a port scan on a network or server reveals which ports are open and listening');
@@ -322,7 +323,7 @@ export default defineLesson({
             'Now you try Remote Desktop, which connects you to a Windows computer from another one. Its port is 3389. Your laptop sends a SYN to port 3389, from temporary port 50440. The SYN arrives, but nothing is listening on 3389: the table has no row for it, so it is a **closed port**. The server answers with a **reset**, RST, instead of a SYN-ACK. Your Remote Desktop app reports that the connection was refused.',
           deep: [
             {
-              text: 'TCP’s standard says a reset is sent whenever a segment arrives that apparently is not intended for the current connection. A SYN that does not match an existing connection is rejected this way.',
+              text: 'TCP’s standard says a reset is sent whenever a segment arrives that apparently is not intended for the current connection. That is how a SYN to a port with nothing listening on it is rejected.',
               cite: [tcp('3.5.2')],
             },
           ],
@@ -387,7 +388,7 @@ export default defineLesson({
             id: 'term-temporary',
             idea: 'The port your device picks for its own side of a connection, so answers can come back to it',
             name: 'Temporary (ephemeral) port',
-            cite: [rfc('rfc-6056', '1'), rfc('rfc-6335', '8.1.2'), MS_DYNAMIC, NIST_PORTS],
+            cite: [rfc('rfc-6056', '1'), rfc('rfc-6335', '8.1.2'), MS_DYNAMIC, NIST_PORTS, tcp('4'), RFC768_FIELDS],
           },
           {
             id: 'term-connection',
@@ -429,7 +430,7 @@ export default defineLesson({
           {
             id: 'why-2',
             text: 'Services usually sit on fixed, well-known ports, so a client knows which port to connect to. The client’s side usually needs no fixed number: its system picks a free temporary port, and the answer comes back to it.',
-            cite: [rfc('rfc-6056', '1'), rfc('rfc-6335', '8.1.2'), NIST_PORTS, MS_DYNAMIC],
+            cite: [rfc('rfc-6056', '1'), rfc('rfc-6335', '8.1.2'), NIST_PORTS, MS_DYNAMIC, tcp('4'), RFC768_FIELDS],
           },
         ],
         deep: [
@@ -492,7 +493,7 @@ export default defineLesson({
             id: 'fact-closed',
             label: 'Nothing listening (TCP)',
             value: 'the server answers with a reset (RST), and your app reports the connection refused',
-            cite: [tcp('3.5.2'), tcp('3.10.7.1'), MS_REFUSED, cite('openbsd-man-connect', 'ERRORS', { url: 'https://man.openbsd.org/connect#ECONNREFUSED' })],
+            cite: [tcp('3.5.2'), tcp('3.10.7.1'), MS_REFUSED, BSD_REFUSED],
           },
           {
             id: 'fact-see',
@@ -510,12 +511,12 @@ export default defineLesson({
             {
               text: 'A reset (RST): the connection is refused.',
               feedback: 'Right. With nothing listening, the server’s TCP answers with a reset, and your app reports the connection refused.',
-              cite: [tcp('3.5.2'), MS_REFUSED],
+              cite: [tcp('3.5.2'), MS_REFUSED, BSD_REFUSED],
             },
             {
               text: 'Nothing at all.',
               feedback: 'Not quite. A closed port answers with a reset. Silence is what you often get when a firewall blocks the port.',
-              cite: [tcp('3.5.2'), PALO_FILTERED],
+              cite: [tcp('3.5.2'), PALO_FILTERED, CISCO_BLOCK],
             },
             {
               text: 'The web server on port 80 answers instead.',
