@@ -3,6 +3,7 @@ import { act, render } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import http from '../content/lessons/what-is-http';
 import tcp from '../content/lessons/what-is-tcp';
+import udp from '../content/lessons/what-is-udp';
 import { buildEntries, type AvailableSummary } from '../content/registry';
 import type { Lesson } from '../content/schema';
 import { internetTrack as track } from '../content/tracks';
@@ -65,4 +66,15 @@ test('the console asks for the time of a message’s beats, which its step’s m
   render(<LessonConsole trackId={track.id} trackTitle={track.title} lesson={http} entry={entry} total={entries.length} next={null} nextFigure={null} entries={entries} figure={FIGURE} figureData={{ routes: {} }} />);
   const { events } = http.units[0]!.steps[2]!;
   expect(fake.module.duration).toHaveBeenCalledWith(events[0], expect.anything(), events);
+});
+
+test('going on to a lesson that plays as it always has leaves nothing of the beats on its figure', () => {
+  const panel = (lesson: Lesson) => (
+    <ScenePanel unit={lesson.units[0]!} figure={FIGURE} figureData={{ routes: {} }} derived={deriveState(lesson, 1, 0)} playback={{ position: 1, eventIndex: 0, mode: 'step', speed: 1 }} reducedMotion={false} />
+  );
+  const { container, rerender } = render(panel(tcp));
+  const figure = container.querySelector('.stage__figure')!;
+  expect(figure.getAttributeNames()).toContain('data-beats');
+  rerender(panel(udp));
+  expect(figure.getAttributeNames()).toEqual(['class']);
 });

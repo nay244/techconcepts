@@ -220,6 +220,11 @@ export function ScenePanel({ unit, figure, figureData, derived, playback, reduce
     };
   }, [view, scene, playback, pending, reducedMotion, figureData]);
 
+  // The next lesson may play as it always has: React clears the figure's sizes and leaves an empty style, which goes too.
+  useLayoutEffect(() => {
+    if (fit === null && figureBox.current?.getAttribute('style') === '') figureBox.current.removeAttribute('style');
+  }, [fit]);
+
   // The event's marks go with its play: they show only while that very play is on, so the render that applies the event
   // (or moves the learner on) already has none, before the cleanup above has cleared them.
   const shownMarks = view === 'network' && marks.for === playback ? marks.list : NO_MARK_LIST;

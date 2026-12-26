@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { figureSnapshot, hydrated } from './support';
+import { figureSnapshot } from './support';
 
 /**
  * The Network pane one beat at a time, in the built page (D31 and D32; prototypes/d31-cases.md, attack cases 3, 6, 8, 10,
@@ -9,14 +9,21 @@ test.beforeEach(({}, info) => test.skip(info.project.name !== 'd1440-dark', 'siz
 
 const TOUR = '/how-the-internet-works/what-is-';
 
-/** Opens a step with the clock stopped at its start; it plays as the clock is moved on. */
+/** The page's clock is the test's from here on, and it stands: installed alone, it runs on with the real one, and a busy machine loses beats. */
+async function stopClock(page: Page): Promise<void> {
+  await page.clock.install({ time: 0 });
+  await page.clock.pauseAt(1000);
+}
+
+/** Opens a step with the clock standing at its start; it plays as the clock is moved on. */
 async function start(page: Page, lesson: string, step: number, [width, height]: readonly [number, number]): Promise<void> {
   await page.setViewportSize({ width, height });
   await page.goto(`${TOUR}${lesson}?step=${step}`);
-  await hydrated(page);
   await page.evaluate(() => document.fonts.ready);
-  for (let i = 0; i < 20 && (await page.locator('.beats').count()) === 0; i += 1) await page.clock.runFor(50);
-  await expect(page.locator('.beats')).toHaveCount(1);
+  await expect(async () => {
+    if ((await page.locator('.beats').count()) === 0) await page.clock.runFor(50);
+    await expect(page.locator('.beats')).toHaveCount(1, { timeout: 100 });
+  }).toPass({ timeout: 60_000 });
 }
 
 /** What runs into what in the pane, what leaves it, and what is cut in it, as it is now. */
@@ -53,7 +60,7 @@ for (const [lesson, steps, sizes] of SIZES)
   for (const size of sizes)
     test(`${lesson} at ${size.join('×')}: at every moment nothing in the pane overlaps, and nothing is cut`, async ({ page }) => {
       test.setTimeout(300_000);
-      await page.clock.install({ time: 0 });
+      await stopClock(page);
       for (let step = 1; step <= steps; step += 1) {
         await start(page, lesson, step, size);
         // The longest step is 20 s. The words stand still for a second or more at each end of a ride.
@@ -65,7 +72,7 @@ for (const [lesson, steps, sizes] of SIZES)
     });
 
 test('HTTP, the connection: the words ride, the window takes the reply in before the log has it, and it never contradicts the line', async ({ page }) => {
-  await page.clock.install({ time: 0 });
+  await stopClock(page);
   await start(page, 'http', 3, [1280, 720]);
   const seen: { words: string | null; say: string; has: string; rows: number }[] = [];
   for (let ms = 0; ms <= 14_000; ms += 100) {
@@ -93,7 +100,7 @@ test('HTTP, the connection: the words ride, the window takes the reply in before
 });
 
 test('a window resized in the middle of a ride: the words stay under the message, and the step ends on the same picture', async ({ page }) => {
-  await page.clock.install({ time: 0 });
+  await stopClock(page);
   const end = async () => {
     await page.clock.runFor(22_000);
     return { map: await figureSnapshot(page), beats: await page.locator('.beats').innerHTML() };
@@ -128,7 +135,7 @@ test('without JavaScript the page has the plain map, whole, and none of the beat
 });
 
 test('with the keyboard alone a step is reached, played again and left, and the pane takes no focus', async ({ page }) => {
-  await page.clock.install({ time: 0 });
+  await stopClock(page);
   await start(page, 'tcp', 1, [1280, 720]);
   await page.keyboard.press('ArrowRight');
   await page.clock.runFor(21_000);
@@ -151,7 +158,7 @@ for (const theme of ['dark', 'light'] as const)
   test(`every word of the pane has a contrast of 4.5 or more, ${theme}`, async ({ page }) => {
     test.setTimeout(120_000);
     await page.emulateMedia({ colorScheme: theme });
-    await page.clock.install({ time: 0 });
+    await stopClock(page);
     const low = new Set<string>();
     for (const [lesson, steps] of [['http', 5], ['tcp', 6], ['imap', 5]] as const)
       for (let step = 1; step <= steps; step += 1) {
