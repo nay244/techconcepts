@@ -751,8 +751,8 @@ const subnetting = defineLesson({
           },
           {
             id: 'term-p2p',
-            idea: 'A tiny subnet with exactly two usable addresses, one for each end of a link, such as between two routers',
-            name: 'Point-to-point /30',
+            idea: 'A link that joins exactly two devices, such as two routers; a /30 gives it two usable addresses, one for each end',
+            name: 'Point-to-point link',
             cite: [rfc('rfc-3021', '1'), CISCO_31BIT],
           },
         ],
@@ -1168,7 +1168,7 @@ export const STATED: Stated[] = [
   },
   { at: 'learn.terms.4.idea', text: 'network itself: every host bit 0', value: () => `network itself: every host bit ${NETWORK_BIT}` },
   { at: 'learn.terms.5.idea', text: 'on the network: every host bit 1', value: () => `on the network: every host bit ${BROADCAST_BIT}` },
-  { at: 'learn.terms.9.name', text: 'Point-to-point /30', value: () => `Point-to-point /${LINK}` },
+  { at: 'learn.terms.9.idea', text: 'a /30 gives it two usable addresses', value: () => `a /${LINK} gives it ${NUMBER_WORDS[link.usableHosts]} usable addresses` },
   { at: 'learn.pattern.note', text: 'any prefix up to /30', value: () => `any prefix up to /${LINK}` },
   {
     at: 'learn.pattern.note',
