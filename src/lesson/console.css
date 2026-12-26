@@ -1593,7 +1593,7 @@ button.explain__term[aria-expanded='true'] { border-color: var(--ink-strong); }
   text-transform: uppercase;
 }
 .explain__pattern-names span {
-  white-space: nowrap;
+  white-space: normal;
 }
 .explain__pattern-names i {
   color: var(--muted);

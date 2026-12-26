@@ -7,8 +7,9 @@ import { cite, SOURCES } from '../sources';
  * NAT, Networking Concepts lesson 12. Your laptop opens a connection to example.net; your router swaps the laptop's
  * private address and port for its one public address and a port of its own, and writes the pair in its NAT table
  * (RFC 3022 section 2.2, RFC 4787 section 3). The reply comes back to that port and the table says it is the laptop's.
- * Then the phone visits the same site: the same public address, a new port, a second row (RFC 5382 section 7.1). Last,
- * a computer on another network knocks on the router's public address: no row, so nothing at home is reached.
+ * Then the phone opens a connection to the same site: the same public address, a new port, a second row (RFC 5382
+ * section 7.1). Last, a computer on another network tries to open a connection to the router's public address: no row, so
+ * nothing at home is reached.
  *
  * The scene is the approved design's (prototypes/d11-batch-1.md section 3.3, with the errata in prototypes/d11-cases.md):
  * no step sets `status`, and the messages carry no `over`. The addresses (RFC 1918 and RFC 5737), the ports 50422,
@@ -125,15 +126,15 @@ const step1: SceneEvent[] = [
     source: `${LAPTOP}:50422`,
     destination: `${WEB}:80`,
     info: 'To example.net, port 80, from temporary port 50422',
-    plain: 'Your laptop sends a packet for example.net, port 80, to your router, from its temporary port, 50422.',
+    plain: 'Sends a packet for example.net, from port 50422.',
     backing: traced('fact-ports', 'term-private'),
   }),
-  add('s1-add', 'Written: 192.168.1.100:50422 goes out as port 61023.', LAPTOP_ROW, traced('term-nat-table', 'term-pat', 'pattern', 'fact-ports')),
+  add('s1-add', 'Added: 192.168.1.100:50422 goes out as port 61023.', LAPTOP_ROW, traced('term-nat-table', 'term-pat', 'pattern', 'fact-ports')),
   packet('s1-onward', 'router', 'web', {
     source: `${PUBLIC}:61023`,
     destination: `${WEB}:80`,
     info: `NAT: ${LAPTOP}:50422 → ${PUBLIC}:61023`,
-    plain: 'Your router swaps the source for its own public address and a port it picks, 61023, and sends the packet on.',
+    plain: 'Swaps the source address and port, and sends it.',
     cues: status('Router swapped the address and port'),
     backing: traced('term-nat', 'term-pat', 'term-public', 'fact-router', 'pattern', 'fact-ports'),
   }),
@@ -145,7 +146,7 @@ const step2: SceneEvent[] = [
     source: `${WEB}:80`,
     destination: `${PUBLIC}:61023`,
     info: 'Reply to the router’s public address, port 61023',
-    plain: 'example.net replies to the address and port it saw: 198.51.100.23, port 61023.',
+    plain: 'Replies to the address it saw, port 61023.',
     backing: traced('fact-reply', 'fact-router', 'fact-ports'),
   }),
   match('s2-match', '61023', 'Port 61023 is the laptop’s: 192.168.1.100:50422.', traced('term-nat-table', 'fact-reply', 'pattern')),
@@ -154,7 +155,7 @@ const step2: SceneEvent[] = [
     source: `${WEB}:80`,
     destination: `${LAPTOP}:50422`,
     info: `NAT: ${PUBLIC}:61023 → ${LAPTOP}:50422`,
-    plain: 'Your router swaps the destination back and passes the reply to the laptop.',
+    plain: 'Swaps the destination back and passes it on.',
     cues: status('Reply received', 'status-done'),
     backing: traced('term-nat', 'fact-reply', 'pattern', 'fact-ports'),
   }),
@@ -165,15 +166,15 @@ const step3: SceneEvent[] = [
     source: `${PHONE}:50613`,
     destination: `${WEB}:80`,
     info: 'To example.net, port 80, from temporary port 50613',
-    plain: 'Your phone sends its own packet for example.net, port 80, to your router, from its temporary port, 50613.',
+    plain: 'Sends a packet to the same site, from port 50613.',
     backing: traced('fact-ports', 'term-private'),
   }),
-  add('s3-add', 'Written: 192.168.1.101:50613 goes out as port 63847.', PHONE_ROW, traced('term-nat-table', 'term-pat', 'fact-same-site', 'pattern')),
+  add('s3-add', 'Added: 192.168.1.101:50613 goes out as port 63847.', PHONE_ROW, traced('term-nat-table', 'term-pat', 'fact-same-site', 'pattern')),
   packet('s3-onward', 'router', 'web', {
     source: `${PUBLIC}:63847`,
     destination: `${WEB}:80`,
     info: `NAT: ${PHONE}:50613 → ${PUBLIC}:63847`,
-    plain: 'Your router keeps its public address but gives the phone a new port, 63847, and sends the packet on.',
+    plain: 'Swaps in the same address but a new port, 63847.',
     backing: traced('term-nat', 'term-pat', 'term-public', 'fact-same-site', 'fact-router', 'fact-ports'),
   }),
 ];
@@ -184,7 +185,7 @@ const step4: SceneEvent[] = [
     source: `${WEB}:80`,
     destination: `${PUBLIC}:63847`,
     info: 'Reply to the router’s public address, port 63847',
-    plain: 'example.net’s reply for the phone arrives at 198.51.100.23, port 63847.',
+    plain: 'Replies to 198.51.100.23, port 63847.',
     backing: traced('fact-reply', 'fact-router', 'why-2', 'fact-ports'),
   }),
   match('s4-match', '63847', 'Port 63847 is the phone’s: 192.168.1.101:50613.', traced('term-nat-table', 'why-2', 'fact-reply')),
@@ -193,7 +194,7 @@ const step4: SceneEvent[] = [
     source: `${WEB}:80`,
     destination: `${PHONE}:50613`,
     info: `NAT: ${PUBLIC}:63847 → ${PHONE}:50613`,
-    plain: 'Your router finds port 63847 in its table and passes the reply to the phone.',
+    plain: 'Passes the reply to the phone.',
     backing: traced('term-nat', 'fact-reply', 'why-2', 'fact-ports'),
   }),
   packet('s4-in2', 'web', 'router', {
@@ -202,7 +203,7 @@ const step4: SceneEvent[] = [
     source: `${WEB}:80`,
     destination: `${PUBLIC}:61023`,
     info: 'Reply to the router’s public address, port 61023',
-    plain: 'example.net’s reply for the laptop arrives at the same address, on port 61023.',
+    plain: 'Replies to the same address, port 61023.',
     backing: traced('fact-reply', 'fact-router', 'why-2', 'fact-ports'),
   }),
   match('s4-match2', '61023', 'Port 61023 is the laptop’s: 192.168.1.100:50422.', traced('term-nat-table', 'why-2', 'fact-reply')),
@@ -212,7 +213,7 @@ const step4: SceneEvent[] = [
     source: `${WEB}:80`,
     destination: `${LAPTOP}:50422`,
     info: `NAT: ${PUBLIC}:61023 → ${LAPTOP}:50422`,
-    plain: 'Your router passes that reply to the laptop.',
+    plain: 'Passes the reply to the laptop.',
     backing: traced('term-nat', 'fact-reply', 'why-2', 'fact-ports'),
   }),
 ];
@@ -222,10 +223,10 @@ const step5: SceneEvent[] = [
     source: `${STRANGER}:51200`,
     destination: `${PUBLIC}:80`,
     info: 'No row for port 80: not passed in',
-    plain: 'A computer on another network tries to connect to 198.51.100.23, port 80. No row matches and no port is forwarded, so the router passes it to no device.',
+    plain: 'Tries to open a connection to port 80.',
     backing: traced('fact-outside', 'term-nat-table', 'term-port-forwarding', 'fact-router', 'fact-ports'),
   }),
-  match('s5-nomatch', '', 'No row for port 80: nothing at home asked for this.', traced('fact-outside', 'term-nat-table', 'fact-ports')),
+  match('s5-nomatch', '', 'No row for port 80, so it goes to no device.', traced('fact-outside', 'term-nat-table', 'fact-ports')),
 ];
 
 // ------------------------------------------------------------------- lesson
@@ -288,9 +289,9 @@ export default defineLesson({
         {
           id: 'out',
           title: 'Out: a new address and port',
-          sub: 'Your router’s swap',
+          sub: 'The router replaces the private address',
           narrative:
-            'Your laptop opens a connection to example.net, port 80, from a temporary port it picked, 50422. The packet goes to your router. 192.168.1.100 is a **private address**, so the router swaps the source for its own **public address**, 198.51.100.23, and a port it picks, 61023. It writes the pair in its **NAT table**, and sends the packet on.',
+            'Your laptop opens a connection to example.net, port 80. A **port** is the number that says which program a message is for, and the laptop picks a temporary one for its own end, 50422. The packet goes to your router. 192.168.1.100 is a **private address**, so the router swaps the source for its own **public address**, 198.51.100.23, and a port it picks, 61023. It writes the pair in its **NAT table**, and sends the packet on.',
           deep: [
             {
               text: 'The router also rewrites the checksums that cover the address and port it changed.',
@@ -308,8 +309,8 @@ export default defineLesson({
         },
         {
           id: 'back',
-          title: 'Back: the table knows',
-          sub: 'The reply comes home',
+          title: 'Back: found in the table',
+          sub: 'The reply goes to the laptop',
           narrative:
             'example.net only saw 198.51.100.23, port 61023, so that’s where it replies. The router looks 61023 up in its NAT table, finds the laptop’s row, swaps the destination back to 192.168.1.100, port 50422, and passes the reply in.',
           deep: [
@@ -329,7 +330,7 @@ export default defineLesson({
         {
           id: 'second-device',
           title: 'A second device, same site',
-          sub: 'Your phone joins in',
+          sub: 'The phone gets a port of its own',
           narrative:
             'Your phone opens its own connection to example.net, port 80, from its temporary port, 50613. Same router, same public address. But two connections to the same site can’t share an outside port, or the router couldn’t tell their replies apart. So it picks a new port, 63847, and writes a second row.',
           deep: [
@@ -368,10 +369,10 @@ export default defineLesson({
         },
         {
           id: 'no-row',
-          title: 'Nobody asked: no row, nowhere to go',
-          sub: 'A stranger knocks',
+          title: 'From outside: no row',
+          sub: 'The router passes it to no device',
           narrative:
-            'A computer out on the internet, 192.0.2.66, tries to start a conversation with 198.51.100.23, port 80. Nobody at home started it, so no row matches, and no port is forwarded. The router has no device to pass it to, and it doesn’t. That’s why a device at home can’t be reached first, unless the router forwards a port to it.',
+            'A computer out on the internet, 192.0.2.66, tries to open a connection to 198.51.100.23, port 80. No device at home started this connection, so no row matches, and no port is forwarded. The router passes it to no device. That’s why a device at home can’t be reached first, unless the router forwards a port to it.',
           deep: [
             {
               text: 'What a router does with a packet like this differs: it may drop it, or send an error message back.',
@@ -394,11 +395,6 @@ export default defineLesson({
             id: 'lead-1',
             text: 'Every device at home goes out through your router’s one public address. The router gives each connection a port of its own and writes it down, so every reply finds the right device.',
             cite: [rfc3022('2.2'), rfc4787('3'), NIST_NAT],
-          },
-          {
-            id: 'lead-2',
-            text: 'Like a building with one street address: the post room writes down which flat sent each letter, and puts that flat number on the reply.',
-            analogy: true,
           },
         ],
         terms: [
@@ -449,7 +445,7 @@ export default defineLesson({
           {
             id: 'why-1',
             text: 'Private addresses aren’t carried across the internet, and there aren’t enough IPv4 addresses for every device. So a whole home shares one public address.',
-            cite: [rfc1918('3'), rfc4864('2.6'), rfc3022('2.2'), CISCO_CONSERVE],
+            cite: [rfc1918('3'), rfc1918('4'), rfc4864('2.6'), rfc3022('2.2'), CISCO_CONSERVE],
           },
           {
             id: 'why-2',
@@ -487,8 +483,8 @@ export default defineLesson({
           {
             id: 'fact-ports',
             label: 'The ports',
-            value: 'your device picks a temporary port for each connection, often from the range set aside for that, 49152 to 65535 (some systems use other ranges); web servers listen on TCP port 80',
-            cite: [rfc('rfc-6335', '6', true), rfc('rfc-6335', '8.1.2', true), MS_DYNAMIC, rfc('rfc-9110', '4.2.1', true), cite('nist-sp800-41r1', '4.1.3', { url: `${NIST_PDF}#page=31` })],
+            value: 'a port is the number that says which program a message is for; your device picks a temporary port for each connection, often from the range set aside for that, 49152 to 65535 (some systems use other ranges); web servers listen on TCP port 80',
+            cite: [rfc('rfc-9293', '2.2', true), rfc('rfc-6335', '3', true), rfc('rfc-6335', '6', true), rfc('rfc-6335', '8.1.2', true), MS_DYNAMIC, rfc('rfc-9110', '4.2.1', true), cite('nist-sp800-41r1', '4.1.3', { url: `${NIST_PDF}#page=31` })],
           },
           {
             id: 'fact-reply',
@@ -543,7 +539,7 @@ export default defineLesson({
         },
         {
           id: 'knock',
-          prompt: 'Someone on the internet tries to connect to your router’s public address. Nobody at home started that conversation, and no port is forwarded. What happens?',
+          prompt: 'A computer on the internet tries to connect to your router’s public address. No device at home started that connection, and no port is forwarded. What happens?',
           options: [
             {
               text: 'The router doesn’t pass it to any device at home.',

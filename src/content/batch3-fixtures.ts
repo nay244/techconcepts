@@ -114,7 +114,7 @@ const packets: Fixture = {
     {
       title: 'In-Order Delivery',
       events: [
-        { type: 'table', id: 's5-order', table: 'pieces', op: 'replace', rows: [1, 2, 3, 4].map((n) => row(n, 'In order')), summary: 'Your laptop’s TCP puts the pieces in order: 1, 2, 3, 4.' },
+        { type: 'table', id: 's5-order', table: 'pieces', op: 'replace', rows: [1, 2, 3, 4].map((n) => row(n, 'In order')), summary: 'TCP puts the pieces in order: 1, 2, 3, 4.' },
         note('s5-done', LAPTOP, 'TCP hands bytes 1–5,840 to the browser, in order', [{ cue: 'unpark', arg: 'laptop' }, { cue: 'page', arg: 'text' }, ...status('Page complete', 'status-done')]),
       ],
     },
@@ -223,7 +223,7 @@ const poolCheck = (id: string, s: PoolServer, fast = false): MessageEvent => ({
   kind: 'control',
   ...(fast ? { fast: true } : {}),
   log: { time: DASH, source: DASH, destination: `${POOL_ADDRESSES[s]}:80`, protocol: 'HTTP', info: 'Health check: answer OK, in time', size: DASH },
-  plain: `The balancer checks server ${s}.`,
+  plain: `Checks server ${s}.`,
 });
 const poolOk = (id: string, s: PoolServer): MessageEvent => ({
   type: 'message',
@@ -233,7 +233,7 @@ const poolOk = (id: string, s: PoolServer): MessageEvent => ({
   tag: 'OK',
   kind: 'response',
   log: { time: DASH, source: `${POOL_ADDRESSES[s]}:80`, destination: DASH, protocol: 'HTTP', info: `Server ${s}: OK`, size: DASH },
-  plain: `Server ${s} answers OK, in time.`,
+  plain: 'Answers OK, in time.',
 });
 const poolSilent = (id: string, s: PoolServer, info: string): NoteEvent => ({
   type: 'note',
