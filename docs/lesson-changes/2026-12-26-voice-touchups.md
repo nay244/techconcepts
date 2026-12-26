@@ -132,6 +132,22 @@ Step order, the drawings, the OSI badges, addresses and ports, and which practic
 | 14 | Step 2, narrative | Two more readers ask for the page. This balancer takes the servers in turn, called **round robin**: the next request goes to B, the one after to C. That’s one way to spread the load. Other balancers favour the servers with fewer requests in progress, or pick by a hash of each connection. Either way, no one server gets every reader. | Two more readers ask for the page. This balancer takes the servers in turn, called **round robin**: the next request goes to B, the one after to C. That’s one way to spread the load. Other balancers favour the servers with fewer requests in progress, or pick by a hash, a number worked out from each connection’s addresses and ports. Either way, no one server gets every reader. |
 | 15 | Learn, term “Five-tuple hash” | Picking the server from a hash of the connection’s addresses, ports and protocol, so the whole connection goes to one server | Picking the server from a hash, a number worked out from the connection’s addresses, ports and protocol, so the whole connection goes to one server |
 
+## Router (9 changes, added later the same day)
+
+The owner: "Shorten Router's log". Only the log lines changed. In Router these are the words a screen reader says after each step; the log on screen shows its technical text, which is unchanged. What was cut is still in each step's own text, which is as it was. All nine passed a short re-check, for 50,527 tokens. The first count said seven long lines; there were eight, and the ninth was shortened to match.
+
+| # | Where | Before | After |
+|---|---|---|---|
+| 1 | Step 1, log line | The laptop sends the packet to its default gateway, your router. | Sends it to your router, its default gateway. |
+| 2 | Step 2, log line | Your router lowers the TTL, puts its own public address as the source, and passes the packet to the provider’s router. | Your router swaps in its own public address. |
+| 3 | Step 3, log line | The provider’s router passes the packet to router b. | The provider’s router passes it to router b. |
+| 4 | Step 4, log line | Router b looks the destination up in its own table and passes the packet to router c. | Router b passes it to router c. |
+| 5 | Step 4, log line | Router c is plugged into example.net’s network, so the next hop is the server itself. | Router c passes it straight to the server. |
+| 6 | Step 5, log line | The laptop’s second packet goes to your router, which passes it to the provider’s router by its default route. | A second packet goes out through your router. |
+| 7 | Step 5, log line | The provider’s router has no more specific route for 192.0.2.77, so its default route sends the packet to router a. | The provider’s default route sends it to router a. |
+| 8 | Step 5, log line | Router a has no route for 192.0.2.77, not even a default route, so it drops the packet. | No route, not even a default one: packet dropped. |
+| 9 | Step 5, log line | Router a sends a destination unreachable message back. It comes to your router’s public address, and your router passes it to the laptop. | Sends a destination unreachable message back. |
+
 ## Glossary
 
 No entry changed, and all ten groups still pass.
@@ -160,4 +176,4 @@ The estimate the owner saw was 1.2 to 2.2 million. No item was marked wrong. Why
 
 ## What is left
 
-Of the 30 lessons, 28 have been rewritten or touched up. The other two, Router and IP Address, were judged already right when all 30 were read before the first batch, so their words are unchanged. One thing in Router could still follow: seven of its eight log lines are longer than 60 characters (up to 137), because the shorter log lines were asked for later.
+Of the 30 lessons, 28 have been rewritten or touched up. The other two, Router and IP Address, were judged already right when all 30 were read before the first batch, so their words are unchanged, apart from Router's log lines above.
