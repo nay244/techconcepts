@@ -561,6 +561,178 @@ test('a map’s message crosses once when motion is allowed, and stays at the en
   expect(await at()).toBe(end);
 });
 
+// ---------------------------------------------------------------- larger text, turning the screen, a scroll mid-rest
+
+/**
+ * Words that are cut, on top of other words or outside the window, in the page's own part (the header's is F32's).
+ * The drawings' labels are not words of the page.
+ */
+const spilled = (page: Page): Promise<string[]> =>
+  page.evaluate(() => {
+    const out: string[] = [];
+    const room = document.documentElement.clientWidth;
+    const lines: { el: Element; box: DOMRect }[] = [];
+    const walker = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const el = node.parentElement!;
+      if (node.textContent!.trim() === '' || el.closest('svg, script, style, .sr, [hidden]') || el.getClientRects().length === 0) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      for (const box of range.getClientRects()) if (box.width > 1) lines.push({ el, box });
+    }
+    const name = (el: Element) => `${el.closest('a, h1, h2, h3, p')?.textContent?.trim().slice(0, 40)}`;
+    for (const { el, box } of lines) {
+      if (box.left < -0.5 || box.right > room + 0.5) out.push(`outside: ${name(el)}`);
+      // A box that clips, or the bar, which the page under it scrolls past: its words stay inside it.
+      for (let up: Element | null = el; up; up = up.parentElement) {
+        if (up.matches('.jumps') || getComputedStyle(up).overflow !== 'visible') {
+          const frame = up.getBoundingClientRect();
+          if (box.top < frame.top - 3 || box.bottom > frame.bottom + 3 || box.right > frame.right + 1) out.push(`cut: ${name(el)}`);
+        }
+        if (up.tagName === 'MAIN') break;
+      }
+    }
+    // Line boxes of tight headings reach into each other by a few px: only a real overlap counts.
+    lines.forEach((a, i) =>
+      lines.slice(i + 1).forEach((b) => {
+        const across = Math.min(a.box.right, b.box.right) - Math.max(a.box.left, b.box.left);
+        const down = Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top);
+        if (a.el !== b.el && across > 2 && down > Math.min(a.box.height, b.box.height) * 0.3) out.push(`overlap: ${name(a.el)} / ${name(b.el)}`);
+      }),
+    );
+    for (const el of document.querySelectorAll('main *:not(svg, svg *, .pane, .pane *)')) if (el.getBoundingClientRect().right > room + 0.5 && !el.closest('.part__fig, .walk__end, .store')) out.push(`off the side: ${el.className}`);
+    return [...new Set(out)];
+  });
+
+test('text at 150% and 200%: nothing is cut, overlapped or off the side, and what stays put clears the bar as it grew', async ({ page }) => {
+  test.setTimeout(300_000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await visit(page);
+  const bad: string[] = [];
+  for (const percent of [150, 200]) {
+    for (const width of [320, 375, 768, 1000, 1440]) {
+      await visit(page, { width, height: 812 });
+      await write(page, { 'what-is-udp': 3, 'what-is-http': 'done' });
+      await page.reload();
+      await page.addStyleTag({ content: `:root { font-size: ${percent}% !important; }` });
+      await page.evaluate(() => document.fonts.ready);
+      await settledFrame(page);
+      await settledFrame(page);
+      bad.push(...(await spilled(page)).map((w) => `${width} at ${percent}: ${w}`));
+      // The drawing's name too, on the lesson with the longest one, and a focused row under the bar as it now is.
+      await lessonRow(page, 'what-is-tls', 'how-the-internet-works').focus();
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Tab');
+      await scrollSettled(page);
+      const at = await page.evaluate(() => {
+        const bar = document.querySelector('.jumps')!.getBoundingClientRect();
+        const row = document.activeElement!.getBoundingClientRect();
+        const pane = document.querySelector('.pane')!.getBoundingClientRect();
+        return { row: row.top - bar.bottom, pane: pane.height > 0 ? pane.top - bar.bottom : 0 };
+      });
+      if (at.row < -0.5) bad.push(`${width} at ${percent}: the focused row is ${-at.row}px under the bar`);
+      if (at.pane < -0.5) bad.push(`${width} at ${percent}: the drawing starts ${-at.pane}px under the bar`);
+    }
+  }
+  expect(bad.slice(0, 20), `${bad.length} faults`).toEqual([]);
+});
+
+test('turning the screen or narrowing the window moves the drawing and its leader to a row in view, with no scroll', async ({ page }) => {
+  for (const [from, to] of [
+    [{ width: 768, height: 1024 }, { width: 1024, height: 768 }],
+    [DESKTOP, { width: 1010, height: 900 }],
+  ] as const) {
+    await visit(page, from);
+    await scrollToRow(page, 'nat');
+    await page.setViewportSize(to);
+    await page.waitForTimeout(600);
+    const on = await page.locator('a.les.is-on').evaluate((row) => {
+      const box = row.getBoundingClientRect();
+      return { slug: (row as HTMLElement).dataset.slug!, seen: box.bottom > 0 && box.top < window.innerHeight };
+    });
+    expect(on.seen, `${on.slug} after ${from.width} to ${to.width}`).toBe(true);
+    await expect.poll(() => drawn(page)).toBe(on.slug);
+  }
+});
+
+test('a scroll inside the 140ms of pointing changes nothing until it rests', async ({ page }) => {
+  await visit(page);
+  await scrollToRow(page, 'arp');
+  await expect.poll(() => drawn(page)).toBe('arp');
+  // Timed inside the page: enter a row, and keep the page moving from 60ms on.
+  const seen = await lessonRow(page, 'router').evaluate(async (row) => {
+    const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+    const shown = () => [...document.querySelectorAll('.pane__fig use')].map((u) => u.getAttribute('href')!).filter((h) => h.startsWith('#f-')).at(-1)!;
+    const all: string[] = [];
+    row.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
+    await wait(60);
+    for (let i = 0; i < 12; i += 1) {
+      window.scrollBy(0, 1);
+      await wait(30);
+      all.push(shown());
+    }
+    return [...new Set(all)];
+  });
+  expect(seen).toEqual(['#f-arp']);
+});
+
+// ---------------------------------------------------------------- every word's contrast, and the stored drawings
+
+for (const colorScheme of ['dark', 'light'] as const) {
+  test(`every word on the page is 4.5:1 or better on what is behind it, ${colorScheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    // Done, part way and new rows, so their words are all on the page.
+    await seed(page, { 'what-is-udp': 3, 'what-is-http': 'done' });
+    for (const size of [PHONE, DESKTOP]) {
+      await visit(page, size);
+      const faults = await page.evaluate(() => {
+        const rgb = (colour: string): number[] => {
+          const g = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+          g.fillStyle = colour;
+          g.fillRect(0, 0, 1, 1);
+          return [...g.getImageData(0, 0, 1, 1).data];
+        };
+        const lum = (c: number[]) => {
+          const f = (v: number) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+          return 0.2126 * f(c[0]!) + 0.7152 * f(c[1]!) + 0.0722 * f(c[2]!);
+        };
+        const behind = (el: Element | null): number[] => {
+          if (!el) return rgb(getComputedStyle(document.body).backgroundColor);
+          const own = rgb(getComputedStyle(el).backgroundColor);
+          if (own[3] === 0) return behind(el.parentElement);
+          const under = own[3] === 255 ? own : behind(el.parentElement);
+          return [0, 1, 2].map((i) => (own[i]! * own[3]! + under[i]! * (255 - own[3]!)) / 255);
+        };
+        const out: string[] = [];
+        let count = 0;
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          const el = node.parentElement!;
+          // The words on the drawing and on the bands lie on painted fields: the test of those reads the pixels.
+          if (node.textContent!.trim() === '' || el.closest('svg, script, style, .sr, [hidden], .pane, .part__head') || el.getClientRects().length === 0) continue;
+          count += 1;
+          // A painted face (the key) has a gradient, not a colour: its words have to hold on every stop of it.
+          let painted: Element | null = el;
+          while (painted && getComputedStyle(painted).backgroundImage === 'none' && rgb(getComputedStyle(painted).backgroundColor)[3] === 0) painted = painted.parentElement;
+          const stops = painted ? (getComputedStyle(painted).backgroundImage.match(/(rgba?|color|oklch|oklab)\([^()]*\)/g) ?? []).map(rgb).filter((c) => c[3] === 255) : [];
+          const a = lum(rgb(getComputedStyle(el).color));
+          const ratio = Math.min(...(stops.length ? stops : [behind(el)]).map((c) => (Math.max(a, lum(c)) + 0.05) / (Math.min(a, lum(c)) + 0.05)));
+          if (ratio < 4.5) out.push(`${node.textContent!.trim().slice(0, 30)} ${ratio.toFixed(2)}`);
+        }
+        return { count, out: [...new Set(out)] };
+      });
+      expect(faults.count).toBeGreaterThan(100);
+      expect(faults.out, `at ${size.width}`).toEqual([]);
+    }
+  });
+}
+
+test('the stored drawings do not animate', async ({ page }) => {
+  await page.setViewportSize(DESKTOP);
+  await page.goto('/tracks');
+  expect(await page.evaluate(() => document.getAnimations().filter((a) => (a.effect as KeyframeEffect).target?.closest('.store')).length)).toBe(0);
+});
+
 // ---------------------------------------------------------------- with no script
 
 for (const colorScheme of ['dark', 'light'] as const) {

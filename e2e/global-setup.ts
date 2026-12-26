@@ -4,7 +4,7 @@ import { LESSONS_ENV, nodeEnv, type ReadyLesson } from './support';
 /**
  * Finds the ready lessons on the built site, so no spec keeps a list of its own: the Lessons page lists every one, a
  * row a lesson, under each track that has it (a shared lesson once a track, at that track's address). The build itself
- * fails while a listed lesson is unchecked (`lessonsPage`). Playwright starts the web server (which builds the site)
+ * fails while a listed lesson is unchecked (`assertAllChecked`). Playwright starts the web server (which builds the site)
  * before this runs, and loads the specs after it, so they read the list from the environment as they are collected.
  */
 export default async function globalSetup(config: FullConfig): Promise<void> {

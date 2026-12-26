@@ -198,17 +198,15 @@ function settle(): void {
   show(focused() ?? hovered() ?? (atTop() ? begin : inView()));
 }
 
-// It changes when you stop, never as you move.
-addEventListener(
-  'scroll',
-  () => {
-    here();
-    clearTimeout(moving);
-    moving = window.setTimeout(settle, 100);
-  },
-  { passive: true },
-);
-addEventListener('resize', here);
+// It changes when you stop, never as you move: a scroll or a new window size also drops a pointer's wait.
+function move(): void {
+  here();
+  clearTimeout(rest);
+  clearTimeout(moving);
+  moving = window.setTimeout(settle, 100);
+}
+addEventListener('scroll', move, { passive: true });
+addEventListener('resize', move);
 for (const row of rows) {
   row.addEventListener('pointerenter', (event) => {
     if (event.pointerType === 'touch') return;
@@ -248,6 +246,10 @@ addEventListener('storage', (event) => {
 addEventListener('pageshow', (event) => {
   if (event.persisted) reread();
 });
+
+// The bar grows with its words (larger text): what stays under it follows its height.
+const bar = one<HTMLElement>('.jumps');
+new ResizeObserver(() => document.documentElement.style.setProperty('--bar', `${bar.offsetHeight}px`)).observe(bar);
 
 read();
 here();
