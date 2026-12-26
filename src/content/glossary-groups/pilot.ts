@@ -196,7 +196,7 @@ export default defineGlossaryGroup({
         },
         {
           id: 'destination-unreachable-2',
-          text: 'A router sends it when it has no route to the destination; the destination itself sends it when nothing there is using the protocol or port the packet was for.',
+          text: 'A router sends it when it has no route to the destination; the destination itself can send it when nothing there is using the packet’s protocol, or the UDP port it was for.',
           cite: [R792_DU, R792_DU_HOST, rfc1812('5.2.7.1', true)],
         },
       ],

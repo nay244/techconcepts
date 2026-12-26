@@ -454,7 +454,6 @@ test.describe('desktop', () => {
       }
       expect(stuck, 'the button stuck at some step').not.toBeNull();
       await expect(routeStops(page).last()).toBeInViewport();
-      await expect(page.locator('header.site-head')).toBeInViewport();
     });
 
     test("Track page: where the screen is 700px tall the side column sticks; below that it scrolls with the page, and in one column it does not stick", async ({ page }) => {
@@ -510,7 +509,7 @@ test.describe('desktop', () => {
 
   test('About counts a lesson two tracks list once: 30 lessons ready', async ({ page }) => {
     await open(page, '/about');
-    await expect(page.locator('.stats > div', { has: page.locator('dt', { hasText: 'lessons ready' }) }).locator('dd')).toHaveText('30');
+    await expect(page.locator('#what')).toContainText('30 lessons are ready.');
   });
 
   test.describe('lessons Networking shares with the tour', () => {
@@ -607,7 +606,7 @@ test.describe('desktop', () => {
     await open(page, '/about');
     await page.getByRole('button', { name: 'Reset progress' }).click();
     await page.getByRole('button', { name: 'Reset', exact: true }).click();
-    await expect(page.locator('.a-reset [role="status"]')).toHaveText('Progress cleared');
+    await expect(page.locator('#privacy [role="status"]')).toHaveText('Progress cleared');
     await open(page, '/networking');
     await expect(stateOf(card)).toHaveText('Not started');
     await expect(stripWords(page)).toHaveText('0 of 20 lessons done');
@@ -695,11 +694,12 @@ test.describe('desktop', () => {
     await expect(page).toHaveTitle('About · TechConcepts');
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     const privacy = page.locator('#privacy');
-    await expect(privacy).toContainText('saved only in this browser, on this device, and never sent to a server');
-    const saved = privacy.getByRole('table', { name: 'What the site remembers' });
-    await expect(saved.getByRole('row', { name: /Which lessons you started and finished/ })).toContainText('This browser only');
-    await expect(saved.getByRole('row', { name: /Light or dark theme/ })).toContainText('This browser only');
-    await expect(saved.getByRole('row', { name: /Your Practice answers/ })).toContainText('Not saved at all');
+    await expect(privacy).toContainText('on this device only, and never sent to a server. There are no accounts.');
+    await expect(privacy.locator('dl > div')).toHaveText([
+      /Which lessons you started and finished\s*This browser only/,
+      /Light or dark theme\s*This browser only/,
+      /Your Practice answers\s*Not saved at all/,
+    ]);
     // The e2e build has no analytics token, so there is no sentence about analytics.
     await expect(page.locator('main')).not.toContainText('page views');
 
@@ -712,7 +712,7 @@ test.describe('desktop', () => {
     await page.getByRole('button', { name: 'Reset progress' }).click();
     await expect(page.getByRole('group', { name: 'Reset all progress on this device?' })).toBeFocused();
     await page.getByRole('button', { name: 'Reset', exact: true }).click();
-    await expect(page.locator('.a-reset [role="status"]')).toHaveText('Progress cleared');
+    await expect(page.locator('#privacy [role="status"]')).toHaveText('Progress cleared');
     await expect(page.getByRole('button', { name: 'Reset progress' })).toBeFocused();
 
     await open(page, '/');

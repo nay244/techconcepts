@@ -88,7 +88,7 @@ The cited fixture in `src/content/test-fixtures.ts` (`makeCitedLesson`) shows th
 
 A cited lesson has exactly one unit. Do not write `references`: each unit's source list is built from its citations.
 
-**What must cite.** Learn's lead, terms, pattern, why, Go deeper and facts. Every Go deeper paragraph, in Learn and in Watch steps. Every Practice option (its feedback explains the answer). The unit's OSI badge: `osi: { layers: [7], cite: [...] }`, or `osi: 'spans'` when no source puts the unit at a layer.
+**What must cite.** Learn's lead, terms, pattern, why, Go deeper and facts. Every Go deeper paragraph, in Learn and in Watch steps. Every Practice option (its feedback explains the answer). The unit's OSI badge: `osi: { layers: [7], cite: [...] }`, or `osi: 'spans'` when no two publishers put the unit at the same layer.
 
 **Two sources** (owner, 2026-11-08). Each part that must cite, glossary statements included, needs either:
 - citations to at least two independent sources; or

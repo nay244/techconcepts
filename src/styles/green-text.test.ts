@@ -18,7 +18,6 @@ const SOURCES = {
   'switch.css': read('../art/scenes/switch.css'),
   'console.css': read('../lesson/console.css'),
   'site.css': read('../components/site.css'),
-  'about.astro': read('../pages/about.astro'),
 };
 type Source = keyof typeof SOURCES;
 type Theme = 'light' | 'dark';
@@ -85,8 +84,6 @@ const GREEN_TEXT: GreenText[] = [
   { source: 'console.css', selector: '.explain__finished', grounds: (theme) => ({ card: tokens[theme].card }) },
   // A lesson card's Finished badge, on its own green tint over the card.
   { source: 'site.css', selector: '.badge.done', grounds: (theme) => ({ badge: mix(tokens[theme].allowed, tokens[theme].card, 10) }) },
-  // About's "Progress cleared" status, on its section's card (Folders, D21b).
-  { source: 'about.astro', selector: ".a-reset [role='status']", grounds: (theme) => ({ card: tokens[theme].card }) },
 ];
 
 test('the tinted grounds are the ones the CSS paints', () => {

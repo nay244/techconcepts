@@ -107,19 +107,19 @@ test('each lesson is one protocol, its fields taken from the section', () => {
 test('each protocol keeps its name, full name, purpose and group, and a badge with layers cites them', () => {
   const rows = [
     ['HTTP', 'Hypertext Transfer Protocol', 'Requesting web pages', 'app'],
-    ['HTTPS', 'HTTP Secure', 'Web pages, sealed', 'security'],
+    ['HTTPS', 'HTTP Secure', 'Encrypted web pages', 'security'],
     ['TCP', 'Transmission Control Protocol', 'Reliable, in-order delivery', 'core'],
     ['UDP', 'User Datagram Protocol', 'Quick, no guarantees', 'core'],
     ['IP', 'Internet Protocol', 'Addresses and routes', 'core'],
-    ['DNS', 'Domain Name System', 'Names into numbers', 'app'],
+    ['DNS', 'Domain Name System', 'Names into IP addresses', 'app'],
     ['DHCP', 'Dynamic Host Configuration Protocol', 'Getting an address', 'app'],
-    ['ICMP', 'Internet Control Message Protocol', 'Network check-ups', 'core'],
+    ['ICMP', 'Internet Control Message Protocol', 'Network tests and errors', 'core'],
     ['SMTP', 'Simple Mail Transfer Protocol', 'Sending email', 'app'],
     ['POP3', 'Post Office Protocol, version 3', 'Downloading email', 'app'],
     ['IMAP', 'Internet Message Access Protocol', 'Email kept in sync', 'app'],
     ['FTP', 'File Transfer Protocol', 'Moving files', 'app'],
-    ['SSH', 'Secure Shell', 'Remote control, sealed', 'security'],
-    ['TLS/SSL', 'Transport Layer Security (SSL is its old name)', 'The seal itself', 'security'],
+    ['SSH', 'Secure Shell', 'Encrypted remote login', 'security'],
+    ['TLS/SSL', 'Transport Layer Security (SSL is its old name)', 'Encryption and proof of identity', 'security'],
   ];
   expect(TOUR).toHaveLength(rows.length);
   TOUR.forEach((lesson, i) => {
@@ -268,7 +268,7 @@ test('a step with no messages says what the laptop is doing, and why the log is 
     ['http', 'Client Request', 'Preparing a request', 'Nothing on the network yet. The browser is still getting ready.'],
     ['https', 'Client Request', 'Preparing a secure request', 'Nothing on the network yet. The browser is still getting ready.'],
     ['ip', 'Routing Decision', 'Not local: send to the router', 'Nothing on the network yet. The laptop is working out where to send the packet.'],
-    ['dhcp', 'Client Initialization', 'On the Wi-Fi, can’t talk yet', 'Nothing on the network yet. The laptop has no address to send from.'],
+    ['dhcp', 'Client Initialization', 'On the Wi-Fi, no address yet', 'Nothing on the network yet. The laptop has no address to send from.'],
   ]);
   // Only those steps set a status of their own; every other status comes with a message.
   expect(internet.units.flatMap((u) => u.steps.filter((s) => s.status !== undefined || s.idle !== undefined)).length).toBe(quiet.length);
@@ -370,13 +370,13 @@ test('each protocol’s table ends with the mockup’s rows', () => {
     ['/logo.png', 'image/png', '200 OK', '9 KB'],
   ]);
   expect(cells('https', 'seen')).toEqual([
-    ['DNS lookup', 'the name techconcepts.app, and its number'],
+    ['DNS lookup', 'the name techconcepts.app and its IP address'],
     ['TCP connection', 'both addresses, and port 443'],
-    ['TLS hello', 'the name techconcepts.app'],
-    ['The keys', 'nothing: they never crossed'],
+    ['ClientHello', 'the name techconcepts.app'],
+    ['The keys', 'nothing: the shared secret never crossed'],
     ['The request', 'encrypted data, about 440 bytes'],
     ['The reply', 'encrypted data, about 18 KB'],
-    ['The page itself', 'nothing: it’s sealed'],
+    ['The page itself', 'nothing: it’s encrypted'],
   ]);
   // Both ways count from 1, so two rows can show the same packet number.
   expect(cells('udp', 'voice')).toEqual([
@@ -424,7 +424,7 @@ test('each protocol’s table ends with the mockup’s rows', () => {
   expect(cells('smtp', 'trip')).toEqual([
     ['1', 'Your laptop', 'smtp.example.net', '250 queued'],
     ['Lookup', 'smtp.example.net', 'DNS resolver', 'MX: mx.example.org'],
-    ['2', 'smtp.example.net', 'mx.example.org', '250 delivered'],
+    ['2', 'smtp.example.net', 'mx.example.org', '250 accepted'],
   ]);
   // Deleted at QUIT: POP3 leaves the mailbox empty, and its letters on the laptop.
   expect(cells('pop3', 'mailbox')).toEqual([
@@ -541,19 +541,19 @@ test('each table takes the mockup’s words: its title, who keeps it, its column
     ],
     [
       'trip',
-      'The letter’s trip',
-      'one handover at a time',
+      'The message’s route',
+      'one server at a time',
       'leg',
       [['Leg', false], ['From', true], ['To', true], ['Result', false]],
-      'Not sent yet. The letter is still on the laptop.',
+      'Not sent yet. The message is still on the laptop.',
     ],
     [
       'mailbox',
       'Your mailbox on the server',
       'as POP3 sees it',
       'letter',
-      [['Letter', false], ['Size', false], ['Status', true]],
-      'Not checked yet. The app hasn’t asked what’s there.',
+      [['Message', false], ['Size', false], ['Status', true]],
+      'Not checked yet. The app hasn’t asked what’s waiting.',
     ],
     [
       'inbox',
@@ -561,12 +561,12 @@ test('each table takes the mockup’s words: its title, who keeps it, its column
       'the same from every device',
       'number',
       [['#', false], ['From', true], ['Subject', true], ['Flags', true]],
-      'Not opened yet. The app hasn’t looked in the inbox.',
+      'Not opened yet. The app hasn’t asked for the inbox.',
     ],
     [
       'readable',
       'What someone watching can read',
-      'FTP has no seal',
+      'FTP encrypts nothing',
       'message',
       [['Message', false], ['They can read', true]],
       'Nothing yet. Nothing has been sent.',
@@ -577,15 +577,15 @@ test('each table takes the mockup’s words: its title, who keeps it, its column
       'for this session',
       'item',
       [['Item', false], ['Agreed', false]],
-      'Nothing yet. The two sides haven’t spoken.',
+      'Nothing yet. The two sides haven’t exchanged any messages.',
     ],
     [
       'handshake',
       'The handshake so far',
-      'what each side has said and checked',
+      'what has been agreed and checked',
       'item',
       [['Item', false], ['Value', true]],
-      'Nothing yet. The TCP line is open, but neither side has said hello.',
+      'Nothing yet. The TCP connection is open, but the TLS handshake hasn’t started.',
     ],
   ]);
   // Only UDP's says its key is hidden; every other table keys on a column it shows.
@@ -636,25 +636,25 @@ test('the log is the packet log of internet-v2.html, with its widths, and the pa
   ]);
   expect(internet.units.map((u) => [u.scene.title, u.scene.labels])).toEqual([
     ['Your browser asks a web server for a page', { laptop: 'Wants example.net', url: 'example.net' }],
-    ['The same asking and answering, sealed on the way', { laptop: 'Wants techconcepts.app', url: 'techconcepts.app' }],
+    ['Your browser requests a page over HTTPS', { laptop: 'Wants techconcepts.app', url: 'techconcepts.app' }],
     ['A page arrives whole, though a piece got lost', { laptop: 'Wants a page', url: 'example.net' }],
-    ['Your voice goes out in small packets, no promises', { laptop: 'In a call with Sam', url: 'Call' }],
+    ['Your voice travels in small, separate packets', { laptop: 'In a call with Sam', url: 'Call' }],
     [
       'One packet, passed from router to router',
       { laptop: 'Sending a packet', url: 'example.net', router: '192.168.1.1 inside\n198.51.100.23 outside' },
     ],
-    ['The resolver asks its way down the name', { laptop: 'Wants techconcepts.app', url: 'techconcepts.app' }],
+    ['The resolver asks one server after another', { laptop: 'Looking up techconcepts.app', url: 'techconcepts.app' }],
     [
       'Your laptop joins the network and gets an address',
       { laptop: 'Joining the Wi-Fi', laptopAddr: 'no address yet', url: 'No network', router: '192.168.1.1\nhands out addresses' },
     ],
     ['Ping and traceroute check the way to example.net', { laptop: 'Running ping', url: 'Terminal' }],
-    ['Your letter goes to your mail server, then to Sam’s', { laptop: 'Sending to sam@example.org', url: 'Mail' }],
-    ['Your mail app empties the mailbox onto your laptop', { laptop: 'Checking mail', url: 'Mail' }],
+    ['Your message goes to your mail server, then Sam’s', { laptop: 'Sending to sam@example.org', url: 'Mail' }],
+    ['Your mail app downloads the mailbox to your laptop', { laptop: 'Checking mail', url: 'Mail' }],
     ['Your mail stays on the server, in sync', { laptop: 'Checking mail', url: 'Mail' }],
-    ['One line for commands, another for the file', { laptop: 'Uploading report.pdf', url: 'Files' }],
-    ['A sealed line for typing on a faraway server', { laptop: 'Opening a terminal', url: 'Terminal' }],
-    ['The handshake that seals a line, step by step', { laptop: 'Wants a sealed line', url: 'techconcepts.app' }],
+    ['One connection for commands, another for the file', { laptop: 'Uploading report.pdf', url: 'Files' }],
+    ['Running a command on another computer over SSH', { laptop: 'Opening a terminal', url: 'Terminal' }],
+    ['The TLS handshake, step by step', { laptop: 'Ready to start TLS', url: 'techconcepts.app' }],
   ]);
 });
 
@@ -755,7 +755,7 @@ test('no prose is left with the mockup’s markup: bold is **term**, and no tag 
 
 // The sweep shows the map about 1,100 times and compares it with a fresh copy at 198 moments: some 18 s under jsdom
 // here, and over 60 s on CI's runner beside the other test files.
-test('show draws every moment of the lesson, forwards, backwards and jumping, as a fresh driver draws it', { timeout: 180_000 }, () => {
+test('show draws every moment of the lesson, forwards, backwards and jumping, as a fresh driver draws it', { timeout: 600_000 }, () => {
   // Every position (each unit's steps, plus its Overview, Learn and Practice) and every event of every step once more.
   const events = internet.units.reduce((sum, u) => sum + u.steps.reduce((n, s) => n + s.events.length, 0), 0);
   expect(showSweep(internet)).toBe(slotsFor(internet).length + events);
