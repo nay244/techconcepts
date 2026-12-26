@@ -219,6 +219,24 @@ test('N10: after Back, and after a page is shown again, the bar holds the addres
   await expect(bar(page)).toHaveValue(TYPO);
 });
 
+test('H15: what is typed while the page is still loading stays', async ({ page }) => {
+  // The fonts are held back, so `load` and its pageshow come after the typing.
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route('**/*.woff2', async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto(TYPO, { waitUntil: 'domcontentloaded' });
+  await expect(bar(page)).toHaveValue(TYPO);
+  await bar(page).fill('/glossary');
+  expect(await page.evaluate(() => document.readyState)).not.toBe('complete');
+  release();
+  await page.waitForLoadState('load');
+  await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 100)));
+  await expect(bar(page)).toHaveValue('/glossary');
+});
+
 for (const colorScheme of SCHEMES) {
   test(`N11, check 8: 1440 by 900 does not scroll, with "Same address" showing, ${colorScheme}`, async ({ page }) => {
     await visit(page, TYPO, 1440, 900, colorScheme);
@@ -322,6 +340,7 @@ for (const colorScheme of SCHEMES) {
     await expect(said(page)).toHaveText('');
     await button.click();
     await expect(said(page)).toHaveText(SAME);
+    await expect(bar(page)).toBeFocused();
   });
 }
 
@@ -360,6 +379,16 @@ test('check 9 and 10: no sideways scroll from 320 to 1440, and every control on 
     const box = (await page.locator(control).boundingBox())!;
     expect(Math.min(box.width, box.height), control).toBeGreaterThanOrEqual(44);
   }
+});
+
+test('large type puts the two keys one under the other, inside a 320px window', async ({ page }) => {
+  await visit(page, TYPO, 320, 640);
+  await page.addStyleTag({ content: 'main .lost__do .key { font-size: 30px }' });
+  const home = (await page.locator('.lost__do a').nth(0).boundingBox())!;
+  const lessons = (await page.locator('.lost__do a').nth(1).boundingBox())!;
+  expect(lessons.y).toBeGreaterThanOrEqual(home.y + home.height);
+  for (const key of [home, lessons]) expect(key.x + key.width).toBeLessThanOrEqual(320);
+  expect((await pageOverflow(page)).sideways).toBe(0);
 });
 
 test('check 11: the page’s HTML is under 250 KB gzipped', async ({ request }) => {

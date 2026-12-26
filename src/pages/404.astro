@@ -61,14 +61,17 @@ const lesson = startLesson();
     bar.classList.toggle('is-long', path.scrollWidth > path.clientWidth + 1);
     path.scrollLeft = path.scrollWidth;
   };
-  // The address asked for, encoded as the browser has it. Again on pageshow: Back can bring the last typed text.
+  // The address asked for, encoded as the browser has it. Again after Back, which can bring the last typed text.
   const fill = () => {
     path.value = location.pathname;
     hush();
     showEnd();
   };
   fill();
-  addEventListener('pageshow', fill);
+  // pageshow also fires on the first load, when the reader may already be typing: only a kept page is refilled.
+  addEventListener('pageshow', (e) => {
+    if (e.persisted) fill();
+  });
   addEventListener('resize', showEnd);
   path.addEventListener('blur', showEnd);
   path.addEventListener('input', hush);
