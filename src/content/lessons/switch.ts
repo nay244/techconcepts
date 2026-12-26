@@ -124,7 +124,7 @@ const traced = (...traces: string[]): Backing => ({ traces });
 
 const frame = (
   id: string,
-  m: { kind: MessageEvent['kind']; from: Device; to: Device | 'all'; info: string; backing: Backing; cues?: MessageEvent['cues'] },
+  m: { kind: MessageEvent['kind']; from: Device; to: Device | 'all'; info: string; plain: string; backing: Backing; cues?: MessageEvent['cues'] },
 ): MessageEvent => ({
   type: 'message',
   id,
@@ -133,7 +133,7 @@ const frame = (
   tag: m.to === 'all' ? 'TO ALL' : 'FRAME',
   kind: m.kind,
   log: { time: DASH, source: MAC[m.from], destination: m.to === 'all' ? ALL : MAC[m.to], protocol: 'Ethernet', info: m.info, size: DASH },
-  plain: m.info,
+  plain: m.plain,
   ...(m.cues ? { cues: m.cues } : {}),
   backing: m.backing,
 });
@@ -153,13 +153,14 @@ const step1 = [
     from: 'laptop',
     to: 'printer',
     info: `Frame for ${MAC.printer}: no match, so flooded out of ports 1, 3 and 4`,
+    plain: 'Sends a frame to the printer.',
     backing: traced('term-frame', 'term-switch', 'term-port', 'term-flood', 'fact-unknown', 'pattern'),
     cues: [{ cue: 'flood' }],
   }),
-  tableEvent('s1-match', `The switch finds no entry for ${MAC.printer}.`, traced('pattern', 'fact-unknown', 'fact-start', 'term-table'), { key: '' }),
+  tableEvent('s1-match', `No entry for ${MAC.printer}, so it is flooded.`, traced('pattern', 'fact-unknown', 'fact-start', 'term-table', 'term-flood'), { key: '' }),
 ];
 const step2 = [
-  tableEvent('s2-add', `The switch writes ${MAC.laptop} beside port 2.`, traced('term-learn', 'fact-learn', 'term-table', 'term-port'), {
+  tableEvent('s2-add', `Learned: ${MAC.laptop} is on port 2.`, traced('term-learn', 'fact-learn', 'term-table', 'term-port'), {
     op: 'add',
     row: { port: '2', mac: MAC.laptop },
   }),
@@ -170,13 +171,14 @@ const step3 = [
     from: 'printer',
     to: 'laptop',
     info: `Frame for ${MAC.laptop}: in the table, port 2`,
+    plain: 'Replies to the laptop.',
     backing: traced('term-frame', 'term-switch', 'term-port', 'fact-known', 'pattern'),
   }),
-  tableEvent('s3-add', `The switch writes ${MAC.printer} beside port 4.`, traced('term-learn', 'fact-learn', 'term-table', 'term-port'), {
+  tableEvent('s3-add', `Learned: ${MAC.printer} is on port 4.`, traced('term-learn', 'fact-learn', 'term-table', 'term-port'), {
     op: 'add',
     row: { port: '4', mac: MAC.printer },
   }),
-  tableEvent('s3-match', `The switch finds ${MAC.laptop} on port 2.`, traced('fact-known', 'pattern', 'term-table', 'term-port'), { key: MAC.laptop }),
+  tableEvent('s3-match', `Found: ${MAC.laptop} is on port 2.`, traced('fact-known', 'pattern', 'term-table', 'term-port'), { key: MAC.laptop }),
 ];
 const step4 = [
   frame('s4-frame', {
@@ -184,9 +186,10 @@ const step4 = [
     from: 'router',
     to: 'all',
     info: `Frame to ${ALL} (everyone), out of ports 2, 3 and 4`,
+    plain: 'Sends a frame to every device.',
     backing: traced('term-frame', 'term-switch', 'term-port', 'term-broadcast', 'fact-broadcast', 'fact-router'),
   }),
-  tableEvent('s4-add', `The switch writes ${MAC.router} beside port 1.`, traced('term-learn', 'fact-learn', 'term-table', 'term-port'), {
+  tableEvent('s4-add', `Learned: ${MAC.router} is on port 1.`, traced('term-learn', 'fact-learn', 'term-table', 'term-port'), {
     op: 'add',
     row: { port: '1', mac: MAC.router },
   }),
@@ -197,15 +200,16 @@ const step5 = [
     from: 'laptop',
     to: 'router',
     info: `Frame for ${MAC.router}: in the table, port 1`,
+    plain: 'Sends a frame to the router, now from port 5.',
     backing: traced('term-frame', 'term-switch', 'term-port', 'fact-known', 'fact-move', 'fact-router'),
     cues: [{ cue: 'plug', arg: 'laptop 5' }],
   }),
-  tableEvent('s5-update', `The switch now has ${MAC.laptop} on port 5.`, traced('fact-move', 'term-learn', 'term-table', 'term-port'), {
+  tableEvent('s5-update', `Updated: ${MAC.laptop} is now on port 5.`, traced('fact-move', 'term-learn', 'term-table', 'term-port'), {
     op: 'update',
     key: MAC.laptop,
     row: { port: '5' },
   }),
-  tableEvent('s5-match', `The switch finds ${MAC.router} on port 1.`, traced('fact-known', 'pattern', 'term-table', 'term-port'), { key: MAC.router }),
+  tableEvent('s5-match', `Found: ${MAC.router} is on port 1.`, traced('fact-known', 'pattern', 'term-table', 'term-port'), { key: MAC.router }),
 ];
 
 // ------------------------------------------------------------------- lesson
@@ -247,11 +251,11 @@ export default defineLesson({
         backing: { traces: ['term-switch', 'term-port', 'term-table', 'term-learn', 'term-flood', 'fact-start', 'term-broadcast', 'fact-broadcast'] },
       },
       overview: {
-        hook: 'On Wi-Fi, every device in range hears each frame. Plug a laptop, a TV and a printer into a switch, and at first it has no idea which is where. So a frame for a device it doesn’t know goes out of every other port. But every frame also says who sent it, and from that the switch learns who is on which port. Soon a frame for one device goes down that device’s cable only.',
-        hookBacking: { traces: ['fact-wifi', 'term-switch', 'fact-start', 'fact-unknown', 'fact-learn', 'fact-known', 'why-1'] },
+        hook: 'A switch connects the devices of one wired network and passes frames between them. A frame carries a packet, with the addresses it’s for and from at the front. At first the switch doesn’t know which device is on which port, so a frame for an unknown address goes out of every other port. But the sender’s address shows where the sender is, and the switch notes it. Soon a frame for one device goes down its cable only.',
+        hookBacking: { traces: ['term-switch', 'term-frame', 'term-port', 'fact-start', 'fact-unknown', 'fact-learn', 'fact-known', 'why-1'] },
         description:
-          'A switch connects the devices of one wired network. It learns which MAC address is on which port, and floods a frame when it doesn’t know.',
-        backing: { traces: ['term-switch', 'term-table', 'term-learn', 'term-flood'] },
+          'A switch learns which MAC address is on which port from the frames that come in, so you don’t have to fill its table in. When it doesn’t know an address, it floods the frame: a copy goes out of every port except the one it came in on.',
+        backing: { traces: ['term-table', 'term-learn', 'term-flood', 'fact-learn', 'fact-unknown', 'why-2'] },
         facts: [
           { label: 'Learns from', value: 'the sender’s address on each frame', backing: { traces: ['fact-learn'] } },
           { label: 'Known address', value: 'out of one port only', backing: { traces: ['fact-known'] } },
@@ -264,9 +268,9 @@ export default defineLesson({
         {
           id: 'no-match',
           title: 'No match, so it floods',
-          sub: 'An empty table',
+          sub: 'The table starts empty',
           narrative:
-            'Four devices are plugged into a **switch**, each by its own cable: the router into port 1, the laptop port 2, the TV port 3 and the printer port 4. The switch’s **MAC table** is empty: it has no idea who is where. The laptop sends a frame to the printer, 00:00:5E:00:53:13. The switch looks the address up and finds no match, so it **floods** the frame: a copy out of every port except the one it came in on. The printer sees its own address and keeps the frame. The router and the TV ignore it.',
+            'Four devices are plugged into a **switch**, each by its own cable: the router into port 1, the laptop port 2, the TV port 3 and the printer port 4. The switch’s **MAC table**, its list of which MAC address is on which port, is empty. A MAC address is a network card’s hardware number. The laptop sends a frame to the printer, 00:00:5E:00:53:13. The switch looks the address up and finds no match, so it **floods** the frame: a copy out of every port except the one it came in on. The printer sees its own address and keeps the frame. The router and the TV ignore it.',
           deep: [
             {
               text: 'Flooding like this is a normal part of a switch’s work, not a fault.',
@@ -285,7 +289,7 @@ export default defineLesson({
         {
           id: 'learns-the-sender',
           title: 'It learns the sender',
-          sub: 'Port 2 is 00:00:5E:00:53:10',
+          sub: 'The laptop is on port 2',
           narrative:
             'That frame told the switch something else: who sent it. Its source address is the laptop’s, 00:00:5E:00:53:10, and it came in on port 2. So the switch writes 00:00:5E:00:53:10 in its table beside port 2. Nobody set this up. A switch **learns** where each device is from the frames that device sends.',
           deep: [
@@ -325,7 +329,7 @@ export default defineLesson({
         {
           id: 'to-everyone',
           title: 'To everyone, every port',
-          sub: 'ff:ff:ff:ff:ff:ff',
+          sub: 'The router sends a broadcast',
           narrative:
             'Now your router sends a frame to the **broadcast address**, ff:ff:ff:ff:ff:ff, which means everyone. A switch sends a broadcast out of every port except the one it came in on, so the laptop, the TV and the printer each get a copy, and each keeps it. Like any frame, it also tells the switch who sent it: the router is on port 1.',
           deep: [
@@ -346,13 +350,13 @@ export default defineLesson({
         {
           id: 'moved',
           title: 'Moved? It learns again',
-          sub: 'The laptop on port 5',
+          sub: 'The laptop moves to port 5',
           narrative:
             'Someone moves the laptop’s cable from port 2 to port 5. When the laptop next sends a frame, this time to the router, it comes in on port 5. So the switch’s table now has 00:00:5E:00:53:10 on port 5. The router is in the table, on port 1, so the frame goes out of port 1 only. The table keeps up with the move by itself.',
           deep: [
             {
-              text: 'The table forgets quietly too: an entry the switch hasn’t heard from for a while is dropped, and the device’s next frame puts it back.',
-              cite: [C9300_AGES, IFC_TIMEOUT, C9300_LEARN, IFC_LEARN],
+              text: 'Old entries are removed too. When no frame has come from an address for a while, its entry is dropped, and the device’s next frame puts it back.',
+              cite: [C9300_AGES, IFC_TIMEOUT, rfc('rfc-4762', '9.1'), C9300_LEARN, IFC_LEARN],
             },
           ],
           facts: [
@@ -370,11 +374,6 @@ export default defineLesson({
             id: 'lead-1',
             text: 'A switch connects the devices of one wired network. From each frame that comes in, it learns which MAC address is on which port. A frame for an address it has learned goes out of that one port; a frame for an address it hasn’t learned, or for everyone, goes out of every port except the one it came in on.',
             cite: [C9300_LEARN, C9300_ONLY, BRIDGE, CISCO_FLOOD, CF_FLOOD, rfc('rfc-4762', '4.1'), CISCO_HOW_DEVICES, CISCO_HOW_WIRED, CISCO_ARP_FLOOD, IFC_DISCOVER],
-          },
-          {
-            id: 'lead-2',
-            text: 'Like a new porter in an office building: until he knows where someone sits, he calls their name down every corridor. Once he has seen which corridor they come from, he walks straight there.',
-            analogy: true,
           },
         ],
         terms: [
@@ -398,9 +397,9 @@ export default defineLesson({
           },
           {
             id: 'term-table',
-            idea: 'The switch’s list of which MAC address is on which port',
+            idea: 'The switch’s list of which MAC address (a network card’s hardware number) is on which port',
             name: 'MAC table',
-            cite: [C9300_TABLE, BRIDGE, PALO_LEARN],
+            cite: [C9300_TABLE, BRIDGE, PALO_LEARN, rfc('rfc-9724', '2.1'), CISCO_NAME],
           },
           {
             id: 'term-learn',
@@ -422,9 +421,9 @@ export default defineLesson({
           },
           {
             id: 'term-age',
-            idea: 'Dropping a table entry the switch hasn’t heard from for a while',
+            idea: 'Removing a table entry when no frame has come from its address for a while',
             name: 'Ageing out',
-            cite: [C9300_AGES, IFC_TIMEOUT, CISCO_AGE_OUT],
+            cite: [C9300_AGES, IFC_TIMEOUT, CISCO_AGE_OUT, rfc('rfc-4762', '9.1')],
           },
         ],
         pattern: {
@@ -497,8 +496,8 @@ export default defineLesson({
           {
             id: 'fact-age',
             label: 'Old entries',
-            value: 'an entry the switch hasn’t heard from for a while ages out; the device’s next frame puts it back',
-            cite: [C9300_AGES, IFC_TIMEOUT, CISCO_AGE_OUT, IFC_LEARN],
+            value: 'when no frame has come from an address for a while, its entry ages out; the device’s next frame puts it back',
+            cite: [C9300_AGES, IFC_TIMEOUT, CISCO_AGE_OUT, rfc('rfc-4762', '9.1'), IFC_LEARN],
           },
           {
             id: 'fact-move',

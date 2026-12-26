@@ -138,7 +138,7 @@ const step1: SceneEvent[] = [
     tag: 'REQUEST',
     kind: 'request',
     info: 'Asks for the home page, index.html',
-    plain: 'Your browser asks example.net for its home page.',
+    plain: 'Asks example.net for its home page.',
     cues: status('Asking for the page'),
     backing: traced('fact-ports', 'lead-1'),
   }),
@@ -146,7 +146,7 @@ const step1: SceneEvent[] = [
     's1-cut',
     WEB,
     'TCP cuts 5,840 bytes into 4 pieces',
-    'The server’s TCP cuts the file into four segments.',
+    'Cuts the file into four segments.',
     [1, 2, 3, 4].map((n) => park('web', n, `PIECE ${n}`)).concat(status('Cut into 4 pieces')),
     traced('fact-who-cuts', 'fact-piece-size', 'term-segment', 'fact-ports'),
   ),
@@ -160,7 +160,7 @@ const step2: SceneEvent[] = [
     tag: 'PIECE 1',
     kind: 'response',
     info: 'Piece 1: bytes 1–1,460',
-    plain: 'Piece 1 arrives, with its headers: from the server, to your laptop, bytes 1 to 1,460.',
+    plain: 'Piece 1 arrives: bytes 1 to 1,460.',
     cues: [park('laptop', 1, 'PIECE 1'), ...status('Piece 1 arrived')],
     backing: traced('fact-ip-header', 'fact-tcp-header', 'fact-ports', 'term-sequence', 'term-packet', 'fact-piece-size'),
   }),
@@ -175,7 +175,7 @@ const step3: SceneEvent[] = [
     tag: 'PIECE 2',
     kind: 'response',
     info: 'Piece 2: bytes 1,461–2,920',
-    plain: 'Piece 2 takes the same way as piece 1, through router b.',
+    plain: 'Piece 2 takes the same way, through router b.',
     cues: [park('b', 1, 'PIECE 2'), ...status('Piece 2 on its way')],
     backing: traced('fact-on-its-own', 'fact-same-way', 'fact-ports', 'fact-tcp-header', 'term-sequence', 'fact-piece-size'),
   }),
@@ -190,7 +190,7 @@ const step4: SceneEvent[] = [
     tag: 'PIECE 3',
     kind: 'response',
     info: 'Piece 3: bytes 2,921–4,380, the new way',
-    plain: 'Piece 3 takes the new way, through router d, and reaches your laptop before piece 2.',
+    plain: 'Piece 3, through router d, arrives before piece 2.',
     cues: [park('laptop', 3, 'PIECE 3'), ...status('Out of order: piece 2 not here yet')],
     backing: traced('fact-routes-change', 'fact-out-of-order', 'fact-ports', 'fact-tcp-header', 'term-sequence', 'fact-piece-size'),
   }),
@@ -229,14 +229,14 @@ const step5: SceneEvent[] = [
     table: 'pieces',
     op: 'replace',
     rows: [1, 2, 3, 4].map((n) => row(n, 'In order')),
-    summary: 'Your laptop’s TCP puts the pieces in order: 1, 2, 3, 4.',
+    summary: 'TCP puts the pieces in order: 1, 2, 3, 4.',
     backing: traced('fact-back-in-order', 'fact-tcp-header', 'term-sequence'),
   },
   note(
     's5-done',
     LAPTOP,
     'TCP hands bytes 1–5,840 to the browser, in order',
-    'Your laptop’s TCP puts the four pieces back in order and hands over the page.',
+    'Hands the whole page to the browser.',
     [{ cue: 'unpark', arg: 'laptop' }, { cue: 'page', arg: 'text' }, ...status('Page complete', 'status-done')],
     traced('fact-back-in-order', 'fact-ports', 'fact-piece-size'),
   ),
@@ -284,8 +284,8 @@ export default defineLesson({
         hook: 'A file too big for one packet can’t cross a network in one go. TCP cuts it into pieces, and each goes in a packet with a header that says where it’s from and where it’s going. Each packet travels on its own, so the pieces don’t always arrive in the order they were sent. Watch a page arrive in four pieces, two of them early, and get put back in order.',
         hookBacking: { traces: ['lead-1', 'why-1', 'fact-out-of-order', 'fact-back-in-order'] },
         description:
-          'It’s like posting a long letter as numbered pages in separate envelopes. Each envelope has both addresses on it, they may not arrive in the order you posted them, and the page numbers tell the reader how to put the letter back together.',
-        backing: { analogy: true },
+          'A packet is an IP header followed by data. The header carries the address it’s from and the address it’s going to, so every router on the way can send it on. If one piece of a file goes missing, TCP sends just that piece again, not the whole file.',
+        backing: { traces: ['term-packet', 'fact-ip-header', 'fact-on-its-own', 'why-2'] },
         facts: [
           { label: 'Each piece', value: 'up to 1,460 bytes of data', backing: { traces: ['fact-piece-size'] } },
           { label: 'Each packet carries', value: 'where it’s from and where it’s going', backing: { traces: ['fact-ip-header'] } },
@@ -345,7 +345,7 @@ export default defineLesson({
             'Piece 2 sets off after it. Each packet travels on its own: there’s no connection inside the network. Every router on the way reads the packet’s destination address and sends it on toward it, deciding again for every packet. Packets of one download usually all go the same way, and so far they do, through router b.',
           deep: [
             {
-              text: 'Where a router has two equally good ways, it picks one for each conversation, using the packets’ addresses, and keeps to it, so its pieces stay in order.',
+              text: 'Where a router has two equally good ways, it picks one for each connection, using the packets’ addresses, and keeps to it, so its pieces stay in order.',
               cite: [rfc('rfc-8900', '3.5'), rfc('rfc-2991', '3'), CISCO_PER_DEST],
             },
           ],
@@ -360,7 +360,7 @@ export default defineLesson({
         {
           id: 'route-change',
           title: 'Route Change',
-          sub: 'Two pieces overtake one',
+          sub: 'Pieces 3 and 4 arrive before piece 2',
           narrative:
             'Then the route changes: router c starts sending your laptop’s packets through router d instead. Pieces 3 and 4 take the new way and reach your laptop first, while piece 2 is held up on the old one. They’ve arrived **out of order**: 1, 3, 4. Your laptop’s TCP keeps 3 and 4 aside, because piece 2’s bytes go before theirs. Then piece 2 arrives.',
           deep: [
@@ -381,7 +381,7 @@ export default defineLesson({
         {
           id: 'in-order-delivery',
           title: 'In-Order Delivery',
-          sub: 'Put back together',
+          sub: 'TCP puts the pieces back in order',
           narrative:
             'With piece 2 in, the gap is filled. Your laptop’s TCP puts the bytes back in order by their numbers, 1 to 5,840, and hands the whole page to the browser. The browser just gets the bytes, in order, and never knows they came out of order. IP promised no order; TCP, at your end, put it right.',
           deep: [
@@ -406,11 +406,6 @@ export default defineLesson({
             text: 'Data crosses a network in small pieces. TCP cuts an app’s bytes into segments, and each one travels in a packet whose header says where it’s from and where it’s going. Every packet travels on its own, and at the far end TCP puts the pieces back in order.',
             cite: [tcp('2.2'), tcp('3.7'), tcp('3.10'), ip4('1.4'), ip4('3.1'), RFC8900_TCP, rfc('rfc-1191', '1'), NIST_IP_LAYER, NIST_ADDRESSES, MS_TRANSPORT],
           },
-          {
-            id: 'lead-2',
-            text: 'It’s like posting a long letter as numbered pages in separate envelopes. Each envelope has both addresses on it, they may not arrive in the order you posted them, and the page numbers tell the reader how to put the letter back together.',
-            analogy: true,
-          },
         ],
         terms: [
           {
@@ -421,7 +416,7 @@ export default defineLesson({
           },
           {
             id: 'term-header',
-            idea: 'The label at the front: where it’s from, where it’s going, and more',
+            idea: 'The part at the front that says where it’s from, where it’s going, and more',
             name: 'Header',
             cite: [ip4('3.1'), ip6('3'), NIST_ADDRESSES, NIST_FOOTNOTE_6],
           },
