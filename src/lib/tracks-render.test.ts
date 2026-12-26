@@ -114,11 +114,11 @@ test('no island, and no link to an old track address', () => {
 });
 
 describe('the shared Card stack stylesheet', () => {
-  test('is imported by Home, and by nothing else', () => {
+  test('is imported by no page any more', () => {
     const importers = (execSync("grep -rlE \"import .*card-stack\\.css\" src || true", { encoding: 'utf8' }) as string)
       .split('\n')
       .filter((f) => f !== '' && !f.endsWith('.test.ts'))
       .sort();
-    expect(importers).toEqual(['src/pages/index.astro']);
+    expect(importers).toEqual([]);
   });
 });
