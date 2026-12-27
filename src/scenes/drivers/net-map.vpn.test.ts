@@ -231,16 +231,20 @@ async function midRide(step: number, n: number, k: number): Promise<{ root: SVGS
   driver.show(view);
   const e = eventAt(step, n);
   now = 0;
-  const p = driver.play(e, view, options());
-  frameAt(0);
-  const travel = netMapDriver.duration(e, data) - 450;
+  let over = false;
+  const p = driver.play(e, view, options()).then(() => { over = true; });
+  // It stands at its sender while its sentence is read, and rides at its own pace in its step (net-map.beats.test.ts).
+  while (waiting.size === 0) await vi.advanceTimersByTimeAsync(10);
+  const plain = netMapDriver.duration(e, data) - 450;
+  const rest = e.to === 'laptop' || e.cues?.some((c) => ['conn', 'page', 'park'].includes(c.cue)) ? 1100 : 400;
+  const travel = (plain * netMapDriver.duration(e, data, view.beats)) / (1000 + plain + 650 + 250 + rest);
   frameAt(travel * k);
   return {
     root,
     land: async () => {
       frameAt(travel);
       // The rest, and any fade after the landing, run on timers and frames both.
-      for (let i = 0; i < 20; i++) {
+      while (!over) {
         await vi.advanceTimersByTimeAsync(100);
         frameAt(now + 100);
       }

@@ -1,4 +1,4 @@
-import type { Board, Lesson, MessageKind, MessageLabels, Row, SceneEvent } from '../content/schema';
+import type { Board, Lesson, MessageKind, MessageLabels, Row, SceneEvent, TableEvent, Unit } from '../content/schema';
 import { applyTableEvent, highlightFor, initialTables, markFor, tablesOf, type TableState } from './tables';
 
 /**
@@ -153,6 +153,18 @@ export interface DerivedState {
  */
 export function appliedEvents(derived: DerivedState): SceneEvent[] {
   return derived.active === null ? [] : derived.events.slice(0, derived.events.indexOf(derived.active) + 1);
+}
+
+/** The state with a table event that is playing already in its table: the table shows what the sentence that plays with it says. */
+export function withTableEvent(unit: Unit, derived: DerivedState, event: TableEvent): DerivedState {
+  const def = tablesOf(unit).find((d) => d.id === event.table);
+  if (def === undefined) return derived;
+  const was = derived.tables[event.table]!;
+  const state = { ...was, rows: [...was.rows] };
+  applyTableEvent(state, def, event);
+  state.highlight = highlightFor(def, event);
+  markFor(state, event);
+  return { ...derived, active: event, tables: { ...derived.tables, [event.table]: state } };
 }
 
 /**

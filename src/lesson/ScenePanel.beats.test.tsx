@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { act, fireEvent, render, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import tcpUdp from '../content/lessons/tcp-udp';
+import dhcp from '../content/lessons/dhcp';
+import router from '../content/lessons/router';
 import http from '../content/lessons/what-is-http';
 import tcp from '../content/lessons/what-is-tcp';
 import { buildEntries, type AvailableSummary } from '../content/registry';
@@ -75,7 +76,7 @@ test('going on to a lesson that plays as it always has leaves nothing of the bea
   const { container, rerender } = render(panel(tcp));
   const figure = container.querySelector('.stage__figure')!;
   expect(figure.getAttributeNames()).toContain('data-beats');
-  rerender(panel(tcpUdp));
+  rerender(panel(dhcp));
   expect(figure.getAttributeNames()).toEqual(['class']);
 });
 
@@ -100,4 +101,27 @@ test('back from the Sequence view in mid-flight, the line still says what the st
   const { say } = awayAndBack();
   const [first] = http.units[0]!.steps[2]!.events;
   expect(say()).toBe(first!.type === 'message' ? first!.plain : null);
+});
+
+/** D34 (prototypes/d34-beats.md): a look in a table is a beat of its own. */
+test('a look in the table is said, by whose table it is, and marks the row it finds from its start: window, line and table tell one moment', () => {
+  const at = router.units[0]!.steps[2]!.events.findIndex((e) => e.id === 's3-winner');
+  const { container, has, say } = playing(router, 3, at);
+  expect([say(), container.querySelector('.beats__way')!.textContent, container.querySelector('.beats__kind')!.textContent]).toEqual(['The longer one, 203.0.113.0/24, wins: next hop router b.', 'Provider’s router', 'Routing table']);
+  expect(has()).toContain('next hop router b');
+  expect(container.querySelector('.tpanel [data-highlight="matched"] td')!.textContent).toContain('203.0.113.0/24');
+  // Nothing moves, so there are no words on the map.
+  expect(container.querySelector('.beats__tag')).toBeNull();
+});
+
+test('a table that only changes hands is no beat: the line is already on the look that comes next', () => {
+  const { say } = playing(router, 2, 0);
+  expect(say()).toBe('Only the default route matches: next hop 198.51.100.1.');
+});
+
+test('a dropped packet is said by who drops it', () => {
+  const at = router.units[0]!.steps[4]!.events.findIndex((e) => e.id === 's5-drop');
+  const { container, has } = playing(router, 5, at);
+  expect([container.querySelector('.beats__kind')!.textContent, container.querySelector('.beats__way')!.textContent]).toEqual(['Dropped', 'Router a']);
+  expect(has()).toContain('the packet dropped');
 });

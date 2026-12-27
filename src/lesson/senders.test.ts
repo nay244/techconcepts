@@ -17,6 +17,10 @@ test('in every lesson, whoever sends a message has a name to be said by', () => 
   expect(senders.filter((s) => s.name === undefined).map((s) => `${s.lesson.slug}: ${s.place}`)).toEqual([]);
 });
 
+test('in Ports “the server” answers, for more than its web server does', () => {
+  expect(senders.filter((s) => s.lesson.slug === 'ports').map((s) => s.name)).toEqual(['Your laptop', 'The server']);
+});
+
 test('every name is in its lesson’s own words, or written on a drawing', () => {
   const strange = senders.filter(({ lesson, name }) => {
     const said = name!.toLowerCase();

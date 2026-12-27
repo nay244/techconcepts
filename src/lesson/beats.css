@@ -35,6 +35,51 @@
 /* And on the smallest the internet has the name on its plate alone. */
 .stage__figure[data-low] .nm-call:not(:has(#nm-lapAddr), [data-base] *, [data-layer] *, #nm-router *) { display: none; }
 
+/* The servers and proxies that stand higher (NAT's stranger, TCP and UDP's voice server, the proxies, the VPN server) keep their names where they are, in from the
+   pane's end where a small map would take them past it. A reverse proxy's name is under it, in the internet's row. */
+.stage__figure[data-beats='names'] :is([data-layer='tcp-udp:voice'], [data-layer='vpn:vpn']) .nm-name { text-anchor: end; transform: none; }
+.stage__figure[data-beats='names'] [data-layer='nat:stranger'] .nm-name { text-anchor: start; transform: translate(min(0px, 103px + var(--name-r) - 100px * var(--per-px)), 0); }
+.stage__figure[data-beats='names'] [data-layer='proxies:proxy'] .nm-name { text-anchor: start; transform: translate(min(0px, 223px + var(--name-r) - 110px * var(--per-px)), 0); }
+.stage__figure[data-beats='names'] [data-base='direct'] + [data-base='reverse'] .nm-name { text-anchor: end; transform: translate(127px, 0); }
+.stage__figure[data-beats='names'] [data-base='reverse'] + [data-base='reverse'] .nm-name { text-anchor: middle; transform: translate(-47px, 62px); }
+.stage__figure[data-low] [data-base='direct'] + [data-base='reverse'] { display: none; }
+/* The web server's name keeps right of the voice server's plate, as far as the pane has room. */
+.stage__figure[data-beats='names']:not([data-over]):is([data-back~='web'], [data-back~='voice']) [data-layer='tcp:web'] .nm-name { text-anchor: end; transform: translate(min(127px + var(--name-r), 30px + 82px * var(--per-px)), -192px); }
+/* The VPN server stands right behind the web server, so on all but the small maps that one's name is under it. */
+.stage__figure[data-beats='names']:not([data-small]) [data-layer='vpn:web'] .nm-name { text-anchor: end; transform: translate(127px, 0); }
+/* On those it stands over its own server, right of the VPN server's tower, as far as the pane has room. */
+.stage__figure[data-beats='names'][data-small]:not([data-over]) [data-layer='vpn:web'] .nm-name { text-anchor: end; transform: translate(min(127px + var(--name-r), 44px + 82px * var(--per-px)), -192px); }
+/* NAT's phone and the café's listener are named in the internet's row, for the moving words pass where their names stood; and the internet has the name on its plate. */
+.stage__figure[data-beats='names'] [data-base='phone'] .nm-name { transform: translate(-134px, 36px); }
+.stage__figure[data-beats='names'] [data-base='cafe'] .nm-name { transform: translate(16px, -48px); }
+.stage__figure[data-beats='names'] :is([data-base='phone'], [data-base='cafe']) :is(.nm-lead, .nm-lead-dot),
+.stage__figure[data-beats='names']:has(:is([data-base='phone'], [data-base='cafe']):not([data-hidden])) .nm-call:not(:has(#nm-lapAddr), [data-base] *, [data-layer] *, #nm-router *),
+.stage__figure[data-low] :is([data-base='phone'], [data-base='cafe']) .nm-call { display: none; }
+/* Where the callouts have all their lines, the two make room for the moving words over them. */
+.stage__figure[data-beats='full'] [data-base='phone'] .nm-call text { transform: translate(0, 18px); }
+.stage__figure[data-beats='full'] [data-base='phone'] .nm-lead { transform: scaleY(1.783); transform-box: fill-box; transform-origin: 50% 0; }
+.stage__figure[data-beats='full']:has([data-base='phone']:not([data-hidden])) .nm-call:not(:has(#nm-lapAddr), [data-base] *, [data-layer] *, #nm-router *) {
+  .nm-name { transform: translate(0, 30px); }
+  .nm-sub { display: none; }
+  .nm-lead { transform: scaleY(1.612); transform-box: fill-box; transform-origin: 50% 0; }
+}
+.stage__figure[data-beats='full'] [data-base='cafe'] .nm-call text { transform: translate(16px, -66px); }
+.stage__figure[data-beats='full'] [data-base='cafe'] .nm-lead { transform: scale(.828, .411); transform-box: fill-box; transform-origin: 100% 0; }
+
+/* The routers' names are 12px at least too. Where the places keep their names alone only the step's own routers have theirs, and on a small map your provider's, which is a word, goes. */
+.stage__figure[data-beats] .nm-strip { transform: scale(max(1, var(--per-px))); transform-box: fill-box; transform-origin: 0 100%; }
+.stage__figure[data-beats] :is(#nm-name-isp, #nm-name-a) { transform-origin: 100% 100%; }
+.stage__figure[data-beats] #nm-name-d { transform-origin: 0 0; }
+.stage__figure[data-beats='names'][data-back~='a'] #nm-name-a, .stage__figure[data-beats='names'][data-back~='b'] #nm-name-b,
+.stage__figure[data-beats='names'][data-back~='c'] #nm-name-c, .stage__figure[data-beats='names'][data-back~='d'] #nm-name-d,
+.stage__figure[data-beats='names'][data-back~='isp'] #nm-name-isp, .stage__figure[data-small] #nm-name-isp { display: none; }
+/* On the smallest map of the Overview the four would stand on one another. */
+.stage__figure[data-tiny]:not(:has(.beats)) .nm-strip { display: none; }
+/* Router a's stands right of it, clear of your router's, and router d's left of it, over the moving words; beside a small map those pass right under the router, and it has none. */
+.stage__figure[data-beats='names'] #nm-name-a { transform: translate(43px, 0) scale(max(1, var(--per-px))); transform-origin: 0 100%; }
+.stage__figure[data-beats='names'][data-small][data-side] #nm-name-d { display: none; }
+.stage__figure[data-beats='names'] #nm-name-d { transform: translate(-43px, -18px) scale(max(1, var(--per-px))); transform-origin: 100% 100%; }
+
 /* SMTP's five names do not fit the narrowest phone's map, nor a small one (TIGHT): there it names the places its step touches. */
 .stage__figure:is([data-low][data-room='narrow'], [data-tight]):is([data-back~='in'], [data-back~='out'], [data-back~='laptop'])[data-back~='resolver'] [data-base='resolver'] .nm-call,
 .stage__figure:is([data-low][data-room='narrow'], [data-tight])[data-back~='in'] [data-layer='smtp:in'] .nm-call,
@@ -51,11 +96,16 @@
 .stage__figure[data-beats] [data-layer='smtp:in'] :is(.nm-lead, .nm-lead-dot) { display: none; }
 
 /* What is not part of this step steps back: its drawing fades, and its words stay readable. */
-.stage__figure[data-beats] :is([data-base='resolver'], [data-layer]):not(:has(.nm-call)) { transition: opacity 300ms ease; }
+.stage__figure[data-beats] :is([data-base='resolver'], [data-base='phone'], [data-layer]):not(:has(.nm-call)) { transition: opacity 300ms ease; }
 .stage__figure[data-back~='resolver'] [data-base='resolver']:not(:has(.nm-call)),
 .stage__figure[data-back~='site'] [data-layer]:not(:has(.nm-call)),
 .stage__figure[data-back~='out'] [data-layer='smtp:out']:not(:has(.nm-call)),
 .stage__figure[data-back~='in'] [data-layer='smtp:in']:not(:has(.nm-call)) { opacity: .38; }
+.stage__figure[data-back~='phone'] [data-base='phone']:not(:has(.nm-call)),
+.stage__figure[data-back~='web'] :is([data-layer='tcp:web'], [data-layer='vpn:web']):not(:has(.nm-call)),
+.stage__figure[data-back~='stranger'] [data-layer='nat:stranger']:not(:has(.nm-call)),
+.stage__figure[data-back~='voice'] [data-layer='tcp-udp:voice']:not(:has(.nm-call)),
+.stage__figure[data-back~='vpn'] [data-layer='vpn:vpn']:not(:has(.nm-call)) { opacity: .38; }
 /* The three name servers share a plate and its callout: of them, the towers a step does not ask. */
 .stage__figure[data-back~='root'] [data-layer='dns:names'] > :is(.iso-solid:has(+ g > #nm-dns-busy-root), g:has(> #nm-dns-busy-root)),
 .stage__figure[data-back~='tld'] [data-layer='dns:names'] > :is(.iso-solid:has(+ g > #nm-dns-busy-tld), g:has(> #nm-dns-busy-tld)),
@@ -63,7 +113,12 @@
 .stage__figure[data-back~='resolver'] [data-base='resolver'] :is(.nm-name, .nm-addr),
 .stage__figure[data-back~='site'] [data-layer] :is(.nm-name, .nm-addr),
 .stage__figure[data-back~='out'] [data-layer='smtp:out'] :is(.nm-name, .nm-addr),
-.stage__figure[data-back~='in'] [data-layer='smtp:in'] :is(.nm-name, .nm-addr) { fill: var(--muted); font-weight: 400; }
+.stage__figure[data-back~='in'] [data-layer='smtp:in'] :is(.nm-name, .nm-addr),
+.stage__figure[data-back~='phone'] [data-base='phone'] :is(.nm-name, .nm-addr),
+.stage__figure[data-back~='web'] :is([data-layer='tcp:web'], [data-layer='vpn:web']) :is(.nm-name, .nm-addr),
+.stage__figure[data-back~='stranger'] [data-layer='nat:stranger'] :is(.nm-name, .nm-addr),
+.stage__figure[data-back~='voice'] [data-layer='tcp-udp:voice'] :is(.nm-name, .nm-addr),
+.stage__figure[data-back~='vpn'] [data-layer='vpn:vpn'] :is(.nm-name, .nm-addr) { fill: var(--muted); font-weight: 400; }
 
 .beats {
   position: absolute;
@@ -124,8 +179,14 @@
 .beats__facts dd[data-known] i { color: var(--ink); font: 400 13px/18px var(--sans); }
 .beats__facts[data-rows='3'] { gap: 1px 12px; }
 .beats__facts dd[data-way] { color: var(--ink); }
+.beats__facts dd[data-way] i { font-style: normal; }
+/* The row a device is looking in, as its table marks it. */
+.beats__facts dd[data-asked] { box-shadow: 0 0 0 2px color-mix(in srgb, var(--selected) 24%, var(--card)); background: color-mix(in srgb, var(--selected) 24%, var(--card)); }
 /* The row that has just changed, of three: a tint that rests with the window's edge. */
 .beats__facts[data-rows='3'] dd[data-fresh] { animation: beats-row calc(900ms * var(--beat)) ease-out; }
+.beats__facts[data-rows='3'] dd[data-fresh]:not([data-known], [data-way]) { animation-name: beats-row, beats-row-ink; }
+/* Words in the quiet colour are too faint on the tint. */
+@keyframes beats-row-ink { 0%, 60% { color: var(--ink); } }
 @keyframes beats-row { 0%, 60% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--here) 32%, var(--card)); background: color-mix(in srgb, var(--here) 32%, var(--card)); } }
 /* Numbered pieces: here (solid), held or missing (its word, and an outline or a dashed one), unread (filled), marked for deletion
    (struck out), asked for (the request's colour). */
@@ -190,6 +251,7 @@
 .beats__kind[data-kind='response'] { color: var(--response); }
 .beats__kind[data-kind='dropped'] { color: var(--blocked); }
 .beats__kind[data-kind='broadcast'] { color: var(--broadcast); }
+.beats__kind[data-kind='control'] { color: var(--control); }
 .beats__count { margin-inline-start: auto; }
 .beats__say { margin: 0; color: var(--ink-strong); font: 500 16px/22px var(--sans); }
 
@@ -214,6 +276,7 @@
 .beats__tag[data-kind='request'] { border-color: var(--request); }
 .beats__tag[data-kind='response'] { border-color: var(--response); }
 .beats__tag[data-kind='broadcast'] { border-color: var(--broadcast); }
+.beats__tag[data-kind='control'] { border-color: var(--control); }
 .beats__tag[data-taken] { opacity: 0; transition: opacity calc(250ms * var(--beat)) ease; }
 
 /* What has just arrived: the browser's edge lights for a moment, then rests. */
@@ -271,6 +334,7 @@
   .beats__bar, .beats__facts, .beats__html, .beats__term { padding-inline: 5px; }
   .beats__facts { display: block; padding-top: 3px; white-space: nowrap; }
   .beats__facts dt { float: left; clear: left; margin-inline-end: 5px; }
+  .beats__facts dd[data-asked] { display: flow-root; }
   .beats__bar { letter-spacing: -.3px; }
   .beats__html { letter-spacing: -.8px; }
   .beats__words i:last-child { display: none; }
@@ -322,6 +386,17 @@
     [data-layer='smtp:out'] .nm-name { transform: translate(calc(-25px + var(--name-s)), 70px); }
     [data-layer='smtp:in'] .nm-name { text-anchor: end; transform: translate(303px, 20px); }
   }
+  /* The servers that stand higher have theirs where it is beside the window: over the place, or by it, and in the pane. */
+  &[data-room] :is([data-layer='tcp-udp:voice'], [data-layer='vpn:vpn']) .nm-name { text-anchor: end; transform: none; }
+  /* The voice server's a little nearer its box, off the count beside it. */
+  &[data-side][data-room] [data-layer='tcp-udp:voice'] .nm-name { transform: translate(24px, 0); }
+  &[data-room] [data-layer='nat:stranger'] .nm-name { text-anchor: start; transform: translate(min(0px, 103px + var(--name-r) - 100px * var(--per-px)), 0); }
+  &[data-room] [data-layer='proxies:proxy'] .nm-name { text-anchor: start; transform: translate(min(0px, 223px + var(--name-r) - 110px * var(--per-px)), 0); }
+  &[data-room] [data-base='reverse'] + [data-base='reverse'] .nm-name { transform: translate(calc(-47px + var(--name-s)), 62px); }
+  &[data-back~='web'] :is([data-layer='tcp:web'], [data-layer='vpn:web']) .nm-call,
+  &[data-back~='stranger'] [data-layer='nat:stranger'] .nm-call,
+  &[data-back~='voice'] [data-layer='tcp-udp:voice'] .nm-call,
+  &[data-back~='vpn'] [data-layer='vpn:vpn'] .nm-call,
   &[data-back~='resolver'] [data-base='resolver'] .nm-call,
   &[data-back~='site'] [data-layer] .nm-call,
   &[data-back~='in'] [data-layer='smtp:in'] .nm-call,

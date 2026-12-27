@@ -1,16 +1,18 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { drawNetMap, type NetMapData } from '../../art/scenes/net-map';
+import packets from '../../content/lessons/packets';
+import router from '../../content/lessons/router';
 import dhcp from '../../content/lessons/what-is-dhcp';
 import http from '../../content/lessons/what-is-http';
 import tcp from '../../content/lessons/what-is-tcp';
 import type { Lesson, MessageEvent } from '../../content/schema';
 import { deriveState } from '../../engine/timeline';
-import { playsInBeats } from '../beats';
+import { isBeat, playsInBeats, wordsIn } from '../beats';
 import { sceneViewOf, type PlayOptions } from '../driver';
 import { netMapDriver } from './net-map';
 
-/** D31, D32 and D33: a unit in src/scenes/beats.ts plays one beat at a time. */
+/** D31 to D34: a unit in src/scenes/beats.ts plays one beat at a time. */
 const lessons = Object.values(import.meta.glob<Lesson>(['../../content/lessons/*.ts', '!../../content/lessons/*.test.ts'], { import: 'default', eager: true }));
 const drawn = drawNetMap();
 const data = drawn.data as NetMapData;
@@ -37,7 +39,9 @@ function playing(step: number, index: number, beats: boolean, reducedMotion = fa
 }
 
 test('the lessons whose words have passed play in beats, and only their scene views say so', () => {
-  expect(lessons.filter((l) => l.units.some((u) => playsInBeats(u))).map((l) => l.slug)).toEqual(['dhcp', 'dns', 'ftp', 'http', 'https', 'icmp', 'imap', 'ip', 'pop3', 'smtp', 'ssh', 'tcp', 'tls', 'udp'].map((s) => `what-is-${s}`));
+  expect(lessons.filter((l) => l.units.some((u) => playsInBeats(u))).map((l) => l.slug)).toEqual(['arp', 'nat', 'packets', 'ports', 'proxies', 'router', 'tcp-udp', 'vpn', ...['dhcp', 'dns', 'ftp', 'http', 'https', 'icmp', 'imap', 'ip', 'pop3', 'smtp', 'ssh', 'tcp', 'tls', 'udp'].map((s) => `what-is-${s}`)]);
+  // Every lesson on the network map does: no lesson is left that plays on it the old way.
+  expect(lessons.filter((l) => l.figure === 'net-map').every((l) => l.units.every(playsInBeats))).toBe(true);
   // Networking's DHCP has the same unit id, and a figure of its own: it plays as it always has.
   expect(lessons.filter((l) => l.units.some((u) => u.id === 'dhcp')).map((l) => [l.slug, l.figure, playsInBeats(l.units[0]!)])).toEqual([['dhcp', 'dhcp', false], ['what-is-dhcp', 'net-map', true]]);
   expect(sceneViewOf(unit, deriveState(http, 2, 0)).beats).toBe(unit.steps[1]!.events);
@@ -95,11 +99,11 @@ test('an abort stops it: nothing is reported after', async () => {
 /** What a step's messages take, one after another, as they play in beats. */
 const inBeats = lessons.filter((l) => l.units.some((u) => playsInBeats(u))).flatMap((l) => l.units[0]!.steps.map((step, i) => ({ at: `${l.slug} ${i + 1}`, step, ms: step.events.map((e) => netMapDriver.duration(e, data, step.events)) })));
 
-test('no step passes 21 seconds, and every message stays long enough for its sentence to be read', () => {
+test('no step passes 21 seconds, and every beat stays long enough for its sentence to be read', () => {
   for (const { at, step, ms } of inBeats) {
     expect(ms.reduce((a, b) => a + b, 0), at).toBeLessThan(21_000);
     step.events.forEach((e, i) => {
-      if (e.type === 'message') expect(ms[i], `${at} ${e.id}`).toBeGreaterThanOrEqual(449 + 240 * e.plain.split(/\s+/).length);
+      if (isBeat(e)) expect(ms[i], `${at} ${e.id}`).toBeGreaterThanOrEqual(449 + 240 * wordsIn(e).split(/\s+/).length);
     });
   }
 });
@@ -199,4 +203,41 @@ test.each([false, true])('a broadcast’s ring spreads as its message rides, and
   await vi.advanceTimersByTimeAsync(5000);
   expect(over).toHaveBeenCalled();
   expect(at()[1]).toBe(0);
+});
+
+/** D34 (prototypes/d34-beats.md): what a device looks up, and what a note says, is a beat too. */
+test('a look in a table takes its reading and a moment to see what it found; a table that changes hands takes what it took', () => {
+  const { events } = router.units[0]!.steps[0]!;
+  const [table, look] = [events[0]!, events[1]!];
+  expect([table, look].map(isBeat)).toEqual([false, true]);
+  expect(netMapDriver.duration(look, data, events)).toBeCloseTo(450 + 240 * wordsIn(look).split(/\s+/).length + 600);
+  expect(netMapDriver.duration(table, data, events)).toBe(netMapDriver.duration(table, data));
+  // The packet dropped at router a is a note, and says so for as long.
+  const last = router.units[0]!.steps[4]!.events;
+  const drop = last.find((e) => e.id === 's5-drop')!;
+  expect(netMapDriver.duration(drop, data, last)).toBeGreaterThanOrEqual(450 + 240 * wordsIn(drop).split(/\s+/).length);
+});
+
+test.each([false, true])('a piece that stays where it lands slides into its bay once it is taken in, and is never away (reduced motion %s)', async (rm) => {
+  const { root, onLand, over } = playing(2, packets.units[0]!.steps[1]!.events.findIndex((e) => e.id === 's2-p1'), true, rm, packets);
+  // The moving tag, or the parked one: at each moment one of them shows, at its full strength.
+  const shown = () => [...root.querySelectorAll<SVGElement>('#nm-l-tags .nm-tag, #nm-l-tags .nm-park')].filter((t) => t.textContent!.includes('PIECE 1') && Number(t.style.opacity === '' ? 1 : t.style.opacity) > 0.9);
+  const places = new Set<string | null>();
+  while (over.mock.calls.length === 0) {
+    if (onLand.mock.calls.length > 0) {
+      expect(shown()).toHaveLength(1);
+      if (shown()[0]!.classList.contains('nm-tag')) places.add(shown()[0]!.getAttribute('transform'));
+    }
+    await vi.advanceTimersByTimeAsync(20);
+  }
+  // It goes there step by step, or under reduced motion at once.
+  if (!rm) expect(places.size).toBeGreaterThan(5);
+  expect(shown().map((t) => t.getAttribute('class'))).toEqual(['nm-park']);
+});
+
+test('a piece that is kept on the way is new to look at, so the map rests on it as on what the laptop gets', () => {
+  const { events } = packets.units[0]!.steps[2]!;
+  const piece = events.find((e) => e.id === 's3-p2')!;
+  const ride = netMapDriver.duration(piece, data) - 450;
+  expect(netMapDriver.duration(piece, data, events)).toBeCloseTo(1000 + ride + 650 + 250 + 1100);
 });

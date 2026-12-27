@@ -10,7 +10,7 @@ const SENDERS: Partial<Record<Lesson['figure'], Record<string, string>>> = {
   'net-map': {
     ...HOME,
     web: 'Web server',
-    server: 'Web server',
+    server: 'The server',
     origin: 'Web server',
     stranger: 'Someone else',
     proxy: 'Forward proxy',
@@ -27,6 +27,9 @@ const SENDERS: Partial<Record<Lesson['figure'], Record<string, string>>> = {
   pool: { laptop: 'You', reader2: 'Reader 2', reader3: 'Reader 3', balancer: 'Load balancer', a: 'Server A', b: 'Server B', c: 'Server C' },
   switch: { ...HOME, printer: 'Printer' },
 };
+
+/** What the network map calls a place, for a unit that does not name its own. */
+export const nameOnMap = (place: string): string | undefined => SENDERS['net-map']![place];
 
 /** Who stands at `place` in a unit, or undefined when nothing names it. */
 export function senderAt(lesson: Lesson, unit: number, place: string): string | undefined {

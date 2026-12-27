@@ -7,8 +7,8 @@ import { kicker, nextButton, nodeEnv, open, readyLessons, requireLessons, settle
  * viewBox, "meet"). The test requires every page's drawing, now, to be at least that wide and that tall.
  *
  * HTTP at 1280×800 has a floor of its own since D31: its map used to open the step at 603.7 and shrink to 495 as the table
- * got its rows; it now holds 506 from the step's start to its end. TCP, SMTP, POP3 and IMAP have theirs since D32, and IP
- * and DNS since D33, for the same reason: what the reader has stands beside the map there, and the map keeps one size
+ * got its rows; it now holds 506 from the step's start to its end. TCP, SMTP, POP3 and IMAP have theirs since D32, IP
+ * and DNS since D33, and ARP, router, NAT and TCP/UDP since D34, for the same reason: what the reader has stands beside the map there, and the map keeps one size
  * through the lesson, with each of its sentences whole.
  */
 const FLOOR: Record<string, { d1440: [number, number]; d1280: [number, number] }> = {
@@ -31,13 +31,13 @@ const FLOOR: Record<string, { d1440: [number, number]; d1280: [number, number] }
   '/networking/ip-address': { d1440: [724.2, 396.2], d1280: [588.9, 322.2] },
   '/networking/mac-address': { d1440: [666.9, 317.5], d1280: [511.4, 243.5] },
   '/networking/switch': { d1440: [733.2, 329.6], d1280: [614, 276] },
-  '/networking/arp': { d1440: [733.2, 404.6], d1280: [606.1, 334.5] },
+  '/networking/arp': { d1440: [733.2, 404.6], d1280: [507.2, 279.9] },
   '/networking/subnetting': { d1440: [724.2, 396.2], d1280: [588.9, 322.2] },
-  '/networking/router': { d1440: [688.5, 379.9], d1280: [554.4, 305.9] },
+  '/networking/router': { d1440: [688.5, 379.9], d1280: [460.1, 253.9] },
   '/networking/dhcp': { d1440: [733.2, 349], d1280: [614, 292.3] },
   '/networking/ports': { d1440: [575.3, 317.5], d1280: [441.2, 243.5] },
-  '/networking/tcp-udp': { d1440: [629.4, 347.3], d1280: [495.3, 273.3] },
-  '/networking/nat': { d1440: [688.5, 379.9], d1280: [554.4, 305.9] },
+  '/networking/tcp-udp': { d1440: [629.4, 347.3], d1280: [454.9, 251] },
+  '/networking/nat': { d1440: [688.5, 379.9], d1280: [460.1, 253.9] },
   '/networking/what-is-dns': { d1440: [629.4, 347.3], d1280: [454.9, 251] },
   '/networking/what-is-http': { d1440: [733.2, 404.6], d1280: [506, 279.2] },
   '/networking/what-is-https': { d1440: [466.9, 257.7], d1280: [381.8, 210.7] },
