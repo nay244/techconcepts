@@ -1,7 +1,7 @@
 // Only types from the drawing module: its code is for the build, and stays out of the page.
 import type { SwitchSceneData } from '../../art/scenes/switch';
 import { SWITCH_DEVICES, SWITCH_PLUGS, type SwitchDevice } from '../../art/scenes/switch-parts';
-import type { Cue, MessageEvent, SceneEvent } from '../../content/schema';
+import type { Cue, MessageEvent, SceneEvent, TableEvent } from '../../content/schema';
 import type { DriverModule, PlayOptions, SceneDriver, SceneView } from '../driver';
 import { along, animate, easeInOut, wait } from '../motion';
 
@@ -110,6 +110,7 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
   const traces = Object.fromEntries(Object.keys(cables).map((key) => [key, part<SVGPolylineElement>(`sw-trace-${key.replace(':', '-')}`)]));
   const verdicts = Object.fromEntries(DEVICES.map((d) => [d, part(`sw-v-${d}`)])) as Record<SwitchDevice, SVGElement>;
   const chips = Object.fromEntries(DEVICES.map((d) => [d, part(`sw-port-${d}`)])) as Record<SwitchDevice, SVGElement>;
+  const calls = [...root.querySelectorAll<SVGElement>('.sw-call')];
   // Each device's status light (the router's two), on while it keeps a frame: a light, as MAC Address's devices have,
   // not a lit screen or paper slot, which would say the frame is shown or printed.
   const keepLights: Record<SwitchDevice, SVGElement[]> = {
@@ -165,6 +166,7 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
       el.setAttribute('points', '');
     }
     for (const led of leds) led.classList.remove('on');
+    for (const call of calls) call.classList.remove('focus');
     for (const d of DEVICES) verdict(d, null);
   }
   /** The cables as plugged: the laptop's at port 2 or 5, and the port in each device's callout. */
@@ -199,6 +201,16 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
     const device = DEVICES.find((d) => plugs[d] === port);
     if (device !== undefined) trace(device, port, 'trace');
   }
+  /** One beat at a time: the row being written or found, on the figure. Its device's name is current, and its cable lit; with no row for the address, those of every port the frame goes out of. */
+  function paintLooked(event: TableEvent, view: SceneView): void {
+    const plugs = plugsAfter(view.cues);
+    const port = Number(event.row?.[PORT] ?? view.tables[TABLE]?.rows.find((r) => r['mac'] === event.key)?.[PORT]);
+    const device = DEVICES.find((d) => plugs[d] === port);
+    if (device !== undefined) {
+      chips[device].closest('.sw-call')!.classList.add('focus');
+      trace(device, port, 'ride');
+    } else if (view.landed?.type === 'message') for (const { device: d, port: p } of wayOf(view.landed, plugs).out) trace(d, p, 'ride');
+  }
   const portOfRow = (view: SceneView): number | null => {
     const table = view.tables[TABLE];
     const h = table?.highlight;
@@ -212,6 +224,10 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
     const path = outward ? [...cableOf(device, port)].reverse() : cableOf(device, port);
     fade(el, 1);
     moveTo(el, path[0]!);
+    if (o.hold !== undefined && !outward) {
+      await wait(o.hold, o.signal);
+      if (o.signal.aborted) return;
+    }
     await animate(t, (k) => {
       const f = easeInOut(k);
       moveTo(el, along(path, f));
@@ -225,6 +241,7 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
         clear();
         paintLearned(Number(event.row[PORT]), plugsAfter(view.cues));
       }
+      if (event.table === TABLE && view.beats !== undefined) paintLooked(event, view);
       return;
     }
     if (event.type !== 'message') return;

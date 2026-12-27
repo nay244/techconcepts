@@ -8,7 +8,6 @@ import type { Lesson, SceneEvent } from '../../content/schema';
 import { deriveState, positionOf, stepEvents } from '../../engine/timeline';
 import { showSweep } from '../../test/show-sweep';
 import { sceneViewOf, type PlayOptions, type SceneDriver, type SceneView } from '../driver';
-import { DRIVERS } from './index';
 import { switchDriver } from './switch';
 
 // D13b / B15b (prototypes/d13-switch-cases.md): the driver's motion, case by case, and every way a play can stop.
@@ -62,10 +61,6 @@ function start(step: number, ms: number, o: Partial<PlayOptions> = {}) {
   const p = driver.play(frameOf(step), before, options(o)).then(() => (done = true));
   return { root, driver, before, p, done: () => done, advance: (to: number) => vi.advanceTimersByTimeAsync(to) };
 }
-
-test('DRIVERS has the Switch driver', () => {
-  expect(DRIVERS.switch).toBe(switchDriver);
-});
 
 // ---- check 12: durations
 

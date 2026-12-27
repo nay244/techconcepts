@@ -8,7 +8,6 @@ import dhcp from '../../content/lessons/dhcp';
 import { deriveState, positionOf, stepEvents } from '../../engine/timeline';
 import { sceneViewOf, type PlayOptions, type SceneDriver, type SceneView } from '../driver';
 import { dhcpDriver } from './dhcp';
-import { DRIVERS } from './index';
 
 /** Animation frames run only when a test says so: `frameAt(ms)` runs the waiting callbacks at that time. */
 let waiting = new Map<number, FrameRequestCallback>();
@@ -56,9 +55,10 @@ function mount(): { root: SVGSVGElement; driver: SceneDriver } {
   return { root, driver: dhcpDriver.create(root, drawDhcp().data) };
 }
 
-/** The scene at step `step` once its first `played` events have been applied. */
+/** The scene at step `step` once its first `played` events have been applied, for the driver's own play: one beat at a time is figures.beats.test.ts's. */
 function viewAt(step: number, played: number): SceneView {
-  return sceneViewOf(unit, deriveState(dhcp, positionOf(dhcp, 0, 'step', step), played));
+  const { beats, ...view } = sceneViewOf(unit, deriveState(dhcp, positionOf(dhcp, 0, 'step', step), played));
+  return view;
 }
 
 /** Every event of the lesson, with the scene before and after it. */
@@ -94,10 +94,6 @@ function moved(el: SVGElement): [number, number] {
   if (m === null) throw new Error(`${el.id} has not been moved`);
   return [Number(m[1]), Number(m[2])];
 }
-
-test('DRIVERS has the DHCP driver', () => {
-  expect(DRIVERS.dhcp).toBe(dhcpDriver);
-});
 
 test('duration: 1850 for a message, 0 for a table event', () => {
   const { data } = drawDhcp();

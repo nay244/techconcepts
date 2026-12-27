@@ -4,7 +4,7 @@ import type { MessageEvent, SceneEvent, Step, Unit } from '../content/schema';
 import { appliedEvents, type DerivedState } from '../engine/timeline';
 import { isBeat, wordsIn } from '../scenes/beats';
 import { keyOf, keysOf, lookOf, SHORT_NAMES, windowOf, type Look, type Row } from './beats-windows';
-import { Glyph } from './LogPanel';
+import { Glyph, type GlyphKind } from './LogPanel';
 import { paneHeights, tableMoments } from './pane-heights';
 import { nameOnMap } from './senders';
 import './beats.css';
@@ -61,6 +61,8 @@ export interface Fit {
   spare: number;
   /** The top of the moving words on their level, in the figure's units. */
   lane: number;
+  /** A figure of its own (beats-figures.tsx): its width, `shift` being where its left edge is, and its callouts as they are drawn, or at 12px where `calls` has them, with all their lines, with their names and states alone, or with none. */
+  own?: { width: number; lines: 'drawn' | 'all' | 'names' | 'none'; calls: { name: string; left: number; top: number; width: number; height: number }[] | null };
 }
 
 /** The figure's frame, what stands in it (the plates' two ends), and the first and last baselines of its callouts (net-map.ts). */
@@ -125,14 +127,14 @@ const PLAIN: Kind = {
   three: false,
   says: [{ plain: 'Answers that example.net is at 203.0.113.80.', way: 'DNS resolver to Laptop', tag: 'ANSWER', mark: 'Reply', count: '2\u00a0of\u00a02' }],
 };
-const nameOf = (unit: Unit, place: string): string => unit.scene.parties.find((p) => p.place === place)?.label ?? nameOnMap(place) ?? place;
+const nameOf = (unit: Unit, place: string, named = nameOnMap): string => unit.scene.parties.find((p) => p.place === place)?.label ?? named(place) ?? place;
 /** Who sent it to whom. A name that is not one of the unit's own begins small in the middle of the words. */
-const wayOf = (unit: Unit, { from, to, kind }: MessageEvent): string => {
+export const wayOf = (unit: Unit, { from, to, kind }: MessageEvent, named = nameOnMap): string => {
   const own = unit.scene.parties.some((p) => p.place === to);
-  return `${nameOf(unit, from)} to ${kind === 'broadcast' ? 'every device' : own ? nameOf(unit, to) : nameOf(unit, to).replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}`;
+  return `${nameOf(unit, from, named)} to ${kind === 'broadcast' ? 'every device' : own ? nameOf(unit, to) : nameOf(unit, to, named).replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}`;
 };
 /** The word by the mark: the log's own; a broadcast's is short, for who it goes to stands beside it. */
-const markOf = (unit: Unit, mark: MessageEvent['kind'] | 'dropped' | 'note'): string => (mark === 'broadcast' ? 'Broadcast' : (unit.scene.log.legend.find((l) => l.kind === mark)?.label ?? ''));
+export const markOf = (unit: Unit, mark: GlyphKind): string => (mark === 'broadcast' ? 'Broadcast' : (unit.scene.log.legend.find((l) => l.kind === mark)?.label ?? ''));
 /** A beat as the line has it: of `step`, once the events `keys` have happened. */
 function saidOf(unit: Unit, step: Step, e: SceneEvent, keys: readonly string[]): Said {
   const plain = wordsIn(e);
@@ -504,7 +506,7 @@ export function tagAt(e: MessageEvent, [x, y]: readonly [number, number], [w, h]
  * The pane's fit, kept as it is resized; null while it is off, hidden, or before it has a size. It is set for the lowest the pane
  * gets, in the step and in the lesson (`paneHeights`), so nothing in it changes as the lesson's table grows under it.
  */
-export function useFit(box: RefObject<HTMLElement | null>, on: boolean, unit: Unit, step: number | null): Fit | null {
+export function useFit(box: RefObject<HTMLElement | null>, on: boolean, unit: Unit, step: number | null, own?: (w: number, h: number, least: number, bare: boolean, unit: Unit) => Fit): Fit | null {
   const [size, setSize] = useState<{ w: number; lows: number[] } | null>(null);
   const moments = useMemo(() => (on ? tableMoments(unit) : []), [on, unit]);
   useLayoutEffect(() => {
@@ -526,6 +528,7 @@ export function useFit(box: RefObject<HTMLElement | null>, on: boolean, unit: Un
   }, [box, on, moments]);
   if (!on || size === null) return null;
   const least = Math.min(...size.lows);
+  if (own !== undefined) return own(size.w, size.lows[step ?? 0] ?? least, least, step === null, unit);
   return fitOf(size.w, size.lows[step ?? 0] ?? least, least, step === null, windowOf(unit) === undefined ? PLAIN : kindOf(unit));
 }
 
@@ -624,6 +627,31 @@ function Has({ row: { label, value }, words, asked, fresh }: { row: Row; words: 
   );
 }
 
+/** What is happening: its mark, with the message's own words (`tagged`) or the mark's; who sent it to whom; which of the step it is; and its sentence. */
+export function Line({ say, glyph, plain, tagged, way, long }: { say: Said | null; glyph: GlyphKind | null; plain: string | undefined; tagged: boolean; way: boolean; long?: 'way' | '' }) {
+  return (
+    <div className="beats__line" aria-hidden="true" data-long={long}>
+      {say === null ? (
+        <p className="beats__say">{plain}</p>
+      ) : (
+        <>
+          <p className="beats__who">
+            <span className="beats__kind" data-kind={glyph}>
+              <Glyph kind={glyph!} />
+              {tagged ? <b>{say.tag}</b> : <span>{say.mark}</span>}
+            </span>
+            {way ? <span className="beats__way">{say.way}</span> : null}
+            <span className="beats__count">{say.count}</span>
+          </p>
+          <p className="beats__say" data-count={say.count}>
+            {plain}
+          </p>
+        </>
+      )}
+    </div>
+  );
+}
+
 export interface SceneBeatsProps {
   unit: Unit;
   step: Step;
@@ -642,10 +670,11 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
   const playing = flight !== null && isBeat(flight) ? flight : null;
   const moving = playing?.type === 'message' ? playing : null;
   // Back from the Sequence view while the step's first message is on its way: it is not replayed, and the line still says what it is.
-  const now = playing ?? appliedEvents(derived).findLast(isBeat) ?? step.events.find(isBeat) ?? null;
+  const done = appliedEvents(derived).findLast(isBeat);
+  const now = playing ?? done ?? step.events.find(isBeat) ?? null;
   // A lost message is lost only once it is: until then the line is its sentence as far as the comma or the first full stop, and its mark a reply's or a request's.
   const dropped = now?.type === 'message' && now.outcome === 'dropped';
-  const lost = dropped && (now !== moving || taken);
+  const lost = dropped && (now === done || taken);
   const window = windowOf(unit);
   const key = playing === null ? '' : keyOf(playing);
   const keys = keysOf(unit, derived);
@@ -725,25 +754,7 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
             )}
           </div>
         )}
-        <div className="beats__line" aria-hidden="true" data-long={long}>
-          {say === null ? (
-            <p className="beats__say">{step.idle}</p>
-          ) : (
-            <>
-              <p className="beats__who">
-                <span className="beats__kind" data-kind={mark}>
-                  <Glyph kind={mark!} />
-                  {fit.alone ? <b>{say.tag}</b> : <span>{say.mark}</span>}
-                </span>
-                {fit.way ? <span className="beats__way">{say.way}</span> : null}
-                <span className="beats__count">{say.count}</span>
-              </p>
-              <p className="beats__say" data-count={say.count}>
-                {plain}
-              </p>
-            </>
-          )}
-        </div>
+        <Line say={say} glyph={mark} plain={plain ?? step.idle} tagged={fit.alone} way={fit.way} long={long} />
       </div>
       {moving === null || fit.alone ? null : (
         <div ref={tag} className="beats__tag" data-kind={moving.kind} data-taken={taken ? '' : undefined} aria-hidden="true">

@@ -8,7 +8,7 @@ import { FIGURE_PARTS } from './parts';
 // FIGS/firewall-scene.mjs: `sceneSvg()` after normaliseFigure(), and `JSON.stringify(sceneData())`.
 // firewalls-v1.html embeds the same figure and data.
 const EXPECTED = {
-  svg: 'eb46d254d5aca356ca10d99d1849c400c9d31d0f4ed2b983e50c1841558dee62',
+  svg: '86a6803e966f1f84d78c14c1f0b8fee364e2bd54c2d7903f460449ee0f36bf2e',
   data: 'd917259e6230ee6c7fb0879cfe442047453714c3ef150649658527f8aa7b5c85',
 };
 

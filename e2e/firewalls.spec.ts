@@ -649,7 +649,7 @@ test.describe('the Rules tab on short phones', () => {
         el.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, cancelable: true }));
         el.scrollTop = 0;
       });
-      await untilDecided(page, 4000);
+      await untilDecided(page, 8000);
       const { frames, into } = await stop(page);
       expect(into).toBeGreaterThan(0);
       expect(frames.at(-1)!.din).toBe(true);

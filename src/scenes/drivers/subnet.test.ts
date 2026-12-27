@@ -9,7 +9,6 @@ import { formatIPv4, parseIPv4 } from '../../engine/net/ipv4';
 import { sameSubnet, subnetInfo } from '../../engine/net/subnet';
 import { deriveState, positionOf, stepEvents } from '../../engine/timeline';
 import { sceneViewOf, type PlayOptions, type SceneDriver, type SceneView } from '../driver';
-import { DRIVERS } from './index';
 import { subnetDriver } from './subnet';
 
 /** Animation frames run only when a test says so: `frameAt(ms)` runs the waiting callbacks at that time. */
@@ -114,10 +113,6 @@ const nets = (root: SVGSVGElement) =>
     const el = part(root, `sn-net-${team}`);
     return [el.textContent, el.classList.contains('cut')];
   });
-
-test('DRIVERS has the Subnetting driver', () => {
-  expect(DRIVERS.subnet).toBe(subnetDriver);
-});
 
 test('duration: ring 2000, the local route 700 + 7 × its length + 500, a calc 1800', () => {
   const duration = (id: string) => subnetDriver.duration(eventById(id).event, data);

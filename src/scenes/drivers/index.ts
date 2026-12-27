@@ -1,5 +1,6 @@
 import type { FigureId } from '../../art/scenes/types';
 import type { DriverModule } from '../driver';
+import { inBeats } from '../pace';
 import { dhcpDriver } from './dhcp';
 import { firewallDriver } from './firewall';
 import { netMapDriver } from './net-map';
@@ -10,11 +11,11 @@ import { switchDriver } from './switch';
 
 /** The driver for each scene figure. */
 export const DRIVERS: Record<FigureId, DriverModule> = {
-  dhcp: dhcpDriver,
-  subnet: subnetDriver,
-  firewall: firewallDriver,
+  dhcp: inBeats(dhcpDriver),
+  subnet: inBeats(subnetDriver),
+  firewall: inBeats(firewallDriver),
   'net-map': netMapDriver,
-  osi: osiDriver,
-  switch: switchDriver,
-  pool: poolDriver,
+  osi: inBeats(osiDriver),
+  switch: inBeats(switchDriver),
+  pool: inBeats(poolDriver),
 };
