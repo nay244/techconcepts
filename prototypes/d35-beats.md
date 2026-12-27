@@ -139,3 +139,12 @@ The plain word is **receives**: a device's network card receives every frame in 
 - `e2e/lesson-layout.spec.ts` 47, the keyboard walk, found DHCP's drawing over the Network / Sequence switch at 1280×800, where a press on the switch did nothing (the same at 1280×720 and 1100×700). These drawings hold nothing to press, so they no longer take the pointer.
 - Over 50 faults were put in, one at a time, in the rules of time, place and look, and a check went red for each but one, which changes nothing. Not among them: the end-to-end test of Firewalls' line, which has only been seen passing (the unit tests of the same rules went red).
 - The 22 lessons on the map: the time of every event, and the line's and window's markup at every moment at four pane sizes, are the same, byte for byte, as before this unit.
+
+## The fact-check and the review, answered
+
+All in af3e9a2.
+
+- **Fact-check** ([d35-fact-check.md](d35-fact-check.md)): 83 of 84 strings passed. The one that failed, "Visitor to Firewall", is "Visitor to Web server".
+- **Review, the blocker:** pressing Sequence and then Network while a step's first message was on its way showed "Denied · rule 3" 12 s before the firewall decided. Such a message now counts as not landed.
+- **The same fault on the map**, in What is UDP's step 3 and TCP and UDP's step 5: the mark said "Lost on the way" before the packet was lost. No other moment of the 22 lessons on the map changes. The sentence of TCP and UDP's step, "Sam’s packet 2 is lost on the way.", is the lesson's own and is there from the start, as in any play.
+- **Three tests looked at less than they said.** The checks of overlap, size and contrast passed over a callout while its name had the current colour. "Paused" never pressed Pause. Both are put right, and each was seen red.
