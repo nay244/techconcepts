@@ -60,7 +60,7 @@ export function saidHere(unit: Unit, step: Step, e: SceneEvent, landed = true): 
 /** A rule the firewall reads, as its list has it, and whether it fits: or, of the two things a rule looks at, which one does not. */
 export function ruleSaid(rows: readonly Row[], { row, state }: PanelMark, e: MessageEvent): SaidHere {
   const { '#': n, action, port, source, note } = rows[row] as Record<string, string>;
-  const wrong = port === 'Any' || (e.log as Row)['service']!.startsWith(port!) ? 'source' : 'port';
+  const wrong = (e.log as Row)['service']!.startsWith(port!) ? 'source' : 'port';
   return { plain: `${note}: ${action}, port ${port}, source ${source}.`, way: state === 'miss' ? `${CHECK_TEXT.miss}: wrong ${wrong}` : CHECK_TEXT[state], tag: '', mark: `Rule ${n}`, count: '', glyph: state === 'deny' ? 'blocked' : state === 'allow' ? 'request' : 'note' };
 }
 

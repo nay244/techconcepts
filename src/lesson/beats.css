@@ -15,6 +15,8 @@
 .stage__figure[data-own] > astro-slot > svg {
   inset: var(--fig-top) auto auto var(--fig-shift);
   width: var(--fig-width);
+  /* Its empty edge can lie over the Network / Sequence switch, which must still take a press. */
+  pointer-events: none;
 }
 .stage__figure:is([data-own='all'], [data-own='names']) [class*='-call'] {
   text { font-size: 12px; }

@@ -111,7 +111,6 @@ Everything else in the line is the lesson's own sentence, table title, tag or ce
 - **MAC Address's line has the table's title, "Who keeps the frame", for every look**, so its first row says little.
 - **OSI Model's step 10**: with three devices the count goes to a row of its own, and the sentence starts one row lower than in the beats before.
 - **The three longest steps of Load Balancers** and OSI Model's step 10 are at the 20 s limit.
-
 - **A screen reader** hears each message once and each table change after it, by the rules in `announce.ts`, as before. Where two or more table changes follow each other (MAC Address's steps 2, 4 and 5, Switch's 3 and 5), the live region says the earlier ones again with each new one, now a few seconds apart where they used to run together.
 
 ## "Hears it", for the owner of the lesson
@@ -135,4 +134,5 @@ The plain word is **receives**: a device's network card receives every frame in 
 - `src/scenes/drivers/figures.beats.test.ts`: every step within 20 s; every beat long enough for its sentence; every event of the eight, with motion and without, ends on what `show` draws; the hold; the rules' times; the names and cables that light.
 - `src/lesson/beats-figures.test.tsx`: the line's words by kind of beat; at 19 pane sizes the callouts and the line are in the pane and clear of each other; at 1440×900 the scale is the old one.
 - `e2e/beats.spec.ts`: the eight are in its sweeps (every text whole and clear of every other; nothing moves within a step; contrast), with three new tests: Firewalls' line rule by rule; a step ends on the same picture played, played again, at another speed and without motion; no word under 12px.
+- `e2e/lesson-layout.spec.ts` 47, the keyboard walk, found DHCP's drawing over the Network / Sequence switch at 1280×800, where a press on the switch did nothing (the same at 1280×720 and 1100×700). These drawings hold nothing to press, so they no longer take the pointer.
 - The 22 lessons on the map: the time of every event, and the line's and window's markup at every moment at four pane sizes, are the same, byte for byte, as before this unit.
