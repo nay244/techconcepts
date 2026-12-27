@@ -1575,6 +1575,10 @@ Token figures are the agents' reported totals. Rows for D27 to D32 and B45 to B4
 | D34 facts | fact-checker (one continued) | Opus | 1 + re-check | 325,899 | 118 of 125, then 127 of 128; the last failure was again a word the orchestrator took from the checker's own remark, taken out. `prototypes/d34-fact-check.md`. |
 | D34 review | reviewer | Opus | 1 | 291,635 | PASS WITH FIXES (four, three of them missing tests). |
 | D34 join | orchestrator | Opus 5.6 | 1 | not counted | 2,787 unit tests; 494 end-to-end tests passed, 1 skipped. Text widths are kept (`widthOf`): a fit took about 6 ms, and one test over three minutes. |
+| D35 | designer (one continued) | Opus 5.6 | 1 + 1 round | 616,878 | The last eight lessons, on their own drawings, `prototypes/d35-beats.md`. No window; callouts never under 12px. |
+| D35 facts | fact-checker (one continued) | Opus | 1 + re-check | 643,557 | 83 of 84, then 83 of 83. `prototypes/d35-fact-check.md`. |
+| D35 review | reviewer (one continued) | Opus | 1 + second read | 240,573 for the first read | FAIL on one blocker (Firewalls' decision shown before it is made, after Sequence and back; its twin was in two lessons already merged), then PASS. |
+| D35 join | orchestrator | Opus 5.6 | 1 | not counted | 2,901 unit tests before the fixes, 157 end-to-end tests after them; the full run comes after the sweep. |
 
 ## What to do differently next time
 
