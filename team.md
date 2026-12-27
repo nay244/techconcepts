@@ -1561,7 +1561,7 @@ Planned on 2026-11-21 in the main folder on Fable 5.2, by the owner's word for t
 - **Two long end-to-end tests time out under the full pass** (the Glossary's walk, 15 min; `reading.spec.ts:126`, 30 s) and pass alone, as in job 24: worth a job of their own before the next full `npm run e2e`.
 
 
-# Job 31: the whole site redesigned (open)
+# Job 31: the whole site redesigned (built; the owner looks at it next)
 
 Token figures are the agents' reported totals. Where an agent's context was shortened on the way, the figure adds up its peaks, so it is a floor. The wording's own figures are in the wording session's record.
 
@@ -1600,9 +1600,16 @@ Token figures are the agents' reported totals. Where an agent's context was shor
 | D35 facts | fact-checker (one continued) | Opus | 1 + re-check | 643,557 | 83 of 84, then 83 of 83. `prototypes/d35-fact-check.md`. |
 | D35 review | reviewer (one continued) | Opus | 1 + second read | 240,573 for the first read | FAIL on one blocker (Firewalls' decision shown before it is made, after Sequence and back; its twin was in two lessons already merged), then PASS. |
 | D35 join | orchestrator | Opus 5.6 | 1 | not counted | 2,901 unit tests before the fixes, 157 end-to-end tests after them; the full run comes after the sweep. |
+| B49 | builder (one continued) | Sonnet | 1 + 2 rounds | 822,712 | The sweep, with F31, F32 and F34: about 1,400 lines gone, names and numbers whole at every size, the header wraps, a screen reader hears each line once. |
+| B49 review | reviewer (one continued) | Opus | 2 | 279,991 | FAIL (technical names cut mid-word in 68 places, caused by F31's fix), then PASS WITH FIXES (one: source numbers 18px tall on a phone). |
+| B49 join | orchestrator | Opus 5.6 | 1 | not counted | 2,867 unit tests and the build. CI's end-to-end pass: 1,139 passed, 7 skipped, 5 failed, none a fault of a page: three read a wait of 0.5 to 1.5 s on an overloaded machine and two ran out of time. Rewritten or split; 60 of 60 and 25 of 25 after. Tablet and reduced motion: 720 passed, 400 skipped by design. |
 
 ## What to do differently next time
 
+- **One model lower next time:** the narrow second reviews that only rerun a named script (B48b, B48c, B49) would do on Sonnet; the last CSS fix of each page (one to three lines with its "fixed when") on Haiku. Designing the beats stays on Opus: every review found its faults in what stands where, not in the code.
+- **Give enlarged text to the designer, not the reviewer.** Three of the five pages failed their first review on it. A spec should show each page at 200% at 375.
+- **A fix gets the same sweep as the unit.** B47's, B48a's, B46's and B49's second faults were each caused by the fix for the first.
+- **A test of a short wait reads it in one go, inside the page, and holds it under the page's own limit.** Another project's work on the same Mac is enough to end a half-second wait between two readings.
 - **Give every session one queue.** Two copies of the queue script overloaded the Mac; twelve tests failed under the load and passed alone.
 - **A queue's ticket is a process id, and the system gives ids out again.** Count a ticket only if its process is a queue run.
 - **A checker's suggestion is unchecked too.** Ask for a re-check of a string even when the checker proposed it.

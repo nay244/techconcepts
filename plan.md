@@ -5,6 +5,7 @@ Started 2026-12-25. The last plan (job 30) is in git history. **Status: the owne
 **Where it stands (2026-12-27): built. Everything is on `redesign`; nothing is pushed, merged to `main` or deployed.**
 
 - **Built, reviewed and merged:** B45 to B49; J1, all eight batches of the wording; D31 to D35, so all thirty lessons play one beat at a time; F31, F32 and F34.
+- **Tested on the finished build:** 2,867 unit tests, CI's end-to-end pass, and the tablet and reduced-motion projects; every test passes (the five that needed a sturdier test are in `team.md`). Chromium only; no real screen reader was used.
 - **Left:** the owner looks at the finished site, with the list below. F33, Safari's and Firefox's engines, waits for the owner's word to download the two browsers. Before a deploy, the full `npm run e2e` (CLAUDE.md). When the site is live, tell the portfolio session, whose copy is served by `node .superpowers/preview/start.mjs` at http://localhost:4600.
 
 ### Where the build differs from the approved designs, for the owner
