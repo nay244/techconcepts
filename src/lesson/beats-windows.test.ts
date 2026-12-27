@@ -292,6 +292,6 @@ test('VPN: the tunnel closes the café’s eyes, and past the VPN server only HT
   const can = (beat: string) => at('vpn', beat).filter((r) => r.endsWith(': can read it')).map((r) => r.replace(/:.*/, ''));
   expect(['s1-get', 's3-esp', 's4-get', 's5-https'].map(can)).toEqual([['Café’s Wi-Fi', 'On the way'], [], ['VPN server', 'After it'], []]);
   // While the tunnel is set up nothing has been sent through it.
-  expect(at('vpn', 's2-init', 'going')).toEqual(['Café’s Wi-Fi: not sent yet', 'VPN server: not used yet', 'On the way: not sent yet']);
+  expect(at('vpn', 's2-init', 'going')).toEqual(['Café’s Wi-Fi: can read it', 'VPN server: not used yet', 'On the way: can read it']);
   expect(at('vpn', 's5-https').every((r) => r.endsWith('can’t read it'))).toBe(true);
 });

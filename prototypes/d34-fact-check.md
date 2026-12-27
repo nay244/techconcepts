@@ -2,6 +2,8 @@
 
 Checked 2026-12-26 by `claude-opus-5-6`, on branch `redesign-beats3` at `bb79dcc`. **Now, at `0047200`: 128 strings, 127 ✅, 1 ❌** (the re-check, next). **First check: 125 strings: 118 ✅, 7 ❌. The 7 are six failures**: two in ARP, one in TCP/UDP, three in Proxies. Router, NAT, Ports, Packets and VPN have none.
 
+> **After this report:** the one failure, VPN step 2, is closed. The line it names is deleted, so the window is back to the words that passed in the first check, and nothing is open.
+
 ## Re-check, 2026-12-26
 
 Checked by `claude-opus-5-6`, on branch `redesign-beats3` at `0047200`: the words and moments that changed since `bb79dcc`. **All six failures below are closed. 16 rows judged: 15 ✅, 1 ❌.** The one that fails is new, and it is the change that remark 1 below proposed: that advice was wrong. The strings are 128 now, not 125: NAT's "Reply from", ARP's "not saved yet" and VPN's step 2 are three more. Everything from "What was checked" down is the first report, as it was.

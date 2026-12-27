@@ -565,7 +565,6 @@ export const WINDOWS: Record<string, Window> = {
       's5-https HTTPS': row(AFTER, is('can’t read it')),
     },
     off: {
-      's2-init IKE_SA_INIT': row(CAFE, not('not sent yet'), { 'On the way': not('not sent yet') }),
       's3-esp ESP': row(CAFE, is('can’t read it'), { 'On the way': null, [AFTER]: not('not there yet') }),
       's4-get GET /': row('VPN server', READS_IT),
       's5-esp ESP': row('VPN server', not('not there yet'), { [AFTER]: not('not there yet') }),

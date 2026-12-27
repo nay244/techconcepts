@@ -99,7 +99,7 @@ Rows: Café's Wi-Fi, VPN server, On the way, which becomes After it. Each says w
 | Step | What changes |
 |---|---|
 | 1 | Café's Wi-Fi and On the way "can read it" |
-| 2 | Off: Café's Wi-Fi and On the way "not sent yet": the next request waits for the tunnel. VPN server "agreeing on keys", then "tunnel ready" |
+| 2 | VPN server "agreeing on keys", then "tunnel ready" |
 | 3 | Off: Café's Wi-Fi "can't read it", After it "not there yet". VPN server "has it, encrypted" |
 | 4 | Off: VPN server "can read it"; then After it "can read it" |
 | 5 | Off: both "not there yet"; VPN server "can't read it"; After it "can't read it" |
@@ -198,7 +198,7 @@ Short forms are in brackets. Each is followed by what it rests on in the lesson.
   - "Server sees: 10.0.0.2, reverse proxy", "In a header: 198.51.100.23, you", "proxy and server too" ("server too"): step 5's facts and the table's third row, "Your browser, the reverse proxy and the server".
 - **VPN**
   - "Your request", example.net. "Café's Wi-Fi", "VPN server", "After it": the table's rows, "On the café's Wi-Fi", "The VPN server", "After the VPN server". "On the way": step 1, "anyone on the way".
-  - "not sent yet", "not used yet", "not there yet": before each message, and in step 2 for the request that will go through the tunnel. "can read it", "can't read it": the table's "Yes" and "No".
+  - "not sent yet", "not used yet", "not there yet": before each message. "can read it", "can't read it": the table's "Yes" and "No".
   - "agreeing on keys", "tunnel ready": step 2's text and its status. "has it, encrypted" ("has it"): step 3's message.
 
 **Moments to check, beside the words:**
