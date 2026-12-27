@@ -219,7 +219,16 @@ const CLASSES = [
 ] as const;
 /** And a character of the page's mono type (Atkinson Hyperlegible Mono), each as wide as the next. */
 const MONO = 0.632;
-export const widthOf = (text: string, size: number): number => [...text].reduce((sum, c) => sum + (CLASSES.find(([of]) => of.test(c))?.[1] ?? 87), 0) * (size / 100);
+/** Each text's width in hundredths of its size, kept: a fit asks for the same words of the lesson many times over. */
+const widths = new Map<string, number>();
+export function widthOf(text: string, size: number): number {
+  let width = widths.get(text);
+  if (width === undefined) {
+    width = [...text].reduce((sum, c) => sum + (CLASSES.find(([of]) => of.test(c))?.[1] ?? 87), 0);
+    widths.set(text, width);
+  }
+  return width * (size / 100);
+}
 export function linesOf(text: string, size: number, column: number): number {
   let lines = 1;
   let at = 0;
@@ -678,7 +687,7 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
   const before = lookOf(window, keys, taken && Object.hasOwn(window.changes, key) ? key : undefined);
   const isNew = (row: Row) => shown && !same(row, look.rows, before.rows, fit);
   const fresh = shown && (JSON.stringify(look.screen) !== JSON.stringify(before.screen) || look.here !== before.here || look.name !== before.name || look.lock !== before.lock || look.rows.some(isNew));
-  const asked = taken && moving?.kind === 'response' ? null : (window.asks?.[key] ?? null);
+  const asked = taken && (moving?.kind === 'response' || moving?.kind === 'control') ? null : (window.asks?.[key] ?? null);
   const { band } = fit;
   // From the laptop's near corner on the map, straight to what the browser has: down, or across to the column beside it.
   const lead = { x: fit.x - 58.5 * fit.scale, y: fit.y + 131 * fit.scale };

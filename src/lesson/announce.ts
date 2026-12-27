@@ -8,8 +8,9 @@ import { senderAt } from './senders';
  * 2. the plain words of the latest log row the step has played (a message or a note), and who sent it where they do not say;
  * 3. the summary of each change only the table shows that played after that row, in order.
  *
- * A table change takes no time to play, so it lands a moment after the message before it. Its summary is added after
- * the message's words, not put in their place, so a screen reader still says both. A jump has played none of the step,
+ * A table change lands a moment after the message before it, or, where a look in a table is a beat of its own (`beats.ts`),
+ * after its sentence has been read. Its summary is added after the message's words, not put in their place, so a screen
+ * reader still says both. A jump has played none of the step,
  * so it says the title alone. Pause plays the rest of the step at once, and the same rule reads what it played.
  */
 export function stepAnnouncement(title: string, derived: DerivedState, lesson: Lesson): string {

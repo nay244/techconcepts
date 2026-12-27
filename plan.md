@@ -2,7 +2,12 @@
 
 Started 2026-12-25. The last plan (job 30) is in git history. **Status: the owner approved D27, D28 and D29 on 2026-12-25 ("Build it"), after one change: the track switcher's sagging, dotted lines became two equal, straight bars. The design is frozen. The build is on the branch `redesign`, cut from `revamp`.**
 
-**Paused and resumed on 2026-12-26.** What was done at the pause, what is open and what comes next: [docs/briefs/job31-resume.md](docs/briefs/job31-resume.md).
+**Where it stands (2026-12-26, evening), all on `redesign`, nothing pushed:**
+
+- **Built, reviewed and merged:** B45, B46, B47, B48; J1, all eight batches of the wording and Router's shorter log lines; D31 to D34, so all fourteen lessons of How the Internet Works and the eight Networking lessons on the network map play one beat at a time. A screen reader says who sends each message (direction 2.163).
+- **Under way:** D35, on `redesign-beats4` (`.superpowers/wt/beats4`).
+- **To do:** B49 with F31's first half and F32, F33 (ask the owner before downloading the browsers) and F34 (a screen reader hears the step's earlier sentences again with every new one, now that beats leave time for it: say only the new one, in all lessons), then the whole site to the owner with the list of differences from the approved designs.
+- F31's second half (Switch's Learn) is done, in batch 8.
 
 ## What the owner asked for
 
@@ -69,7 +74,7 @@ Accuracy: lesson words, glossary definitions, numbers and claims are checked, so
 | D32 | design, in the page | designer, branch `redesign-beats` | **The beats for the seven lessons whose words have passed:** TCP, HTTPS, TLS/SSL, SSH, SMTP, POP3, IMAP. One system, not seven: what each one's panel shows, and a pace for steps of up to ten messages. With it, the map's callout under the DNS resolver says "turns names into IP addresses", as the reworded lessons do, where it now says "numbers" | the orchestrator watches each; shown to the owner as a batch |
 | D33 | design, in the page | designer | The same for UDP, IP, DNS, DHCP, ICMP and FTP, once their words pass (the wording session's batch 4) | as D32 |
 | D34 | design, in the page | designer | The same for Networking's eight lessons on the network map (ARP, NAT, Packets, Ports, Proxies, Router, TCP and UDP, VPN), once their words pass | as D32 |
-| D35 | design, in the page | designer | Networking's eight lessons with drawings of their own (DHCP, Firewalls, IP address, Load balancers, MAC address, OSI model, Subnetting, Switch), once their words pass. They do not move by messages alone, so what carries over is decided there | as D32 |
+| D35 | design, in the page | designer | Networking's eight lessons with drawings of their own (DHCP, Firewalls, IP address, Load balancers, MAC address, OSI model, Subnetting, Switch), once their words pass. What carries over is the pace and the line (one beat at a time, each with its own sentence), for messages, looks in a table, notes and the lessons' own kinds of beat. Their drawings stay, and already show each device's state beside it, so there is no window unless a step needs one (decided 2026-12-26) | as D32 |
 | B45 | build | builder | **The shell.** `prototypes/d27/system.css` becomes the site's stylesheet for every page but the Lesson page; the new header and footer on every page that has them; the Lesson page gets the new header and nothing else; the theme switch goes when there is no script | `site-chrome` and lesson specs |
 | B46 | build, after B45 | builder | **Home** (D27) | Home's specs |
 | B47 | build, after B45, beside B46 | builder | **Lessons** (D28) at `/tracks`; `/how-the-internet-works` and `/networking` redirect to its two parts; every link to a track page follows | tracks, track-page and lesson specs |
