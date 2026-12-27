@@ -1571,6 +1571,10 @@ Token figures are the agents' reported totals. Rows for D27 to D32 and B45 to B4
 | D33 facts | fact-checker (one continued) | Opus | 1 + re-check | 574,700 | 92 of 95, then 94 of 95; the last failure was the word the orchestrator took from the checker's own remark, put back. `prototypes/d33-fact-check.md`. |
 | D33 review | reviewer (one continued) | Opus | 2 | 394,350 | FAIL (one blocker, five fixes), then PASS WITH FIXES (two). |
 | D33 join | orchestrator | Opus 5.6 | 1 | not counted | 2,753 unit tests; Lesson page's end-to-end specs 422 passed, 1 skipped, 2 timing tests of `lesson-change.spec.ts` failed in the full run and passed 5 of 5 alone on the merged branch. |
+| D34 | designer (one continued) | Opus 5.6 | 1 + 1 round | 403,712 | Eight lessons in beats, `prototypes/d34-beats.md`: a look in a table, a note and a parked or dropped message are beats too. |
+| D34 facts | fact-checker (one continued) | Opus | 1 + re-check | 325,899 | 118 of 125, then 127 of 128; the last failure was again a word the orchestrator took from the checker's own remark, taken out. `prototypes/d34-fact-check.md`. |
+| D34 review | reviewer | Opus | 1 | 291,635 | PASS WITH FIXES (four, three of them missing tests). |
+| D34 join | orchestrator | Opus 5.6 | 1 | not counted | 2,787 unit tests; 494 end-to-end tests passed, 1 skipped. Text widths are kept (`widthOf`): a fit took about 6 ms, and one test over three minutes. |
 
 ## What to do differently next time
 
