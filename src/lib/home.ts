@@ -1,14 +1,12 @@
 // Home's words and pictures (prototypes/d27-home.md), worked out from the lesson and the tracks when the page is built.
 // Nothing here runs in the browser, and nothing here reads progress: a returning visitor sees the same page. The scene is
 // lesson 1's: its own map and messages, and whole sentences of its steps, picked by their opening words.
-import type { CoverId } from '../art/figures/covers';
 import { getEntries, getLesson, trackTotals, type AvailableSummary } from '../content/registry';
 import { SOURCES } from '../content/sources';
 import { tracks } from '../content/tracks';
 import { lessonCheckCounts } from './checked';
 import { cover, homePicture } from './home-picture';
 import { firstSentence } from './text';
-import { TRACK_COVERS } from './tracks-page';
 
 // ---------------------------------------------------------------- the picks
 
@@ -167,45 +165,4 @@ export function homePage() {
     fact: { text: fact.text, doc: source.short, title: source.title, links: cites.map((c) => ({ section: c.section, url: c.url })) },
     last: firstSentence(unit.overview.hook),
   };
-}
-
-// ---------------------------------------------------------------- the basics, in order (the Tracks page's tabs)
-
-export interface HomeStop {
-  id: string;
-  title: string;
-  /** Its place in the order a beginner takes the tracks. */
-  order: string;
-  blurb: string;
-  /** Its panel on the Tracks page. */
-  href: string;
-  cover: CoverId;
-  /** "14 lessons", or "8 of 20 lessons ready". */
-  count: string;
-  lessons: { ready: number; planned: number };
-}
-
-/** The order words, by place: the beginner entry, then the depth. */
-const ORDER = ['Start here', 'Then go deeper'] as const;
-
-/**
- * Every track that has lessons, in the site's order, as the Tracks page names them. Only numbers the tracks give: no
- * progress, no exams.
- */
-export function homeStops(): HomeStop[] {
-  return tracks.map((track, i): HomeStop => {
-    const id = TRACK_COVERS[track.id];
-    if (id === undefined) throw new Error(`The ${track.id} track has no cover for Home.`);
-    const { available, planned } = trackTotals(getEntries(track.id));
-    return {
-      id: track.id,
-      title: track.title,
-      order: ORDER[i] ?? ORDER[ORDER.length - 1]!,
-      blurb: firstSentence(track.description),
-      href: `/tracks#${track.id}`,
-      cover: id,
-      count: available === planned ? `${planned} lessons` : `${available} of ${planned} lessons ready`,
-      lessons: { ready: available, planned },
-    };
-  });
 }

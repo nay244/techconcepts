@@ -112,13 +112,3 @@ test('no island, and no link to an old track address', () => {
   expect(doc.querySelectorAll('astro-island')).toHaveLength(0);
   expect([...doc.querySelectorAll('a')].map((a) => a.getAttribute('href')!).filter((h) => /^\/(networking|how-the-internet-works)([#?]|$)/.test(h))).toEqual([]);
 });
-
-describe('the shared Card stack stylesheet', () => {
-  test('is imported by no page any more', () => {
-    const importers = (execSync("grep -rlE \"import .*card-stack\\.css\" src || true", { encoding: 'utf8' }) as string)
-      .split('\n')
-      .filter((f) => f !== '' && !f.endsWith('.test.ts'))
-      .sort();
-    expect(importers).toEqual([]);
-  });
-});

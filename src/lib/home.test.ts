@@ -6,7 +6,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { getEntries, getLesson, trackTotals } from '../content/registry';
 import type { Lesson } from '../content/schema';
 import { tracks } from '../content/tracks';
-import { PICKS, homePage, homeStops, rich, sentences } from './home';
+import { PICKS, homePage, rich, sentences } from './home';
 import { removeElements } from './home-picture';
 
 // What the registry and the checks hand out in place of the real thing; empty unless a test sets one.
@@ -240,29 +240,5 @@ describe('32. counts, names and links change when the content does', () => {
     swapped.lessons.clear();
     swapped.checks = { checked: 33, total: 34 };
     expect(() => homePage()).toThrow('1 of 34 have not');
-  });
-});
-
-// ---------------------------------------------------------------- the basics, in order (the Tracks page's tabs)
-
-test('Home’s stops are the tracks that have lessons, in the site’s order, and no planned track', () => {
-  const stops = homeStops();
-  expect(stops.map((s) => s.id)).toEqual(tracks.map((t) => t.id));
-  expect(stops.map((s) => s.title)).toEqual(['How the Internet Works', 'Networking Concepts']);
-  expect(stops.map((s) => s.href)).toEqual(stops.map((s) => `/tracks#${s.id}`));
-  expect(stops.map((s) => s.order)).toEqual(['Start here', 'Then go deeper']);
-});
-
-test('Home says 14 lessons and 20 lessons, every Networking lesson ready', () => {
-  expect(homeStops().map((s) => s.count)).toEqual(['14 lessons', '20 lessons']);
-});
-
-test('a stop counts its lessons from the content', () => {
-  const stops = homeStops();
-  tracks.forEach((track, i) => {
-    const { available, planned } = trackTotals(getEntries(track.id));
-    expect(stops[i]).toMatchObject({ title: track.title, lessons: { ready: available, planned } });
-    expect(stops[i]!.count).toBe(available === planned ? `${planned} lessons` : `${available} of ${planned} lessons ready`);
-    expect(stops[i]!.cover).toBeTruthy();
   });
 });

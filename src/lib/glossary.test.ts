@@ -253,7 +253,6 @@ describe('8. stamp', () => {
     expect(run(pair.map((p) => p.g), { dates: { g1: null, g2: null } }).stamp).toBeNull();
     const empty = run([]);
     expect(empty.stamp).toBeNull();
-    expect(empty.keys).toEqual([]);
     expect(empty.letters).toEqual([]);
   });
   test('the words, in stampDate’s form', () => {
@@ -262,25 +261,10 @@ describe('8. stamp', () => {
   });
 });
 
-describe('9. keys', () => {
-  const alphabet = (count: number, extra: Entry[] = []) =>
-    group([...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.slice(0, count)].map((l) => entry(`e-${l.toLowerCase()}`, `${l}ox`)).concat(extra));
-  test('12 letters with an item: 12 keys; 13: 26 keys, dashed where empty', () => {
-    expect(run([alphabet(12)]).keys).toHaveLength(12);
-    const full = run([alphabet(13)]).keys;
-    expect(full).toHaveLength(26);
-    expect(full.filter((k) => k.live)).toHaveLength(13);
-    expect(full.find((k) => k.letter === 'N')).toEqual({ letter: 'N', id: 'letter-n', live: false });
-  });
-  test('a letter that holds only a pointer still gets a key', () => {
-    const keys = run([group([entry('a', 'Apple', { also: ['Quince'] })])]).keys;
-    expect(keys.map((k) => k.letter)).toEqual(['A', 'Q']);
-  });
-  test('E11: the 0–9 group counts as one of the 13', () => {
-    const twelveAndDigits = run([alphabet(12, [entry('v', '802.1Q')])]).keys;
-    expect(twelveAndDigits).toHaveLength(27);
-    expect(twelveAndDigits[0]).toEqual({ letter: '0–9', id: 'letter-0-9', live: true });
-    expect(run([alphabet(11, [entry('v', '802.1Q')])]).keys).toHaveLength(12);
+describe('9. letters', () => {
+  test('a letter that holds only a pointer is listed, and the digits come first', () => {
+    const letters = run([group([entry('a', 'Apple', { also: ['Quince'] }), entry('v', '802.1Q')])]).letters;
+    expect(letters.map((l) => [l.letter, l.id])).toEqual([['0–9', 'letter-0-9'], ['A', 'letter-a'], ['Q', 'letter-q']]);
   });
 });
 
@@ -317,10 +301,9 @@ describe('the real glossary', () => {
     expect(all.filter((i) => i.kind === 'entry')).toHaveLength(GLOSSARY.length);
     expect(all.filter((i) => i.kind === 'pointer')).toHaveLength(GLOSSARY.reduce((s, e) => s + (e.also?.length ?? 0), 0));
     expect(all.flatMap((i) => i.definitions)).toHaveLength(GLOSSARY.reduce((s, e) => s + partsOf(e).length, 0));
-    // The letters are the first letters of every item, whatever the groups; the live keys are those letters.
+    // The letters are the first letters of every item, whatever the groups.
     const initial = (name: string) => (/^[0-9]/.test(name) ? '0–9' : name[0]!.toUpperCase());
     expect(d.letters.map((l) => l.letter)).toEqual([...new Set(all.map((i) => initial(i.name)))]);
-    expect(d.keys.filter((k) => k.live).map((k) => k.letter)).toEqual(d.letters.map((l) => l.letter));
     expect(pilotItems(d).map((i) => i.name)).toEqual(['Destination unreachable', 'Echo reply', 'Echo request', 'IP address', 'Latency', 'Packet loss', 'Ping', 'Time exceeded', 'Time to Live', 'Traceroute', 'TTL']);
   });
   test('every id on the list is used once, and the pointer is time-to-live', () => {
