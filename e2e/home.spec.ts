@@ -1124,14 +1124,30 @@ test.describe('3. the foot of a stage that grows', () => {
       expect(await inWindow(page, '#next')).toBe(true);
     });
   }
-  test('a reader who has scrolled since pressing Enter is not moved', async ({ page }) => {
+  test('once a reader scrolls after pressing Enter, the page sends them nowhere', async ({ page }) => {
+    // What is counted is the page's own scrolls after the wheel has reached it. Where the window ends up also depends on
+    // how the browser joins the wheel to a smooth scroll already under way, which is not the page's doing.
+    await page.addInitScript(() => {
+      const w = window as unknown as { sent: number };
+      w.sent = 0;
+      const own = window.scrollTo.bind(window) as (o?: ScrollToOptions) => void;
+      window.scrollTo = ((o?: ScrollToOptions) => {
+        w.sent += 1;
+        own(o);
+      }) as typeof window.scrollTo;
+      addEventListener('wheel', () => (w.sent = 0), { capture: true });
+    });
+    const sent = (): Promise<number> => page.evaluate(() => (window as unknown as { sent: number }).sent);
     await enlarge(page);
     await home(page, { width: 375, height: 667 });
     await page.locator('#enter').click();
+    expect(await sent(), 'Enter sends the page to the stage').toBeGreaterThan(0);
+    const felt = page.evaluate(() => new Promise<void>((done) => addEventListener('wheel', () => done(), { once: true })));
+    await page.evaluate(() => 0);
     await page.mouse.wheel(0, -4000);
-    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await felt;
     await page.waitForTimeout(2000);
-    expect(await page.evaluate(() => scrollY)).toBe(0);
+    expect(await sent(), 'after the wheel').toBe(0);
   });
 });
 
