@@ -203,6 +203,7 @@ test('router: the window is the packet’s, at whoever has it, and the next hop 
   expect(at('router', 's3-winner').slice(1)).toEqual(['Route that fits: 203.0.113.0/24, the longer', 'Next hop: router b']);
   // A router lowers the TTL as it sends the packet on.
   expect(['s1-packet', 's2-packet', 's3-packet', 's4-to-c', 's4-delivered'].map((e) => /TTL \d+/.exec(at('router', e, 'going')[0]!)![0])).toEqual(['TTL 64', 'TTL 63', 'TTL 62', 'TTL 61', 'TTL 60']);
+  expect(at('router', 's4-to-c', 'going').slice(1)).toEqual(['Route that fits: found by router b', 'Next hop: router c']);
   expect(at('router', 's4-delivered').slice(1)).toEqual(['Route that fits: 203.0.113.0/24', 'The packet: delivered']);
   expect(at('router', 's5-drop')).toEqual(['Packet to: 192.0.2.77', 'Route that fits: none', 'The packet: dropped']);
   expect(at('router', 's5-icmp').slice(1)).toEqual(['Sent back: destination unreachable', 'Sent by: router a']);
@@ -213,6 +214,9 @@ test('NAT: a port’s row is there from the first packet out, and the reply is t
   expect([at('nat', 's1-out')[0], at('nat', 's1-onward', 'going')[0]]).toEqual(['Packet from: 192.168.1.100:50422', 'Packet from: 198.51.100.23:61023']);
   expect(at('nat', 's1-out')[1]).toBe('Port 61023: your laptop');
   expect([at('nat', 's2-match')[2], at('nat', 's2-back', 'going')[2]]).toEqual(['Reply to: 198.51.100.23:61023', 'Reply to: 192.168.1.100:50422']);
+  // The reply is the site's own: where the packet out came from is gone by then.
+  expect(at('nat', 's2-in')).toEqual(['Reply from: 203.0.113.80:80', 'Port 61023: your laptop', 'Reply to: 198.51.100.23:61023']);
+  expect(at('nat', 's3-out')).toEqual(['Packet from: 192.168.1.101:50613', 'Port 61023: your laptop', 'Port 63847: your phone']);
   // Two replies to one address, told apart by the port.
   expect(['s4-in', 's4-phone', 's4-in2', 's4-laptop'].map((e) => at('nat', e, e.startsWith('s4-in') ? 'after' : 'going').find((r) => r.startsWith('Reply')))).toEqual(['198.51.100.23:63847', '192.168.1.101:50613', '198.51.100.23:61023', '192.168.1.100:50422'].map((a) => `Reply to: ${a}`));
   expect(at('nat', 's5-nomatch')).toEqual(expect.arrayContaining(['Port 61023: your laptop', 'Port 63847: your phone', 'Port 80: no row, no device']));
@@ -224,7 +228,7 @@ test('ARP: the packet waits for the MAC address, and with the answer kept the ne
   expect(['s1-miss', 's1-ask', 's2-answer'].map((e) => at('arp', e))).toEqual([
     ['Packet: waiting', 'Router: MAC not known yet', 'ARP cache: no answer yet'],
     ['Packet: waiting', 'Router: MAC asked for', 'ARP cache: no answer yet'],
-    ['Packet: waiting', 'Router: 00:00:5E:00:53:01', 'ARP cache: no answer yet'],
+    ['Packet: waiting', 'Router: 00:00:5E:00:53:01', 'ARP cache: not saved yet'],
   ]);
   // The reply does not fill the cache as it lands: the next step does.
   expect(at('arp', 's3-packet', 'going')).toEqual(['Packet: on its way', 'Router: 00:00:5E:00:53:01', 'ARP cache: has the answer']);
@@ -265,14 +269,29 @@ test('TCP and UDP side by side: TCP’s gap is filled, UDP’s stays', () => {
 test('proxies: the site sees the address that spoke to it, and who can read the page changes only where the encryption ends', () => {
   expect(at('proxies', 's1-get')[0]).toBe('Site sees: 198.51.100.23, your home');
   expect(at('proxies', 's2-tcp')[0]).toBe('Site sees: 203.0.113.30, the proxy');
-  expect(at('proxies', 's3-in')[1]).toBe('Proxy: can’t read it');
+  // No row says that a request has not been sent once it has.
+  expect(at('proxies', 's2-connect', 'going')).toEqual(['Site sees: nothing yet', 'Proxy: not asked yet', 'Can read it: not sent yet']);
+  expect(at('proxies', 's3-in').slice(1)).toEqual(['Proxy: can’t read it', 'Can read it: only the two ends']);
+  expect(at('proxies', 's4-get', 'going')).toEqual(['Server sees: nothing yet', 'Reverse proxy: nothing yet', 'Can read it: not sent yet']);
+  expect(at('proxies', 's4-get')).toEqual(['Server sees: nothing yet', 'Reverse proxy: has it, encrypted', 'Can read it: not decrypted yet']);
   // A reverse proxy has the encryption's other end: only now can a proxy read it.
   expect(events('proxies').map((e) => e.id).filter((e) => /proxy/.test(at('proxies', e)[2]!))[0]).toBe('s4-note');
   expect(at('proxies', 's5-get')).toEqual(['Server sees: 10.0.0.2, reverse proxy', 'In a header: 198.51.100.23, you', 'Can read it: proxy and server too']);
 });
 
+test('a short form says what its long one does: whose address is not known, and whose handshake there is none of', () => {
+  const short = (id: string, beat: string, when: 'before' | 'going' | 'after', label: string) => {
+    const { value } = look(id, beat, when).rows.find((r) => r.label === label)!;
+    return Array.isArray(value) ? '' : (value.short ?? value.text);
+  };
+  expect([short('arp', 's1-miss', 'before', 'Router'), short('arp', 's1-ask', 'after', 'Router'), short('arp', 's5-remove', 'after', 'Router')]).toEqual(['MAC not known', 'MAC asked for', 'MAC not known']);
+  expect(short('tcp-udp', 's4-v1', 'going', 'Handshake')).toBe('UDP: none');
+});
+
 test('VPN: the tunnel closes the café’s eyes, and past the VPN server only HTTPS does', () => {
   const can = (beat: string) => at('vpn', beat).filter((r) => r.endsWith(': can read it')).map((r) => r.replace(/:.*/, ''));
   expect(['s1-get', 's3-esp', 's4-get', 's5-https'].map(can)).toEqual([['Café’s Wi-Fi', 'On the way'], [], ['VPN server', 'After it'], []]);
+  // While the tunnel is set up nothing has been sent through it.
+  expect(at('vpn', 's2-init', 'going')).toEqual(['Café’s Wi-Fi: not sent yet', 'VPN server: not used yet', 'On the way: not sent yet']);
   expect(at('vpn', 's5-https').every((r) => r.endsWith('can’t read it'))).toBe(true);
 });

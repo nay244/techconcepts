@@ -222,9 +222,22 @@ test.each([false, true])('a piece that stays where it lands slides into its bay 
   const { root, onLand, over } = playing(2, packets.units[0]!.steps[1]!.events.findIndex((e) => e.id === 's2-p1'), true, rm, packets);
   // The moving tag, or the parked one: at each moment one of them shows, at its full strength.
   const shown = () => [...root.querySelectorAll<SVGElement>('#nm-l-tags .nm-tag, #nm-l-tags .nm-park')].filter((t) => t.textContent!.includes('PIECE 1') && Number(t.style.opacity === '' ? 1 : t.style.opacity) > 0.9);
+  const places = new Set<string | null>();
   while (over.mock.calls.length === 0) {
-    if (onLand.mock.calls.length > 0) expect(shown()).toHaveLength(1);
-    await vi.advanceTimersByTimeAsync(50);
+    if (onLand.mock.calls.length > 0) {
+      expect(shown()).toHaveLength(1);
+      if (shown()[0]!.classList.contains('nm-tag')) places.add(shown()[0]!.getAttribute('transform'));
+    }
+    await vi.advanceTimersByTimeAsync(20);
   }
+  // It goes there step by step, or under reduced motion at once.
+  if (!rm) expect(places.size).toBeGreaterThan(5);
   expect(shown().map((t) => t.getAttribute('class'))).toEqual(['nm-park']);
+});
+
+test('a piece that is kept on the way is new to look at, so the map rests on it as on what the laptop gets', () => {
+  const { events } = packets.units[0]!.steps[2]!;
+  const piece = events.find((e) => e.id === 's3-p2')!;
+  const ride = netMapDriver.duration(piece, data) - 450;
+  expect(netMapDriver.duration(piece, data, events)).toBeCloseTo(1000 + ride + 650 + 250 + 1100);
 });

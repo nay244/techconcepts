@@ -650,7 +650,7 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
   const before = lookOf(window, keys, taken && Object.hasOwn(window.changes, key) ? key : undefined);
   const isNew = (row: Row) => shown && !same(row, look.rows, before.rows, fit);
   const fresh = shown && (JSON.stringify(look.screen) !== JSON.stringify(before.screen) || look.here !== before.here || look.name !== before.name || look.lock !== before.lock || look.rows.some(isNew));
-  const asked = taken && moving?.kind === 'response' ? null : (window.asks?.[key] ?? null);
+  const asked = taken && (moving?.kind === 'response' || moving?.kind === 'control') ? null : (window.asks?.[key] ?? null);
   const { band } = fit;
   // From the laptop's near corner on the map, straight to what the browser has: down, or across to the column beside it.
   const lead = { x: fit.x - 58.5 * fit.scale, y: fit.y + 131 * fit.scale };
