@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { paneText } from './pane-text';
-import { figureSnapshot, kicker } from './support';
+import { figureSnapshot, kicker, playButton } from './support';
 
 /**
  * The Network pane one beat at a time, in the built page (D31 to D35; prototypes/d31-cases.md, attack cases 3, 6, 8, 10,
@@ -61,7 +61,7 @@ const faults = (page: Page): Promise<string[]> =>
     };
     figure.querySelectorAll('.beats__kind, .beats__way, .beats__count, .beats__say').forEach((el, i) => add(el, `line ${i}`, 2));
     figure.querySelectorAll('.beats__has').forEach((el) => add(el, 'window', 0));
-    figure.querySelectorAll('[class$="-call"] text').forEach((el, i) => add(el, `name ${i}`, 3));
+    figure.querySelectorAll(':is([class$="-call"], [class$="-call focus"]) text').forEach((el, i) => add(el, `name ${i}`, 3));
     figure.querySelectorAll('.beats__tag:not([data-taken])').forEach((el) => add(el, 'words', 0));
     const out: string[] = [];
     for (const b of boxes) if (b.l < pane.left - 1 || b.r > pane.right + 1 || b.t < pane.top - 1 || b.b > pane.bottom + 1) out.push(`out of the pane: ${b.is}`);
@@ -248,14 +248,14 @@ test('Firewalls: the line has each rule as it is read, then what the firewall de
     await page.clock.runFor(100);
   }
   expect(said).toEqual([
-    'SSH 22 | Visitor to Firewall | ',
+    'SSH 22 | Visitor to Web server | ',
     'Rule 1 | Checking | ',
     'Rule 1 | Doesn’t fit: wrong port | ',
     'Rule 2 | Checking | ',
     'Rule 2 | Doesn’t fit: wrong source | ',
     'Rule 3 | Checking | ',
     'Rule 3 | Fits → deny | ',
-    'SSH 22 | Visitor to Firewall | Denied · rule 3',
+    'SSH 22 | Visitor to Web server | Denied · rule 3',
   ]);
 });
 
@@ -286,6 +286,20 @@ test('on a figure of its own a step ends on the same picture however it is reach
     await start(page, lesson, step, [1440, 900]);
     await playOut();
     expect(await end(), `${lesson}, without motion`).toEqual(played);
+    // Play all begins at the first step, and Pause in the middle of a beat shows that step complete.
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await start(page, lesson, 1, [1440, 900]);
+    await playOut();
+    const first = await end();
+    await playButton(page).click();
+    await page.clock.runFor(2100);
+    await expect(playButton(page)).toHaveAccessibleName('Pause');
+    // OSI Model's first step is one note, which brings all it brings as it starts.
+    if (lesson !== 'osi-model') expect(await end(), `${lesson}, in mid-beat`).not.toEqual(first);
+    await playButton(page).click();
+    await page.clock.runFor(700);
+    await expect(playButton(page)).toHaveAccessibleName('Play all');
+    expect(await end(), `${lesson}, paused`).toEqual(first);
   }
 });
 
@@ -340,7 +354,7 @@ test('on a figure of its own no word beside it or in the line is under 12px, at 
       await page.setViewportSize({ width, height });
       await redrawn(page);
       const found = await page.evaluate(() =>
-        [...document.querySelectorAll('.stage__figure [class$="-call"] text, .beats :is(b, span, p)')]
+        [...document.querySelectorAll('.stage__figure :is([class$="-call"], [class$="-call focus"]) text, .beats :is(b, span, p)')]
           // A callout that is not drawn has no box, and is still said to be visible.
           .filter((el) => el.getBoundingClientRect().width > 0 && el.checkVisibility({ visibilityProperty: true, opacityProperty: true }))
           .map((el) => [el.textContent, parseFloat(getComputedStyle(el).fontSize) * (el instanceof SVGGraphicsElement ? el.getScreenCTM()!.a : 1)] as const)
@@ -405,7 +419,7 @@ for (const theme of ['dark', 'light'] as const)
               return 0.2126 * r + 0.7152 * g + 0.0722 * b;
             };
             const out: string[] = [];
-            for (const el of document.querySelectorAll('.beats :is(b, span, dt, dd, i, mark, p, pre), .stage__figure [class$="-call"] text')) {
+            for (const el of document.querySelectorAll('.beats :is(b, span, dt, dd, i, mark, p, pre), .stage__figure :is([class$="-call"], [class$="-call focus"]) text')) {
               if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim() !== '') || el.getClientRects().length === 0) continue;
               const style = getComputedStyle(el);
               if (style.visibility === 'hidden' || el.closest('[data-taken]')) continue;

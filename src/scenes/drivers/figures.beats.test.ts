@@ -149,7 +149,7 @@ test('Switch: the row that is found lights the cable of its device', () => {
 });
 
 test.each([['switch', '.sw-tag'], ['load-balancers', '.pl-tag']] as const)('%s: only the first leg of a message is held: what goes on from the middle goes at once', async (slug, tags) => {
-  const { root, ms } = playing(by[slug]!, slug === 'switch' ? 1 : 1, 0);
+  const { root, ms } = playing(by[slug]!, 1, 0);
   const at = () => [...root.querySelectorAll<SVGElement>(tags)].filter((t) => t.style.opacity === '1').map((t) => t.getAttribute('transform')).join();
   let still = 0;
   let longest = 0;

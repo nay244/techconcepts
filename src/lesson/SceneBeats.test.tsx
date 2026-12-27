@@ -600,6 +600,18 @@ const during = (lesson: Lesson, id: string, taken: boolean, size: [number, numbe
 };
 const news = (box: Element) => [...box.querySelectorAll('dd[data-fresh]')].map((el) => el.textContent);
 
+test('back from the Sequence view while the step’s first message is on its way, its mark does not say it is lost', () => {
+  for (const [slug, n, id, mark] of [['what-is-udp', 3, 'm5', 'Request'], ['tcp-udp', 5, 's5-s2', 'Sent to your laptop']] as const) {
+    const lesson = others.get(slug)!;
+    const own = lesson.units[0]!;
+    const back = (played: number) => line(render(<SceneBeats unit={own} step={own.steps[n - 1]!} derived={deriveState(lesson, n, played)} flight={null} taken={false} speed={1} fit={fitOf(769, 498, 498, false, kindOf(own))} tag={createRef()} />).container);
+    expect(back(0)[0], slug).toBe(mark);
+    // It says what it says on its way, and once it is lost, that.
+    expect(back(0), slug).toEqual(line(during(lesson, id, false)));
+    expect(back(1)[0], slug).toBe('Lost on the way');
+  }
+});
+
 test('UDP: the packet is not said to be lost before it is, and then nothing asks for it', () => {
   expect(line(during(udp, 'm5', false)).slice(0, 4)).toEqual(['Request', 'Laptop to Voice server', '1 of 2', 'Sends the next 20 milliseconds.']);
   expect(has(during(udp, 'm5', false))).not.toContain('lost');

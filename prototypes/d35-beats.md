@@ -36,7 +36,7 @@ A beat is a message, a note, or a row written, changed or found in the lesson's 
 | IP Address's address | "192.168.1.10" | "private" | "1 of 2" |
 | A check with no answer | "No answer in time" | "Server B" | "4 of 6" |
 
-A reader's request to the load balancer reads "Reader 2 to load balancer", for its sentence says which server that passes it to.
+A reader's request to the load balancer reads "Reader 2 to load balancer", for its sentence says which server that passes it to. A connection the firewall stops reads "Visitor to Web server", as one it allows does: that is where it was going, and the log beside it says so.
 
 **OSI Model's Message strip** stays as it is, under the pane. The line stands in the pane's empty bottom left corner, straight above it: the line says what the layer does, and the strip shows what the message is after it. Where the corner is too small, the line goes under the drawing or beside it, as in the others.
 
@@ -97,6 +97,7 @@ The rules are D31's: 450 ms and 240 ms a word to read a sentence, 600 ms after a
 | "Doesn’t fit: wrong port", "Doesn’t fit: wrong source" | the line, when a rule does not fit | step 2's facts, which have both in these words. The page works out which from the rule's port and the message's service |
 | "Checking", "Fits → allow", "Fits → deny" | the line | the words the lesson's rule list already shows as it is read |
 | "Switch", "Router", "Load balancer", "Firewall" after a table's title | the line | the device that keeps the table: Switch's callout says "keeps the MAC table", DHCP's router "hands out addresses", the pool is the load balancer's list, and "the firewall remembers" |
+| "Visitor to Web server" | the line, for a connection the firewall stops | the log's own destination, 10.0.0.10, which the drawing names as the web server |
 | "You to load balancer" | the line, for a reader's request | the log's own From, and the load balancer that "Passed to server A" speaks of |
 
 Everything else in the line is the lesson's own sentence, table title, tag or cell. **A screen reader is told nothing new:** the line is hidden from it, as in D31, the names in `senders.ts` are the same, and each drawing keeps its description.
@@ -134,7 +135,7 @@ The plain word is **receives**: a device's network card receives every frame in 
 - `src/scenes/pace.test.ts`: the hold, the ride made slower, the half second after it, the 600 ms after a row, and what gives way in a full step.
 - `src/scenes/drivers/figures.beats.test.ts`: every step within 20 s; every beat long enough for its sentence; every event of the eight, with motion and without, ends on what `show` draws; the hold; the rules' times; the names and cables that light; only a message's first leg is held.
 - `src/lesson/beats-figures.test.tsx`: the line's words by kind of beat; at 19 pane sizes the callouts and the line are in the pane and clear of each other; at 1440×900 the scale is the old one; which words each figure keeps and where its line is, at six sizes.
-- `e2e/beats.spec.ts`: the eight are in its sweeps (every text whole and clear of every other; nothing moves within a step; contrast), with five new tests: Firewalls' line rule by rule; a step ends on the same picture played, played again, at another speed and without motion; no word under 12px; smaller figures without leader lines, and without callouts on the smallest pane; the current name's colour.
+- `e2e/beats.spec.ts`: the eight are in its sweeps (every text whole and clear of every other; nothing moves within a step; contrast), with five new tests: Firewalls' line rule by rule; a step ends on the same picture played, played again, paused, at another speed and without motion; no word under 12px; smaller figures without leader lines, and without callouts on the smallest pane; the current name's colour.
 - `e2e/lesson-layout.spec.ts` 47, the keyboard walk, found DHCP's drawing over the Network / Sequence switch at 1280×800, where a press on the switch did nothing (the same at 1280×720 and 1100×700). These drawings hold nothing to press, so they no longer take the pointer.
 - Over 50 faults were put in, one at a time, in the rules of time, place and look, and a check went red for each but one, which changes nothing. Not among them: the end-to-end test of Firewalls' line, which has only been seen passing (the unit tests of the same rules went red).
 - The 22 lessons on the map: the time of every event, and the line's and window's markup at every moment at four pane sizes, are the same, byte for byte, as before this unit.

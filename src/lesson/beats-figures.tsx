@@ -43,8 +43,8 @@ export function saidHere(unit: Unit, step: Step, e: SceneEvent, landed = true): 
   const rows = step.events.filter((m) => m.type !== 'table');
   const count = rows.length > 1 ? `${rows.indexOf(e) + 1}\u00a0of\u00a0${rows.length}` : '';
   if (e.type === 'note') return { plain: e.plain, ...noteSaid(unit, e), tag: '', count, glyph: e.glyph ?? (unit.scene.log.legend.some((l) => l.kind === 'change') ? 'change' : 'note') };
-  // A reader's request goes to the load balancer: its sentence says which server that passes it to.
-  const to = unit.id === 'load-balancers' && e.kind === 'request' ? { ...e, to: 'balancer' } : e;
+  // A reader's request goes to the load balancer: its sentence says which server that passes it to. A visitor's goes to the web server, wherever the firewall stops it.
+  const to = unit.id === 'load-balancers' && e.kind === 'request' ? { ...e, to: 'balancer' } : e.to === 'firewall' ? { ...e, to: 'web' } : e;
   const blocked = landed && e.outcome === 'blocked';
   const decision = (e.log as Row)['decision'];
   return {
@@ -98,8 +98,10 @@ export interface FigureBeatsProps {
 export function FigureBeats({ unit, step, derived, flight, taken, rule, fit }: FigureBeatsProps) {
   const isBeat = beatsOf(unit);
   const playing = flight !== null && isBeat(flight) ? flight : null;
-  const now = playing ?? appliedEvents(derived).findLast(isBeat) ?? step.events.find(isBeat) ?? null;
-  const landed = now !== playing || taken;
+  // Back from the Sequence view while the step's first message is on its way: it is not replayed, and it has not landed.
+  const done = appliedEvents(derived).findLast(isBeat);
+  const now = playing ?? done ?? step.events.find(isBeat) ?? null;
+  const landed = now === done || taken;
   const say = now === null ? null : now.type === 'message' && !landed && rule !== undefined ? ruleSaid(derived.tables['rules']!.rows, rule, now) : saidHere(unit, step, now, landed);
   const { left, top, width, height } = fit.band;
   return (

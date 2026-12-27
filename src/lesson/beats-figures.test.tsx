@@ -45,16 +45,22 @@ test('a row has its table and whose it is; a note the log’s own words for what
 
 test('Firewalls: each rule as the list has it, whether it fits, and the decision only once it is made', () => {
   const at = (o: Parameters<typeof line>[3]) => line('firewalls', 2, 0, { flight: true, ...o });
-  expect(at({})).toBe('request: SSH 22 | Visitor to Firewall |  | Tries to log in, on port 22.');
+  expect(at({})).toBe('request: SSH 22 | Visitor to Web server |  | Tries to log in, on port 22.');
   expect(at({ rule: { row: 0, state: 'check' } })).toBe('note: Rule 1 | Checking |  | Website (HTTPS): ALLOW, port TCP 443, source Any.');
   expect(at({ rule: { row: 0, state: 'miss' } })).toContain('Rule 1 | Doesn’t fit: wrong port |');
   expect(at({ rule: { row: 1, state: 'miss' } })).toContain('Rule 2 | Doesn’t fit: wrong source |');
   expect(at({ rule: { row: 2, state: 'deny' } })).toBe('blocked: Rule 3 | Fits → deny |  | Block everything else: DENY, port Any, source Any.');
-  expect(at({ taken: true, rule: { row: 2, state: 'deny' } })).toBe('blocked: SSH 22 | Visitor to Firewall | Denied · rule 3 | Tries to log in, on port 22.');
+  expect(at({ taken: true, rule: { row: 2, state: 'deny' } })).toBe('blocked: SSH 22 | Visitor to Web server | Denied · rule 3 | Tries to log in, on port 22.');
   // Settled, it says the same.
   expect(line('firewalls', 2, 1)).toBe(at({ taken: true }));
   // After the list has changed, rule 1 is the new one.
   expect(line('firewalls', 6, 3, { flight: true, rule: { row: 0, state: 'deny' } })).toContain('Rule 1 | Fits → deny |  | Block everything else: DENY');
+});
+
+test('Firewalls: back from the Sequence view while the step’s first message is on its way, the line does not say what the firewall decides', () => {
+  for (const n of [1, 2, 3, 4, 5]) expect(line('firewalls', n, 0), `step ${n}`).not.toMatch(/Allowed|Denied|blocked/);
+  // Once it has decided, it does.
+  expect(line('firewalls', 2, 1)).toContain('Denied · rule 3');
 });
 
 test('Firewalls: the 3.3 s a rule has are enough to read it', () => {

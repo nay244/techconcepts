@@ -670,10 +670,11 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
   const playing = flight !== null && isBeat(flight) ? flight : null;
   const moving = playing?.type === 'message' ? playing : null;
   // Back from the Sequence view while the step's first message is on its way: it is not replayed, and the line still says what it is.
-  const now = playing ?? appliedEvents(derived).findLast(isBeat) ?? step.events.find(isBeat) ?? null;
+  const done = appliedEvents(derived).findLast(isBeat);
+  const now = playing ?? done ?? step.events.find(isBeat) ?? null;
   // A lost message is lost only once it is: until then the line is its sentence as far as the comma or the first full stop, and its mark a reply's or a request's.
   const dropped = now?.type === 'message' && now.outcome === 'dropped';
-  const lost = dropped && (now !== moving || taken);
+  const lost = dropped && (now === done || taken);
   const window = windowOf(unit);
   const key = playing === null ? '' : keyOf(playing);
   const keys = keysOf(unit, derived);
