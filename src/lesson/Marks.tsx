@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import type { Citation } from '../content/sources';
 import { sourceMarks } from './sourceNumbers';
 
@@ -11,12 +12,16 @@ export type Numbers = ReadonlyMap<string, number>;
 export function Marks({ cite, numbers }: { cite: Citation[]; numbers: Numbers }) {
   const marks = sourceMarks(cite, numbers);
   if (marks.length === 0) return null;
+  const long = marks.length > 6;
   return (
-    <sup className="explain__marks">
+    <sup className={long ? 'explain__marks explain__marks--long' : 'explain__marks'}>
       {marks.map((mark) => (
-        <a key={mark.n} href={mark.url} target="_blank" rel="noopener" title={mark.places} aria-label={`Source ${mark.n}: ${mark.places} (opens in a new tab)`}>
-          {mark.n}
-        </a>
+        <Fragment key={mark.n}>
+          <a href={mark.url} target="_blank" rel="noopener" title={mark.places} aria-label={`Source ${mark.n}: ${mark.places} (opens in a new tab)`}>
+            {mark.n}
+          </a>
+          {long ? <wbr /> : null}
+        </Fragment>
       ))}
     </sup>
   );

@@ -1415,7 +1415,9 @@ a.outline__lesson:hover {
 
 .explain__facts {
   display: grid;
-  grid-template-columns: auto 1fr;
+  /* The values keep a few words a line, and a long technical name (TLS_AES_128_GCM_SHA256) wraps instead of widening the
+     column past the words around it (F31). */
+  grid-template-columns: auto minmax(7em, 1fr);
   margin: 0;
   border-top: 1px solid var(--line);
 }
@@ -1433,6 +1435,7 @@ a.outline__lesson:hover {
   text-transform: uppercase;
 }
 .explain__facts dd {
+  overflow-wrap: break-word;
   color: var(--ink);
   font: 500 13px/1.5 var(--mono);
 }
@@ -1483,7 +1486,12 @@ a.outline__lesson:hover {
   vertical-align: super;
   white-space: nowrap;
 }
+/* A long run of numbers (Marks.tsx) may wrap between two of them: kept on one line it is wider than a phone (F31). */
+.explain__marks--long {
+  white-space: normal;
+}
 .explain__marks a {
+  white-space: nowrap;
   padding: 3px 2px;
   color: var(--link);
   text-decoration: none;
@@ -1523,7 +1531,8 @@ ol.explain__sources li::marker {
 }
 .explain__terms li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  /* The idea keeps a few words a line, and a name too long for what is left wraps (F31). */
+  grid-template-columns: minmax(6em, 1fr) auto;
   align-items: baseline;
   gap: 14px;
   padding: 9px 0;
@@ -1541,7 +1550,7 @@ ol.explain__sources li::marker {
   font: 700 11px/1.2 var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 /* A term's definition from the glossary (prototypes/d9-glossary.md §10): the name is a button that opens it in place. */

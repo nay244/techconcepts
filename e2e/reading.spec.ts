@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { kicker, nextButton, open, pageOverflow, readyLessons, requireLessons, settledFrame, stepCount } from './support';
+import { kicker, moveBy, nextButton, open, pageOverflow, readyLessons, requireLessons, settledFrame, stepCount } from './support';
 
 /**
  * D1, reading a lesson on a desktop (`prototypes/d1-lesson-reading.md` §10): Learn's and Practice's wider words
@@ -320,3 +320,44 @@ test('the controls keep their right edge between a Watch step and Learn (the for
   expect(watch.x).toBe(1056);
   expect(learn.x).toBe(885);
 });
+
+/**
+ * F31: nothing in a lesson's words runs off a phone's screen sideways. Every Overview, Watch step and Learn of every
+ * lesson, with Go deeper opened: the page itself, the words' box, and anything in it that reaches past its edge or would scroll.
+ */
+for (const { path } of LESSONS) {
+  test(`F31: no words of ${path} run off sideways at 375 and 320 wide, Go deeper open`, async ({ page }) => {
+    test.slow();
+    const found: string[] = [];
+    for (const width of [375, 320]) {
+      await page.setViewportSize({ width, height: 812 });
+      await open(page, path);
+      const steps = await stepCount(page);
+      // The Overview, the steps and Learn: Practice is not part of this check.
+      for (let at = 0; at <= steps + 1; at += 1) {
+        if (at > 0) await moveBy(page, () => nextButton(page).click());
+        await page.locator('.console__guide details:not([open]) > summary').evaluateAll((all) => all.forEach((s) => (s as HTMLElement).click()));
+        await settledFrame(page);
+        expect((await pageOverflow(page)).sideways, `${width}, place ${at}: the page`).toBe(0);
+        found.push(
+          ...(await page.locator('.console__explain').evaluate(
+            (words, place) => {
+              // The window's edge, or the words' own where their box is narrower.
+              const edge = Math.min(words.getBoundingClientRect().right, innerWidth);
+              const bad: string[] = [];
+              for (const el of [words, ...words.querySelectorAll('*')]) {
+                if (el.closest('.sr-only, svg') || el.getClientRects().length === 0) continue;
+                const cs = getComputedStyle(el);
+                const scrolls = cs.overflowX !== 'visible' && el.scrollWidth > el.clientWidth + 1;
+                if (scrolls || el.getBoundingClientRect().right > edge + 0.5) bad.push(`${place}: ${el.tagName}.${el.getAttribute('class') ?? ''} "${el.textContent!.trim().slice(0, 40)}"`);
+              }
+              return bad;
+            },
+            `${width}, place ${at}`,
+          )),
+        );
+      }
+    }
+    expect(found).toEqual([]);
+  });
+}
