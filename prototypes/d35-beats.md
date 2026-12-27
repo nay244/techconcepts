@@ -99,7 +99,7 @@ The rules are D31's: 450 ms and 240 ms a word to read a sentence, 600 ms after a
 | "Switch", "Router", "Load balancer", "Firewall" after a table's title | the line | the device that keeps the table: Switch's callout says "keeps the MAC table", DHCP's router "hands out addresses", the pool is the load balancer's list, and "the firewall remembers" |
 | "You to load balancer" | the line, for a reader's request | the log's own From, and the load balancer that "Passed to server A" speaks of |
 
-Everything else in the line is the lesson's own sentence, table title, tag or cell.
+Everything else in the line is the lesson's own sentence, table title, tag or cell. **A screen reader is told nothing new:** the line is hidden from it, as in D31, the names in `senders.ts` are the same, and each drawing keeps its description.
 
 ## Still weak
 
@@ -131,8 +131,10 @@ The plain word is **receives**: a device's network card receives every frame in 
 
 ## Checks
 
-- `src/scenes/drivers/figures.beats.test.ts`: every step within 20 s; every beat long enough for its sentence; every event of the eight, with motion and without, ends on what `show` draws; the hold; the rules' times; the names and cables that light.
-- `src/lesson/beats-figures.test.tsx`: the line's words by kind of beat; at 19 pane sizes the callouts and the line are in the pane and clear of each other; at 1440×900 the scale is the old one.
-- `e2e/beats.spec.ts`: the eight are in its sweeps (every text whole and clear of every other; nothing moves within a step; contrast), with three new tests: Firewalls' line rule by rule; a step ends on the same picture played, played again, at another speed and without motion; no word under 12px.
+- `src/scenes/pace.test.ts`: the hold, the ride made slower, the half second after it, the 600 ms after a row, and what gives way in a full step.
+- `src/scenes/drivers/figures.beats.test.ts`: every step within 20 s; every beat long enough for its sentence; every event of the eight, with motion and without, ends on what `show` draws; the hold; the rules' times; the names and cables that light; only a message's first leg is held.
+- `src/lesson/beats-figures.test.tsx`: the line's words by kind of beat; at 19 pane sizes the callouts and the line are in the pane and clear of each other; at 1440×900 the scale is the old one; which words each figure keeps and where its line is, at six sizes.
+- `e2e/beats.spec.ts`: the eight are in its sweeps (every text whole and clear of every other; nothing moves within a step; contrast), with five new tests: Firewalls' line rule by rule; a step ends on the same picture played, played again, at another speed and without motion; no word under 12px; smaller figures without leader lines, and without callouts on the smallest pane; the current name's colour.
 - `e2e/lesson-layout.spec.ts` 47, the keyboard walk, found DHCP's drawing over the Network / Sequence switch at 1280×800, where a press on the switch did nothing (the same at 1280×720 and 1100×700). These drawings hold nothing to press, so they no longer take the pointer.
+- Each rule of time, place and look was taken out once, and a test went red without it.
 - The 22 lessons on the map: the time of every event, and the line's and window's markup at every moment at four pane sizes, are the same, byte for byte, as before this unit.

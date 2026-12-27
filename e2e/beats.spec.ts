@@ -289,6 +289,46 @@ test('on a figure of its own a step ends on the same picture however it is reach
   }
 });
 
+test('on a figure of its own smaller than it is drawn, the callouts have no lines to their places, and on the smallest pane there are none; the line starts at the top of its band, its tag in the drawing’s type', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await stopClock(page);
+  await start(page, 'firewalls', 2, [1280, 800]);
+  const shown = (of: string) => page.locator(`.stage__figure ${of}`).filter({ visible: true }).count();
+  expect(await shown('.fw-name')).toBe(5);
+  expect(await shown('.fw-call > :is(path, circle)')).toBe(0);
+  await expect(page.locator('.beats__kind b')).toHaveCSS('font-size', '13px');
+  await expect(page.locator('.beats__kind b')).toHaveCSS('font-family', /mono/i);
+  await page.setViewportSize({ width: 320, height: 568 });
+  await redrawn(page);
+  expect(await shown('.fw-name')).toBe(0);
+  // The band is as high as the lesson's longest sentence, and this one is shorter.
+  await start(page, 'osi-model', 2, [1440, 900]);
+  const [band, line] = [await page.locator('.beats__band').boundingBox(), await page.locator('.beats__line').boundingBox()];
+  expect(line!.height).toBeLessThan(band!.height - 10);
+  expect(Math.abs(line!.y - band!.y)).toBeLessThan(0.5);
+});
+
+test('on a figure of its own the device whose row it is has its name in the current colour', async ({ page }) => {
+  await stopClock(page);
+  for (const [lesson, step, name] of [['switch', 3, 'Printer'], ['load-balancers', 3, 'Server B'], ['dhcp, its own figure', 4, 'Laptop']] as const) {
+    await start(page, lesson, step, [1440, 900]);
+    const current = new Set<string>();
+    for (let ms = 0; ms < 21_000; ms += 700) {
+      const now = await page.evaluate(() => {
+        const probe = document.createElement('i');
+        probe.style.color = 'var(--here)';
+        document.querySelector('.stage__figure')!.append(probe);
+        const here = getComputedStyle(probe).color;
+        probe.remove();
+        return [...document.querySelectorAll('.stage__figure [class$="-call"] [class$="-name"], .stage__figure .focus [class$="-name"]')].filter((n) => getComputedStyle(n).fill === here).map((n) => n.firstChild!.textContent!.trim());
+      });
+      now.forEach((n) => current.add(n));
+      await page.clock.runFor(700);
+    }
+    expect([...current], lesson).toContain(name);
+  }
+});
+
 test('on a figure of its own no word beside it or in the line is under 12px, at any size', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await stopClock(page);

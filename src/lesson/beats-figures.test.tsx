@@ -137,3 +137,64 @@ test('every callout of a figure has a place in the table, and the line has a gly
     for (const s of saysOf(by[slug]!.units[0]!)) expect([s.plain, `${s.tag}${s.mark}`].every((t) => t !== '' && !t.includes('undefined')), `${slug} ${JSON.stringify(s)}`).toBe(true);
   }
 });
+
+test('OSI Model: the line in the pane’s corner is clear of the plate’s edge', () => {
+  const unit = by['osi-model']!.units[0]!;
+  const seen = new Set<string>();
+  for (let w = 530; w <= 900; w += 10) {
+    for (let h = 390; h <= 520; h += 10) {
+      const { band, x, y, scale, own, line } = figureFit(w, h, h, false, unit);
+      // Under the figure the line is wider than the corner's 330.
+      if (own!.lines !== 'drawn' || band.width > 330) continue;
+      expect(band.left).toBe(12);
+      seen.add(line);
+      // The plate's near left edge goes down from (7, 142) by 0.484 a unit.
+      expect(band.top, `${w}×${h}`).toBeGreaterThanOrEqual(y + (142 + ((band.left + band.width - x) / scale - 7) * 0.484) * scale + 7.9);
+    }
+  }
+  expect([...seen].sort()).toEqual(['full', 'short']);
+});
+
+test('with names and states alone, a state takes the row under its name, and an address is not placed', () => {
+  document.body.innerHTML = drawFigure('pool').svg;
+  const svg = document.querySelector<SVGSVGElement>('svg[data-figure]')!;
+  const fit = figureFit(375, 235, 235, false, by['load-balancers']!.units[0]!);
+  expect(fit.own!.lines).toBe('names');
+  placeCalls(svg, fit);
+  const call = svg.querySelector('#pl-call-a')!;
+  const down = (el: Element | null) => Number(/translate\(\S+ (\S+)px\)/.exec((el as SVGElement).style.transform)![1]) * fit.scale;
+  const name = call.querySelector('.pl-name');
+  expect(down(call.querySelector(':scope > g')) - down(name)).toBeCloseTo(14, 1);
+  expect((call.querySelector('.pl-addr') as SVGElement).style.transform).toBe('');
+});
+
+/** Which of its callouts' words each figure has, where the line is, the size the line is set at and how high it is, at each of these sizes. */
+const STANDS = {
+  firewalls: ['none over full 61', 'names over full 61', 'all over short 40', 'all beside full 87', 'names beside full 87', 'drawn over full 44'],
+  dhcp: ['none over full 61', 'names over full 61', 'names over short 40', 'names beside full 87', 'all over full 44', 'drawn over full 44'],
+  'mac-address': ['none over full 46', 'names over full 46', 'names over full 44', 'names beside full 69', 'all over full 44', 'drawn over full 44'],
+  'osi-model': ['none over full 61', 'all over full 61', 'all beside full 87', 'all beside full 87', 'all beside full 87', 'drawn over full 84'],
+  'load-balancers': ['none over full 61', 'all over full 46', 'all beside full 87', 'names beside full 87', 'all beside full 87', 'drawn over full 44'],
+  'ip-address': ['none over full 46', 'names over full 46', 'names over full 44', 'names beside full 69', 'names beside full 69', 'drawn over full 44'],
+  subnetting: ['none over full 46', 'names over full 46', 'names over full 44', 'names beside full 69', 'names beside full 69', 'drawn over full 44'],
+  switch: ['none over full 46', 'all over full 46', 'names over full 44', 'names beside full 87', 'all beside full 87', 'drawn over full 44'],
+};
+test.each(Object.entries(STANDS))('%s: the figure and the line stand as they were chosen, from the smallest phone to 1440×900', (slug, stands) => {
+  const sizes = [[320, 152], [375, 275], [530, 215], [650, 205], [650, 277], [769, 449]] as const;
+  expect(sizes.map(([w, h]) => {
+    const { own, side, line, band } = figureFit(w, h, h, false, by[slug]!.units[0]!);
+    return `${own!.lines} ${side ? 'beside' : 'over'} ${line} ${Math.round(band.height)}`;
+  })).toEqual(stands);
+});
+
+test('MAC Address: with names and states alone the laptop’s address and its verdict, never there together, have one row', () => {
+  document.body.innerHTML = drawFigure('dhcp').svg;
+  const svg = document.querySelector<SVGSVGElement>('svg[data-figure]')!;
+  const fit = figureFit(375, 235, 235, false, by['mac-address']!.units[0]!);
+  expect(fit.own!.lines).toBe('names');
+  placeCalls(svg, fit);
+  const address = svg.querySelector<SVGElement>('#dh-mac-laptop')!;
+  const down = (el: Element) => Number(/translate\(\S+ (\S+)px\)/.exec((el as SVGElement).style.transform)![1]) * fit.scale;
+  const verdict = [...address.closest('.dh-call')!.children].find((el) => el.matches('g:not(.dh-split)'))!;
+  expect(down(verdict)).toBeCloseTo(down(address), 1);
+});

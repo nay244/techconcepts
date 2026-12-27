@@ -142,3 +142,24 @@ test('Switch: with no row for the address, the cables the frame went out of are 
   const { root } = playing(by['switch']!, 1, 1);
   expect([...root.querySelectorAll('[data-on="ride"]')].map((t) => t.id).sort()).toEqual(['sw-trace-printer-4', 'sw-trace-router-1', 'sw-trace-tv-3']);
 });
+
+test('Switch: the row that is found lights the cable of its device', () => {
+  const { root } = playing(by['switch']!, 3, 1);
+  expect([...root.querySelectorAll('[data-on="ride"]')].map((t) => t.id)).toContain('sw-trace-printer-4');
+});
+
+test.each([['switch', '.sw-tag'], ['load-balancers', '.pl-tag']] as const)('%s: only the first leg of a message is held: what goes on from the middle goes at once', async (slug, tags) => {
+  const { root, ms } = playing(by[slug]!, slug === 'switch' ? 1 : 1, 0);
+  const at = () => [...root.querySelectorAll<SVGElement>(tags)].filter((t) => t.style.opacity === '1').map((t) => t.getAttribute('transform')).join();
+  let still = 0;
+  let longest = 0;
+  let was = at();
+  for (let t = 0; t < ms - 700; t += FRAME) {
+    await vi.advanceTimersByTimeAsync(FRAME);
+    const now = at();
+    still = now === was ? still + FRAME : 0;
+    was = now;
+    if (t > 1500) longest = Math.max(longest, still);
+  }
+  expect(longest).toBeLessThan(600);
+});
