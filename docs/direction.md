@@ -273,9 +273,9 @@ Measured on `revamp` on 2026-11-10, on the built site, at 1440×900 and 375×812
 - The explanation scrolls on the DHCP Overview. The outline scrolls on OSI Model.
 - The log is 1136×234, a quarter of the screen's height, and empty until the first message.
 - On a 375px phone the DHCP lesson is a 2,412px stack: the outline first (658px), the scene 913px down and only 168px tall, and the Play button 2,273px down.
-- Other pages on a phone: Home 7,722px, the Networking track page 6,353px, About 6,457px, Tracks 3,211px.
+- Other pages on a phone (before job 31): Home 7,722px, the Networking track page 6,353px, About 6,457px, Tracks 3,211px.
 - Every claim in a cited lesson carries an exact-section link, and the lesson page renders only the text (`src/lesson/Explanation.tsx`); the Sources list is per document.
-- Exam tags are computed (`src/lib/track.ts`) and shown on no page.
+- Exam tags are shown on no page. The code that worked them out (`src/lib/track.ts`) was removed on 2026-12-27 (B49).
 
 ## 5. What stays with the owner
 
@@ -284,9 +284,11 @@ Measured on `revamp` on 2026-11-10, on the built site, at 1440×900 and 375×812
 - **The launch bar and the domain.** The bar carries over unchanged: all three tracks complete, every lesson verified, phone layouts done. Under 1.1 no lessons are being added, so that bar cannot be met by the revamp alone. Proposal for the owner: connect `techconcepts.app` when phases 1–4 are done, with How the Internet Works complete and verified and the unfinished tracks marked "Not ready yet".
 - Sign-ins, accounts and credentials.
 
-## 6. The look: Patch
+## 6. The look: "Press Enter" for the pages, Patch for the Lesson page
 
-**Since 2.84 (the owner, 2026-11-16) Patch is the Lesson page's look and the header's and footer's; every other page moves to Card stack (§9), one job at a time.** Until a page has moved, it keeps Patch. **Since job 24 (2.121, 2.124, 2.126) the header and footer wear Card stack on the seven Card stack pages**, from a block at the end of `card-stack.css` scoped to `.site-head` and `.site-foot`; the Lesson page does not import that file, so its header stays Patch and the page builds byte-identical. The header keeps its parts, breakpoints and heights (69px closed, 391 / 329px open); the five links are a card strip with an orange marker for here; the footer is card paper with a 2px ink top (629 / 582 / 376px at 320 / 375 / 1440). `card-stack.css` is now a linked, cached file, no longer inlined (2.125, H1). Spec and prototype: `prototypes/d23-header-footer.*`, errata in `prototypes/d23-cases.md`.
+**Since job 31 (the owner, 2026-12-25; D27) every page but the Lesson page wears "Press Enter".** Light, not boxes: nothing sits in a card, a pool of coloured light marks what matters, curved cables divide the sections, buttons are keycaps, and each thing gets its plain words first and then its name in the mono face. Atkinson Hyperlegible Next and Mono; no condensed headings. The tokens and shared pieces are `src/styles/system.css`, the spec `prototypes/d27-home.md` with `d27/system.css`, errata in `prototypes/d27-cases.md`. The header and footer are the same on every page, the Lesson page included: the mark, Lessons, Glossary, About and the theme switch, straight on the page's ground (76px, 60px up to 720px wide, 69px on the Lesson page), with no menu. With the text enlarged the links wrap and the header grows (F32, 2026-12-27).
+
+**The Lesson page keeps Patch** (the owner, 2026-12-25), with the values below. Superseded for the other pages: Patch (2026-11-10), then "Card stack" (2.84, 2026-11-16, to 2026-12-25).
 
 The equipment room: a faceplate-grey ground, graphite ink, and the colours of the cable pairs. One accent, cable orange, means "you are here" and "do this", and nothing else.
 
@@ -334,7 +336,7 @@ The prototypes and screenshots are on this machine only, in the git-ignored `.su
 
 This is the page today. The subsections after it record the layouts before it, and what each change then fixed. Where they differ, this one stands. The spec, with every measure, is `prototypes/d19-lesson-layout.md` (revision 2, amended 2.97–2.99). The spec review and errata E1–E31 are in `prototypes/d19-cases.md`.
 
-- **The site's header is on top at every width** (69px; Tracks current; no footer), so Tracks, the Glossary, About and home are one press from a lesson (2.95). Under 960px its menu lies over the lesson, and on the Lesson page it closes when focus leaves the header (E28).
+- **The site's header is on top at every width** (69px; Lessons current; no footer), so Lessons, the Glossary, About and home are one press from a lesson (2.95). Since job 31 it has no menu at any width.
 - **At 1100px and up**, three columns: the track (232px), the scene, and the guide (`clamp(348px, 27vw, 392px)`).
   - **The lesson's bar** (68px; one line, 44px, under 890px tall) spans the track and the scene. Its first cell reads "Tracks / <track>". The rest is the timeline: one stop per place, numbered and named, the current one filled, passed ones ticked, the count at the end. Play all's progress fills it (2.94, 2.95, 2.99).
   - **The track's column** is headed by the lesson's name with "Lesson 9 of 20", the progress strip and "6 of 20 done". Under the head are the track's parts and lessons. The part holding this lesson is open and cannot close.
@@ -355,7 +357,7 @@ This is the page today. The subsections after it record the layouts before it, a
 - **On a phone, and upright up to 1099px:**
   - Top to bottom: the header, the bar (36px; 44 upright), the scene (34dvh; 40dvh upright), the stops row (36px; 40 upright), the tabs Explain, Log and Table (or Rules, or Bits), the words, and the controls pinned at the foot.
   - The Steps tab is gone: the stops row does its job, and a stop keeps the open tab (E25). At 375×812 the words have 287px (372 before).
-- **The stamp is no longer on the Lesson page** (2.97). It stays on the track page and Home's demo.
+- **The stamp is no longer on the Lesson page** (2.97). Since job 31 no page draws it.
 - **With JavaScript off**, the page keeps the stacked layout under the header. It shows the track's lessons as links and lists the places as text.
 - **Not done in this job:** the phone's figure labels (1.3–7.1px on DHCP), and the other items in `plan.md`'s "Not in this job".
 
@@ -472,47 +474,19 @@ The five passed over, so nobody redraws them: Port (a socket with its link light
 
 ## 9. Home
 
-**Adopted by the owner, 2026-11-10**, with the three changes listed below. **Rebuilt in the "Card stack" look on 2026-11-16** (job 17; the owner approved D17 with colour variant A, 2.82; built 2.83): the sections, their order and their words are the ones below; the look and the demo's mechanism changed as "The look" and "How the demo works" say.
+**"Press Enter" (job 31, D27; the owner, 2026-12-25). Spec and prototype: `prototypes/d27-home.*`, errata in `prototypes/d27-cases.md`.** The page is one press of Enter, slowed down.
 
-The owner, 2026-11-10: "Do not reference the old homepage layout. Create your own original homepage for this web site with your own design ideas." So this page starts from the site's job, not from the page it replaces.
+- **The opening:** "You press Enter. Then what?", the address bar and the Enter key (one link to the steps), and lesson 1's map waiting below.
+- **The scene:** lesson 1's own map and messages in five steps, each with a sentence from the lesson; Pause, Back, Next and the numbers; it ends on the way into the lesson. With reduced motion nothing travels and there is no Play button: Next, Back and the numbers change the step and its messages show as a list. With no script the five steps are a list.
+- **The lesson page:** a capture of the real page with four things to notice.
+- **The two tracks**, How the Internet Works first, each with a few lessons and the way to all of them.
+- **A fact and its source**, then the way into lesson 1.
 
-**The idea: the page is a small lesson.** A beginner should not have to take the site's word for what a lesson is. Under the headline they can do one: lesson 1, how a web page arrives over HTTP. It is that lesson's own map and words, worked out from the content when the page is built, so it cannot drift from the lesson.
-
-| Section | What it is | Why |
-|---|---|---|
-| The opening | The site's line set very large, one sentence, two buttons, and three plain facts: free, no account, progress stays in this browser | The line is the promise; the facts answer the three things a newcomer asks before clicking |
-| Try one, right here | Lesson 1 in small, with three parts: Watch, Learn and Practice. Watch has the lesson's five steps: type the address, look up the name, open the connection, ask for the page, draw it. The map follows: the way each message takes lights up, the server at work lights up, and the page reaches the laptop's screen. Each step lists the messages it sends. Learn ends by pointing on to HTTPS, the next lesson | It shows the product by being it, and explains Watch, Learn and Practice without a paragraph about them |
-| Get started with the basics | The two tracks that have lessons, as stops along one cable: start here, then go deeper. Each links to its panel on the Tracks page | A newcomer needs the way in, not the whole catalogue |
-| Where the facts come from | The `sources` figure and how many lessons have been checked so far, counted from the content | The site says what is and is not verified, on its front page |
-| Lift the lid | The `inside` figure and the way into lesson 1 | The last thing on the page is the first step |
-
-**The owner's changes to the first version, 2026-11-10.**
-
-- The demo shows "a simple HTTP/HTTPS exchange of how a web connection works". It was the DHCP lesson. It is now lesson 1, HTTP, which is also where the Start button leads; HTTPS is named in Learn, in that lesson's own words, with a link.
-- "Or start from something you have wondered", four questions that each opened a lesson, is removed.
-- "Three tracks, in the order to take them" is "Get started with the basics", and CompTIA A+ is not listed there. It is still on the Tracks page.
-
-**The look: Card stack (Home only, 2026-11-16).** Home sits on Patch's ground with Patch's header, footer and type; only Home's own styles changed. Its blocks are white cards with a hard 2px ink edge and 10px corners: the demo is a card with two cards beneath it, each track a card with one beneath it and an index tab, the facts and the close are flat cards. The demo's parts are index tabs (the one on show taller, bold, joined to the card, with an orange marker); a step on show has an orange chip and a pale orange wash, steps behind show a tick, steps ahead their number. Buttons are 48px with a 2px edge and an offset shadow that closes when pressed. Colour variant A: Patch's own colours, one job each (orange for "do this" and "here", green for done and a right answer, blue for a request, brown for a response); links on Home are ink with an underline, not Patch's blue. The figures are re-tinted in Home's scope, never redrawn: no glow, rings or fade-in, the lit way in orange. The tokens are in `index.astro`'s own stylesheet, and none is added to `src/styles/tokens.ts`. Spec and prototype: `prototypes/d17-home-card-stack.*`, with its errata in `prototypes/d17-cases.md`. Whether the look should replace Patch across the site is still the owner's to decide.
-
-**How the demo works.** It has no script. Three groups of radio buttons (the part, the step, the answer) come before its panel, and CSS shows, hides and lights things from which are checked. The map is drawn with only this lesson's layer (`drawNetMap(['http:web'])`), and the way each step's messages take is drawn into it at build time from the map's own routes. So it works with JavaScript off and from the keyboard (arrow keys move between steps), and adds nothing to the page's script. Since job 17 it also has D16's three fixes (`prototypes/d16-home-demo.md`). On a phone the drawing is cropped to the lesson's layer and its callouts move into an HTML key above and below it, with leaders drawn by Home, so the words are 12 to 13px (they were 5 to 5.6px). Next keeps its place: anchors stop below the header, and on a phone Next sticks to the screen's foot, so it does not move the page (it moved it 481.5px). A group hidden from view is `visibility: hidden`, so Tab stops only on what shows, and a key hint shows while a group has keyboard focus.
-
-**What went, and where its content lives now.**
-
-- The questions list (FAQ). Its answers are in the opening's three facts, the tracks' order words, the sources section, and "Nothing is scored" in the demo.
-- The separate Watch, Learn and Practice cards. The demo is all three.
-- The header's "How it works" and "Questions" links are now "How a lesson works" (the demo) and "Sources".
-
-**Measured, 1440×900 and 375×812.** First version (2026-11-10): the page 3,761px tall on desktop and 4,176px on a phone, from 5,530px and 7,722px; 114 KB of HTML gzipped, from 145 KB. In the Card stack look (2026-11-16, built page): 3,621px and 4,490px tall (4,696px at 320); 118.6 KB gzipped, the map still most of it; two `<script>` elements, as before. No sideways scroll at 320, 375, 768 or 1440; every control in the demo is at least 44px tall on a phone. The critique's three measures, re-run on the built page in light and dark: the phone's key text 12 to 13px with the drawing's own callouts not shown (was 5 to 5.6px); four Nexts at 375 move the page 0px each (one moved it 481.5px); unseen Tab stops 0, 0 and 0 in Watch, Learn and Practice (were 1, 2 and 1).
-
-**Kept from the owner's earlier decisions:** no Continue or resume link, nothing that reads progress, no exam tags, no time figures.
-
-**The demo's sources and its page (D5 and H1, 2026-11-11; the owner approved variant A).** Learn's last block is the lesson's stamp ("Checked 11 Nov 2026, 20 sources"), then its sources by short name with the lesson's own numbers, the full label as each link's `title`. Six or fewer are all shown; seven or more show the first three and fold the rest behind a native `<details>`, "Show the other 17", which needs no script. On a phone every source link and the control are 44px tall and the folded list is two across. The page on the laptop is lit from the lesson's own `page` cues, so it now appears at step 5, when the stylesheet arrives (decision 2.23), and Home cannot drift from the lesson. `prototypes/d5-home-sources.md` is the spec and `prototypes/d5-cases.md` its errata.
-
-**Not done:** the demo has no motion beyond a 200ms fade (the real lesson moves each message along its way). The header's small Start learning button was 40px tall while the header stayed Patch; since job 24 it is 44px with the look's offset edge (2.126). Between 861 and about 1,100px wide the drawing's own callouts are under 12px, as before (D17's open question 6). The critique's findings D (two "start" destinations) and E were not taken.
+Counts, names and lesson words come from content. Superseded: Claude's first original Home (adopted by the owner 2026-11-10, rebuilt in Card stack 2026-11-16, replaced 2026-12-25), with its in-page demo of lesson 1.
 
 ## 10. Claude's own takes on the Lesson and Tracks pages (not adopted)
 
-**Since job 18 (2.86 to 2.89) the Tracks page is the Card stack's layout 1, Stack**: one tabbed card a track in the order to take them ("Start here", "Then go deeper", "Not ready yet"), each with its cover on a desk and none on a phone, the lesson up next and Start or Continue in one box, no lesson figures. Spec and prototype: `prototypes/d18-tracks-card-stack.*`, errata in `prototypes/d18-cases.md`. The cable take below stays not adopted.
+**The Tracks page was replaced in job 31** (2026-12-25, §11). Before that, Card stack's layout 1, Stack (job 18, 2026-11-17). The cable take below stays not adopted.
 
 **Decided by the owner, 2026-11-10, after the side by side: "Let's adopt the new homepage and keep our current track and lesson page."** The two takes below are not built. They stay here so nobody proposes them again.
 
@@ -542,51 +516,20 @@ The page is 1,508px tall at 1440 wide without a footer; the current one is 1,851
 
 The prototypes and the two side-by-side sheets are in the ignored `.superpowers/revamp/look/take/` (`lesson.html`, `tracks.html`, `tracks-returning.html`, `shots/side-by-side-*.png`), served as `look-prototypes`.
 
-## 11. The track page, About and 404 (built 2026-11-10; the track page and About rebuilt 2026-11-18, 404 on 2026-11-19)
+## 11. Lessons, Glossary, About and 404
 
-**The track page in the Card stack look, layout 1, Route (job 21, 2026-11-18; the owner, 2.105 to 2.107).** Its structure is the one the owner drew on 2026-11-09, a side column beside the route of parts, restyled and fixed where measured:
+All four are "Press Enter" (§6), built in job 31.
 
-- **The side column sticks; the page scrolls.** The crumb, the track's name, who it is for, the strip and the lesson up next stay in view while the route scrolls past (sticky from 700px tall and up). The route box that scrolled inside a one-screen page at 1440 is gone, so the site's header is the only sticky thing.
-- **The lesson up next is one card with an index tab**: "First lesson" on a first visit ("Start here" left this page, as on Tracks; it stays only in How the Internet Works' own description), "Up next", "✓ Done so far"; the lesson's number chip, name, subtitle and one filled button (Start, Continue, Watch again).
-- **The route is a rail**: a filled square at each part with its name and count, each lesson's number chip on the rail tied to its card (inside the card on a phone). Each lesson is a flat card of words: its name as the link, its subtitle, its status with the Watch-Learn-Practice marks once begun, and the date it was checked. The button on every stop went; one Tab stop a lesson (was two).
-- **No lesson figure on this page** (the owner, 2.106, "Drop them"): the drawn spots are shown only in their lessons, and How the Internet Works' name tiles went too. The islands are sent only what they draw.
-- **The strip's words keep their longest width** with tabular figures (as Tracks' E3), so the page does not move when progress loads; the lesson in progress grows one line (22px, 44px at 320) below 700px wide only (the owner accepted it, 2.106). A lesson not ready keeps Tracks' faint square (E12).
-- **Card stack is imported, not copied**: the page reads `src/styles/card-stack.css`, whose rules did not change; Home and Tracks rendered byte-identical before and after. The `split` page mode (`BaseLayout`, `global.css`) went with the route box.
+- **Lessons, `/tracks`** (D28, `prototypes/d28-lessons.*`, errata in `d28-cases.md`). One page for both tracks: every lesson in a list, beside one large drawing of the lesson you are on, taken from that lesson's own figure. A sticky bar names the two tracks, marks where you are and, once a lesson is finished, shows what is done. The opening offers the next step. `/how-the-internet-works` and `/networking` redirect to their parts of this page, so there is no track page.
+- **Glossary** (D29, `prototypes/d29-glossary.*`). The page is its own index: every term and other name set as running text, the chosen one wired to its definition, with a field to find a word.
+- **About** (D29, `prototypes/d29-about.*`). What it is, how a lesson is checked, what is saved (with Reset progress), credits.
+- **404** (D29, `prototypes/d29-404.*`). The address asked for stands in a bar and can be edited; Enter goes there.
 
-Measured on the built page (`revamp` fdae9f9; before, fb02521), How the Internet Works / Networking: at 1440×900 one screen with an 831px route box over 3,861 / 5,018px → 2,365 / 2,910px, the page's own scroll; at 375×812 7,129 / 9,544 → 3,499 / 4,330px; at 320×640 7,257 / 9,897 → 3,652 / 4,686px; gzipped 11.8 / 221.9 KB → 9.1 / 10.8 KB (the budget is 250 KB); 4 `<script>`, as before. Focus stays clear of the sticky header, Tab and Shift+Tab, with the menu closed and open, at 320 to 1440. Spec and prototype: `prototypes/d20-track-page-card-stack.*`; errata E1–E12 in `prototypes/d20-cases.md`. Layout 2, Index (one tabbed card a part, three across), was drawn, recommended and not chosen.
+Errata for D29 are in `prototypes/d29-cases.md`.
 
-**Before job 21** (2026-11-10): the page kept the owner's layout; each lesson's figure was in the HTML once, the side card borrowing from the route (by 2026-11-18 the first lesson's was in it twice); labels in sentence case; on a phone a lesson not ready was two short lines.
+Superseded:
 
-**404 in the Card stack look, today's layout (job 23, 2026-11-19; the owner, 2.117, 2.118).** The address leads nowhere: the words on the left, the `notFound` figure on the right (a patch panel with every port linked but 404), the figure first on a phone below 860px. Every word is kept: "Error 404", "That page isn't here", the lede, Go to Home and See the tracks, and under them what the number means (the server is working, and has nothing at this address) with the link to lesson 1, HTTP, where status codes are met.
-
-- **The figure sits on a flat card** (`cs-card`, the page's only new class), at most 480px wide and left-aligned in one column; `card-stack.css` re-tints it, its drawing unchanged.
-- **The buttons wear the offset edge**; on a phone they share one row down to 320 (side padding 8px), so both are on the first screen at 320×640 (the owner, "One row, as drawn").
-- **The link is ink with the look's underline**, as on the other Card stack pages (the owner, "Ink, as drawn"); the heading is balanced, "That page / isn't here" at every width.
-- **Focus stays clear of the header**: About's scroll padding (80px, 403px with the menu open); the keyboard walk at 320 to 1440, menu closed and open, 0 fails (5 and 15 before).
-- **Card stack is imported, not copied**: only `src/styles/card-stack.css`'s four-line opening comment changed (six importers); the other five Card stack pages and the Lesson page build byte-identical. The Lesson page is now the only page without `--cs-edge`.
-
-Measured on the built page (`revamp` 5712efe; before, b14f4d1): 1440×900 1,245 → 1,201px; 768×1024 1,533 → 1,376px; 390×844 1,440 → 1,409px; 375×812 1,454 → 1,423px; 320×640 1,519 → 1,430px; gzipped 31,158 → 32,178 bytes (the build's table 31.3 → 32.3 KB; `card-stack.css` inlined, as on About); 2 `<script>`, as before. Spec and prototype: `prototypes/d22-404.*`; errata E1–E10 and 62 cases in `prototypes/d22-cases.md`.
-
-**Before job 23** (2026-11-10): the same structure and words in Patch: the code on a strip of label tape, the buttons Patch's, the link blue, the figure on the ground.
-
-**About in the Card stack look, layout 2, Folders (job 22, 2026-11-18; the owner, 2.112).** Every sentence of the page is kept, in its order; only the fold's two lines are new.
-
-- **The opening holds the whole page's map**: the line set large and the description, then the three counts in one card (tracks planned, lessons ready, accounts needed) and "On this page", its five links, in another. The list that stuck beside a reading column, and its script (`src/scripts/about-toc.ts`), are gone; the page has no script of its own.
-- **Each section is a full-width card with its name on an index tab** (21–24px), five cards down the page. An address such as `/about#facts` puts the section's tab 92px from the window's top, clear of the header, at 320 to 1440 and with the menu open.
-- **Where the facts come from folds its sources**: three shown, then a native fold, "Show the other 13" / "Hide the other 13", which opens with JavaScript off too (the owner, "Keep the fold"). A lesson with six or fewer sources is not folded.
-- **Links are ink with the look's underline**, as on the other Card stack pages; "Progress cleared" sits on the card.
-- **Card stack is imported, not copied**: only `src/styles/card-stack.css`'s opening comment changed (it names its five importers). Astro writes that file into the page's head, about 1 KB gzipped, so the page is 0.8 KB heavier (erratum E15).
-
-Measured on the built page (before, f30e876): 1440×900 4,826 → 3,364px; 375×812 6,883 → 5,587px; 320×640 8,466px, 357px wide (a sideways scroll) → 6,344px, 320 wide; gzipped 51.6 → 52.4 KB. Spec and prototype: `prototypes/d21-about.*`; errata E1–E16 and 95 cases in `prototypes/d21-cases.md`. Layout 1, the list kept as a sticking column and a swipe row on a phone, was drawn and not chosen.
-
-**Before job 22** (2026-11-10): About plain, and the same words. Every sentence and every section of the old page is kept; the layout is new.
-
-- The opening is the line set large, the one-paragraph description, and the three counts as large figures: tracks planned, lessons ready, accounts needed. The eyebrow chip, the accent-coloured half of the headline and the mock "How the web works" plate are gone.
-- Under it, the list of sections stays beside a reading column. On a phone the list is a row to swipe.
-- "How a lesson works" is three rows in order, each with its small figure.
-- "Where the facts come from" has the `sources` figure beside the count of checked lessons.
-- Credits now names the heading face, Barlow Semi Condensed, beside the Atkinson faces, credited as its licence credits it: the Barlow Project Authors.
-- `src/components/page-hero.css`, which only this page still used, is deleted.
-
-The page is 5,179px tall at 390 wide, from 6,377px.
-
+- 2026-11-10: the track page, About and 404 as first built.
+- 2026-11-18: About and the Glossary as Card stack (job 22), the track page as layout 1, Route (job 21).
+- 2026-11-19: 404 as Card stack (job 23).
+- 2026-12-25: all of them, and the separate track page, replaced by the pages above.
