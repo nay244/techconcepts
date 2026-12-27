@@ -172,14 +172,14 @@ test('11b: a message to the forward proxy lights its busy light as it lands, and
     driver.show(view);
     const e = eventOf(id);
     now = 0;
-    const p = driver.play(e, view, options());
-    frameAt(0);
+    let [landed, over] = [null as boolean | null, false];
+    void driver.play(e, view, { ...options(), onLand: () => { landed = light(); } }).then(() => { over = true; });
     expect(light(), `${id} leaving`).toBe(e.from === 'proxy');
-    frameAt(netMapDriver.duration(e, data));
-    await vi.advanceTimersByTimeAsync(0);
-    expect(light(), `${id} landed`).toBe(e.to === 'proxy' || e.from === 'proxy' ? e.to === 'proxy' : false);
-    await vi.runAllTimersAsync();
-    await p;
+    while (!over) {
+      await vi.advanceTimersByTimeAsync(100);
+      frameAt(now + 100);
+    }
+    expect(landed, `${id} landed`).toBe(e.to === 'proxy');
   }
 });
 

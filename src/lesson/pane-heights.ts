@@ -1,5 +1,5 @@
 import type { TableDef, Unit } from '../content/schema';
-import { applyTableEvent, initialTables, type TableState } from '../engine/tables';
+import { applyTableEvent, highlightFor, initialTables, markFor, type TableState } from '../engine/tables';
 
 /** What the lesson's table holds at each place of the unit: in the Overview, and then at every moment of each step. */
 export function tableMoments(unit: Unit): string[][] {
@@ -9,10 +9,15 @@ export function tableMoments(unit: Unit): string[][] {
   const state = initialTables([def])[def.id]!;
   const moments = [[rowsOf(def, state)]];
   for (const step of unit.steps) {
+    // What a look in the table found is marked until its step ends.
+    for (const mark of ['matches', 'noMatch'] as const) delete state[mark];
+    state.highlight = null;
     const held = new Set([rowsOf(def, state)]);
     for (const e of step.events) {
       if (e.type !== 'table') continue;
       applyTableEvent(state, def, e);
+      state.highlight = highlightFor(def, e);
+      markFor(state, e);
       held.add(rowsOf(def, state));
     }
     moments.push([...held]);
@@ -22,12 +27,13 @@ export function tableMoments(unit: Unit): string[][] {
 
 const text = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 /** The rows as `TablePanel` draws them, without the words for a screen reader, which take no room. */
-export function rowsOf(def: TableDef, { rows, missed }: TableState): string {
-  if (rows.length === 0) return `<tr><td class="tpanel__empty" colspan="${def.columns.length}">${text(def.empty)}</td></tr>`;
-  const tag = ` <span class="tpanel__miss">${text(def.markLabel ?? 'miss')}</span>`;
+export function rowsOf(def: TableDef, { rows, missed, matches = [], noMatch, highlight }: TableState): string {
+  const tag = (word: string) => ` <span class="tpanel__miss">${text(word)}</span>`;
+  const none = noMatch === undefined ? '' : `<tr class="tpanel__nomatch"><td colspan="${def.columns.length}">${tag('no match').trim()}${text(noMatch)}</td></tr>`;
+  if (rows.length === 0) return `<tr><td class="tpanel__empty" colspan="${def.columns.length}">${text(def.empty)}</td></tr>${none}`;
   const cell = (row: TableState['rows'][number], { key, label, prose }: TableDef['columns'][number], i: number) =>
-    `<td${prose === true ? ' class="tpanel__prose"' : ''} data-label="${text(label)}">${text(row[key] ?? '')}${i === 0 && missed.includes(row[def.keyColumn]!) ? tag : ''}</td>`;
-  return rows.map((row) => `<tr>${def.columns.map((column, i) => cell(row, column, i)).join('')}</tr>`).join('');
+    `<td${prose === true ? ' class="tpanel__prose"' : ''} data-label="${text(label)}">${text(row[key] ?? '')}${i === 0 && missed.includes(row[def.keyColumn]!) ? tag(def.markLabel ?? 'miss') : ''}${i === 0 && matches.includes(row[def.keyColumn]!) && highlight?.key !== row[def.keyColumn] ? tag('match') : ''}</td>`;
+  return rows.map((row) => `<tr>${def.columns.map((column, i) => cell(row, column, i)).join('')}</tr>`).join('') + none;
 }
 
 /**

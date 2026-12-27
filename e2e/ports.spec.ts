@@ -13,7 +13,7 @@ test('at 375 the Table tab never scrolls sideways at any step, and the page neve
   expect(seen.rows).toBe(4);
 });
 
-test('at 1440 the panel never scrolls, the map is never under 438px tall (the scene is 498 and the map’s box stops at 440: the table has left it), and the run ends as the spec says', async ({ page }) => {
+test('at 1440 the panel never scrolls, the map is never under 424px tall (as tall as it is drawn at the pane’s 769px: the table has left it), and the run ends as the spec says', async ({ page }) => {
   test.setTimeout(RUN_TIMEOUT + 30_000);
   await page.setViewportSize(DESKTOP);
   const errors = collectErrors(page);
@@ -28,8 +28,8 @@ test('at 1440 the panel never scrolls, the map is never under 438px tall (the sc
   const seen = await watched(page);
   // At 1440×900 the lesson's table is in the guide, capped at 200px: a taller one scrolls inside itself (D19), so only the page's scroll is checked here.
   expect(seen.overflowX).toBeLessThanOrEqual(0);
-  // The scene is 498px tall whatever the table holds (it is in the guide) and the map's box stops at 440: never under that.
-  expect(seen.figureHeight).toBeGreaterThanOrEqual(438);
+  // The scene is 498px tall whatever the table holds (it is in the guide). The map fills its width, 769px, which makes it 424px tall. Its box is the drawing's own since D34: it had 8px of nothing over and under it.
+  expect(seen.figureHeight).toBeGreaterThanOrEqual(424);
   expect(seen.noMatch).toBe(true);
   // Nothing is lost on this map: no LOST mark, no DROPPED mark, and the server's light came on.
   await expect(svg.locator('#nm-drop')).toHaveCSS('opacity', '0');
@@ -54,7 +54,7 @@ test('the Lessons page lists Ports as Networking’s lesson 10 (case 24)', async
   );
 });
 
-test('step 4 ends with the no-match row under the three rows, and the figure is at least 438px tall there', async ({ page }) => {
+test('step 4 ends with the no-match row under the three rows, and the figure is at least 424px tall there', async ({ page }) => {
   test.setTimeout(RUN_TIMEOUT);
   await page.setViewportSize(DESKTOP);
   await open(page, `${PATH}?step=4`);
@@ -62,5 +62,5 @@ test('step 4 ends with the no-match row under the three rows, and the figure is 
   await setSpeed(page, '2×');
   await expect(page.locator('tr.tpanel__nomatch')).toHaveCount(1, { timeout: 60_000 });
   await expect(page.locator('.tpanel tbody tr')).toHaveCount(4);
-  expect((await figure(page).boundingBox())!.height).toBeGreaterThanOrEqual(438);
+  expect((await figure(page).boundingBox())!.height).toBeGreaterThanOrEqual(424);
 });

@@ -1,4 +1,7 @@
 import { expect, test } from 'vitest';
+import nat from '../content/lessons/nat';
+import router from '../content/lessons/router';
+import arp from '../content/lessons/arp';
 import { proxiesFixture } from '../content/proxies-fixture';
 import { routerFixture } from '../content/router-fixture';
 import type { Board, Lesson, MessageEvent, SceneEvent } from '../content/schema';
@@ -14,6 +17,7 @@ import {
   slotsFor,
   stepEvents,
   type Slot,
+  withTableEvent,
 } from './timeline';
 
 /** Goes through the fixtures' schema, so a typo in a test lesson fails loudly instead of testing nothing. */
@@ -612,4 +616,21 @@ test('16: at Learn the log has 14 rows (13 messages and a note), no time or size
     const towardSite = r.from === 'origin' || r.to === 'origin';
     expect(proxySide, r.eventId).toBe(towardSite ? '203.0.113.30:41500' : '203.0.113.30');
   }
+});
+
+/** D34 (prototypes/d34-beats.md): while a look in a table plays, its table is as it will be once the look is over. */
+test('withTableEvent: a playing table event is in its table, as deriveState has it next, and what was there is left alone', () => {
+  let looks = 0;
+  for (const lesson of [router, nat, arp])
+    lesson.units[0]!.steps.forEach((step, s) =>
+      step.events.forEach((e, i) => {
+        if (e.type !== 'table') return;
+        const derived = deriveState(lesson, s + 1, i);
+        const was = JSON.stringify(derived.tables);
+        expect(withTableEvent(lesson.units[0]!, derived, e).tables, `${lesson.slug} ${e.id}`).toEqual(deriveState(lesson, s + 1, i + 1).tables);
+        expect(JSON.stringify(derived.tables), `${lesson.slug} ${e.id}`).toBe(was);
+        looks += 1;
+      }),
+    );
+  expect(looks).toBeGreaterThan(15);
 });

@@ -3,12 +3,14 @@ import { paneText } from './pane-text';
 import { figureSnapshot, kicker } from './support';
 
 /**
- * The Network pane one beat at a time, in the built page (D31 to D33; prototypes/d31-cases.md, attack cases 3, 6, 8, 10,
+ * The Network pane one beat at a time, in the built page (D31 to D34; prototypes/d31-cases.md, attack cases 3, 6, 8, 10,
  * 11 and 13). The page's clock is the test's, so a step is looked at moment by moment. Every size is set here.
  */
 test.beforeEach(({}, info) => test.skip(info.project.name !== 'd1440-dark', 'sizes and themes are set in the test'));
 
-const TOUR = '/how-the-internet-works/what-is-';
+/** Networking's lessons on this map (D34), and the steps of each. */
+const NETWORKING: Record<string, number> = { router: 5, nat: 5, arp: 5, ports: 5, packets: 5, 'tcp-udp': 5, proxies: 5, vpn: 5 };
+const pathOf = (lesson: string): string => (lesson in NETWORKING ? `/networking/${lesson}` : `/how-the-internet-works/what-is-${lesson}`);
 
 /** The page's clock is the test's from here on, and it stands: installed alone, it runs on with the real one, and a busy machine loses beats. */
 async function stopClock(page: Page): Promise<void> {
@@ -19,7 +21,7 @@ async function stopClock(page: Page): Promise<void> {
 /** Opens a step with the clock standing at its start; it plays as the clock is moved on. */
 async function start(page: Page, lesson: string, step: number, [width, height]: readonly [number, number]): Promise<void> {
   await page.setViewportSize({ width, height });
-  await page.goto(`${TOUR}${lesson}?step=${step}`);
+  await page.goto(`${pathOf(lesson)}?step=${step}`);
   await page.evaluate(() => document.fonts.ready);
   await expect(async () => {
     if ((await page.locator('.beats').count()) === 0) await page.clock.runFor(50);
@@ -85,16 +87,16 @@ const faults = (page: Page): Promise<string[]> =>
 /** What is wrong with a text of the pane, as `paneText` found it, in words. */
 const textFaults = async (page: Page): Promise<string[]> => (await page.evaluate(paneText)).map(({ is, text, by, px }) => `${is}: "${text}", ${by}, ${px}px`);
 
-/** Phones held upright and on their side, a tablet, and desktops: `paneText` was run on many more when it was written (prototypes/d32-beats.md, d33-beats.md). */
+/** Phones held upright and on their side, a tablet, and desktops: `paneText` was run on many more when it was written (prototypes/d32-beats.md, d33-beats.md, d34-beats.md). */
 const SIZES = [[320, 568], [360, 640], [375, 667], [390, 664], [393, 852], [412, 915], [430, 932], [667, 331], [844, 390], [768, 1024], [1280, 720], [1440, 900]] as const;
 /** And sizes where one was at fault: the narrowest names and windows, the smallest maps, and the rows and the page in the lowest windows. */
 const ONCE = [[320, 478], [320, 640], [320, 720], [320, 800], [360, 650], [360, 800], [375, 570], [375, 812], [480, 600], [640, 360], [720, 450], [1100, 600], [1173, 719], [1180, 820], [1280, 800]] as const;
 const ALL = [...SIZES, ...ONCE];
-const LESSONS = { http: 5, tcp: 6, https: 6, tls: 6, ssh: 6, smtp: 6, pop3: 5, imap: 5, udp: 5, ip: 5, dns: 5, dhcp: 6, icmp: 6, ftp: 6 };
-/** The last six share the second list out, a half to every other lesson, and take two sizes a moment, to keep the run short. */
-const LAST_SIX = ['udp', 'ip', 'dns', 'dhcp', 'icmp', 'ftp'];
+const LESSONS = { http: 5, tcp: 6, https: 6, tls: 6, ssh: 6, smtp: 6, pop3: 5, imap: 5, udp: 5, ip: 5, dns: 5, dhcp: 6, icmp: 6, ftp: 6, ...NETWORKING };
+/** All but the first eight share the second list out, a half to every other lesson, and take two sizes a moment, to keep the run short. */
+const SHARING = ['udp', 'ip', 'dns', 'dhcp', 'icmp', 'ftp', ...Object.keys(NETWORKING)];
 for (const [lesson, steps] of Object.entries(LESSONS)) {
-  const turn = LAST_SIX.indexOf(lesson);
+  const turn = SHARING.indexOf(lesson);
   const sizes = turn < 0 ? ALL : [...SIZES, ...ONCE.filter((_, i) => i % 2 !== turn % 2)];
   for (const half of [0, 1])
     test(`${lesson}: every text of the pane is whole and clear of every other, at ${sizes.length} sizes, ${half === 0 ? 'on the Overview and in the first steps' : 'in the last steps'}`, async ({ page }) => {
@@ -120,7 +122,7 @@ for (const [lesson, steps] of Object.entries(LESSONS)) {
       const still = () => page.addStyleTag({ content: '*, *::before, *::after { animation: none !important; transition: none !important; }' });
       if (half === 0) {
         await page.setViewportSize({ width: 1440, height: 900 });
-        await page.goto(`${TOUR}${lesson}`);
+        await page.goto(pathOf(lesson));
         await page.evaluate(() => document.fonts.ready);
         await expect(page.locator('.stage__figure[data-beats]')).toHaveCount(1, { timeout: 60_000 });
         await still();
@@ -237,7 +239,7 @@ test('a window resized in the middle of a ride: the words stay under the message
 test('without JavaScript the page has the plain map, whole, and none of the beats', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 720 }, baseURL });
   const page = await context.newPage();
-  await page.goto(`${TOUR}http`);
+  await page.goto(pathOf('http'));
   await expect(page.locator('.stage__figure svg[data-figure]')).toBeVisible();
   await expect(page.locator('.beats, .stage__figure[data-beats]')).toHaveCount(0);
   await context.close();
@@ -268,7 +270,7 @@ for (const theme of ['dark', 'light'] as const)
     await page.emulateMedia({ colorScheme: theme });
     await stopClock(page);
     const low = new Set<string>();
-    for (const [lesson, steps] of [['http', 5], ['tcp', 6], ['imap', 5], ['udp', 5], ['dhcp', 6]] as const)
+    for (const [lesson, steps] of [['http', 5], ['tcp', 6], ['imap', 5], ['udp', 5], ['dhcp', 6], ['nat', 5], ['router', 5], ['vpn', 5]] as const)
       for (let step = 1; step <= steps; step += 1) {
         await start(page, lesson, step, [1280, 720]);
         for (let ms = 0; ms < 21_000; ms += 3000) {

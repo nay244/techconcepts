@@ -142,9 +142,10 @@ test('33: the band at step 3 is 7 units wide with no vector-effect, at 0.42 opac
 /**
  * Case 34: the tunnel ends at the server. The out cable is the figure's own `vpn:web` cable (the pad to router c and on to
  * the web server), and the in cable is the tunnel's band (`laptop>vpn`); each is sampled at its midpoint, in the figure's
- * screen space through its own screen matrix.
+ * screen space through its own screen matrix. Step 4 and not 3: the tunnel is up in both, and in step 3, which does not touch
+ * the web server, it steps back with its cable (D34).
  */
-test('34: the tunnel ends at the server: the out cable’s midpoint pixel is the same at step 1 and step 3, the in cable’s is not', async ({ page }) => {
+test('34: the tunnel ends at the server: the out cable’s midpoint pixel is the same at step 1 and step 4, the in cable’s is not', async ({ page }) => {
   await page.setViewportSize(DESKTOP);
   await open(page, PATH);
   await openStep(page, 3);
@@ -165,8 +166,8 @@ test('34: the tunnel ends at the server: the out cable’s midpoint pixel is the
   const shot = async () => figure(page).screenshot();
   await openStep(page, 1);
   const after1 = await shot();
-  await openStep(page, 3);
-  const after3 = await shot();
+  await openStep(page, 4);
+  const after4 = await shot();
   const [outBefore, outAfter, inBefore, inAfter] = await page.evaluate(
     async ({ shots, at }) => {
       const decode = async (data: string) => {
@@ -181,14 +182,14 @@ test('34: the tunnel ends at the server: the out cable’s midpoint pixel is the
         return ctx;
       };
       const sample = (ctx: CanvasRenderingContext2D, x: number, y: number) => Array.from(ctx.getImageData(Math.round(x), Math.round(y), 1, 1).data.slice(0, 3));
-      const [c1, c2] = [await decode(shots.step1), await decode(shots.step3)];
+      const [c1, c2] = [await decode(shots.step1), await decode(shots.step4)];
       return [sample(c1, at.out.x, at.out.y), sample(c2, at.out.x, at.out.y), sample(c1, at.in.x, at.in.y), sample(c2, at.in.x, at.in.y)];
     },
-    { shots: { step1: after1.toString('base64'), step3: after3.toString('base64') }, at },
+    { shots: { step1: after1.toString('base64'), step4: after4.toString('base64') }, at },
   );
   const maxDiff = (p: number[], q: number[]) => Math.max(...p.map((v, i) => Math.abs(v - q[i]!)));
-  expect(maxDiff(outBefore!, outAfter!), 'the out cable’s pixel, step 1 against step 3').toBeLessThanOrEqual(6);
-  expect(maxDiff(inBefore!, inAfter!), 'the in cable’s pixel, step 1 against step 3').toBeGreaterThan(6);
+  expect(maxDiff(outBefore!, outAfter!), 'the out cable’s pixel, step 1 against step 4').toBeLessThanOrEqual(6);
+  expect(maxDiff(inBefore!, inAfter!), 'the in cable’s pixel, step 1 against step 4').toBeGreaterThan(6);
 });
 
 test('35: the callout “Someone listening” clears the other callouts, lies left of “The internet” and below the café plate', async ({ page }) => {

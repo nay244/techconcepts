@@ -2,6 +2,7 @@
 import type { NetMapData } from '../../art/scenes/net-map';
 import { NET_MAP_CONN_GRAMMAR, NET_MAP_HIDEABLE, NET_MAP_INSTEAD, NET_MAP_LAPTOP_ADDR, NET_MAP_LAYERS, NET_MAP_OPTIONAL, NET_MAP_PART_SENTENCES, NET_MAP_ROUTERS, NET_MAP_TAG_MAX } from '../../art/scenes/net-map-layers';
 import type { Cue, MessageEvent, SceneEvent } from '../../content/schema';
+import { isBeat, wordsIn } from '../beats';
 import type { DriverModule, PlayOptions, SceneDriver, SceneView } from '../driver';
 import { animate, easeInOut, wait } from '../motion';
 
@@ -74,7 +75,9 @@ const BEAT = { read: 1000, take: 650, fade: 250, see: 1100, pause: 400 };
 const QUICK = { read: 500, take: 350, fade: 200, see: 700, pause: 300 };
 /** What it takes to read a message's sentence: a moment to find it, and then so much a word. No message is quicker than this. */
 const READING = { find: 450, perWord: 240 };
-/** A step takes this long at most: each message gives up the same share of what it has over its reading time. */
+/** After the sentence of a note, or of a look in a table: a moment to see what it changed. */
+const LOOK_MS = 600;
+/** A step takes this long at most: each beat gives up the same share of what it has over its reading time. */
 const STEP_MS = 20_000;
 /** How far along its ride a message is when the sender's light goes off. */
 const LET_GO_AT = 0.25;
@@ -174,8 +177,6 @@ function lengthOf(points: Point[]): number {
 
 const paceOf = (e: MessageEvent) => (e.fast === true ? FAST : SLOW);
 const travelOf = (e: MessageEvent, length: number): number => paceOf(e).ms + paceOf(e).perUnit * length;
-/** A message that goes from one place to another, to every device at home, or is lost on the way: the kinds the beats play. A parked one plays as it always has. */
-const inBeats = (e: MessageEvent): boolean => !e.cues?.some((c) => c.cue === 'park');
 
 function dropAtOf(e: MessageEvent): number {
   if (e.dropAt === undefined) throw new Error(`The dropped message "${e.id}" needs "dropAt".`);
@@ -185,7 +186,7 @@ function dropAtOf(e: MessageEvent): number {
 const beatOf = (e: MessageEvent) => (e.fast === true ? QUICK : BEAT);
 /** How long the map rests once a message is taken in: longer when there is something new to look at. */
 const restOf = (e: MessageEvent): number =>
-  beatOf(e)[e.outcome === 'dropped' || e.to === 'laptop' || e.cues?.some((c) => c.cue === 'conn' || c.cue === 'page') === true ? 'see' : 'pause'];
+  beatOf(e)[e.outcome === 'dropped' || e.to === 'laptop' || e.cues?.some((c) => c.cue === 'conn' || c.cue === 'page' || c.cue === 'park') === true ? 'see' : 'pause'];
 /** A message's beats one after another, before its step's pace: a lost one fades where it stops. */
 function beatsTime(e: MessageEvent, data: NetMapData): number {
   const travel = travelOf(e, lengthOf(routeOf(data, e)));
@@ -193,21 +194,20 @@ function beatsTime(e: MessageEvent, data: NetMapData): number {
   if (e.outcome === 'dropped') return beat.read + travel * dropAtOf(e) + LOST_FADE_MS + restOf(e);
   return beat.read + travel + beat.take + beat.fade + restOf(e);
 }
-const readingTime = (e: MessageEvent): number => READING.find + READING.perWord * e.plain.split(/\s+/).length;
+const readingTime = (e: SceneEvent): number => READING.find + READING.perWord * wordsIn(e).split(/\s+/).length;
 /**
- * How long a message plays in beats: long enough to read its sentence; and, in a step whose messages would take more
- * than `STEP_MS` together, less, by the same share of what each has over its reading time.
+ * How long a beat plays: long enough to read its sentence, and after a note or a look in a table a moment to see what it changed; and,
+ * in a step whose beats would take more than `STEP_MS` together, less, by the same share of what each has over its reading time.
  */
-function beatsDuration(e: MessageEvent, data: NetMapData, step: readonly SceneEvent[]): number {
-  const messages = step.filter((m): m is MessageEvent => m.type === 'message' && inBeats(m));
-  const least = (m: MessageEvent) => readingTime(m);
-  const own = (m: MessageEvent) => Math.max(beatsTime(m, data), least(m));
-  const [all, reading] = [own, least].map((f) => messages.reduce((sum, m) => sum + f(m), 0)) as [number, number];
+function beatsDuration(e: SceneEvent, data: NetMapData, step: readonly SceneEvent[]): number {
+  const own = (m: SceneEvent) => (m.type === 'message' ? Math.max(beatsTime(m, data), readingTime(m)) : readingTime(m) + LOOK_MS);
+  const [all, reading] = [own, readingTime].map((f) => step.filter(isBeat).reduce((sum, m) => sum + f(m), 0)) as [number, number];
   const share = all <= STEP_MS ? 1 : Math.max(0, (STEP_MS - reading) / (all - reading));
-  return least(e) + (own(e) - least(e)) * share;
+  return readingTime(e) + (own(e) - readingTime(e)) * share;
 }
 
 function duration(event: SceneEvent, data: unknown, beats?: readonly SceneEvent[]): number {
+  if (beats !== undefined && isBeat(event)) return beatsDuration(event, data as NetMapData, beats);
   // A table event takes the time to be seen (an add, an update or a clear lands at once), and
   // so does a note that drops a packet; every other note lands at once.
   if (event.type === 'table') return event.op === 'replace' || event.op === 'match' || event.op === 'remove' ? TABLE_MS[event.op] : 0;
@@ -216,7 +216,6 @@ function duration(event: SceneEvent, data: unknown, beats?: readonly SceneEvent[
     return has('drop') ? DROP_NOTE_MS : has('park') ? PARK_NOTE_MS : has('unpark') ? UNPARK_NOTE_MS : 0;
   }
   const travel = travelOf(event, lengthOf(routeOf(data as NetMapData, event)));
-  if (beats !== undefined && inBeats(event)) return beatsDuration(event, data as NetMapData, beats);
   if (event.outcome === 'dropped') return travel * dropAtOf(event) + LOST_FADE_MS + LOST_REST_MS;
   return travel + paceOf(event).rest;
 }
@@ -718,7 +717,15 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
       fade(ring, RING.stillOpacity);
     };
 
-    if (view.beats !== undefined && inBeats(event)) {
+    // A tag that parks itself where it lands slides into its bay, and the map then shows it parked.
+    const mine = own.find((c) => c.cue === 'park' && parsePark(c.arg ?? '').tag === event.tag);
+    const bay = mine === undefined ? null : bayOf(parsePark(mine.arg!).place, parsePark(mine.arg!).bay)!;
+    const slide = (f: number): void => {
+      const from = r.points.at(-1)!;
+      moveTo(tag, onScreen([0, 1, 2].map((i) => from[i]! + (bay![i]! - from[i]!) * f) as Point), 1 - (1 - PARK_SCALE) * f);
+    };
+
+    if (view.beats !== undefined) {
       const beat = beatOf(event);
       // Every part at the message's own pace in its step.
       const pace = beatsDuration(event, map, view.beats) / beatsTime(event, map);
@@ -768,11 +775,16 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
       light(busies.get(event.to), true);
       await wait(ms(beat.take), o.signal);
       if (o.signal.aborted) return;
-      paint(landed);
+      if (bay === null) paint(landed);
       o.onLand?.();
-      await animate(ms(beat.fade), (k) => [tag, trail].forEach((el) => fade(el, TRAIL_OPACITY * (1 - k))), o);
+      await animate(ms(beat.fade), (k) => {
+        fade(trail, TRAIL_OPACITY * (1 - k));
+        if (bay === null) fade(tag, TRAIL_OPACITY * (1 - k));
+        else slide(easeInOut(k));
+      }, o);
       if (o.signal.aborted) return;
       clear();
+      if (bay !== null) paint(landed);
       if (o.reducedMotion) await wait(ms(beat.fade), o.signal);
       await wait(ms(restOf(event)), o.signal);
       return;
@@ -814,28 +826,17 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
     if (o.signal.aborted) return;
     if (broadcast && o.reducedMotion) still();
     if (event.to !== 'laptop') light(busies.get(event.to), true);
-    // A tag that parks itself where it lands slides into its bay over the first part of the rest, and the map then
-    // shows it parked: the moving tag, its trail and its lights are taken away as it does.
-    const mine = own.find((c) => c.cue === 'park' && parsePark(c.arg ?? '').tag === event.tag);
-    if (mine !== undefined) {
-      const bay = parsePark(mine.arg!);
-      const [from, to] = [r.points.at(-1)!, bayOf(bay.place, bay.bay)!];
-      const slide = Math.min(SLIDE_MS / o.speed, rest);
+    // It slides over the first part of the rest: the moving tag, its trail and its lights are taken away as it does.
+    if (bay !== null) {
+      const slideMs = Math.min(SLIDE_MS / o.speed, rest);
       if (!o.reducedMotion) {
         fade(trail, TRAIL_OPACITY / 2);
-        await animate(
-          slide,
-          (k) => {
-            const f = easeInOut(k);
-            moveTo(tag, onScreen([0, 1, 2].map((i) => from[i]! + (to[i]! - from[i]!) * f) as Point), 1 - (1 - PARK_SCALE) * f);
-          },
-          o,
-        );
+        await animate(slideMs, (k) => slide(easeInOut(k)), o);
         if (o.signal.aborted) return;
       }
       clear();
       paint(landed);
-      await wait(o.reducedMotion ? rest : rest - slide, o.signal);
+      await wait(o.reducedMotion ? rest : rest - slideMs, o.signal);
       return;
     }
     // A page that lands draws itself in, top to bottom, over the rest at the laptop: the parts it did not show before.

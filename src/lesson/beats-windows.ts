@@ -1,14 +1,14 @@
-import type { Unit } from '../content/schema';
-import type { DerivedState } from '../engine/timeline';
+import type { SceneEvent, Unit } from '../content/schema';
+import { appliedEvents, type DerivedState } from '../engine/timeline';
 
 /**
- * What the small window beside the map shows in each lesson that plays one beat at a time (SceneBeats; prototypes/d31, d32
- * and d33): the reader's own browser, terminal, mail app or message, a packet, or what a server has learned. It has one form. Up to three rows, a name and where it has
+ * What the small window beside the map shows in each lesson that plays one beat at a time (SceneBeats; prototypes/d31 to
+ * d34): the reader's own browser, terminal, mail app or message, a packet, or what a server has learned. It has one form. Up to three rows, a name and where it has
  * got to, take the place of each other as messages are taken in; and where the lesson ends in something to look at, that
  * (a page, a terminal) takes the rows' place.
  *
- * A lesson is a list of changes, each under the message that brings it ("m2 ANSWER": its id and its tag). A message that
- * changes nothing the reader has is not in the list. The words are the lesson's own, from its rows, cues and table.
+ * A lesson is a list of changes, each under the message that brings it ("m2 ANSWER": its id and its tag), or under the note or the look
+ * in a table that does ("s1-match"), which shows from its start. A message that changes nothing the reader has is not in the list. The words are the lesson's own, from its rows, cues and table.
  */
 
 /** Where a row has got to: not yet, on its way, or done. `short` is for a phone. `then` is what follows words that stay true: it
@@ -57,7 +57,7 @@ interface Window {
   changes: Record<string, Change>;
   /** What shows as a message sets off, not as it is taken in: the mail itself, on its way; what a router writes on a packet before it sends it on. */
   off?: Record<string, Change>;
-  /** What a message is asking for, or bringing: marked from its request until its reply is taken in. */
+  /** What a message is asking for, or bringing, or the row a device looks in: marked from its request until its reply is taken in. */
   asks?: Record<string, string>;
 }
 
@@ -72,6 +72,18 @@ const OPENING = { syn: row('Connection', way('asked for')), synAck: row('Connect
 const WATCHER = 'Watcher sees';
 /** FTP's two connections, by what each is for, and what someone on the way can read. */
 const [COMMANDS, FILE, READS] = ['For commands', 'For the file', 'Watcher reads'];
+/** Router: what the device with the packet works out. */
+const [ROUTE, HOP] = ['Route that fits', 'Next hop'];
+const LOOKED_UP = { route: not('not looked up yet', 'not yet'), hop: not('not known yet') };
+const DEFAULT: Words = { ...is('0.0.0.0/0'), then: ', the default' };
+const [FROM, REPLY, CACHE, CUT] = ['Packet from', 'Reply to', 'ARP cache', 'Cut into'];
+/** Ports: the program behind each, before and after it accepts a connection. */
+const LISTENS = { web: way('web server, listening', 'web server'), ssh: way('SSH server, listening', 'SSH server') };
+const ACCEPTED: Record<'web' | 'ssh', Words> = { web: { ...is('web server'), then: ', accepts' }, ssh: { ...is('SSH server'), then: ', accepts' } };
+/** Proxies and VPN: who sees or reads the request. */
+const [SITE, CAN, CAFE, AFTER] = ['Site sees', 'Can read it', 'Café’s Wi-Fi', 'After it'];
+const ENDS = is('only the two ends', 'the two ends');
+const READS_IT = is('can read it');
 
 export const WINDOWS: Record<string, Window> = {
   http: {
@@ -367,6 +379,198 @@ export const WINDOWS: Record<string, Window> = {
     },
     off: { 'm16 FILE': row(FILE, way('sending report.pdf', 'sending it')) },
   },
+  // Networking Concepts: whoever has the packet, or the table, has the window.
+  router: {
+    name: 'Your laptop',
+    alone: 'name',
+    phone: { has: 204, narrow: 150 },
+    rows: { 'Packet to': { ...is('203.0.113.80'), then: ', TTL 64' }, [ROUTE]: LOOKED_UP.route, [HOP]: LOOKED_UP.hop },
+    changes: {
+      's1-match': row(ROUTE, DEFAULT, { [HOP]: is('your router') }),
+      's1-packet PACKET': { name: 'Your router', here: false, rows: { [ROUTE]: LOOKED_UP.route, [HOP]: LOOKED_UP.hop } },
+      's2-match': row(ROUTE, DEFAULT, { [HOP]: is('the provider’s router', 'provider’s') }),
+      's2-packet PACKET': { name: 'Provider’s router', rows: { [ROUTE]: LOOKED_UP.route, [HOP]: LOOKED_UP.hop } },
+      's3-candidates': row(ROUTE, way('two: a /24 and a /0', 'a /24 and a /0')),
+      's3-winner': row(ROUTE, { ...is('203.0.113.0/24'), then: ', the longer' }, { [HOP]: is('router b') }),
+      's3-packet PACKET': { name: 'Router b', rows: { [ROUTE]: LOOKED_UP.route, [HOP]: LOOKED_UP.hop } },
+      's4-to-c PACKET': { name: 'Router c', rows: { [ROUTE]: LOOKED_UP.route, [HOP]: LOOKED_UP.hop } },
+      's4-match': row(ROUTE, is('203.0.113.0/24'), { [HOP]: is('the server itself', 'the server') }),
+      's4-delivered PACKET': row(HOP, null, { 'The packet': is('delivered') }),
+      's5-to-isp PACKET': { name: 'Provider’s router', here: false, rows: { [ROUTE]: LOOKED_UP.route, [HOP]: LOOKED_UP.hop } },
+      's5-to-a PACKET': { name: 'Router a', rows: { [ROUTE]: LOOKED_UP.route, [HOP]: LOOKED_UP.hop } },
+      's5-nomatch': row(ROUTE, is('none'), { [HOP]: is('none') }),
+      's5-drop': row(HOP, null, { 'The packet': is('dropped') }),
+      's5-icmp UNREACHABLE': { name: 'Your laptop', here: true, rows: { [ROUTE]: null, 'The packet': null, 'Sent back': is('destination unreachable', 'unreachable'), 'Sent by': is('router a') } },
+    },
+    off: {
+      's2-packet PACKET': row('Packet to', { ...is('203.0.113.80'), then: ', TTL 63' }),
+      's3-packet PACKET': row('Packet to', { ...is('203.0.113.80'), then: ', TTL 62' }),
+      's4-to-c PACKET': row(ROUTE, way('found in its own table', 'found'), { [HOP]: is('router c'), 'Packet to': { ...is('203.0.113.80'), then: ', TTL 61' } }),
+      's4-delivered PACKET': row('Packet to', { ...is('203.0.113.80'), then: ', TTL 60' }),
+      's5-to-isp PACKET': { name: 'Your laptop', here: true, rows: { 'Packet to': is('192.0.2.77'), [ROUTE]: DEFAULT, 'The packet': null, [HOP]: is('your router') } },
+      's5-to-a PACKET': row(ROUTE, DEFAULT, { [HOP]: is('router a') }),
+    },
+  },
+  nat: {
+    name: 'Your router',
+    address: '198.51.100.23',
+    alone: 'name',
+    here: false,
+    phone: { has: 186, narrow: 160 },
+    rows: { [FROM]: not('none yet'), 'NAT table': not('empty'), [REPLY]: not('none yet') },
+    changes: {
+      's1-out PACKET': row(FROM, is('192.168.1.100:50422', '192.168.1.100'), { 'NAT table': null, 'Port 61023': is('your laptop') }),
+      's2-in REPLY': row(REPLY, is('198.51.100.23:61023', 'port 61023')),
+      's3-out PACKET': row(FROM, is('192.168.1.101:50613', '192.168.1.101'), { [REPLY]: null, 'Port 63847': is('your phone') }),
+      's4-in REPLY': row(FROM, null, { [REPLY]: is('198.51.100.23:63847', 'port 63847') }),
+      's4-in2 REPLY': row(REPLY, is('198.51.100.23:61023', 'port 61023')),
+      's5-stranger PACKET': row(REPLY, null, { 'Port 80': way('asked for from outside', 'asked for') }),
+      's5-nomatch': row('Port 80', is('no row, no device', 'no row')),
+    },
+    off: {
+      's1-onward PACKET': row(FROM, is('198.51.100.23:61023', '198.51.100.23')),
+      's2-back REPLY': row(REPLY, is('192.168.1.100:50422', '192.168.1.100')),
+      's3-onward PACKET': row(FROM, is('198.51.100.23:63847', '198.51.100.23')),
+      's4-phone REPLY': row(REPLY, is('192.168.1.101:50613', '192.168.1.101')),
+      's4-laptop REPLY': row(REPLY, is('192.168.1.100:50422', '192.168.1.100')),
+    },
+    asks: { 's2-match': 'Port 61023', 's2-back REPLY': 'Port 61023', 's4-match': 'Port 63847', 's4-phone REPLY': 'Port 63847', 's4-match2': 'Port 61023', 's4-laptop REPLY': 'Port 61023', 's5-nomatch': 'Port 80' },
+  },
+  arp: {
+    name: 'Your laptop',
+    address: '192.168.1.100',
+    alone: 'name',
+    phone: { has: 208, narrow: 160 },
+    rows: { Packet: way('waiting'), Router: not('MAC not known yet', 'not known yet'), [CACHE]: not('empty') },
+    changes: {
+      's1-miss': row(CACHE, not('no answer yet')),
+      's1-ask WHO HAS?': row('Router', way('MAC asked for', 'asked for')),
+      's2-answer IS AT': row('Router', is('00:00:5E:00:53:01')),
+      's3-packet PACKET': row('Packet', is('sent')),
+      's4-hit': row('Packet', way('another, waiting')),
+      's4-packet PACKET': row('Packet', { ...is('sent'), then: ', no request needed' }),
+      's5-remove': row(CACHE, not('entry removed'), { Router: not('MAC not known', 'not known') }),
+      's5-miss': row(CACHE, not('no answer'), { Packet: way('another, waiting') }),
+      's5-ask WHO HAS?': row('Router', way('MAC asked for', 'asked for')),
+      's5-answer IS AT': row('Router', is('00:00:5E:00:53:01'), { [CACHE]: is('has the answer') }),
+    },
+    off: {
+      's3-packet PACKET': row('Packet', way('on its way'), { [CACHE]: is('has the answer') }),
+      's4-packet PACKET': row('Packet', way('on its way')),
+    },
+    asks: { 's1-miss': CACHE, 's4-hit': CACHE, 's5-remove': CACHE, 's5-miss': CACHE },
+  },
+  ports: {
+    name: 'The server',
+    address: '203.0.113.80',
+    alone: 'name',
+    here: false,
+    phone: { has: 192, narrow: 166 },
+    rows: { 'Port 80': LISTENS.web, 'Port 443': LISTENS.web, 'Port 22': LISTENS.ssh },
+    changes: {
+      's4-syn SYN': row('Port 80', null, { 'Port 3389': way('asked for') }),
+      's4-nomatch': row('Port 3389', not('nothing listening')),
+    },
+    off: {
+      's1-synack SYN-ACK': row('Port 80', ACCEPTED.web),
+      's2-synack SYN-ACK': row('Port 443', ACCEPTED.web),
+      's3-synack SYN-ACK': row('Port 22', ACCEPTED.ssh),
+      's4-rst RST': row('Port 3389', is('refused')),
+      's5-syn SYN': row('Port 3389', way('Remote Desktop, listening', 'Remote Desktop')),
+      's5-synack SYN-ACK': row('Port 3389', { ...is('Remote Desktop'), then: ', accepts' }),
+    },
+    asks: {
+      's1-match': 'Port 80', 's1-synack SYN-ACK': 'Port 80', 's2-match': 'Port 443', 's2-synack SYN-ACK': 'Port 443', 's3-match': 'Port 22', 's3-synack SYN-ACK': 'Port 22',
+      's4-nomatch': 'Port 3389', 's4-rst RST': 'Port 3389', 's5-match': 'Port 3389', 's5-synack SYN-ACK': 'Port 3389',
+    },
+  },
+  packets: {
+    name: 'Your page',
+    address: 'example.net',
+    alone: 'name',
+    here: false,
+    phone: { has: 177, narrow: 148 },
+    rows: { Page: not('not asked for yet'), Arrived: not('nothing yet'), 'In order': not('not yet') },
+    changes: {
+      's1-req REQUEST': row('Page', way('asked for')),
+      's1-cut': row('Page', null, { [CUT]: [{ n: '1' }, { n: '2' }, { n: '3' }, { n: '4' }] }),
+      's2-p1 PIECE 1': row('Arrived', [{ n: '1' }]),
+      's4-p3 PIECE 3': row('Arrived', [{ n: '1' }, { n: '3', word: 'held' }]),
+      's4-p4 PIECE 4': row('Arrived', [{ n: '1' }, { n: '3', word: 'held' }, { n: '4', word: 'held' }]),
+      's4-p2 PIECE 2': row('Arrived', [{ n: '1' }, { n: '3', word: 'held' }, { n: '4', word: 'held' }, { n: '2' }]),
+      's5-order': row('In order', [{ n: '1' }, { n: '2' }, { n: '3' }, { n: '4' }], { Arrived: [{ n: '1' }, { n: '3' }, { n: '4' }, { n: '2' }] }),
+      's5-done': row(CUT, null, { 'Browser has': is('the whole page', 'the page') }),
+    },
+    asks: { 's2-p1 PIECE 1': `${CUT} 1`, 's3-p2 PIECE 2': `${CUT} 2`, 's4-p3 PIECE 3': `${CUT} 3`, 's4-p4 PIECE 4': `${CUT} 4`, 's4-p2 PIECE 2': `${CUT} 2` },
+  },
+  'tcp-udp': {
+    name: 'Your laptop',
+    address: '192.168.1.100',
+    alone: 'name',
+    phone: { has: 177, narrow: 148 },
+    rows: { 'Handshake': not('not yet'), 'Page, TCP': not('nothing yet'), 'Voice, UDP': not('nothing yet') },
+    changes: {
+      's1-syn SYN': row('Handshake', way('SYN sent')),
+      's1-synack SYN-ACK': row('Handshake', way('accepted')),
+      's1-ack ACK': row('Handshake', is('done')),
+      's2-req REQUEST': row('Page, TCP', way('asked for')),
+      's2-p1 PIECE 1': row('Page, TCP', [{ n: '1' }]),
+      's2-p3 PIECE 3': row('Page, TCP', [{ n: '1' }, { n: '2', word: 'missing' }, { n: '3', word: 'held' }]),
+      's3-p2 PIECE 2': row('Page, TCP', [{ n: '1' }, { n: '2' }, { n: '3' }]),
+      's3-ack ACK': row('Page, TCP', is('complete')),
+      's4-s1 SAM 1': row('Voice, UDP', [{ n: '1' }]),
+      's5-s3 SAM 3': row('Voice, UDP', [{ n: '1' }, { n: '2', word: 'lost' }, { n: '3' }]),
+    },
+    off: { 's4-v1 VOICE 1': row('Handshake', is('none for UDP', 'none')) },
+    asks: { 's2-ack ACK': 'Page, TCP 2', 's3-p2 PIECE 2': 'Page, TCP 2' },
+  },
+  proxies: {
+    name: 'Your request',
+    address: 'techconcepts.app',
+    spoken: 'Your request to techconcepts.app',
+    alone: 'name',
+    here: false,
+    phone: { has: 196, narrow: 160 },
+    rows: { [SITE]: not('nothing yet'), Proxy: is('none'), [CAN]: not('not sent yet') },
+    changes: {
+      's1-get ENCRYPTED': row(SITE, { ...is('198.51.100.23'), then: ', your home' }, { [CAN]: ENDS }),
+      's2-connect CONNECT': row('Proxy', way('asked to connect', 'asked')),
+      's2-tcp TCP': row(SITE, { ...is('203.0.113.30'), then: ', the proxy' }),
+      's2-ok 200 OK': row('Proxy', is('tunnel open')),
+      's3-in ENCRYPTED': row('Proxy', is('can’t read it')),
+      's3-out ENCRYPTED': row(CAN, ENDS),
+      's4-get ENCRYPTED': row('Reverse proxy', way('has it, encrypted', 'has it')),
+      's4-note': row('Reverse proxy', is('decrypts it'), { [CAN]: is('the reverse proxy too', 'the proxy too') }),
+      's5-get GET /': { rows: { [SITE]: null, 'Reverse proxy': null, 'Server sees': { ...is('10.0.0.2'), then: ', reverse proxy' }, 'In a header': { ...is('198.51.100.23'), then: ', you' }, [CAN]: is('proxy and server too', 'server too') } },
+    },
+    off: {
+      's2-connect CONNECT': row(SITE, not('nothing yet'), { [CAN]: not('not sent yet') }),
+      's4-get ENCRYPTED': { rows: { [SITE]: not('nothing yet'), Proxy: null, 'Reverse proxy': not('not there yet'), [CAN]: not('not sent yet') } },
+    },
+  },
+  vpn: {
+    name: 'Your request',
+    address: 'example.net',
+    spoken: 'Your request to example.net',
+    alone: 'name',
+    here: false,
+    phone: { has: 184, narrow: 168 },
+    rows: { [CAFE]: not('not sent yet'), 'VPN server': not('not used yet'), 'On the way': not('not sent yet') },
+    changes: {
+      's1-get GET /': row(CAFE, READS_IT, { 'On the way': READS_IT }),
+      's2-init IKE_SA_INIT': row('VPN server', way('agreeing on keys')),
+      's2-auth-back IKE_AUTH': row('VPN server', is('tunnel ready')),
+      's3-esp ESP': row('VPN server', way('has it, encrypted', 'has it')),
+      's4-get GET /': row(AFTER, READS_IT),
+      's5-esp ESP': row('VPN server', is('can’t read it')),
+      's5-https HTTPS': row(AFTER, is('can’t read it')),
+    },
+    off: {
+      's3-esp ESP': row(CAFE, is('can’t read it'), { 'On the way': null, [AFTER]: not('not there yet') }),
+      's4-get GET /': row('VPN server', READS_IT),
+      's5-esp ESP': row('VPN server', not('not there yet'), { [AFTER]: not('not there yet') }),
+    },
+  },
 };
 
 /**
@@ -391,9 +595,15 @@ export function lookOf(window: Window, keys: readonly string[], leaving?: string
   return { ...look, rows };
 }
 
-/** The messages that have been taken in, as the changes name them. */
-export const keysOf = (derived: DerivedState): string[] => derived.log.map((r) => `${r.eventId} ${r.tag}`);
+/** An event as the changes name it. */
+export const keyOf = (e: SceneEvent): string => (e.type === 'message' ? `${e.id} ${e.tag}` : e.id);
+/** What has happened so far in the unit, in order. */
+export function keysOf(unit: Unit, derived: DerivedState): string[] {
+  const { kind, step } = derived.slot;
+  const before = unit.steps.slice(0, kind === 'overview' ? 0 : kind === 'step' ? step - 1 : undefined);
+  return [...before.flatMap((s) => s.events), ...appliedEvents(derived)].map(keyOf);
+}
 /** A row's name on the narrowest phones, where it takes width that the line beside the window needs. */
-export const SHORT_NAMES: Record<string, string> = { 'IP address': 'IP', 'techconcepts.app': 'The site' };
+export const SHORT_NAMES: Record<string, string> = { 'IP address': 'IP', 'techconcepts.app': 'The site', 'Route that fits': 'Route' };
 
 export const windowOf = (unit: Unit): Window => WINDOWS[unit.id]!;

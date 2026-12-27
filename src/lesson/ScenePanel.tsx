@@ -3,8 +3,8 @@ import { createPortal } from 'react-dom';
 import type { FigureId } from '../art/scenes/types';
 import type { SceneEvent, Unit } from '../content/schema';
 import type { PlaybackState } from '../engine/playback';
-import type { DerivedState } from '../engine/timeline';
-import { playsInBeats } from '../scenes/beats';
+import { withTableEvent, type DerivedState } from '../engine/timeline';
+import { isBeat, playsInBeats } from '../scenes/beats';
 import { sceneViewOf, type PanelMark, type PlayOptions, type SceneDriver, type SceneView } from '../scenes/driver';
 import { DRIVERS } from '../scenes/drivers';
 import { SequenceView } from '../scenes/SequenceView';
@@ -210,7 +210,8 @@ export function ScenePanel({ unit, figure, figureData, derived, playback, reduce
           }
         : {}),
     });
-    if (scene.beats !== undefined) setFlight({ for: playback, taken: false });
+    // A note, or a look in a table, brings what it brings as it starts.
+    if (scene.beats !== undefined) setFlight({ for: playback, taken: pending.type !== 'message' && isBeat(pending) });
     return () => {
       controller.abort();
       if (running.current === controller) running.current = null;
@@ -259,7 +260,7 @@ export function ScenePanel({ unit, figure, figureData, derived, playback, reduce
     if (HAND_KEYS.has(event.key)) take(event.target);
   };
 
-  const panel = <UnitPanel panel={unit.scene.panel} derived={derived} marks={shownMarks} playing={pending} />;
+  const panel = <UnitPanel panel={unit.scene.panel} derived={scene.beats !== undefined && pending?.type === 'table' ? withTableEvent(unit, derived, pending) : derived} marks={shownMarks} playing={pending} />;
 
   return (
     <section

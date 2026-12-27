@@ -1,10 +1,12 @@
 import { Fragment, useLayoutEffect, useMemo, useState, type CSSProperties, type RefObject } from 'react';
 import { NET_MAP_BASE_PLACES, NET_MAP_LAYERS } from '../art/scenes/net-map-layers';
 import type { MessageEvent, SceneEvent, Step, Unit } from '../content/schema';
-import type { DerivedState } from '../engine/timeline';
-import { keysOf, lookOf, SHORT_NAMES, windowOf, type Look, type Row } from './beats-windows';
+import { appliedEvents, type DerivedState } from '../engine/timeline';
+import { isBeat, wordsIn } from '../scenes/beats';
+import { keyOf, keysOf, lookOf, SHORT_NAMES, windowOf, type Look, type Row } from './beats-windows';
 import { Glyph } from './LogPanel';
 import { paneHeights, tableMoments } from './pane-heights';
+import { nameOnMap } from './senders';
 import './beats.css';
 
 /**
@@ -57,6 +59,8 @@ export interface Fit {
   nameShift: { laptop: number; server: number; down: number };
   /** How far past the end of its plate a server's name may go, in px. */
   spare: number;
+  /** The top of the moving words on their level, in the figure's units. */
+  lane: number;
 }
 
 /** The figure's frame, what stands in it (the plates' two ends), and the first and last baselines of its callouts (net-map.ts). */
@@ -93,19 +97,22 @@ const SIDE = { least: 176, most: 300, edge: 10, gap: 12 };
  * lowest (170), so that they cover none of them, and over the names under the map.
  */
 export const LANE = 172;
+/** Where the routers have names, under router d's: so they cover none of those either. On a smaller map the names on them are the step's own (beats.css). */
+const NAMED_LANE = 189;
 /** The least map that has room for the words between the lane and a name under it. */
 const LANE_FITS = { two: 0.535, three: 0.51 };
 
-/** One message, as the line has it. */
+/** One beat, as the line has it: a message; a look in a table, whose mark is the table's name and `way` who looks; or a note. */
 export type Said = { plain: string; way: string; tag: string; mark: string; count: string };
 /** What a unit asks of the fit: where its map ends, a window of three rows, and room for each of its sentences. */
 export interface Kind {
   deep: boolean;
-  /** The server's name is longer than "Web server", as "Your mailbox" is: on a small map it ends where its plate does. */
+  /** The server's name, where the web server's would be, is longer than that one's, as "Your mailbox" is: on a small map it ends where its plate does. */
   mail: boolean;
   /** The last baselines of the map's callouts, with all their lines and with their names alone. */
   last: { full: number; names: number };
   far: boolean;
+  lane?: number;
   three: boolean;
   phone?: { has: number; narrow: number; from?: number };
   says: readonly Said[];
@@ -118,10 +125,28 @@ const PLAIN: Kind = {
   three: false,
   says: [{ plain: 'Answers that example.net is at 203.0.113.80.', way: 'DNS resolver to Laptop', tag: 'ANSWER', mark: 'Reply', count: '2\u00a0of\u00a02' }],
 };
-const wayOf = (unit: Unit, { from, to, kind }: MessageEvent): string =>
-  [from, to].map((place) => (kind === 'broadcast' && place === to ? 'every device' : (unit.scene.parties.find((p) => p.place === place)?.label ?? place))).join(' to ');
+const nameOf = (unit: Unit, place: string): string => unit.scene.parties.find((p) => p.place === place)?.label ?? nameOnMap(place) ?? place;
+/** Who sent it to whom. A name that is not one of the unit's own begins small in the middle of the words. */
+const wayOf = (unit: Unit, { from, to, kind }: MessageEvent): string => {
+  const own = unit.scene.parties.some((p) => p.place === to);
+  return `${nameOf(unit, from)} to ${kind === 'broadcast' ? 'every device' : own ? nameOf(unit, to) : nameOf(unit, to).replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}`;
+};
 /** The word by the mark: the log's own; a broadcast's is short, for who it goes to stands beside it. */
-const markOf = (unit: Unit, mark: MessageEvent['kind'] | 'dropped'): string => (mark === 'broadcast' ? 'Broadcast' : (unit.scene.log.legend.find((l) => l.kind === mark)?.label ?? ''));
+const markOf = (unit: Unit, mark: MessageEvent['kind'] | 'dropped' | 'note'): string => (mark === 'broadcast' ? 'Broadcast' : (unit.scene.log.legend.find((l) => l.kind === mark)?.label ?? ''));
+/** A beat as the line has it: of `step`, once the events `keys` have happened. */
+function saidOf(unit: Unit, step: Step, e: SceneEvent, keys: readonly string[]): Said {
+  const plain = wordsIn(e);
+  if (e.type === 'message') {
+    const messages = step.events.filter((m) => m.type === 'message');
+    return { plain, way: wayOf(unit, e), tag: e.tag, mark: markOf(unit, e.outcome === 'dropped' ? 'dropped' : e.kind), count: `${messages.indexOf(e) + 1}\u00a0of\u00a0${messages.length}` };
+  }
+  const drop = e.type === 'note' ? e.cues?.find((c) => c.cue === 'drop') : undefined;
+  if (drop !== undefined) return { plain, way: nameOf(unit, drop.arg!), tag: 'DROPPED', mark: markOf(unit, 'dropped'), count: '' };
+  // Neither a note nor a table put in order goes anywhere: the log's own words for a note say where it happens.
+  if (e.type === 'note' || e.op === 'replace') return { plain, way: markOf(unit, 'note'), tag: '', mark: '', count: '' };
+  const title = unit.scene.panel?.type === 'table' ? unit.scene.panel.table.title : '';
+  return { plain, way: lookOf(windowOf(unit), keys).name, tag: title, mark: title, count: '' };
+}
 const kinds = new WeakMap<Unit, Kind>();
 export function kindOf(unit: Unit): Kind {
   const known = kinds.get(unit);
@@ -132,16 +157,18 @@ export function kindOf(unit: Unit): Kind {
   const full = Math.max(LAST.full, ...servers.map((s) => CALL.server + CALL.line * (s.length - 1)), ...(lines === undefined ? [] : [CALL.router + CALL.line * lines]));
   const kind: Kind = {
     deep,
-    mail: !deep && servers.some(([name]) => name!.text.length > 'Web server'.length),
+    mail: !deep && servers.every(([name]) => name!.text !== 'Web server') && servers.some(([name]) => name!.text.length > 'Web server'.length),
     last: deep ? DEEP : { full, names: LAST.names },
     far: unit.scene.layers.some((l) => FAR.includes(l)),
-    three: Object.keys(windowOf(unit).rows).length > 2,
+    ...(unit.scene.labels.d === undefined ? {} : { lane: NAMED_LANE }),
+    three: windowOf(unit).phone !== undefined,
     phone: windowOf(unit).phone,
-    says: unit.steps.flatMap((s) => {
-      const messages = s.events.filter((e): e is MessageEvent => e.type === 'message');
-      return messages.map((m, i) => {
-        const mark = m.outcome === 'dropped' ? 'dropped' : m.kind;
-        return { plain: m.plain, way: wayOf(unit, m), tag: m.tag, mark: markOf(unit, mark), count: `${i + 1}\u00a0of\u00a0${messages.length}` };
+    says: unit.steps.flatMap((s, i) => {
+      const before = unit.steps.slice(0, i).flatMap((b) => b.events);
+      return s.events.filter(isBeat).flatMap((e) => {
+        const said = saidOf(unit, s, e, [...before, ...s.events.slice(0, s.events.indexOf(e))].map(keyOf));
+        // A lost message has its kind's word by the mark until it is lost.
+        return e.type === 'message' && e.outcome === 'dropped' ? [said, { ...said, mark: markOf(unit, e.kind) }] : [said];
       });
     }),
   };
@@ -208,9 +235,9 @@ export function linesOf(text: string, size: number, column: number): number {
 const MARK = 20;
 const most = (says: readonly Said[], of: (m: Said) => number): number => Math.max(...says.map(of));
 
-/** A sentence longer than this, or who sent it to whom, is set closer in a phone's width, where the window has three rows. */
-const LONG = { say: 60, way: 24 };
-const longOf = ({ plain, way }: Pick<Said, 'plain' | 'way'>): 'way' | '' | undefined => (way.length > LONG.way ? 'way' : plain.length > LONG.say ? '' : undefined);
+/** A sentence longer than this, or who sent it to whom, or the mark's word beside a count, is set closer in a phone's width, where the window has three rows. */
+const LONG = { say: 60, way: 24, mark: 15 };
+const longOf = ({ plain, way, mark, count }: Said): 'way' | '' | undefined => (way.length > LONG.way || (mark.length > LONG.mark && count !== '') ? 'way' : plain.length > LONG.say ? '' : undefined);
 
 /** The height of the line at its highest in the lesson, beside a window under the map (beats.css). */
 function highUnder({ says }: Kind, room: Fit['room'], column: number, line: Fit['line'] = 'full'): number {
@@ -331,7 +358,7 @@ function withoutWindow(w: number, h: number, bare: boolean, kind: Kind, side?: b
     return { over: true, nameShift: { laptop: l - a, server: s - b, down: Math.max(0, row - under * at) } };
   };
   const box = (at: number, x: number, y: number, set: (typeof ALONE_LINES)[number], column: number) => ({
-    over: false, nameShift: { laptop: 0, server: 0, down: 0 }, spare: spareOf(w, x, at), scale: at, x, y, top: y + FRAME.y * at, height: FRAME.h * at, shift: x + (FRAME.x + FRAME.w / 2) * at - w / 2, names: true, low: true, deep, close: true, line: set.line as Fit['line'], alone: true, has: 0,
+    over: false, nameShift: { laptop: 0, server: 0, down: 0 }, spare: spareOf(w, x, at), scale: at, x, y, top: y + FRAME.y * at, height: FRAME.h * at, shift: x + (FRAME.x + FRAME.w / 2) * at - w / 2, names: true, low: true, deep, lane: LANE, close: true, line: set.line as Fit['line'], alone: true, has: 0,
     way: set.who === WHO.two || most(says, (m) => inRow(m, true)) <= column, room: 'phone' as const,
   });
   const width = w - 24;
@@ -400,7 +427,7 @@ export function fitOf(w: number, h: number, least = h, bare = false, kind = PLAI
   const map = side ? beside(w, set, bare, kind) : over(w, set, kind, three ? band.need : bandOf(w, set, kind).need);
   const { scale, x, names } = map;
   const y = map.y + down;
-  const box = { scale, x, y, top: y + FRAME.y * scale, height: FRAME.h * scale, shift: x + (FRAME.x + FRAME.w / 2) * scale - w / 2, side, names, low: map.low, deep, alone: false, way: true, over: false, nameShift: { laptop: 0, server: 0, down: 0 }, spare: spareOf(w, x, scale) };
+  const box = { scale, x, y, top: y + FRAME.y * scale, height: FRAME.h * scale, shift: x + (FRAME.x + FRAME.w / 2) * scale - w / 2, side, names, low: map.low, deep, lane: names ? LANE : (kind.lane ?? LANE), alone: false, way: true, over: false, nameShift: { laptop: 0, server: 0, down: 0 }, spare: spareOf(w, x, scale) };
   if ('column' in map) {
     const { left, column } = map as ReturnType<typeof beside>;
     const height = high(set);
@@ -411,6 +438,8 @@ export function fitOf(w: number, h: number, least = h, bare = false, kind = PLAI
   return { ...box, band: { left: (w - width) / 2, top: map.foot + down + 6, width, height }, has, ...(height > BAND.window ? { hasHeight: BAND.window } : {}), room, close: height < 80, line: band.line };
 }
 
+/** Networking's places that stand higher than the web server: the words follow a message up to them where its name is not in their way. */
+const HIGH = new Set(['stranger', 'voice', 'proxy', 'vpn', 'vpn-out']);
 /** Where the laptop ends on the map, and how far under a message's own place its words clear it and the resolver, in the figure's units. */
 const LAPTOP_END = 27;
 const UNDER = 17;
@@ -432,15 +461,15 @@ export const TINY = 0.3;
 
 /**
  * Where a message's words stand: inside the pane, and clear of the column beside the map. To and from a server they keep to one
- * level (`LANE`), under all there is on the way. To and from the resolver, which stands higher, they follow the message up,
- * once clear of the laptop.
+ * level (`LANE`), under all there is on the way. To and from the resolver, and on a large map the other places that stand higher, they
+ * follow the message up, once clear of the laptop.
  */
 export function tagAt(e: MessageEvent, [x, y]: readonly [number, number], [w, h]: readonly [number, number], fit: Fit, room: number): [number, number] {
   const px = (unit: number) => fit.x + unit * fit.scale;
   const from = fit.side ? fit.band.left + fit.band.width + 6 : 6;
   const inPane = (left: number) => Math.min(Math.max(left, from), room - w - 6);
   let left = inPane(px(x) - w / 2);
-  let top = LANE;
+  let top = fit.lane;
   // On a small map the internet's name is close under the lane: the words keep over its letters.
   if (fit.names && !fit.low) top = Math.min(LANE, LAST.names - (h + 11) / fit.scale);
   if (e.from === 'in' || e.to === 'in') {
@@ -450,7 +479,7 @@ export function tagAt(e: MessageEvent, [x, y]: readonly [number, number], [w, h]
   } else {
     if (fit.deep) left = Math.min(left, px(FRONT.edge) - w);
     const past = Math.max(0, (left - fit.x) / fit.scale - LAPTOP_END);
-    if (e.from === 'resolver' || e.to === 'resolver') top = Math.min(top, Math.max(y + UNDER, top - past));
+    if ([e.from, e.to].some((p) => p === 'resolver' || (!fit.names && HIGH.has(p)))) top = Math.min(top, Math.max(y + UNDER, top - past));
     // Your mail server's name stands right of the resolver's line: beside it the words keep left of it, and come back as they pass under it.
     if (fit.deep && fit.names) {
       const beside = Math.min(1, Math.max(0, 1 - ((top - NAME.y) * fit.scale - 3) / 16));
@@ -495,10 +524,12 @@ export function useFit(box: RefObject<HTMLElement | null>, on: boolean, unit: Un
 export function backOf(unit: Unit, derived: DerivedState): string {
   if (derived.slot.kind !== 'step') return '';
   const touched = new Set(derived.events.flatMap((e) => (e.type === 'message' ? [e.from, e.to] : [])));
-  const servers = unit.scene.parties.map((p) => p.place).filter((p) => !NET_MAP_BASE_PLACES.includes(p));
-  // Of several servers (SMTP's two), each steps back on its own.
+  const places = [...unit.scene.parties.map((p) => p.place), ...unit.steps.flatMap((s) => s.events.flatMap((e) => (e.type === 'message' ? [e.from, e.to] : [])))];
+  const servers = [...new Set(places)].filter((p) => !NET_MAP_BASE_PLACES.includes(p));
+  // Of several servers (SMTP's two), each steps back on its own, and so do the routers that have names.
   const still = servers.filter((p) => !touched.has(p));
-  return [...(touched.has('resolver') ? [] : ['resolver']), ...(still.length === servers.length ? ['site'] : still), ...(touched.has('laptop') || touched.size === 0 ? [] : ['laptop'])].join(' ');
+  const named = ['isp', 'a', 'b', 'c', 'd'].filter((p) => unit.scene.labels[p] !== undefined && !touched.has(p) && !derived.events.some((e) => e.type === 'message' && e.via === p));
+  return [...(unit.scene.start.some((c) => c.arg === 'phone') && !touched.has('phone') ? ['phone'] : []), ...(touched.has('resolver') ? [] : ['resolver']), ...(still.length === servers.length ? ['site'] : still), ...named, ...(touched.has('laptop') || touched.size === 0 ? [] : ['laptop'])].join(' ');
 }
 
 /** The page the server sends, as the browser gets it: it names the two files the last step fetches. */
@@ -570,7 +601,7 @@ const same = (row: Row, rows: readonly Row[], was: readonly Row[], fit: Fit): bo
 
 /** A row's value: words, or its numbered pieces, the one being asked for outlined. */
 function Has({ row: { label, value }, words, asked, fresh }: { row: Row; words: ReturnType<typeof wordsOf>; asked: string | null; fresh: boolean }) {
-  const mark = { 'data-fresh': fresh ? '' : undefined };
+  const mark = { 'data-fresh': fresh ? '' : undefined, 'data-asked': asked === label ? '' : undefined };
   if (!Array.isArray(value)) return <dd data-known={value.tone === 'is' ? '' : undefined} data-way={value.tone === 'way' ? '' : undefined} {...mark}>{words!.text}{words!.then === '' ? null : <i>{words!.then}</i>}</dd>;
   return (
     <dd className="beats__chips" {...mark}>
@@ -599,20 +630,20 @@ export interface SceneBeatsProps {
 }
 
 export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag }: SceneBeatsProps) {
-  const moving = flight?.type === 'message' ? flight : null;
-  const messages = step.events.filter((e): e is MessageEvent => e.type === 'message');
-  const landed = messages.findLast((m) => derived.log.some((r) => r.eventId === m.id)) ?? null;
+  const playing = flight !== null && isBeat(flight) ? flight : null;
+  const moving = playing?.type === 'message' ? playing : null;
   // Back from the Sequence view while the step's first message is on its way: it is not replayed, and the line still says what it is.
-  const now = moving ?? landed ?? messages[0] ?? null;
+  const now = playing ?? appliedEvents(derived).findLast(isBeat) ?? step.events.find(isBeat) ?? null;
   // A lost message is lost only once it is: until then the line is its sentence as far as the comma or the first full stop, and its mark a reply's or a request's.
-  const lost = now?.outcome === 'dropped' && (now !== moving || taken);
-  const plain = now?.outcome === 'dropped' && !lost ? now.plain.replace(/[,.] .*$/, '.') : now?.plain;
-  const way = now === null ? '' : wayOf(unit, now);
-  const mark = lost ? ('dropped' as const) : now?.kind;
-  const count = now === null ? '' : `${messages.indexOf(now) + 1}\u00a0of\u00a0${messages.length}`;
+  const dropped = now?.type === 'message' && now.outcome === 'dropped';
+  const lost = dropped && (now !== moving || taken);
   const window = windowOf(unit);
-  const key = moving === null ? '' : `${moving.id} ${moving.tag}`;
-  const keys = keysOf(derived);
+  const key = playing === null ? '' : keyOf(playing);
+  const keys = keysOf(unit, derived);
+  const said = now === null ? null : saidOf(unit, step, now, keys);
+  const say = dropped && !lost ? { ...said!, mark: markOf(unit, now.kind) } : said;
+  const plain = dropped && !lost ? say!.plain.replace(/[,.] .*$/, '.') : say?.plain;
+  const mark = now === null ? null : lost ? 'dropped' : now.type === 'message' ? now.kind : now.type === 'note' ? (now.glyph ?? 'note') : 'note';
   const shown = taken || Object.hasOwn(window.off ?? {}, key);
   const look = taken ? lookOf(window, [...keys, key]) : lookOf(window, keys, key);
   // What it is compared with: what the message changed as it set off is no longer news once it changes something more by landing.
@@ -627,7 +658,7 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
   const { three } = kindOf(unit);
   // Where your router has all its lines they stand between the laptop and the window, and the line would run through them.
   const routed = unit.scene.labels.router !== undefined;
-  const long = three && now !== null ? longOf({ plain: now.plain, way }) : undefined;
+  const long = three && say !== null ? longOf(say) : undefined;
   const both = fit.has >= 240;
 
   return (
@@ -686,19 +717,19 @@ export function SceneBeats({ unit, step, derived, flight, taken, speed, fit, tag
           </div>
         )}
         <div className="beats__line" aria-hidden="true" data-long={long}>
-          {now === null ? (
+          {say === null ? (
             <p className="beats__say">{step.idle}</p>
           ) : (
             <>
               <p className="beats__who">
                 <span className="beats__kind" data-kind={mark}>
                   <Glyph kind={mark!} />
-                  {fit.alone ? <b>{now.tag}</b> : <span>{markOf(unit, mark!)}</span>}
+                  {fit.alone ? <b>{say.tag}</b> : <span>{say.mark}</span>}
                 </span>
-                {fit.way ? <span className="beats__way">{way}</span> : null}
-                <span className="beats__count">{count}</span>
+                {fit.way ? <span className="beats__way">{say.way}</span> : null}
+                <span className="beats__count">{say.count}</span>
               </p>
-              <p className="beats__say" data-count={count}>
+              <p className="beats__say" data-count={say.count}>
                 {plain}
               </p>
             </>

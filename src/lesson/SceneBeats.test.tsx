@@ -2,6 +2,11 @@
 import { act, render, renderHook } from '@testing-library/react';
 import { createRef } from 'react';
 import { expect, test, vi } from 'vitest';
+import nat from '../content/lessons/nat';
+import packets from '../content/lessons/packets';
+import router from '../content/lessons/router';
+import tcpUdp from '../content/lessons/tcp-udp';
+import vpn from '../content/lessons/vpn';
 import dhcp from '../content/lessons/what-is-dhcp';
 import dns from '../content/lessons/what-is-dns';
 import http from '../content/lessons/what-is-http';
@@ -12,8 +17,8 @@ import tcp from '../content/lessons/what-is-tcp';
 import udp from '../content/lessons/what-is-udp';
 import type { Lesson, MessageEvent, SceneEvent } from '../content/schema';
 import { deriveState } from '../engine/timeline';
-import { playsInBeats } from '../scenes/beats';
-import { lookOf, SHORT_NAMES, windowOf } from './beats-windows';
+import { playsInBeats, wordsIn } from '../scenes/beats';
+import { keyOf, lookOf, SHORT_NAMES, windowOf } from './beats-windows';
 import { TablePanel } from './panels/TablePanel';
 import { tableMoments } from './pane-heights';
 import { backOf, fitOf, hasHeight, htmlFor, kindOf, LANE, linesOf, rowsFit, SceneBeats, tagAt, useFit, WHOLE, widthOf, wordsOf, type Fit } from './SceneBeats';
@@ -186,7 +191,7 @@ test('the rows that are measured are the rows the table shows, at every moment o
       for (let played = 0; played <= s.events.length; played += 1) {
         const { container, unmount } = render(<TablePanel def={panel.table} state={deriveState(l, i + 1, played).tables[panel.table.id]!} />);
         container.querySelectorAll('.sr-only').forEach((el) => el.remove());
-        container.querySelectorAll('tr').forEach((tr) => ['data-highlight', 'data-miss'].forEach((name) => tr.removeAttribute(name)));
+        container.querySelectorAll('tr').forEach((tr) => ['data-highlight', 'data-miss', 'data-candidate'].forEach((name) => tr.removeAttribute(name)));
         shown.add(container.querySelector('tbody')!.innerHTML.replace(/ (?=<\/td>)/g, ''));
         unmount();
       }
@@ -498,8 +503,8 @@ test('SMTP: to and from Sam’s server the words keep off the internet’s name,
 });
 
 /** What the window's names and words take at 12px, in px, as Chromium measured them: in the page's type, and in its bold. A mono character is 0.632 of its size. */
-const SANS: Record<string, number> = { IP: 12.8, 'IP address': 56.7, 'not known yet': 73.1, Connection: 60.2, 'not open yet': 65.7, Request: 43.1, 'not sent yet': 61.7, Page: 26.6, 'nothing yet': 58.8, 'asked for': 48.2, 'sent, 120 bytes': 78.9, closing: 37.6, 'both closing': 64.7, 'Watcher sees': 71.1, 'open, not encrypted': 105, 'not encrypted': 72.6, 'setting up encryption': 111.8, 'setting up': 52.9, Certificate: 54.9, received: 44.3, 'Shared keys': 63.7, 'not made yet': 68.9, Server: 34.1, 'not checked yet': 83.3, 'public half sent': 81.1, 'certificate checked': 100.2, 'cert. checked': 70.5, Login: 29.3, 'not yet': 35.9, 'methods agreed': 86.2, 'making keys': 65, 'host key matches': 91.7, 'key matches': 65.7, 'asked, as alex': 73.4, 'key allowed': 61.1, 'signature sent': 74.8, Session: 41.1, 'shell asked for': 76.5, Message: 47.1, 'password sent': 75.4, From: 27.4, To: 12.3, 'on its way': 52.2, 'Next stop': 50.6, 'being looked up': 84.8, 'encryption asked for': 107.1, 'TLS asked for': 71.8, 'On the server': 71.4, 'not checked': 64.3, 'name sent': 55.2, 'On this laptop': 74.5, 'none yet': 45.2, 'not opened yet': 79, 'not opened': 60, 'On screen': 53.5, ', waiting': 43.5, 'Your voice': 53.6, Acknowledged: 76.9, none: 26.2, 'Packet 5': 45.8, 'Sam’s voice': 61.3, Report: 35.5, Encoding: 48.8, 'being worked out': 91, 'MAC address asked for': 121.4, 'MAC asked for': 76.5, TTL: 20.1, 'your router': 57.2, 'starts fresh': 59.8, '.app': 22.4, 'techconcepts.app': 92.5, 'Your laptop': 60, 'hasn’t asked yet': 84.4, 'not asked': 51, 'waiting for the address': 120.2, waiting: 37.7, 'ask 192.0.2.20': 75.7, 'ask ns1, 198.51.100.40': 118, 'ask ns1': 38.2, Address: 42.7, Router: 34.7, DNS: 23.5, '192.168.1.100 offered': 110.4, offered: 37.4, '192.168.1.100 requested': 125.9, requested: 52.9, Lease: 31.2, 'asked to renew': 79.5, 'Ping to': 37.4, 'example.net': 64.5, Answer: 38.4, 'Round trip': 55.3, 'waiting for it': 65.2, 'Route to': 44.2, 'Hops found': 60.5, 'Hop 1': 30, 'probe sent': 56.4, ', 1 ms': 29.9, 'Hop 2': 31.6, ', 9 ms': 32.2, 'Hop 3': 32, ', 18 ms': 37.3, 'Hop 4': 32.4, ', 27 ms': 37.7, 'Hop 5': 32.1, ', 31 ms': 36.8, '203.0.113.99': 67.2, 'Answer from': 66.1, 'nobody yet': 57.5, 'For commands': 78.4, 'no connection yet': 93.6, 'For the file': 57.3, 'Watcher reads': 75.8, 'will use port 50000': 106.3, 'port 50000': 63.3, 'sending report.pdf': 97.3, 'sending it': 52.1, 'The site': 42 };
-const BOLD: Record<string, number> = { '203.0.113.80': 72.6, open: 27.7, 'all arrived': 57.5, complete: 52.1, closed: 36.9, 'the name': 52.7, '198.51.100.7': 68.9, 'name and address': 103.1, 'name, IP': 50.4, 'both addresses': 86.2, addresses: 57, checked: 46.5, encrypted: 56, 'which site, not the page': 135.4, 'which site': 57, received: 47.4, made: 31, 'alex, with a key': 87.7, alex: 23.5, 'on your laptop': 81.6, accepted: 50.5, 'alex@example.net': 102.2, 'sam@example.org': 102.2, 'on your server': 80.4, 'mx.example.org': 89.7, 'on Sam’s server': 89.1, '2 messages': 66.8, empty: 35.2, 'the list': 39.6, 'message 2': 60.7, 'new mail': 50.6, '60': 15.4, '61': 12.5, '63': 14.7, '64': 15, none: 27.4, lost: 21.1, 'not sent again': 80.6, 'not resent': 57.3, '1 of 6 lost': 56.4, adapted: 45.7, '192.168.1.100': 74.2, '00:00:5E:00:53:01': 105.7, '198.51.100.23': 76.6, 'has the address': 89.2, 'has it': 31.4, '192.168.1.1': 58.4, '192.0.2.53': 57.7, '24 hours, renewed': 103.4, renewed: 47.1, 'a reply': 38.5, '31 ms': 32.9, '198.51.100.1': 67.4, '198.51.100.129': 81.2, '203.0.113.1': 62.1, 'example.net': 69.3, 'can’t be reached': 93.3, unreachable: 68.7, 'the greeting': 68.9, 'your user name': 86.3, 'name and password': 111.8, 'your password': 80.6, 'report.pdf sent': 84.4, 'file sent': 46.4, 'password and file': 99.5, 'the file too': 62.3, 'user name': 57.5 };
+const SANS: Record<string, number> = { IP: 12.8, 'IP address': 56.7, 'not known yet': 73.1, Connection: 60.2, 'not open yet': 65.7, Request: 43.1, 'not sent yet': 61.7, Page: 26.6, 'nothing yet': 58.8, 'asked for': 48.2, 'sent, 120 bytes': 78.9, closing: 37.6, 'both closing': 64.7, 'Watcher sees': 71.1, 'open, not encrypted': 105, 'not encrypted': 72.6, 'setting up encryption': 111.8, 'setting up': 52.9, Certificate: 54.9, received: 44.3, 'Shared keys': 63.7, 'not made yet': 68.9, Server: 34.1, 'not checked yet': 83.3, 'public half sent': 81.1, 'certificate checked': 100.2, 'cert. checked': 70.5, Login: 29.3, 'not yet': 35.9, 'methods agreed': 86.2, 'making keys': 65, 'host key matches': 91.7, 'key matches': 65.7, 'asked, as alex': 73.4, 'key allowed': 61.1, 'signature sent': 74.8, Session: 41.1, 'shell asked for': 76.5, Message: 47.1, 'password sent': 75.4, From: 27.4, To: 12.3, 'on its way': 52.2, 'Next stop': 50.6, 'being looked up': 84.8, 'encryption asked for': 107.1, 'TLS asked for': 71.8, 'On the server': 71.4, 'not checked': 64.3, 'name sent': 55.2, 'On this laptop': 74.5, 'none yet': 45.2, 'not opened yet': 79, 'not opened': 60, 'On screen': 53.5, ', waiting': 43.5, 'Your voice': 53.6, Acknowledged: 76.9, none: 26.2, 'Packet 5': 45.8, 'Sam’s voice': 61.3, Report: 35.5, Encoding: 48.8, 'being worked out': 91, 'MAC address asked for': 121.4, 'MAC asked for': 76.5, TTL: 20.1, 'your router': 57.2, 'starts fresh': 59.8, '.app': 22.4, 'techconcepts.app': 92.5, 'Your laptop': 60, 'hasn’t asked yet': 84.4, 'not asked': 51, 'waiting for the address': 120.2, waiting: 37.7, 'ask 192.0.2.20': 75.7, 'ask ns1, 198.51.100.40': 118, 'ask ns1': 38.2, Address: 42.7, Router: 34.7, DNS: 23.5, '192.168.1.100 offered': 110.4, offered: 37.4, '192.168.1.100 requested': 125.9, requested: 52.9, Lease: 31.2, 'asked to renew': 79.5, 'Ping to': 37.4, 'example.net': 64.5, Answer: 38.4, 'Round trip': 55.3, 'waiting for it': 65.2, 'Route to': 44.2, 'Hops found': 60.5, 'Hop 1': 30, 'probe sent': 56.4, ', 1 ms': 29.9, 'Hop 2': 31.6, ', 9 ms': 32.2, 'Hop 3': 32, ', 18 ms': 37.3, 'Hop 4': 32.4, ', 27 ms': 37.7, 'Hop 5': 32.1, ', 31 ms': 36.8, '203.0.113.99': 67.2, 'Answer from': 66.1, 'nobody yet': 57.5, 'For commands': 78.4, 'no connection yet': 93.6, 'For the file': 57.3, 'Watcher reads': 75.8, 'will use port 50000': 106.3, 'port 50000': 63.3, 'sending report.pdf': 97.3, 'sending it': 52.1, 'The site': 42, 'Packet to': 49.1, ', TTL 64': 43.7, 'Route that fits': 74.4, Route: 30.5, 'not looked up yet': 91, 'Next hop': 47.8, ', the default': 62.7, 'two: a /24 and a /0': 100.9, 'a /24 and a /0': 76.4, ', the longer': 59.8, 'The packet': 58.2, 'Sent back': 52.2, 'Sent by': 39.3, ', TTL 63': 43.2, ', TTL 62': 42.9, 'found in its own table': 113.3, found: 29.8, ', TTL 61': 41, ', TTL 60': 44.1, 'Packet from': 63.3, 'NAT table': 51.6, empty: 32.6, 'Reply to': 42.5, 'Port 61023': 58.3, 'Port 63847': 60.3, 'Port 80': 40.5, 'asked for from outside': 118.1, Packet: 35.4, 'MAC not known yet': 101.2, 'ARP cache': 56.1, 'no answer yet': 72.4, 'another, waiting': 83.1, ', no request needed': 105.1, 'entry removed': 75.6, 'MAC not known': 82.4, 'not known': 54.1, 'no answer': 53.8, 'web server, listening': 107.4, 'web server': 57.3, 'Port 443': 47.1, 'Port 22': 38.4, 'SSH server, listening': 108.6, 'SSH server': 58.5, 'Port 3389': 53.3, 'nothing listening': 88.3, ', accepts': 46.2, 'Remote Desktop, listening': 137.7, 'Remote Desktop': 86.9, 'not asked for yet': 87.2, Arrived: 38.1, 'In order': 42.7, 'Cut into': 41.3, 'Browser has': 63.9, Handshake: 58.7, 'Page, TCP': 53.4, 'Voice, UDP': 57.8, 'SYN sent': 47.8, accepted: 47.7, 'Site sees': 47.9, Proxy: 28.6, 'Can read it': 57.8, ', your home': 61.2, 'asked to connect': 89.7, asked: 30.7, ', the proxy': 54.5, 'Reverse proxy': 73.5, 'has it, encrypted': 86.9, 'has it': 28.7, 'Server sees': 61.4, ', reverse proxy': 76.2, 'In a header': 61, ', you': 24.1, 'not there yet': 66.6, 'Café’s Wi-Fi': 61.8, 'VPN server': 58.5, 'not used yet': 64.5, 'On the way': 58.5, 'agreeing on keys': 89.2, 'After it': 35.7 };
+const BOLD: Record<string, number> = { '203.0.113.80': 72.6, open: 27.7, 'all arrived': 57.5, complete: 52.1, closed: 36.9, 'the name': 52.7, '198.51.100.7': 68.9, 'name and address': 103.1, 'name, IP': 50.4, 'both addresses': 86.2, addresses: 57, checked: 46.5, encrypted: 56, 'which site, not the page': 135.4, 'which site': 57, received: 47.4, made: 31, 'alex, with a key': 87.7, alex: 23.5, 'on your laptop': 81.6, accepted: 50.5, 'alex@example.net': 102.2, 'sam@example.org': 102.2, 'on your server': 80.4, 'mx.example.org': 89.7, 'on Sam’s server': 89.1, '2 messages': 66.8, empty: 35.2, 'the list': 39.6, 'message 2': 60.7, 'new mail': 50.6, '60': 15.4, '61': 12.5, '63': 14.7, '64': 15, none: 27.4, lost: 21.1, 'not sent again': 80.6, 'not resent': 57.3, '1 of 6 lost': 56.4, adapted: 45.7, '192.168.1.100': 74.2, '00:00:5E:00:53:01': 105.7, '198.51.100.23': 76.6, 'has the address': 89.2, 'has it': 31.4, '192.168.1.1': 58.4, '192.0.2.53': 57.7, '24 hours, renewed': 103.4, renewed: 47.1, 'a reply': 38.5, '31 ms': 32.9, '198.51.100.1': 67.4, '198.51.100.129': 81.2, '203.0.113.1': 62.1, 'example.net': 69.3, 'can’t be reached': 93.3, unreachable: 68.7, 'the greeting': 68.9, 'your user name': 86.3, 'name and password': 111.8, 'your password': 80.6, 'report.pdf sent': 84.4, 'file sent': 46.4, 'password and file': 99.5, 'the file too': 62.3, 'user name': 57.5, '0.0.0.0/0': 54.6, 'your router': 61.4, 'the provider’s router': 115.3, 'provider’s': 56, '203.0.113.0/24': 84.7, 'router b': 44.3, 'the server itself': 89.4, 'the server': 56.8, delivered: 52.2, dropped: 46.6, 'destination unreachable': 135.8, 'router a': 43.8, 'router c': 43.3, '192.0.2.77': 56.8, '192.168.1.100:50422': 114, 'your laptop': 63.9, '198.51.100.23:61023': 114.4, 'port 61023': 61.6, '192.168.1.101:50613': 109.7, '192.168.1.101': 71.6, 'your phone': 62.3, '198.51.100.23:63847': 116, 'port 63847': 63.3, 'no row, no device': 97.8, 'no row': 37.4, sent: 24.2, 'has the answer': 84.5, 'web server': 61.2, 'SSH server': 61.7, refused: 42.3, 'Remote Desktop': 92.8, 'the whole page': 86.1, 'the page': 49.5, done: 27.7, 'none for UDP': 74.2, 'only the two ends': 99.7, 'the two ends': 72.5, '203.0.113.30': 72.3, 'tunnel open': 67, 'can’t read it': 67.5, 'decrypts it': 60.5, 'the reverse proxy too': 119.3, 'the proxy too': 74.4, '10.0.0.2': 45.8, 'proxy and server too': 115.3, 'server too': 56.6, 'can read it': 60, 'tunnel ready': 70.4 };
 
 test('the window’s words fit it, at every size', () => {
   const own = imap.units[0]!;
@@ -516,7 +521,7 @@ test('the window’s words fit it, at every size', () => {
     for (const [w, h, least] of [...PANES, ...Array.from({ length: 60 }, (_, i) => [650, 252, 150 + i] as const)]) {
       const fit = fitOf(w, h, least, false, kindOf(unit));
       if (fit.alone) continue;
-      const keys = unit.steps.flatMap((s) => s.events.flatMap((e) => (e.type === 'message' ? [`${e.id} ${e.tag}`] : [])));
+      const keys = unit.steps.flatMap((s) => s.events).map(keyOf);
       keys.forEach((key, i) => {
         const { rows, screen } = lookOf(windowOf(unit), keys.slice(0, i + 1));
         if (screen !== null) return;
@@ -638,4 +643,44 @@ test('the name servers step back while the resolver talks to the laptop, then th
   expect([1, 2, 3, 4, 5].map((p) => backOf(dns.units[0]!, deriveState(dns, p, 0)))).toEqual(['site', 'tld auth laptop', 'root auth laptop', 'root tld laptop', 'site']);
   expect(backOf(ip.units[0]!, deriveState(ip, 2, 0)).split(' ')).toContain('site');
   expect(backOf(ip.units[0]!, deriveState(ip, 4, 0)).split(' ')).not.toContain('site');
+});
+
+/** D34 (prototypes/d34-beats.md): the eight lessons of Networking Concepts on this map. */
+test('who sent it to whom is said by the map’s own names, small in the middle; a note says where it happens, with no count', () => {
+  expect(line(during(router, 's3-packet', false)).slice(0, 3)).toEqual(['Packet', 'Provider’s router to router b', '1 of 1']);
+  expect(line(during(nat, 's5-stranger', false)).slice(0, 2)).toEqual(['Packet', 'Someone else to your router']);
+  expect(line(during(router, 's1-match', true)).slice(0, 3)).toEqual(['Routing table', 'Your laptop', '']);
+  const note = line(during(packets, 's1-cut', true));
+  expect([note[0], note[2], note[3]]).toEqual(['', '', wordsIn(packets.units[0]!.steps[0]!.events.find((e) => e.id === 's1-cut')!)]);
+});
+
+test('NAT: the row the router looks in is marked while it looks and until the reply is passed on', () => {
+  const asked = (id: string, taken: boolean) => [...during(nat, id, taken).querySelectorAll('dd[data-asked]')].map((el) => el.previousElementSibling!.textContent);
+  expect([asked('s2-in', true), asked('s2-match', true), asked('s2-back', false), asked('s2-back', true)]).toEqual([[], ['Port 61023'], ['Port 61023'], []]);
+});
+
+test('the phone, and each server and named router, steps back in a step that does not touch it', () => {
+  const back = (l: Lesson) => l.units[0]!.steps.map((_, i) => backOf(l.units[0]!, deriveState(l, i + 1, 0)).split(' '));
+  expect(back(nat).map((b) => b.includes('phone'))).toEqual([true, true, false, false, true]);
+  expect(back(nat).map((b) => b.includes('stranger') || b.includes('site'))).toEqual([true, true, true, true, false]);
+  expect(back(tcpUdp).map((b) => [b.includes('web'), b.includes('voice')])).toEqual([[false, true], [false, true], [false, true], [true, false], [true, false]]);
+  expect(back(router).map((b) => ['a', 'b', 'c'].filter((r) => !b.includes(r)).join(''))).toEqual(['', '', 'b', 'bc', 'a']);
+  expect(back(vpn)[0]).toContain('vpn');
+});
+
+test('where the routers have their names the words pass under router d’s, and where they do not, in the lane', () => {
+  const e = { from: 'laptop', to: 'web' } as MessageEvent;
+  const top = (l: Lesson, w: number, h: number) => {
+    const fit = fitOf(w, h, h, false, kindOf(l.units[0]!));
+    return [fit.names, (tagAt(e, [300, 150], [80, 21], fit, w)[1] - fit.y) / fit.scale] as const;
+  };
+  const [names, at] = top(router, 769, 498);
+  expect([names, Math.round(at)]).toEqual([false, 189]);
+  expect(Math.round(top(nat, 769, 498)[1])).toBe(LANE);
+  expect(top(router, 375, 235)[1]).toBeLessThanOrEqual(LANE);
+});
+
+test('a server that stands beside the web server does not lend it the room of its own longer name', () => {
+  expect([tcpUdp, nat].map((l) => kindOf(l.units[0]!).mail)).toEqual([false, false]);
+  expect(kindOf(udp.units[0]!).mail).toBe(true);
 });

@@ -173,8 +173,8 @@ test('with reduced motion no candidate row animates; with motion it pulses (chec
     await page.emulateMedia({ reducedMotion });
     await open(page, `${PATH}?step=3`);
     await setSpeed(page, '1×');
-    // With motion the step plays on arrival. With reduced motion it lands complete, so the replay icon plays it, with its waits and no motion.
-    if (reducedMotion === 'reduce') await replayButton(page).click();
+    // The two rows are marked from the step's start (D34), which may be over by now, so the replay icon plays it again; under reduced motion with its waits and no motion.
+    await replayButton(page).click();
     const cell = page.locator('.tpanel tr[data-candidate] > td').first();
     await expect(cell).toBeVisible({ timeout: 30_000 });
     return cell.evaluate((td) => getComputedStyle(td).animationName);
