@@ -107,8 +107,8 @@ function FinishedMarker() {
  * `?step=` link. Every move is recorded as progress; Practice is never saved.
  *
  * Keys (`useLessonShortcuts`): Space plays all or pauses, → does what the forward button does wherever it stays in the lesson, ← goes back. A polite
- * live region says each step's title and, as it plays, its latest message,
- * then any table changes since (`stepAnnouncement`).
+ * live region says each step's title and, as they play, its messages, notes and
+ * table changes, each once (`stepAnnouncement`).
  *
  * Two things live in memory only, for as long as the page is open: the units
  * the learner has opened (a many-unit lesson's list ticks them) and the Practice picks, per
@@ -133,6 +133,12 @@ export function LessonConsole({ trackId, trackTitle, lesson, entry, total, next,
   const reducedMotion = useReducedMotion();
   const trackUrl = `/tracks#${trackId}`;
   const go = useCallback((target: Position) => dispatch({ type: 'go', position: target }), [dispatch]);
+  // How often a step has started again (a replay, Play all from where the reader is, a jump to the step shown): what the
+  // live region said for it is then said again, so its sentences are new elements.
+  const [playedTo, setPlayedTo] = useState({ position, eventIndex, run: 0 });
+  if (playedTo.position !== position || playedTo.eventIndex !== eventIndex) {
+    setPlayedTo({ position, eventIndex, run: eventIndex < playedTo.eventIndex ? playedTo.run + 1 : playedTo.run });
+  }
 
   // A jump whose button leaves with the old position (Resume, the end row's next unit) hands focus to the explanation.
   const explanation = useRef<HTMLElement>(null);
@@ -317,13 +323,12 @@ export function LessonConsole({ trackId, trackTitle, lesson, entry, total, next,
   const latest = derived.log.at(-1);
   const fresh = latest !== undefined && derived.events.some((e) => e.id === latest.eventId) ? latest : null;
   const step = slot.kind === 'step' ? unit.steps[slot.step - 1]! : null;
-  // At a step: its title, the latest row it has played, then any table changes since (stepAnnouncement). Elsewhere: the
-  // place's name.
-  const moved = step === null ? resumeLabel(lesson, position) : stepAnnouncement(step.title, derived, lesson);
+  // At a step: its title, then each row and table change as it plays (stepAnnouncement). Elsewhere: the place's name.
   // A lesson opened in place says its own line first (D26 section 5), and "Opening ..." while the data is on its way; the next move says what it does today.
   const [lead, setLead] = useState<Arrived | null>(null);
   const opening = wait !== null && wait.phase === 'tape' ? `Opening ${wait.title}.` : null;
-  const announcement = opening ?? (lead !== null && position === 0 ? lead.text : moved);
+  const line = opening ?? (lead !== null && position === 0 ? lead.text : step === null ? resumeLabel(lesson, position) : null);
+  const said = line !== null ? [{ id: line, text: line }] : stepAnnouncement(step!.title, derived, lesson);
   // A step may say what its empty log means (How the Internet Works' quiet first steps); otherwise, and always at the Overview,
   // the unit's log says it, as the mockups' log does before anything has played.
   const idle = (step === null ? undefined : step.idle) ?? unit.scene.log.idle ?? IDLE;
@@ -463,8 +468,11 @@ export function LessonConsole({ trackId, trackTitle, lesson, entry, total, next,
           fold={{ open: logOpen, onToggle: toggleLog }}
         />
       </main>
-      <p className="sr-only" aria-live="polite" data-announce="">
-        {announcement}
+      {/* Not atomic: a screen reader is given only the sentences added, not the whole step again. */}
+      <p className="sr-only" aria-live="polite" aria-atomic="false" data-announce="">
+        {said.map(({ id, text }, i) => (
+          <span key={`${position}:${playedTo.run}:${id}`}>{i > 0 ? ` ${text}` : text}</span>
+        ))}
       </p>
     </div>
   );

@@ -18,12 +18,14 @@ function said(lesson: Lesson, position: Position, played: number): string {
   const derived = deriveState(lesson, position, played);
   if (derived.slot.kind !== 'step') throw new Error(`Position ${position} is not a step.`);
   const unit = lesson.units[derived.unit]!;
-  return stepAnnouncement(unit.steps[derived.slot.step - 1]!.title, derived, lesson);
+  return stepAnnouncement(unit.steps[derived.slot.step - 1]!.title, derived, lesson)
+    .map((part) => part.text)
+    .join(' ');
 }
 
 test('before any event plays, a step says its title alone', () => {
-  expect(said(FIXTURE, 2, 0)).toBe('Neighbor Reply');
-  expect(said(FIXTURE, 3, 0)).toBe('Table Lookup');
+  expect(said(FIXTURE, 2, 0)).toBe('Neighbor Reply.');
+  expect(said(FIXTURE, 3, 0)).toBe('Table Lookup.');
 });
 
 test("a message's words come after the title, and a table change after them, not instead of them", () => {
@@ -36,15 +38,23 @@ test('with no row played yet, the title is followed by the table changes so far'
   expect(said(TWO, 3, 2)).toBe('Table Lookup. The router finds the laptop in its table. The row is still there.');
 });
 
-test('a row played after a table change is the latest thing said: the change before it is not repeated', () => {
-  expect(said(FIXTURE, 3, 2)).toBe('Table Lookup. The router already knows the laptop.');
-  expect(said(TWO, 3, 3)).toBe('Table Lookup. The router already knows the laptop.');
+test('every row and table change stays, in the order they played, and each part keeps its id and words as the next is added', () => {
+  expect(said(FIXTURE, 3, 2)).toBe('Table Lookup. The router finds the laptop in its table. The router already knows the laptop.');
+  expect(said(TWO, 3, 3)).toBe('Table Lookup. The router finds the laptop in its table. The row is still there. The router already knows the laptop.');
+  // What a screen reader is given is what is new: the parts before must not change.
+  for (const [position, count] of [[2, 3], [3, 3]] as const) {
+    const unit = TWO.units[0]!;
+    const parts = (played: number) => stepAnnouncement(unit.steps[position - 1]!.title, deriveState(TWO, position, played), TWO);
+    for (let played = 1; played <= count; played++) expect(parts(played).slice(0, parts(played - 1).length)).toEqual(parts(played - 1));
+    expect(new Set(parts(count).map((p) => p.id)).size).toBe(parts(count).length);
+    expect(parts(count)).toHaveLength(count + 1);
+  }
 });
 
 test('two table changes in a row are both said, in order, each as its own sentence', () => {
-  // t-check's summary has no full stop, so one is added before the next sentence; the last part is left as written.
+  // t-check's summary has no full stop, so one is added.
   expect(said(TWO, 2, 3)).toBe(
-    'Neighbor Reply. The router answers the laptop. The router remembers the laptop. The router checks the row it wrote',
+    'Neighbor Reply. The router answers the laptop. The router remembers the laptop. The router checks the row it wrote.',
   );
   expect(said(TWO, 2, 2)).toBe('Neighbor Reply. The router answers the laptop. The router remembers the laptop.');
 });
@@ -56,9 +66,9 @@ test('a jump (go, next or prev) says only where it lands, even after steps full 
   const reducer = createPlaybackReducer(TWO);
   // Table Lookup played through, as a hand-played step leaves it.
   const played: PlaybackState = { position: 3, eventIndex: 3, mode: 'idle', speed: 1 };
-  expect(sayState(reducer(played, { type: 'next' }))).toBe('Lost Message');
-  expect(sayState(reducer(played, { type: 'prev' }))).toBe('Neighbor Reply');
-  expect(sayState(reducer(played, { type: 'go', position: 3 }))).toBe('Table Lookup');
+  expect(sayState(reducer(played, { type: 'next' }))).toBe('Lost Message.');
+  expect(sayState(reducer(played, { type: 'prev' }))).toBe('Neighbor Reply.');
+  expect(sayState(reducer(played, { type: 'go', position: 3 }))).toBe('Table Lookup.');
 });
 
 test('Pause, which plays the rest of the step at once, says it by the same rule', () => {
@@ -69,7 +79,7 @@ test('Pause, which plays the rest of the step at once, says it by the same rule'
   const paused = reducer(running, { type: 'toggle' });
   expect(paused.mode).toBe('idle');
   expect(sayState(paused)).toBe(
-    'Neighbor Reply. The router answers the laptop. The router remembers the laptop. The router checks the row it wrote',
+    'Neighbor Reply. The router answers the laptop. The router remembers the laptop. The router checks the row it wrote.',
   );
 });
 
@@ -82,22 +92,23 @@ test("DHCP's Acknowledge, once played, says the ACK and then what the lease tabl
   );
 });
 
-/** What the live region says at a step of `lesson`, by the step's id, after its first `played` events (all of them by default). */
-function saidAt(lesson: Lesson, id: string, played?: number): string {
+/** The last sentence said at a step of `lesson`, by the step's id, after its first `played` events (all of them by default). */
+function lastSaidAt(lesson: Lesson, id: string, played?: number): string {
   const at = positionOf(lesson, 0, 'step', lesson.units[0]!.steps.findIndex((s) => s.id === id) + 1);
-  return said(lesson, at, played ?? stepEvents(lesson, at).length);
+  const derived = deriveState(lesson, at, played ?? stepEvents(lesson, at).length);
+  return stepAnnouncement('Title', derived, lesson).at(-1)!.text;
 }
 
 test('a message whose words do not name its sender is said with it, as the log shows it beside them', () => {
-  expect(saidAt(router, 'no-route')).toBe('No Route. From Router a: Sends a destination unreachable message back.');
+  expect(lastSaidAt(router, 'no-route')).toBe('From Router a: Sends a destination unreachable message back.');
 });
 
 test('a message whose words begin with its sender does not say it twice', () => {
-  expect(saidAt(router, 'hop-by-hop')).toBe('Hop by Hop. Router c passes it straight to the server.');
-  expect(saidAt(router, 'one-way-out')).toBe('One Way Out. Your router swaps in its own public address.');
-  expect(saidAt(router, 'most-specific')).toBe('Most Specific Route. The provider’s router passes it to router b.');
+  expect(lastSaidAt(router, 'hop-by-hop')).toBe('Router c passes it straight to the server.');
+  expect(lastSaidAt(router, 'one-way-out')).toBe('Your router swaps in its own public address.');
+  expect(lastSaidAt(router, 'most-specific')).toBe('The provider’s router passes it to router b.');
 });
 
 test('a reply says who it is from too', () => {
-  expect(saidAt(whatIsImap, 'folder-selection', 2)).toBe('Folder Selection. From Your mailbox: Replies * 2 EXISTS: the inbox holds 2 messages.');
+  expect(lastSaidAt(whatIsImap, 'folder-selection', 2)).toBe('From Your mailbox: Replies * 2 EXISTS: the inbox holds 2 messages.');
 });
