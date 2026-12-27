@@ -112,6 +112,7 @@ Everything else in the line is the lesson's own sentence, table title, tag or ce
 - **MAC Address's line has the table's title, "Who keeps the frame", for every look**, so its first row says little.
 - **OSI Model's step 10**: with three devices the count goes to a row of its own, and the sentence starts one row lower than in the beats before.
 - **The three longest steps of Load Balancers** and OSI Model's step 10 are at the 20 s limit.
+- **At 568×320**, the smallest phone on its side, Firewalls' pane is 68px high and the top 2px of the line's first row is cut, whatever it says. Not fixed.
 - **A screen reader** hears each message once and each table change after it, by the rules in `announce.ts`, as before. Where two or more table changes follow each other (MAC Address's steps 2, 4 and 5, Switch's 3 and 5), the live region says the earlier ones again with each new one, now a few seconds apart where they used to run together.
 
 ## "Hears it", for the owner of the lesson
