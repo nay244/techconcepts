@@ -1511,9 +1511,11 @@ a.outline__lesson:hover {
   .explain__marks--long {
     white-space: normal;
   }
+  /* An inline block, so a line can break between two; its own height, 18px, as a short run's. */
   .explain__marks--long a {
     display: inline-block;
     padding-block: 0;
+    line-height: 18px;
   }
 }
 

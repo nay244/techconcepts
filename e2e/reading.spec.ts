@@ -424,3 +424,48 @@ for (const { path } of LESSONS) {
     expect(found).toEqual([]);
   });
 }
+
+// F31, the phone's source numbers: a run that wraps still gives each number a box a finger can find.
+for (const { path } of LESSONS.filter(({ path }) => path === '/networking/tcp-udp')) {
+  test(`F31: each number of a long run on ${path} is 18px tall, whole and clear of the others at 375 and 320, Go deeper open`, async ({ page }) => {
+    test.slow();
+    const found: string[] = [];
+    let measured = 0;
+    for (const width of [375, 320]) {
+      await page.setViewportSize({ width, height: 812 });
+      await open(page, path);
+      const steps = await stepCount(page);
+      for (let at = 0; at <= steps + 1; at += 1) {
+        if (at > 0) await moveBy(page, () => nextButton(page).click());
+        await page.locator('.console__guide details:not([open]) > summary').evaluateAll((all) => all.forEach((s) => (s as HTMLElement).click()));
+        await settledFrame(page);
+        const read = await page.locator('.console__explain').evaluate(
+          (words, place) => {
+            const links = [...words.querySelectorAll('.explain__marks--long a')].filter((a) => a.getClientRects().length > 0);
+            const bad: string[] = [];
+            const boxes = links.map((a) => a.getBoundingClientRect());
+            links.forEach((a, i) => {
+              const b = boxes[i]!;
+              const name = `${place}: ${a.textContent}`;
+              if (b.height < 18) bad.push(`${name} is ${b.height.toFixed(1)}px tall`);
+              // A number cut in two has its characters on two lines.
+              const range = document.createRange();
+              range.selectNodeContents(a);
+              if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) bad.push(`${name} is cut in two`);
+              for (let j = 0; j < i; j += 1) {
+                const o = boxes[j]!;
+                if (Math.min(b.right, o.right) - Math.max(b.left, o.left) > 0.5 && Math.min(b.bottom, o.bottom) - Math.max(b.top, o.top) > 0.5) bad.push(`${name} overlaps ${links[j]!.textContent}`);
+              }
+            });
+            return { bad, count: links.length };
+          },
+          `${width}, place ${at}`,
+        );
+        found.push(...read.bad);
+        measured += read.count;
+      }
+    }
+    expect(measured).toBeGreaterThan(0);
+    expect(found).toEqual([]);
+  });
+}
