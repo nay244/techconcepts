@@ -131,7 +131,9 @@ async function worst(page: Page, fullPage = true, over = false): Promise<{ text:
         const fg = lum(colour.match(/\d+/g)!.slice(0, 3).map(Number));
         let low = 21;
         for (const [x, y, w, h] of rects) {
-          const data = g.getImageData(Math.round(x!) + 1, Math.round(y!) + 1, Math.max(1, Math.round(w!) - 2), Math.max(1, Math.round(h!) - 2)).data;
+          // Whole rows inside the line box only: a box that starts part way down a pixel does not reach the row above it.
+          const top = Math.ceil(y!) + 1;
+          const data = g.getImageData(Math.round(x!) + 1, top, Math.max(1, Math.round(w!) - 2), Math.max(1, Math.floor(y! + h!) - 1 - top)).data;
           for (let i = 0; i < data.length; i += 4 * 7) low = Math.min(low, ratio(fg, lum([data[i]!, data[i + 1]!, data[i + 2]!])));
         }
         return { text, ratio: low, need: 4.5 };

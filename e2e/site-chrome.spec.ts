@@ -210,6 +210,52 @@ test.describe('the header and the footer', () => {
     }
   });
 
+  for (const width of [320, 375]) {
+    test(`F32: with the text at 200% and ${width} wide, no page scrolls sideways, and every link and the switch show whole and can be pressed`, async ({ page }) => {
+      await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => (document.documentElement.style.fontSize = '200%')));
+      for (const path of PAGES) {
+        await visit(page, path, width, 812);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${path}: sideways`).toBeLessThanOrEqual(0);
+        const parts = page.locator('.site-head a, .site-head button');
+        await expect(parts).toHaveCount(5);
+        // Polled: on a lesson the console moves down once the header's height has been measured.
+        await expect
+          .poll(
+            () =>
+              parts.evaluateAll((all) =>
+                all.flatMap((el) => {
+                  const r = el.getBoundingClientRect();
+                  const what = el.getAttribute('aria-label') ?? el.textContent!.trim();
+                  const bad: string[] = [];
+                  if (r.width < 43.9 || r.height < 43.9) bad.push('small');
+                  if (r.left < 0 || r.right > document.documentElement.clientWidth + 0.5 || r.top < 0) bad.push('outside');
+                  if (el.scrollWidth > el.clientWidth + 1 && el.tagName === 'A' && el.clientWidth > 0) bad.push('cut');
+                  // Whole and on top: what is painted at its middle and near each edge is itself (not the corners: the switch is round).
+                  for (const [x, y] of [[0.5, 0.5], [0.5, 0.15], [0.5, 0.85], [0.1, 0.5], [0.9, 0.5]]) {
+                    const hit = document.elementFromPoint(r.left + r.width * x!, r.top + r.height * y!);
+                    if (!el.contains(hit)) bad.push(`covered by ${hit?.tagName}.${hit?.getAttribute('class')}`);
+                  }
+                  return bad.map((b) => `${what}: ${b}`);
+                }),
+              ),
+            { message: path },
+          )
+          .toEqual([]);
+        // And the header stands clear of what follows it.
+        const gap = await page.evaluate(() => {
+          const head = document.querySelector('.site-head')!;
+          const links = Math.max(...[...head.querySelectorAll('a, button')].map((a) => a.getBoundingClientRect().bottom));
+          return head.getBoundingClientRect().bottom - links;
+        });
+        expect(gap, `${path}: the links stay inside the header`).toBeGreaterThanOrEqual(-0.5);
+        // Home's scene is pulled up under the header by the header's own height, so it starts at the window's top.
+        if (path === '/') await expect.poll(() => page.evaluate(() => document.querySelector('.stage')!.getBoundingClientRect().top), 'the scene under the header').toBeCloseTo(0, 0);
+      }
+      await page.locator('.site-nav a', { hasText: 'About' }).click();
+      await expect(page).toHaveURL(/\/about$/);
+    });
+  }
+
   for (const path of ['/', LESSON]) {
     test(`15: on ${path} Tab goes skip link, mark, three links, switch; the skip link shows above the header and leads past it`, async ({ page }) => {
       await visit(page, path, 1440, 900);

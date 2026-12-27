@@ -29,8 +29,8 @@
     'low low guide';
   gap: 12px;
   /* The site's header (69px here) stands over the page, so the console is the window less that. */
-  height: calc(100vh - 69px);
-  height: calc(100dvh - 69px);
+  height: calc(100vh - var(--head-h, 69px));
+  height: calc(100dvh - var(--head-h, 69px));
   padding: 12px;
   overflow: hidden;
   /* No background of its own: the body's blueprint dot grid (global.css) shows
@@ -42,9 +42,10 @@
 /* A focused element scrolled into view on the stacked page (JavaScript off under 1100px, a phone on its side) keeps the
    header's height above it. Where the page does not scroll this changes nothing. */
 :root:has(.console) {
-  scroll-padding-top: 69px;
+  scroll-padding-top: var(--head-h, 69px);
 }
-/* The header here is 69px at every width, which every height below counts on (prototypes/d27-cases.md S3). */
+/* The header here is 69px at every width, which every height below counts on (prototypes/d27-cases.md S3). With the text
+   enlarged its links wrap and it is taller: the header then hands its height on as --head-h (F32, SiteHeader.astro). */
 body:has(.console) .site-head {
   --head-h: 69px;
 }
@@ -2000,7 +2001,7 @@ button.explain__term[aria-expanded='true'] { border-color: var(--ink-strong); }
     grid-template-rows: auto;
     grid-template-areas: none;
     height: auto;
-    min-height: calc(100vh - 69px);
+    min-height: calc(100vh - var(--head-h, 69px));
     overflow: visible;
   }
   .console__top,
@@ -2093,22 +2094,24 @@ button.explain__term[aria-expanded='true'] { border-color: var(--ink-strong); }
    layout above, where everything can still be reached by scrolling. */
 @media (max-width: 760px), (max-width: 899px) and (min-height: 600px), (max-width: 1099px) and (orientation: portrait) {
   :root.js .console {
-    --ph-top: calc(69px + 36px);
-    --ph-stage: 34dvh;
+    --ph-top: calc(var(--head-h, 69px) + 36px);
+    /* A header grown with enlarged text (F32) takes its extra height from the scene, not from the words. */
+    --ph-extra: calc(var(--head-h, 69px) - 69px);
+    --ph-stage: max(min(34dvh, 96px), calc(34dvh - var(--ph-extra)));
     --ph-line: 36px;
     --ph-tabs: 44px;
     --ph-side: 0px;
     --ph-ctl: calc(64px + env(safe-area-inset-bottom));
     display: block;
-    height: calc(100vh - 69px);
-    height: calc(100dvh - 69px);
+    height: calc(100vh - var(--head-h, 69px));
+    height: calc(100dvh - var(--head-h, 69px));
     min-height: 0;
     padding: 0;
     overflow: hidden;
   }
   /* Reading (Learn, Practice): the words get the room, and the scene stays as a reference. */
   :root.js .console[data-reading] {
-    --ph-stage: 18dvh;
+    --ph-stage: max(min(18dvh, 64px), calc(18dvh - var(--ph-extra)));
   }
   :root.js .console__panel {
     border-width: 0;
@@ -2119,9 +2122,9 @@ button.explain__term[aria-expanded='true'] { border-color: var(--ink-strong); }
   /* The top bar: the mark, the lesson's name and where you are in it, and the theme button. */
   :root.js .console__top {
     position: fixed;
-    inset: 69px 0 auto;
+    inset: var(--head-h, 69px) 0 auto;
     flex-wrap: nowrap;
-    height: calc(var(--ph-top) - 69px);
+    height: calc(var(--ph-top) - var(--head-h, 69px));
     border-bottom: 1px solid var(--line-strong);
   }
   :root.js .console__top > * {
@@ -2663,8 +2666,8 @@ button.explain__term[aria-expanded='true'] { border-color: var(--ink-strong); }
   /* The scene takes more of a taller screen. The words, the outline, the log and the controls share one centred
      column, narrow enough to read. */
   :root.js .console {
-    --ph-top: calc(69px + 44px);
-    --ph-stage: 40dvh;
+    --ph-top: calc(var(--head-h, 69px) + 44px);
+    --ph-stage: max(min(40dvh, 96px), calc(40dvh - var(--ph-extra)));
     --ph-line: 40px;
     --ph-tabs: 48px;
     --ph-col: 520px;
@@ -2705,8 +2708,8 @@ button.explain__term[aria-expanded='true'] { border-color: var(--ink-strong); }
       'top guide'
       'stage guide'
       'low low';
-    height: calc(100vh - 69px);
-    height: calc(100dvh - 69px);
+    height: calc(100vh - var(--head-h, 69px));
+    height: calc(100dvh - var(--head-h, 69px));
     min-height: 0;
     padding: 12px;
     overflow: hidden;

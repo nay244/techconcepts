@@ -47,6 +47,16 @@ const currentOf = (l: (typeof links)[number]) => (current !== l.key ? undefined 
   // The theme button. Without JavaScript it cannot work, so BaseLayout's <noscript> style hides it.
   const themeButton = document.getElementById('theme-toggle');
   if (themeButton) wireThemeToggle(themeButton);
+
+  // Pages lay themselves out under a header of --head-h (Home's stage, the Lesson page's console). With the text enlarged
+  // the links wrap and it is taller, so its height is handed on (F32). At 100% nothing is set.
+  const head = document.querySelector<HTMLElement>('.site-head')!;
+  new ResizeObserver(() => {
+    const root = document.documentElement.style;
+    const height = head.getBoundingClientRect().height;
+    if (height > parseFloat(getComputedStyle(head).minHeight) + 0.5) root.setProperty('--head-h', `${height}px`);
+    else root.removeProperty('--head-h');
+  }).observe(head);
 </script>
 
 <style is:global>
@@ -112,7 +122,8 @@ const currentOf = (l: (typeof links)[number]) => (current !== l.key ? undefined 
     display: flex;
     flex: none;
     align-items: center;
-    height: var(--head-h);
+    /* A minimum, not a height: with the text enlarged the links wrap and the header grows with them (F32). */
+    min-height: var(--head-h);
     padding-inline: var(--edge);
     color: var(--text);
   }
@@ -139,6 +150,8 @@ const currentOf = (l: (typeof links)[number]) => (current !== l.key ? undefined 
   }
   .site-head .site-nav {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     gap: clamp(2px, 1.4vw, 22px);
     margin-left: auto;
   }
