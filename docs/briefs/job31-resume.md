@@ -15,7 +15,8 @@ Also from D35:
 
 - Browser tests at `ba05b2c`: 1,776 passed, 326 skipped, 18 failed. One is the footer above. The other 17 are Home's, in the `reduced-motion` project, which CI does not run; whether they also fail on `redesign` is not measured. The ones read press Play, which Home hides for a reader who asks for less motion. Settle it in the sweep: skip those cases there, or fix Home.
 - Settled: no callouts in the drawing on the smallest phones (they were 5 to 6px); the repeated announcements are F34.
-- To decide: "hears" in MAC Address, DHCP's drawing and Switch (the designer proposes "receives", about 20 places, a lesson change with its own fact-check); Switch step 1, where the frame leaves by every port before the line says the table had no entry.
+- Decided on 2026-12-27: "hears" stays in MAC Address, DHCP and Switch. It is the ordinary word for a radio in range, the sentences passed their fact-check, and it explains nothing by a comparison. Switch's step 1 keeps its order: its sentence says why the frame went out of every port, and it passed too.
+- Under way since 2026-12-27: D35's unit run, fact-check and review; B49 with F31, F32 and F34 on `redesign-sweep` (`.superpowers/wt/sweep`).
 
 ## Good to know
 
