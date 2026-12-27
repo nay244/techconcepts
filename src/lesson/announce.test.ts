@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import dhcp from '../content/lessons/dhcp';
+import { getEntries, getLesson } from '../content/registry';
 import whatIsImap from '../content/lessons/what-is-imap';
 import router from '../content/lessons/router';
 import type { Lesson } from '../content/schema';
@@ -111,4 +112,30 @@ test('a message whose words begin with its sender does not say it twice', () => 
 
 test('a reply says who it is from too', () => {
   expect(lastSaidAt(whatIsImap, 'folder-selection', 2)).toBe('From Your mailbox: Replies * 2 EXISTS: the inbox holds 2 messages.');
+});
+
+test('in every step of every lesson each event adds one sentence after the ones already there, and changes none of them', () => {
+  const slugs = new Set(['how-the-internet-works', 'networking'].flatMap((track) => getEntries(track).flatMap((e) => (getLesson(e.slug) === undefined ? [] : [e.slug]))));
+  expect(slugs.size).toBeGreaterThanOrEqual(30);
+  let steps = 0;
+  for (const slug of slugs) {
+    const lesson = getLesson(slug)!;
+    lesson.units.forEach((unit, u) => {
+      unit.steps.forEach((step, i) => {
+        const at = positionOf(lesson, u, 'step', i + 1);
+        const events = stepEvents(lesson, at).length;
+        let before = stepAnnouncement(step.title, deriveState(lesson, at, 0), lesson);
+        for (let played = 1; played <= events; played++) {
+          const now = stepAnnouncement(step.title, deriveState(lesson, at, played), lesson);
+          const where = `${slug} ${step.id} after ${played}`;
+          expect(now.slice(0, before.length), where).toEqual(before);
+          expect(now, where).toHaveLength(before.length + 1);
+          expect(new Set(now.map((p) => p.id)).size, where).toBe(now.length);
+          before = now;
+        }
+        steps += 1;
+      });
+    });
+  }
+  expect(steps).toBeGreaterThan(120);
 });
