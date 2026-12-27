@@ -1,6 +1,31 @@
 # Fact-check: the line beside the drawings, eight Networking lessons (D35)
 
-Checked 2026-12-27 by `claude-opus-5-6`, on branch `redesign-beats4` at `2c92501`. **84 strings: 83 ✅, 1 ❌.** The one failure is in Firewalls, and it shows in three steps: "Visitor to Firewall". Switch, DHCP, MAC Address, OSI Model, Load Balancers, IP Address and Subnetting have none.
+Checked 2026-12-27 by `claude-opus-5-6`, on branch `redesign-beats4` at `2c92501`. **Now, at `8808d93`: 83 strings, 83 ✅, 0 ❌** (the re-check, next). **First check: 84 strings: 83 ✅, 1 ❌.** The one failure was in Firewalls, and it showed in three steps: "Visitor to Firewall". Switch, DHCP, MAC Address, OSI Model, Load Balancers, IP Address and Subnetting had none.
+
+## Re-check, 2026-12-27
+
+Checked by `claude-opus-5-6`, on branch `redesign-beats4` at `8808d93`: every string and moment that `git diff 4cbf5a3..8808d93 -- src` changes. **The failure is closed, and so is remark 1. 6 rows judged: 6 ✅, 0 ❌.** The strings are 83 now, not 84: "Visitor to Firewall" is gone, and the words in its place were counted already. Everything from "What was checked" down is the first report, as it was.
+
+**How the changes were found.** The line and the window were drawn from the code before the fix and after it, for every step of the 30 lessons that play in beats, in each state they can be in: before an event, with it on its way, once it is taken in, at each rule as it is read and as it is said to fit or not, settled, and back from Sequence. 1,907 states: 16 differ, 14 in Firewalls and one each in What is UDP and TCP and UDP. No other lesson changes.
+
+**On the page.** `8808d93` was built, and all six Firewalls steps and the two other steps were watched to their end at 1440×900 and 390×844, played through and with Sequence and Network pressed while the first beat was on its way. In Firewalls' step 2 they were also pressed while rule 2 was being read. With less motion asked for, a step opens settled, and says what it says at its end. The sections named were opened in this run; RFC 768 and RFC 8085 are not obsoleted.
+
+| | String | When | Source | Note |
+|---|---|---|---|---|
+| ✅ | Firewalls, Visitor to Web server | steps 2, 4 and 6, from the start of the message to the first rule | Log: to 10.0.0.10:22, :23 and :443; NIST SP 800-41 §2.1.1; RFC 791 §3.1 | Who it is for. It is what step 1 says, so it no longer gives the decision away. |
+| ✅ | Firewalls, Visitor to Web server, with "Denied · rule 3" or "Denied · rule 1" and the red mark | the same steps, once the rule that fits has been said, and to the end | Log; NIST SP 800-41 §2.1.2, §5.2.2 | It was for the web server and was denied. The drawing beside it has the message at the closed gate, so nobody reads it as having got through. |
+| ✅ | Firewalls, "Visitor to Web server" and "Admin to Web server", with no decision and the mark of a new connection | steps 1 to 4, back from Sequence before the first message has landed | NIST SP 800-41 §5.2.2 | The rule list has no mark and the log no row, and the line now agrees with them. The decision comes with the log row. The same while a rule is being read: the line goes back to the message, not to a result. |
+| ✅ | Firewalls, "Web server to Visitor", with no decision | step 5, the same | NIST SP 800-41 §2.1.2 | "Allowed · known connection" comes once the reply has landed. |
+| ✅ | What is UDP, "Request" and "Sends the next 20 milliseconds." | step 3, back from Sequence before packet 5 is lost | RFC 768, Introduction | It is what the line says while the packet rides. "Lost on the way" and "This one is lost." come together, when it is, and the window's "Packet 5: lost" with them. |
+| ✅ | TCP and UDP, "Sent to your laptop", over "Sam’s packet 2 is lost on the way." | step 5, back from Sequence before packet 2 is lost | RFC 768, Introduction; RFC 8085 §3.3 | The mark no longer says it is lost before it is. The sentence still does, for about 2 s, there and in any play: remark 6. |
+
+In Firewalls' step 6 the first beat is the change to the list, which decides nothing, so its line is the same before and after the fix.
+
+**One remark more, on a string that passes.**
+
+6. **TCP and UDP, step 5: the sentence says it first.** The line cuts a lost message's sentence at its first comma or full stop until it is lost. "Sam’s packet 2 is lost on the way." has neither, so it is whole from the start; step 2's "Piece 2 is lost on the way." is the same. It is the lesson's own sentence and true of the packet, and "Sent to your laptop" beside it is true too, so nobody learns something false. It did not come with this unit, and [d35-beats.md](d35-beats.md) says so. In the lesson, "Sends voice packet 2. It is lost on the way." would be cut as UDP's is; that is a change to the lesson, with a check of its own.
+
+Remarks 2 to 5 below stand as they were.
 
 ## What was checked
 
