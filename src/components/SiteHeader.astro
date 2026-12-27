@@ -49,7 +49,7 @@ const currentOf = (l: (typeof links)[number]) => (current !== l.key ? undefined 
   if (themeButton) wireThemeToggle(themeButton);
 
   // Pages lay themselves out under a header of --head-h (Home's stage, the Lesson page's console). With the text enlarged
-  // the links wrap and it is taller, so its height is handed on (F32). At 100% nothing is set.
+  // the links wrap and it is taller, so its height is handed on (F32). At 100% nothing is set from 320 wide up; at 300 and below the links wrap even so.
   const head = document.querySelector<HTMLElement>('.site-head')!;
   new ResizeObserver(() => {
     const root = document.documentElement.style;

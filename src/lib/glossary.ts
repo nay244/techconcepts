@@ -82,7 +82,6 @@ export interface GlossaryData {
 /** The digit group's letter. */
 export const DIGITS = '0–9';
 
-
 // The shell's ids and the Glossary page's own. `letter-…` (its letters) and `def-…` (each term's definition) are reserved whole.
 const RESERVED = new Set(['main', 'menu', 'menu-panel', 'theme-toggle', 'letters', 'q', 'find', 'say', 'clear', 'hits', 'idx', 'pane', 'wire']);
 const RESERVED_PREFIXES = ['letter-', 'def-'];

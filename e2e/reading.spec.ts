@@ -361,3 +361,66 @@ for (const { path } of LESSONS) {
     expect(found).toEqual([]);
   });
 }
+
+/**
+ * F31's other half: a quick fact's value keeps its words whole. The label wraps first; where a word still does not fit
+ * beside it, the value stands under it; a word breaks only where it is wider than the whole list.
+ */
+for (const { path } of LESSONS) {
+  test(`F31: no word of a quick fact on ${path} is cut while it could stand whole, Go deeper open`, async ({ page }) => {
+    test.slow();
+    const found: string[] = [];
+    await open(page, path);
+    const steps = await stepCount(page);
+    for (let at = 0; at <= steps + 1; at += 1) {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      if (at > 0) await moveBy(page, () => nextButton(page).click());
+      for (const [width, height] of [[1440, 900], [1024, 768], [375, 812], [320, 640]] as const) {
+        await page.setViewportSize({ width, height });
+        await page.locator('.console__guide details:not([open]) > summary').evaluateAll((all) => all.forEach((s) => (s as HTMLElement).click()));
+        await settledFrame(page);
+        found.push(
+          ...(await page.locator('.console__explain').evaluate(
+            (words, place) => {
+              const bad: string[] = [];
+              for (const dl of words.querySelectorAll<HTMLElement>('.explain__facts')) {
+                if (dl.getClientRects().length === 0 || dl.clientWidth === 0) continue;
+                for (const dd of dl.querySelectorAll('dd')) {
+                  const walk = document.createTreeWalker(dd, NodeFilter.SHOW_TEXT);
+                  let node: Node | null;
+                  while ((node = walk.nextNode())) {
+                    if (node.parentElement!.closest('.sr-only, sup')) continue;
+                    // A line may break at a space, a zero-width one or a dash; anywhere else is a cut.
+                    for (const match of node.textContent!.matchAll(/[^\s\u200b\u2013-]{2,}/g)) {
+                      const range = document.createRange();
+                      const lines = new Set<number>();
+                      let long = 0;
+                      for (let i = match.index; i < match.index + match[0].length; i += 1) {
+                        range.setStart(node, i);
+                        range.setEnd(node, i + 1);
+                        const r = range.getClientRects()[0];
+                        if (!r || !r.width) continue;
+                        lines.add(Math.round(r.top));
+                        long += r.width;
+                      }
+                      if (lines.size > 1 && long <= dl.clientWidth) bad.push(`${place}: cut "${match[0]}"`);
+                    }
+                  }
+                }
+                // Under its label only where side by side does not fit.
+                if (dl.hasAttribute('data-stacked')) {
+                  dl.removeAttribute('data-stacked');
+                  if (dl.scrollWidth <= dl.clientWidth) bad.push(`${place}: stacked with room to spare`);
+                  dl.setAttribute('data-stacked', '');
+                }
+              }
+              return bad;
+            },
+            `${width}, place ${at}`,
+          )),
+        );
+      }
+    }
+    expect(found).toEqual([]);
+  });
+}

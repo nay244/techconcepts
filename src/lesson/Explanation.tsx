@@ -56,9 +56,22 @@ function kicker(lesson: Lesson, unit: Unit, slot: Slot): string {
 
 /** Facts as a list of names and values. Learn's facts cite, and show their sources' numbers; the others do not. */
 function Facts({ facts, numbers }: { facts: Array<Fact & { cite?: Citation[] }>; numbers?: Numbers }) {
+  const list = useRef<HTMLDListElement>(null);
+  // Names and values side by side, unless a long name (TLS_AES_128_GCM_SHA256) cannot stand whole beside its label: then
+  // the list puts each value under its label (console.css, data-stacked). Measured, so it happens only where needed (F31).
+  useLayoutEffect(() => {
+    const dl = list.current;
+    if (dl === null || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => {
+      dl.removeAttribute('data-stacked');
+      if (dl.scrollWidth > dl.clientWidth) dl.setAttribute('data-stacked', '');
+    });
+    observer.observe(dl);
+    return () => observer.disconnect();
+  }, [facts]);
   if (facts.length === 0) return null;
   return (
-    <dl className="explain__facts">
+    <dl className="explain__facts" ref={list}>
       {facts.map((fact, i) => (
         <Fragment key={i}>
           <dt>{fact.label}</dt>

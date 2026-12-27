@@ -1,4 +1,3 @@
-import { Fragment } from 'react';
 import type { Citation } from '../content/sources';
 import { sourceMarks } from './sourceNumbers';
 
@@ -16,12 +15,9 @@ export function Marks({ cite, numbers }: { cite: Citation[]; numbers: Numbers })
   return (
     <sup className={long ? 'explain__marks explain__marks--long' : 'explain__marks'}>
       {marks.map((mark) => (
-        <Fragment key={mark.n}>
-          <a href={mark.url} target="_blank" rel="noopener" title={mark.places} aria-label={`Source ${mark.n}: ${mark.places} (opens in a new tab)`}>
-            {mark.n}
-          </a>
-          {long ? <wbr /> : null}
-        </Fragment>
+        <a key={mark.n} href={mark.url} target="_blank" rel="noopener" title={mark.places} aria-label={`Source ${mark.n}: ${mark.places} (opens in a new tab)`}>
+          {mark.n}
+        </a>
       ))}
     </sup>
   );
