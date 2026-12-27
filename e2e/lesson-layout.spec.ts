@@ -102,12 +102,11 @@ test('2: no other page of the lesson’s header changes: one banner, one main, o
 
 // ---------------------------------------------------------------- the page (cases 6 to 10, 59)
 
-test('6: the page never scrolls, at every place of DHCP, OSI Model and What is DHCP, at the sizes of B22, in both themes', async ({ page }) => {
-  test.setTimeout(300_000);
-  for (const colorScheme of ['dark', 'light'] as const) {
-    await page.emulateMedia({ colorScheme });
-    for (const [w, h] of [[1920, 1080], [1440, 900], [1440, 889], [1366, 768], [1280, 800], [1100, 700]] as const) {
-      for (const [path, places] of [[DHCP, 8], [OSI, 13], [WHAT_DHCP, 9]] as const) {
+for (const [path, places] of [[DHCP, 8], [OSI, 13], [WHAT_DHCP, 9]] as const) {
+  test(`6: the page never scrolls, at every place of ${path}, at the sizes of B22, in both themes`, async ({ page }) => {
+    for (const colorScheme of ['dark', 'light'] as const) {
+      await page.emulateMedia({ colorScheme });
+      for (const [w, h] of [[1920, 1080], [1440, 900], [1440, 889], [1366, 768], [1280, 800], [1100, 700]] as const) {
         await at(page, w, h, path);
         for (let i = 0; i < places; i += 1) {
           await page.goto(`${path}?step=${i}`);
@@ -117,8 +116,8 @@ test('6: the page never scrolls, at every place of DHCP, OSI Model and What is D
         }
       }
     }
-  }
-});
+  });
+}
 
 test('7, 8: at 1440×900 the scene’s panel is 771×550 at (256, 161) and the drawing 769×366 at every DHCP step; the panel is 476 at 1280×800 and 452 at 1366×768', async ({ page }) => {
   for (let step = 0; step <= 5; step += 1) {

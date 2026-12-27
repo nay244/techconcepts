@@ -937,8 +937,9 @@ test.describe('the wait at 1440', () => {
   });
 
   test('a second press during the wait takes over: one fetch is left, the going mark is on the second row, the swap is to the second lesson, one new entry (D-24)', async ({ page }) => {
-    await hold(page, 'what-is-udp', 1500);
-    await hold(page, 'what-is-ip', 500);
+    // IP's wait is long enough for its checks on a busy machine and short of the page's own 2000 ms limit; UDP's answer comes after it.
+    await hold(page, 'what-is-udp', 3500);
+    await hold(page, 'what-is-ip', 1500);
     const aborted: string[] = [];
     page.on('requestfailed', (r) => {
       if (new URL(r.url()).pathname.endsWith('.json')) aborted.push(`${new URL(r.url()).pathname} ${r.failure()?.errorText}`);
@@ -952,7 +953,7 @@ test.describe('the wait at 1440', () => {
     await expect(page.locator('.console [data-going]')).toHaveCount(1);
     await expect(page).toHaveURL(/what-is-ip$/);
     // UDP's late answer must not swap anything.
-    await page.waitForTimeout(1800);
+    await page.waitForTimeout(3800);
     await expect(page).toHaveURL(/what-is-ip$/);
     expect(await page.evaluate(() => history.length)).toBe(length + 1);
     expect(aborted).toStrictEqual([`${UDP}.json net::ERR_ABORTED`]);
@@ -964,17 +965,24 @@ test.describe('the signal under reduced motion and the sheet\'s fall-back', () =
   test.use({ viewport: { width: 1440, height: 900 } });
 
   test('the signal marches only when motion is allowed; its dashes are drawn either way, and no element is named for a settle (D-6)', async ({ page }, testInfo) => {
-    await holdInPage(page, 'what-is-udp', 600);
+    await holdInPage(page, 'what-is-udp', 1700);
     await openMarked(page, TCP);
     await press(page, '.console__track a[href$="what-is-udp"]');
     await expect(page.locator('.console .signal')).toHaveCount(1);
-    const style = await page.locator('.console .signal').evaluate((el) => ({ name: getComputedStyle(el).animationName, image: getComputedStyle(el).backgroundImage }));
+    // Read in one go, so a busy machine cannot let the wait end between two readings.
+    const { style, names, mark } = await page.evaluate(() => {
+      const signal = getComputedStyle(document.querySelector('.console .signal')!);
+      const going = getComputedStyle(document.querySelector('.console__track a[href$="what-is-udp"]')!);
+      return {
+        style: { name: signal.animationName, image: signal.backgroundImage },
+        names: document.getAnimations().map((a) => (a as CSSAnimation).animationName),
+        mark: { image: going.backgroundImage, shadow: going.boxShadow },
+      };
+    });
     expect(style.image).toContain('repeating-linear-gradient');
     expect(style.name).toBe(testInfo.project.name === 'reduced-motion' ? 'none' : 'signal-march');
-    const names = await page.evaluate(() => document.getAnimations().map((a) => (a as CSSAnimation).animationName));
     expect(names.filter((n) => /settle/i.test(n))).toStrictEqual([]);
     // The going mark: the here row's ground and the edge drawn as dashes.
-    const mark = await row(page, 'what-is-udp').evaluate((el) => ({ image: getComputedStyle(el).backgroundImage, shadow: getComputedStyle(el).boxShadow }));
     expect(mark.image).toContain('repeating-linear-gradient');
     expect(mark.shadow).toBe('none');
   });
@@ -1148,7 +1156,7 @@ test.describe('the sheet at 375', () => {
   };
 
   test('a sheet row: the sheet stays open under the going mark, the signal sits on its head, the tape under it; at the swap the sheet is closed and focus is on the bar\'s name (D-7b, D-9, D-14, D-21)', async ({ page }) => {
-    await holdInPage(page, 'what-is-udp', 1000);
+    await holdInPage(page, 'what-is-udp', 1700);
     await openMarked(page, TCP);
     await openSheet(page);
     await press(page, '.outline__dialog a.outline__lesson[href$="what-is-udp"]');

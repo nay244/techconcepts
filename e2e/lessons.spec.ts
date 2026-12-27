@@ -105,13 +105,13 @@ test('4 and 5: 14 then 20 rows, the shared four in both with their own addresses
 
 // ---------------------------------------------------------------- the first screen and the bar
 
-test('7: the key, both track links and the first part are in the first screen, in every state', async ({ page }) => {
-  await visit(page);
-  const slugs = await slugsOf(page);
-  const done = Object.fromEntries(slugs.map((s) => [s, 'done' as const]));
-  const states: Saved[] = [{}, { 'what-is-udp': 3 }, { 'what-is-http': 'done' }, done, { 'load-balancers': 2 }];
-  for (const saved of states) {
-    for (const size of [PHONE, DESKTOP]) {
+for (const size of [PHONE, DESKTOP]) {
+  test(`7: the key, both track links and the first part are in the first screen at ${size.width}, in every state`, async ({ page }) => {
+    await visit(page);
+    const slugs = await slugsOf(page);
+    const done = Object.fromEntries(slugs.map((s) => [s, 'done' as const]));
+    const states: Saved[] = [{}, { 'what-is-udp': 3 }, { 'what-is-http': 'done' }, done, { 'load-balancers': 2 }];
+    for (const saved of states) {
       await visit(page, size);
       await write(page, saved);
       await page.reload();
@@ -120,8 +120,8 @@ test('7: the key, both track links and the first part are in the first screen, i
         await expect(page.locator(selector), `${selector} at ${size.width}, ${JSON.stringify(saved).slice(0, 40)}`).toBeInViewport({ ratio: 1 });
       }
     }
-  }
-});
+  });
+}
 
 test('8 and 9: each track link lands its heading under the bar, and so does the address with its anchor once the words have changed', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
