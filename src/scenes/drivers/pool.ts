@@ -96,6 +96,7 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
   function clear(): void {
     clearMoving();
     for (const r of POOL_READERS) glow[r].classList.remove('on');
+    for (const call of root.querySelectorAll('.pl-call.focus')) call.classList.remove('focus');
     for (const s of POOL_SERVERS) {
       pick[s].classList.remove('on');
       fade(quiet[s], 0);
@@ -137,7 +138,7 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
   }
 
   /** Rides `tag` along a leg of the plate, forwards or backwards, leaving a trail behind it. */
-  async function ride(tag: SVGElement, leg: Point[], back: boolean, ms: number, o: PlayOptions): Promise<void> {
+  async function ride(tag: SVGElement, leg: Point[], back: boolean, ms: number, o: PlayOptions, hold = o.hold): Promise<void> {
     const flat = (back ? [...leg].reverse() : leg).map(onScreen);
     // How far along the leg, by length on screen, each point is: the trail keeps the points the tag has passed.
     const cum = flat.map((_, i) => flat.slice(1, i + 1).reduce((sum, p, j) => sum + Math.hypot(p[0] - flat[j]![0], p[1] - flat[j]![1]), 0));
@@ -146,6 +147,10 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
     tag.setAttribute('transform', `translate(${flat[0]![0].toFixed(1)} ${flat[0]![1].toFixed(1)})`);
     fade(tag, 1);
     fade(trail, 0.9);
+    if (hold !== undefined && hold > 0) {
+      await wait(hold, o.signal);
+      if (o.signal.aborted) return;
+    }
     await animate(
       ms / o.speed,
       (k) => {
@@ -167,6 +172,9 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
       // The newest chip of the request that has just landed lights as its count goes up.
       for (const s of POOL_SERVERS) for (const el of litChips[s]) fade(el, 0);
       if (view.landed?.type === 'message') lightRequest(view.landed);
+      // One beat at a time: the server whose row changes is current.
+      const s = event.key?.toLowerCase();
+      if (view.beats !== undefined && s !== undefined && isServer(s)) health[s].closest('.pl-call')!.classList.add('focus');
       return;
     }
     clear();
@@ -192,7 +200,7 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
       pick[event.to].classList.add('on');
       await wait(PICK_MS / o.speed, o.signal);
       if (o.signal.aborted) return;
-      await ride(tag, legs[event.to], false, leg, o);
+      await ride(tag, legs[event.to], false, leg, o, 0);
     } else if (event.from === 'balancer' && isServer(event.to)) {
       await ride(tag, legs[event.to], false, leg, o);
     } else if (isServer(event.from) && event.to === 'balancer') {

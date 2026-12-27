@@ -3,7 +3,7 @@ import type { OsiSceneData } from '../../art/scenes/osi';
 import { OSI_STACKS } from '../../art/scenes/osi-stacks';
 import type { Cue, MessageEvent, NoteEvent, SceneEvent } from '../../content/schema';
 import type { DriverModule, PlayOptions, SceneDriver, SceneView } from '../driver';
-import { along, animate } from '../motion';
+import { along, animate, wait } from '../motion';
 
 /**
  * Moves the OSI Model figure (src/art/scenes/osi.ts), as the approved mockup's `show`, `rideTag` and `tick` do
@@ -182,6 +182,10 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
     // The tag sets off from the start of its cable, and rides it at an even pace, as the mockup's `rideTag`.
     const ride = rideOf(event);
     paint({ ...end, tag: ride[0]! });
+    if (o.hold !== undefined) {
+      await wait(o.hold, o.signal);
+      if (o.signal.aborted) return;
+    }
     await animate(RIDE_MS / o.speed, (k) => place(along(ride, k)), o);
   }
 

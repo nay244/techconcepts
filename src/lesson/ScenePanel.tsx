@@ -4,10 +4,11 @@ import type { FigureId } from '../art/scenes/types';
 import type { SceneEvent, Unit } from '../content/schema';
 import type { PlaybackState } from '../engine/playback';
 import { withTableEvent, type DerivedState } from '../engine/timeline';
-import { isBeat, playsInBeats } from '../scenes/beats';
+import { beatsOf, hasOwnFigure, playsInBeats } from '../scenes/beats';
 import { sceneViewOf, type PanelMark, type PlayOptions, type SceneDriver, type SceneView } from '../scenes/driver';
 import { DRIVERS } from '../scenes/drivers';
 import { SequenceView } from '../scenes/SequenceView';
+import { FigureBeats, figureFit, placeCalls } from './beats-figures';
 import { UnitPanel } from './panels/UnitPanel';
 import { backOf, SceneBeats, tagAt, TIGHT, TINY, useFit } from './SceneBeats';
 
@@ -153,7 +154,7 @@ export function ScenePanel({ unit, figure, figureData, derived, playback, reduce
   // One beat at a time (src/scenes/beats.ts, SceneBeats): where the map and the band under it stand, the play that is on, and
   // whether its message has been taken in. Learn and Practice keep the plain map.
   const step = derived.slot.kind === 'step' ? unit.steps[derived.slot.step - 1]! : null;
-  const fit = useFit(figureBox, playsInBeats(unit) && (step !== null || derived.slot.kind === 'overview'), unit, step === null ? null : derived.slot.step);
+  const fit = useFit(figureBox, playsInBeats(unit) && (step !== null || derived.slot.kind === 'overview'), unit, step === null ? null : derived.slot.step, hasOwnFigure(unit) ? figureFit : undefined);
   const [flight, setFlight] = useState<{ for: PlaybackState; taken: boolean } | null>(null);
   const tag = useRef<HTMLDivElement>(null);
   const seat = useRef<[number, number] | null>(null);
@@ -211,7 +212,7 @@ export function ScenePanel({ unit, figure, figureData, derived, playback, reduce
         : {}),
     });
     // A note, or a look in a table, brings what it brings as it starts.
-    if (scene.beats !== undefined) setFlight({ for: playback, taken: pending.type !== 'message' && isBeat(pending) });
+    if (scene.beats !== undefined) setFlight({ for: playback, taken: pending.type !== 'message' && beatsOf(unit)(pending) });
     return () => {
       controller.abort();
       if (running.current === controller) running.current = null;
@@ -219,7 +220,13 @@ export function ScenePanel({ unit, figure, figureData, derived, playback, reduce
       seat.current = null;
       setFlight(null);
     };
-  }, [view, scene, playback, pending, reducedMotion, figureData]);
+  }, [view, unit, scene, playback, pending, reducedMotion, figureData]);
+
+  // The words of a figure of its own, where the fit has them; as they are drawn at Learn and in Practice.
+  useLayoutEffect(() => {
+    const svg = figureBox.current?.querySelector<SVGSVGElement>('svg[data-figure]');
+    if (svg != null && hasOwnFigure(unit)) placeCalls(svg, fit);
+  }, [fit, unit, figureData]);
 
   // The next lesson may play as it always has: React clears the figure's sizes and leaves an empty style, which goes too.
   useLayoutEffect(() => {
@@ -296,6 +303,7 @@ export function ScenePanel({ unit, figure, figureData, derived, playback, reduce
             ? {}
             : {
                 'data-beats': fit.names ? 'names' : 'full',
+                'data-own': fit.own?.lines,
                 'data-side': fit.side ? '' : undefined,
                 'data-low': fit.low ? '' : undefined,
                 'data-line': fit.line !== 'full' ? fit.line : undefined,
@@ -306,12 +314,14 @@ export function ScenePanel({ unit, figure, figureData, derived, playback, reduce
                 'data-tiny': fit.scale < TINY ? '' : undefined,
                 'data-room': fit.room,
                 'data-close': fit.close ? '' : undefined,
-                'data-back': backOf(unit, derived),
-                style: { '--fig-top': `${fit.top}px`, '--fig-shift': `${fit.shift}px`, '--fig-height': `${fit.height}px`, '--per-px': 1 / fit.scale, '--name-l': `${fit.nameShift.laptop / fit.scale}px`, '--name-d': `${fit.nameShift.down / fit.scale}px`, '--name-s': `${fit.nameShift.server / fit.scale}px`, '--name-r': `${fit.spare / fit.scale}px` } as CSSProperties,
+                'data-back': fit.own === undefined ? backOf(unit, derived) : undefined,
+                style: { '--fig-top': `${fit.top}px`, '--fig-shift': `${fit.shift}px`, '--fig-height': `${fit.height}px`, ...(fit.own === undefined ? {} : { '--fig-width': `${fit.own.width}px` }), '--per-px': 1 / fit.scale, '--name-l': `${fit.nameShift.laptop / fit.scale}px`, '--name-d': `${fit.nameShift.down / fit.scale}px`, '--name-s': `${fit.nameShift.server / fit.scale}px`, '--name-r': `${fit.spare / fit.scale}px` } as CSSProperties,
               })}
         >
           {figure}
-          {fit === null || step === null ? null : (
+          {fit === null || step === null ? null : fit.own !== undefined ? (
+            <FigureBeats unit={unit} step={step} derived={derived} flight={flight?.for === playback ? pending : null} taken={flight?.for === playback && flight.taken} rule={shownMarks.at(-1)} fit={fit} />
+          ) : (
             <SceneBeats
               unit={unit}
               step={step}

@@ -130,6 +130,7 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
   function clear(): void {
     clearMoving();
     for (const el of [laptopGlow, phoneGlow, tvGlow, ignores, ...routerLeds]) el.classList.remove('on');
+    for (const call of root.querySelectorAll('.dh-call.focus')) call.classList.remove('focus');
   }
 
   /** The lease table as the figure shows it: the board's row, the laptop's screen and its callout. */
@@ -193,6 +194,10 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
     if (event.type === 'table') {
       if (event.table === LEASES && !frames) paintLeases(rowsAfter(leasesOf(view), event));
       if (event.table === FRAMES && frames) paintFrames(rowsAfter(framesOf(view), event, MAC), splitAfter(event));
+      // One beat at a time: the device whose row changes is current, and in the lease table's the laptop is.
+      for (const call of root.querySelectorAll('.dh-call.focus')) call.classList.remove('focus');
+      const place = frames ? PLACES.find((p) => MACS[p] === event.key) : 'laptop';
+      if (view.beats !== undefined && place !== undefined) (frames ? verdictOf[place] : callout).closest('.dh-call')!.classList.add('focus');
       return;
     }
     const tag = event.type === 'message' ? tags.get(event.tag.toLowerCase().replace(' ', '-')) : undefined;
@@ -223,6 +228,13 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
       for (const place of PLACES) if (place !== from && k >= reach[place] && verdictOf[place].getAttribute('data-v') === null) verdict(place, 'Hears it', true);
     };
 
+    if (o.hold !== undefined) {
+      const start = onArc(out ? 0 : 1);
+      moveTo(tag, onScreen(start));
+      moveTo(shadow, onScreen([start[0], start[1], 0]));
+      await wait(o.hold, o.signal);
+      if (o.signal.aborted) return;
+    }
     await animate(
       RIDE_MS / o.speed,
       (k) => {

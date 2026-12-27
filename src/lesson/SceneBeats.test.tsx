@@ -27,7 +27,7 @@ import { tableMoments } from './pane-heights';
 import { backOf, fitOf, hasHeight, htmlFor, kindOf, LANE, linesOf, rowsFit, SceneBeats, tagAt, useFit, WHOLE, widthOf, wordsOf, type Fit } from './SceneBeats';
 
 /** Every lesson that plays in beats, by its unit. */
-const others = new Map(Object.values(import.meta.glob<Lesson>(['../content/lessons/*.ts', '!../content/lessons/*.test.ts'], { import: 'default', eager: true })).filter((l) => l.units.some(playsInBeats)).map((l) => [l.slug, l]));
+const others = new Map(Object.values(import.meta.glob<Lesson>(['../content/lessons/*.ts', '!../content/lessons/*.test.ts'], { import: 'default', eager: true })).filter((l) => l.figure === 'net-map' && l.units.some(playsInBeats)).map((l) => [l.slug, l]));
 
 /** D31 (prototypes/d31-network-pane.md): the Network pane one beat at a time. */
 const unit = http.units[0]!;
@@ -599,6 +599,18 @@ const during = (lesson: Lesson, id: string, taken: boolean, size: [number, numbe
   return render(<SceneBeats unit={own} step={own.steps[step]!} derived={deriveState(lesson, step + 1, index)} flight={own.steps[step]!.events[index]!} taken={taken} speed={1} fit={fitOf(...size, size[1], false, kindOf(own))} tag={createRef()} />).container;
 };
 const news = (box: Element) => [...box.querySelectorAll('dd[data-fresh]')].map((el) => el.textContent);
+
+test('back from the Sequence view while the step’s first message is on its way, its mark does not say it is lost', () => {
+  for (const [slug, n, id, mark] of [['what-is-udp', 3, 'm5', 'Request'], ['tcp-udp', 5, 's5-s2', 'Sent to your laptop']] as const) {
+    const lesson = others.get(slug)!;
+    const own = lesson.units[0]!;
+    const back = (played: number) => line(render(<SceneBeats unit={own} step={own.steps[n - 1]!} derived={deriveState(lesson, n, played)} flight={null} taken={false} speed={1} fit={fitOf(769, 498, 498, false, kindOf(own))} tag={createRef()} />).container);
+    expect(back(0)[0], slug).toBe(mark);
+    // It says what it says on its way, and once it is lost, that.
+    expect(back(0), slug).toEqual(line(during(lesson, id, false)));
+    expect(back(1)[0], slug).toBe('Lost on the way');
+  }
+});
 
 test('UDP: the packet is not said to be lost before it is, and then nothing asks for it', () => {
   expect(line(during(udp, 'm5', false)).slice(0, 4)).toEqual(['Request', 'Laptop to Voice server', '1 of 2', 'Sends the next 20 milliseconds.']);

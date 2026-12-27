@@ -38,6 +38,8 @@ const RIDE_MS = 600;
 const RIDE_MS_PER_UNIT = 9;
 /** A visit at the gate: each rule read, the arms going up before it rides on, or the stop mark's hold. */
 const READ_MS = 700;
+/** One beat at a time, a rule is on the line long enough to be read, and then with whether it fits (src/lesson/beats-figures.tsx). */
+const RULE = { read: 2000, said: 1300 };
 const ARMS_MS = 380;
 const STOP_MS = 900;
 /** A reply at the gate: the firewall finds its connection, then the gate opens. */
@@ -74,14 +76,14 @@ function routeOf(data: FirewallSceneData, name: string): Point[] {
   return data.routes[name as keyof FirewallSceneData['routes']];
 }
 
-function duration(event: SceneEvent, data: unknown): number {
+function duration(event: SceneEvent, data: unknown, beats?: readonly SceneEvent[]): number {
   const d = data as FirewallSceneData;
   // A table event has nothing to move, so it lands at once, with the event before it.
   if (event.type === 'table') return 0;
   if (isVisit(event)) {
     const { read, action } = event.check;
     const after = action === 'allow' ? ARMS_MS + rideMs(d.routes.inside) : STOP_MS;
-    return rideMs(routeOf(d, event.from)) + READ_MS * read + after + LAND_MS + GAP_MS;
+    return rideMs(routeOf(d, event.from)) + (beats === undefined ? READ_MS : RULE.read + RULE.said) * read + after + LAND_MS + GAP_MS;
   }
   if (isReply(event)) return rideMs(d.routes.inside) + KNOWN_MS + OPEN_MS + rideMs(routeOf(d, event.to)) + LAND_MS + GAP_MS;
   if (isChange(event)) return CHANGE_MS + FLASH_MS + LAND_MS + GAP_MS;
@@ -289,10 +291,14 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
   }
 
   /** A tag rides `r` in `ms`, its trail growing from `before`. */
-  function ride(tag: SVGElement, r: Ride, before: Flat[], o: PlayOptions): Promise<void> {
+  async function ride(tag: SVGElement, r: Ride, before: Flat[], o: PlayOptions): Promise<void> {
     const start = pose(r, 0);
     place(tag, start);
     drawTrail([...before, ...start.trail]);
+    if (o.hold !== undefined && before.length === 0) {
+      await wait(o.hold, o.signal);
+      if (o.signal.aborted) return;
+    }
     return animate(
       rideMs(r.world) / o.speed,
       (k) => {
@@ -319,11 +325,15 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
     for (const mark of marksOf(e.check)) {
       markRow(mark.row, 'check');
       o.onMark?.({ row: mark.row, state: 'check' });
-      await wait(READ_MS / o.speed, o.signal);
+      await wait((o.hold === undefined ? READ_MS : RULE.read) / o.speed, o.signal);
       if (o.signal.aborted) return;
       markRow(mark.row, mark.state);
       o.onMark?.(mark);
+      if (o.hold === undefined) continue;
+      await wait(RULE.said / o.speed, o.signal);
+      if (o.signal.aborted) return;
     }
+    o.onLand?.();
     lightBar(action);
     if (action === 'allow') {
       arms(true);
@@ -363,6 +373,7 @@ function create(root: SVGSVGElement, data: unknown): SceneDriver {
     focus('firewall');
     await wait(KNOWN_MS / o.speed, o.signal);
     if (o.signal.aborted) return;
+    o.onLand?.();
     lightBar('allow');
     arms(true);
     await wait(OPEN_MS / o.speed, o.signal);

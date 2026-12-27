@@ -2,6 +2,8 @@
    The callouts sit on the page's figure background, so they take the site's ink and line tokens and follow the theme;
    the parts on the plate take the lumen finish's tokens and stay the same in both themes. */
 .dh .dh-call .dh-name { font: 700 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; fill: var(--ink-strong); }
+/* The device whose row is changing, as Subnetting marks a place. */
+.dh .dh-call.focus .dh-name { fill: var(--here); }
 .dh .dh-call .dh-sub { font: 400 13px/1 var(--sans); fill: var(--muted); }
 .dh .dh-call .dh-addr { font: 500 12.5px/1 var(--mono); fill: var(--ink); }
 .dh .dh-call .dh-addr.none { fill: var(--muted); font: italic 400 13px/1 var(--sans); }

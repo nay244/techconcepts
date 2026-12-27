@@ -228,7 +228,7 @@ function sceneSvg() {
   const labels = [
     callout(boxes, [LV.x, LV.y + 1, LZ + LID_H - 8], [-22, 2], [{ cls: "fw-name", text: "Visitor" }, { cls: "fw-sub", text: "on the internet" }, { cls: "fw-addr", text: "203.0.113.50" }], { align: "end", id: "fw-call-visitor" }),
     callout(boxes, [LA.x, LA.y + LA.d / 2, LZ], [-36, 30], [{ cls: "fw-name", text: "Admin" }, { cls: "fw-sub", text: "looks after the server" }, { cls: "fw-addr", text: "198.51.100.7" }], { align: "end", id: "fw-call-admin" }),
-    callout(boxes, [BEAM.x + 6, BEAM.y, WALL_H + BEAM_H], [-26, -58], [{ cls: "fw-name", text: "Firewall" }, { cls: "fw-sub", text: "checks every visit at the gate" }], { align: "end", id: "fw-call-firewall" }),
+    callout(boxes, [BEAM.x + 6, BEAM.y, WALL_H + BEAM_H], [-26, -58], [{ cls: "fw-name", text: "Firewall" }, { cls: "fw-sub", text: "checks every connection" }], { align: "end", id: "fw-call-firewall" }),
     callout(boxes, [SV.x + SV.w, SV.y, SV_H], [40, -22], [{ cls: "fw-name", text: "Web server" }, { cls: "fw-addr", text: "10.0.0.10" }], { id: "fw-call-server" }),
     callout(boxes, [W2.x + BOARD.u + BOARD.w, W2.y + W2.d, BOARD.z + BOARD.h], [44, -6], [{ cls: "fw-name", text: "Rule list" }, { cls: "fw-sub", text: "read from the top" }], { id: "fw-call-rules" }),
   ].join("");

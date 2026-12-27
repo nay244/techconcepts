@@ -2,10 +2,10 @@
 
 Started 2026-12-25. The last plan (job 30) is in git history. **Status: the owner approved D27, D28 and D29 on 2026-12-25 ("Build it"), after one change: the track switcher's sagging, dotted lines became two equal, straight bars. The design is frozen. The build is on the branch `redesign`, cut from `revamp`.**
 
-**Where it stands (2026-12-26, stopped for the night), all on `redesign`, nothing pushed:**
+**Where it stands (2026-12-27), all on `redesign`, nothing pushed:**
 
-- **Built, reviewed and merged:** B45, B46, B47, B48; J1, all eight batches of the wording and Router's shorter log lines; D31 to D34, so all fourteen lessons of How the Internet Works and the eight Networking lessons on the network map play one beat at a time. A screen reader says who sends each message (direction 2.163).
-- **Designed and built, not yet checked or merged:** D35, the last eight lessons, on `redesign-beats4` (`.superpowers/wt/beats4`, tip `2c92501`). What is left of it, in order: [docs/briefs/job31-resume.md](docs/briefs/job31-resume.md).
+- **Built, reviewed and merged:** B45, B46, B47, B48; J1, all eight batches of the wording and Router's shorter log lines; D31 to D35, so all thirty lessons play one beat at a time. A screen reader says who sends each message (direction 2.163).
+- **Under way:** B49 with F31's first half, F32 and F34, on `redesign-sweep` (`.superpowers/wt/sweep`).
 - **To do:** B49 with F31's first half and F32, F33 (ask the owner before downloading the browsers) and F34 (a screen reader hears the step's earlier sentences again with every new one, now that beats leave time for it: say only the new one, in all lessons), then the whole site to the owner with the list of differences from the approved designs.
 - F31's second half (Switch's Learn) is done, in batch 8.
 

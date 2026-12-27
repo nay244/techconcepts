@@ -4,7 +4,7 @@ import { isBeat, playsInBeats } from '../scenes/beats';
 import { keyOf, lookOf, WINDOWS, type Row } from './beats-windows';
 
 /** D32 to D34 (prototypes/d32-beats.md, d33-beats.md, d34-beats.md): what the window beside the map shows in each lesson that plays in beats. */
-const units = Object.values(import.meta.glob<Lesson>(['../content/lessons/*.ts', '!../content/lessons/*.test.ts'], { import: 'default', eager: true })).flatMap((l) => l.units).filter(playsInBeats);
+const units = Object.values(import.meta.glob<Lesson>(['../content/lessons/*.ts', '!../content/lessons/*.test.ts'], { import: 'default', eager: true })).filter((l) => l.figure === 'net-map').flatMap((l) => l.units).filter(playsInBeats);
 const messages = (id: string): MessageEvent[] => units.find((u) => u.id === id)!.steps.flatMap((s) => s.events.filter((e): e is MessageEvent => e.type === 'message'));
 const keys = (id: string): string[] => messages(id).map((m) => `${m.id} ${m.tag}`);
 /** Every event of the unit, in order: a note or a look in a table changes the window too. */

@@ -31,6 +31,9 @@ const SENDERS: Partial<Record<Lesson['figure'], Record<string, string>>> = {
 /** What the network map calls a place, for a unit that does not name its own. */
 export const nameOnMap = (place: string): string | undefined => SENDERS['net-map']![place];
 
+/** What a figure of its own calls a place, the same way. */
+export const nameOnFigure = (figure: Lesson['figure'], place: string): string | undefined => SENDERS[figure]?.[place];
+
 /** Who stands at `place` in a unit, or undefined when nothing names it. */
 export function senderAt(lesson: Lesson, unit: number, place: string): string | undefined {
   return lesson.units[unit]!.scene.parties.find((p) => p.place === place)?.label ?? SENDERS[lesson.figure]?.[place];

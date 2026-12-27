@@ -56,10 +56,8 @@ const calloutOverlaps = (page: Page): Promise<number> =>
 /** The smallest rendered font size, in CSS px, of the callouts' MAC words and of their names. */
 const calloutSizes = (page: Page): Promise<{ mac: number; name: number }> =>
   page.evaluate(() => {
-    const svg = document.querySelector<SVGSVGElement>('svg[data-figure="switch"]')!;
-    const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
     const texts = [...document.querySelectorAll<SVGTextElement>('svg[data-figure="switch"] .sw-call text')];
-    const size = (t: SVGTextElement) => parseFloat(getComputedStyle(t).fontSize) * scale;
+    const size = (t: SVGTextElement) => parseFloat(getComputedStyle(t).fontSize) * t.getScreenCTM()!.a;
     const mac = texts.filter((t) => /MAC/.test(t.textContent ?? '')).map(size);
     const name = [...document.querySelectorAll<SVGTextElement>('svg[data-figure="switch"] .sw-name')].map(size);
     return { mac: Math.min(...mac), name: Math.min(...name) };
@@ -90,12 +88,12 @@ test('15a: at 375 and 1440, light and dark, every step played and every step ope
   }
 });
 
-test('15c: the callouts are as large as §4.2 says: at 375 the MAC words are at least 6.6px and the names 6.0px, and at 1440 the drawing is 769 wide', async ({ page }) => {
+test('15c: at 375 the callouts’ MAC words and names are 12px (D35), and at 1440 the drawing is 769 wide', async ({ page }) => {
   await page.setViewportSize(PHONE);
   await open(page, PATH);
   const phone = await calloutSizes(page);
-  expect(phone.mac, 'the MAC words at 375').toBeGreaterThanOrEqual(6.6);
-  expect(phone.name, 'the names at 375').toBeGreaterThanOrEqual(6.0);
+  expect(phone.mac, 'the MAC words at 375').toBeGreaterThanOrEqual(11.95);
+  expect(phone.name, 'the names at 375').toBeGreaterThanOrEqual(11.95);
   await page.setViewportSize(DESKTOP);
   const box = await figure(page).boundingBox();
   expect(Math.round(box!.width), 'the drawing at 1440').toBe(769);

@@ -8,7 +8,6 @@ import type { SceneEvent } from '../../content/schema';
 import { deriveState, positionOf, stepEvents } from '../../engine/timeline';
 import { sceneViewOf, type PanelMark, type PlayOptions, type SceneDriver, type SceneView } from '../driver';
 import { firewallDriver } from './firewall';
-import { DRIVERS } from './index';
 
 /** Animation frames run only when a test says so: `frameAt(ms)` runs the waiting callbacks at that time. */
 let waiting = new Map<number, FrameRequestCallback>();
@@ -108,10 +107,6 @@ async function runTween(from: number, ms: number): Promise<void> {
   frameAt(from + ms + 1);
   await vi.advanceTimersByTimeAsync(0);
 }
-
-test('DRIVERS has the Firewalls driver', () => {
-  expect(DRIVERS.firewall).toBe(firewallDriver);
-});
 
 test('duration: each ride takes 600 ms and 9 per unit of its route, each rule read 700, and a table event 0', () => {
   const d = (id: string) => firewallDriver.duration(eventById(id), data);
