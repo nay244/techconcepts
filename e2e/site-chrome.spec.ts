@@ -16,6 +16,8 @@ const PAGES = ['/', '/tracks', '/about', '/glossary', '/does-not-exist', LESSON]
 const SCHEMES = ['light', 'dark'] as const;
 type Scheme = (typeof SCHEMES)[number];
 const WIDTHS = [320, 350, 351, 375, 520, 521, 720, 721, 959, 960, 1440, 1920];
+/** `--field` of `[data-light='orange']` in src/styles/system.css, per theme. */
+const HOME_FIELD = { light: 'rgb(255, 207, 169)', dark: 'rgb(58, 27, 10)' } as const;
 /** The prototype's header colours, per theme: text, ink, the line under the current page. */
 const WORDS = {
   light: { text: 'rgb(45, 57, 66)', ink: 'rgb(16, 23, 29)', here: 'rgb(242, 117, 42)' },
@@ -188,22 +190,71 @@ test.describe('the header and the footer', () => {
   });
 
   test('every page’s footer stands under its content, one line and three 44px links, in quiet words with no box', async ({ page }) => {
-    for (const width of [320, 1440]) {
+    for (const [width, scheme] of [[320, 'light'], [1440, 'light'], [320, 'dark'], [1440, 'dark']] as const) {
       for (const path of PAGES.filter((p) => p !== LESSON)) {
-        await visit(page, path, width, 900);
+        await visit(page, path, width, 900, scheme);
         const look = await page.locator('.site-foot').evaluate((el) => {
           const cs = getComputedStyle(el);
           const main = document.querySelector('main')!.getBoundingClientRect();
           return { box: [cs.borderTopWidth, cs.backgroundColor], gap: el.getBoundingClientRect().top - main.bottom, links: [...el.querySelectorAll('a')].map((a) => a.getBoundingClientRect().height) };
         });
-        expect(look.box, `${path} ${width}`).toEqual(['0px', 'rgba(0, 0, 0, 0)']);
-        // The old page bodies keep the space the old footer left above itself, until their own units. The Lessons page is
-        // one of the new ones: its last section spaces itself.
-        if (path !== '/tracks') expect(Math.round(look.gap), `${path} ${width}`).toBe(width <= 720 ? 96 : 128);
+        // Home's footer stands in its last chapter's light (D27): the orange field of system.css. No other page has a colour behind it.
+        const ground = path === '/' ? HOME_FIELD[scheme] : 'rgba(0, 0, 0, 0)';
+        expect(look.box, `${path} ${width} ${scheme}`).toEqual(['0px', ground]);
+        if (path === '/') await expect(page.locator('.last'), `${width} ${scheme}: one field with the last chapter`).toHaveCSS('background-color', ground);
+        // The footer stands straight under main on every page: each page leaves its own space at its foot, and Home's is part
+        // of its last chapter's field (d27-home.html, d29-about.html).
+        expect(Math.round(look.gap), `${path} ${width}`).toBe(0);
         expect(Math.min(...look.links), `${path} ${width}`).toBeGreaterThanOrEqual(43.9);
       }
     }
   });
+
+  for (const width of [320, 375]) {
+    test(`F32: with the text at 200% and ${width} wide, no page scrolls sideways, and every link and the switch show whole and can be pressed`, async ({ page }) => {
+      await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => (document.documentElement.style.fontSize = '200%')));
+      for (const path of PAGES) {
+        await visit(page, path, width, 812);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${path}: sideways`).toBeLessThanOrEqual(0);
+        const parts = page.locator('.site-head a, .site-head button');
+        await expect(parts).toHaveCount(5);
+        // Polled: on a lesson the console moves down once the header's height has been measured.
+        await expect
+          .poll(
+            () =>
+              parts.evaluateAll((all) =>
+                all.flatMap((el) => {
+                  const r = el.getBoundingClientRect();
+                  const what = el.getAttribute('aria-label') ?? el.textContent!.trim();
+                  const bad: string[] = [];
+                  if (r.width < 43.9 || r.height < 43.9) bad.push('small');
+                  if (r.left < 0 || r.right > document.documentElement.clientWidth + 0.5 || r.top < 0) bad.push('outside');
+                  if (el.scrollWidth > el.clientWidth + 1 && el.tagName === 'A' && el.clientWidth > 0) bad.push('cut');
+                  // Whole and on top: what is painted at its middle and near each edge is itself (not the corners: the switch is round).
+                  for (const [x, y] of [[0.5, 0.5], [0.5, 0.15], [0.5, 0.85], [0.1, 0.5], [0.9, 0.5]]) {
+                    const hit = document.elementFromPoint(r.left + r.width * x!, r.top + r.height * y!);
+                    if (!el.contains(hit)) bad.push(`covered by ${hit?.tagName}.${hit?.getAttribute('class')}`);
+                  }
+                  return bad.map((b) => `${what}: ${b}`);
+                }),
+              ),
+            { message: path },
+          )
+          .toEqual([]);
+        // And the header stands clear of what follows it.
+        const gap = await page.evaluate(() => {
+          const head = document.querySelector('.site-head')!;
+          const links = Math.max(...[...head.querySelectorAll('a, button')].map((a) => a.getBoundingClientRect().bottom));
+          return head.getBoundingClientRect().bottom - links;
+        });
+        expect(gap, `${path}: the links stay inside the header`).toBeGreaterThanOrEqual(-0.5);
+        // Home's scene is pulled up under the header by the header's own height, so it starts at the window's top.
+        if (path === '/') await expect.poll(() => page.evaluate(() => document.querySelector('.stage')!.getBoundingClientRect().top), 'the scene under the header').toBeCloseTo(0, 0);
+      }
+      await page.locator('.site-nav a', { hasText: 'About' }).click();
+      await expect(page).toHaveURL(/\/about$/);
+    });
+  }
 
   for (const path of ['/', LESSON]) {
     test(`15: on ${path} Tab goes skip link, mark, three links, switch; the skip link shows above the header and leads past it`, async ({ page }) => {

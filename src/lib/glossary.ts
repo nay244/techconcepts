@@ -63,13 +63,6 @@ export interface GlossaryLetter {
   items: GlossaryItem[];
 }
 
-export interface GlossaryKey {
-  letter: string;
-  id: string;
-  /** Whether a letter with an item stands behind it; a key that is not live is dashed and not a link. */
-  live: boolean;
-}
-
 /** What Learn shows of an entry's definition under a lesson's term (`Explanation`'s `definitions` prop). */
 export interface LessonDefinition {
   label?: string;
@@ -80,7 +73,6 @@ export interface LessonDefinition {
 
 export interface GlossaryData {
   letters: GlossaryLetter[];
-  keys: GlossaryKey[];
   /** The page's stamp; `null` when no group has a date or there is no entry. */
   stamp: { count: number; date: string } | null;
   /** Keyed `{lesson slug}/{term id}`. */
@@ -89,8 +81,6 @@ export interface GlossaryData {
 
 /** The digit group's letter. */
 export const DIGITS = '0–9';
-/** From this many letters with an item the keys are the whole alphabet. */
-export const FULL_ALPHABET_FROM = 13;
 
 // The shell's ids and the Glossary page's own. `letter-…` (its letters) and `def-…` (each term's definition) are reserved whole.
 const RESERVED = new Set(['main', 'menu', 'menu-panel', 'theme-toggle', 'letters', 'q', 'find', 'say', 'clear', 'hits', 'idx', 'pane', 'wire']);
@@ -227,18 +217,12 @@ export function glossaryData({ groups, lessons, trackTitles, sources, dates }: G
   const order = [DIGITS, ...ALPHABET];
   const letters = order.filter((l) => byLetter.has(l)).map((letter) => ({ letter, id: letter === DIGITS ? 'letter-0-9' : `letter-${letter.toLowerCase()}`, items: byLetter.get(letter)! }));
 
-  // The keys: the live letters; from 13 of them (the digit group counts as one), the whole alphabet, dashed where empty.
-  const keys: GlossaryKey[] =
-    letters.length >= FULL_ALPHABET_FROM
-      ? [...(byLetter.has(DIGITS) ? [DIGITS] : []), ...ALPHABET].map((letter) => ({ letter, id: letter === DIGITS ? 'letter-0-9' : `letter-${letter.toLowerCase()}`, live: byLetter.has(letter) }))
-      : letters.map(({ letter, id }) => ({ letter, id, live: true }));
-
   // The stamp: the latest date over the groups that have one.
   const dated = groups.map((g) => dates[g.id] ?? null).filter((d): d is string => d !== null);
   const latest = dated.length === 0 ? null : dated.reduce((a, b) => (b > a ? b : a));
   const stamp = latest === null || entries.length === 0 ? null : { count: entries.length, date: latest };
 
-  return { letters, keys, stamp, lessonMap };
+  return { letters, stamp, lessonMap };
 }
 
 /** The `definitions` prop of one lesson's Learn: its entries of the map, keyed by term id. */

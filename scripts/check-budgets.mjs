@@ -1,4 +1,4 @@
-// Checks the built site against its page-weight budgets (launch spec §11, redesign spec §8):
+// Checks the built site against its page-weight budgets (launch spec §11):
 //   - every page's HTML is at most 250 KB gzipped;
 //   - on every lesson page, the JavaScript it loads is at most 200 KB gzipped in all.
 // A page's JavaScript is every script it runs: its <script src> files, every astro-island's component-url and
@@ -62,8 +62,8 @@ function htmlFiles(root, dir = root) {
 
 /**
  * Every page in `dist`, sorted by route. A lesson page is one at `/<track>/<lesson>` under its track,
- * `/<track>`, that is itself built: the site's lessons live there, and nothing else does. Either may be built as a
- * folder (`networking/dhcp/index.html`, `/networking/dhcp/`) or as a file (`networking/dhcp.html`,
+ * `/<track>`, that is itself built (today a redirect to that track's part of `/tracks`, which Astro writes as a page):
+ * the site's lessons live there, and nothing else does. Either may be built as a folder (`networking/dhcp/index.html`, `/networking/dhcp/`) or as a file (`networking/dhcp.html`,
  * `/networking/dhcp`), as Astro's `build.format` says.
  * @param {string} dist
  * @returns {Page[]}

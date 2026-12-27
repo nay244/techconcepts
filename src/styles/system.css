@@ -143,7 +143,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-to
 body { margin: 0; background: var(--ground); color: var(--text); font: 400 var(--t-body)/1.6 var(--sans); overflow-x: clip; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-h1, h2, h3 { color: var(--ink); font-weight: 500; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
+/* break-word: with the text enlarged a long word of a heading (the site's name, on About) breaks, and the page does not scroll
+   sideways (F32). */
+h1, h2, h3 { color: var(--ink); font-weight: 500; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; overflow-wrap: break-word; }
 .t-giant { font-size: var(--t-giant); letter-spacing: -.045em; line-height: .98; }
 .t-huge { font-size: var(--t-huge); letter-spacing: -.042em; line-height: 1; }
 .t-big { font-size: var(--t-big); line-height: 1.06; }

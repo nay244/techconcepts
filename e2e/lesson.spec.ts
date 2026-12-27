@@ -14,6 +14,7 @@ import {
   position,
   pressKey,
   readyLessons,
+  replayButton,
   requireLessons,
   setSpeed,
   settledFrame,
@@ -366,6 +367,37 @@ test.describe('lesson specifics', () => {
         'The router records that 192.168.1.100 is lent to the laptop for 24 hours.',
       { timeout: 30_000 },
     );
+  });
+
+  test('DHCP: the live region is added to sentence by sentence, through a step and a replay, and nothing in it changes (F34)', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'd1440-dark', 'With less motion a step lands complete: the sentences are added together.');
+    const dhcp = lessonNamed('dhcp');
+    await open(page, `${dhcp.path}?step=3`);
+    await page.evaluate(() => {
+      const heard = { added: [] as string[], changed: [] as string[] };
+      (window as unknown as { heard: typeof heard }).heard = heard;
+      new MutationObserver((all) => {
+        for (const m of all) {
+          if (m.type === 'characterData') heard.changed.push(m.target.textContent!);
+          for (const node of m.addedNodes) {
+            if (node instanceof HTMLElement) heard.added.push(node.textContent!.trim());
+            else heard.changed.push(node.textContent!);
+          }
+        }
+      }).observe(document.querySelector('[data-announce]')!, { childList: true, characterData: true, subtree: true });
+    });
+    const heard = () => page.evaluate(() => (window as unknown as { heard: { added: string[]; changed: string[] } }).heard);
+    const step = [
+      'DHCP Acknowledge.',
+      'The router confirms the address for 24 hours.',
+      'The router records that 192.168.1.100 is lent to the laptop for 24 hours.',
+    ];
+    await nextButton(page).click();
+    await expect.poll(async () => (await heard()).added, { timeout: 30_000 }).toEqual(step);
+    await expect(replayButton(page)).toHaveAttribute('aria-disabled', 'false', { timeout: 30_000 });
+    await replayButton(page).click();
+    await expect.poll(async () => (await heard()).added, { timeout: 30_000 }).toEqual([...step, ...step]);
+    expect((await heard()).changed).toEqual([]);
   });
 
   test('OSI Model: the Data Link Layer, once played, shows six headers, layer 2 just added', async ({ page }) => {

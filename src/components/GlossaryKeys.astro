@@ -1,13 +1,13 @@
 ---
 // The Glossary's letters (prototypes/d29-pages.md): a link for each letter that has a term. Styled by the page.
-import type { GlossaryKey } from '../lib/glossary';
+import type { GlossaryLetter } from '../lib/glossary';
 
 interface Props {
-  keys: GlossaryKey[];
+  letters: GlossaryLetter[];
 }
-const { keys } = Astro.props;
+const { letters } = Astro.props;
 ---
 
 <nav class="az" id="letters" aria-label="Letters">
-  {keys.filter((k) => k.live).map((k) => <a href={`#${k.id}`}>{k.letter}</a>)}
+  {letters.map((l) => <a href={`#${l.id}`}>{l.letter}</a>)}
 </nav>

@@ -53,7 +53,7 @@ When the two conflict, accuracy wins: a scene shows only what a cited Learn stat
 
 - The name is TechConcepts; the domain is `techconcepts.app`.
 - All art is original. Figures, track covers and the logo are drawn in this repository's own illustration system.
-- The look is "Patch" and the logo is "Lifted lid". Their tokens and rules are in the direction doc (§6 and §8) and are not repeated here.
+- The look is "Press Enter" on every page but the Lesson page, which keeps "Patch"; the logo is "Lifted lid". Their tokens and rules are in the direction doc (§6 and §8) and are not repeated here.
 - A design is approved by the owner, from a prototype, before it is built.
 
 ## Evidence on Hand

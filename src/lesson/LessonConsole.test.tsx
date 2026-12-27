@@ -377,17 +377,17 @@ test("a change only the table shows is announced after the message before it, no
   const live = document.querySelector('[aria-live="polite"][data-announce]')!;
   // Neighbor Reply: the router's answer, and then the row it adds, which only the table shows.
   await user.keyboard('{ArrowRight}{ArrowRight}');
-  expect(live).toHaveTextContent(/^Neighbor Reply\.?$/);
+  expect(live).toHaveTextContent(/^Neighbor Reply\.$/);
   await wait(EVENT_MS);
   await wait(0);
   expect(logRows()).toHaveLength(2);
   expect(live).toHaveTextContent(/^Neighbor Reply\. The router answers the laptop\. The router remembers the laptop\.$/);
-  // Table Lookup: the table's match, at once, then a note. The note is the latest row, so the match is not repeated.
+  // Table Lookup: the table's match, at once, then a note, added after it.
   await user.keyboard('{ArrowRight}');
   await wait(0);
   expect(live).toHaveTextContent(/^Table Lookup\. The router finds the laptop in its table\.$/);
   await wait(EVENT_MS);
-  expect(live).toHaveTextContent(/^Table Lookup\. The router already knows the laptop\.$/);
+  expect(live).toHaveTextContent(/^Table Lookup\. The router finds the laptop in its table\. The router already knows the laptop\.$/);
 });
 
 test('two table changes in a row are both announced, in order', async () => {
@@ -400,7 +400,7 @@ test('two table changes in a row are both announced, in order', async () => {
   await wait(0);
   await wait(0);
   expect(live).toHaveTextContent(
-    /^Neighbor Reply\. The router answers the laptop\. The router remembers the laptop\. The router checks the row it wrote$/,
+    /^Neighbor Reply\. The router answers the laptop\. The router remembers the laptop\. The router checks the row it wrote\.$/,
   );
   await user.keyboard('{ArrowRight}');
   await wait(0);
@@ -420,6 +420,131 @@ test('a jump announces no table change, as it announces no message: only where i
   expect(live).toHaveTextContent(/^Table Lookup\.?$/);
   await user.click(stop('Learn'));
   expect(live).toHaveTextContent(/^Learn$/);
+});
+
+/**
+ * What a screen reader is given by a region that is not atomic: the text of each element added to it, one entry for each
+ * update of the page. A change to the words of an element already there would be heard again, so it fails the test.
+ */
+function hear(): () => string[] {
+  const live = document.querySelector('[data-announce]')!;
+  expect(live).toHaveAttribute('aria-live', 'polite');
+  expect(live).toHaveAttribute('aria-atomic', 'false');
+  expect(live).not.toHaveAttribute('role');
+  const heard: string[] = [];
+  const read = (records: MutationRecord[]) => {
+    expect(records.filter((r) => r.type === 'characterData')).toEqual([]);
+    const added = records.flatMap((r) => [...r.addedNodes]);
+    // Words put straight into the region, or into an element already in it, would be a change, not a new sentence.
+    expect(added.filter((n) => !(n instanceof HTMLElement) || n.parentElement !== live && n.isConnected)).toEqual([]);
+    if (added.length > 0) heard.push(added.map((n) => n.textContent!.trim()).join(' | '));
+  };
+  const observer = new MutationObserver(read);
+  observer.observe(live, { childList: true, characterData: true, subtree: true });
+  return () => {
+    read(observer.takeRecords());
+    return heard.splice(0);
+  };
+}
+const playAll = () => user.keyboard(' ');
+
+test('each sentence of a step is added to the live region once, as it plays: the title, a message, then each table change', async () => {
+  still.duration.mockImplementation((event) => (event.type === 'table' ? 0 : EVENT_MS));
+  render(consoleFor(TWO_TABLE_CHANGES));
+  const heard = hear();
+  await user.keyboard('{ArrowRight}');
+  expect(heard()).toEqual(['Neighbor Hello.']);
+  await wait(EVENT_MS);
+  expect(heard()).toEqual(['The laptop says hello to the router.']);
+  // Next step: its title, and nothing of the step before.
+  await user.keyboard('{ArrowRight}');
+  expect(heard()).toEqual(['Neighbor Reply.']);
+  await wait(EVENT_MS);
+  await wait(0);
+  await wait(0);
+  expect(heard().join(' | ')).toBe('The router answers the laptop. | The router remembers the laptop. | The router checks the row it wrote.');
+  // Table Lookup: two table changes and then a note, which is added without the changes before it.
+  await user.keyboard('{ArrowRight}');
+  await wait(0);
+  await wait(0);
+  expect(heard().join(' | ')).toBe('Table Lookup. | The router finds the laptop in its table. | The row is still there.');
+  await wait(EVENT_MS);
+  expect(heard()).toEqual(['The router already knows the laptop.']);
+});
+
+test('Pause in the middle of a step adds what was not yet said, once', async () => {
+  still.duration.mockImplementation((event) => (event.type === 'table' ? EVENT_MS * 3 : EVENT_MS));
+  render(consoleFor(TWO_TABLE_CHANGES));
+  await user.keyboard('{ArrowRight}{ArrowRight}');
+  const heard = hear();
+  // Play all from step 1, on into step 2 until its message has played.
+  await playAll();
+  expect(heard()).toEqual(['Neighbor Hello.']);
+  await wait(EVENT_MS);
+  await wait(HOLD_MS);
+  await wait(EVENT_MS);
+  expect(heard().join(' | ')).toBe('The laptop says hello to the router. | Neighbor Reply. | The router answers the laptop.');
+  await playAll();
+  expect(heard()).toEqual(['The router remembers the laptop. | The router checks the row it wrote.']);
+});
+
+test('a replay of the step says it again, from its title; a second Play all does too', async () => {
+  renderConsole();
+  await user.keyboard('{ArrowRight}');
+  await wait(EVENT_MS);
+  const heard = hear();
+  await user.click(screen.getByRole('button', { name: /replay/i }));
+  expect(heard()).toEqual(['Neighbor Hello.']);
+  await wait(EVENT_MS);
+  expect(heard()).toEqual(['The laptop says hello to the router.']);
+  await playAll();
+  expect(heard()).toEqual(['Neighbor Hello.']);
+  await wait(EVENT_MS);
+  expect(heard()).toEqual(['The laptop says hello to the router.']);
+});
+
+test('going back and jumping say the title where they land, then the step as it plays', async () => {
+  renderConsole();
+  await user.keyboard('{ArrowRight}{ArrowRight}');
+  await wait(EVENT_MS);
+  await wait(EVENT_MS);
+  const heard = hear();
+  await user.keyboard('{ArrowLeft}');
+  expect(heard()).toEqual(['Neighbor Hello.']);
+  await wait(EVENT_MS);
+  expect(heard()).toEqual(['The laptop says hello to the router.']);
+  await user.click(stop(/^Step 4, Lost Message/));
+  expect(heard()).toEqual(['Lost Message.']);
+  // A jump to the step shown starts it again.
+  await wait(EVENT_MS * 3);
+  heard();
+  await user.click(stop(/^Step 4, Lost Message/));
+  expect(heard()).toEqual(['Lost Message.']);
+});
+
+test('changing to the Sequence view and back says nothing', async () => {
+  renderConsole();
+  await user.keyboard('{ArrowRight}');
+  await wait(EVENT_MS);
+  const heard = hear();
+  await user.click(screen.getByRole('button', { name: 'Sequence' }));
+  await user.click(screen.getByRole('button', { name: 'Network' }));
+  expect(heard()).toEqual([]);
+  await user.click(screen.getByRole('button', { name: 'Sequence' }));
+  await user.click(document.querySelector<HTMLElement>('.cbtn--go')!);
+  expect(heard()).toEqual(['Neighbor Reply.']);
+  await wait(EVENT_MS);
+  expect(heard()[0]).toBe('The router answers the laptop.');
+});
+
+test('where the reader asked for less motion, a step lands complete and all of it is said, once', async () => {
+  vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('prefers-reduced-motion'), media: q, addEventListener() {}, removeEventListener() {} }));
+  render(consoleFor(TWO_TABLE_CHANGES));
+  const heard = hear();
+  await user.keyboard('{ArrowRight}{ArrowRight}');
+  expect(heard().at(-1)).toBe('Neighbor Reply. | The router answers the laptop. | The router remembers the laptop. | The router checks the row it wrote.');
+  await user.click(stop(/^Step 2, Neighbor Reply/));
+  expect(heard()).toEqual([]);
 });
 
 test('the bar has no theme button, mark or track progress: the site’s header has the first two (case 4)', () => {

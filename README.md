@@ -178,9 +178,9 @@ Voice: `docs/voice.md`. Second person, direct, written for an adult new to IT. U
 ## Conventions worth knowing
 
 - **Browser storage** is touched only through `createSafeStorage()` in `src/lib/storage.ts`. It never throws: reads give `null`, writes give `false`. It holds only `techconcepts:theme` and `techconcepts:v2`. The older `techconcepts:v1` is read and merged on every load until the first successful save, which then removes it. The site must work fully when storage is blocked or full.
-- **Colour** comes only from the semantic tokens in `src/styles/tokens.ts`, which meet WCAG AA in both themes. Colour is never the only signal: always add a label, icon or text. There is one orange: `accent` (the thing to do) and `here` (the place you are) are the same colour, and it is used for nothing else. Links are `link`; done is green.
+- **Colour** comes only from tokens: `src/styles/system.css` for every page but the Lesson page, and the semantic tokens in `src/styles/tokens.ts` for the Lesson page, which meet WCAG AA in both themes. Colour is never the only signal: always add a label, icon or text. There is one orange: `accent` (the thing to do) and `here` (the place you are) are the same colour, and it is used for nothing else. Links are `link`; done is green.
 - **Themes**: the root element's `data-theme` attribute selects light or dark. An inline boot script sets it before first paint; without JavaScript the page follows `prefers-color-scheme`. A visitor who states no preference gets light. Figures are porcelain white in the light theme and charcoal in the dark one, from one drawing.
-- **Type**: Barlow Semi Condensed (`--display`) for headings, buttons and labels, Atkinson Hyperlegible Next for prose and Atkinson Hyperlegible Mono for data, all self-hosted.
+- **Type**: Atkinson Hyperlegible Next for headings and prose and Atkinson Hyperlegible Mono for technical names and data; the Lesson page's headings, buttons and labels use Barlow Semi Condensed (`--display`). All self-hosted.
 
 ## Deploying and analytics
 

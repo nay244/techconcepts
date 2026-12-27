@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { kicker, nextButton, open, pageOverflow, readyLessons, requireLessons, settledFrame, stepCount } from './support';
+import { kicker, moveBy, nextButton, open, pageOverflow, readyLessons, requireLessons, settledFrame, stepCount } from './support';
 
 /**
  * D1, reading a lesson on a desktop (`prototypes/d1-lesson-reading.md` §10): Learn's and Practice's wider words
@@ -320,3 +320,152 @@ test('the controls keep their right edge between a Watch step and Learn (the for
   expect(watch.x).toBe(1056);
   expect(learn.x).toBe(885);
 });
+
+/**
+ * F31: nothing in a lesson's words runs off a phone's screen sideways. Every Overview, Watch step and Learn of every
+ * lesson, with Go deeper opened: the page itself, the words' box, and anything in it that reaches past its edge or would scroll.
+ */
+for (const { path } of LESSONS) {
+  test(`F31: no words of ${path} run off sideways at 375 and 320 wide, Go deeper open`, async ({ page }) => {
+    test.slow();
+    const found: string[] = [];
+    for (const width of [375, 320]) {
+      await page.setViewportSize({ width, height: 812 });
+      await open(page, path);
+      const steps = await stepCount(page);
+      // The Overview, the steps and Learn: Practice is not part of this check.
+      for (let at = 0; at <= steps + 1; at += 1) {
+        if (at > 0) await moveBy(page, () => nextButton(page).click());
+        await page.locator('.console__guide details:not([open]) > summary').evaluateAll((all) => all.forEach((s) => (s as HTMLElement).click()));
+        await settledFrame(page);
+        expect((await pageOverflow(page)).sideways, `${width}, place ${at}: the page`).toBe(0);
+        found.push(
+          ...(await page.locator('.console__explain').evaluate(
+            (words, place) => {
+              // The window's edge, or the words' own where their box is narrower.
+              const edge = Math.min(words.getBoundingClientRect().right, innerWidth);
+              const bad: string[] = [];
+              for (const el of [words, ...words.querySelectorAll('*')]) {
+                if (el.closest('.sr-only, svg') || el.getClientRects().length === 0) continue;
+                const cs = getComputedStyle(el);
+                const scrolls = cs.overflowX !== 'visible' && el.scrollWidth > el.clientWidth + 1;
+                if (scrolls || el.getBoundingClientRect().right > edge + 0.5) bad.push(`${place}: ${el.tagName}.${el.getAttribute('class') ?? ''} "${el.textContent!.trim().slice(0, 40)}"`);
+              }
+              return bad;
+            },
+            `${width}, place ${at}`,
+          )),
+        );
+      }
+    }
+    expect(found).toEqual([]);
+  });
+}
+
+/**
+ * F31's other half: a quick fact's value keeps its words whole. The label wraps first; where a word still does not fit
+ * beside it, the value stands under it; a word breaks only where it is wider than the whole list.
+ */
+for (const { path } of LESSONS) {
+  test(`F31: no word of a quick fact on ${path} is cut while it could stand whole, Go deeper open`, async ({ page }) => {
+    test.slow();
+    const found: string[] = [];
+    await open(page, path);
+    const steps = await stepCount(page);
+    for (let at = 0; at <= steps + 1; at += 1) {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      if (at > 0) await moveBy(page, () => nextButton(page).click());
+      for (const [width, height] of [[1440, 900], [1024, 768], [375, 812], [320, 640]] as const) {
+        await page.setViewportSize({ width, height });
+        await page.locator('.console__guide details:not([open]) > summary').evaluateAll((all) => all.forEach((s) => (s as HTMLElement).click()));
+        await settledFrame(page);
+        found.push(
+          ...(await page.locator('.console__explain').evaluate(
+            (words, place) => {
+              const bad: string[] = [];
+              for (const dl of words.querySelectorAll<HTMLElement>('.explain__facts')) {
+                if (dl.getClientRects().length === 0 || dl.clientWidth === 0) continue;
+                for (const dd of dl.querySelectorAll('dd')) {
+                  const walk = document.createTreeWalker(dd, NodeFilter.SHOW_TEXT);
+                  let node: Node | null;
+                  while ((node = walk.nextNode())) {
+                    if (node.parentElement!.closest('.sr-only, sup')) continue;
+                    // A line may break at a space, a zero-width one or a dash; anywhere else is a cut.
+                    for (const match of node.textContent!.matchAll(/[^\s\u200b\u2013-]{2,}/g)) {
+                      const range = document.createRange();
+                      const lines = new Set<number>();
+                      let long = 0;
+                      for (let i = match.index; i < match.index + match[0].length; i += 1) {
+                        range.setStart(node, i);
+                        range.setEnd(node, i + 1);
+                        const r = range.getClientRects()[0];
+                        if (!r || !r.width) continue;
+                        lines.add(Math.round(r.top));
+                        long += r.width;
+                      }
+                      if (lines.size > 1 && long <= dl.clientWidth) bad.push(`${place}: cut "${match[0]}"`);
+                    }
+                  }
+                }
+                // Under its label only where side by side does not fit.
+                if (dl.hasAttribute('data-stacked')) {
+                  dl.removeAttribute('data-stacked');
+                  if (dl.scrollWidth <= dl.clientWidth) bad.push(`${place}: stacked with room to spare`);
+                  dl.setAttribute('data-stacked', '');
+                }
+              }
+              return bad;
+            },
+            `${width}, place ${at}`,
+          )),
+        );
+      }
+    }
+    expect(found).toEqual([]);
+  });
+}
+
+// F31, the phone's source numbers: a run that wraps still gives each number a box a finger can find.
+for (const { path } of LESSONS.filter(({ path }) => path === '/networking/tcp-udp')) {
+  test(`F31: each number of a long run on ${path} is 18px tall, whole and clear of the others at 375 and 320, Go deeper open`, async ({ page }) => {
+    test.slow();
+    const found: string[] = [];
+    let measured = 0;
+    for (const width of [375, 320]) {
+      await page.setViewportSize({ width, height: 812 });
+      await open(page, path);
+      const steps = await stepCount(page);
+      for (let at = 0; at <= steps + 1; at += 1) {
+        if (at > 0) await moveBy(page, () => nextButton(page).click());
+        await page.locator('.console__guide details:not([open]) > summary').evaluateAll((all) => all.forEach((s) => (s as HTMLElement).click()));
+        await settledFrame(page);
+        const read = await page.locator('.console__explain').evaluate(
+          (words, place) => {
+            const links = [...words.querySelectorAll('.explain__marks--long a')].filter((a) => a.getClientRects().length > 0);
+            const bad: string[] = [];
+            const boxes = links.map((a) => a.getBoundingClientRect());
+            links.forEach((a, i) => {
+              const b = boxes[i]!;
+              const name = `${place}: ${a.textContent}`;
+              if (b.height < 18) bad.push(`${name} is ${b.height.toFixed(1)}px tall`);
+              // A number cut in two has its characters on two lines.
+              const range = document.createRange();
+              range.selectNodeContents(a);
+              if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) bad.push(`${name} is cut in two`);
+              for (let j = 0; j < i; j += 1) {
+                const o = boxes[j]!;
+                if (Math.min(b.right, o.right) - Math.max(b.left, o.left) > 0.5 && Math.min(b.bottom, o.bottom) - Math.max(b.top, o.top) > 0.5) bad.push(`${name} overlaps ${links[j]!.textContent}`);
+              }
+            });
+            return { bad, count: links.length };
+          },
+          `${width}, place ${at}`,
+        );
+        found.push(...read.bad);
+        measured += read.count;
+      }
+    }
+    expect(measured).toBeGreaterThan(0);
+    expect(found).toEqual([]);
+  });
+}

@@ -9,7 +9,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteGlossary } from '../lib/glossary-site';
 import '../styles/system.css';
 
-const { letters, keys, stamp } = siteGlossary();
+const { letters, stamp } = siteGlossary();
 const LEAD = 'Definitions written for this site, each one checked against its sources.';
 ---
 
@@ -29,7 +29,7 @@ const LEAD = 'Definitions written for this site, each one checked against its so
         </div>
         <p class="sr" role="status" id="say"></p>
       </form>
-      <GlossaryKeys keys={keys} />
+      <GlossaryKeys letters={letters} />
       <div class="hits" id="hits" hidden></div>
       <div class="idx" id="idx">
         {

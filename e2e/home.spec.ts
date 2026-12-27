@@ -10,6 +10,9 @@ import { settledFrame, scrollSettled, pageOverflow } from './support';
 const LESSON = '/how-the-internet-works/what-is-http';
 const size = (page: Page, width: number, height = 900) => page.setViewportSize({ width, height });
 const calm = (page: Page) => page.emulateMedia({ reducedMotion: 'reduce' });
+const isCalm = (page: Page) => page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+/** For a case about motion: with less motion asked for Home has no Play button, no travel and no run by itself (d27-home.md, "Reduced motion"). */
+const needsMotion = () => test.skip(test.info().project.name === 'reduced-motion', 'needs motion: with less motion there is no Play button, travel or run by itself (d27-home.md)');
 
 interface Options {
   width?: number;
@@ -128,7 +131,9 @@ async function worst(page: Page, fullPage = true, over = false): Promise<{ text:
         const fg = lum(colour.match(/\d+/g)!.slice(0, 3).map(Number));
         let low = 21;
         for (const [x, y, w, h] of rects) {
-          const data = g.getImageData(Math.round(x!) + 1, Math.round(y!) + 1, Math.max(1, Math.round(w!) - 2), Math.max(1, Math.round(h!) - 2)).data;
+          // Whole rows inside the line box only: a box that starts part way down a pixel does not reach the row above it.
+          const top = Math.ceil(y!) + 1;
+          const data = g.getImageData(Math.round(x!) + 1, top, Math.max(1, Math.round(w!) - 2), Math.max(1, Math.floor(y! + h!) - 1 - top)).data;
           for (let i = 0; i < data.length; i += 4 * 7) low = Math.min(low, ratio(fg, lum([data[i]!, data[i + 1]!, data[i + 2]!])));
         }
         return { text, ratio: low, need: 4.5 };
@@ -216,7 +221,8 @@ test.describe('3. Enter starts the scene', () => {
         await act(page);
         await run(page, 1200);
         expect(await onStep(page)).toBe('1');
-        await expect(playLabel(page)).toHaveText('Pause');
+        if (await isCalm(page)) await expect(playLabel(page)).toBeHidden();
+        else await expect(playLabel(page)).toHaveText('Pause');
         expect(await page.evaluate(() => scrollY), 'Space does not also scroll the page').toBe(0);
       });
     }
@@ -259,6 +265,11 @@ test.describe('3. Enter starts the scene', () => {
     // Held on the bar: the run is not restarted for as long as the key is down.
     await page.locator('#enter').focus();
     await page.keyboard.down('Enter');
+    // With less motion nothing moves on by itself, so the reader's Next is what moves it on (a click that leaves the focus).
+    if (await isCalm(page)) {
+      await run(page, 200);
+      await page.evaluate(() => document.querySelector<HTMLElement>('#next')!.click());
+    }
     await run(page, 30_000);
     const before = await onStep(page);
     await page.keyboard.down('Enter');
@@ -280,10 +291,13 @@ test.describe('3. Enter starts the scene', () => {
     };
     await press();
     expect(await onStep(page)).toBe('3');
-    await playLabel(page).click();
-    await press();
-    expect(await onStep(page)).toBe('3');
-    await expect(playLabel(page)).toHaveText('Play');
+    // Paused: there is no Play or Pause to press with less motion.
+    if (!(await isCalm(page))) {
+      await playLabel(page).click();
+      await press();
+      expect(await onStep(page)).toBe('3');
+      await expect(playLabel(page)).toHaveText('Play');
+    }
     await page.locator('.pick[data-go="5"]').click();
     await page.locator('#next').click();
     await run(page, 500);
@@ -340,12 +354,15 @@ test.describe('4. to the end and back', () => {
     await page.locator('#again').click();
     await run(page, 100);
     expect(await onStep(page)).toBe('1');
-    expect(Number((await state(page)).done)).toBeLessThan(0.02);
+    // The bar starts over; with less motion step 1 is already whole, a fifth of it.
+    if (await isCalm(page)) expect(Number((await state(page)).done)).toBeCloseTo(1 / 5, 3);
+    else expect(Number((await state(page)).done)).toBeLessThan(0.02);
     await expect(page.locator('.ctl')).toBeVisible();
     expect(await page.locator('#nm-page [data-part="text"]').first().evaluate((el) => (el as SVGElement).style.opacity)).toBe('0');
   });
 
   test('11: the run ends by itself while the reader is further down: the focus and the scroll do not move', async ({ page }) => {
+    needsMotion();
     await home(page, { clock: true });
     await start(page);
     await page.evaluate(() => {
@@ -374,6 +391,7 @@ test.describe('4. to the end and back', () => {
   });
 
   test('13: Back goes back and pauses; Next keeps what it was; a number plays', async ({ page }) => {
+    needsMotion();
     await home(page, { clock: true });
     await start(page);
     await page.locator('.pick[data-go="3"]').click();
@@ -394,6 +412,7 @@ test.describe('4. to the end and back', () => {
   });
 
   test('14: a number pressed during a message’s ride leaves one message, the new step’s, and no trail', async ({ page }) => {
+    needsMotion();
     await home(page, { clock: true });
     await start(page);
     await page.locator('.pick[data-go="2"]').click();
@@ -412,11 +431,13 @@ test.describe('5. pause', () => {
     await start(page);
     await page.locator('.pick[data-go="3"]').click();
     await run(page, 2600);
-    await playLabel(page).click();
+    // With less motion there is nothing to pause: the step already stands.
+    if (!(await isCalm(page))) await playLabel(page).click();
     await run(page, 50);
   }
 
   test('15: the message and the bar do not move for 2 s, and the picture rests within 1.5 s', async ({ page }) => {
+    needsMotion();
     await midRide(page);
     const at = await state(page);
     await run(page, 1500);
@@ -428,6 +449,7 @@ test.describe('5. pause', () => {
   });
 
   test('16: paused stays paused when scrolled away and back; playing goes on from the same moment', async ({ page }) => {
+    needsMotion();
     await midRide(page);
     const to = (top: number) => page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), top);
     const paused = (await state(page)).done;
@@ -481,7 +503,7 @@ test.describe('5. pause', () => {
       const talk = await box(page, '.talk');
       expect(talk.left, `${width} slip`).toBeGreaterThanOrEqual(0);
       expect(talk.right, `${width} slip`).toBeLessThanOrEqual(width);
-      for (const selector of ['#back', '#play', '#next']) expect(await inWindow(page, selector), `${width} ${selector}`).toBe(true);
+      for (const selector of (await isCalm(page)) ? ['#back', '#next'] : ['#back', '#play', '#next']) expect(await inWindow(page, selector), `${width} ${selector}`).toBe(true);
       expect(await page.locator('#steps').evaluate((el) => el.scrollHeight - el.clientHeight), `${width} caption whole`).toBeLessThanOrEqual(height > 600 ? 1 : 400);
       await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
     }
@@ -490,6 +512,7 @@ test.describe('5. pause', () => {
 
 test.describe('6. the live region and what a screen reader gets', () => {
   test('19: each step’s heading is read once, on a press and when the run moves on; a pause, a resize and a theme switch read nothing', async ({ page }) => {
+    needsMotion();
     await home(page, { clock: true });
     await page.evaluate(() => {
       const said: string[] = [];
@@ -516,6 +539,26 @@ test.describe('6. the live region and what a screen reader gets', () => {
     expect((await said()).length).toBe(quiet + 1);
   });
 
+  test('19, with less motion: a press reads the new step’s heading once, and nothing else is read', async ({ page }) => {
+    await calm(page);
+    await home(page, { clock: true });
+    await page.evaluate(() => {
+      const said: string[] = [];
+      (window as unknown as { said: string[] }).said = said;
+      new MutationObserver(() => said.push(document.querySelector('#live')!.textContent!)).observe(document.querySelector('#live')!, { childList: true });
+    });
+    const said = () => page.evaluate(() => (window as unknown as { said: string[] }).said);
+    await start(page);
+    for (const button of ['#next', '#next', '#back']) {
+      await page.locator(button).click();
+      await run(page, 16_000);
+    }
+    const headings = await page.locator('.step h2').allTextContents();
+    const heard = await said();
+    expect(heard).toHaveLength(4);
+    [0, 1, 2, 1].forEach((step, i) => expect(heard[i]).toContain(headings[step]!));
+  });
+
   test('20: while the scene moves, a screen reader gets the current step’s messages and who sent each, and no other step’s', async ({ page }) => {
     await home(page, { clock: true });
     await start(page);
@@ -527,7 +570,8 @@ test.describe('6. the live region and what a screen reader gets', () => {
     expect(tree).toContain('Answers that example.net is at 203.0.113.80.');
     expect(tree).not.toContain('SYN-ACK');
     expect(tree).not.toContain('Connection open');
-    // Heard, not seen: the list takes no room in the caption.
+    // Heard, not seen: the list takes no room in the caption. With less motion it is the step's messages, in view (case 21).
+    if (await isCalm(page)) return;
     expect((await box(page, '.step.is-on .said')).width).toBeLessThanOrEqual(1);
     expect((await box(page, '.step.is-on .said')).height).toBeLessThanOrEqual(1);
   });
@@ -548,7 +592,27 @@ test.describe('7. reduced motion', () => {
     expect((await box(page, '.step.is-on .said')).height).toBeGreaterThan(30);
   });
 
+  test('21: Back and the numbers change the step, nothing else does, and no message travels', async ({ page }) => {
+    await calm(page);
+    await home(page, { clock: true });
+    await start(page);
+    await page.locator('#next').click();
+    await page.locator('#back').click();
+    await run(page, 200);
+    expect(await onStep(page), 'Back').toBe('1');
+    await page.locator('.pick[data-go="4"]').click();
+    await run(page, 200);
+    expect(await onStep(page), 'a number').toBe('4');
+    const at = await state(page);
+    await run(page, 20_000);
+    expect(await state(page), 'no travel, no glide, no next step').toEqual(at);
+    await expect(page.locator('.step.is-on .said li')).toHaveCount(2);
+    await expect(page.locator('.step.is-on .said li').first()).toBeVisible();
+    await expect(playLabel(page)).toBeHidden();
+  });
+
   test('22: set in mid-play, the step settles at once and Play goes; unset, Play returns and nothing starts', async ({ page }) => {
+    needsMotion();
     await home(page, { clock: true });
     await start(page);
     await page.locator('.pick[data-go="3"]').click();
@@ -1289,6 +1353,7 @@ test.describe('17. keys, and where the focus goes', () => {
     expect(kept).toEqual([true, true, true, true]);
   });
   test('less motion asked for with the focus on Play: the focus goes to Next, not to the page', async ({ page }) => {
+    needsMotion(); // it starts with Play on the page
     await home(page);
     await press(page);
     await page.locator('#play').focus();
