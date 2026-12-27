@@ -16,6 +16,8 @@ const PAGES = ['/', '/tracks', '/about', '/glossary', '/does-not-exist', LESSON]
 const SCHEMES = ['light', 'dark'] as const;
 type Scheme = (typeof SCHEMES)[number];
 const WIDTHS = [320, 350, 351, 375, 520, 521, 720, 721, 959, 960, 1440, 1920];
+/** `--field` of `[data-light='orange']` in src/styles/system.css, per theme. */
+const HOME_FIELD = { light: 'rgb(255, 207, 169)', dark: 'rgb(58, 27, 10)' } as const;
 /** The prototype's header colours, per theme: text, ink, the line under the current page. */
 const WORDS = {
   light: { text: 'rgb(45, 57, 66)', ink: 'rgb(16, 23, 29)', here: 'rgb(242, 117, 42)' },
@@ -188,18 +190,21 @@ test.describe('the header and the footer', () => {
   });
 
   test('every page’s footer stands under its content, one line and three 44px links, in quiet words with no box', async ({ page }) => {
-    for (const width of [320, 1440]) {
+    for (const [width, scheme] of [[320, 'light'], [1440, 'light'], [320, 'dark'], [1440, 'dark']] as const) {
       for (const path of PAGES.filter((p) => p !== LESSON)) {
-        await visit(page, path, width, 900);
+        await visit(page, path, width, 900, scheme);
         const look = await page.locator('.site-foot').evaluate((el) => {
           const cs = getComputedStyle(el);
           const main = document.querySelector('main')!.getBoundingClientRect();
           return { box: [cs.borderTopWidth, cs.backgroundColor], gap: el.getBoundingClientRect().top - main.bottom, links: [...el.querySelectorAll('a')].map((a) => a.getBoundingClientRect().height) };
         });
-        expect(look.box, `${path} ${width}`).toEqual(['0px', 'rgba(0, 0, 0, 0)']);
-        // The old page bodies keep the space the old footer left above itself, until their own units. The Lessons page is
-        // one of the new ones: its last section spaces itself.
-        if (path !== '/tracks') expect(Math.round(look.gap), `${path} ${width}`).toBe(width <= 720 ? 96 : 128);
+        // Home's footer stands in its last chapter's light (D27): the orange field of system.css. No other page has a colour behind it.
+        const ground = path === '/' ? HOME_FIELD[scheme] : 'rgba(0, 0, 0, 0)';
+        expect(look.box, `${path} ${width} ${scheme}`).toEqual(['0px', ground]);
+        if (path === '/') await expect(page.locator('.last'), `${width} ${scheme}: one field with the last chapter`).toHaveCSS('background-color', ground);
+        // The footer stands straight under main on every page: each page leaves its own space at its foot, and Home's is part
+        // of its last chapter's field (d27-home.html, d29-about.html).
+        expect(Math.round(look.gap), `${path} ${width}`).toBe(0);
         expect(Math.min(...look.links), `${path} ${width}`).toBeGreaterThanOrEqual(43.9);
       }
     }
