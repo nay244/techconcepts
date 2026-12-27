@@ -2,9 +2,10 @@
 import type { NetMapData } from '../../art/scenes/net-map';
 import { NET_MAP_CONN_GRAMMAR, NET_MAP_HIDEABLE, NET_MAP_INSTEAD, NET_MAP_LAPTOP_ADDR, NET_MAP_LAYERS, NET_MAP_OPTIONAL, NET_MAP_PART_SENTENCES, NET_MAP_ROUTERS, NET_MAP_TAG_MAX } from '../../art/scenes/net-map-layers';
 import type { Cue, MessageEvent, SceneEvent } from '../../content/schema';
-import { isBeat, wordsIn } from '../beats';
+import { isBeat } from '../beats';
 import type { DriverModule, PlayOptions, SceneDriver, SceneView } from '../driver';
 import { animate, easeInOut, wait } from '../motion';
+import { inStep, LOOK_MS, readingTime } from '../pace';
 
 /**
  * Moves How the Internet Works' network map (src/art/scenes/net-map.ts), as the approved mockup's `send`,
@@ -73,12 +74,6 @@ const LOST_REST_MS = 650;
 const BEAT = { read: 1000, take: 650, fade: 250, see: 1100, pause: 400 };
 /** The same for a routine message (`fast`): a handshake's, or a short reply. It rides at its own quicker pace too. */
 const QUICK = { read: 500, take: 350, fade: 200, see: 700, pause: 300 };
-/** What it takes to read a message's sentence: a moment to find it, and then so much a word. No message is quicker than this. */
-const READING = { find: 450, perWord: 240 };
-/** After the sentence of a note, or of a look in a table: a moment to see what it changed. */
-const LOOK_MS = 600;
-/** A step takes this long at most: each beat gives up the same share of what it has over its reading time. */
-const STEP_MS = 20_000;
 /** How far along its ride a message is when the sender's light goes off. */
 const LET_GO_AT = 0.25;
 /** A broadcast's ring: its size as it sets off, how much it grows, and where it rests, still, under reduced motion. */
@@ -194,16 +189,12 @@ function beatsTime(e: MessageEvent, data: NetMapData): number {
   if (e.outcome === 'dropped') return beat.read + travel * dropAtOf(e) + LOST_FADE_MS + restOf(e);
   return beat.read + travel + beat.take + beat.fade + restOf(e);
 }
-const readingTime = (e: SceneEvent): number => READING.find + READING.perWord * wordsIn(e).split(/\s+/).length;
 /**
  * How long a beat plays: long enough to read its sentence, and after a note or a look in a table a moment to see what it changed; and,
  * in a step whose beats would take more than `STEP_MS` together, less, by the same share of what each has over its reading time.
  */
 function beatsDuration(e: SceneEvent, data: NetMapData, step: readonly SceneEvent[]): number {
-  const own = (m: SceneEvent) => (m.type === 'message' ? Math.max(beatsTime(m, data), readingTime(m)) : readingTime(m) + LOOK_MS);
-  const [all, reading] = [own, readingTime].map((f) => step.filter(isBeat).reduce((sum, m) => sum + f(m), 0)) as [number, number];
-  const share = all <= STEP_MS ? 1 : Math.max(0, (STEP_MS - reading) / (all - reading));
-  return readingTime(e) + (own(e) - readingTime(e)) * share;
+  return inStep(e, step.filter(isBeat), (m) => (m.type === 'message' ? Math.max(beatsTime(m, data), readingTime(m)) : readingTime(m) + LOOK_MS));
 }
 
 function duration(event: SceneEvent, data: unknown, beats?: readonly SceneEvent[]): number {

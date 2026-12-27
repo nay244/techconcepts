@@ -7,7 +7,6 @@ import type { Lesson, SceneEvent } from '../../content/schema';
 import { deriveState, positionOf, stepEvents } from '../../engine/timeline';
 import { showSweep } from '../../test/show-sweep';
 import { sceneViewOf, type PlayOptions, type SceneDriver, type SceneView } from '../driver';
-import { DRIVERS } from './index';
 import { poolDriver } from './pool';
 
 // D13c / B15c (prototypes/d13-load-balancers.md §3 and §8; prototypes/d13-load-balancers-cases.md, T1, T2, S1 to S11 and
@@ -73,10 +72,6 @@ function start(step: number, k: number, o: Partial<PlayOptions> = {}) {
   const p = driver.play(eventAt(step, k), before, options({ signal: abort.signal, ...o })).then(() => (done = true));
   return { root, driver, before, p, abort, done: () => done, advance: (to: number) => vi.advanceTimersByTimeAsync(to) };
 }
-
-test('DRIVERS has the pool driver', () => {
-  expect(DRIVERS.pool).toBe(poolDriver);
-});
 
 // ---- T1, T2: durations
 

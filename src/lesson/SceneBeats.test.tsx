@@ -24,7 +24,7 @@ import { tableMoments } from './pane-heights';
 import { backOf, fitOf, hasHeight, htmlFor, kindOf, LANE, linesOf, rowsFit, SceneBeats, tagAt, useFit, WHOLE, widthOf, wordsOf, type Fit } from './SceneBeats';
 
 /** Every lesson that plays in beats, by its unit. */
-const others = new Map(Object.values(import.meta.glob<Lesson>(['../content/lessons/*.ts', '!../content/lessons/*.test.ts'], { import: 'default', eager: true })).filter((l) => l.units.some(playsInBeats)).map((l) => [l.slug, l]));
+const others = new Map(Object.values(import.meta.glob<Lesson>(['../content/lessons/*.ts', '!../content/lessons/*.test.ts'], { import: 'default', eager: true })).filter((l) => l.figure === 'net-map' && l.units.some(playsInBeats)).map((l) => [l.slug, l]));
 
 /** D31 (prototypes/d31-network-pane.md): the Network pane one beat at a time. */
 const unit = http.units[0]!;

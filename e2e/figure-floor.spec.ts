@@ -9,7 +9,8 @@ import { kicker, nextButton, nodeEnv, open, readyLessons, requireLessons, settle
  * HTTP at 1280×800 has a floor of its own since D31: its map used to open the step at 603.7 and shrink to 495 as the table
  * got its rows; it now holds 506 from the step's start to its end. TCP, SMTP, POP3 and IMAP have theirs since D32, IP
  * and DNS since D33, and ARP, router, NAT and TCP/UDP since D34, for the same reason: what the reader has stands beside the map there, and the map keeps one size
- * through the lesson, with each of its sentences whole.
+ * through the lesson, with each of its sentences whole. Switch has one since D35: its line stands beside the figure there, whose
+ * callouts are now 12px, from 10.
  */
 const FLOOR: Record<string, { d1440: [number, number]; d1280: [number, number] }> = {
   '/how-the-internet-works/what-is-http': { d1440: [733.2, 404.6], d1280: [506, 279.2] },
@@ -30,7 +31,7 @@ const FLOOR: Record<string, { d1440: [number, number]; d1280: [number, number] }
   '/networking/packets': { d1440: [575.3, 317.5], d1280: [441.2, 243.5] },
   '/networking/ip-address': { d1440: [724.2, 396.2], d1280: [588.9, 322.2] },
   '/networking/mac-address': { d1440: [666.9, 317.5], d1280: [511.4, 243.5] },
-  '/networking/switch': { d1440: [733.2, 329.6], d1280: [614, 276] },
+  '/networking/switch': { d1440: [733.2, 329.6], d1280: [556.9, 250.3] },
   '/networking/arp': { d1440: [733.2, 404.6], d1280: [507.2, 279.9] },
   '/networking/subnetting': { d1440: [724.2, 396.2], d1280: [588.9, 322.2] },
   '/networking/router': { d1440: [688.5, 379.9], d1280: [460.1, 253.9] },

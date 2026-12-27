@@ -10,6 +10,23 @@
   margin: 0;
   overflow: visible;
 }
+/* A figure of its own (beats-figures.tsx) has its own width too, and its callouts, where they are not as it draws them, are 12px, without the lines to their places. */
+.stage__figure[data-own] > svg,
+.stage__figure[data-own] > astro-slot > svg {
+  inset: var(--fig-top) auto auto var(--fig-shift);
+  width: var(--fig-width);
+}
+.stage__figure:is([data-own='all'], [data-own='names']) [class*='-call'] {
+  text { font-size: 12px; }
+  > :is(path, circle), .dh-split { display: none; }
+}
+.stage__figure[data-own='names'] [class*='-call'] :is([class$='-sub'], [class$='-addr']:not(#dh-mac-laptop)),
+.stage__figure[data-own='none'] [class*='-call'],
+.stage__figure[data-own='names'] svg:not([data-split]) #dh-mac-laptop { display: none; }
+.stage__figure[data-own] {
+  .beats__line { align-self: flex-start; }
+  .beats__kind b { color: var(--ink-strong); font-family: var(--mono); font-size: 13px; font-weight: 700; }
+}
 /* The callouts keep their size where that is 12px or more, and are 12px where the map is smaller. */
 .stage__figure[data-beats] .nm-call .nm-name { font-size: max(11.5px, 12px * var(--per-px)); }
 .stage__figure[data-beats] .nm-call .nm-addr { font-size: max(12.5px, 12px * var(--per-px)); }

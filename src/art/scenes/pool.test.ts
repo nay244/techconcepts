@@ -6,7 +6,6 @@ import { DRIVERS } from '../../scenes/drivers';
 import { spot } from '../figures/spots';
 import { drawFigure } from './index';
 import { FIGURE_PARTS } from './parts';
-import { poolDriver } from '../../scenes/drivers/pool';
 import { POOL_CHIPS, POOL_HEALTH_WORDS, POOL_READERS, POOL_ROUTES, POOL_SERVERS } from './pool-parts';
 import { drawPool, POOL_DESCRIPTION, type PoolSceneData } from './pool';
 
@@ -122,7 +121,6 @@ test('F4: the schema, FIGURE_PARTS and DRIVERS list the same seven figures, pool
   expect([...figureIdSchema.options].sort()).toEqual(ids);
   expect(Object.keys(FIGURE_PARTS).sort()).toEqual(ids);
   expect(Object.keys(DRIVERS).sort()).toEqual(ids);
-  expect(DRIVERS.pool).toBe(poolDriver);
   expect(drawFigure('pool').svg.startsWith('<svg data-figure="pool"')).toBe(true);
   expect(FIGURE_PARTS.pool).toMatchObject({ layers: [], board: false, start: false, cues: { skip: 'text', 'no-answer': 'text' }, args: { skip: ['a', 'b', 'c'], 'no-answer': ['a', 'b', 'c'] } });
 });

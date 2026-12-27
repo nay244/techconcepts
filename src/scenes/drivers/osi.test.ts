@@ -4,7 +4,6 @@ import { drawOsi, type OsiSceneData } from '../../art/scenes/osi';
 import type { MessageEvent, NoteEvent, SceneEvent } from '../../content/schema';
 import type { AppliedCue } from '../../engine/timeline';
 import type { PlayOptions, SceneDriver, SceneView } from '../driver';
-import { DRIVERS } from './index';
 import { LAND_MS, LIGHT_MS, osiDriver, RIDE_MS } from './osi';
 
 /** Animation frames run only when a test says so: `frameAt(ms)` runs the waiting callbacks at that time. */
@@ -99,10 +98,6 @@ function expectNear([x, y]: [number, number], [wx, wy]: [number, number]): void 
   expect(x).toBeCloseTo(wx, 1);
   expect(y).toBeCloseTo(wy, 1);
 }
-
-test('DRIVERS has the OSI driver', () => {
-  expect(DRIVERS.osi).toBe(osiDriver);
-});
 
 test('show writes every word into its slots', () => {
   const { root, driver } = mount();

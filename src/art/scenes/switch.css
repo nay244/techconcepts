@@ -6,6 +6,8 @@
 .sw .sw-call .sw-addr { font: 500 12.5px/1 var(--mono); fill: var(--ink); }
 .sw .sw-port { fill: var(--muted); font-weight: 700; }
 .sw .sw-port.moved { fill: var(--accent); }
+/* The device whose row the switch is writing or has found, as Subnetting marks a place. */
+.sw .sw-call.focus :is(.sw-name, .sw-port) { fill: var(--here); }
 .sw .sw-lead { fill: none; stroke: var(--line-strong); stroke-width: 1px; }
 .sw .sw-lead-dot { fill: var(--muted); }
 .sw .sw-num { font: 700 4.6px var(--mono); fill: var(--anatomy-mid); }

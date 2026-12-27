@@ -69,14 +69,14 @@ test('the console asks for the time of a message’s beats, which its step’s m
   expect(fake.module.duration).toHaveBeenCalledWith(events[0], expect.anything(), events);
 });
 
-test('going on to a lesson that plays as it always has leaves nothing of the beats on its figure', () => {
+test('going on to a lesson that plays without beats leaves nothing of the beats on its figure', () => {
   const panel = (lesson: Lesson) => (
     <ScenePanel unit={lesson.units[0]!} figure={FIGURE} figureData={{ routes: {} }} derived={deriveState(lesson, 1, 0)} playback={{ position: 1, eventIndex: 0, mode: 'step', speed: 1 }} reducedMotion={false} />
   );
   const { container, rerender } = render(panel(tcp));
   const figure = container.querySelector('.stage__figure')!;
   expect(figure.getAttributeNames()).toContain('data-beats');
-  rerender(panel(dhcp));
+  rerender(panel({ ...dhcp, units: [{ ...dhcp.units[0]!, id: 'other' }] }));
   expect(figure.getAttributeNames()).toEqual(['class']);
 });
 

@@ -119,6 +119,8 @@ export interface PlayOptions {
   speed: number;
   reducedMotion: boolean;
   signal: AbortSignal;
+  /** A message stands where it sets off for this long, to be read, before it moves (`SceneView.beats`). */
+  hold?: number;
   /** Called as the play reads each row of the panel, in reading order. */
   onMark?: (m: PanelMark) => void;
   /** Called with the moving message's place, in the figure's own units, each time it moves (`SceneView.beats`). */

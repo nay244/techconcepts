@@ -5,6 +5,8 @@
    the only signal. */
 .pl { --fixed-allow: #3ddc7c; --fixed-deny: #ff4f4f; }
 .pl .pl-call .pl-name { font: 700 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; fill: var(--ink-strong); }
+/* The server whose row is changing, as Subnetting marks a place. */
+.pl .pl-call.focus .pl-name { fill: var(--here); }
 .pl .pl-call .pl-sub { font: 400 13px/1 var(--sans); fill: var(--muted); }
 .pl .pl-call .pl-addr { font: 500 12.5px/1 var(--mono); fill: var(--ink); }
 .pl .pl-lead { fill: none; stroke: var(--line-strong); stroke-width: 1px; }

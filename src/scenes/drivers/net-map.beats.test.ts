@@ -8,12 +8,12 @@ import http from '../../content/lessons/what-is-http';
 import tcp from '../../content/lessons/what-is-tcp';
 import type { Lesson, MessageEvent } from '../../content/schema';
 import { deriveState } from '../../engine/timeline';
-import { isBeat, playsInBeats, wordsIn } from '../beats';
+import { hasOwnFigure, isBeat, playsInBeats, wordsIn } from '../beats';
 import { sceneViewOf, type PlayOptions } from '../driver';
 import { netMapDriver } from './net-map';
 
-/** D31 to D34: a unit in src/scenes/beats.ts plays one beat at a time. */
-const lessons = Object.values(import.meta.glob<Lesson>(['../../content/lessons/*.ts', '!../../content/lessons/*.test.ts'], { import: 'default', eager: true }));
+/** D31 to D34: a unit in src/scenes/beats.ts plays one beat at a time, here on the network map (figures.beats.test.ts has the others). */
+const lessons = Object.values(import.meta.glob<Lesson>(['../../content/lessons/*.ts', '!../../content/lessons/*.test.ts'], { import: 'default', eager: true })).filter((l) => l.figure === 'net-map');
 const drawn = drawNetMap();
 const data = drawn.data as NetMapData;
 const unit = http.units[0]!;
@@ -41,9 +41,7 @@ function playing(step: number, index: number, beats: boolean, reducedMotion = fa
 test('the lessons whose words have passed play in beats, and only their scene views say so', () => {
   expect(lessons.filter((l) => l.units.some((u) => playsInBeats(u))).map((l) => l.slug)).toEqual(['arp', 'nat', 'packets', 'ports', 'proxies', 'router', 'tcp-udp', 'vpn', ...['dhcp', 'dns', 'ftp', 'http', 'https', 'icmp', 'imap', 'ip', 'pop3', 'smtp', 'ssh', 'tcp', 'tls', 'udp'].map((s) => `what-is-${s}`)]);
   // Every lesson on the network map does: no lesson is left that plays on it the old way.
-  expect(lessons.filter((l) => l.figure === 'net-map').every((l) => l.units.every(playsInBeats))).toBe(true);
-  // Networking's DHCP has the same unit id, and a figure of its own: it plays as it always has.
-  expect(lessons.filter((l) => l.units.some((u) => u.id === 'dhcp')).map((l) => [l.slug, l.figure, playsInBeats(l.units[0]!)])).toEqual([['dhcp', 'dhcp', false], ['what-is-dhcp', 'net-map', true]]);
+  expect(lessons.every((l) => l.units.every((u) => playsInBeats(u) && !hasOwnFigure(u)))).toBe(true);
   expect(sceneViewOf(unit, deriveState(http, 2, 0)).beats).toBe(unit.steps[1]!.events);
   expect(sceneViewOf({ ...unit, id: 'other' }, deriveState(http, 1, 0))).not.toHaveProperty('beats');
 });

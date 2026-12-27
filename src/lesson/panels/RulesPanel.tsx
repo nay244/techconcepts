@@ -23,7 +23,7 @@ export interface RulesPanelProps {
 }
 
 /** What the Check column says for each mark, in the mockup's words. */
-const CHECK_TEXT: Record<MarkState, string> = { check: 'Checking', miss: 'Doesn’t fit', allow: 'Fits → allow', deny: 'Fits → deny' };
+export const CHECK_TEXT: Record<MarkState, string> = { check: 'Checking', miss: 'Doesn’t fit', allow: 'Fits → allow', deny: 'Fits → deny' };
 /** The Check column's width, the mockup's. */
 const CHECK_WIDTH = 118;
 const KNOWN_TEXT = 'Known: reply allowed';
