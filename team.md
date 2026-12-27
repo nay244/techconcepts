@@ -1563,10 +1563,31 @@ Planned on 2026-11-21 in the main folder on Fable 5.2, by the owner's word for t
 
 # Job 31: the whole site redesigned (open)
 
-Token figures are the agents' reported totals. Rows for D27 to D32 and B45 to B48 are added when the job closes, from the session's records.
+Token figures are the agents' reported totals. Where an agent's context was shortened on the way, the figure adds up its peaks, so it is a floor. The wording's own figures are in the wording session's record.
 
 | Unit | Agent | Model | Tries | Growth | Result |
 |---|---|---|---|---|---|
+| D27 | designer | Opus 5.6 | 1 + rounds | 219,560 | The look and Home, `prototypes/d27-home.md`. The owner changed one thing (the track switcher's sagging lines became two straight bars). D28, the Lessons page, has no figure of its own in the session's record. |
+| D29 | designer | Opus 5.6 | 1 | 315,240 | Glossary, About and 404, `prototypes/d29-pages.md`. |
+| D27 to D29 specs | reviewer (three, side by side) | Opus | 1 each | 616,511 | 57 holes and 201 attack cases (`prototypes/d27-cases.md`, `d28-cases.md`, `d29-cases.md`). |
+| D30 | designer | Opus 5.6 | 1 | 338,600 | HTTP drawn from scratch as large text. Dropped by the owner: hard to follow. |
+| D31 | designer | Opus 5.6 | 1 + rounds | 338,082 | HTTP one beat at a time in the Network pane. The owner: "Looks good." |
+| D31 review | reviewer | Opus | 1 | 215,893 | FAIL (two blockers); closed in D32. |
+| D32 | designer (one continued) | Opus 5.6 | 1 + 4 rounds | 656,967 | TCP, HTTPS, TLS/SSL, SSH, SMTP, POP3, IMAP, `prototypes/d32-beats.md`. |
+| D32 facts | fact-checker | Opus | 1 + re-check | 345,715 | 124 of 126, then all pass. |
+| D32 review | reviewer (one continued) | Opus | 3 | 356,039 | FAIL three times, each on text cut or overlapping at particular sizes, the logic right every time. |
+| B45 | builder | Sonnet | 1 + fixes | 295,373 | The shell. |
+| B45 review | reviewer | Opus | 1 | 229,774 | PASS WITH FIXES. |
+| B46 | builder, then a second for the fixes | Sonnet | 1 + 2 rounds | 815,202 | Home. |
+| B46 review | reviewer (one continued) | Opus | 3 | 357,896 | FAIL (four blockers, all with enlarged text), FAIL (one), PASS. |
+| B47 | builder, then a second for the bar | Sonnet | 1 + 2 rounds | 638,237 | The Lessons page and its drawings (169,547 of it). |
+| B47 review | reviewer (one continued) | Opus | 2 | 284,950 | FAIL (three blockers), FAIL (one, caused by the fix); fixed after it, then merged. |
+| B48a | builder, then a second for the links | Sonnet | 1 + 2 rounds | 434,382 | The Glossary. |
+| B48a review | reviewer (one continued) | Opus | 2 | 208,652 | FAIL (six blockers), FAIL (one, caused by a fix); fixed after it, then merged. |
+| B48b | builder | Sonnet | 1 + 1 round | 449,258 | About. |
+| B48b review | reviewer (one continued) | Opus | 2 | 148,221 | FAIL (one blocker), then PASS. |
+| B48c | builder | Sonnet | 1 + 1 round | 341,327 | The 404 page. |
+| B48c review | reviewer (one continued) | Opus | 2 | 122,676 | FAIL (one blocker), then PASS. |
 | D33 | designer (one continued) | Opus 5.6 | 1 + 3 rounds | 713,996 | Six lessons in beats, `prototypes/d33-beats.md`. The review's blocker (the pane rearranged itself mid-step) had its cause in guessed row heights; the browser is now asked (`pane-heights.ts`). HTTP's map got its approved size back at the orchestrator's word. |
 | D33 facts | fact-checker (one continued) | Opus | 1 + re-check | 574,700 | 92 of 95, then 94 of 95; the last failure was the word the orchestrator took from the checker's own remark, put back. `prototypes/d33-fact-check.md`. |
 | D33 review | reviewer (one continued) | Opus | 2 | 394,350 | FAIL (one blocker, five fixes), then PASS WITH FIXES (two). |
