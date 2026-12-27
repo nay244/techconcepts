@@ -1,6 +1,43 @@
 # Fact-check: the window beside the map, eight Networking lessons (D34)
 
-Checked 2026-12-26 by `claude-opus-5-6`, on branch `redesign-beats3` at `bb79dcc`. **125 strings: 118 ✅, 7 ❌. The 7 are six failures**: two in ARP, one in TCP/UDP, three in Proxies. Router, NAT, Ports, Packets and VPN have none.
+Checked 2026-12-26 by `claude-opus-5-6`, on branch `redesign-beats3` at `bb79dcc`. **Now, at `0047200`: 128 strings, 127 ✅, 1 ❌** (the re-check, next). **First check: 125 strings: 118 ✅, 7 ❌. The 7 are six failures**: two in ARP, one in TCP/UDP, three in Proxies. Router, NAT, Ports, Packets and VPN have none.
+
+## Re-check, 2026-12-26
+
+Checked by `claude-opus-5-6`, on branch `redesign-beats3` at `0047200`: the words and moments that changed since `bb79dcc`. **All six failures below are closed. 16 rows judged: 15 ✅, 1 ❌.** The one that fails is new, and it is the change that remark 1 below proposed: that advice was wrong. The strings are 128 now, not 125: NAT's "Reply from", ARP's "not saved yet" and VPN's step 2 are three more. Everything from "What was checked" down is the first report, as it was.
+
+The changes were played through again in order with the lessons' own events, by the same rule, and every step of the seven lessons with a change was watched in a built page with these strings, at 1440×900, 390×844 and 360×740 (the narrowest form). Every short form that changed fits its row, by the page's own widths. The sections named were opened at the RFC Editor in the first check, earlier the same day; RFC 3022's figure 3 was read again for the new row.
+
+| | String | When | Source | Note |
+|---|---|---|---|---|
+| ✅ | Router, Route that fits: found by router b | s4-to-c, off, until it lands | RFC 1812 §5.2.1.2 step 5 | One form. It no longer points down at router c's table, and "Next hop: router c" under it is router b's own choice. |
+| ✅ | NAT, Reply from: 203.0.113.80:80 / 203.0.113.80 (new) | s2-in to s3-out | RFC 3022 §2.2, figure 3, §4.1 | The site's address and port, and rightly still when "Reply to" changes: on the way in NAT changes the destination only. It stays while the phone's packet rides, as the last reply, and goes when that lands. |
+| ✅ | NAT, Packet from: 198.51.100.23:61023 / 198.51.100.23 | s1-onward, off, now to s2-in | RFC 3022 §2.2, §4.1 | It leaves as the reply lands, so the two are never read as one line. Remark 2 is closed. |
+| ✅ | ARP, Router: MAC not known yet / MAC not known | start to s1-ask | RFC 1122 §3.3.1.1, §3.3.1.2; RFC 826, Packet Generation | Failure 2 is closed. |
+| ✅ | ARP, Router: MAC asked for | s1-ask to s2-answer; s5-ask to s5-answer | RFC 826, Packet Generation | One form now. |
+| ✅ | ARP, ARP cache: no answer yet | s1-miss, now only to s2-answer | RFC 826, Packet Generation | It ends as the answer lands. |
+| ✅ | ARP, ARP cache: not saved yet (new) | s2-answer to s3-packet | RFC 826, Packet Reception | Beside the address that has just come, and over the lesson's empty table, it says what is left to do. Failure 1 is closed. |
+| ✅ | ARP, Router: MAC not known | s5-remove to s5-ask | RFC 1122 §2.3.2.1, §3.3.1.2 | One form now. Failure 2 is closed. |
+| ✅ | TCP/UDP, Handshake: none for UDP / UDP: none | s4-v1, off, to the end | RFC 768, Introduction; RFC 9293 §3.5 | Beside "Page, TCP: complete" it now speaks of UDP at every width. Failure 3 is closed. |
+| ✅ | Proxies, Proxy: not asked yet | s2-connect, off, until it lands | RFC 9110 §3.7, §9.3.6 | There is a proxy, and the request to it is on its way. Failure 4 is closed. |
+| ✅ | Proxies, Can read it: only the two ends / the two ends | now from s3-in to s4-get | RFC 9846 §1; RFC 9110 §9.3.6 | Right while the proxy holds the request and passes it on, and it agrees with "Proxy: can't read it" over it. Failure 5 is closed. |
+| ✅ | Proxies, Server sees: nothing yet | s4-get, off, to s5-get | RFC 9110 §3.7 | The web server behind the reverse proxy, as in step 5. Failure 6 is closed. |
+| ✅ | Proxies, Reverse proxy: nothing yet | s4-get, off, until it lands | RFC 9110 §3.7 | Remark 5 is closed. |
+| ✅ | Proxies, Can read it: not decrypted yet / not read yet | s4-get to s4-note | RFC 9110 §3.7; RFC 9846 §1 | Beside "has it, encrypted". Failure 5 is closed. |
+| ❌ | VPN, Café's Wi-Fi: not sent yet; On the way: not sent yet, in step 2 (new) | s2-init, off, to s3-esp | RFC 3552 §3.2, §3.2.1 | See below. |
+| ✅ | Ports, The server | every message, in the line and read aloud | RFC 9293 §3.10.7.2 | No word of it changed since the first check. "From The server: Accepts the connection." is right for all three programs. |
+
+Not a string: a row's mark now goes as an RST lands, as it does for a reply. "Port 3389: refused" stays, and is right.
+
+### VPN step 2, "Café's Wi-Fi: not sent yet" and "On the way: not sent yet" — ❌
+
+Through all of step 2 (about 17 s), and for as long as the reader rests there. One form at every width.
+
+- **What a beginner would wrongly believe:** that the request the café could read a moment ago was not sent, so that nobody has read it. The window is still "Your request, example.net", and the same two rows go from "can read it" back to "not sent yet". Next to it, at the same moment, the lesson's own table "Who can read your request" says of the café's Wi-Fi: "example.net", "Readable", "Yes: the request and the page". The page that came back is still on the laptop's screen, and on the listener's. The two say opposite things about one request, and step 1's point is that this one was read.
+- **What is true:** step 1's request was sent in the clear, and anyone listening could have read it (RFC 3552 §3.2.1). It is the next one, which step 3 sends, that has not gone yet, and nothing in the window says that it means the next one. Proxies can start again with "not sent yet" because each of its ways has a map that starts afresh and a table row of its own. VPN's step 2 has neither.
+- **Smallest fix (take out one line):** remove `'s2-init IKE_SA_INIT'` from `off`. Both rows then keep "can read it" until step 3, as the table does, and that passed in the first check. What remark 1 held against it is small: step 3 puts it right as it begins.
+
+## The first check
 
 What was checked: every status word in `src/lesson/beats-windows.ts` for Router, NAT, ARP, Ports, Packets, TCP/UDP, Proxies and VPN; the shared words for them in `src/lesson/SceneBeats.tsx` and `src/scenes/beats.ts`; the one name changed in `src/lesson/senders.ts`; and the maps' callouts, whose words did not change. Each was read at the message that brings it and for as long as it stays, with the rows that stand still beside it. The changes were played through in order with the lessons' own events, and all 40 steps were then watched in the built page, at 1440×900 and 390×844, with every text of the window and the line taken down as it changed. "a / b" is the long form and the short one, which shows wherever the window is under 240px wide: every phone, and a narrow column beside the map. "Off" is as a message sets off. One string that is right at one moment and wrong at another has two rows. The lessons' sentences were not checked again.
 
