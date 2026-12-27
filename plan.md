@@ -2,12 +2,19 @@
 
 Started 2026-12-25. The last plan (job 30) is in git history. **Status: the owner approved D27, D28 and D29 on 2026-12-25 ("Build it"), after one change: the track switcher's sagging, dotted lines became two equal, straight bars. The design is frozen. The build is on the branch `redesign`, cut from `revamp`.**
 
-**Where it stands (2026-12-27), all on `redesign`, nothing pushed:**
+**Where it stands (2026-12-27): built. Everything is on `redesign`; nothing is pushed, merged to `main` or deployed.**
 
-- **Built, reviewed and merged:** B45, B46, B47, B48; J1, all eight batches of the wording and Router's shorter log lines; D31 to D35, so all thirty lessons play one beat at a time. A screen reader says who sends each message (direction 2.163).
-- **Under way:** B49 with F31's first half, F32 and F34, on `redesign-sweep` (`.superpowers/wt/sweep`).
-- **To do:** B49 with F31's first half and F32, F33 (ask the owner before downloading the browsers) and F34 (a screen reader hears the step's earlier sentences again with every new one, now that beats leave time for it: say only the new one, in all lessons), then the whole site to the owner with the list of differences from the approved designs.
-- F31's second half (Switch's Learn) is done, in batch 8.
+- **Built, reviewed and merged:** B45 to B49; J1, all eight batches of the wording; D31 to D35, so all thirty lessons play one beat at a time; F31, F32 and F34.
+- **Left:** the owner looks at the finished site, with the list below. F33, Safari's and Firefox's engines, waits for the owner's word to download the two browsers. Before a deploy, the full `npm run e2e` (CLAUDE.md). When the site is live, tell the portfolio session, whose copy is served by `node .superpowers/preview/start.mjs` at http://localhost:4600.
+
+### Where the build differs from the approved designs, for the owner
+
+- **Home:** 37px more height under the board at 1000 wide; the message slip wraps at 320; with enlarged text some names are hidden and the board has two columns; the leaders are a darker orange in light; on a phone at 200% a key press within half a second of Enter stops the page following.
+- **Lessons:** carries on in the track last used; "You stopped at Learn" where the count would say step 6 of 5. A phone on its side scrolls.
+- **Glossary, About, 404:** a long name is set smaller so it stays whole; About corrects two sentences; the 404 page's bar leaves out the query.
+- **Header:** with enlarged text its links wrap to a second row; on the Lesson page it is 69px.
+- **Animations:** steps last longer, since each message is held to be read. No small window at some sizes, UDP and TLS on a phone on its side among them; under 300px high the line and the map are cut; on the smallest maps three server names touch the resolver's plate; HTTP at 1133x670 has a smaller map in steps 1 to 4; the smallest phones have no names on the last eight drawings; at 568x320 the top 2px of Firewalls' line is cut.
+- **Words:** DHCP's badge says layer 7; sections are named after their parts.
 
 ## What the owner asked for
 
@@ -80,9 +87,9 @@ Accuracy: lesson words, glossary definitions, numbers and claims are checked, so
 | B47 | build, after B45, beside B46 | builder | **Lessons** (D28) at `/tracks`; `/how-the-internet-works` and `/networking` redirect to its two parts; every link to a track page follows | tracks, track-page and lesson specs |
 | B48 | build, after B45, beside B46 | builder | **Glossary, About, 404** (D29) | glossary, about, not-found specs |
 | B49 | build, after the rest | builder | **The sweep.** Card stack and whatever nothing uses goes; `docs/direction.md` sections 6, 9 and 11 and `PRODUCT.md` say what is built | `npm test`, `npm run build`; then CI's end-to-end pass |
-| F31 | found, not started | none yet | **Two lines run off the screen on a phone (375px)**, both there before the redesign and found by the wording session: the quick facts in TLS/SSL's Go deeper, where a long technical name cannot wrap, and a line in Switch's Learn. The first is a fix in the shared lesson styles, so it waits for the wording branch to land | no sideways overflow at 375 and 320 on any lesson |
-| F32 | found, not started | the sweep's builder (B49) | **The header scrolls sideways with enlarged text:** at 125% at 320px and at 150% at 375px (the 404 page's reviewer). Its links should wrap or close up instead | a test at 320 and 375 with the root text at 200% finds no sideways scroll on any page |
-| F33 | after B49 | the orchestrator | **The new pages in Safari's and Firefox's engines:** every end-to-end run so far is Chromium's. Home, Lessons, Glossary, About, the 404 page and one animated lesson, at 375 and 1440, both themes: they draw as in Chromium, Back restores them, the script throws nothing | a WebKit and a Firefox pass over the six pages, looked at |
+| F31 | done, B49 and batch 8 | the sweep's builder | **Two lines run off the screen on a phone (375px)**, both there before the redesign and found by the wording session: the quick facts in TLS/SSL's Go deeper, where a long technical name cannot wrap, and a line in Switch's Learn. The first is a fix in the shared lesson styles, so it waits for the wording branch to land | no sideways overflow at 375 and 320 on any lesson |
+| F32 | done, B49 | the sweep's builder (B49) | **The header scrolls sideways with enlarged text:** at 125% at 320px and at 150% at 375px (the 404 page's reviewer). Its links should wrap or close up instead | a test at 320 and 375 with the root text at 200% finds no sideways scroll on any page |
+| F33 | waits for the owner's word to download the browsers | the orchestrator | **The new pages in Safari's and Firefox's engines:** every end-to-end run so far is Chromium's. Home, Lessons, Glossary, About, the 404 page and one animated lesson, at 375 and 1440, both themes: they draw as in Chromium, Back restores them, the script throws nothing | a WebKit and a Firefox pass over the six pages, looked at |
 
 ### Rulings for the build
 
