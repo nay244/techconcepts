@@ -1347,7 +1347,7 @@ test.describe('3. the foot of a stage that grows', () => {
 
   test('a bar that arrives before the first scroll is over: the page is sent on only once it has come to rest', async ({ page }) => {
     await enlarge(page);
-    // The first send takes 2.4s, in steps; the bar has arrived long before. Each send notes where the page was.
+    // The first send takes 1.6s, in steps; the bar has arrived long before. Each send notes where the page was.
     await page.addInitScript(() => {
       const w = window as unknown as { from: number[]; first: number };
       w.from = [];
@@ -1358,7 +1358,7 @@ test.describe('3. the foot of a stage that grows', () => {
         const [top, start, at] = [o.top!, scrollY, performance.now()];
         w.first = top;
         const step = (): void => {
-          const part = Math.min((performance.now() - at) / 2400, 1);
+          const part = Math.min((performance.now() - at) / 1600, 1);
           own({ top: start + (top - start) * part, behavior: 'instant' });
           if (part < 1) setTimeout(step, 16);
         };
@@ -1418,10 +1418,11 @@ test.describe('3. the foot of a stage that grows', () => {
       while (scrollY < 100) await new Promise(requestAnimationFrame);
       const y = scrollY;
       document.querySelector<HTMLElement>('#enter')!.click();
+      // Back up first, so that what is seen below is the new press's own second send.
+      while (scrollY > 80) await new Promise(requestAnimationFrame);
       return y;
     });
     expect(at, 'pressed on the way').toBeLessThan(380);
-    await expect.poll(() => page.evaluate(() => scrollY), 'back up first').toBeLessThan(80);
     await expect.poll(() => inWindow(page, '#next'), { timeout: 10_000 }).toBe(true);
   });
 

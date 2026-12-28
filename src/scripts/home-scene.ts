@@ -102,7 +102,7 @@ function scene(): void {
       const now = performance.now();
       // Nothing moves the page long after the press.
       if (!held && now - pressed <= 5000) {
-        if (Math.abs(scrollY - sentTo) > 2 || easing()) still = now;
+        if (Math.abs(scrollY - sentTo) > 1 || easing()) still = now;
         if (now - still < 100) {
           resting = requestAnimationFrame(look);
           return;
