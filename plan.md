@@ -2,19 +2,21 @@
 
 Started 2026-12-25. The last plan (job 30) is in git history. **Status: the owner approved D27, D28 and D29 on 2026-12-25 ("Build it"), after one change: the track switcher's sagging, dotted lines became two equal, straight bars. The design is frozen. The build is on the branch `redesign`, cut from `revamp`.**
 
-**Where it stands (2026-12-27): built. Everything is on `redesign`; nothing is pushed, merged to `main` or deployed.**
+**Where it stands (2026-12-28): built. Everything is on `redesign`; nothing is pushed, merged to `main` or deployed.**
 
-- **Built, reviewed and merged:** B45 to B49; J1, all eight batches of the wording; D31 to D35, so all thirty lessons play one beat at a time; F31, F32 and F34.
-- **Tested on the finished build:** 2,867 unit tests, CI's end-to-end pass, and the tablet and reduced-motion projects; every test passes (the five that needed a sturdier test are in `team.md`). Chromium only; no real screen reader was used.
-- **Left:** the owner looks at the finished site, with the list below. F33, Safari's and Firefox's engines, is under way (the owner's word, 2026-12-27), its fixes unmerged on `redesign-engines` and `redesign-webkit`; how to go on is in `docs/briefs/job31-resume.md`. Before a deploy, the full `npm run e2e` (CLAUDE.md). When the site is live, tell the portfolio session, whose copy is served by `node .superpowers/preview/start.mjs` at http://localhost:4600.
+- **Built, reviewed and merged:** B45 to B49; J1, all eight batches of the wording; D31 to D35, so all thirty lessons play one beat at a time; F31 to F34.
+- **Tested on the finished build:** 2,868 unit tests, CI's end-to-end pass, and the tablet and reduced-motion projects; every test passes (the five that needed a sturdier test are in `team.md`). F33 then ran the tests in Playwright's WebKit and Firefox too (2026-12-28). No real Safari, no release Firefox, no phone and no real screen reader was used.
+- **Left:** the owner looks at the finished site, with the list below. Before a deploy, the full `npm run e2e` (CLAUDE.md). When the site is live, tell the portfolio session, whose copy is served by `node .superpowers/preview/start.mjs` at http://localhost:4600.
 
 ### Where the build differs from the approved designs, for the owner
 
-- **Home:** 37px more height under the board at 1000 wide; the message slip wraps at 320; with enlarged text some names are hidden and the board has two columns; the leaders are a darker orange in light; on a phone at 200% a key press within half a second of Enter stops the page following.
+- **Home:** 37px more height under the board at 1000 wide; the message slip wraps at 320; with enlarged text some names are hidden and the board has two columns; the leaders are a darker orange in light; on a phone at 200% a key press within half a second of Enter stops the page following, and so does Enter pressed within a tenth of a second of an arrow key.
 - **Lessons:** carries on in the track last used; "You stopped at Learn" where the count would say step 6 of 5. A phone on its side scrolls.
 - **Glossary, About, 404:** a long name is set smaller so it stays whole; About corrects two sentences; the 404 page's bar leaves out the query.
 - **Header:** with enlarged text its links wrap to a second row; on the Lesson page it is 69px.
 - **Animations:** steps last longer, since each message is held to be read. No small window at some sizes, UDP and TLS on a phone on its side among them; under 300px high the line and the map are cut; on the smallest maps three server names touch the resolver's plate; HTTP at 1133x670 has a smaller map in steps 1 to 4; the smallest phones have no names on the last eight drawings; at 568x320 the top 2px of Firewalls' line is cut.
+- **Safari:** draws no blur on parts of an SVG, so the drawings' plates have a hard shadow and the wires and lamps no glow. It reads well; mending it means redrawing the approved art.
+- **Firefox:** breaks a quick fact after a slash ("image/ png"); does not scroll a focused row or button that is already partly in view, so it can stand cut at the window's edge; on Lessons, by keyboard, the name over the drawing of the last few lessons goes under the header.
 - **Words:** DHCP's badge says layer 7; sections are named after their parts.
 
 ## What the owner asked for
@@ -90,7 +92,7 @@ Accuracy: lesson words, glossary definitions, numbers and claims are checked, so
 | B49 | build, after the rest | builder | **The sweep.** Card stack and whatever nothing uses goes; `docs/direction.md` sections 6, 9 and 11 and `PRODUCT.md` say what is built | `npm test`, `npm run build`; then CI's end-to-end pass |
 | F31 | done, B49 and batch 8 | the sweep's builder | **Two lines run off the screen on a phone (375px)**, both there before the redesign and found by the wording session: the quick facts in TLS/SSL's Go deeper, where a long technical name cannot wrap, and a line in Switch's Learn. The first is a fix in the shared lesson styles, so it waits for the wording branch to land | no sideways overflow at 375 and 320 on any lesson |
 | F32 | done, B49 | the sweep's builder (B49) | **The header scrolls sideways with enlarged text:** at 125% at 320px and at 150% at 375px (the 404 page's reviewer). Its links should wrap or close up instead | a test at 320 and 375 with the root text at 200% finds no sideways scroll on any page |
-| F33 | under way, stopped 2026-12-27 for a restart (`docs/briefs/job31-resume.md`) | the orchestrator | **The new pages in Safari's and Firefox's engines:** every end-to-end run so far is Chromium's. Home, Lessons, Glossary, About, the 404 page and one animated lesson, at 375 and 1440, both themes: they draw as in Chromium, Back restores them, the script throws nothing | a WebKit and a Firefox pass over the six pages, looked at |
+| F33 | merged 2026-12-28 | builders, reviewers, the orchestrator | **The new pages in Safari's and Firefox's engines:** every end-to-end run so far is Chromium's. Home, Lessons, Glossary, About, the 404 page and one animated lesson, at 375 and 1440, both themes: they draw as in Chromium, Back restores them, the script throws nothing | a WebKit and a Firefox pass over the six pages, looked at |
 
 ### Rulings for the build
 

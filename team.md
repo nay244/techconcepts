@@ -1603,6 +1603,16 @@ Token figures are the agents' reported totals. Where an agent's context was shor
 | B49 | builder (one continued) | Sonnet | 1 + 2 rounds | 822,712 | The sweep, with F31, F32 and F34: about 1,400 lines gone, names and numbers whole at every size, the header wraps, a screen reader hears each line once. |
 | B49 review | reviewer (one continued) | Opus | 2 | 279,991 | FAIL (technical names cut mid-word in 68 places, caused by F31's fix), then PASS WITH FIXES (one: source numbers 18px tall on a phone). |
 | B49 join | orchestrator | Opus 5.6 | 1 | not counted | 2,867 unit tests and the build. CI's end-to-end pass: 1,139 passed, 7 skipped, 5 failed, none a fault of a page: three read a wait of 0.5 to 1.5 s on an overloaded machine and two ran out of time. Rewritten or split; 60 of 60 and 25 of 25 after. Tablet and reduced motion: 720 passed, 400 skipped by design. |
+| F33 first pass | orchestrator | Opus 5.6 | 1 | not counted | Every kind of page photographed in WebKit and Firefox beside Chromium; Home's tests in both; the other pages' in WebKit (669 passed, 102 failed). |
+| F33 Home | builder, then a fresh one | Sonnet | 2 each | 244,788 + 184,380 | Two versions that judged by direction whose scroll it was; both failed review. |
+| F33 Home, last version | orchestrator | Opus 5.6 | 2 | not counted | Taken over after two FAILs: the page is sent on only from where it was sent to. 17 lines out, 5 in. |
+| F33 Home review | reviewer (one continued) | Opus | 4 | 215,655 | FAIL (a reader pulled back), FAIL (Enter pressed twice; a reader who stops short), FAIL (pressed twice near the top), PASS. |
+| F33 WebKit | builder, then a fresh one | Sonnet | 1 + 3 rounds | 238,171 + 202,099 | The place kept on Lessons and the Glossary; 60 of the 102 were the test's measure of SVG text. |
+| F33 WebKit review | reviewer (one continued) | Opus | 2 | 152,187 | FAIL (the place still lost in the first half window), then PASS WITH FIXES (two). |
+| F33 WebKit keyboard | builder | Sonnet | 1 | 207,858 | 30 failures, none a fault: 27 pass with Option+Tab, three were the copies'. Changed no file. |
+| F33 Firefox lessons | builder, then a fresh one | Sonnet | 1 each | 331,691 + 244,718 | 1,170 pairs of pictures, no pane at fault; the Glossary's Enter and the lesson's skip link mended. |
+| F33 Firefox review | reviewer (one continued) | Opus | 2 | 219,534 | FAIL (three faults from one `span` in quick facts, a subnet mask printed twice in Safari among them; the change was dropped), then PASS WITH FIXES (one, in a test). |
+| F33 join | orchestrator | Opus 5.6 | 1 | not counted | 2,868 unit tests and the build. CI's end-to-end pass: 1,167 passed, 7 skipped, 1 failed (MAC Address, a few frames of a narrower drawing as the page starts, there before F33; the test now waits, 44 of 44 after). WebKit: Home 6 known failures, the lessons' drawings 73 of 74 (the one is Safari's Tab), Lessons, Glossary and lesson changes only known ones. Firefox: Home whole; the other pages 665 passed, 34 failed on a Mac shared with an iPhone simulator: 14 known, 20 rerun with nothing beside them, of which 2 are the test browser's own ways and 1 (`lesson-change` 760) a clock that runs late in the test, the page being on time (swap at 340 ms). |
 
 ## What to do differently next time
 
@@ -1614,3 +1624,6 @@ Token figures are the agents' reported totals. Where an agent's context was shor
 - **A queue's ticket is a process id, and the system gives ids out again.** Count a ticket only if its process is a queue run.
 - **A checker's suggestion is unchecked too.** Ask for a re-check of a string even when the checker proposed it.
 - **Break source to see a test red in a copy only:** a rerun was built from a broken source and had to be done again.
+- **A fix for one engine is looked at in all three.** The span that kept Firefox's quick facts whole made Safari print a wrong subnet mask. The builder had looked only for cut words.
+- **When a rule needs a second exception, ask another question.** Three reviews broke "whose scroll is it?"; "is the page still where I sent it?" needed no listener.
+- **Review while the tests still run.** The first two reviews found their blockers before the builders' long runs ended.
