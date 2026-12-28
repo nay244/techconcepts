@@ -503,7 +503,7 @@ for (const [w, h, order] of [
   [768, 1024, ['skip', 'header', 'bar', 'scene', 'row', 'tabs', 'words', 'controls']],
   [375, 812, ['skip', 'header', 'bar', 'scene', 'row', 'tabs', 'words', 'controls']],
 ] as const) {
-  test(`47 at ${w}×${h}: the forward order is the spec’s, Shift+Tab is the exact reverse, every focused element is visible, hit-testable, ringed and clear of the header and the pinned parts, and nothing hidden is a stop`, async ({ page }) => {
+  test(`47 at ${w}×${h}: the forward order is the spec’s, Shift+Tab is the exact reverse, every focused element is visible, hit-testable, ringed and clear of the header and the pinned parts, and nothing hidden is a stop`, async ({ page, browserName }) => {
     test.setTimeout(240_000);
     for (const [path, place] of [[DHCP, 4], [DHCP, 'learn'], [DHCP, 'practice'], [OSI, 4]] as const) {
       await at(page, w, h, path, place);
@@ -519,12 +519,13 @@ for (const [w, h, order] of [
         if (f.region === 'skip' && forward.length > 0) break;
         if (f.key.startsWith('other:BODY')) break;
         // Past the last stop, a headless Firefox keeps the focus where it is instead of going round.
-        stayed = await page.evaluate(() => {
+        // Nowhere else: in the other engines a focus that stays is a keyboard trap.
+        stayed = browserName === 'firefox' && (await page.evaluate(() => {
           const seen = window as { lastStop?: Element | null };
           const same = seen.lastStop === document.activeElement;
           seen.lastStop = document.activeElement;
           return same;
-        });
+        }));
         if (stayed) break;
         forward.push(f.key);
         const where = `${path} ${place} at ${w}: ${f.key}`;
@@ -558,7 +559,7 @@ for (const [w, h, order] of [
 for (const [w, h, js] of [[1024, 768, false], [375, 812, false], [1024, 599, true], [844, 390, true]] as const) {
   test.describe(`48: the stacked page at ${w}×${h}, JavaScript ${js ? 'on' : 'off'}`, () => {
     test.use({ javaScriptEnabled: js });
-    test('Shift+Tab from the end to the skip link never leaves a focused element under the sticky header', async ({ page }) => {
+    test('Shift+Tab from the end to the skip link never leaves a focused element under the sticky header', async ({ page, browserName }) => {
       await page.setViewportSize({ width: w, height: h });
       if (js) await open(page, DHCP);
       else await page.goto(DHCP);
@@ -571,8 +572,8 @@ for (const [w, h, js] of [[1024, 768, false], [375, 812, false], [1024, 599, tru
         if (f.region !== 'header') {
           seen.push(`${f.key}@${Math.round(f.top)}`);
           // A box taller than the window (the words' panel on the stacked page) cannot show its top and its foot at once.
-          // The header's foot as it is now: where the header has scrolled away, the window's top is the limit.
-          const foot = await page.evaluate(() => Math.max(0, document.querySelector('.site-head')!.getBoundingClientRect().bottom));
+          // In Firefox, the header's foot as it is now: where the header has scrolled away, the window's top is the limit.
+          const foot = browserName === 'firefox' ? await page.evaluate(() => Math.max(0, document.querySelector('.site-head')!.getBoundingClientRect().bottom)) : 69;
           if (f.bottom - f.top <= h - 69) expect(f.top, `${f.key} is under the header`).toBeGreaterThanOrEqual(foot - 0.5);
         }
       }

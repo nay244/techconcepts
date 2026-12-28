@@ -228,11 +228,12 @@ test.describe('the Glossary page', () => {
     }
   });
 
-  test('G18: every id the page publishes lands on its term, in view and clear of the field', async ({ page }) => {
+  test('G18: every id the page publishes lands on its term, in view and clear of the field', async ({ page, browserName }) => {
     test.setTimeout(120_000);
     for (const size of BOTH) {
       await visit(page, size);
-      const bad = await page.evaluate(async () => {
+      // Firefox allows a tab 200 changes of address in ten seconds, and then ignores them: there the loop goes slower.
+      const bad = await page.evaluate(async (gap) => {
         const out: string[] = [];
         const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         const words = [...document.querySelectorAll('#idx .w')];
@@ -240,6 +241,7 @@ test.describe('the Glossary page', () => {
         for (const [id, term] of ids) {
           location.hash = id!;
           await frame();
+          if (gap) await new Promise((r) => setTimeout(r, gap));
           const open = document.querySelector('.def:not([hidden])')?.id;
           const word = document.querySelector('.w.is-on a')!;
           const top = word.getBoundingClientRect().top;
@@ -247,7 +249,7 @@ test.describe('the Glossary page', () => {
           if (open !== `def-${term}` || top < Math.max(0, field - 1) || top > innerHeight - 20) out.push(`${id}: ${open} at ${Math.round(top)}, field ${Math.round(field)}`);
         }
         return out;
-      });
+      }, browserName === 'firefox' ? 50 : 0);
       expect(bad, `${size.width}`).toEqual([]);
       const letters = await page.locator('nav.az a').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
       for (const hash of [...letters, '#letters']) {
@@ -823,7 +825,8 @@ test.describe('the Glossary page', () => {
   });
 
   test.describe('as a touch screen at 375', () => {
-    test.use({ hasTouch: true, isMobile: true, viewport: PHONE });
+    // Not isMobile in Firefox, which has no such thing: there setViewportSize on a blank mobile page never answers.
+    test.use({ hasTouch: true, isMobile: async ({ browserName }, use) => use(browserName !== 'firefox'), viewport: PHONE });
     test('G40: words, letters, Clear, the sources’ line and each source link are 44 by 44 or more', async ({ page }) => {
       await visit(page, PHONE);
       const small = (selector: string) => page.locator(selector).evaluateAll((els) => els.filter((e) => e.checkVisibility()).map((e) => [e.textContent!.trim(), e.getBoundingClientRect()] as const).filter(([, r]) => r.width < 43.5 || r.height < 43.5).map(([t, r]) => `${t} ${Math.round(r.width)}x${Math.round(r.height)}`));

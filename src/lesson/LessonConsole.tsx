@@ -397,6 +397,9 @@ export function LessonConsole({ trackId, trackTitle, lesson, entry, total, next,
         wait={wait}
       />
       <main id="main" className="console__main">
+        {/* The skip link's landing. Without a box of its own to land on (`display: contents`), Firefox passes over the
+            first stop on the next Tab. An element that is not rendered, first in here, is enough for it. */}
+        <span hidden />
         <ScenePanel
           unit={unit}
           figure={figure ?? null}
