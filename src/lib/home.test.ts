@@ -150,13 +150,10 @@ describe('12. the scene’s words are the lesson’s', () => {
     expect(rich('**a** <b> & SYN-ACK')).toBe('<b>a</b> &lt;b&gt; &amp; <span class="whole">SYN-ACK</span>');
   });
 
-  // Firefox would break a line after an address's two slashes; home.css keeps the box whole where it fits its column.
-  test('a web address is one box, without the punctuation after it', () => {
-    expect(rich('You type http://example.net and press Enter')).toBe('You type <span class="address">http://example.net</span> and press Enter');
-    expect(rich('Go to https://example.net/a?b=1&c=2.')).toBe('Go to <span class="address">https://example.net/a?b=1&amp;c=2</span>.');
-    expect(rich('“http://example.net” (http://example.net), "http://example.net"')).toBe(
-      '“<span class="address">http://example.net</span>” (<span class="address">http://example.net</span>), &quot;<span class="address">http://example.net</span>&quot;',
-    );
+  // Firefox would break a line after an address's two slashes: they are held to the letter after them.
+  test('a web address’s slashes are held to the letter after them, and nothing is added to its words', () => {
+    expect(rich('You type http://example.net and press Enter')).toBe('You type http:<span class="whole">//e</span>xample.net and press Enter');
+    expect(rich('“https://example.net”.')).toBe('“https:<span class="whole">//e</span>xample.net”.');
   });
 
   test('30: nothing in src reads the prototypes, so their draft words cannot reach the page', () => {

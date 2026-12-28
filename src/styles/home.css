@@ -249,8 +249,5 @@
 
 .way2__h { font-size: clamp(2.05rem, 4.1vw, 4.4rem); } .way2__h span { display: block; }
 .whole { white-space: nowrap; }
-/* Firefox breaks a line after an address's two slashes. As one box it moves down whole, and breaks inside only where
-   it is wider than the column by itself. */
-.address { display: inline-block; max-width: 100%; }
 @media (min-width: 1000px) and (max-width: 1240px) { .way1 .fig { right: -26vw; top: 2vw; } .way1 .rows { width: 25rem; } }
 @media (max-width: 350px) { .enter__bar { padding-left: 14px; font-size: 1.1rem; } .enter__key { width: 96px; } .stage .enter__top { gap: .3em; font-size: 1.05rem; } }
