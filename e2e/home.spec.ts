@@ -1225,6 +1225,8 @@ test.describe('15. enlarged text with no script', () => {
         });
         await size(page, width, height);
         await page.goto('/', { waitUntil: 'networkidle' });
+        // Firefox has been seen to measure before the stylesheets apply: the captures then stand at their own size.
+        await expect.poll(() => page.evaluate(() => [...document.querySelectorAll<HTMLLinkElement>('link[rel=stylesheet]')].every((l) => l.sheet))).toBe(true);
         expect(await faults(page)).toEqual([]);
       });
     }
