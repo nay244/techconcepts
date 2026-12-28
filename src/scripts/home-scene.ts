@@ -92,7 +92,7 @@ function scene(): void {
   // reader has touched is theirs.
   let pressed = -Infinity;
   let held = false;
-  let sentTo = 0;
+  let sentTo: number[] = [];
   let resting = 0;
   const root = document.documentElement;
   for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const) addEventListener(type, () => (held = true), { capture: true, passive: true });
@@ -102,7 +102,7 @@ function scene(): void {
       const now = performance.now();
       // Nothing moves the page long after the press.
       if (!held && now - pressed <= 5000) {
-        if (Math.abs(scrollY - sentTo) > 1 || easing()) still = now;
+        if (!sentTo.some((y) => Math.abs(scrollY - y) <= 1) || easing()) still = now;
         if (now - still < 100) {
           resting = requestAnimationFrame(look);
           return;
@@ -141,7 +141,8 @@ function scene(): void {
     const short = height > innerHeight;
     const top = stage.getBoundingClientRect().top + scrollY + (short ? height - innerHeight : 0);
     const send = Math.abs(scrollY - top) > (short ? 1 : 80);
-    sentTo = send ? top : scrollY;
+    // Close enough not to be sent, it stays where it is, or ends at the top if a scroll there is still under way.
+    sentTo = send ? [top] : [scrollY, top];
     if (send) scrollTo({ top, behavior: calm.matches ? 'auto' : 'smooth' });
   }
   /** On a phone the words take the room they need, and the map the rest: the caption, then the controls. The words

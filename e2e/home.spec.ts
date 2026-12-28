@@ -1358,6 +1358,8 @@ test.describe('3. the foot of a stage that grows', () => {
         const [top, start, at] = [o.top!, scrollY, performance.now()];
         w.first = top;
         const step = (): void => {
+          // A new scroll takes the place of the one under way, as the browser's own do.
+          if (w.from.length > 1) return;
           const part = Math.min((performance.now() - at) / 1600, 1);
           own({ top: start + (top - start) * part, behavior: 'instant' });
           if (part < 1) setTimeout(step, 16);
@@ -1426,6 +1428,40 @@ test.describe('3. the foot of a stage that grows', () => {
     await expect.poll(() => inWindow(page, '#next'), { timeout: 10_000 }).toBe(true);
   });
 
+  // On a window this tall the first send goes to the top, and none is made from within 80px of it.
+  test('375×667, text at 200%: Enter pressed again as the page comes up to the top: Next still ends whole in the window', async ({ page }) => {
+    await enlarge(page);
+    await home(page, { width: 375, height: 667 });
+    const at = await page.evaluate(async () => {
+      const enter = document.querySelector<HTMLElement>('#enter')!;
+      enter.scrollIntoView({ block: 'end', behavior: 'instant' });
+      await new Promise((done) => setTimeout(done, 200));
+      enter.click();
+      while (scrollY > 75) await new Promise(requestAnimationFrame);
+      const y = scrollY;
+      enter.click();
+      return y;
+    });
+    expect(at, 'pressed on the way').toBeGreaterThan(5);
+    await expect.poll(() => inWindow(page, '#next'), { timeout: 10_000 }).toBe(true);
+  });
+
+  test('375×667, text at 200%: Enter pressed while the reader’s own way to the top is not over: Next ends whole in the window', async ({ page }) => {
+    await enlarge(page);
+    await home(page, { width: 375, height: 667 });
+    const at = await page.evaluate(async () => {
+      window.scrollTo({ top: 435, behavior: 'instant' });
+      await new Promise((done) => setTimeout(done, 200));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      while (scrollY > 75) await new Promise(requestAnimationFrame);
+      const y = scrollY;
+      document.querySelector<HTMLElement>('#enter')!.click();
+      return y;
+    });
+    expect(at, 'pressed on the way').toBeGreaterThan(5);
+    await expect.poll(() => inWindow(page, '#next'), { timeout: 10_000 }).toBe(true);
+  });
+
   test('a reader who scrolls the way the page is sent, with no input event, and stops short of its end: the page stays there', async ({ page }) => {
     await enlarge(page);
     await page.addInitScript(() => {
@@ -1454,6 +1490,7 @@ test.describe('3. the foot of a stage that grows', () => {
     await expect.poll(() => easing(page), { timeout: 20_000 }).toBe(0);
     await page.waitForTimeout(1500);
     expect(await sent(page), 'sends after the reader let go').toBe(0);
+    expect(await page.evaluate(() => scrollY)).toBeCloseTo(left.to, -0.5);
   });
 
   for (const late of [false, true]) {
