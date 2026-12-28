@@ -290,7 +290,8 @@ test.describe('taking the table by hand, 1440 x 900', () => {
   test('25: a touchstart on the box at rule 1 holds the table at 0', async ({ page }) => {
     test.setTimeout(90_000);
     await replayAtRule1(page);
-    await boxOf(page).evaluate((el) => el.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, cancelable: true })));
+    // A plain event of that name, here and below: a desktop Firefox has no `TouchEvent`, and the box listens for the name.
+    await boxOf(page).evaluate((el) => el.dispatchEvent(new Event('touchstart', { bubbles: true, cancelable: true })));
     await heldThroughTheRead(page, await framesNow(page));
   });
 
@@ -622,7 +623,7 @@ test.describe('the Rules tab on short phones', () => {
       await record(page);
       await nextButton(page).click();
       await reading(page, 1).waitFor({ state: 'attached' });
-      await boxOf(page).evaluate((el) => el.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, cancelable: true })));
+      await boxOf(page).evaluate((el) => el.dispatchEvent(new Event('touchstart', { bubbles: true, cancelable: true })));
       await reading(page, 3).waitFor({ state: 'attached' });
       await explain(page).click();
       await rules(page).click();
@@ -646,7 +647,7 @@ test.describe('the Rules tab on short phones', () => {
       await nextButton(page).click();
       await reading(page, 3).waitFor({ state: 'attached' });
       await boxOf(page).evaluate((el) => {
-        el.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, cancelable: true }));
+        el.dispatchEvent(new Event('touchstart', { bubbles: true, cancelable: true }));
         el.scrollTop = 0;
       });
       await untilDecided(page, 8000);

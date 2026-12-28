@@ -55,8 +55,15 @@ const faults = (page: Page): Promise<string[]> =>
     const boxes: Box[] = [];
     // Of a line of type, what its letters take: the box of the line is taller by the space round them.
     const add = (el: Element, group: string, trim: number) => {
-      const r = el.getBoundingClientRect();
+      let r = el.getBoundingClientRect();
       if (r.width === 0 || r.height === 0 || !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) return;
+      // A drawing's text is measured by its letters' range: Firefox's box of the element itself is some px wider and taller than they are.
+      // A layer the lesson does not draw has a range's box and none of its own, so this comes after the look above.
+      if (el instanceof SVGElement) {
+        const letters = document.createRange();
+        letters.selectNodeContents(el);
+        r = letters.getBoundingClientRect();
+      }
       boxes.push({ is: el.textContent!.trim().slice(0, 24), group, l: r.left, t: r.top + trim, r: r.right, b: r.bottom - trim });
     };
     figure.querySelectorAll('.beats__kind, .beats__way, .beats__count, .beats__say').forEach((el, i) => add(el, `line ${i}`, 2));
@@ -68,14 +75,19 @@ const faults = (page: Page): Promise<string[]> =>
     boxes.forEach((a, i) => {
       for (const b of boxes.slice(i + 1)) if (Math.min(a.r, b.r) - Math.max(a.l, b.l) > 1 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 1) out.push(`${a.group} "${a.is}" and ${b.group} "${b.is}"`);
     });
-    for (const el of figure.querySelectorAll('.beats__has, .beats__has > *, .beats__say')) if (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) out.push(`cut: ${el.className}`);
+    for (const el of figure.querySelectorAll('.beats__has, .beats__has > *, .beats__say')) {
+      // What hides nothing has 2px: Firefox counts the room a font's letters have past a line that is lower than the font, or 2px into an end's padding.
+      const slack = getComputedStyle(el).overflow === 'visible' ? 2 : 1;
+      if (el.scrollHeight > el.clientHeight + slack || el.scrollWidth > el.clientWidth + slack) out.push(`cut: ${el.className}`);
+    }
     // A sentence stands whole inside the band, all its lines and its count, and none of it is left out.
     const band = figure.querySelector('.beats__band')?.getBoundingClientRect();
     for (const el of figure.querySelectorAll('.beats__say, .beats__who')) {
       const range = document.createRange();
       range.selectNodeContents(el);
       for (const r of [el.getBoundingClientRect(), ...range.getClientRects()])
-        if (r.width > 0 && (r.top < band!.top - 1 || r.bottom > band!.bottom + 1 || r.right > band!.right + 2)) {
+        // 2px above and below: a range's box of a line is the font's, which in Firefox passes a lower line by 1.5px each way.
+        if (r.width > 0 && (r.top < band!.top - 2 || r.bottom > band!.bottom + 2 || r.right > band!.right + 2)) {
           out.push(`out of its band: ${el.textContent}`);
           break;
         }

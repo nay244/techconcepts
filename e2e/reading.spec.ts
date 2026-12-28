@@ -133,7 +133,8 @@ test('on every lesson at 1280×720 nothing in Learn is cut or scrolls sideways, 
       const bad: string[] = [];
       for (const el of document.querySelectorAll('.tpanel, .rpanel')) if (el.scrollWidth > el.clientWidth) bad.push(`${el.className} scrolls sideways`);
       const title = document.querySelector('.stage__title');
-      if (title !== null && (title.scrollWidth > title.clientWidth || title.scrollHeight > title.clientHeight)) bad.push('the scene title is cut');
+      // 2px of height: the line is lower than the font, whose room past it Firefox counts though no letter is there.
+      if (title !== null && (title.scrollWidth > title.clientWidth || title.scrollHeight > title.clientHeight + 2)) bad.push('the scene title is cut');
       const head = document.querySelector('.stage__head')!.getBoundingClientRect().height;
       if (Math.round(head) !== 50) bad.push(`the scene head is ${head}px`);
       return bad;
@@ -151,7 +152,8 @@ test('Practice’s feedback takes no room before a pick, and its marks are 11.2p
   await page.locator('.practice__question').first().locator('.practice__option').first().click();
   const marks = feedback.locator('sup.explain__marks a');
   await expect(marks).toHaveText(['1', '3', '4']);
-  expect(await marks.first().evaluate((a) => getComputedStyle(a.parentElement!).fontSize)).toBe('11.2px');
+  // Firefox keeps a size in sixtieths of a pixel: 11.2px is read back as 11.2031px.
+  expect(parseFloat(await marks.first().evaluate((a) => getComputedStyle(a.parentElement!).fontSize))).toBeCloseTo(11.2, 1);
   expect(await feedback.getAttribute('aria-live')).toBeNull();
   expect(await feedback.locator('.practice__say').getAttribute('aria-live')).toBe('polite');
 });
