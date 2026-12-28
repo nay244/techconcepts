@@ -14,6 +14,7 @@ export type TextFault = { is: 'cut' | 'touch' | 'under'; text: string; by: strin
 export function paneText(): TextFault[] {
   const pane = document.querySelector('.stage__figure')!;
   const pen = document.createElement('canvas').getContext('2d')!;
+  const rounds = /AppleWebKit/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
   type Box = { l: number; t: number; r: number; b: number };
   type Text = { node: Node; el: Element; text: string; boxes: Box[] };
   const texts: Text[] = [];
@@ -59,7 +60,13 @@ export function paneText(): TextFault[] {
         const { top, height } = lineBox ?? r;
         const scale = height / (ink.fontBoundingBoxAscent + ink.fontBoundingBoxDescent);
         const line = top + ink.fontBoundingBoxAscent * scale;
-        boxes.push({ l: r.left, r: r.right - Math.max(0, spacing * scale), t: line - ink.actualBoundingBoxAscent * scale, b: line + ink.actualBoundingBoxDescent * scale });
+        // WebKit rounds a word's range outwards, past its own element by under a px, so that two elements on one line seem to
+        // share it. There, and there alone, such a range is brought back to the element. A word that passes its element by a px
+        // or more really does, and keeps its range.
+        const own = rounds && !(el instanceof SVGElement) ? el.getBoundingClientRect() : null;
+        const left = own !== null && own.left - r.left > 0 && own.left - r.left < 1 ? own.left : r.left;
+        const right = own !== null && r.right - own.right > 0 && r.right - own.right < 1 ? own.right : r.right;
+        boxes.push({ l: left, r: right - Math.max(0, spacing * scale), t: line - ink.actualBoundingBoxAscent * scale, b: line + ink.actualBoundingBoxDescent * scale });
       }
     }
     if (boxes.length > 0) texts.push({ node, el, text: node.data.trim(), boxes });

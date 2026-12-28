@@ -364,7 +364,8 @@ test('41: from the served page to the settled one, the list does not move, in ev
   const widths = [375, 700, 768, 1440];
   // Not visit(): it waits for animation frames, and with scripts off none comes.
   await served.goto('/tracks');
-  await served.evaluate(() => document.fonts.ready);
+  // Asked, not awaited: with scripts off a headless Firefox answers no promise of the page's.
+  await expect.poll(() => served.evaluate(() => document.fonts.status)).toBe('loaded');
   const before: number[] = [];
   for (const width of widths) {
     await served.setViewportSize({ width, height: 812 });
@@ -456,6 +457,8 @@ test('43 to 45: nothing changes while the page moves; leaving the list keeps the
 
 test('47: at the end of a short and a tall window the drawing is a Networking lesson, and pointing still answers', async ({ page }) => {
   for (const height of [600, 1200]) {
+    // Off every row: a pointer left on one by the pass before is pointing, and Firefox says so on the new page.
+    await page.mouse.move(0, 0);
     await visit(page, { width: 1440, height });
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await scrollSettled(page);
@@ -698,13 +701,16 @@ test('turning the screen or narrowing the window moves the drawing and its leade
 });
 
 // WebKit threw the page to its top, or near it, when the window crossed 1000px: an iPad turned.
-test('crossing 1000px, either way, keeps the reader’s place, or goes to the foot of a shorter page', async ({ page }) => {
+test('crossing 1000px, either way, keeps the reader’s place, or goes to the foot of a shorter page', async ({ page, browserName }) => {
   const tall = { width: 820, height: 1180 };
   const wide = { width: 1180, height: 820 };
   const lost: string[] = [];
   for (const [from, to] of [[tall, wide], [wide, tall]] as const) {
     for (const start of [200, 400, 900, 2500, 3700]) {
       await visit(page, from);
+      // Firefox anchors the scroll to what is on screen, which holds the reader's rows over a reflow and not the number
+      // compared here. The loss this test is for is WebKit's.
+      if (browserName === 'firefox') await page.addStyleTag({ content: '* { overflow-anchor: none !important }' });
       await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), start);
       await settledFrame(page);
       await settledFrame(page);
@@ -862,7 +868,7 @@ async function contrast(page: Page, selector: string): Promise<number> {
 }
 
 for (const colorScheme of ['dark', 'light'] as const) {
-  test(`55, ${colorScheme}: the words over the drawing and the titles on their bands are 4.5:1 or better`, async ({ page }) => {
+  test(`55, ${colorScheme}: the words over the drawing and the titles on their bands are 4.5:1 or better`, async ({ page, browserName }) => {
     test.setTimeout(180_000);
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
     for (const width of [1000, 1920]) {
@@ -872,6 +878,17 @@ for (const colorScheme of ['dark', 'light'] as const) {
         await row.focus();
         await page.keyboard.press('Shift+Tab');
         await page.keyboard.press('Tab');
+        // Near the foot the drawing leaves with its list. Firefox centres a focused row, which can take the name under
+        // the header: the words are measured where they can be read, so the page is brought back until they are.
+        const under = await page.locator('.pane').evaluate((el) => el.getBoundingClientRect().top - document.querySelector('.jumps')!.getBoundingClientRect().bottom);
+        if (browserName === 'firefox' && under < -0.5) {
+          await page.evaluate((by) => window.scrollBy(0, by), under);
+          await scrollSettled(page);
+          await row.evaluate((el) => { (el as HTMLElement).blur(); (el as HTMLElement).focus({ preventScroll: true }); });
+          await expect.poll(async () => (await row.getAttribute('href'))!.endsWith(await drawn(page))).toBe(true);
+        }
+        const bar = (await page.locator('.jumps').boundingBox())!;
+        expect((await page.locator('.pane__name .name').boundingBox())!.y, 'the name is under the header').toBeGreaterThanOrEqual(bar.y + bar.height);
         for (const words of ['.pane__name .name', '.pane__full']) {
           if ((await page.locator(words).textContent()) !== '') expect(await contrast(page, words), `${words} for ${await row.getAttribute('href')} at ${width}`).toBeGreaterThanOrEqual(4.5);
         }

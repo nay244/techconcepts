@@ -411,7 +411,8 @@ test.describe('the Lesson page stays as it was', () => {
       const context = await browser.newContext({ javaScriptEnabled: js, baseURL: info.project.use.baseURL, viewport: { width: w, height: h } });
       const page = await context.newPage();
       await page.goto(LESSON);
-      await page.evaluate(() => document.fonts.ready);
+      // Asked, not awaited: with scripts off a headless Firefox answers no promise of the page's.
+      await expect.poll(() => page.evaluate(() => document.fonts.status)).toBe('loaded');
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       expect(await page.locator('.site-head').evaluate((el) => el.getBoundingClientRect().bottom), `${w}x${h}`).toBeLessThan(0);
       await page.locator('body').evaluate((el) => (el as HTMLElement).focus());

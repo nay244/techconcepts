@@ -1229,10 +1229,16 @@ test.describe('the sheet at 375', () => {
     await expect(page.locator('h1.top__name:visible')).toBeFocused();
   });
 
-  test('Up next at 375 puts focus on the bar\'s name; "Next lesson" names the next place as the short form (D-15, D-16, E69)', async ({ page }) => {
+  test('Up next at 375 puts focus on the bar\'s name; "Next lesson" names the next place as the short form (D-15, D-16, E69)', async ({ page, browserName }) => {
     await openMarked(page, TCP);
     await walkToPractice(page);
     await page.locator('a.upnext').focus();
+    // Reached by the keyboard, as its reader does: after the clicks above, Firefox rings no focus a script gives.
+    // Only there: Safari's Tab passes over links.
+    if (browserName === 'firefox') {
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Tab');
+    }
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(new RegExp(`${UDP}$`));
     const name = page.locator('h1.top__name:visible');

@@ -342,7 +342,8 @@ one('.gl__left').addEventListener('click', (event) => {
     return;
   }
   release();
-  const pointed = event.detail !== 0;
+  // By a pointer, not the keyboard. Enter on a link gives `detail` 1 in Firefox: there its empty `pointerType` tells.
+  const pointed = event.detail !== 0 && (event as PointerEvent).pointerType !== '';
   open(id, { from: word, focus: WIDE.matches && !pointed });
   keep(a, top); // closing the one above must not move the word under your finger
   draw();
