@@ -703,7 +703,7 @@ test('crossing 1000px, either way, keeps the reader’s place, or goes to the fo
   const wide = { width: 1180, height: 820 };
   const lost: string[] = [];
   for (const [from, to] of [[tall, wide], [wide, tall]] as const) {
-    for (const start of [200, 400, 900, 2500]) {
+    for (const start of [200, 400, 900, 2500, 3700]) {
       await visit(page, from);
       await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), start);
       await settledFrame(page);
@@ -712,6 +712,8 @@ test('crossing 1000px, either way, keeps the reader’s place, or goes to the fo
       await page.setViewportSize(to);
       await page.waitForTimeout(600);
       const { y, max } = await page.evaluate(() => ({ y: window.scrollY, max: document.documentElement.scrollHeight - window.innerHeight }));
+      // The last start is below the foot of the shorter page.
+      if (start === 3700 && from === tall) expect(before).toBeGreaterThan(max);
       if (Math.abs(y - Math.min(before, max)) > 2) lost.push(`${from.width} to ${to.width} from ${before}: ${y}`);
     }
   }
