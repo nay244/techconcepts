@@ -228,7 +228,17 @@ for (const row of rows) {
     show(row);
   });
 }
+// WebKit loses the reader's place when the window crosses this width (the list is a size container): it is held and put back.
+let place = scrollY;
+addEventListener('scroll', () => {
+  // While it crosses, WebKit's kept `wide` lags the query asked anew: that scroll is the loss, and is not recorded.
+  if (matchMedia(wide.media).matches === wide.matches) place = scrollY;
+}, { passive: true });
 wide.addEventListener('change', () => {
+  // In the next frame: at this moment the list is still laid out at its first, short height. A shorter page clamps it.
+  // Only when the page is above the place, so that a reader scrolling on down is not pulled back.
+  const at = place;
+  if (scrollY < at) requestAnimationFrame(() => scrollTo({ top: at, behavior: 'instant' }));
   const row = shown;
   shown = null;
   row?.classList.remove('is-on');

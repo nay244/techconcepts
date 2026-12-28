@@ -642,6 +642,9 @@ test('text at 150% and 200%: nothing is cut, overlapped or off the side, and wha
       await page.evaluate(() => document.fonts.ready);
       await settledFrame(page);
       await settledFrame(page);
+      // The reload may bring back the last round's scroll, and words under the bar are not overlapped words.
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+      await scrollSettled(page);
       bad.push(...(await spilled(page)).map((w) => `${width} at ${percent}: ${w}`));
       if (width >= 768) bad.push(...(await brokenInBar(page)).map((w) => `${width} at ${percent}: ${w}`));
       // The drawing's name too, on the lesson with the longest one, and a focused row under the bar as it now is.
@@ -692,6 +695,29 @@ test('turning the screen or narrowing the window moves the drawing and its leade
     expect(on.seen, `${on.slug} after ${from.width} to ${to.width}`).toBe(true);
     await expect.poll(() => drawn(page)).toBe(on.slug);
   }
+});
+
+// WebKit threw the page to its top, or near it, when the window crossed 1000px: an iPad turned.
+test('crossing 1000px, either way, keeps the reader’s place, or goes to the foot of a shorter page', async ({ page }) => {
+  const tall = { width: 820, height: 1180 };
+  const wide = { width: 1180, height: 820 };
+  const lost: string[] = [];
+  for (const [from, to] of [[tall, wide], [wide, tall]] as const) {
+    for (const start of [200, 400, 900, 2500, 3700]) {
+      await visit(page, from);
+      await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), start);
+      await settledFrame(page);
+      await settledFrame(page);
+      const before = await page.evaluate(() => window.scrollY);
+      await page.setViewportSize(to);
+      await page.waitForTimeout(600);
+      const { y, max } = await page.evaluate(() => ({ y: window.scrollY, max: document.documentElement.scrollHeight - window.innerHeight }));
+      // The last start is below the foot of the shorter page.
+      if (start === 3700 && from === tall) expect(before).toBeGreaterThan(max);
+      if (Math.abs(y - Math.min(before, max)) > 2) lost.push(`${from.width} to ${to.width} from ${before}: ${y}`);
+    }
+  }
+  expect(lost).toEqual([]);
 });
 
 test('a scroll inside the 140ms of pointing changes nothing until it rests', async ({ page }) => {

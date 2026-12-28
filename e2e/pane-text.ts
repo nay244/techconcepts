@@ -45,6 +45,10 @@ export function paneText(): TextFault[] {
     pen.font = style.font;
     const spacing = parseFloat(style.letterSpacing) || 0;
     const boxes: Box[] = [];
+    // WebKit puts a part of an SVG text's node at a wrong height (its place along the line is right), so the line is the whole node's.
+    const whole = document.createRange();
+    whole.selectNodeContents(node);
+    const lineBox = el instanceof SVGElement ? whole.getBoundingClientRect() : null;
     for (const word of node.data.matchAll(/\S+/g)) {
       const range = document.createRange();
       range.setStart(node, word.index);
@@ -52,8 +56,9 @@ export function paneText(): TextFault[] {
       const ink = pen.measureText(style.textTransform === 'uppercase' ? word[0].toUpperCase() : word[0]);
       for (const r of range.getClientRects()) {
         if (r.width === 0 || r.height === 0) continue;
-        const scale = r.height / (ink.fontBoundingBoxAscent + ink.fontBoundingBoxDescent);
-        const line = r.top + ink.fontBoundingBoxAscent * scale;
+        const { top, height } = lineBox ?? r;
+        const scale = height / (ink.fontBoundingBoxAscent + ink.fontBoundingBoxDescent);
+        const line = top + ink.fontBoundingBoxAscent * scale;
         boxes.push({ l: r.left, r: r.right - Math.max(0, spacing * scale), t: line - ink.actualBoundingBoxAscent * scale, b: line + ink.actualBoundingBoxDescent * scale });
       }
     }
