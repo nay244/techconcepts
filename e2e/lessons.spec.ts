@@ -868,7 +868,7 @@ async function contrast(page: Page, selector: string): Promise<number> {
 }
 
 for (const colorScheme of ['dark', 'light'] as const) {
-  test(`55, ${colorScheme}: the words over the drawing and the titles on their bands are 4.5:1 or better`, async ({ page }) => {
+  test(`55, ${colorScheme}: the words over the drawing and the titles on their bands are 4.5:1 or better`, async ({ page, browserName }) => {
     test.setTimeout(180_000);
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
     for (const width of [1000, 1920]) {
@@ -881,7 +881,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
         // Near the foot the drawing leaves with its list. Firefox centres a focused row, which can take the name under
         // the header: the words are measured where they can be read, so the page is brought back until they are.
         const under = await page.locator('.pane').evaluate((el) => el.getBoundingClientRect().top - document.querySelector('.jumps')!.getBoundingClientRect().bottom);
-        if (under < -0.5) {
+        if (browserName === 'firefox' && under < -0.5) {
           await page.evaluate((by) => window.scrollBy(0, by), under);
           await scrollSettled(page);
           await row.evaluate((el) => { (el as HTMLElement).blur(); (el as HTMLElement).focus({ preventScroll: true }); });

@@ -52,6 +52,11 @@ export async function playWatched(page: Page, path: string, size: { width: numbe
   await page.setViewportSize(size);
   await open(page, path);
   if (o.tab !== undefined) await page.getByRole('group', { name: 'Show', exact: true }).getByRole('button', { name: o.tab }).click();
+  // As the page starts, the drawing is laid out a little narrower for a few frames: what is watched is the lesson after that.
+  await page.evaluate(async (figure) => {
+    const width = () => document.querySelector(figure)!.getBoundingClientRect().width;
+    for (let [was, since] = [width(), performance.now()]; performance.now() - since < 300; await new Promise(requestAnimationFrame)) if (width() !== was) [was, since] = [width(), performance.now()];
+  }, o.figure);
   await watch(page, o);
   await playToEnd(page);
   return watchedNow(page);
