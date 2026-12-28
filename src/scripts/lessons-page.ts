@@ -228,7 +228,18 @@ for (const row of rows) {
     show(row);
   });
 }
+// WebKit loses the reader's place when the window crosses this width (the list is a size container): it is held and put back.
+let place = scrollY;
+let side = wide.matches;
+addEventListener('scroll', () => {
+  // Asked anew: WebKit's `wide` still says the old side while this scroll is handled.
+  if (matchMedia(wide.media).matches === side) place = scrollY;
+}, { passive: true });
 wide.addEventListener('change', () => {
+  side = wide.matches;
+  // In the next frame: at this moment the list is still laid out at its first, short height.
+  const at = place;
+  if (scrollY < at - innerHeight / 2) requestAnimationFrame(() => scrollTo({ top: at, behavior: 'instant' }));
   const row = shown;
   shown = null;
   row?.classList.remove('is-on');

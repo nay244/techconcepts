@@ -424,24 +424,34 @@ const showTerm = (): void => {
   if (termAt(fragment())) show();
 };
 /** Focus that Back or Forward took away goes to the open term's word, or to the word that was open. */
-function refocus(held: Element | null, was: Entry | null): void {
+function refocus(held: Element | null, was: Entry | null, taken: boolean): void {
   if (!held || held === document.body) return;
   if (document.activeElement !== document.body && held.checkVisibility()) return;
+  // Still on the page and only dropped: back to it, not to the open word.
+  if (taken && held.checkVisibility()) return (held as HTMLElement).focus({ preventScroll: true });
   const word = mark ?? was?.word;
   if (!word) return;
   linkOf(word).focus({ preventScroll: true });
   linkOf(word).scrollIntoView({ block: 'nearest' });
 }
 
+/** WebKit takes focus away just before popstate, so what had it is remembered until that task is over. */
+let dropped: Element | null = null;
+addEventListener('focusout', (event) => {
+  dropped = event.target as Element;
+  setTimeout(() => (dropped = null));
+});
+
 addEventListener('popstate', () => {
-  const held = document.activeElement;
+  const taken = document.activeElement === document.body && dropped !== null;
+  const held = taken ? dropped : document.activeElement;
   const was = on;
   arrive();
   // After the browser's own restored scroll. A letter's link fires this too: there, place and focus are the
   // browser's, as for any link inside a page.
   requestAnimationFrame(() => {
     showTerm();
-    if (!location.hash || termAt(fragment())) refocus(held, was);
+    if (!location.hash || termAt(fragment())) refocus(held, was, taken);
   });
 });
 WIDE.addEventListener('change', () => {

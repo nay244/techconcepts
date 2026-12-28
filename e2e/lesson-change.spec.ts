@@ -152,6 +152,8 @@ async function expectEqualToFresh(page: Page, context: BrowserContext, label: st
     await walkToPractice(fresh);
     await settle(fresh);
   }
+  // A page just loaded draws its figure at a phone's size until the pane has its height (in WebKit for longer than in Chromium).
+  await expect.poll(async () => firstDifference((await snapshot(page)).console, (await snapshot(fresh)).console), { message: label }).toBe('');
   const [a, b] = [await snapshot(page), await snapshot(fresh)];
   await fresh.close();
   expect(a.head, `${label}: head`).toStrictEqual(b.head);
