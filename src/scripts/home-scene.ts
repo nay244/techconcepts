@@ -87,19 +87,25 @@ function scene(): void {
 
   let pending = 0;
   // Just after Enter the stage may still grow, as the bar arrives at its height: the page follows its foot, unless the
-  // reader has touched or scrolled it since.
+  // reader has touched or scrolled it since. A slow browser's bar arrives late, so its arrival is waited for as well as
+  // the clock.
   let pressed = -Infinity;
+  let arriving = false;
   let held = false;
   let lastY = scrollY;
   let down = false;
+  // Seen moving the way it was sent. Firefox carries a smooth scroll's speed into the next one, so a page sent on while
+  // still coming the other way goes back a little first: that is not the reader.
+  let going = false;
   for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const) addEventListener(type, () => (held = true), { capture: true, passive: true });
   addEventListener('scroll', () => {
     // A scroll against the way the page was sent is the reader's: a scrollbar tells nothing else.
-    if (down && scrollY < lastY - 2) held = true;
+    if (down && going && scrollY < lastY - 2) held = true;
+    if (scrollY > lastY) going = true;
     lastY = scrollY;
   }, { passive: true });
   function follow(): void {
-    if (!held && performance.now() - pressed < 1500 && stage.offsetHeight > Math.max(innerHeight, 640)) toStage(stage.offsetHeight);
+    if (!held && (arriving || performance.now() - pressed < 1500) && stage.offsetHeight > Math.max(innerHeight, 640)) toStage(stage.offsetHeight);
   }
   function start(): void {
     stage.classList.add('is-starting');
@@ -107,6 +113,7 @@ function scene(): void {
     enter.classList.add('is-down');
     setTimeout(() => enter.classList.remove('is-down'), 190);
     pressed = performance.now();
+    arriving = !calm.matches;
     held = false;
     // While it plays the stage is as tall as the window (home.css), whatever the waiting page took.
     toStage(Math.min(stage.offsetHeight, Math.max(innerHeight, 640)));
@@ -126,7 +133,10 @@ function scene(): void {
     const top = stage.getBoundingClientRect().top + scrollY + (short ? height - innerHeight : 0);
     down = top > scrollY;
     lastY = scrollY;
-    if (Math.abs(scrollY - top) > (short ? 1 : 80)) scrollTo({ top, behavior: calm.matches ? 'auto' : 'smooth' });
+    const send = Math.abs(scrollY - top) > (short ? 1 : 80);
+    // Sent nowhere, the page is where it was going: a step back from here is the reader's.
+    going = !send;
+    if (send) scrollTo({ top, behavior: calm.matches ? 'auto' : 'smooth' });
   }
   /** On a phone the words take the room they need, and the map the rest: the caption, then the controls. The words
       give way to the message's slip, which stands between them and the bar; where the text is so large that the window
@@ -157,11 +167,12 @@ function scene(): void {
     frameOf.keep = step === END ? [] : [...words, ...others].map((r) => [r.left - from.left, r.top - from.top, r.right - from.left, r.bottom - from.top]);
     picture.repaint();
   }
+  const easing = (): boolean => enter.getAnimations({ subtree: true }).some((a) => a instanceof CSSTransition && a.playState === 'running');
   /** The foot of the small bar, and a gap. Enlarged text makes the bar taller than its one row, or puts the key under it. */
   function roof(head: number, W: number): number {
     const row = Math.min(Math.max(W * 0.042, 48), 64) + 10;
     // While the bar is still easing to its small size its height says nothing yet.
-    const settled = stage.classList.contains('is-playing') && !enter.getAnimations({ subtree: true }).some((a) => a instanceof CSSTransition && a.playState === 'running');
+    const settled = stage.classList.contains('is-playing') && !easing();
     // (offsetHeight is whole pixels: a row's own fraction is not a taller bar.)
     return head + 6 + (settled && enter.offsetHeight > row + 1 ? enter.offsetHeight : row) + 14;
   }
@@ -257,6 +268,9 @@ function scene(): void {
   // The bar's height is read once it has arrived.
   enter.addEventListener('transitionend', () => {
     measure();
+    follow();
+    // The key's own going down ends before the first step begins: that is not the bar arriving.
+    if (step && !easing()) arriving = false;
     wait();
   });
 

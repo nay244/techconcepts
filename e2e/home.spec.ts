@@ -100,6 +100,12 @@ async function worst(page: Page, fullPage = true, over = false): Promise<{ text:
         const r = el.getBoundingClientRect();
         clips.push(new DOMRect(r.x, r.y + r.height / 6, r.width, (r.height * 2) / 3));
       }
+      // The key's line of words is taller than its face in some browsers: the rows past the face are its edge, where no
+      // letter reaches.
+      if (el.matches('.enter__top')) {
+        const r = el.getBoundingClientRect();
+        clips.push(new DOMRect(r.x, r.y, r.width, r.height));
+      }
       const [dx, dy] = fullPage ? [scrollX, scrollY] : [0, 0]; // the window's own picture starts at the window's corner
       const rects = [...range.getClientRects()]
         .map((r) => ({ left: r.left, right: r.right, width: r.width, top: Math.max(r.top, ...clips.map((c) => c.top)), bottom: Math.min(r.bottom, ...clips.map((c) => c.bottom)) }))
@@ -133,8 +139,17 @@ async function worst(page: Page, fullPage = true, over = false): Promise<{ text:
         for (const [x, y, w, h] of rects) {
           // Whole rows inside the line box only: a box that starts part way down a pixel does not reach the row above it.
           const top = Math.ceil(y!) + 1;
-          const data = g.getImageData(Math.round(x!) + 1, top, Math.max(1, Math.round(w!) - 2), Math.max(1, Math.floor(y! + h!) - 1 - top)).data;
-          for (let i = 0; i < data.length; i += 4 * 7) low = Math.min(low, ratio(fg, lum([data[i]!, data[i + 1]!, data[i + 2]!])));
+          const [across, down] = [Math.max(1, Math.round(w!) - 2), Math.max(1, Math.floor(y! + h!) - 1 - top)];
+          const data = g.getImageData(Math.round(x!) + 1, top, across, down).data;
+          // A ground is at least 2px each way. A drawing's hairline under one letter is not what the word is read against,
+          // and which of its pixels were sampled would turn on the browser's rounding: each sample is the best of its 2 by 2.
+          for (let n = 0; n < across * down; n += 7) {
+            const [col, row] = [n % across, Math.floor(n / across)];
+            const cols = [col, col + 1 < across ? col + 1 : col - 1].filter((c) => c >= 0);
+            const rows = [row, row + 1 < down ? row + 1 : row - 1].filter((r) => r >= 0);
+            const near = rows.flatMap((r) => cols.map((c) => 4 * (r * across + c))).map((i) => ratio(fg, lum([data[i]!, data[i + 1]!, data[i + 2]!])));
+            low = Math.min(low, Math.max(...near));
+          }
         }
         return { text, ratio: low, need: 4.5 };
       });
@@ -179,6 +194,54 @@ test.describe('1. no sideways scroll', () => {
       const out = await page.evaluate(() => [...document.querySelectorAll('.rows a, .flow a')].map((a) => a.getBoundingClientRect()).filter((r) => r.left < -1 || r.right > innerWidth + 1).length);
       expect(out, 'rows outside the window').toBe(0);
       expect((await pageOverflow(page)).sideways).toBe(0);
+    });
+  }
+});
+
+test.describe('1. the address in step 1’s heading', () => {
+  for (const [width, height, percent] of [[1440, 900, 100], [1280, 800, 100], [1000, 800, 100], [768, 1024, 100], [375, 812, 100], [320, 568, 100], [1440, 900, 200], [320, 568, 200]] as const) {
+    test(`at ${width}, text at ${percent}%: whole on one line wherever it fits its column, and never past it`, async ({ page }) => {
+      await calm(page);
+      await page.addInitScript((p) => document.addEventListener('DOMContentLoaded', () => (document.documentElement.style.fontSize = `${p}%`)), percent);
+      await home(page, { width, height });
+      await page.locator('#enter').click();
+      await expect.poll(() => onStep(page)).toBe('1');
+      await settledFrame(page);
+      const found = await page.evaluate(() => {
+        const heading = document.querySelector<HTMLElement>('.step[data-step="1"] h2')!;
+        // Read by its words, not by the page's own markup: the lines the address's letters are on.
+        const walk = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+        const rects: DOMRect[] = [];
+        let address = '';
+        let node: Node | null;
+        while ((node = walk.nextNode())) {
+          const at = node.textContent!.search(/https?:\/\//);
+          if (at === -1) continue;
+          address = node.textContent!.slice(at).split(' ')[0]!;
+          for (let i = at; i < at + address.length; i += 1) {
+            const range = document.createRange();
+            range.setStart(node, i);
+            range.setEnd(node, i + 1);
+            rects.push(...range.getClientRects());
+          }
+        }
+        const alone = document.createElement('span');
+        alone.textContent = address;
+        alone.style.cssText = 'position: absolute; visibility: hidden; white-space: nowrap;';
+        heading.append(alone);
+        const need = alone.getBoundingClientRect().width;
+        alone.remove();
+        const column = heading.getBoundingClientRect();
+        return {
+          address,
+          lines: new Set(rects.map((r) => Math.round(r.top))).size,
+          fits: need <= column.width,
+          past: rects.filter((r) => r.left < column.left - 1 || r.right > column.right + 1 || r.right > innerWidth + 1).length,
+        };
+      });
+      expect(found.address).toBe('http://example.net');
+      if (found.fits) expect(found.lines, 'lines the address is on').toBe(1);
+      expect(found.past, 'letters past the column').toBe(0);
     });
   }
 });
@@ -1006,8 +1069,18 @@ const faults = (page: Page): Promise<string[]> =>
       for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) if (getComputedStyle(a).overflowX !== 'visible') return true;
       return false;
     };
+    // A drawn line is measured by its geometry, as Chromium's box for it is. Firefox's box adds the width of the line, which
+    // past the window's edge is painted to the edge and scrolls nothing.
+    const boxOf = (el: Element): { width: number; right: number } => {
+      if (!(el instanceof SVGGeometryElement)) return el.getBoundingClientRect();
+      const b = el.getBBox();
+      const m = el.getScreenCTM();
+      if (!m) return el.getBoundingClientRect();
+      const xs = [b.x, b.x + b.width].flatMap((x) => [b.y, b.y + b.height].map((y) => m.a * x + m.c * y + m.e));
+      return { width: Math.max(...xs) - Math.min(...xs), right: Math.max(...xs) };
+    };
     for (const el of document.querySelectorAll('body *:not(.site-head, .site-head *)')) {
-      const r = el.getBoundingClientRect();
+      const r = boxOf(el);
       if (r.width && r.right > document.documentElement.clientWidth + 1 && !inClip(el)) bad.add(`sideways: ${el.tagName}.${el.getAttribute('class')}`);
     }
     return [...bad];
@@ -1103,6 +1176,19 @@ test.describe('15. enlarged text: words over drawings', () => {
   }
 });
 
+test.describe('15. what counts as sideways', () => {
+  test('a drawn line moved past the window is found, and a box that sticks out of it', async ({ page }) => {
+    await calm(page);
+    await home(page, { width: 1280, height: 800 });
+    expect(await faults(page)).toEqual([]);
+    // The cable under the first screen is 1440 units across its drawing: 30 of them are past the window at any width here.
+    await page.addStyleTag({ content: '.way ~ .edge--out .c1 { transform: translateX(30px); } .second > .edge:first-child { width: calc(100% + 30px); }' });
+    const found = await faults(page);
+    expect(found).toContain('sideways: path.c1');
+    expect(found).toContain('sideways: svg.edge cable');
+  });
+});
+
 test.describe('15. enlarged text with no script', () => {
   test.use({ javaScriptEnabled: false });
   for (const percent of [125, 150, 200]) {
@@ -1188,10 +1274,18 @@ test.describe('3. the foot of a stage that grows', () => {
       expect(await inWindow(page, '#next')).toBe(true);
     });
   }
-  test('once a reader scrolls after pressing Enter, the page sends them nowhere', async ({ page }) => {
-    // What is counted is the page's own scrolls after the wheel has reached it. Where the window ends up also depends on
-    // how the browser joins the wheel to a smooth scroll already under way, which is not the page's doing.
-    await page.addInitScript(() => {
+  /** The bar and its key take 2.5s to arrive, as they can in a slow browser: longer than the page follows by the clock. */
+  const lateBar = (page: Page) =>
+    page.addInitScript(() =>
+      document.addEventListener('DOMContentLoaded', () => {
+        const slow = document.createElement('style');
+        slow.textContent = '.js .enter, .js .enter__bar, .js .enter__key, .js .enter__top { transition-duration: 2500ms !important; }';
+        document.head.append(slow);
+      }),
+    );
+  /** Counts the page's own scrolls. */
+  const counting = (page: Page) =>
+    page.addInitScript(() => {
       const w = window as unknown as { sent: number };
       w.sent = 0;
       const own = window.scrollTo.bind(window) as (o?: ScrollToOptions) => void;
@@ -1201,18 +1295,72 @@ test.describe('3. the foot of a stage that grows', () => {
       }) as typeof window.scrollTo;
       addEventListener('wheel', () => (w.sent = 0), { capture: true });
     });
-    const sent = (): Promise<number> => page.evaluate(() => (window as unknown as { sent: number }).sent);
+  const sent = (page: Page): Promise<number> => page.evaluate(() => (window as unknown as { sent: number }).sent);
+  const easing = (page: Page): Promise<number> =>
+    page.evaluate(() => document.querySelector('#enter')!.getAnimations({ subtree: true }).filter((a) => a instanceof CSSTransition && a.playState === 'running').length);
+
+  test('320×568, text at 200%, a bar that arrives late: Next is whole in the window, and the following ends there', async ({ page }) => {
     await enlarge(page);
-    await home(page, { width: 375, height: 667 });
+    await lateBar(page);
+    await counting(page);
+    await home(page, { width: 320, height: 568 });
     await page.locator('#enter').click();
-    expect(await sent(), 'Enter sends the page to the stage').toBeGreaterThan(0);
-    const felt = page.evaluate(() => new Promise<void>((done) => addEventListener('wheel', () => done(), { once: true })));
-    await page.evaluate(() => 0);
-    await page.mouse.wheel(0, -4000);
-    await felt;
-    await page.waitForTimeout(2000);
-    expect(await sent(), 'after the wheel').toBe(0);
+    await expect.poll(() => onStep(page)).toBe('1');
+    await expect.poll(() => easing(page), { timeout: 20_000 }).toBe(0);
+    await expect.poll(() => inWindow(page, '#next')).toBe(true);
+    // The bar has arrived: what grows the stage from here on moves nobody.
+    await scrollSettled(page);
+    await page.waitForTimeout(1500);
+    const tall = () => page.evaluate(() => document.querySelector<HTMLElement>('#stage')!.offsetHeight);
+    const [before, was] = [await sent(page), await tall()];
+    await page.evaluate(() => (document.documentElement.style.fontSize = '230%'));
+    await expect.poll(tall).toBeGreaterThan(was);
+    await page.waitForTimeout(500);
+    expect(await sent(page)).toBe(before);
   });
+
+  // Firefox does this of itself when a page still on its way up is sent down again; here it is made to in every browser.
+  test('a scroll that first goes back, as Firefox’s does when sent on again, is not taken for the reader’s', async ({ page }) => {
+    await enlarge(page);
+    await lateBar(page);
+    await page.addInitScript(() => {
+      const own = window.scrollTo.bind(window) as (o: ScrollToOptions) => void;
+      window.scrollTo = ((o: ScrollToOptions) => {
+        if (o.top! <= scrollY) return own(o);
+        own({ top: scrollY - 40, behavior: 'instant' });
+        setTimeout(() => own(o), 100);
+      }) as typeof window.scrollTo;
+    });
+    await home(page, { width: 320, height: 568 });
+    await page.locator('#enter').click();
+    await expect.poll(() => onStep(page)).toBe('1');
+    await scrollSettled(page);
+    // The stage grows while the bar is still arriving, and the page is sent down after it: first it goes back.
+    await page.evaluate(() => (document.documentElement.style.fontSize = '205%'));
+    await expect.poll(() => easing(page), { timeout: 20_000 }).toBe(0);
+    await expect.poll(() => inWindow(page, '#next')).toBe(true);
+  });
+
+  for (const late of [false, true]) {
+    test(`once a reader scrolls after pressing Enter, the page sends them nowhere${late ? ', with a bar that arrives late' : ''}`, async ({ page }) => {
+      // What is counted is the page's own scrolls after the wheel has reached it. Where the window ends up also depends on
+      // how the browser joins the wheel to a smooth scroll already under way, which is not the page's doing.
+      await enlarge(page);
+      if (late) await lateBar(page);
+      await counting(page);
+      await home(page, { width: 375, height: 667 });
+      await page.locator('#enter').click();
+      expect(await sent(page), 'Enter sends the page to the stage').toBeGreaterThan(0);
+      const felt = page.evaluate(() => new Promise<void>((done) => addEventListener('wheel', () => done(), { once: true })));
+      await page.evaluate(() => 0);
+      await page.mouse.wheel(0, -4000);
+      await felt;
+      await expect.poll(() => onStep(page)).toBe('1');
+      await expect.poll(() => easing(page), { timeout: 20_000 }).toBe(0);
+      await page.waitForTimeout(2000);
+      expect(await sent(page), 'after the wheel').toBe(0);
+    });
+  }
 });
 
 test.describe('20. targets', () => {
