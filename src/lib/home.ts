@@ -35,11 +35,13 @@ export const sentences = (text: string): string[] => text.split(/(?<=[.?]”?) (
 
 const escape = (text: string): string => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** A lesson's words as HTML: **bold** kept, and a hyphenated name such as SYN-ACK never broken across lines. */
+/** A lesson's words as HTML: **bold** kept, and neither a hyphenated name such as SYN-ACK nor a web address's slashes
+    broken across lines: Firefox would break after an address's two slashes. */
 export const rich = (text: string): string =>
   escape(text)
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
-    .replace(/\b[A-Z]+-[A-Z]+\b/g, '<span class="whole">$&</span>');
+    .replace(/\b[A-Z]+-[A-Z]+\b/g, '<span class="whole">$&</span>')
+    .replace(/\b(https?:)(\/\/[\w-])/g, '$1<span class="whole">$2</span>');
 
 // ---------------------------------------------------------------- the page
 

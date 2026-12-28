@@ -150,6 +150,12 @@ describe('12. the scene’s words are the lesson’s', () => {
     expect(rich('**a** <b> & SYN-ACK')).toBe('<b>a</b> &lt;b&gt; &amp; <span class="whole">SYN-ACK</span>');
   });
 
+  // Firefox would break a line after an address's two slashes: they are held to the letter after them.
+  test('a web address’s slashes are held to the letter after them, and nothing is added to its words', () => {
+    expect(rich('You type http://example.net and press Enter')).toBe('You type http:<span class="whole">//e</span>xample.net and press Enter');
+    expect(rich('“https://example.net”.')).toBe('“https:<span class="whole">//e</span>xample.net”.');
+  });
+
   test('30: nothing in src reads the prototypes, so their draft words cannot reach the page', () => {
     const files = (dir: string): string[] =>
       (readdirSync(dir, { withFileTypes: true }) as { name: string; isDirectory(): boolean }[]).flatMap((d) => (d.isDirectory() ? files(`${dir}/${d.name}`) : [`${dir}/${d.name}`]));

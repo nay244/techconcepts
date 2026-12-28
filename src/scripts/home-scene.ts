@@ -86,20 +86,32 @@ function scene(): void {
   }
 
   let pending = 0;
-  // Just after Enter the stage may still grow, as the bar arrives at its height: the page follows its foot, unless the
-  // reader has touched or scrolled it since.
+  // Just after Enter the stage may still grow, as the bar arrives at its height, so the page is sent after its foot once
+  // more: when the bar has arrived and the page rests where it was sent (a send from rest carries no speed into the next
+  // one, as Firefox's would). A page that rests anywhere else is where the reader took it, by whatever means, and one the
+  // reader has touched is theirs.
   let pressed = -Infinity;
   let held = false;
-  let lastY = scrollY;
-  let down = false;
+  let sentTo: number[] = [];
+  let resting = 0;
+  const root = document.documentElement;
   for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const) addEventListener(type, () => (held = true), { capture: true, passive: true });
-  addEventListener('scroll', () => {
-    // A scroll against the way the page was sent is the reader's: a scrollbar tells nothing else.
-    if (down && scrollY < lastY - 2) held = true;
-    lastY = scrollY;
-  }, { passive: true });
   function follow(): void {
-    if (!held && performance.now() - pressed < 1500 && stage.offsetHeight > Math.max(innerHeight, 640)) toStage(stage.offsetHeight);
+    let still = performance.now();
+    const look = (): void => {
+      const now = performance.now();
+      // Nothing moves the page long after the press.
+      if (!held && now - pressed <= 5000) {
+        if (!sentTo.some((y) => Math.abs(scrollY - y) <= 1) || easing()) still = now;
+        if (now - still < 100) {
+          resting = requestAnimationFrame(look);
+          return;
+        }
+        if (stage.offsetHeight > Math.max(innerHeight, 640)) toStage(stage.offsetHeight);
+      }
+      root.style.overflowAnchor = '';
+    };
+    resting = requestAnimationFrame(look);
   }
   function start(): void {
     stage.classList.add('is-starting');
@@ -108,6 +120,10 @@ function scene(): void {
     setTimeout(() => enter.classList.remove('is-down'), 190);
     pressed = performance.now();
     held = false;
+    cancelAnimationFrame(resting);
+    // Until then the browser does not move the page to keep its place while the stage changes height: Firefox adds that
+    // to a smooth scroll under way, which then ends past where it was sent.
+    root.style.overflowAnchor = 'none';
     // While it plays the stage is as tall as the window (home.css), whatever the waiting page took.
     toStage(Math.min(stage.offsetHeight, Math.max(innerHeight, 640)));
     clearTimeout(pending);
@@ -124,9 +140,10 @@ function scene(): void {
   function toStage(height: number): void {
     const short = height > innerHeight;
     const top = stage.getBoundingClientRect().top + scrollY + (short ? height - innerHeight : 0);
-    down = top > scrollY;
-    lastY = scrollY;
-    if (Math.abs(scrollY - top) > (short ? 1 : 80)) scrollTo({ top, behavior: calm.matches ? 'auto' : 'smooth' });
+    const send = Math.abs(scrollY - top) > (short ? 1 : 80);
+    // Close enough not to be sent, it stays where it is, or ends at the top if a scroll there is still under way.
+    sentTo = send ? [top] : [scrollY, top];
+    if (send) scrollTo({ top, behavior: calm.matches ? 'auto' : 'smooth' });
   }
   /** On a phone the words take the room they need, and the map the rest: the caption, then the controls. The words
       give way to the message's slip, which stands between them and the bar; where the text is so large that the window
@@ -157,11 +174,12 @@ function scene(): void {
     frameOf.keep = step === END ? [] : [...words, ...others].map((r) => [r.left - from.left, r.top - from.top, r.right - from.left, r.bottom - from.top]);
     picture.repaint();
   }
+  const easing = (): boolean => enter.getAnimations({ subtree: true }).some((a) => a instanceof CSSTransition && a.playState === 'running');
   /** The foot of the small bar, and a gap. Enlarged text makes the bar taller than its one row, or puts the key under it. */
   function roof(head: number, W: number): number {
     const row = Math.min(Math.max(W * 0.042, 48), 64) + 10;
     // While the bar is still easing to its small size its height says nothing yet.
-    const settled = stage.classList.contains('is-playing') && !enter.getAnimations({ subtree: true }).some((a) => a instanceof CSSTransition && a.playState === 'running');
+    const settled = stage.classList.contains('is-playing') && !easing();
     // (offsetHeight is whole pixels: a row's own fraction is not a taller bar.)
     return head + 6 + (settled && enter.offsetHeight > row + 1 ? enter.offsetHeight : row) + 14;
   }
@@ -250,7 +268,6 @@ function scene(): void {
     const before = `${frameOf.W}x${frameOf.H}x${step ? 0 : frameOf.barFoot}`;
     measure();
     if (`${frameOf.W}x${frameOf.H}x${step ? 0 : frameOf.barFoot}` !== before) picture.cut();
-    follow();
     wait();
   });
   for (const el of [stage, $('.open', stage), enter, ctl]) resized.observe(el);
