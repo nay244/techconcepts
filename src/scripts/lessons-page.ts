@@ -237,9 +237,9 @@ addEventListener('scroll', () => {
 }, { passive: true });
 wide.addEventListener('change', () => {
   side = wide.matches;
-  // In the next frame: at this moment the list is still laid out at its first, short height.
+  // In the next frame: at this moment the list is still laid out at its first, short height. A shorter page clamps it.
   const at = place;
-  if (scrollY < at - innerHeight / 2) requestAnimationFrame(() => scrollTo({ top: at, behavior: 'instant' }));
+  requestAnimationFrame(() => scrollTo({ top: at, behavior: 'instant' }));
   const row = shown;
   shown = null;
   row?.classList.remove('is-on');
