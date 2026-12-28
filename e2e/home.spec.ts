@@ -1409,6 +1409,52 @@ test.describe('3. the foot of a stage that grows', () => {
     });
   }
 
+  test('Enter pressed again while the page is on its way to the foot: Next still ends whole in the window', async ({ page }) => {
+    await enlarge(page);
+    await home(page, { width: 320, height: 568 });
+    await page.keyboard.press('Enter');
+    // The first send ends at 72 and the second at 398: between them the page is on its second.
+    const at = await page.evaluate(async () => {
+      while (scrollY < 100) await new Promise(requestAnimationFrame);
+      const y = scrollY;
+      document.querySelector<HTMLElement>('#enter')!.click();
+      return y;
+    });
+    expect(at, 'pressed on the way').toBeLessThan(380);
+    await expect.poll(() => page.evaluate(() => scrollY), 'back up first').toBeLessThan(80);
+    await expect.poll(() => inWindow(page, '#next'), { timeout: 10_000 }).toBe(true);
+  });
+
+  test('a reader who scrolls the way the page is sent, with no input event, and stops short of its end: the page stays there', async ({ page }) => {
+    await enlarge(page);
+    await page.addInitScript(() => {
+      (window as unknown as { own: typeof window.scrollTo }).own = window.scrollTo.bind(window);
+    });
+    await counting(page);
+    await home(page, { width: 320, height: 568 });
+    const left = await page.evaluate(async () => {
+      const w = window as unknown as { own: (o: ScrollToOptions) => void; sent: number };
+      const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
+      const enter = document.querySelector<HTMLElement>('#enter')!;
+      // From where the key is in view on so small a window, the page is sent up.
+      enter.scrollIntoView({ block: 'end', behavior: 'instant' });
+      await pause(200);
+      const from = scrollY;
+      enter.click();
+      const send = w.sent;
+      for (let i = 1; i <= 20; i += 1, await pause(10)) w.own({ top: from - i * 10, behavior: 'instant' });
+      w.sent = 0;
+      return { from, send, to: scrollY };
+    });
+    expect(left.send, 'Enter sends the page').toBe(1);
+    expect(left.to, 'above where it was').toBeLessThan(left.from);
+    expect(left.to, 'and short of the send’s end, 72').toBeGreaterThan(172);
+    await expect.poll(() => onStep(page)).toBe('1');
+    await expect.poll(() => easing(page), { timeout: 20_000 }).toBe(0);
+    await page.waitForTimeout(1500);
+    expect(await sent(page), 'sends after the reader let go').toBe(0);
+  });
+
   for (const late of [false, true]) {
     test(`once a reader scrolls after pressing Enter, the page sends them nowhere${late ? ', with a bar that arrives late' : ''}`, async ({ page }) => {
       // What is counted is the page's own scrolls after the wheel has reached it. Where the window ends up also depends on

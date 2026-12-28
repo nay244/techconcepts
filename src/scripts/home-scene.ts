@@ -87,31 +87,22 @@ function scene(): void {
 
   let pending = 0;
   // Just after Enter the stage may still grow, as the bar arrives at its height, so the page is sent after its foot once
-  // more: when the bar has arrived and the page has come to rest (a send from rest carries no speed into the next one, as
-  // Firefox's would), and only if the reader has not taken over: by touching it, or by a scroll that goes against the way
-  // it was sent or past where it was sent to, which is all a scrollbar tells.
+  // more: when the bar has arrived and the page rests where it was sent (a send from rest carries no speed into the next
+  // one, as Firefox's would). A page that rests anywhere else is where the reader took it, by whatever means, and one the
+  // reader has touched is theirs.
   let pressed = -Infinity;
   let held = false;
   let sentTo = 0;
-  let down = false;
-  /** The furthest the page has come the way it was sent. */
-  let reached = 0;
   let resting = 0;
   const root = document.documentElement;
   for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const) addEventListener(type, () => (held = true), { capture: true, passive: true });
-  addEventListener('scroll', () => {
-    reached = down ? Math.max(reached, scrollY) : Math.min(reached, scrollY);
-    const way = down ? 1 : -1;
-    if (way * (reached - scrollY) > 2 || way * (scrollY - sentTo) > 2) held = true;
-  }, { passive: true });
   function follow(): void {
-    let y = scrollY;
     let still = performance.now();
     const look = (): void => {
       const now = performance.now();
       // Nothing moves the page long after the press.
       if (!held && now - pressed <= 5000) {
-        if (scrollY !== y || easing()) [y, still] = [scrollY, now];
+        if (Math.abs(scrollY - sentTo) > 2 || easing()) still = now;
         if (now - still < 100) {
           resting = requestAnimationFrame(look);
           return;
@@ -131,7 +122,7 @@ function scene(): void {
     held = false;
     cancelAnimationFrame(resting);
     // Until then the browser does not move the page to keep its place while the stage changes height: Firefox adds that
-    // to a smooth scroll under way, which then ends past where it was sent and would be taken for the reader's.
+    // to a smooth scroll under way, which then ends past where it was sent.
     root.style.overflowAnchor = 'none';
     // While it plays the stage is as tall as the window (home.css), whatever the waiting page took.
     toStage(Math.min(stage.offsetHeight, Math.max(innerHeight, 640)));
@@ -150,10 +141,7 @@ function scene(): void {
     const short = height > innerHeight;
     const top = stage.getBoundingClientRect().top + scrollY + (short ? height - innerHeight : 0);
     const send = Math.abs(scrollY - top) > (short ? 1 : 80);
-    // Sent nowhere, the page is where it was going: a scroll either way from here is the reader's.
     sentTo = send ? top : scrollY;
-    down = sentTo >= scrollY;
-    reached = scrollY;
     if (send) scrollTo({ top, behavior: calm.matches ? 'auto' : 'smooth' });
   }
   /** On a phone the words take the room they need, and the map the rest: the caption, then the controls. The words
