@@ -100,6 +100,12 @@ async function worst(page: Page, fullPage = true, over = false): Promise<{ text:
         const r = el.getBoundingClientRect();
         clips.push(new DOMRect(r.x, r.y + r.height / 6, r.width, (r.height * 2) / 3));
       }
+      // The key's line of words is taller than its face in some browsers: the rows past the face are its edge, where no
+      // letter reaches.
+      if (el.matches('.enter__top')) {
+        const r = el.getBoundingClientRect();
+        clips.push(new DOMRect(r.x, r.y, r.width, r.height));
+      }
       const [dx, dy] = fullPage ? [scrollX, scrollY] : [0, 0]; // the window's own picture starts at the window's corner
       const rects = [...range.getClientRects()]
         .map((r) => ({ left: r.left, right: r.right, width: r.width, top: Math.max(r.top, ...clips.map((c) => c.top)), bottom: Math.min(r.bottom, ...clips.map((c) => c.bottom)) }))
@@ -133,8 +139,17 @@ async function worst(page: Page, fullPage = true, over = false): Promise<{ text:
         for (const [x, y, w, h] of rects) {
           // Whole rows inside the line box only: a box that starts part way down a pixel does not reach the row above it.
           const top = Math.ceil(y!) + 1;
-          const data = g.getImageData(Math.round(x!) + 1, top, Math.max(1, Math.round(w!) - 2), Math.max(1, Math.floor(y! + h!) - 1 - top)).data;
-          for (let i = 0; i < data.length; i += 4 * 7) low = Math.min(low, ratio(fg, lum([data[i]!, data[i + 1]!, data[i + 2]!])));
+          const [across, down] = [Math.max(1, Math.round(w!) - 2), Math.max(1, Math.floor(y! + h!) - 1 - top)];
+          const data = g.getImageData(Math.round(x!) + 1, top, across, down).data;
+          // A ground is at least 2px each way. A drawing's hairline under one letter is not what the word is read against,
+          // and which of its pixels were sampled would turn on the browser's rounding: each sample is the best of its 2 by 2.
+          for (let n = 0; n < across * down; n += 7) {
+            const [col, row] = [n % across, Math.floor(n / across)];
+            const cols = [col, col + 1 < across ? col + 1 : col - 1].filter((c) => c >= 0);
+            const rows = [row, row + 1 < down ? row + 1 : row - 1].filter((r) => r >= 0);
+            const near = rows.flatMap((r) => cols.map((c) => 4 * (r * across + c))).map((i) => ratio(fg, lum([data[i]!, data[i + 1]!, data[i + 2]!])));
+            low = Math.min(low, Math.max(...near));
+          }
         }
         return { text, ratio: low, need: 4.5 };
       });
@@ -179,6 +194,65 @@ test.describe('1. no sideways scroll', () => {
       const out = await page.evaluate(() => [...document.querySelectorAll('.rows a, .flow a')].map((a) => a.getBoundingClientRect()).filter((r) => r.left < -1 || r.right > innerWidth + 1).length);
       expect(out, 'rows outside the window').toBe(0);
       expect((await pageOverflow(page)).sideways).toBe(0);
+    });
+  }
+});
+
+test.describe('1. the address in step 1’s heading', () => {
+  for (const [width, height, percent] of [[1440, 900, 100], [1280, 800, 100], [1000, 800, 100], [768, 1024, 100], [375, 812, 100], [320, 568, 100], [1440, 900, 200], [375, 667, 200], [320, 568, 200]] as const) {
+    test(`at ${width}, text at ${percent}%: whole on one line wherever it fits its column, and never past it`, async ({ page, browserName }) => {
+      await calm(page);
+      await page.addInitScript((p) => document.addEventListener('DOMContentLoaded', () => (document.documentElement.style.fontSize = `${p}%`)), percent);
+      await home(page, { width, height });
+      await page.locator('#enter').click();
+      await expect.poll(() => onStep(page)).toBe('1');
+      await settledFrame(page);
+      const found = await page.evaluate(() => {
+        const heading = document.querySelector<HTMLElement>('.step[data-step="1"] h2')!;
+        // Read by its words, not by the page's own markup: the lines the address's letters are on.
+        const words = heading.textContent!;
+        const from = words.search(/https?:\/\//);
+        const address = words.slice(from).split(' ')[0]!;
+        const walk = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+        const rects: DOMRect[] = [];
+        let node: Node | null;
+        for (let at = 0; (node = walk.nextNode()); ) {
+          for (let i = 0; i < node.textContent!.length; i += 1, at += 1) {
+            if (at < from || at >= from + address.length) continue;
+            const range = document.createRange();
+            range.setStart(node, i);
+            range.setEnd(node, i + 1);
+            rects.push(...range.getClientRects());
+          }
+        }
+        // The same heading with its words alone, to say what the page's own markup costs.
+        const height = heading.offsetHeight;
+        const marked = heading.innerHTML;
+        heading.textContent = words;
+        const plain = heading.offsetHeight;
+        heading.innerHTML = marked;
+        const alone = document.createElement('span');
+        alone.textContent = address;
+        alone.style.cssText = 'position: absolute; visibility: hidden; white-space: nowrap;';
+        heading.append(alone);
+        const need = alone.getBoundingClientRect().width;
+        alone.remove();
+        const column = heading.getBoundingClientRect();
+        return {
+          height,
+          plain,
+          address,
+          lines: new Set(rects.map((r) => Math.round(r.top))).size,
+          fits: need <= column.width,
+          past: rects.filter((r) => r.left < column.left - 1 || r.right > column.right + 1 || r.right > innerWidth + 1).length,
+        };
+      });
+      expect(found.address).toBe('http://example.net');
+      // Chromium never breaks after the slashes: there the markup must change nothing.
+      if (browserName === 'chromium') expect(found.height, 'the heading’s height').toBe(found.plain);
+      expect(await page.locator('#live').textContent()).toContain('http://example.net ');
+      if (found.fits) expect(found.lines, 'lines the address is on').toBe(1);
+      expect(found.past, 'letters past the column').toBe(0);
     });
   }
 });
@@ -1006,8 +1080,18 @@ const faults = (page: Page): Promise<string[]> =>
       for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) if (getComputedStyle(a).overflowX !== 'visible') return true;
       return false;
     };
+    // A drawn line is measured by its geometry, as Chromium's box for it is. Firefox's box adds the width of the line, which
+    // past the window's edge is painted to the edge and scrolls nothing.
+    const boxOf = (el: Element): { width: number; right: number } => {
+      if (!(el instanceof SVGGeometryElement)) return el.getBoundingClientRect();
+      const b = el.getBBox();
+      const m = el.getScreenCTM();
+      if (!m) return el.getBoundingClientRect();
+      const xs = [b.x, b.x + b.width].flatMap((x) => [b.y, b.y + b.height].map((y) => m.a * x + m.c * y + m.e));
+      return { width: Math.max(...xs) - Math.min(...xs), right: Math.max(...xs) };
+    };
     for (const el of document.querySelectorAll('body *:not(.site-head, .site-head *)')) {
-      const r = el.getBoundingClientRect();
+      const r = boxOf(el);
       if (r.width && r.right > document.documentElement.clientWidth + 1 && !inClip(el)) bad.add(`sideways: ${el.tagName}.${el.getAttribute('class')}`);
     }
     return [...bad];
@@ -1103,6 +1187,32 @@ test.describe('15. enlarged text: words over drawings', () => {
   }
 });
 
+test.describe('15. what counts as words that cannot be read', () => {
+  test('words in the colour of their ground are found, on a plain ground and on a ground with stripes under them', async ({ page }) => {
+    await calm(page);
+    await home(page, { width: 1280, height: 800 });
+    const low = async () => (await worst(page, false)).filter((t) => t.ratio < t.need).length;
+    expect(await low()).toBe(0);
+    const style = await page.addStyleTag({ content: '.t-lead { color: #777 !important; }' });
+    expect(await low(), 'grey words').toBeGreaterThan(0);
+    await style.evaluate((el) => (el.textContent = '.t-lead { background: repeating-linear-gradient(#0000 0 12px, #999 12px 14px) !important; }'));
+    expect(await low(), 'stripes 2px high under the words').toBeGreaterThan(0);
+  });
+});
+
+test.describe('15. what counts as sideways', () => {
+  test('a drawn line moved past the window is found, and a box that sticks out of it', async ({ page }) => {
+    await calm(page);
+    await home(page, { width: 1280, height: 800 });
+    expect(await faults(page)).toEqual([]);
+    // The cable under the first screen is 1440 units across its drawing: 30 of them are past the window at any width here.
+    await page.addStyleTag({ content: '.way ~ .edge--out .c1 { transform: translateX(30px); } .second > .edge:first-child { width: calc(100% + 30px); }' });
+    const found = await faults(page);
+    expect(found).toContain('sideways: path.c1');
+    expect(found).toContain('sideways: svg.edge cable');
+  });
+});
+
 test.describe('15. enlarged text with no script', () => {
   test.use({ javaScriptEnabled: false });
   for (const percent of [125, 150, 200]) {
@@ -1115,6 +1225,8 @@ test.describe('15. enlarged text with no script', () => {
         });
         await size(page, width, height);
         await page.goto('/', { waitUntil: 'networkidle' });
+        // Firefox has been seen to measure before the stylesheets apply: the captures then stand at their own size.
+        await expect.poll(() => page.evaluate(() => [...document.querySelectorAll<HTMLLinkElement>('link[rel=stylesheet]')].every((l) => l.sheet))).toBe(true);
         expect(await faults(page)).toEqual([]);
       });
     }
@@ -1184,14 +1296,22 @@ test.describe('3. the foot of a stage that grows', () => {
       await home(page, { width, height });
       await page.locator('#enter').click();
       await expect.poll(() => onStep(page)).toBe('1');
-      await page.waitForTimeout(2000);
-      expect(await inWindow(page, '#next')).toBe(true);
+      // Sent on once the bar has arrived and the first scroll is over: how soon that is turns on the machine.
+      await expect.poll(() => inWindow(page, '#next'), { timeout: 6000 }).toBe(true);
     });
   }
-  test('once a reader scrolls after pressing Enter, the page sends them nowhere', async ({ page }) => {
-    // What is counted is the page's own scrolls after the wheel has reached it. Where the window ends up also depends on
-    // how the browser joins the wheel to a smooth scroll already under way, which is not the page's doing.
-    await page.addInitScript(() => {
+  /** The bar and its key take 2.5s to arrive, as they can in a slow browser: longer than the page follows by the clock. */
+  const lateBar = (page: Page) =>
+    page.addInitScript(() =>
+      document.addEventListener('DOMContentLoaded', () => {
+        const slow = document.createElement('style');
+        slow.textContent = '.js .enter, .js .enter__bar, .js .enter__key, .js .enter__top { transition-duration: 2500ms !important; }';
+        document.head.append(slow);
+      }),
+    );
+  /** Counts the page's own scrolls. */
+  const counting = (page: Page) =>
+    page.addInitScript(() => {
       const w = window as unknown as { sent: number };
       w.sent = 0;
       const own = window.scrollTo.bind(window) as (o?: ScrollToOptions) => void;
@@ -1201,18 +1321,198 @@ test.describe('3. the foot of a stage that grows', () => {
       }) as typeof window.scrollTo;
       addEventListener('wheel', () => (w.sent = 0), { capture: true });
     });
-    const sent = (): Promise<number> => page.evaluate(() => (window as unknown as { sent: number }).sent);
+  const sent = (page: Page): Promise<number> => page.evaluate(() => (window as unknown as { sent: number }).sent);
+  const easing = (page: Page): Promise<number> =>
+    page.evaluate(() => document.querySelector('#enter')!.getAnimations({ subtree: true }).filter((a) => a instanceof CSSTransition && a.playState === 'running').length);
+
+  test('320×568, text at 200%, a bar that arrives late: Next is whole in the window, and the following ends there', async ({ page }) => {
+    await enlarge(page);
+    await lateBar(page);
+    await counting(page);
+    await home(page, { width: 320, height: 568 });
+    await page.locator('#enter').click();
+    await expect.poll(() => onStep(page)).toBe('1');
+    await expect.poll(() => easing(page), { timeout: 20_000 }).toBe(0);
+    await expect.poll(() => inWindow(page, '#next')).toBe(true);
+    // The bar has arrived: what grows the stage from here on moves nobody.
+    await scrollSettled(page);
+    await page.waitForTimeout(1500);
+    const tall = () => page.evaluate(() => document.querySelector<HTMLElement>('#stage')!.offsetHeight);
+    const [before, was] = [await sent(page), await tall()];
+    await page.evaluate(() => (document.documentElement.style.fontSize = '230%'));
+    await expect.poll(tall).toBeGreaterThan(was);
+    await page.waitForTimeout(500);
+    expect(await sent(page)).toBe(before);
+  });
+
+  test('a bar that arrives before the first scroll is over: the page is sent on only once it has come to rest', async ({ page }) => {
+    await enlarge(page);
+    // The first send takes 1.6s, in steps; the bar has arrived long before. Each send notes where the page was.
+    await page.addInitScript(() => {
+      const w = window as unknown as { from: number[]; first: number };
+      w.from = [];
+      const own = window.scrollTo.bind(window) as (o: ScrollToOptions) => void;
+      window.scrollTo = ((o: ScrollToOptions) => {
+        w.from.push(scrollY);
+        if (w.from.length > 1) return own(o);
+        const [top, start, at] = [o.top!, scrollY, performance.now()];
+        w.first = top;
+        const step = (): void => {
+          // A new scroll takes the place of the one under way, as the browser's own do.
+          if (w.from.length > 1) return;
+          const part = Math.min((performance.now() - at) / 1600, 1);
+          own({ top: start + (top - start) * part, behavior: 'instant' });
+          if (part < 1) setTimeout(step, 16);
+        };
+        step();
+      }) as typeof window.scrollTo;
+    });
+    await home(page, { width: 320, height: 568 });
+    // The real key, from the top: both sends go down, so Next comes into the window with the second only.
+    await page.keyboard.press('Enter');
+    await expect.poll(() => inWindow(page, '#next'), { timeout: 20_000 }).toBe(true);
+    const { from, first } = await page.evaluate(() => {
+      const w = window as unknown as { from: number[]; first: number };
+      return { from: w.from, first: w.first };
+    });
+    expect(from.length).toBe(2);
+    expect(Math.abs(from[1]! - first), 'how far from the first send’s end the second was made').toBeLessThanOrEqual(2);
+  });
+
+  // A scrollbar, a tap on a phone's status bar or a screen reader moves the page with no event but the scroll itself.
+  for (const at of [150, 450]) {
+    test(`a reader who scrolls up with no input event, ${at}ms after Enter, with a bar that arrives late: the page stays where they leave it`, async ({ page }) => {
+      await enlarge(page);
+      await lateBar(page);
+      await page.addInitScript(() => {
+        (window as unknown as { own: typeof window.scrollTo }).own = window.scrollTo.bind(window);
+      });
+      await counting(page);
+      await home(page, { width: 320, height: 568 });
+      // The real key, from the top: the page is sent down. (A click would first bring the key into view.)
+      await page.keyboard.press('Enter');
+      const left = await page.evaluate(async (at) => {
+        const w = window as unknown as { own: (o: ScrollToOptions) => void; sent: number };
+        const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
+        await pause(at);
+        // Some way down first: from the top there is nothing to scroll back over.
+        while (scrollY < 40) await pause(10);
+        const from = scrollY;
+        for (const began = performance.now(); performance.now() - began < 400; await pause(7)) w.own({ top: Math.max(0, scrollY - 15), behavior: 'instant' });
+        w.sent = 0;
+        return { from, to: scrollY };
+      }, at);
+      expect(left.to, 'the reader went up').toBeLessThan(left.from);
+      await expect.poll(() => onStep(page)).toBe('1');
+      await expect.poll(() => easing(page), { timeout: 20_000 }).toBe(0);
+      await page.waitForTimeout(1500);
+      expect(await sent(page), 'sends after the reader let go').toBe(0);
+      expect(await page.evaluate(() => scrollY)).toBeCloseTo(left.to, -0.5);
+    });
+  }
+
+  test('Enter pressed again while the page is on its way to the foot: Next still ends whole in the window', async ({ page }) => {
+    await enlarge(page);
+    await home(page, { width: 320, height: 568 });
+    await page.keyboard.press('Enter');
+    // The first send ends at 72 and the second at 398: between them the page is on its second.
+    const at = await page.evaluate(async () => {
+      while (scrollY < 100) await new Promise(requestAnimationFrame);
+      const y = scrollY;
+      document.querySelector<HTMLElement>('#enter')!.click();
+      // Back up first, so that what is seen below is the new press's own second send.
+      while (scrollY > 80) await new Promise(requestAnimationFrame);
+      return y;
+    });
+    expect(at, 'pressed on the way').toBeLessThan(380);
+    await expect.poll(() => inWindow(page, '#next'), { timeout: 10_000 }).toBe(true);
+  });
+
+  // On a window this tall the first send goes to the top, and none is made from within 80px of it.
+  test('375×667, text at 200%: Enter pressed again as the page comes up to the top: Next still ends whole in the window', async ({ page }) => {
     await enlarge(page);
     await home(page, { width: 375, height: 667 });
-    await page.locator('#enter').click();
-    expect(await sent(), 'Enter sends the page to the stage').toBeGreaterThan(0);
-    const felt = page.evaluate(() => new Promise<void>((done) => addEventListener('wheel', () => done(), { once: true })));
-    await page.evaluate(() => 0);
-    await page.mouse.wheel(0, -4000);
-    await felt;
-    await page.waitForTimeout(2000);
-    expect(await sent(), 'after the wheel').toBe(0);
+    const at = await page.evaluate(async () => {
+      const enter = document.querySelector<HTMLElement>('#enter')!;
+      enter.scrollIntoView({ block: 'end', behavior: 'instant' });
+      await new Promise((done) => setTimeout(done, 200));
+      enter.click();
+      while (scrollY > 75) await new Promise(requestAnimationFrame);
+      const y = scrollY;
+      enter.click();
+      return y;
+    });
+    expect(at, 'pressed on the way').toBeGreaterThan(5);
+    await expect.poll(() => inWindow(page, '#next'), { timeout: 10_000 }).toBe(true);
   });
+
+  test('375×667, text at 200%: Enter pressed while the reader’s own way to the top is not over: Next ends whole in the window', async ({ page }) => {
+    await enlarge(page);
+    await home(page, { width: 375, height: 667 });
+    const at = await page.evaluate(async () => {
+      window.scrollTo({ top: 435, behavior: 'instant' });
+      await new Promise((done) => setTimeout(done, 200));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      while (scrollY > 75) await new Promise(requestAnimationFrame);
+      const y = scrollY;
+      document.querySelector<HTMLElement>('#enter')!.click();
+      return y;
+    });
+    expect(at, 'pressed on the way').toBeGreaterThan(5);
+    await expect.poll(() => inWindow(page, '#next'), { timeout: 10_000 }).toBe(true);
+  });
+
+  test('a reader who scrolls the way the page is sent, with no input event, and stops short of its end: the page stays there', async ({ page }) => {
+    await enlarge(page);
+    await page.addInitScript(() => {
+      (window as unknown as { own: typeof window.scrollTo }).own = window.scrollTo.bind(window);
+    });
+    await counting(page);
+    await home(page, { width: 320, height: 568 });
+    const left = await page.evaluate(async () => {
+      const w = window as unknown as { own: (o: ScrollToOptions) => void; sent: number };
+      const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
+      const enter = document.querySelector<HTMLElement>('#enter')!;
+      // From where the key is in view on so small a window, the page is sent up.
+      enter.scrollIntoView({ block: 'end', behavior: 'instant' });
+      await pause(200);
+      const from = scrollY;
+      enter.click();
+      const send = w.sent;
+      for (let i = 1; i <= 20; i += 1, await pause(10)) w.own({ top: from - i * 10, behavior: 'instant' });
+      w.sent = 0;
+      return { from, send, to: scrollY };
+    });
+    expect(left.send, 'Enter sends the page').toBe(1);
+    expect(left.to, 'above where it was').toBeLessThan(left.from);
+    expect(left.to, 'and short of the send’s end, 72').toBeGreaterThan(172);
+    await expect.poll(() => onStep(page)).toBe('1');
+    await expect.poll(() => easing(page), { timeout: 20_000 }).toBe(0);
+    await page.waitForTimeout(1500);
+    expect(await sent(page), 'sends after the reader let go').toBe(0);
+    expect(await page.evaluate(() => scrollY)).toBeCloseTo(left.to, -0.5);
+  });
+
+  for (const late of [false, true]) {
+    test(`once a reader scrolls after pressing Enter, the page sends them nowhere${late ? ', with a bar that arrives late' : ''}`, async ({ page }) => {
+      // What is counted is the page's own scrolls after the wheel has reached it. Where the window ends up also depends on
+      // how the browser joins the wheel to a smooth scroll already under way, which is not the page's doing.
+      await enlarge(page);
+      if (late) await lateBar(page);
+      await counting(page);
+      await home(page, { width: 375, height: 667 });
+      await page.locator('#enter').click();
+      expect(await sent(page), 'Enter sends the page to the stage').toBeGreaterThan(0);
+      const felt = page.evaluate(() => new Promise<void>((done) => addEventListener('wheel', () => done(), { once: true })));
+      await page.evaluate(() => 0);
+      await page.mouse.wheel(0, -4000);
+      await felt;
+      await expect.poll(() => onStep(page)).toBe('1');
+      await expect.poll(() => easing(page), { timeout: 20_000 }).toBe(0);
+      await page.waitForTimeout(2000);
+      expect(await sent(page), 'after the wheel').toBe(0);
+    });
+  }
 });
 
 test.describe('20. targets', () => {
