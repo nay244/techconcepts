@@ -2,11 +2,11 @@
 
 Started 2026-12-25. The last plan (job 30) is in git history. **Status: the owner approved D27, D28 and D29 on 2026-12-25 ("Build it"), after one change: the track switcher's sagging, dotted lines became two equal, straight bars. The design is frozen. The build is on the branch `redesign`, cut from `revamp`.**
 
-**Where it stands (2026-12-28): built. Everything is on `redesign`; nothing is pushed, merged to `main` or deployed.**
+**Where it stands (2026-12-28): live.** `main` and `revamp` on `origin` were moved forward to `redesign` at `8a33415` on the owner's word (direction 2.173).
 
 - **Built, reviewed and merged:** B45 to B49; J1, all eight batches of the wording; D31 to D35, so all thirty lessons play one beat at a time; F31 to F34.
 - **Tested on the finished build:** 2,868 unit tests, CI's end-to-end pass, and the tablet and reduced-motion projects; every test passes (the five that needed a sturdier test are in `team.md`). F33 then ran the tests in Playwright's WebKit and Firefox too (2026-12-28). No real Safari, no release Firefox, no phone and no real screen reader was used.
-- **Left:** the owner looks at the finished site, with the list below. **Ready to publish since 2026-12-28:** the full end-to-end set ran on a build of `bc06cc2`: 3,850 passed, 6 failed, both tests at fault (stripes that only the dark theme's words are lost on; a scroll that reduced motion does not make), mended and green in every project. No address or glossary link of the live site is lost, no link is broken, Cloudflare's dry run takes the build, and the commits hold no secret. It waits for the owner's word to push. When the site is live, tell the portfolio session, whose copy is served by `node .superpowers/preview/start.mjs` at http://localhost:4600.
+- **Left:** the owner looks at the finished site, with the list below. **Ready to publish since 2026-12-28:** the full end-to-end set ran on a build of `bc06cc2`: 3,850 passed, 6 failed, both tests at fault (stripes that only the dark theme's words are lost on; a scroll that reduced motion does not make), mended and green in every project. No address or glossary link of the live site is lost, no link is broken, Cloudflare's dry run takes the build, and the commits hold no secret. Published the same day. The portfolio session has been told; its copy is served by `node .superpowers/preview/start.mjs` at http://localhost:4600.
 
 ### Where the build differs from the approved designs, for the owner
 
