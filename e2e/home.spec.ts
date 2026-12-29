@@ -1188,16 +1188,19 @@ test.describe('15. enlarged text: words over drawings', () => {
 });
 
 test.describe('15. what counts as words that cannot be read', () => {
-  test('words in the colour of their ground are found, on a plain ground and on a ground with stripes under them', async ({ page }) => {
-    await calm(page);
-    await home(page, { width: 1280, height: 800 });
-    const low = async () => (await worst(page, false)).filter((t) => t.ratio < t.need).length;
-    expect(await low()).toBe(0);
-    const style = await page.addStyleTag({ content: '.t-lead { color: #777 !important; }' });
-    expect(await low(), 'grey words').toBeGreaterThan(0);
-    await style.evaluate((el) => (el.textContent = '.t-lead { background: repeating-linear-gradient(#0000 0 12px, #999 12px 14px) !important; }'));
-    expect(await low(), 'stripes 2px high under the words').toBeGreaterThan(0);
-  });
+  // The stripes are a grey near the words' own: the light theme's words are dark, the dark theme's pale.
+  for (const [theme, grey] of [['light', '#555'], ['dark', '#999']] as const) {
+    test(`words in the colour of their ground are found, on a plain ground and on a ground with stripes under them, ${theme}`, async ({ page }) => {
+      await calm(page);
+      await home(page, { width: 1280, height: 800, theme });
+      const low = async () => (await worst(page, false)).filter((t) => t.ratio < t.need).length;
+      expect(await low()).toBe(0);
+      const style = await page.addStyleTag({ content: '.t-lead { color: #777 !important; }' });
+      expect(await low(), 'grey words').toBeGreaterThan(0);
+      await style.evaluate((el, grey) => (el.textContent = `.t-lead { background: repeating-linear-gradient(#0000 0 12px, ${grey} 12px 14px) !important; }`), grey);
+      expect(await low(), 'stripes 2px high under the words').toBeGreaterThan(0);
+    });
+  }
 });
 
 test.describe('15. what counts as sideways', () => {
@@ -1430,6 +1433,7 @@ test.describe('3. the foot of a stage that grows', () => {
 
   // On a window this tall the first send goes to the top, and none is made from within 80px of it.
   test('375×667, text at 200%: Enter pressed again as the page comes up to the top: Next still ends whole in the window', async ({ page }) => {
+    needsMotion();
     await enlarge(page);
     await home(page, { width: 375, height: 667 });
     const at = await page.evaluate(async () => {

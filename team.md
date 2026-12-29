@@ -1613,9 +1613,11 @@ Token figures are the agents' reported totals. Where an agent's context was shor
 | F33 Firefox lessons | builder, then a fresh one | Sonnet | 1 each | 331,691 + 244,718 | 1,170 pairs of pictures, no pane at fault; the Glossary's Enter and the lesson's skip link mended. |
 | F33 Firefox review | reviewer (one continued) | Opus | 2 | 219,534 | FAIL (three faults from one `span` in quick facts, a subnet mask printed twice in Safari among them; the change was dropped), then PASS WITH FIXES (one, in a test). |
 | F33 join | orchestrator | Opus 5.6 | 1 | not counted | 2,868 unit tests and the build. CI's end-to-end pass: 1,167 passed, 7 skipped, 1 failed (MAC Address, a few frames of a narrower drawing as the page starts, there before F33; the test now waits, 44 of 44 after). WebKit: Home 6 known failures, the lessons' drawings 73 of 74 (the one is Safari's Tab), Lessons, Glossary and lesson changes only known ones. Firefox: Home whole; the other pages 665 passed, 34 failed on a Mac shared with an iPhone simulator: 14 known, 20 rerun with nothing beside them, of which 2 are the test browser's own ways and 1 (`lesson-change` 760) a clock that runs late in the test, the page being on time (swap at 340 ms). |
+| Ready to publish | orchestrator | Opus 5.6 | 1 | not counted | The full end-to-end set in two halves: 3,850 passed, 2,728 skipped by design, 6 failed (two tests, both at fault; 17 of 17 after). 2,868 unit tests. The live version was built and its addresses compared: none lost. |
 
 ## What to do differently next time
 
+- **A new test runs in every project once before it is merged.** Two of Home's had only run in the dark one, and failed in the others.
 - **One model lower next time:** the narrow second reviews that only rerun a named script (B48b, B48c, B49) would do on Sonnet; the last CSS fix of each page (one to three lines with its "fixed when") on Haiku. Designing the beats stays on Opus: every review found its faults in what stands where, not in the code.
 - **Give enlarged text to the designer, not the reviewer.** Three of the five pages failed their first review on it. A spec should show each page at 200% at 375.
 - **A fix gets the same sweep as the unit.** B47's, B48a's, B46's and B49's second faults were each caused by the fix for the first.
