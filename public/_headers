@@ -4,8 +4,8 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Until techconcepts.app is connected, the site is only reachable at Cloudflare's own workers.dev addresses: the
-# preview, and one address per branch build. Search engines are told to leave those out of their results. The rule
-# names the host, so it stops applying by itself on the real domain.
+# The site's address is techconcepts.app. Cloudflare's own workers.dev addresses, the site's and one per branch build,
+# show the same pages: search engines are told to leave those out of their results. The rule names the host, so it
+# does not apply on the real domain.
 https://:worker.:account.workers.dev/*
   X-Robots-Tag: noindex

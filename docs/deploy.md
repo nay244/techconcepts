@@ -1,6 +1,6 @@
 # Deploying TechConcepts to a Cloudflare preview
 
-TechConcepts is a fully static site: `npm run build` writes everything to `dist/`, and there is no server code. Its last step checks the built pages against their size budgets, so a page over budget fails the build and is never deployed. This page covers the preview deployment (Plan 1). Connecting `techconcepts.app` comes later (Plan 2).
+TechConcepts is a fully static site: `npm run build` writes everything to `dist/`, and there is no server code. Its last step checks the built pages against their size budgets, so a page over budget fails the build and is never deployed. `main` is served at `techconcepts.app` and at the site's workers.dev address.
 
 ## Which Cloudflare product, and why
 
@@ -35,7 +35,7 @@ You do these once. Nothing here needs a password pasted into any tool; you sign 
 
    Save and deploy. Cloudflare gives the site a preview address ending in `.workers.dev`. Send that address to your assistant.
 3. **Optional: turn on page-view counting.** In the dashboard open **Web Analytics**, choose **Add a site**, enter the preview hostname, and finish. Then open **Manage site** and copy the **token** from the snippet it shows (the value after `"token":`). Back in your Worker, go to **Settings**, then **Build**, then **Variables and secrets**, and add `PUBLIC_CF_WEB_ANALYTICS_TOKEN` with that token. Redeploy. The token is a public identifier, not a secret, but keep it out of the repository. Skip this step if you do not want analytics yet; the site works the same without it.
-4. **Leave `techconcepts.app` alone.** Do not connect the domain to this project until launch (Plan 2).
+4. **The domain.** `techconcepts.app` is registered with Cloudflare, in the same account. `wrangler.jsonc` names it as a [custom domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/), so a deploy of `main` makes its DNS record and certificate. If a deploy fails on that step, add it by hand: the Worker's **Settings**, **Domains & Routes**, **Add**, **Custom Domain**. `workers_dev` keeps the workers.dev address on. `www.techconcepts.app` is not set up.
 
 ## What to check on the preview
 
